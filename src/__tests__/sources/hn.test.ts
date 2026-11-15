@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchHnData, metaDescription } from "../../sources/hn.ts";
+import { fetchHnData, isAiOrDataRelated, metaDescription } from "../../sources/hn.ts";
 
 function jsonResponse(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -128,6 +128,21 @@ describe("fetchHnData", () => {
     const result = await fetchHnData();
 
     expect(result).toEqual({ stories: [], fetchSuccess: false });
+  });
+});
+
+describe("isAiOrDataRelated", () => {
+  const related = (title: string) => isAiOrDataRelated({ title });
+
+  it("matches a model named with its version, which names no lab (the missed Opus thread, 2026-11-09)", () => {
+    expect(related("Tell HN: A flood of reports of Opus 5.5 being nerfed")).toBe(true);
+    expect(related("GPT-6 Cyber is out")).toBe(true);
+    expect(related("Running Qwen 4 on a laptop")).toBe(true);
+  });
+
+  it("leaves a model's word without a version alone: a codec, a poem", () => {
+    expect(related("Opus codec gets a new release")).toBe(false);
+    expect(related("A haiku a day")).toBe(false);
   });
 });
 

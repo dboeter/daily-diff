@@ -73,6 +73,9 @@ const AI_KEYWORD_PATTERNS = [
   /chatgpt/i,
   /gemini/i,
   /copilot/i,
+  // A model named with its version names no lab ("Opus 5.5 being nerfed" was missed, 2026-11-09).
+  // The version is required: alone, "opus" is an audio codec and "haiku" a poem.
+  /\b(opus|sonnet|haiku|gpt|llama|qwen|deepseek|mistral|grok|glm|kimi)[ -]?v?\d/i,
 ];
 
 /**
@@ -108,7 +111,7 @@ export const DATA_KEYWORD_PATTERNS = [
   /\betl\b/i,
 ];
 
-function isAiOrDataRelated(item: HnFirebaseItem): boolean {
+export function isAiOrDataRelated(item: Pick<HnFirebaseItem, "title" | "url">): boolean {
   const text = `${item.title ?? ""} ${item.url ?? ""}`;
   return [...AI_KEYWORD_PATTERNS, ...DATA_KEYWORD_PATTERNS].some((pattern) => pattern.test(text));
 }
