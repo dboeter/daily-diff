@@ -77,6 +77,8 @@ interface SiteConfig {
   indexUrl?: string;
   /** With `indexUrl`: the hrefs that are posts; group 1 is the post URL. */
   postLinkPattern?: RegExp;
+  /** The site name its page titles end with, removed from the Post cell. */
+  titleSuffix?: RegExp;
   /** A failed page fetch keeps the post with its URL-slug title and no text, instead of dropping it. */
   slugOnFetchFailure?: boolean;
 }
@@ -108,6 +110,7 @@ const SITE_CONFIGS: Record<LabSite, SiteConfig> = {
   deepmind: {
     sitemapUrl: "https://deepmind.google/sitemap.xml",
     prefixes: ["/blog/"],
+    titleSuffix: /\s+[—|-]\s+Google DeepMind$/,
   },
   meta: {
     sitemapUrl: "",
@@ -252,7 +255,11 @@ async function discoverUrls(site: LabSite): Promise<Array<{ loc: string; lastmod
 
   if (cfg.indexUrl && cfg.postLinkPattern) {
     const html = await httpGet(cfg.indexUrl);
-    results.push(...parseIndexLinks(html, cfg.postLinkPattern, cfg.indexUrl).map((loc) => ({ loc })));
+    const links = parseIndexLinks(html, cfg.postLinkPattern, cfg.indexUrl);
+    // An index always links posts: none means its markup changed, which must read as a failure,
+    // not as a quiet day (and an empty first crawl would never end).
+    if (links.length === 0) throw new Error(`no post links on ${cfg.indexUrl}`);
+    results.push(...links.map((loc) => ({ loc })));
   } else if (cfg.subSitemapNames && cfg.subSitemapTemplate) {
     // Sitemap index: fetch each named sub-sitemap; a failing one loses only its URLs
     let failed = 0;
@@ -280,7 +287,9 @@ async function discoverUrls(site: LabSite): Promise<Array<{ loc: string; lastmod
     results.push(
       ...all.filter(({ loc }) => {
         try {
-          return prefixes.some((p) => new URL(loc).pathname.startsWith(p));
+          // The prefix itself is the section's index page (DeepMind lists "/blog/"), not a post.
+          const { pathname } = new URL(loc);
+          return prefixes.some((p) => pathname.startsWith(p) && pathname !== p);
         } catch {
           return false;
         }
@@ -401,7 +410,9 @@ async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Prom
         const html = await httpGet(loc);
         items.push({
           url: loc,
-          title: extractTitle(html),
+          title: cfg.titleSuffix
+            ? extractTitle(html).replace(cfg.titleSuffix, "").trim()
+            : extractTitle(html),
           lastmod: lastmod ?? "",
           content: extractText(html),
           site,

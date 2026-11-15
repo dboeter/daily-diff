@@ -351,13 +351,19 @@ describe("fetchSiteContent: Google DeepMind and Meta AI", () => {
 
   it("keeps only DeepMind's /blog/ URLs from its sitemap", async () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
-    const locs = ["/blog/gemini-4/", "/research/publications/x/", "/models/gemini/", "/blog/alphafold-5/"];
+    const locs = [
+      "/blog/",
+      "/blog/gemini-4/",
+      "/research/publications/x/",
+      "/models/gemini/",
+      "/blog/alphafold-5/",
+    ];
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
       String(input) === "https://deepmind.google/sitemap.xml"
         ? new Response(
             `<urlset>${locs.map((p) => `<url><loc>https://deepmind.google${p}</loc><lastmod>2026-11-14</lastmod></url>`).join("")}</urlset>`,
           )
-        : new Response("<title>A post</title><p>Its text.</p>"),
+        : new Response("<title>A post — Google DeepMind</title><p>Its text.</p>"),
     );
     const state = emptyState();
     state.deepmind.seenUrls = { "https://deepmind.google/blog/old/": "2026-11-01" };
@@ -366,6 +372,7 @@ describe("fetchSiteContent: Google DeepMind and Meta AI", () => {
       "https://deepmind.google/blog/alphafold-5/",
       "https://deepmind.google/blog/gemini-4/",
     ]);
+    expect(result.newItems[0]?.title).toBe("A post");
   });
 
   it("keeps a Meta AI post whose page answers 403, with its slug title and no text", async () => {
@@ -388,5 +395,14 @@ describe("fetchSiteContent: Google DeepMind and Meta AI", () => {
         site: "meta",
       },
     ]);
+  });
+
+  it("fails Meta AI's fetch when its index page links no post (changed markup, not a quiet day)", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response("<div>Blog</div>"));
+    const state = emptyState();
+    state.meta.seenUrls = { "https://ai.meta.com/blog/older-post/": "seen" };
+    expect((await fetchSiteContent("meta", state, "2026-11-15")).fetchSuccess).toBe(false);
   });
 });
