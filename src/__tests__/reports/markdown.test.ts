@@ -1,3 +1,4 @@
+import type { VendorAction } from "../../data/vendors.ts";
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { GitHubRelease } from "../../core/github.ts";
@@ -14,6 +15,7 @@ import {
   renderReportBar,
   renderResearchTable,
   renderSpottedTable,
+  urgentActions,
   renderTrendingTables,
   renderVendorTables,
   signListItems,
@@ -1298,5 +1300,35 @@ describe("security marker", () => {
       "## Highlights\n\n- Something else shipped.",
     );
     expect(unconfirmedClaims(numberRows([flagged(true)]), [])).toEqual([]);
+  });
+});
+
+describe("urgentActions", () => {
+  // The 2026-11-10 data report: Highlights led with a 2027-02-04 retirement and left out the Genie One
+  // MCP Beta endpoint, which stops answering on 2026-11-30, because an earlier report opened its row.
+  const genie: VendorAction = {
+    date: "2026-11-30",
+    title: "Upcoming end of life for the Genie One MCP Beta endpoint",
+    link: "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-end-of-life-for-the-genie-one-mcp-beta-endpoint",
+    source: "Azure Databricks",
+    summary:
+      "The Genie One MCP Beta endpoint reaches end of life on November 30, 2026; migrate to `system.ai.genie_one_mcp`.",
+  };
+  const glm: VendorAction = {
+    ...genie,
+    date: "2027-02-04",
+    title: "Zhipu GLM 5.2 retirement",
+    link: "https://e.com/glm",
+  };
+
+  it("names the open rows ending within 30 days, nearest first, carried ones included", () => {
+    const edge = { ...genie, date: "2026-12-10", title: "Edge", link: "https://e.com/edge" };
+    const past = { ...genie, date: "2026-11-09", title: "Past", link: "https://e.com/past" };
+    const rows = urgentActions({ g: genie, z: glm, e: edge, p: past }, "2026-11-10");
+    expect(rows.map((a) => a.title)).toEqual([genie.title, "Edge"]);
+  });
+
+  it("names none without actions", () => {
+    expect(urgentActions({}, "2026-11-10")).toEqual([]);
   });
 });

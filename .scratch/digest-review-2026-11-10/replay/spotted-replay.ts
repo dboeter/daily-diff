@@ -44,7 +44,9 @@ for (const day of DAYS) {
   const log = JSON.parse(execSync(`git show ${commit}:digests/spotted-log.json`).toString()) as {
     items: Record<string, LogEntry>;
   };
-  const trace = JSON.parse(fs.readFileSync(`digests/${day}/spotted-trace.json`, "utf-8")) as { items: TraceItem[] };
+  const trace = JSON.parse(fs.readFileSync(`digests/${day}/spotted-trace.json`, "utf-8")) as {
+    items: TraceItem[];
+  };
   const candidatesFile = `digests/${day}/candidates.json`;
   const hasCandidates = fs.existsSync(candidatesFile);
   // Written from 2026-11-07 on: before, no publish time is saved, so ticket 06 cannot be replayed.
@@ -133,7 +135,9 @@ for (const day of DAYS) {
     const out = before.filter((id) => !after.includes(id));
     const inn = after.filter((id) => !before.includes(id));
     const reordered = !out.length && !inn.length && JSON.stringify(before) !== JSON.stringify(after);
-    console.log(`  ${name}: ${out.length || inn.length ? "" : reordered ? "same rows, order changed" : "no change"}`);
+    console.log(
+      `  ${name}: ${out.length || inn.length ? "" : reordered ? "same rows, order changed" : "no change"}`,
+    );
     for (const id of out) console.log(`    - ${titleOf(id)}`);
     for (const id of inn) console.log(`    + ${titleOf(id)}`);
   }

@@ -12,7 +12,7 @@ The Highlights prompt asks for 1–3 bullets with one subject each, and gives no
 
 ## Decide
 
-- [ ] Whether a carried Action required row may be a Highlight when its date is near (for example within 30 days), given that Highlights are otherwise about what is new today
+- [x] Whether a carried Action required row may be a Highlight when its date is near (for example within 30 days), given that Highlights are otherwise about what is new today
 - [ ] Whether the Highlights prompt ranks a security fix and a near deadline above a feature, or code names them to the call as it names the no-Highlight rows
 - [ ] Replay the two pages of 11-10 with the changed prompt before deciding
 
@@ -20,3 +20,4 @@ The Highlights prompt asks for 1–3 bullets with one subject each, and gives no
 
 - 2026-11-11: the maintainer chose a dedicated Security section on every page, incidents and fixes: `../../security-section/spec.md`. It takes the security fixes out of this issue; the near deadline (Genie One) stays here.
 - 2026-11-11, later: the placement changed. There is no Security section: a security fix is a marked bullet in its project's release section, built after the story feed (`../../security-section/spec.md`, "Cost").
+- 2026-11-15: built for the near deadline (the security fixes are out of scope here: `../../security-section/spec.md`). An Action required row whose end date is within 30 days of the run (`URGENT_ACTION_DAYS`, `urgentActions` in `src/reports/markdown.ts`) is named to the data report's Highlights call as urgent, with its date, source, title and saved summary, even when an earlier report opened it. The prompt says such a near date ranks above a new feature and asks for a bullet on the nearest one (`buildDataProsePrompt`). Tests use the 11-10 case: the Genie One MCP Beta endpoint, ending 2026-11-30, is named; the GLM 5.2 retirement of 2027-02-04 is not. Still open, so `needs-triage`: the replay of the 11-10 data page with the changed prompt was not run, because it needs the production model. The security-fix part of the second box moved to the security spec; the near-deadline part is built.

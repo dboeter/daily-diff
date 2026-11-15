@@ -25,6 +25,7 @@ import { hfDescription, hfKeys, type HfRow } from "../sources/huggingface.ts";
 import type { PolicyItem } from "../policy/items.ts";
 import type { KeptVendorItem } from "../data/relevance.ts";
 import type { VendorAction } from "../data/vendors.ts";
+import { daysBefore } from "../core/date.ts";
 import type { CommunityRow } from "../data/community.ts";
 import { linkKey, type StoryRow } from "../spotted/pool.ts";
 import type { ResearchPaper } from "../trending/research.ts";
@@ -798,6 +799,23 @@ export function renderVendorActions(actions: Record<string, VendorAction>, dateS
   return rows.length
     ? `## ${DATA_REPORT.actionHeading}\n\n${DATA_REPORT.actionTableHeader}\n${rows.join("\n")}`
     : "";
+}
+
+/**
+ * An Action required row ending this many days after the run is urgent: a month leaves a client
+ * time to migrate, and the Genie One MCP Beta endpoint (ending 2026-11-30) went unnamed on 11-10.
+ */
+export const URGENT_ACTION_DAYS = 30;
+
+/**
+ * The open Action required rows ending within URGENT_ACTION_DAYS of `dateStr`, nearest first, whichever
+ * report opened them: named to the Highlights call as urgent (`buildDataProsePrompt`).
+ */
+export function urgentActions(actions: Record<string, VendorAction>, dateStr: string): VendorAction[] {
+  const last = daysBefore(dateStr, -URGENT_ACTION_DAYS);
+  return Object.values(actions)
+    .filter((a) => a.date >= dateStr && a.date <= last)
+    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
 }
 
 /**
