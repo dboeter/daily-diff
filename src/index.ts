@@ -82,7 +82,13 @@ import {
   LAB_POSTS_MAX,
   type SavedReport,
 } from "./reports/pages.ts";
-import { loadLabsState, fetchSiteContent, type LabsFetchResult, type LabsState } from "./sources/labs.ts";
+import {
+  loadLabsState,
+  fetchSiteContent,
+  LAB_SITES,
+  type LabsFetchResult,
+  type LabsState,
+} from "./sources/labs.ts";
 import { fetchTrendingData, type TrendingData } from "./trending/compose.ts";
 import { fetchModelCatalogDaily, type ModelCatalog } from "./sources/openrouter.ts";
 import { fetchHnData, pageDescription, type HnData, type HnStory } from "./sources/hn.ts";
@@ -307,10 +313,7 @@ async function fetchAllData(
     ),
     // No fetcher here throws: each returns its empty value (fetchSuccess false) on a failure.
     weekly ? fetchSkillsData(CLAUDE_SKILLS_REPO, weekSince) : Promise.resolve(noSkills),
-    Promise.all([
-      fetchSiteContent("anthropic", labsState, toCstDateStr(now)),
-      fetchSiteContent("openai", labsState, toCstDateStr(now)),
-    ]),
+    Promise.all(LAB_SITES.map((site) => fetchSiteContent(site, labsState, toCstDateStr(now)))),
     // Fetched every day — the agents report matches trending repos as news —
     // but only reported weekly.
     fetchTrendingData(weekly ? "weekly" : "daily", toCstDateStr(now)),

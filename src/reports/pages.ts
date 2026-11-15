@@ -391,7 +391,7 @@ export async function buildAgentsReport(
 }
 
 // ---------------------------------------------------------------------------
-// Models page (Anthropic and OpenAI posts, OpenRouter's new and stealth models) — daily
+// Models page (Anthropic, OpenAI, Google DeepMind and Meta AI posts, OpenRouter's new and stealth models) — daily
 // ---------------------------------------------------------------------------
 
 /** `digests/models-state.json`: the OpenRouter models a page listed (model id → CST date). */
@@ -468,7 +468,7 @@ export async function buildModelsPage(
     ]),
     "models-summaries",
   );
-  // A post without page text (OpenAI's pages answer 403) has only its URL slug: its row shows
+  // A post without page text (OpenAI's pages answer 403, Meta's may) has only its URL slug: its row shows
   // "—" whatever the model wrote, and it makes no Highlight (Oracle Apps In Chatgpt, 2026-10-28).
   const noText = shownPosts.filter((p) => !p.content.trim());
   for (const p of noText) summaries.delete(p.n);
