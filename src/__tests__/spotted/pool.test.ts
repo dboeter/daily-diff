@@ -587,7 +587,11 @@ describe("cap-cut stories stay eligible", () => {
 
     const carried = carriedStories(log, [refetched], "2026-10-26");
     expect(carried.map((s) => s.id)).toEqual([cut.id]);
-    expect(carried[0]).toMatchObject({ title: cut.title, url: cut.url, published: "2026-10-25T00:00:00Z" });
+    // The log keeps the publish time, so the Date column shows the real date, not the first-seen one.
+    expect(carried[0]).toMatchObject({ title: cut.title, url: cut.url, published: cut.published });
+    const oldEntry = { ...log.items[cut.id]!, published: undefined };
+    const [fromOldLog] = carriedStories({ items: { [cut.id]: oldEntry } }, [], "2026-10-26");
+    expect(fromOldLog!.published).toBe("2026-10-25T00:00:00Z");
     expect(carriedStories(log, [], "2026-10-27")).toEqual([]);
 
     const shown = nextLog(log, [], [cut.id], "2026-10-26");

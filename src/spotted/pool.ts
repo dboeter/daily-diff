@@ -145,6 +145,7 @@ export interface LoggedStory {
   points: number; // latest fetched
   comments: number; // latest fetched
   description?: string; // cut at LOGGED_DESCRIPTION_CHARS, for Trends' Most discussed summaries
+  published?: string; // ISO; absent in entries logged before 2026-11-16
   firstSeen: string; // CST date
   lastSeen: string; // CST date
   shown?: string; // CST date a page first showed it
@@ -223,8 +224,9 @@ export function splitPool(
  * The stories Spotted's cap cut yesterday (`cut`) that no page showed and today's fetch did not
  * return, rebuilt from the log for one more chance in today's pool. On 2026-10-25 a Dev.to story
  * about OpenShell (agents 0.99) was cut by the cap and Dev.to's 2-day window dropped it the next day.
- * Its publish date is unknown: the log's first-seen date stands in, and `carried` marks it, since
- * that stand-in can fall within the last 24 hours of a run early in the CST day.
+ * Its publish date is the log's (an entry logged before 2026-11-16 has none: its first-seen date stands
+ * in). `carried` marks it, so it is never recent: that stand-in can fall within the last 24 hours of a
+ * run early in the CST day.
  */
 export function carriedStories(log: SpottedLog, fetched: Story[], dateStr: string): Story[] {
   const yesterday = daysBefore(dateStr, 1);
@@ -244,7 +246,7 @@ export function carriedStories(log: SpottedLog, fetched: Story[], dateStr: strin
       points: e.points,
       comments: e.comments,
       ...describedBy(e.description),
-      published: `${e.firstSeen}T00:00:00Z`,
+      published: e.published ?? `${e.firstSeen}T00:00:00Z`,
       carried: true as const,
     }));
 }
@@ -275,6 +277,8 @@ export function nextLog(
       points: s.points,
       comments: s.comments,
       ...(s.description ? { description: s.description.slice(0, LOGGED_DESCRIPTION_CHARS) } : {}),
+      // A carried story's own publish time, not a stand-in, unless it was carried in already.
+      ...(s.carried ? (prev?.published ? { published: prev.published } : {}) : { published: s.published }),
       firstSeen: prev?.firstSeen ?? dateStr,
       lastSeen: dateStr,
       ...(prev?.shown ? { shown: prev.shown } : {}),
