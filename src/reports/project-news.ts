@@ -141,16 +141,87 @@ export const MAX_AGENTS_PER_ITEM = 2;
 
 /**
  * The data pool's `maxPerItem`: an item naming several projects is listed once, under the one its
- * text names first that has room. Listed under each, one post showed twice on one page (2026-10-31:
+ * text names first that has room and that it is about (not in `notAbout`). Listed under each, one post showed twice on one page (2026-10-31:
  * a dbt blog post under dbt Core and Iceberg).
  */
 export const FIRST_NAMED = "first-named";
+
+/** A tracked project's matcher, and the URL of its own repo (the one trending repo that is its news). */
+interface ProjectMatcher {
+  id: string;
+  name: string;
+  re: RegExp;
+  ownUrl: string;
+}
+
+const projectMatchers = (agents: RepoConfig[]): ProjectMatcher[] =>
+  agents.map((cfg) => ({
+    id: cfg.id,
+    name: cfg.name,
+    re: agentMatcher(cfg),
+    ownUrl: `https://github.com/${cfg.repo}`.toLowerCase(),
+  }));
+
+/**
+ * Each news item with the projects it names, minus the items with none and, outside FIRST_NAMED,
+ * the compatibility lists (more than `maxPerItem` names), so no Jev call is spent on those.
+ */
+function itemsWithHits(
+  matchers: ProjectMatcher[],
+  sources: NewsSources,
+  maxPerItem: number | typeof FIRST_NAMED,
+): { item: NewsItem; text: string; key: string; hits: ProjectMatcher[] }[] {
+  return collectNewsItems(sources).flatMap(({ item, text, key }) => {
+    const hits = matchers.filter((m) =>
+      item.source === "GitHub Trending" ? item.url.toLowerCase() === m.ownUrl : m.re.test(text),
+    );
+    if (hits.length === 0 || (maxPerItem !== FIRST_NAMED && hits.length > maxPerItem)) return [];
+    return [{ item, text, key, hits }];
+  });
+}
+
+/** A (community item, project) pair Jev is asked about: is the item about the project? */
+export interface AboutPair {
+  /** `<item id>#<project id>`. */
+  id: string;
+  title: string;
+  description?: string;
+  /** The project's display name. */
+  project: string;
+}
+
+/** The id of the pair of a news item and a project; `matchProjectNews` skips the rejected ones. */
+export const aboutPairId = (itemId: string, projectId: string): string => `${itemId}#${projectId}`;
+
+/**
+ * Every (community story or feed post, project it names) pair `matchProjectNews` could list, each
+ * project of a FIRST_NAMED item too (a later one takes the item when the first is rejected). A
+ * GitHub Trending repo is not asked: it is matched only as the project's own repo.
+ */
+export function aboutPairs(
+  agents: RepoConfig[],
+  sources: NewsSources,
+  maxPerItem: number | typeof FIRST_NAMED = MAX_AGENTS_PER_ITEM,
+): AboutPair[] {
+  return itemsWithHits(projectMatchers(agents), sources, maxPerItem).flatMap(({ item, hits }) => {
+    const itemId = item.id;
+    if (item.source === "GitHub Trending" || itemId === undefined) return [];
+    return hits.map((m) => ({
+      id: aboutPairId(itemId, m.id),
+      title: item.title,
+      ...(item.description ? { description: item.description } : {}),
+      project: m.name,
+    }));
+  });
+}
 
 /**
  * News items per tracked project id. An item naming up to `maxPerItem`
  * projects is listed under each; one naming more is dropped (default
  * MAX_AGENTS_PER_ITEM, for the agents and infra pool); FIRST_NAMED lists it
- * under one, however many it names. Items keep source order (community stories, then
+ * under one, however many it names. A project whose pair (`aboutPairId`) is in `notAbout` (Jev
+ * judged the item only names it in passing) does not get it; an item no project gets stays
+ * unclaimed, so it can be a Spotted row. Items keep source order (community stories, then
  * trending), each `key` once: the first copy listed under a project claims it, so a copy whose title
  * names no project, or only projects whose lists are full, leaves the article to another copy.
  *
@@ -164,23 +235,26 @@ export function matchProjectNews(
   agents: RepoConfig[],
   sources: NewsSources,
   maxPerItem: number | typeof FIRST_NAMED = MAX_AGENTS_PER_ITEM,
+  notAbout: ReadonlySet<string> = new Set(),
 ): Map<string, NewsItem[]> {
-  const matchers = agents.map((cfg) => ({
-    id: cfg.id,
-    re: agentMatcher(cfg),
-    ownUrl: `https://github.com/${cfg.repo}`.toLowerCase(),
-  }));
   const result = new Map<string, NewsItem[]>(agents.map((cfg) => [cfg.id, []]));
   const claimed = new Set<string>();
 
-  for (const { item, text, key } of collectNewsItems(sources)) {
+  for (const { item, text, key, hits: named } of itemsWithHits(
+    projectMatchers(agents),
+    sources,
+    maxPerItem,
+  )) {
     if (claimed.has(key)) continue;
-    const hits = matchers.filter((m) =>
-      item.source === "GitHub Trending" ? item.url.toLowerCase() === m.ownUrl : m.re.test(text),
-    );
-    if (hits.length === 0 || (maxPerItem !== FIRST_NAMED && hits.length > maxPerItem)) continue;
+    const itemId = item.id;
+    const hits = itemId === undefined ? named : named.filter((m) => !notAbout.has(aboutPairId(itemId, m.id)));
     if (maxPerItem === FIRST_NAMED) hits.sort((a, b) => text.search(a.re) - text.search(b.re));
-    const open = hits.map(({ id }) => result.get(id)!).filter((list) => list.length < NEWS_PER_AGENT);
+    const open = hits
+      .flatMap(({ id }) => {
+        const list = result.get(id);
+        return list ? [list] : [];
+      })
+      .filter((list) => list.length < NEWS_PER_AGENT);
     const lists = maxPerItem === FIRST_NAMED ? open.slice(0, 1) : open;
     if (lists.length === 0) continue;
     claimed.add(key);
