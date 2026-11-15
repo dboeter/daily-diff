@@ -32,6 +32,10 @@ const story = (id: string, source: StorySource = "hn", points = 10, extra: Parti
   ...extra,
 });
 
+/** A story with a description: past a page's third row a story needs one (`selectSpotted`). */
+const described = (id: string, source: StorySource = "hn", points = 10, extra: Partial<Story> = {}): Story =>
+  story(id, source, points, { description: "What it is.", ...extra });
+
 const logged = (
   s: Story,
   fields: Partial<SpottedLog["items"][string]> = {},
@@ -352,12 +356,12 @@ describe("splitPool", () => {
 describe("selectSpotted", () => {
   it("caps each page at 6 HN, 2 Lobste.rs and 2 Dev.to by points, numbered agents, models, data", () => {
     const stories = [
-      ...Array.from({ length: 8 }, (_, i) => story(`h${i}`, "hn", 10 + i)),
-      ...Array.from({ length: 3 }, (_, i) => story(`l${i}`, "lobsters", 10 + i)),
-      ...Array.from({ length: 3 }, (_, i) => story(`d${i}`, "devto", 10 + i)),
-      story("data1", "hn", 1),
-      story("models1", "devto", 1),
-      story("dropped", "hn", 1000),
+      ...Array.from({ length: 8 }, (_, i) => described(`h${i}`, "hn", 10 + i)),
+      ...Array.from({ length: 3 }, (_, i) => described(`l${i}`, "lobsters", 10 + i)),
+      ...Array.from({ length: 3 }, (_, i) => described(`d${i}`, "devto", 10 + i)),
+      described("data1", "hn", 1),
+      described("models1", "devto", 1),
+      described("dropped", "hn", 1000),
     ];
     const pageOf = (s: Story): SpottedPage | null =>
       s.id.includes("data")
@@ -382,11 +386,11 @@ describe("selectSpotted", () => {
 
 describe("selectSpotted by link", () => {
   it("leaves a link to another copy when one is routed nowhere or misses its source's cut", () => {
-    const routedNowhere = story("1", "hn", 500, { url: "https://example.com/a" });
-    const copyA = story("x", "lobsters", 5, { url: "https://www.example.com/a/" });
-    const top = Array.from({ length: 6 }, (_, i) => story(`t${i}`, "hn", 100 + i));
-    const belowCut = story("low", "hn", 1, { url: "https://example.com/b" });
-    const copyB = story("d", "devto", 50, { url: "https://example.com/b" });
+    const routedNowhere = described("1", "hn", 500, { url: "https://example.com/a" });
+    const copyA = described("x", "lobsters", 5, { url: "https://www.example.com/a/" });
+    const top = Array.from({ length: 6 }, (_, i) => described(`t${i}`, "hn", 100 + i));
+    const belowCut = described("low", "hn", 1, { url: "https://example.com/b" });
+    const copyB = described("d", "devto", 50, { url: "https://example.com/b" });
     const pageOf = (s: Story): SpottedPage | null => (s === routedNowhere ? null : "agents");
     const ids = selectSpotted([routedNowhere, copyA, ...top, belowCut, copyB], pageOf).map((r) => r.id);
     expect(ids).toContain(copyA.id);
@@ -471,12 +475,28 @@ describe("selectSpotted floors", () => {
     expect(selectSpotted([lob], agents).map((r) => r.id)).toEqual([lob.id]);
   });
 
+  it("needs a description once a page has 3 rows, except a flagged story", () => {
+    // 2026-11-08: four of the eight models Spotted rows showed only a title.
+    const said = { description: "What it is." };
+    const top = [story("a", "hn", 400, said), story("b", "hn", 300), story("c", "hn", 200, said)];
+    const bare = story("d", "hn", 150);
+    const blank = story("e", "hn", 140, { description: "  " });
+    const flagged = story("f", "hn", 130, { security: { confirmed: true } });
+    const described = story("g", "hn", 120, said);
+    const dropped = new Map<string, DroppedReason>();
+    const rows = selectSpotted([...top, bare, blank, flagged, described], agents, dropped);
+    // Under 3 rows a title-only story still makes a row (b); past them it is dropped.
+    expect(rows.map((r) => r.id)).toEqual(["hn:a", "hn:b", "hn:c", "hn:f", "hn:g"]);
+    expect(dropped.get(bare.id)).toBe("threshold");
+    expect(dropped.get(blank.id)).toBe("threshold");
+  });
+
   it("labels a story cap only when it would otherwise have made a row", () => {
-    const top = [story("l1", "lobsters", 30), story("l2", "lobsters", 20)];
-    const fill = [story("a", "hn", 400), story("b", "hn", 300)];
-    const underFloor = story("l3", "lobsters", 1);
-    const copy = story("l4", "lobsters", 10, { url: top[0]!.url });
-    const capped = story("l5", "lobsters", 5);
+    const top = [described("l1", "lobsters", 30), described("l2", "lobsters", 20)];
+    const fill = [described("a", "hn", 400), described("b", "hn", 300)];
+    const underFloor = described("l3", "lobsters", 1);
+    const copy = described("l4", "lobsters", 10, { url: top[0]!.url });
+    const capped = described("l5", "lobsters", 5);
     const dropped = new Map<string, DroppedReason>();
     selectSpotted([...fill, ...top, underFloor, copy, capped], agents, dropped);
     expect(Object.fromEntries(dropped)).toEqual({

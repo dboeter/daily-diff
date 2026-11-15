@@ -361,7 +361,11 @@ function claimRows<T extends Pick<Story, "url" | "security">>(
 export const SPOTTED_MIN_TOPIC_PROBABILITY = 0.6;
 /** A story published longer ago is not news, however late a source surfaces it (a 25-day-old post, 2026-10-26). */
 export const SPOTTED_MAX_AGE_DAYS = 7;
-/** Once a page has this many rows, a further row needs SPOTTED_MIN_POINTS: no 8-point row beside 491. A flagged story skips the floor and is not counted. */
+/**
+ * Once a page has this many rows, a further row needs SPOTTED_MIN_POINTS (no 8-point row beside 491)
+ * and a description (four of eight models rows showed only a title, 2026-11-08). A flagged story
+ * skips both and is not counted.
+ */
 export const SPOTTED_ROWS_BEFORE_FLOOR = 3;
 /** Each source's own scale (HN points, Lobste.rs score, Dev.to reactions); stories are fetched hours old. */
 export const SPOTTED_MIN_POINTS: Record<StorySource, number> = { hn: 5, lobsters: 3, devto: 10 };
@@ -375,10 +379,10 @@ export const isContestEntry = (s: Pick<Story, "title" | "description">): boolean
  * ranked by points, topic probability breaking ties; numbered across pages in SPOTTED_PAGES order.
  * Left out before ranking (`threshold`): a topic probability under SPOTTED_MIN_TOPIC_PROBABILITY,
  * a story over SPOTTED_MAX_AGE_DAYS old (when `dateStr` is given) and a contest entry; while
- * ranking, a story under SPOTTED_MIN_POINTS once its page has SPOTTED_ROWS_BEFORE_FLOOR rows.
- * A story Jev flagged as a security event (`security`) has its own slot: it skips the per-source cap
- * and the points floor and counts toward neither, but needs everything else. The topic bar stays on
- * purpose: the maintainer deferred the page of a flagged story (.scratch/security-section/spec.md).
+ * ranking, a story under SPOTTED_MIN_POINTS or without a description once its page has
+ * SPOTTED_ROWS_BEFORE_FLOOR rows. A story Jev flagged as a security event (`security`) has its own
+ * slot: it skips the per-source cap, the points floor and the description and counts toward
+ * neither, but needs everything else. The topic bar stays on purpose: the maintainer deferred the page of a flagged story (.scratch/security-section/spec.md).
  * Each link once: a row claims its link in that order, so a copy below its source's cut, or on no
  * page, leaves the link to a copy that makes a row. `pageOf` is null for a story no page takes;
  * `probabilityOf` is undefined without a Jev verdict (the keyword fallback), which passes.
@@ -421,7 +425,7 @@ export function selectSpotted(
           (s, reason) => dropped?.set(s.id, reason),
           (s, sourceRows) =>
             rows.filter((r) => !r.security).length + sourceRows < SPOTTED_ROWS_BEFORE_FLOOR ||
-            s.points >= SPOTTED_MIN_POINTS[source],
+            (s.points >= SPOTTED_MIN_POINTS[source] && Boolean(s.description?.trim())),
         );
         rows.push(...claimed);
       }
