@@ -1106,9 +1106,23 @@ describe("renderSpottedTable", () => {
     const md = renderSpottedTable(rows, new Map([[1, "What it is."]]));
     expect(md).toBe(
       "## Spotted\n\n" +
+        "| Date | Story | Source | Discussion | Summary |\n| :--- | :--- | :--- | :--- | :--- |\n" +
+        "| 2026-10-21 | [Story 1](https://example.com/1) | Hacker News | [312 points, 95 comments](https://news.ycombinator.com/item?id=1) | What it is. |\n" +
+        "| 2026-10-21 | [Story 2](https://example.com/2) | Dev.to | [40 reactions, 3 comments](https://dev.to/a/2) | An article \\| with a pipe |",
+    );
+  });
+
+  it("leaves the Date column out for Most discussed rows, which carry no publish date", () => {
+    const row = { n: 1, id: "hn:1", source: "hn" as const, title: "T", url: "https://e.com/1" };
+    const md = renderSpottedTable(
+      [{ ...row, discussionUrl: "https://news.ycombinator.com/item?id=1", points: 9, comments: 30 }],
+      new Map([[1, "What it is."]]),
+      "Most discussed",
+    );
+    expect(md).toBe(
+      "## Most discussed\n\n" +
         "| Story | Source | Discussion | Summary |\n| :--- | :--- | :--- | :--- |\n" +
-        "| [Story 1](https://example.com/1) | Hacker News | [312 points, 95 comments](https://news.ycombinator.com/item?id=1) | What it is. |\n" +
-        "| [Story 2](https://example.com/2) | Dev.to | [40 reactions, 3 comments](https://dev.to/a/2) | An article \\| with a pipe |",
+        "| [T](https://e.com/1) | Hacker News | [9 points, 30 comments](https://news.ycombinator.com/item?id=1) | What it is. |",
     );
   });
 

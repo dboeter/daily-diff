@@ -491,6 +491,34 @@ describe("selectSpotted floors", () => {
     expect(dropped.get(blank.id)).toBe("threshold");
   });
 
+  it("ranks a story from the last 24 hours above an older one within its source, then by points", () => {
+    // 2026-11-08: 5 of 8 agents rows predated the 24h window and cut in-window stories.
+    const now = new Date("2026-11-08T05:50:00Z");
+    const old = described("old", "hn", 400, { published: "2026-11-06T09:00:00Z" });
+    const fresh = described("fresh", "hn", 20, { published: "2026-11-07T22:00:00Z" });
+    const edge = described("edge", "hn", 30, { published: "2026-11-07T05:50:00Z" });
+    const lob = described("lob", "lobsters", 50, { published: "2026-11-01T09:00:00Z" });
+    const rows = selectSpotted([old, fresh, edge, lob], agents, undefined, { dateStr: "2026-11-08", now });
+    // edge is exactly 24h old: inside the window. Lobste.rs still follows HN (sources in order).
+    expect(rows.map((r) => r.id)).toEqual([edge.id, fresh.id, old.id, lob.id]);
+    // Without the run time, points alone rank.
+    expect(selectSpotted([old, fresh, edge], agents).map((r) => r.id)).toEqual([old.id, edge.id, fresh.id]);
+  });
+
+  it("never ranks a carried story as recent, even on a run early in the CST day", () => {
+    // Its publish date is the log's first-seen date (yesterday, 00:00 UTC): 16h before a 00:00 CST run.
+    const day = "2026-11-07";
+    const log = {
+      items: { "hn:c": logged(story("c", "hn", 300), { firstSeen: day, lastSeen: day, cut: day }) },
+    };
+    const [carried] = carriedStories(log, [], "2026-11-08");
+    const fresh = described("fresh", "hn", 20, { published: "2026-11-07T15:00:00Z" });
+    const rows = selectSpotted([{ ...carried!, description: "x" }, fresh], agents, undefined, {
+      now: new Date("2026-11-07T16:30:00Z"),
+    });
+    expect(rows.map((r) => r.id)).toEqual([fresh.id, "hn:c"]);
+  });
+
   it("labels a story cap only when it would otherwise have made a row", () => {
     const top = [described("l1", "lobsters", 30), described("l2", "lobsters", 20)];
     const fill = [described("a", "hn", 400), described("b", "hn", 300)];

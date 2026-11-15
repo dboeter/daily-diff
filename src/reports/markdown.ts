@@ -857,8 +857,10 @@ const claimLabel = (r: Pick<StoryRow, "security">): string =>
 /**
  * A page's Spotted section (or Trends' Most discussed, under `heading`): each
  * story linked to its article, its discussion linked with its counts, and the
- * summary for its own number (else its description, truncated). Empty when
- * the page has no rows.
+ * summary for its own number (else its description, truncated). A Date column
+ * (the publish date, UTC) opens it when every row has one: a Spotted row may be
+ * up to SPOTTED_MAX_AGE_DAYS old; a Most discussed row, from the log, has none.
+ * Empty when the page has no rows.
  */
 export function renderSpottedTable(
   rows: StoryRow[],
@@ -866,13 +868,14 @@ export function renderSpottedTable(
   heading: string = SPOTTED.heading,
 ): string {
   if (!rows.length) return "";
+  const dated = rows.every((r) => r.published);
   const lines = rows.map(
     (r) =>
-      `| ${storyLink(r)} | ${SPOTTED.sources[r.source]} | ` +
+      `| ${dated ? `${r.published!.slice(0, 10)} | ` : ""}${storyLink(r)} | ${SPOTTED.sources[r.source]} | ` +
       `[${SPOTTED.counts(r.source, r.points, r.comments)}](${cell(r.discussionUrl)}) | ` +
       `${claimLabel(r)}${cell(summaryText(summaries, { n: r.n, description: r.description ?? "" }))} |`,
   );
-  return `## ${heading}\n\n${SPOTTED.tableHeader}\n${lines.join("\n")}`;
+  return `## ${heading}\n\n${dated ? SPOTTED.datedTableHeader : SPOTTED.tableHeader}\n${lines.join("\n")}`;
 }
 
 /**

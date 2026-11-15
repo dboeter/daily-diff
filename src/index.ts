@@ -553,7 +553,7 @@ async function main(): Promise<void> {
     (removed) => {
       const candidates = unmatched.filter((s) => !removed.has(s.id));
       const dropped = new Map<string, DroppedReason>();
-      const rows = selectSpotted(candidates, pageOf, dropped, { dateStr, probabilityOf });
+      const rows = selectSpotted(candidates, pageOf, dropped, { dateStr, now, probabilityOf });
       const talked = selectTalkedAbout(
         candidates,
         (s) => routing.topics.get(s.id),

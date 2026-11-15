@@ -6,7 +6,7 @@
  */
 
 import path from "node:path";
-import { daysBefore } from "../core/date.ts";
+import { DAY_MS, daysBefore } from "../core/date.ts";
 import { loadItemsFile, saveItemsFile, type DroppedReason, type ItemsFile } from "../core/jev.ts";
 import { numberRows, type Numbered } from "../reports/summarized-table.ts";
 import type { HnData } from "../sources/hn.ts";
@@ -26,6 +26,8 @@ export interface Story {
   comments: number;
   description?: string; // HN page description, Lobste.rs text or page description, Dev.to description
   published: string; // ISO
+  /** Rebuilt from the log (`carriedStories`): `published` is a stand-in, and the story is never recent in `selectSpotted`. */
+  carried?: true;
   /** Present only when Jev flagged it as a security event (`judgeSecurityStories`); confirmed: the claim is backed. */
   security?: { confirmed: boolean };
 }
@@ -35,7 +37,8 @@ export type StoryRow = Numbered<
   Pick<
     Story,
     "id" | "source" | "title" | "url" | "discussionUrl" | "points" | "comments" | "description" | "security"
-  >
+  > &
+    Partial<Pick<Story, "published">>
 >;
 
 /** The link's host, which often says what a title does not (arxiv.org, a lab's blog); "" for a bad URL. */
@@ -220,7 +223,8 @@ export function splitPool(
  * The stories Spotted's cap cut yesterday (`cut`) that no page showed and today's fetch did not
  * return, rebuilt from the log for one more chance in today's pool. On 2026-10-25 a Dev.to story
  * about OpenShell (agents 0.99) was cut by the cap and Dev.to's 2-day window dropped it the next day.
- * Its publish date is unknown: the log's first-seen date stands in.
+ * Its publish date is unknown: the log's first-seen date stands in, and `carried` marks it, since
+ * that stand-in can fall within the last 24 hours of a run early in the CST day.
  */
 export function carriedStories(log: SpottedLog, fetched: Story[], dateStr: string): Story[] {
   const yesterday = daysBefore(dateStr, 1);
@@ -241,6 +245,7 @@ export function carriedStories(log: SpottedLog, fetched: Story[], dateStr: strin
       comments: e.comments,
       ...describedBy(e.description),
       published: `${e.firstSeen}T00:00:00Z`,
+      carried: true as const,
     }));
 }
 
@@ -376,7 +381,8 @@ export const isContestEntry = (s: Pick<Story, "title" | "description">): boolean
 
 /**
  * Each page's rows: per source up to SPOTTED_PER_SOURCE, sources in SPOTTED_PER_SOURCE order,
- * ranked by points, topic probability breaking ties; numbered across pages in SPOTTED_PAGES order.
+ * ranked by points, topic probability breaking ties, with the stories published in the 24 hours
+ * before `now` (when given) first, a carried story never among them; numbered across pages in SPOTTED_PAGES order.
  * Left out before ranking (`threshold`): a topic probability under SPOTTED_MIN_TOPIC_PROBABILITY,
  * a story over SPOTTED_MAX_AGE_DAYS old (when `dateStr` is given) and a contest entry; while
  * ranking, a story under SPOTTED_MIN_POINTS or without a description once its page has
@@ -392,11 +398,16 @@ export function selectSpotted(
   stories: Story[],
   pageOf: (story: Story) => SpottedPage | null,
   dropped?: Map<string, DroppedReason>,
-  opts: { dateStr?: string; probabilityOf?: (story: Story) => number | undefined } = {},
+  opts: { dateStr?: string; now?: Date; probabilityOf?: (story: Story) => number | undefined } = {},
 ): SpottedRow[] {
   const sources = Object.keys(SPOTTED_PER_SOURCE) as StorySource[];
   const probability = (s: Story) => opts.probabilityOf?.(s);
   const oldest = opts.dateStr ? daysBefore(opts.dateStr, SPOTTED_MAX_AGE_DAYS) : "";
+  // A story inside the day's window beats an older one at any points: on 2026-11-08, 5 of 8 agents
+  // rows were older than 24 hours and cut stories from inside it. Older stories fill what is left.
+  const since = opts.now ? opts.now.getTime() - DAY_MS : undefined;
+  const isRecent = (s: Story): boolean =>
+    since !== undefined && !s.carried && Date.parse(s.published) >= since;
   const eligible = stories.filter((s) => {
     if (pageOf(s) === null) {
       dropped?.set(s.id, "routing");
@@ -417,7 +428,12 @@ export function selectSpotted(
       for (const source of sources) {
         const ranked = eligible
           .filter((s) => s.source === source && pageOf(s) === page)
-          .sort((a, b) => b.points - a.points || (probability(b) ?? 1) - (probability(a) ?? 1));
+          .sort(
+            (a, b) =>
+              Number(isRecent(b)) - Number(isRecent(a)) ||
+              b.points - a.points ||
+              (probability(b) ?? 1) - (probability(a) ?? 1),
+          );
         const claimed = claimRows(
           ranked,
           SPOTTED_PER_SOURCE[source],

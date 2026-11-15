@@ -51,10 +51,14 @@ for (const day of DAYS) {
   const candidates = (hasCandidates ? JSON.parse(fs.readFileSync(candidatesFile, "utf-8")) : []) as {
     kind: string;
     discussion?: string;
+    url?: string;
     published?: string;
   }[];
   const publishedOf = new Map(
     candidates.filter((c) => c.kind === "story" && c.discussion).map((c) => [c.discussion!, c.published]),
+  );
+  const publishedByUrl = new Map(
+    candidates.filter((c) => c.kind === "story" && c.url).map((c) => [c.url!, c.published]),
   );
   const generated = /Generated: (\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC/.exec(
     fs.readFileSync(`digests/${day}/ai-agents.md`, "utf-8"),
@@ -69,7 +73,8 @@ for (const day of DAYS) {
       missing.push(t.id);
       continue;
     }
-    const published = publishedOf.get(e.discussionUrl);
+    // 2026-11-07's candidates have no discussion link: the article link stands in.
+    const published = publishedOf.get(e.discussionUrl) ?? publishedByUrl.get(e.url);
     stories.push({
       id: t.id,
       source: e.source,
@@ -82,7 +87,8 @@ for (const day of DAYS) {
       published: published ?? `${e.firstSeen}T00:00:00Z`,
       page: t.page ?? null,
       p: t.topic?.probabilities?.[t.topic.choice],
-      carried: !published,
+      // candidates.json lists a carried story with its stand-in date, first seen at 00:00 UTC.
+      carried: !published || published.endsWith("T00:00:00Z") || published.endsWith("T00:00:00.000Z"),
     });
   }
   const pageOf = (s: Story) => (s as (typeof stories)[number]).page;
@@ -108,7 +114,10 @@ for (const day of DAYS) {
     const age = ((now.getTime() - Date.parse(s.published)) / 3_600_000).toFixed(0);
     return `${s.page} ${id} (${s.points} pts, ${s.carried ? "no publish time: first seen, " : ""}${age}h${s.description ? "" : ", no description"}) ${s.title}`;
   };
-  console.log(`\n## ${day} (run ${now.toISOString()}, ${stories.length} stories)`);
+  const recent = stories.filter((s) => !s.carried && now.getTime() - Date.parse(s.published) <= 86_400_000);
+  console.log(
+    `\n## ${day} (run ${now.toISOString()}, ${stories.length} stories, ${stories.filter((s) => s.carried).length} without a publish time, ${recent.length} from the last 24h)`,
+  );
   if (missing.length) console.log(`  not in the log: ${missing.join(", ")}`);
   if (!faithful) {
     console.log("  baseline does NOT reproduce the published rows: skipped");
