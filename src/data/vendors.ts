@@ -130,6 +130,8 @@ export async function fetchVendorFeeds(
 export interface VendorAction extends Deadline {
   /** The row summary of the day it was reported ("what to do"); set by buildDataReport. */
   summary?: string;
+  /** CST date of the published report that first named it to the Highlights call as urgent (`urgentActions`). */
+  urgentNamed?: string;
 }
 
 /**

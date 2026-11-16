@@ -807,14 +807,22 @@ export function renderVendorActions(actions: Record<string, VendorAction>, dateS
  */
 export const URGENT_ACTION_DAYS = 30;
 
+/** The last days before its end date in which an Action required row is named on every data report. */
+export const FINAL_ACTION_DAYS = 7;
+
 /**
- * The open Action required rows ending within URGENT_ACTION_DAYS of `dateStr`, nearest first, whichever
- * report opened them: named to the Highlights call as urgent (`buildDataProsePrompt`).
+ * The open Action required rows to name to the Highlights call as urgent (`buildDataProsePrompt`),
+ * nearest first, whichever report opened them: within URGENT_ACTION_DAYS of `dateStr` on the first
+ * report that names it (`urgentNamed` unset, or today for a same-day re-run), then only in its last
+ * FINAL_ACTION_DAYS. Named on every report for 30 days, one deadline led Highlights, Telegram and
+ * Teams daily (maintainer decision, 2026-11-16).
  */
 export function urgentActions(actions: Record<string, VendorAction>, dateStr: string): VendorAction[] {
   const last = daysBefore(dateStr, -URGENT_ACTION_DAYS);
+  const final = daysBefore(dateStr, -FINAL_ACTION_DAYS);
   return Object.values(actions)
     .filter((a) => a.date >= dateStr && a.date <= last)
+    .filter((a) => a.urgentNamed === undefined || a.urgentNamed === dateStr || a.date <= final)
     .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
 }
 

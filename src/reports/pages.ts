@@ -846,6 +846,10 @@ export async function buildDataReport(
     const summary = summaryText(summaries, i);
     actions[i.id] = { ...actions[i.id]!, summary: summary === "—" ? summaryText(new Map(), i) : summary };
   }
+  const urgent = urgentActions(actions, dateStr);
+  // Saved with the state once the report exists, so a later report names the row only in its last days.
+  for (const [id, a] of Object.entries(actions))
+    if (urgent.includes(a) && a.urgentNamed === undefined) actions[id] = { ...a, urgentNamed: dateStr };
   const actionTable = renderVendorActions(actions, dateStr);
   const repo = (key: DataSectionKey) => {
     const r = repos.find((s) => s.key === key);
@@ -883,7 +887,7 @@ export async function buildDataReport(
       minor.map((r) => r.name),
       titleOnly.map((r) => r.name),
       claims.map((r) => r.name),
-      urgentActions(actions, dateStr),
+      urgent,
     ),
     null,
     LLM_TOKENS_LISTING,

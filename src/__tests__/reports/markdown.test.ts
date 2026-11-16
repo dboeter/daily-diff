@@ -1331,4 +1331,17 @@ describe("urgentActions", () => {
   it("names none without actions", () => {
     expect(urgentActions({}, "2026-11-10")).toEqual([]);
   });
+
+  // 2026-11-16: named on every report for 30 days, one deadline led Highlights, Telegram and Teams daily.
+  it("names a row on the first report within 30 days, then only in its last 7 days", () => {
+    const names = (a: VendorAction, day: string) => urgentActions({ g: a }, day).map((r) => r.title);
+    expect(names(genie, "2026-10-31")).toEqual([genie.title]);
+    const named = { ...genie, urgentNamed: "2026-10-31" };
+    // A same-day re-run names it again.
+    expect(names(named, "2026-10-31")).toEqual([genie.title]);
+    expect(names(named, "2026-11-10")).toEqual([]);
+    expect(names(named, "2026-11-22")).toEqual([]);
+    for (const day of ["2026-11-23", "2026-11-27", "2026-11-30"])
+      expect(names(named, day)).toEqual([genie.title]);
+  });
 });

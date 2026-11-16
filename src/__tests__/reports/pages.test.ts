@@ -1308,6 +1308,34 @@ describe("buildDataReport", () => {
     expect(JSON.parse(fs.readFileSync(stateFile, "utf-8")).actions["dbx-old"].summary).toBe("Retiring soon.");
   });
 
+  it("records the day it first names an Action required row to the Highlights call", async () => {
+    generateBody.mockReset();
+    generateBody.mockImplementation(async (prompt: string) => reply(prompt));
+    const data = await vendorData();
+    const genie = {
+      date: "2026-11-30",
+      title: "Genie One MCP Beta end of life",
+      link: "https://x",
+      source: "S",
+    };
+    const vendor: VendorData = { ...data, nextState: { reported: {}, actions: { g: genie } } };
+    await buildDataReport(
+      sections(true),
+      vendor,
+      [],
+      NO_SPOTTED,
+      "00:00",
+      "2026-10-31",
+      stateFile,
+      verdictsFile,
+    );
+    const prompt = generateBody.mock.calls
+      .map(([p]) => p as string)
+      .find((p) => p.startsWith("You are the editor"))!;
+    expect(prompt).toContain(genie.title);
+    expect(JSON.parse(fs.readFileSync(stateFile, "utf-8")).actions.g.urgentNamed).toBe("2026-10-31");
+  });
+
   it("reads Highlights, Action required, the vendor and repo sections, Spotted, then EU data law", async () => {
     generateBody.mockReset();
     generateBody.mockImplementation(async (prompt: string) =>
