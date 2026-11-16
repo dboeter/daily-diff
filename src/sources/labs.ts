@@ -188,7 +188,12 @@ export function dedupeSitemapUrls(
 export function parseIndexLinks(html: string, pattern: RegExp, baseUrl: string): string[] {
   const urls = new Set<string>();
   for (const m of html.matchAll(pattern)) {
-    if (m[1]) urls.add(new URL(m[1], baseUrl).href);
+    if (!m[1]) continue;
+    // One form per post (the state is keyed by the exact URL): a link without its trailing
+    // slash would otherwise read as a new post.
+    const url = new URL(m[1], baseUrl);
+    if (!url.pathname.endsWith("/")) url.pathname += "/";
+    urls.add(url.href);
   }
   return [...urls];
 }
@@ -352,12 +357,16 @@ async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Prom
   const siteState = state[site];
   const today = siteState.newOn?.date === dateStr ? siteState.newOn : undefined;
   // A first crawl stays one on a same-day re-run, so a post published between the two runs is
-  // counted with it, not listed (once per site: both labs are past their first crawl).
+  // counted with it, not listed (once per site).
   const isFirstRun = today ? today.firstRun === true : Object.keys(siteState.seenUrls).length === 0;
   const newToday = new Set(today?.urls);
 
   console.log(`  [labs/${site}] Discovering URLs...`);
-  const allDiscovered = await discoverUrls(site);
+  // An index page gives no dates: a post found there is dated the day it was first seen, so it
+  // sorts with the day's dated posts instead of after them (and is not the first cut).
+  const allDiscovered = (await discoverUrls(site)).map((u) =>
+    cfg.indexUrl && !u.lastmod ? { ...u, lastmod: dateStr } : u,
+  );
   console.log(`  [labs/${site}] Discovered ${allDiscovered.length} URLs`);
 
   // Newest first

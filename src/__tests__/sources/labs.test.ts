@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { afterEach, describe, it, expect, vi } from "vitest";
 import {
+  parseIndexLinks,
   loadLabsState,
   fetchSiteContent,
   parseSitemapUrls,
@@ -303,6 +304,17 @@ describe("fetchSiteContent", () => {
 describe("Meta AI's blog index", () => {
   afterEach(() => vi.restoreAllMocks());
 
+  it("lists a post linked with and without its trailing slash once", () => {
+    const html = `<a href="/blog/muse-spark/">a</a><a href="https://ai.meta.com/blog/muse-spark">b</a>`;
+    expect(
+      parseIndexLinks(
+        html,
+        /href="((?:https:\/\/ai\.meta\.com)?\/blog\/[a-z0-9-]+\/?)"/gi,
+        "https://ai.meta.com/blog/",
+      ),
+    ).toEqual(["https://ai.meta.com/blog/muse-spark/"]);
+  });
+
   it("lists its post links, absolute and once each, without the index's own pages", async () => {
     const html = fs.readFileSync(
       path.join(import.meta.dirname, "../fixtures/meta-ai-blog-index.html"),
@@ -390,7 +402,7 @@ describe("fetchSiteContent: Google DeepMind and Meta AI", () => {
       {
         url: "https://ai.meta.com/blog/introducing-muse-spark-msl/",
         title: "Introducing Muse Spark Msl",
-        lastmod: "",
+        lastmod: "2026-11-15",
         content: "",
         site: "meta",
       },
