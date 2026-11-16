@@ -144,6 +144,12 @@ describe("isAiOrDataRelated", () => {
     expect(related("Opus codec gets a new release")).toBe(false);
     expect(related("A haiku a day")).toBe(false);
   });
+
+  it("leaves a sonnet or opus numbered without a dotted version alone: music, poetry", () => {
+    expect(related("Shakespeare's Sonnet 18")).toBe(false);
+    expect(related("Beethoven's Opus 131")).toBe(false);
+    expect(related("Magnum Opus 2")).toBe(false);
+  });
 });
 
 describe("metaDescription", () => {

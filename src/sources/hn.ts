@@ -75,7 +75,9 @@ const AI_KEYWORD_PATTERNS = [
   /copilot/i,
   // A model named with its version names no lab ("Opus 5.5 being nerfed" was missed, 2026-11-09).
   // The version is required: alone, "opus" is an audio codec and "haiku" a poem.
-  /\b(opus|sonnet|haiku|gpt|llama|qwen|deepseek|mistral|grok|glm|kimi)[ -]?v?\d/i,
+  // Claude's names need a dotted version: "Sonnet 18" and "Opus 131" are poetry and music.
+  /\b(opus|sonnet|haiku)[ -]\d+\.\d/i,
+  /\b(gpt|llama|qwen|deepseek|mistral|grok|glm|kimi)[ -]?v?\d/i,
 ];
 
 /**
