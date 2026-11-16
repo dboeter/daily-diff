@@ -493,15 +493,17 @@ describe("selectSpotted floors", () => {
 
   it("ranks a story from the last 24 hours above an older one within its source, then by points", () => {
     // 2026-11-08: 5 of 8 agents rows predated the 24h window and cut in-window stories.
-    const now = new Date("2026-11-08T05:50:00Z");
+    // The window starts at 12:00 CST the day before the run's CST date, whenever the run starts.
     const old = described("old", "hn", 400, { published: "2026-11-06T09:00:00Z" });
     const fresh = described("fresh", "hn", 20, { published: "2026-11-07T22:00:00Z" });
-    const edge = described("edge", "hn", 30, { published: "2026-11-07T05:50:00Z" });
+    const edge = described("edge", "hn", 30, { published: "2026-11-07T04:00:00Z" });
+    const before = described("before", "hn", 500, { published: "2026-11-07T03:59:00Z" });
     const lob = described("lob", "lobsters", 50, { published: "2026-11-01T09:00:00Z" });
-    const rows = selectSpotted([old, fresh, edge, lob], agents, undefined, { dateStr: "2026-11-08", now });
-    // edge is exactly 24h old: inside the window. Lobste.rs still follows HN (sources in order).
-    expect(rows.map((r) => r.id)).toEqual([edge.id, fresh.id, old.id, lob.id]);
-    // Without the run time, points alone rank.
+    const rows = selectSpotted([old, fresh, edge, before, lob], agents, undefined, { dateStr: "2026-11-08" });
+    // edge opens the window: inside it; before, a minute earlier, ranks with the older ones.
+    // Lobste.rs still follows HN (sources in order).
+    expect(rows.map((r) => r.id)).toEqual([edge.id, fresh.id, before.id, old.id, lob.id]);
+    // Without the run date, points alone rank.
     expect(selectSpotted([old, fresh, edge], agents).map((r) => r.id)).toEqual([old.id, edge.id, fresh.id]);
   });
 
@@ -514,7 +516,7 @@ describe("selectSpotted floors", () => {
     const [carried] = carriedStories(log, [], "2026-11-08");
     const fresh = described("fresh", "hn", 20, { published: "2026-11-07T15:00:00Z" });
     const rows = selectSpotted([{ ...carried!, description: "x" }, fresh], agents, undefined, {
-      now: new Date("2026-11-07T16:30:00Z"),
+      dateStr: "2026-11-08",
     });
     expect(rows.map((r) => r.id)).toEqual([fresh.id, "hn:c"]);
   });

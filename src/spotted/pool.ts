@@ -6,7 +6,7 @@
  */
 
 import path from "node:path";
-import { DAY_MS, daysBefore } from "../core/date.ts";
+import { daysBefore } from "../core/date.ts";
 import { loadItemsFile, saveItemsFile, type DroppedReason, type ItemsFile } from "../core/jev.ts";
 import { numberRows, type Numbered } from "../reports/summarized-table.ts";
 import type { HnData } from "../sources/hn.ts";
@@ -385,8 +385,8 @@ export const isContestEntry = (s: Pick<Story, "title" | "description">): boolean
 
 /**
  * Each page's rows: per source up to SPOTTED_PER_SOURCE, sources in SPOTTED_PER_SOURCE order,
- * ranked by points, topic probability breaking ties, with the stories published in the 24 hours
- * before `now` (when given) first, a carried story never among them; numbered across pages in SPOTTED_PAGES order.
+ * ranked by points, topic probability breaking ties, with the stories published since 12:00 CST
+ * the day before `dateStr` (when given) first, a carried story never among them; numbered across pages in SPOTTED_PAGES order.
  * Left out before ranking (`threshold`): a topic probability under SPOTTED_MIN_TOPIC_PROBABILITY,
  * a story over SPOTTED_MAX_AGE_DAYS old (when `dateStr` is given) and a contest entry; while
  * ranking, a story under SPOTTED_MIN_POINTS or without a description once its page has
@@ -402,14 +402,16 @@ export function selectSpotted(
   stories: Story[],
   pageOf: (story: Story) => SpottedPage | null,
   dropped?: Map<string, DroppedReason>,
-  opts: { dateStr?: string; now?: Date; probabilityOf?: (story: Story) => number | undefined } = {},
+  opts: { dateStr?: string; probabilityOf?: (story: Story) => number | undefined } = {},
 ): SpottedRow[] {
   const sources = Object.keys(SPOTTED_PER_SOURCE) as StorySource[];
   const probability = (s: Story) => opts.probabilityOf?.(s);
   const oldest = opts.dateStr ? daysBefore(opts.dateStr, SPOTTED_MAX_AGE_DAYS) : "";
   // A story inside the day's window beats an older one at any points: on 2026-11-08, 5 of 8 agents
   // rows were older than 24 hours and cut stories from inside it. Older stories fill what is left.
-  const since = opts.now ? opts.now.getTime() - DAY_MS : undefined;
+  // Anchored to the CST date, not the run's start, so a re-run hours later ranks the same rows;
+  // 12:00 CST (04:00 UTC) the day before is about 24 hours before the late-starting scheduled run.
+  const since = opts.dateStr ? Date.parse(`${daysBefore(opts.dateStr, 1)}T04:00:00Z`) : undefined;
   const isRecent = (s: Story): boolean =>
     since !== undefined && !s.carried && Date.parse(s.published) >= since;
   const eligible = stories.filter((s) => {
