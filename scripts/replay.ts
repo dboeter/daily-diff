@@ -114,8 +114,15 @@ function latestDay(root: string): string | undefined {
 function childEnv(file: string, rec: Recording, liveJev: boolean): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = { ...process.env, DIGEST_REPLAY: file };
   // No issue, no new recording, no capture into the worktree.
-  for (const k of ["DIGEST_REPO", "DIGEST_RECORD", "DIGEST_REPLAY_LIVE_JEV", "LLM_CAPTURE_DIR"])
+  for (const k of [
+    "DIGEST_REPO",
+    "DIGEST_RECORD",
+    "DIGEST_REPLAY_LIVE_JEV",
+    "LLM_CAPTURE_DIR",
+    "DIGEST_FORCE_WEEKLY",
+  ])
     delete env[k];
+  if (rec.forceWeekly) env["DIGEST_FORCE_WEEKLY"] = "1";
   const liveKey = env["TYPESAFE_API_KEY"];
   for (const k of SOURCE_KEYS) {
     if (rec.keys.includes(k)) env[k] = PLACEHOLDER_KEY;
@@ -148,6 +155,12 @@ function runPipeline(cwd: string, env: NodeJS.ProcessEnv, logFile: string): Prom
 
 async function publish(root: string, date: string, day: string): Promise<void> {
   const target = path.join(root, "digests", date);
+  // A replay cannot rebuild everything (the Commission mail is not recorded): never drop a published page.
+  const lost = fs.existsSync(target)
+    ? fs.readdirSync(target).filter((f) => f.endsWith(".md") && !fs.existsSync(path.join(day, f)))
+    : [];
+  if (lost.length)
+    throw new Error(`the replay lacks published page(s) ${lost.join(", ")}: nothing published`);
   fs.rmSync(target, { recursive: true, force: true });
   fs.cpSync(day, target, { recursive: true });
   console.log(`[replay] Replaced ${path.relative(root, target)}`);

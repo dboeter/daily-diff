@@ -10,6 +10,7 @@ function emptyRecording(): Recording {
     sha: "abc",
     date: "2026-11-21",
     keys: [],
+    forceWeekly: false,
     entries: {},
   };
 }
@@ -31,10 +32,10 @@ function stubNetwork(answers: Record<string, string[]>) {
 
 async function record(answers: Record<string, string[]>, run: (f: typeof fetch) => Promise<void>) {
   const recording = emptyRecording();
-  const pending = new Set<Promise<void>>();
+  const open = new Set<() => void>();
   const { fetchStub, calls } = stubNetwork(answers);
-  await run(recordingFetch(fetchStub, recording, opts, pending));
-  await Promise.all([...pending]);
+  await run(recordingFetch(fetchStub, recording, opts, open));
+  for (const store of [...open]) store();
   return { recording, calls };
 }
 
@@ -80,6 +81,51 @@ describe("recordingFetch", () => {
       await f("https://api.test/x?api_key=SECRET&q=1", { headers: { Authorization: "Bearer SECRET" } });
     });
     expect(JSON.stringify(recording)).not.toContain("SECRET");
+  });
+});
+
+describe("recordingFetch's tap", () => {
+  const enc = new TextEncoder();
+  /** A network whose every body comes in the three chunks "aaa", "bbb", "ccc". */
+  const chunked = (async () =>
+    new Response(
+      new ReadableStream({
+        start(c) {
+          for (const t of ["aaa", "bbb", "ccc"]) c.enqueue(enc.encode(t));
+          c.close();
+        },
+      }),
+      { status: 200 },
+    )) as typeof fetch;
+
+  function setup(inner: typeof fetch) {
+    const recording = emptyRecording();
+    const open = new Set<() => void>();
+    return { recording, open, f: recordingFetch(inner, recording, opts, open) };
+  }
+
+  it("records the head a caller read before cancelling, and passes the bytes on unchanged", async () => {
+    const { recording, f } = setup(chunked);
+    const reader = (await f("https://x.test/page")).body!.getReader();
+    const { value } = await reader.read();
+    expect(new TextDecoder().decode(value)).toBe("aaa");
+    await reader.cancel();
+    expect(Object.values(recording.entries)[0]![0]!.body).toBe("aaa");
+  });
+
+  it("records an unread body as empty at finish, in the order the responses came", async () => {
+    let n = 0;
+    const { recording, open, f } = setup(
+      (async () => new Response(`answer ${++n}`, { status: n === 1 ? 503 : 200 })) as typeof fetch,
+    );
+    const first = await f("https://x.test/a");
+    expect(await (await f("https://x.test/a")).text()).toBe("answer 2");
+    expect(first.status).toBe(503);
+    for (const store of [...open]) store();
+    expect(Object.values(recording.entries)[0]!.map((r) => [r.status, r.body])).toEqual([
+      [503, ""],
+      [200, "answer 2"],
+    ]);
   });
 });
 

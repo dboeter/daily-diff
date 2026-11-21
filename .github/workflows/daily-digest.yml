@@ -148,6 +148,30 @@ jobs:
           if-no-files-found: ignore
           overwrite: true
 
+      # A second net under src/core/recording.ts, which stores no request header: an artifact of a
+      # public repo cannot be taken back, so a recording holding any secret's value is deleted.
+      - name: Check the network recording for secrets
+        if: ${{ !cancelled() }}
+        env:
+          S1: ${{ secrets.GITHUB_TOKEN }}
+          S2: ${{ secrets.OPENROUTER_API_KEY }}
+          S3: ${{ secrets.ANTHROPIC_API_KEY }}
+          S4: ${{ secrets.ANTHROPIC_BASE_URL }}
+          S5: ${{ secrets.TYPESAFE_API_KEY }}
+          S6: ${{ secrets.PLURAL_API_KEY }}
+          S7: ${{ secrets.USA_GOV_API_KEY }}
+          S8: ${{ secrets.AGENTMAIL_API_KEY }}
+        run: |
+          f=digest-recording.json.gz
+          [ -f "$f" ] || exit 0
+          for v in "$S1" "$S2" "$S3" "$S4" "$S5" "$S6" "$S7" "$S8"; do
+            if [ -n "$v" ] && zcat "$f" | grep -qF -- "$v"; then
+              echo "::error::The network recording holds a secret's value: deleted, not uploaded"
+              rm "$f"
+              exit 0
+            fi
+          done
+
       # Named by the CST date, which the replay looks it up by. The repo is public, so anyone signed
       # in can download it: src/core/recording.ts keeps secrets and the maintainer's mail out of it.
       # 90 days is GitHub's maximum. Never blocks publishing.

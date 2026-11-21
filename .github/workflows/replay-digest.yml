@@ -104,6 +104,8 @@ jobs:
             .scratch/replay/${{ inputs.date }}/replay.log
           retention-days: 30
           if-no-files-found: ignore
+          # .scratch/ is a hidden folder, which upload-artifact skips by default
+          include-hidden-files: true
 
       # Only the day's folder and the manifest: the worktree's state files stay in the worktree.
       - name: Commit and push the replayed day

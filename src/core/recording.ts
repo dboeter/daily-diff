@@ -10,7 +10,7 @@
  * headers, redacts key-like query parameters, and leaves out what could carry private data: every
  * LLM call (prompts are in the `llm-prompts` artifact), every write, and the AgentMail inbox with
  * the links taken from its mail. Recording must never change the run: its errors are logged, and
- * the body is read from a clone without delaying the response.
+ * its tap passes every byte on as it comes.
  */
 
 import { createHash } from "node:crypto";
@@ -67,6 +67,8 @@ export interface Recording {
   date: string;
   /** The source keys the run had (names only), so a replay asks the same sources: `SOURCE_KEYS`. */
   keys: string[];
+  /** `DIGEST_FORCE_WEEKLY` was set: the replay sets it too, else a forced weekly day replays as a daily one. */
+  forceWeekly: boolean;
   /** Request key → responses in the order they came, as retries repeat a key. */
   entries: Record<string, RecordedResponse[]>;
 }
@@ -130,12 +132,18 @@ function describe(
   return { method, url, key, data, llm };
 }
 
-/** Wrap `inner` so every data response is added to `recording.entries`. `pending` holds the body reads. */
+/**
+ * Wrap `inner` so every data response is added to `recording.entries`, in the order the responses
+ * came. The body is tapped as the caller reads it, so the entry holds exactly the bytes the caller
+ * got: all of a page read to its end, the head of one `fetchHead` cancelled, what came before an
+ * abort, nothing of a body never read. No byte is fetched for the recording alone. `open` holds the
+ * finalizers of bodies still being read; `finish()` runs them.
+ */
 export function recordingFetch(
   inner: Fetch,
   recording: Recording,
   opts: RecordingOptions,
-  pending: Set<Promise<void>>,
+  open: Set<() => void>,
 ): Fetch {
   return async (input, init) => {
     let info: RequestInfo | undefined;
@@ -147,32 +155,68 @@ export function recordingFetch(
     const res = await inner(input, init);
     if (!info?.data) return res;
     try {
-      const { key } = info;
-      const read = res
-        .clone()
-        .text()
-        .then((body) => {
-          const headers: Record<string, string> = {};
-          for (const h of KEPT_HEADERS) {
-            const v = res.headers.get(h);
-            if (v !== null) headers[h] = v;
-          }
-          (recording.entries[key] ??= []).push({
-            status: res.status,
-            url: redactUrl(res.url || info.url),
-            headers,
-            body,
-          });
-        })
-        // A body the caller aborted (labs.ts' timeout) is not recorded: the replay then misses, a network error, as the run saw.
-        .catch(() => undefined)
-        .finally(() => pending.delete(read));
-      pending.add(read);
+      return tapped(res, info, recording, open);
     } catch (err) {
       console.error(`  [recording] ${info.key}: ${err}`);
+      return res;
     }
-    return res;
   };
+}
+
+function tapped(res: Response, info: RequestInfo, recording: Recording, open: Set<() => void>): Response {
+  const headers: Record<string, string> = {};
+  for (const h of KEPT_HEADERS) {
+    const v = res.headers.get(h);
+    if (v !== null) headers[h] = v;
+  }
+  // The slot is taken now, so a retried request's answers keep their order whichever body is read first.
+  const entry: RecordedResponse = {
+    status: res.status,
+    url: redactUrl(res.url || info.url),
+    headers,
+    body: "",
+  };
+  (recording.entries[info.key] ??= []).push(entry);
+  if (!res.body) return res;
+
+  const chunks: Uint8Array[] = [];
+  let done = false;
+  const store = () => {
+    if (done) return;
+    done = true;
+    open.delete(store);
+    entry.body = Buffer.concat(chunks).toString("utf8");
+  };
+  open.add(store);
+  const reader = res.body.getReader();
+  const body = new ReadableStream<Uint8Array>(
+    {
+      async pull(ctl) {
+        try {
+          const { done: end, value } = await reader.read();
+          if (end) {
+            store();
+            ctl.close();
+            return;
+          }
+          chunks.push(value);
+          ctl.enqueue(value);
+        } catch (err) {
+          store();
+          ctl.error(err);
+        }
+      },
+      cancel(reason) {
+        store();
+        return reader.cancel(reason);
+      },
+    },
+    // Pull only when the caller reads: a chunk read ahead would be recorded though the caller never saw it.
+    { highWaterMark: 0 },
+  );
+  const out = new Response(body, { status: res.status, statusText: res.statusText, headers: res.headers });
+  Object.defineProperty(out, "url", { value: res.url });
+  return out;
 }
 
 /** A body is not allowed on these statuses. */
@@ -213,6 +257,7 @@ export function readRecording(file: string): Recording {
   const rec = JSON.parse(gunzipSync(readFileSync(file)).toString("utf8")) as Recording;
   if (rec.version !== 1 || !rec.entries || !rec.startedAt) throw new Error(`${file} is no recording`);
   rec.keys ??= [];
+  rec.forceWeekly ??= false;
   return rec;
 }
 
@@ -262,10 +307,11 @@ export function installFetchLog(env: NodeJS.ProcessEnv = process.env): FetchLog 
     sha: env["GITHUB_SHA"] ?? "",
     date: "",
     keys: SOURCE_KEYS.filter((k) => !!env[k]),
+    forceWeekly: env["DIGEST_FORCE_WEEKLY"] === "1",
     entries: {},
   };
-  const pending = new Set<Promise<void>>();
-  globalThis.fetch = recordingFetch(globalThis.fetch, recording, opts, pending);
+  const open = new Set<() => void>();
+  globalThis.fetch = recordingFetch(globalThis.fetch, recording, opts, open);
   return {
     begin: (startedAt, date) => {
       recording.startedAt = startedAt;
@@ -273,7 +319,7 @@ export function installFetchLog(env: NodeJS.ProcessEnv = process.env): FetchLog 
     },
     finish: async () => {
       try {
-        await Promise.all([...pending]);
+        for (const store of [...open]) store();
         writeFileSync(recordFile, gzipSync(JSON.stringify(recording)));
         const n = Object.values(recording.entries).reduce((sum, l) => sum + l.length, 0);
         console.log(`  [recording] ${n} response(s) written to ${recordFile}`);
