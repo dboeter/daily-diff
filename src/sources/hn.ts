@@ -177,7 +177,9 @@ async function fetchHead(url: string): Promise<string | null> {
     size += value.length;
   }
   await reader.cancel();
-  return Buffer.concat(chunks).toString("utf8");
+  // Cut at the limit: the last chunk's size depends on the network, so without the cut a meta tag
+  // just past it was read on one run and not another (and always on a replay, served as one chunk).
+  return Buffer.concat(chunks).subarray(0, DESCRIPTION_MAX_BYTES).toString("utf8");
 }
 
 /** A page's meta description (also the agents and data reports' release announcements); "" on any failure. */

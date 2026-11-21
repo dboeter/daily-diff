@@ -4,7 +4,14 @@ import { type Recording, recordingFetch, redactUrl, replayingFetch } from "../..
 const opts = { llmPrefixes: ["https://openrouter.ai/api/v1/chat/", "https://gateway.example/anthropic"] };
 
 function emptyRecording(): Recording {
-  return { version: 1, startedAt: "2026-11-21T03:40:00.000Z", sha: "abc", date: "2026-11-21", entries: {} };
+  return {
+    version: 1,
+    startedAt: "2026-11-21T03:40:00.000Z",
+    sha: "abc",
+    date: "2026-11-21",
+    keys: [],
+    entries: {},
+  };
 }
 
 /** A stub network: answers each call with the next body for its URL, counting the calls. */

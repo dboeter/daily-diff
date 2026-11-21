@@ -23,7 +23,7 @@ import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { readRecording } from "../src/core/recording.ts";
+import { type Recording, readRecording, SOURCE_KEYS } from "../src/core/recording.ts";
 import { editGitHubIssue } from "../src/core/github.ts";
 import { LIVE_REPORT_IDS, REPORTS, reportIssueTitle } from "../src/core/strings.ts";
 
@@ -107,27 +107,26 @@ function latestDay(root: string): string | undefined {
     .at(-1);
 }
 
-function childEnv(recording: string, liveJev: boolean): NodeJS.ProcessEnv {
-  const env: NodeJS.ProcessEnv = { ...process.env, DIGEST_REPLAY: recording };
-  // No issue, no new recording, no capture into the worktree, and no mail: AgentMail is never recorded.
-  for (const k of [
-    "DIGEST_REPO",
-    "DIGEST_RECORD",
-    "DIGEST_REPLAY_LIVE_JEV",
-    "LLM_CAPTURE_DIR",
-    "AGENTMAIL_API_KEY",
-  ])
+/**
+ * The pipeline's environment: the recorded run's source keys, as placeholders (never sent: the
+ * recording answers), so the replay asks the sources that run asked and no other.
+ */
+function childEnv(file: string, rec: Recording, liveJev: boolean): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { ...process.env, DIGEST_REPLAY: file };
+  // No issue, no new recording, no capture into the worktree.
+  for (const k of ["DIGEST_REPO", "DIGEST_RECORD", "DIGEST_REPLAY_LIVE_JEV", "LLM_CAPTURE_DIR"])
     delete env[k];
+  const liveKey = env["TYPESAFE_API_KEY"];
+  for (const k of SOURCE_KEYS) {
+    if (rec.keys.includes(k)) env[k] = PLACEHOLDER_KEY;
+    else delete env[k];
+  }
   env["GITHUB_TOKEN"] ||= PLACEHOLDER_KEY;
   if (liveJev) {
-    if (!env["TYPESAFE_API_KEY"]) throw new Error("--live-jev needs TYPESAFE_API_KEY");
+    if (!liveKey) throw new Error("--live-jev needs TYPESAFE_API_KEY");
+    env["TYPESAFE_API_KEY"] = liveKey;
     env["DIGEST_REPLAY_LIVE_JEV"] = "1";
-  } else {
-    // A key so the code asks Jev, which the recording then answers; the real key is not needed.
-    env["TYPESAFE_API_KEY"] = PLACEHOLDER_KEY;
   }
-  env["PLURAL_API_KEY"] ||= PLACEHOLDER_KEY;
-  env["USA_GOV_API_KEY"] ||= PLACEHOLDER_KEY;
   return env;
 }
 
@@ -187,6 +186,7 @@ async function main(): Promise<void> {
   const rec = readRecording(file);
   if (rec.date !== args.date) throw new Error(`${file} records ${rec.date}, not ${args.date}`);
   if (!rec.sha) throw new Error(`${file} names no commit: its starting state is unknown`);
+  console.log(`[replay] Source keys of the recorded run: ${rec.keys.join(", ") || "none"}`);
 
   const wt = fs.mkdtempSync(path.join(os.tmpdir(), `replay-${args.date}-`));
   git(root, "worktree", "add", "--detach", "--quiet", wt, "HEAD");
@@ -205,7 +205,7 @@ async function main(): Promise<void> {
     console.log(
       `[replay] ${args.date}: code ${git(root, "rev-parse", "--short", "HEAD")}, state of ${rec.sha.slice(0, 7)}`,
     );
-    code = await runPipeline(wt, childEnv(file, args.liveJev), path.join(out, "replay.log"));
+    code = await runPipeline(wt, childEnv(file, rec, args.liveJev), path.join(out, "replay.log"));
 
     const day = path.join(out, "day");
     fs.rmSync(day, { recursive: true, force: true });

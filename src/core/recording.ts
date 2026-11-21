@@ -27,6 +27,9 @@ const RECORDED_POST_HOSTS = ["api.typesafe.ai", "publications.europa.eu"];
 
 const JEV_HOST = "api.typesafe.ai";
 
+/** The optional source keys: a source without its key is never asked, so a replay sets the same ones. */
+export const SOURCE_KEYS = ["TYPESAFE_API_KEY", "PLURAL_API_KEY", "USA_GOV_API_KEY", "AGENTMAIL_API_KEY"];
+
 /**
  * Never recorded, never served: the LLM endpoints (OpenRouter's catalog is data, its chat path is
  * not) and AgentMail, whose mail is the maintainer's inbox. The Commission's redirect links come
@@ -62,6 +65,8 @@ export interface Recording {
   /** The commit the run checked out: its `digests/` is the state the run started from. */
   sha: string;
   date: string;
+  /** The source keys the run had (names only), so a replay asks the same sources: `SOURCE_KEYS`. */
+  keys: string[];
   /** Request key → responses in the order they came, as retries repeat a key. */
   entries: Record<string, RecordedResponse[]>;
 }
@@ -207,6 +212,7 @@ export function replayingFetch(
 export function readRecording(file: string): Recording {
   const rec = JSON.parse(gunzipSync(readFileSync(file)).toString("utf8")) as Recording;
   if (rec.version !== 1 || !rec.entries || !rec.startedAt) throw new Error(`${file} is no recording`);
+  rec.keys ??= [];
   return rec;
 }
 
@@ -255,6 +261,7 @@ export function installFetchLog(env: NodeJS.ProcessEnv = process.env): FetchLog 
     startedAt: "",
     sha: env["GITHUB_SHA"] ?? "",
     date: "",
+    keys: SOURCE_KEYS.filter((k) => !!env[k]),
     entries: {},
   };
   const pending = new Set<Promise<void>>();
