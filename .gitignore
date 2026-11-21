@@ -17,3 +17,4 @@ digest-recording.json.gz
 .scratch/weekly-diff/*/github-cache.json
 .scratch/weekly-diff/*/prompt-*.txt
 .scratch/weekly-diff/*/log-*.txt
+.scratch/replay/*/
