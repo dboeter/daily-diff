@@ -1,6 +1,8 @@
 # Replay a digest day
 
-Status: in progress (recorder, script and workflow built 2026-11-21; first CI recording pending)
+Status: ready-for-human
+
+Built 2026-11-21 (branch `feat/replay-recorder`): recorder, clock, script and both workflows. Left: the first CI recording (size, the keyed sources, Jev), and a dispatch of the replay workflow.
 
 ## Goal
 
