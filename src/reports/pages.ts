@@ -5,6 +5,7 @@
  * in, so each report's bar can link the others.
  */
 
+import { nowMs } from "../core/clock.ts";
 import {
   DATA_REPORT,
   MSG,
@@ -600,7 +601,7 @@ export async function buildModelsPage(
   utcStr: string,
   dateStr: string,
   stateFile = MODELS_STATE_FILE,
-  now = Date.now(),
+  now = nowMs(),
 ): Promise<SavedReport | null> {
   saveLabsState(labsState);
   console.log("  [models] Labs state saved.");

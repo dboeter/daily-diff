@@ -3,6 +3,7 @@
  * each with the submitter's text or its page's meta description.
  */
 
+import { nowMs } from "../core/clock.ts";
 import { plainText } from "../core/rss.ts";
 import { DESCRIPTION_MAX_CHARS, pageDescription } from "./hn.ts";
 
@@ -117,7 +118,7 @@ export async function fetchLobstersData(): Promise<LobstersData> {
       }),
     );
 
-    const since = Date.now() - LOBSTERS_DAYS * 24 * 60 * 60 * 1000;
+    const since = nowMs() - LOBSTERS_DAYS * 24 * 60 * 60 * 1000;
     const stories = await Promise.all(
       [...seen.values()]
         .filter((s) => new Date(s.publishedAt).getTime() > since)

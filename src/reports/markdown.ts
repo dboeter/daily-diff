@@ -3,6 +3,7 @@
  * tables, and the cleanup of what models write (titles, code links, headings).
  */
 
+import { nowMs } from "../core/clock.ts";
 import {
   formatProject,
   hasActivity,
@@ -623,7 +624,7 @@ const STEALTH_EXPIRING_DAYS = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** A stealth model listed within STEALTH_NEW_DAYS: 🆕 in the table, and it publishes the models page. */
-export function isNewStealthModel(m: OpenRouterStealthModel, now = Date.now()): boolean {
+export function isNewStealthModel(m: OpenRouterStealthModel, now = nowMs()): boolean {
   const today = Date.parse(new Date(now).toISOString().slice(0, 10));
   return today - Date.parse(m.created) < STEALTH_NEW_DAYS * DAY_MS;
 }
@@ -633,7 +634,7 @@ export function isNewStealthModel(m: OpenRouterStealthModel, now = Date.now()): 
  * LLM, so it can't be dropped or invented. "Catalog unavailable" is news too;
  * the models page names a catalog without stealth models in its "Nothing new" line.
  */
-export function buildStealthSection(models: OpenRouterStealthModel[] | null, now = Date.now()): string {
+export function buildStealthSection(models: OpenRouterStealthModel[] | null, now = nowMs()): string {
   const S = STEALTH_SECTION;
   let body: string;
   if (models === null) body = S.unavailable;

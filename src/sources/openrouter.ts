@@ -14,6 +14,7 @@
  * page (`fetchModelCatalogDaily`).
  */
 
+import { nowMs } from "../core/clock.ts";
 import { newItems, type ReportedState } from "../core/report-state.ts";
 
 // ---------------------------------------------------------------------------
@@ -267,7 +268,7 @@ export function parseOpenRouterApps(html: string): OpenRouterApp[] {
  * agent-category apps in the week top 100, and recently created apps of any
  * category. Sorted trending-first, then by best rank.
  */
-export function selectAgentApps(apps: OpenRouterApp[], now = Date.now()): OpenRouterApp[] {
+export function selectAgentApps(apps: OpenRouterApp[], now = nowMs()): OpenRouterApp[] {
   const newCutoff = now - NEW_APP_DAYS * 24 * 60 * 60 * 1000;
   const bestRank = (a: OpenRouterApp) => Math.min(a.dayRank ?? Infinity, a.weekRank ?? Infinity);
 
@@ -385,7 +386,7 @@ function variantLabel(variant: OpenRouterListedModel, base: OpenRouterListedMode
 }
 
 /** Catalog entries created in the last `days`, newest first, each with the model it is a variant of. */
-export function selectNewModels(data: ApiModel[], days: number, now = Date.now()): OpenRouterListedModel[] {
+export function selectNewModels(data: ApiModel[], days: number, now = nowMs()): OpenRouterListedModel[] {
   const cutoff = now / 1000 - days * 24 * 60 * 60;
   const ids = new Set(data.map((m) => m.id));
   return data
@@ -497,7 +498,7 @@ export interface ModelCatalog {
  * The catalog, fetched once a day: its stealth models and its newly listed models.
  * Returns null when the catalog could not be fetched — distinct from "none listed".
  */
-export async function fetchModelCatalogDaily(now = Date.now()): Promise<ModelCatalog | null> {
+export async function fetchModelCatalogDaily(now = nowMs()): Promise<ModelCatalog | null> {
   try {
     const catalog = await fetchModelCatalog();
     const stealth = selectStealthModels(catalog);

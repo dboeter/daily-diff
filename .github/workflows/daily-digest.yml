@@ -88,6 +88,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # The CST day the run builds, read before it starts, as main() pins its clock at start.
+      - name: CST date
+        id: date
+        run: echo "date=$(TZ=Asia/Shanghai date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
       - name: Run daily digest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -126,6 +131,9 @@ jobs:
           # Every LLM prompt and answer, uploaded below, for replaying the day on another model
           # (scripts/model-compare.ts).
           LLM_CAPTURE_DIR: llm-capture
+          # Every data response (no LLM call, no AgentMail mail, no request header), uploaded below,
+          # for rebuilding this day with later code (.scratch/replay/spec.md).
+          DIGEST_RECORD: digest-recording.json.gz
         run: pnpm start
 
       # Never blocks publishing: a failed upload only loses that day's comparison data.
@@ -139,6 +147,20 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
           overwrite: true
+
+      # Named by the CST date, which the replay looks it up by. The repo is public, so anyone signed
+      # in can download it: src/core/recording.ts keeps secrets and the maintainer's mail out of it.
+      # 90 days is GitHub's maximum. Never blocks publishing.
+      - name: Upload network recording
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: digest-recording-${{ steps.date.outputs.date }}-${{ github.run_id }}
+          path: digest-recording.json.gz
+          retention-days: 90
+          if-no-files-found: ignore
+          compression-level: 0
 
       # One push per run. The pull comes before `pnpm manifest`, so the rebase
       # only replays digests/ (which only this workflow writes) and the manifest

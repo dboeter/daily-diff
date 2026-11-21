@@ -8,6 +8,7 @@
  * otherwise).
  */
 
+import { nowMs } from "../core/clock.ts";
 import fs from "node:fs";
 import path from "node:path";
 import { sleep } from "../core/date.ts";
@@ -482,7 +483,7 @@ export async function fetchArxivData(dateStr: string, state = loadArxivState()):
 }
 
 async function fetchArxiv(dateStr: string, state: ArxivState | null): Promise<ArxivData> {
-  const cutoff = submissionCutoff(state, dateStr, new Date());
+  const cutoff = submissionCutoff(state, dateStr, new Date(nowMs()));
   const seen = new Map<string, ArxivPaper>();
   let requests = 0;
   // Papers parsed per category over its pages; null when its first page failed.
