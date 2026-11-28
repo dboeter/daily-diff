@@ -8,10 +8,13 @@ import {
   LIVE_REPORT_IDS,
   OVERVIEW,
   PROSE_COLUMNS,
+  REPORT_ABOUT,
   REPORT_LABELS,
   REPORTS,
   SECTIONS,
   WEEKLY_REPORT_IDS,
+  isReportId,
+  type ReportId,
 } from "../core/strings.ts";
 
 const DIGESTS_DIR = "digests";
@@ -25,6 +28,10 @@ const FEED_PATH = "feed.xml";
 // One feed per live report next to feed.xml, so a reader can follow one page.
 const FEEDS_DIR = "feeds";
 const SITE_URL = "https://dboeter.github.io/daily-diff";
+const MCP_URL = "https://daily-diff-mcp.dboeter.workers.dev";
+// An agent's map of the site (llmstxt.org). It sits under /daily-diff/, not at the domain root,
+// so a crawler that looks only at the root does not find it.
+const LLMS_TXT_PATH = "llms.txt";
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 // Live reports in REPORTS (reading) order, then the archive: the web UI's tabs list them this way.
 const REPORT_FILES = Object.keys(REPORT_LABELS);
@@ -43,6 +50,8 @@ interface Manifest {
   weekly: string[];
   /** Report id → its own feed's path, for the web UI's per-page feed link. */
   feeds: Record<string, string>;
+  /** Live report id → its newest day: scripts/build-site.sh serves that page at `latest/<id>.md`. */
+  latest: Partial<Record<ReportId, string>>;
   /** Live report id → its square's color in the web UI; a retired report has none. */
   colors: Record<string, string>;
   /** The tab label of a day's overview (the report bar's first link). */
@@ -63,6 +72,54 @@ interface Manifest {
 interface ReportContent {
   summary: string;
   fullHtml: string;
+}
+
+/** Each live report's newest day; a report no day has is left out. */
+export function latestDates(entries: DateEntry[]): Partial<Record<ReportId, string>> {
+  const latest: Partial<Record<ReportId, string>> = {};
+  for (const { date, reports } of entries) {
+    for (const id of reports) {
+      if (isReportId(id) && date > (latest[id] ?? "")) latest[id] = date;
+    }
+  }
+  return latest;
+}
+
+/** `llms.txt`: what the site is and where its Markdown, data, feeds and MCP server are. No dates, so it changes only with the reports. */
+export function buildLlmsTxt(): string {
+  const cadence = (id: ReportId) => (WEEKLY_REPORT_IDS.includes(id) ? "Mondays" : "daily");
+  const pages = LIVE_REPORT_IDS.map(
+    (id) => `- [${REPORT_LABELS[id]}](${SITE_URL}/latest/${id}.md): ${REPORT_ABOUT[id]} (${cadence(id)})`,
+  );
+  const feeds = LIVE_REPORT_IDS.map(
+    (id) => `- [${REPORT_LABELS[id]} feed](${SITE_URL}/${FEEDS_DIR}/${id}.xml)`,
+  );
+  return `# Daily Diff
+
+> A digest of AI coding agents, AI models and labs, AI policy (EU, the Netherlands, the US) and the data engineering stack, as plain Markdown. The daily pages appear by about 05:00 Amsterdam time, the weekly ones on Mondays.
+
+Every page is a Markdown file. A day's pages are at \`${SITE_URL}/digests/YYYY-MM-DD/<id>.md\`, with the day in China Standard Time. Some pages skip a day with nothing new; manifest.json lists the pages each day has. Code renders the tables, dates, statuses and counts; a model writes the prose.
+
+## Latest pages
+
+Each link serves the newest edition of that page.
+
+${pages.join("\n")}
+
+## Data
+
+- [manifest.json](${SITE_URL}/${MANIFEST_PATH}): every day and the pages it has, each page's label, feed and newest day
+- \`${SITE_URL}/digests/YYYY-MM-DD/highlights.json\`: each page's first two Highlights that day
+- \`${SITE_URL}/digests/YYYY-MM-DD/talked-about.json\`: the day's most discussed stories that no page showed
+- \`${SITE_URL}/digests/YYYY-MM-DD/coming-up.json\`: dated items of the next 30 days (deadlines, end dates)
+
+## Feeds and tools
+
+- [Every page](${SITE_URL}/${FEED_PATH}): RSS, the newest 30 items
+${feeds.join("\n")}
+- [MCP server](${MCP_URL}): reads the same pages; add it as an HTTP MCP server
+- [Source and docs](https://github.com/dboeter/daily-diff)
+`;
 }
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -199,6 +256,7 @@ async function main(): Promise<void> {
     labels: REPORT_LABELS,
     weekly: WEEKLY_REPORT_IDS,
     feeds: Object.fromEntries(LIVE_REPORT_IDS.map((id) => [id, `${FEEDS_DIR}/${id}.xml`])),
+    latest: latestDates(entries),
     colors: Object.fromEntries(LIVE_REPORT_IDS.map((id) => [id, REPORTS[id].color])),
     overview: OVERVIEW.name,
     comingUp: COMING_UP.heading,
@@ -211,6 +269,7 @@ async function main(): Promise<void> {
 
   fs.writeFileSync(MANIFEST_FILE, JSON.stringify(manifest, null, 2) + "\n");
   console.log(`manifest.json updated: ${entries.length} dates`);
+  fs.writeFileSync(path.join(SITE_DIR, LLMS_TXT_PATH), buildLlmsTxt());
 
   // ── RSS Feed ──────────────────────────────────────────────────────────────────
 

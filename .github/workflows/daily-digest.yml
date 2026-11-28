@@ -158,7 +158,7 @@ jobs:
           fi
           git pull --rebase
           pnpm manifest
-          git add site/manifest.json site/feed.xml site/feeds/
+          git add site/manifest.json site/feed.xml site/feeds/ site/llms.txt
           if ! git diff --cached --quiet; then
             git commit -m "chore: update manifest.json"
           fi

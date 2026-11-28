@@ -11,4 +11,10 @@ rm -rf "$out"
 mkdir -p "$out"
 cp -R site/. "$out/"
 cp -R digests "$out/digests"
+# latest/<id>.md: each live report's newest page (manifest.json `latest`, written by
+# `pnpm manifest`), at a URL that does not change. Copied here, not committed, so the
+# repo does not hold a second copy of every page.
+mkdir -p "$out/latest"
+jq -r '.latest // {} | to_entries[] | "\(.key) \(.value)"' site/manifest.json |
+  while read -r id date; do cp "digests/$date/$id.md" "$out/latest/$id.md"; done
 echo "Site assembled in $out: $(find "$out" -type f | wc -l) files"

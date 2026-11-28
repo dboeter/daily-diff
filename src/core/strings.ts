@@ -59,6 +59,17 @@ export const LIVE_REPORT_IDS = Object.keys(REPORTS) as ReportId[];
  */
 export const WEEKLY_REPORT_IDS: ReportId[] = ["ai-weekly", "ai-trends"];
 
+/** Each live report in one line, for `llms.txt` (`pnpm manifest`); README's page table says the same. */
+export const REPORT_ABOUT: Record<ReportId, string> = {
+  "ai-agents": "Releases, hot issues and news of the coding agents and agent tooling it tracks",
+  "ai-models": "New posts from Anthropic and OpenAI, newly listed models and stealth models",
+  "ai-policy":
+    "New AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates",
+  "ai-data": "Vendor changes that need action, release notes and the open-source data stack",
+  "ai-weekly": "One article on what changed in the week and what it means",
+  "ai-trends": "What is rising: tools, models, papers and the week's most discussed stories",
+};
+
 /** A report file's H1. */
 export const reportHeading = (id: ReportId, dateStr: string) => `# ${REPORTS[id].name} ${dateStr}`;
 
