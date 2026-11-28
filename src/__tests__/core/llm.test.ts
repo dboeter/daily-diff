@@ -401,6 +401,41 @@ describe("callLlm", () => {
     expect(trace.cost_usd).toBe(4);
   });
 
+  it("gives no cost where part of it is unknown: a call with an unpriced attempt, a model with an unpriced call", async () => {
+    mockCall
+      .mockImplementationOnce((_p, maxTokens, onUsage) => {
+        onUsage?.({ model: "m", input: 10, output: 5 });
+        return Promise.reject(new TruncatedResponseError("mock", maxTokens));
+      })
+      .mockImplementationOnce((_p, _m, onUsage) => {
+        onUsage?.({ model: "m", input: 10, output: 5, cost: 0.5 });
+        return Promise.resolve("a");
+      })
+      .mockImplementationOnce((_p, _m, onUsage) => {
+        onUsage?.({ model: "m", input: 20, output: 5, cost: 0.25 });
+        return Promise.resolve("b");
+      })
+      .mockImplementationOnce((_p, _m, onUsage) => {
+        onUsage?.({ model: "priced", input: 1, output: 1, cost: 1 });
+        return Promise.resolve("c");
+      });
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    await callLlm("p", 100, "one");
+    await callLlm("p", 100, "two");
+    await callLlm("p", 100, "three");
+    logged.mockRestore();
+
+    const trace = JSON.parse(llmTraceFile());
+    expect(trace.calls[0]).not.toHaveProperty("cost_usd");
+    expect(trace.calls[1]).toMatchObject({ cost_usd: 0.25 });
+    expect(trace.usage).toEqual({
+      m: { calls: 2, input_tokens: 40, output_tokens: 15 },
+      priced: { calls: 1, input_tokens: 1, output_tokens: 1, cost_usd: 1 },
+    });
+    expect(trace.cost_usd).toBe(1);
+  });
+
   it("keeps a call without reported usage as it was traced before", async () => {
     mockCall.mockResolvedValueOnce("ok");
     await callLlm("p", 100, "plain");

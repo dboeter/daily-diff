@@ -128,23 +128,30 @@ interface ModelUsage {
   cost_usd?: number;
 }
 
-/** Per model, the calls that reported usage, whatever their outcome: a failed call is billed too. */
-export function llmUsageByModel(): Record<string, ModelUsage> {
+/**
+ * Per model, the calls that reported usage, whatever their outcome: a failed call is billed too.
+ * A model's cost only when every one of its calls has one, as for a call's attempts.
+ */
+function llmUsageByModel(): Record<string, ModelUsage> {
   const byModel: Record<string, ModelUsage> = {};
+  const unpriced = new Set<string>();
   for (const c of llmCalls) {
     if (c.input_tokens === undefined) continue;
-    const m = (byModel[c.model ?? "unknown"] ??= { calls: 0, input_tokens: 0, output_tokens: 0 });
+    const name = c.model ?? "unnamed model";
+    const m = (byModel[name] ??= { calls: 0, input_tokens: 0, output_tokens: 0 });
     m.calls++;
     m.input_tokens += c.input_tokens;
     m.output_tokens += c.output_tokens ?? 0;
     if (c.reasoning_tokens !== undefined) m.reasoning_tokens = (m.reasoning_tokens ?? 0) + c.reasoning_tokens;
-    if (c.cost_usd !== undefined) m.cost_usd = roundCost((m.cost_usd ?? 0) + c.cost_usd);
+    if (c.cost_usd === undefined) unpriced.add(name);
+    else m.cost_usd = roundCost((m.cost_usd ?? 0) + c.cost_usd);
   }
+  for (const name of unpriced) delete byModel[name]?.cost_usd;
   return byModel;
 }
 
-/** The run's known cost: the calls whose provider gave or priced one. */
-export function llmCostUsd(): number {
+/** The run's known cost: the models whose every call the provider gave or priced a cost for. */
+function llmCostUsd(): number {
   return roundCost(Object.values(llmUsageByModel()).reduce((sum, m) => sum + (m.cost_usd ?? 0), 0));
 }
 
@@ -262,9 +269,9 @@ export function assertLlmHealthy(stage: string): void {
 }
 
 /**
- * Log the final tally, and surface it on the Actions run page when calls were
- * lost. A run below the abort ratio still publishes, but a report that quietly
- * came back thin should not need a log dive to notice.
+ * Log the run's usage and final tally, and surface the tally on the Actions run
+ * page when calls were lost. A run below the abort ratio still publishes, but a
+ * report that quietly came back thin should not need a log dive to notice.
  */
 export function reportLlmHealth(): void {
   reportLlmUsage();
@@ -277,8 +284,11 @@ export function reportLlmHealth(): void {
   appendStepSummary(`⚠️ **Degraded LLM output** — ${line}`);
 }
 
-/** The run's usage per model in the log; on the run page only when it cost something (the writer's calls). */
-function reportLlmUsage(): void {
+/**
+ * The run's usage per model in the log; on the run page only when it cost something (the writer's
+ * calls). `main()`'s crash handler calls it too: a run the health gate aborts was billed as well.
+ */
+export function reportLlmUsage(): void {
   const models = Object.entries(llmUsageByModel());
   if (!models.length) return;
   const perModel = models.map(

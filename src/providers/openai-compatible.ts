@@ -11,17 +11,16 @@ import { EmptyResponseError, type LlmProvider, type LlmUsage, TruncatedResponseE
  * OpenRouter adds `cost` to every answer's usage, in its credits, whose "base currency is US
  * dollars" (openrouter.ai/docs/faq). The other providers send no cost.
  */
-type UsageWithCost = OpenAI.CompletionUsage & { cost?: number };
-
-function usageOf(model: string, usage: UsageWithCost | undefined): LlmUsage | undefined {
+function usageOf(model: string, usage: OpenAI.CompletionUsage | undefined): LlmUsage | undefined {
   if (!usage) return undefined;
+  const cost = "cost" in usage ? usage.cost : undefined;
   const reasoning = usage.completion_tokens_details?.reasoning_tokens;
   return {
     model,
     input: usage.prompt_tokens,
     output: usage.completion_tokens,
     ...(reasoning !== undefined ? { reasoning } : {}),
-    ...(typeof usage.cost === "number" ? { cost: usage.cost } : {}),
+    ...(typeof cost === "number" ? { cost } : {}),
   };
 }
 
@@ -72,7 +71,7 @@ export abstract class OpenAICompatibleProvider implements LlmProvider {
       const body = JSON.stringify((response as { error?: unknown }).error ?? response);
       throw new Error(`${this.name} returned no choices: ${body.slice(0, 500)}`);
     }
-    const usage = usageOf(response.model ?? this.model, response.usage as UsageWithCost | undefined);
+    const usage = usageOf(response.model ?? this.model, response.usage);
     if (usage) onUsage?.(usage);
     const choice = response.choices[0];
     // Before the empty check: a reasoning model that spends the whole budget

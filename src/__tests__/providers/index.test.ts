@@ -560,6 +560,21 @@ describe("OpenRouterProvider", () => {
     expect(onUsage).toHaveBeenCalledWith({ model: "a/primary:free", input: 50, output: 100, reasoning: 100 });
   });
 
+  it("reports the tokens of an empty answer before it throws", async () => {
+    const mockCreate = await getOpenAIMockCreate();
+    mockCreate.mockResolvedValueOnce({
+      model: "a/primary:free",
+      choices: [{ message: { content: "" }, finish_reason: "stop" }],
+      usage: { prompt_tokens: 50, completion_tokens: 0, cost: 0 },
+    });
+    const onUsage = vi.fn();
+
+    await expect(new OpenRouterProvider({ apiKey: "k" }).call("prompt", 100, onUsage)).rejects.toThrow(
+      "Unexpected empty response",
+    );
+    expect(onUsage).toHaveBeenCalledWith({ model: "a/primary:free", input: 50, output: 0, cost: 0 });
+  });
+
   it("reports nothing when the answer has no usage", async () => {
     const mockCreate = await getOpenAIMockCreate();
     mockCreate.mockResolvedValueOnce({ choices: [{ message: { content: "ok" } }] });
