@@ -4,7 +4,7 @@
  */
 
 import { plainText } from "../core/rss.ts";
-import { DESCRIPTION_MAX_CHARS, pageDescription } from "./hn.ts";
+import { DESCRIPTION_MAX_CHARS, storyDescription } from "./hn.ts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -78,10 +78,10 @@ export function toLobstersStory(s: LobstersApiStory): LobstersStory {
   };
 }
 
-/** A link story without the submitter's text gets its page's description, as an HN story does. */
+/** A link story without the submitter's text gets its page's description or article opening, as an HN story does. */
 async function withDescription(story: LobstersStory): Promise<LobstersStory> {
   if (story.description || story.url === story.commentsUrl) return story;
-  const description = await pageDescription(story.url);
+  const description = await storyDescription(story.url);
   return description ? { ...story, description } : story;
 }
 

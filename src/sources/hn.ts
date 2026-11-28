@@ -17,7 +17,7 @@ export interface HnStory {
   points: number;
   comments: number;
   createdAt: string;
-  /** The linked page's og:description or meta description, or a text post's own text; absent when neither. */
+  /** The linked page's og:description or meta description, else its article's opening, or a text post's own text; absent when none. */
   description?: string;
 }
 
@@ -185,6 +185,34 @@ async function fetchHead(url: string): Promise<string | null> {
   return Buffer.concat(chunks).toString("utf8");
 }
 
+/**
+ * An opening is cut at 800 characters, not 300: on 2026-11-26 "Multiagent coding is the future"
+ * (kalzumeus.com, no meta description) opened with 300 characters of the author's career, and the
+ * summary written from them described that. The first 800 reach the subject, and its summary was
+ * right (one story, tested 2026-11-28).
+ */
+export const OPENING_MAX_CHARS = 800;
+/** Under this a paragraph is a byline, caption or button label, not the article's text. */
+const OPENING_MIN_PARAGRAPH = 80;
+const NOT_ARTICLE =
+  /<(script|style|noscript|svg|nav|header|footer|aside|form|figure|template)\b[\s\S]*?<\/\1>/gi;
+
+/**
+ * The first paragraphs of a page's article (`<article>`, else `<main>`, else `<body>`), as plain
+ * text cut at `maxChars`; "" when it has none, as a page that renders in the browser does.
+ */
+export function articleOpening(html: string, maxChars = OPENING_MAX_CHARS): string {
+  const scope =
+    html.match(/<article\b[\s\S]*?(?:<\/article>|$)/i)?.[0] ??
+    html.match(/<main\b[\s\S]*?(?:<\/main>|$)/i)?.[0] ??
+    html.match(/<body\b[\s\S]*$/i)?.[0] ??
+    "";
+  const paragraphs = [...scope.replace(NOT_ARTICLE, " ").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map(([, p]) => plainText(p!, Infinity))
+    .filter((p) => p.length >= OPENING_MIN_PARAGRAPH);
+  return plainText(paragraphs.join(" "), maxChars);
+}
+
 /** A page's meta description (also the agents and data reports' release announcements); "" on any failure. */
 export async function pageDescription(url: string, maxChars = DESCRIPTION_MAX_CHARS): Promise<string> {
   try {
@@ -195,9 +223,22 @@ export async function pageDescription(url: string, maxChars = DESCRIPTION_MAX_CH
   }
 }
 
+/**
+ * A community story's page description, else the opening of its article, from the same request.
+ * Not for a release announcement or a site: a landing page's body is no description of it.
+ */
+export async function storyDescription(url: string): Promise<string> {
+  try {
+    const html = await fetchHead(url);
+    return html ? metaDescription(html) || articleOpening(html) : "";
+  } catch {
+    return "";
+  }
+}
+
 async function withDescription(story: HnStory): Promise<HnStory> {
   if (story.url === story.hnUrl) return story;
-  const description = await pageDescription(story.url);
+  const description = await storyDescription(story.url);
   return description ? { ...story, description } : story;
 }
 
