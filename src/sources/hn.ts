@@ -17,9 +17,9 @@ export interface HnStory {
   points: number;
   comments: number;
   createdAt: string;
-  /** The linked page's og:description or meta description, else its article's opening, or a text post's own text; absent when none. */
+  /** The linked page's og:description or meta description, or a text post's own text; absent when none. */
   description?: string;
-  /** Its article's opening when the page has no meta description (`storyText`); for the summaries only. */
+  /** The linked page's article opening (`storyText`); the Spotted pool keeps it only for a story without a description. */
   opening?: string;
 }
 
@@ -195,36 +195,42 @@ async function fetchHead(url: string): Promise<string | null> {
  */
 export const OPENING_MAX_CHARS = 800;
 /** Under this a paragraph is a byline, caption or button label, not the article's text. */
-const OPENING_MIN_PARAGRAPH = 80;
-const NOT_ARTICLE =
-  /<(script|style|noscript|svg|nav|header|footer|aside|form|figure|template)\b[\s\S]*?<\/\1>/gi;
+const OPENING_MIN_PARAGRAPH_CHARS = 80;
+/** Not `<form>`: an ASP.NET page wraps its whole body in one. */
+const NOT_ARTICLE = /<(script|style|noscript|svg|nav|header|footer|aside|figure|template)\b[\s\S]*?<\/\1>/gi;
+const ARTICLE_SCOPES = [
+  /<article\b[\s\S]*?(?:<\/article>|$)/i,
+  /<main\b[\s\S]*?(?:<\/main>|$)/i,
+  /<body\b[\s\S]*$/i,
+];
 
 /**
- * A bot check's title, which can come with a 200: on 2026-11-28 Bloomberg's ("Are you a robot?")
- * would have made three stories' opening its "supports JavaScript and cookies" notice.
+ * A bot check's whole title, which can come with a 200: on 2026-11-28 Bloomberg's ("Bloomberg - Are
+ * you a robot?") would have made three stories' opening its "supports JavaScript and cookies"
+ * notice. Whole titles, so an article about CAPTCHAs keeps its text.
  */
 const BOT_CHECK_TITLE =
-  /are you a robot|captcha|access denied|just a moment|attention required|verify you are human/i;
+  /^\s*(?:.{0,30}\bare you a robot\??|just a moment\.*|access denied|attention required!?(?: \| cloudflare)?|verify you are human|captcha)\s*$/i;
 /** A notice on a page that lets the fetch through, not the article's text. */
 const NOTICE_PARAGRAPH =
-  /(enable|supports?) JavaScript|cookie (policy|settings|preferences)|we use cookies|not a robot/i;
+  /(?:please )?enable JavaScript|browser supports JavaScript|JavaScript is (?:disabled|required)|cookie (?:policy|settings|preferences)|we use cookies|not a robot/i;
 
 /**
- * The first paragraphs of a page's article (`<article>`, else `<main>`, else `<body>`), as plain
- * text cut at `maxChars`; "" when it has none, as a page that renders in the browser does, or when
- * the page is a bot check.
+ * The first paragraphs of a page's article (`<article>`, else `<main>`, else `<body>`: the first
+ * with a paragraph, so a teaser `<article>` in an aside is skipped), as plain text cut at
+ * `maxChars`; "" when it has none, as a page that renders in the browser does, or when the page is
+ * a bot check.
  */
 export function articleOpening(html: string, maxChars = OPENING_MAX_CHARS): string {
   if (BOT_CHECK_TITLE.test(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "")) return "";
-  const scope =
-    html.match(/<article\b[\s\S]*?(?:<\/article>|$)/i)?.[0] ??
-    html.match(/<main\b[\s\S]*?(?:<\/main>|$)/i)?.[0] ??
-    html.match(/<body\b[\s\S]*$/i)?.[0] ??
-    "";
-  const paragraphs = [...scope.replace(NOT_ARTICLE, " ").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
-    .map(([, p]) => plainText(p!, Infinity))
-    .filter((p) => p.length >= OPENING_MIN_PARAGRAPH && !NOTICE_PARAGRAPH.test(p));
-  return plainText(paragraphs.join(" "), maxChars);
+  const page = html.replace(NOT_ARTICLE, " ");
+  for (const scope of ARTICLE_SCOPES) {
+    const paragraphs = [...(page.match(scope)?.[0] ?? "").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+      .map(([, p]) => plainText(p ?? "", Infinity))
+      .filter((p) => p.length >= OPENING_MIN_PARAGRAPH_CHARS && !NOTICE_PARAGRAPH.test(p));
+    if (paragraphs.length) return plainText(paragraphs.join(" "), maxChars);
+  }
+  return "";
 }
 
 /** A page's meta description (also the agents and data reports' release announcements); "" on any failure. */
@@ -238,20 +244,20 @@ export async function pageDescription(url: string, maxChars = DESCRIPTION_MAX_CH
 }
 
 /**
- * A community story's page description, else the opening of its article, from the same request.
- * The opening is a field of its own, for the summaries prompt only: news matching and Jev read the
+ * A community story's page description and the opening of its article, from the same request. The
+ * opening is a field of its own, for the summaries prompt only: news matching and Jev read the
  * description, and on 2026-11-26 an essay's opening named Claude Code and Codex in passing, which
- * would have made it News of both. Not for a release announcement or a site: a landing page's body
- * describes nothing.
+ * would have made it News of both. Both are returned: only the Spotted pool's cleanup knows that a
+ * description such as GitHub's "Contribute to …" says nothing. Not for a release announcement or a
+ * site: a landing page's body describes nothing.
  */
 export async function storyText(url: string): Promise<{ description?: string; opening?: string }> {
   try {
     const html = await fetchHead(url);
     if (!html) return {};
     const description = metaDescription(html);
-    if (description) return { description };
     const opening = articleOpening(html);
-    return opening ? { opening } : {};
+    return { ...(description ? { description } : {}), ...(opening ? { opening } : {}) };
   } catch {
     return {};
   }
@@ -316,7 +322,8 @@ export async function fetchHnData(isShown: (story: HnStory) => boolean = () => f
     const described = await Promise.all(stories.map(withDescription));
     console.log(
       `  [hn] ${stories.length} AI and data stories, ${unshown} not shown before (scanned ${topIds.length} topstories), ` +
-        `${described.filter((s) => s.description).length} with a description`,
+        `${described.filter((s) => s.description).length} with a description, ` +
+        `${described.filter((s) => !s.description && s.opening).length} with only an article opening`,
     );
     return { stories: described, fetchSuccess: stories.length > 0 };
   } catch (err) {

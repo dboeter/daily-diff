@@ -183,6 +183,28 @@ describe("articleOpening", () => {
     );
   });
 
+  it("reads past an <article> without text of its own: a teaser in an aside, a card", () => {
+    expect(
+      articleOpening(
+        `<body><aside><article><p>${long("Related teaser.")}</p></article></aside><main><p>${long("Main text.")}</p></main></body>`,
+        1000,
+      ),
+    ).toMatch(/^Main text\./);
+    expect(
+      articleOpening(
+        `<body><article><a href="/x">Card</a></article><p>${long("Body text.")}</p></body>`,
+        1000,
+      ),
+    ).toMatch(/^Body text\./);
+  });
+
+  it("keeps an article about CAPTCHAs, or one whose text names JavaScript support", () => {
+    const text = long("TypeScript 7 supports JavaScript decorators without a flag.");
+    expect(
+      articleOpening(`<title>AI agents now solve CAPTCHAs</title><article><p>${text}</p></article>`),
+    ).toMatch(/^TypeScript 7 supports JavaScript decorators/);
+  });
+
   it("cuts at the given length, and is empty without a paragraph", () => {
     expect(articleOpening(`<article><p>${long("Cut me.")}</p></article>`, 20)).toBe("Cut me. and more wor…");
     expect(articleOpening(`<body><div id="app"></div></body>`, 800)).toBe("");
@@ -249,6 +271,35 @@ describe("fetchHnData descriptions", () => {
     expect(got).toHaveLength(801); // 800 and the cut's ellipsis
     // Not its description: news matching and Jev read that, and an opening names tools in passing.
     expect(stories[0]!.description).toBeUndefined();
+  });
+
+  // A repository without a description has GitHub's "Contribute to …" as its meta description,
+  // which the Spotted pool drops; the opening is then its README's first paragraphs.
+  it("gives a story with a meta description its article's opening too, for the pool to fall back on", async () => {
+    const readme = "Fastq is a fast queue for agents that run on one machine. ".repeat(3);
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.endsWith("/topstories.json")) return jsonResponse([5]);
+      if (url === "https://github.com/a/fastq") {
+        return new Response(
+          `<meta property="og:description" content="Contribute to a/fastq development by creating an account on GitHub."><body><article><p>${readme}</p></article></body>`,
+          { headers: { "Content-Type": "text/html" } },
+        );
+      }
+      return jsonResponse({
+        id: 5,
+        type: "story",
+        title: "Fastq (AI agents)",
+        score: 30,
+        url: "https://github.com/a/fastq",
+      });
+    });
+
+    const { stories } = await fetchHnData();
+    expect(stories[0]).toMatchObject({
+      description: "Contribute to a/fastq development by creating an account on GitHub.",
+      opening: expect.stringMatching(/^Fastq is a fast queue/),
+    });
   });
 
   // A release announcement or a Radar row's site is a landing page: its body is no description.
