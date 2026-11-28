@@ -56,6 +56,7 @@ import {
   LLM_TOKENS_LISTING,
   assertLlmHealthy,
   reportLlmHealth,
+  reportLlmUsage,
   llmHealthLine,
 } from "./core/llm.ts";
 import { renderReportBar, withReportBar } from "./reports/markdown.ts";
@@ -853,5 +854,6 @@ main().catch((err) => {
   // The tally is the first thing worth seeing when a run dies — it separates
   // "the provider was unreachable" from a genuine bug in the pipeline.
   console.error(`  [llm] ${llmHealthLine()}`);
+  reportLlmUsage();
   process.exit(1);
 });

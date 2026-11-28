@@ -25,6 +25,7 @@ export const LLM_TOKENS_DEFAULT = 8192;
 export const LLM_TOKENS_LISTING = 16384;
 import {
   type LlmProvider,
+  type LlmUsage,
   createProvider,
   EmptyResponseError,
   TruncatedResponseError,
@@ -79,14 +80,114 @@ export const llmStats = { attempted: 0, failed: 0 };
  * One `callLlm` call, for the day's `llm-trace.json`: `label` names the call site (`generateOr`'s
  * tag); `fallback` is a failed call whose caller then used its fallback (a placeholder, the rows'
  * descriptions); `chars` is the answer's length, so a thin answer to a listing call stands out.
+ * `model` (the one that answered last) and the token and cost fields sum every attempt the
+ * provider reported usage for: a cut-off first try is billed as well as its retry. They are absent
+ * when it reported none. `by_model` splits them when the attempts were answered by more than one
+ * model (an OpenRouter fallback on the retry), so each model's usage is its own.
  */
 export interface LlmCallRecord {
   label: string;
   outcome: "ok" | "failed" | "fallback" | "rerouted";
   chars?: number;
   error?: string;
+  model?: string;
+  input_tokens?: number;
+  output_tokens?: number;
+  reasoning_tokens?: number;
+  cost_usd?: number;
+  by_model?: Record<string, TokenUsage>;
 }
 export const llmCalls: LlmCallRecord[] = [];
+
+interface TokenUsage {
+  input_tokens: number;
+  output_tokens: number;
+  reasoning_tokens?: number;
+  cost_usd?: number;
+}
+
+const UNNAMED_MODEL = "unnamed model";
+
+/** Dollars to a millionth: float sums otherwise print 0.030000000000000002. */
+const roundCost = (usd: number): number => Math.round(usd * 1e6) / 1e6;
+
+/** The sum of the defined values, or undefined when none is. */
+function sumOf(values: (number | undefined)[]): number | undefined {
+  const known = values.filter((v): v is number => v !== undefined);
+  return known.length ? known.reduce((a, b) => a + b, 0) : undefined;
+}
+
+/** Attempts summed. A cost only when every attempt had one: a partial sum would read as the whole. */
+function tokenUsage(attempts: LlmUsage[]): TokenUsage {
+  const reasoning = sumOf(attempts.map((u) => u.reasoning));
+  const cost = attempts.every((u) => u.cost !== undefined) ? sumOf(attempts.map((u) => u.cost)) : undefined;
+  return {
+    input_tokens: sumOf(attempts.map((u) => u.input)) ?? 0,
+    output_tokens: sumOf(attempts.map((u) => u.output)) ?? 0,
+    ...(reasoning !== undefined ? { reasoning_tokens: reasoning } : {}),
+    ...(cost !== undefined ? { cost_usd: roundCost(cost) } : {}),
+  };
+}
+
+/** A call's attempts as its trace fields, split by model when more than one model answered. */
+function usageFields(attempts: LlmUsage[]): Partial<LlmCallRecord> {
+  if (!attempts.length) return {};
+  const model = attempts.at(-1)?.model;
+  const byModel = new Map<string, LlmUsage[]>();
+  for (const u of attempts) {
+    const name = u.model ?? UNNAMED_MODEL;
+    byModel.set(name, [...(byModel.get(name) ?? []), u]);
+  }
+  return {
+    ...(model ? { model } : {}),
+    ...tokenUsage(attempts),
+    ...(byModel.size > 1
+      ? { by_model: Object.fromEntries([...byModel].map(([m, us]) => [m, tokenUsage(us)])) }
+      : {}),
+  };
+}
+
+interface ModelUsage {
+  calls: number;
+  input_tokens: number;
+  output_tokens: number;
+  reasoning_tokens?: number;
+  cost_usd?: number;
+}
+
+/**
+ * Per model, the calls that reported usage, whatever their outcome: a failed call is billed too.
+ * A call answered by two models counts once for each, with its `by_model` share. A model's cost
+ * only when every one of its calls has one, as for a call's attempts.
+ */
+function llmUsageByModel(): Record<string, ModelUsage> {
+  const byModel: Record<string, ModelUsage> = {};
+  const unpriced = new Set<string>();
+  for (const c of llmCalls) {
+    if (c.input_tokens === undefined) continue;
+    const { input_tokens, output_tokens = 0, reasoning_tokens, cost_usd } = c;
+    const shares: [string, TokenUsage][] = c.by_model
+      ? Object.entries(c.by_model)
+      : [[c.model ?? UNNAMED_MODEL, { input_tokens, output_tokens, reasoning_tokens, cost_usd }]];
+    for (const [name, u] of shares) {
+      const m = (byModel[name] ??= { calls: 0, input_tokens: 0, output_tokens: 0 });
+      m.calls++;
+      m.input_tokens += u.input_tokens;
+      m.output_tokens += u.output_tokens;
+      if (u.reasoning_tokens !== undefined)
+        m.reasoning_tokens = (m.reasoning_tokens ?? 0) + u.reasoning_tokens;
+      if (u.cost_usd === undefined) unpriced.add(name);
+      else m.cost_usd = roundCost((m.cost_usd ?? 0) + u.cost_usd);
+    }
+  }
+  for (const name of unpriced) delete byModel[name]?.cost_usd;
+  return byModel;
+}
+
+/** The run's known cost: the models whose every call the provider gave or priced a cost for. */
+function llmCostUsd(): number {
+  return roundCost(Object.values(llmUsageByModel()).reduce((sum, m) => sum + (m.cost_usd ?? 0), 0));
+}
 
 /**
  * The last failed call at `label` used its fallback. Labels are one call site each per run; a
@@ -109,10 +210,14 @@ export function markLlmRerouted(label: string): void {
   llmStats.failed--;
 }
 
-/** `llm-trace.json`: the run's tally, then one call per line in completion order. */
+/** `llm-trace.json`: the run's tally, its known cost, its usage per model (one per line), then one call per line in completion order. */
 export function llmTraceFile(): string {
   const { attempted, failed } = llmStats;
-  return `{\n"attempted": ${attempted},\n"failed": ${failed},\n"calls": [\n${llmCalls.map((c) => JSON.stringify(c)).join(",\n")}\n]\n}\n`;
+  const models = Object.entries(llmUsageByModel()).map(
+    ([m, u]) => `${JSON.stringify(m)}: ${JSON.stringify(u)}`,
+  );
+  const usage = models.length ? `{\n${models.join(",\n")}\n}` : "{}";
+  return `{\n"attempted": ${attempted},\n"failed": ${failed},\n"cost_usd": ${llmCostUsd()},\n"usage": ${usage},\n"calls": [\n${llmCalls.map((c) => JSON.stringify(c)).join(",\n")}\n]\n}\n`;
 }
 
 /**
@@ -198,11 +303,12 @@ export function assertLlmHealthy(stage: string): void {
 }
 
 /**
- * Log the final tally, and surface it on the Actions run page when calls were
- * lost. A run below the abort ratio still publishes, but a report that quietly
- * came back thin should not need a log dive to notice.
+ * Log the run's usage and final tally, and surface the tally on the Actions run
+ * page when calls were lost. A run below the abort ratio still publishes, but a
+ * report that quietly came back thin should not need a log dive to notice.
  */
 export function reportLlmHealth(): void {
+  reportLlmUsage();
   const line = llmHealthLine();
   if (llmStats.failed === 0) {
     console.log(`  [llm] ${line}`);
@@ -210,6 +316,24 @@ export function reportLlmHealth(): void {
   }
   console.warn(`  [llm] ${line} — some reports are degraded`);
   appendStepSummary(`⚠️ **Degraded LLM output** — ${line}`);
+}
+
+/**
+ * The run's usage per model in the log; on the run page only when it cost something (the writer's
+ * calls). `main()`'s crash handler calls it too: a run the health gate aborts was billed as well.
+ */
+export function reportLlmUsage(): void {
+  const models = Object.entries(llmUsageByModel());
+  if (!models.length) return;
+  const perModel = models.map(
+    ([m, u]) =>
+      `${m} ${u.calls} call${u.calls === 1 ? "" : "s"}, ${u.input_tokens} in / ${u.output_tokens} out tokens` +
+      (u.cost_usd !== undefined ? `, $${u.cost_usd}` : ""),
+  );
+  const cost = llmCostUsd();
+  const line = `LLM cost $${cost}: ${perModel.join("; ")}`;
+  console.log(`  [llm] ${line}`);
+  if (cost > 0) appendStepSummary(line);
 }
 
 /** A line on the Actions run page (`$GITHUB_STEP_SUMMARY`); nothing on a local run. */
@@ -325,12 +449,14 @@ export async function callLlm(
 ): Promise<string> {
   llmStats.attempted++;
   let budget = maxTokens;
+  const attempts: LlmUsage[] = [];
+  const onUsage = (usage: LlmUsage) => attempts.push(usage);
   for (let attempt = 0; ;) {
     await acquireSlot();
     let released = false;
     try {
-      const text = await via.call(prompt, budget);
-      llmCalls.push({ label, outcome: "ok", chars: text.length });
+      const text = await via.call(prompt, budget, onUsage);
+      llmCalls.push({ label, outcome: "ok", chars: text.length, ...usageFields(attempts) });
       captureCall(label, budget, prompt, text, via === provider ? undefined : via.name);
       return text;
     } catch (err) {
@@ -368,7 +494,7 @@ export async function callLlm(
         continue;
       }
       llmStats.failed++;
-      llmCalls.push({ label, outcome: "failed", error: String(err).slice(0, 300) });
+      llmCalls.push({ label, outcome: "failed", error: String(err).slice(0, 300), ...usageFields(attempts) });
       throw err;
     } finally {
       if (!released) releaseSlot();

@@ -5,7 +5,7 @@
  *   import { createProvider, type LlmProvider } from "./providers/index.ts";
  */
 
-export type { LlmProvider, ProviderFactory } from "./types.ts";
+export type { LlmProvider, LlmUsage, ProviderFactory } from "./types.ts";
 export { EmptyResponseError, TruncatedResponseError } from "./types.ts";
 export { OpenAICompatibleProvider } from "./openai-compatible.ts";
 export { AnthropicProvider } from "./anthropic.ts";

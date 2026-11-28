@@ -8,8 +8,23 @@
 export interface LlmProvider {
   /** Human-readable provider identifier (e.g. "anthropic", "openai"). */
   readonly name: string;
-  /** Send a prompt and return the model's text response. */
-  call(prompt: string, maxTokens: number): Promise<string>;
+  /**
+   * Send a prompt and return the model's text response. `onUsage` gets the answer's usage, also
+   * of an answer it then throws on (cut off, empty), since that one is billed too.
+   */
+  call(prompt: string, maxTokens: number, onUsage?: (usage: LlmUsage) => void): Promise<string>;
+}
+
+/**
+ * One answer's tokens. `model` is the one that answered (an OpenRouter fallback, not the one
+ * asked); `output` includes `reasoning`; `cost` in US dollars, absent when unknown.
+ */
+export interface LlmUsage {
+  model?: string;
+  input: number;
+  output: number;
+  reasoning?: number;
+  cost?: number;
 }
 
 /**
