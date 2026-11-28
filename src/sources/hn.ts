@@ -19,7 +19,7 @@ export interface HnStory {
   createdAt: string;
   /** The linked page's og:description or meta description, or a text post's own text; absent when none. */
   description?: string;
-  /** The linked page's article opening (`storyText`); the Spotted pool keeps it only for a story without a description. */
+  /** Its article's opening when the page has no meta description (`storyText`); for the summaries only. */
   opening?: string;
 }
 
@@ -244,20 +244,21 @@ export async function pageDescription(url: string, maxChars = DESCRIPTION_MAX_CH
 }
 
 /**
- * A community story's page description and the opening of its article, from the same request. The
- * opening is a field of its own, for the summaries prompt only: news matching and Jev read the
+ * A community story's page description, else the opening of its article, from the same request.
+ * The opening is a field of its own, for the summaries prompt only: news matching and Jev read the
  * description, and on 2026-11-26 an essay's opening named Claude Code and Codex in passing, which
- * would have made it News of both. Both are returned: only the Spotted pool's cleanup knows that a
- * description such as GitHub's "Contribute to …" says nothing. Not for a release announcement or a
- * site: a landing page's body describes nothing.
+ * would have made it News of both. Not for a release announcement or a site: a landing page's body
+ * describes nothing. A GitHub repo gets no opening: its README starts past DESCRIPTION_MAX_BYTES
+ * (five repos without a description, 2026-11-28).
  */
 export async function storyText(url: string): Promise<{ description?: string; opening?: string }> {
   try {
     const html = await fetchHead(url);
     if (!html) return {};
     const description = metaDescription(html);
+    if (description) return { description };
     const opening = articleOpening(html);
-    return { ...(description ? { description } : {}), ...(opening ? { opening } : {}) };
+    return opening ? { opening } : {};
   } catch {
     return {};
   }

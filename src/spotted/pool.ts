@@ -102,12 +102,9 @@ const describedBy = (description: string | undefined) => {
   return d ? { description: d } : {};
 };
 
-/**
- * `cleanStoryDescription` as an optional `opening` field, kept only when the description cleans to
- * nothing (none, or GitHub's "Contribute to …"); it drops the cut's trailing ellipsis too.
- */
-const openedBy = (description: string | undefined, opening: string | undefined) => {
-  const o = cleanStoryDescription(description) ? undefined : cleanStoryDescription(opening);
+/** `cleanStoryDescription` as an optional `opening` field: it drops the cut's trailing ellipsis too. */
+const openedBy = (opening: string | undefined) => {
+  const o = cleanStoryDescription(opening);
   return o ? { opening: o } : {};
 };
 
@@ -123,7 +120,7 @@ export function storiesFrom(hn: HnData, lobsters: LobstersData, devto: DevtoData
       points: s.points,
       comments: s.comments,
       ...describedBy(s.description),
-      ...openedBy(s.description, s.opening),
+      ...openedBy(s.opening),
       published: s.createdAt,
     })),
     ...lobsters.stories.map((s): Story => ({
@@ -135,7 +132,7 @@ export function storiesFrom(hn: HnData, lobsters: LobstersData, devto: DevtoData
       points: s.score,
       comments: s.commentCount,
       ...describedBy(s.description),
-      ...openedBy(s.description, s.opening),
+      ...openedBy(s.opening),
       published: s.publishedAt,
     })),
     ...devto.articles.map((a): Story => ({

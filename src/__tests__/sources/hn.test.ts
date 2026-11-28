@@ -198,6 +198,13 @@ describe("articleOpening", () => {
     ).toMatch(/^Body text\./);
   });
 
+  // An ASP.NET Web Forms page wraps its whole body in one <form>.
+  it("reads a page whose body is one <form>", () => {
+    expect(
+      articleOpening(`<body><form id="aspnetForm"><p>${long("Form text.")}</p></form></body>`, 1000),
+    ).toMatch(/^Form text\./);
+  });
+
   it("keeps an article about CAPTCHAs, or one whose text names JavaScript support", () => {
     const text = long("TypeScript 7 supports JavaScript decorators without a flag.");
     expect(
@@ -271,35 +278,6 @@ describe("fetchHnData descriptions", () => {
     expect(got).toHaveLength(801); // 800 and the cut's ellipsis
     // Not its description: news matching and Jev read that, and an opening names tools in passing.
     expect(stories[0]!.description).toBeUndefined();
-  });
-
-  // A repository without a description has GitHub's "Contribute to …" as its meta description,
-  // which the Spotted pool drops; the opening is then its README's first paragraphs.
-  it("gives a story with a meta description its article's opening too, for the pool to fall back on", async () => {
-    const readme = "Fastq is a fast queue for agents that run on one machine. ".repeat(3);
-    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
-      const url = String(input);
-      if (url.endsWith("/topstories.json")) return jsonResponse([5]);
-      if (url === "https://github.com/a/fastq") {
-        return new Response(
-          `<meta property="og:description" content="Contribute to a/fastq development by creating an account on GitHub."><body><article><p>${readme}</p></article></body>`,
-          { headers: { "Content-Type": "text/html" } },
-        );
-      }
-      return jsonResponse({
-        id: 5,
-        type: "story",
-        title: "Fastq (AI agents)",
-        score: 30,
-        url: "https://github.com/a/fastq",
-      });
-    });
-
-    const { stories } = await fetchHnData();
-    expect(stories[0]).toMatchObject({
-      description: "Contribute to a/fastq development by creating an account on GitHub.",
-      opening: expect.stringMatching(/^Fastq is a fast queue/),
-    });
   });
 
   // A release announcement or a Radar row's site is a landing page: its body is no description.

@@ -121,35 +121,6 @@ describe("storiesFrom", () => {
     expect(s).toMatchObject({ id: "hn:2", opening: "I spent a month with coding agents" });
     expect(s).not.toHaveProperty("description");
   });
-
-  it("keeps the opening only when the description cleans to nothing, as GitHub's boilerplate does", () => {
-    const hnStory = (id: string, description: string) => ({
-      id,
-      title: "Repo",
-      url: `https://github.com/a/${id}`,
-      hnUrl: `https://news.ycombinator.com/item?id=${id}`,
-      points: 30,
-      comments: 3,
-      createdAt: "2026-11-25T00:00:00Z",
-      description,
-      opening: "The README's first paragraph.",
-    });
-    const [boilerplate, described] = storiesFrom(
-      {
-        fetchSuccess: true,
-        stories: [
-          hnStory("b", "Contribute to a/b development by creating an account on GitHub."),
-          hnStory("d", "A fast queue for agents."),
-        ],
-      },
-      { fetchSuccess: true, stories: [] },
-      { fetchSuccess: true, articles: [] },
-    );
-    expect(boilerplate).toMatchObject({ opening: "The README's first paragraph." });
-    expect(boilerplate).not.toHaveProperty("description");
-    expect(described).toMatchObject({ description: "A fast queue for agents." });
-    expect(described).not.toHaveProperty("opening");
-  });
 });
 
 describe("freshStories", () => {
