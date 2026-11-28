@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { toRfc822, escapeXml, selectFeedItems, latestDates, buildLlmsTxt } from "../../cli/manifest.ts";
+import fs from "node:fs";
+import { toRfc822, escapeXml, selectFeedItems, buildLlmsTxt } from "../../cli/manifest.ts";
 import { LIVE_REPORT_IDS } from "../../core/strings.ts";
 
 // ---------------------------------------------------------------------------
@@ -98,26 +99,8 @@ describe("selectFeedItems", () => {
 });
 
 // ---------------------------------------------------------------------------
-// latestDates / buildLlmsTxt
+// buildLlmsTxt
 // ---------------------------------------------------------------------------
-
-describe("latestDates", () => {
-  it("gives each live report its newest day, and no archive-only report", () => {
-    const entries = [
-      { date: "2026-11-27", reports: ["ai-agents", "ai-data"] },
-      { date: "2026-11-26", reports: ["ai-agents", "ai-policy"] },
-      { date: "2026-11-23", reports: ["ai-weekly", "ai-trends", "ai-agents"] },
-      { date: "2026-10-20", reports: ["ai-hn"] },
-    ];
-    expect(latestDates(entries)).toEqual({
-      "ai-agents": "2026-11-27",
-      "ai-data": "2026-11-27",
-      "ai-policy": "2026-11-26",
-      "ai-weekly": "2026-11-23",
-      "ai-trends": "2026-11-23",
-    });
-  });
-});
 
 describe("buildLlmsTxt", () => {
   const text = buildLlmsTxt();
@@ -137,6 +120,17 @@ describe("buildLlmsTxt", () => {
     expect(text).toContain("https://dboeter.github.io/daily-diff/digests/YYYY-MM-DD/<id>.md");
     expect(text).toContain("https://dboeter.github.io/daily-diff/manifest.json");
     expect(text).toContain("https://daily-diff-mcp.dboeter.workers.dev");
+  });
+
+  // llmstxt.org's file lists are Markdown links; scripts/build-site.sh copies the newest day's files there.
+  it("links the newest day's JSON files", () => {
+    for (const file of ["highlights.json", "talked-about.json", "coming-up.json"]) {
+      expect(text).toContain(`[${file}](https://dboeter.github.io/daily-diff/latest/${file})`);
+    }
+  });
+
+  it("is the committed site/llms.txt", () => {
+    expect(fs.readFileSync("site/llms.txt", "utf8")).toBe(text);
   });
 
   it("links no archive-only report", () => {

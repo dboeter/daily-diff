@@ -13,7 +13,6 @@ import {
   REPORTS,
   SECTIONS,
   WEEKLY_REPORT_IDS,
-  isReportId,
   type ReportId,
 } from "../core/strings.ts";
 
@@ -50,8 +49,6 @@ interface Manifest {
   weekly: string[];
   /** Report id → its own feed's path, for the web UI's per-page feed link. */
   feeds: Record<string, string>;
-  /** Live report id → its newest day: scripts/build-site.sh serves that page at `latest/<id>.md`. */
-  latest: Partial<Record<ReportId, string>>;
   /** Live report id → its square's color in the web UI; a retired report has none. */
   colors: Record<string, string>;
   /** The tab label of a day's overview (the report bar's first link). */
@@ -72,17 +69,6 @@ interface Manifest {
 interface ReportContent {
   summary: string;
   fullHtml: string;
-}
-
-/** Each live report's newest day; a report no day has is left out. */
-export function latestDates(entries: DateEntry[]): Partial<Record<ReportId, string>> {
-  const latest: Partial<Record<ReportId, string>> = {};
-  for (const { date, reports } of entries) {
-    for (const id of reports) {
-      if (isReportId(id) && date > (latest[id] ?? "")) latest[id] = date;
-    }
-  }
-  return latest;
 }
 
 /** `llms.txt`: what the site is and where its Markdown, data, feeds and MCP server are. No dates, so it changes only with the reports. */
@@ -108,10 +94,12 @@ ${pages.join("\n")}
 
 ## Data
 
-- [manifest.json](${SITE_URL}/${MANIFEST_PATH}): every day and the pages it has, each page's label, feed and newest day
-- \`${SITE_URL}/digests/YYYY-MM-DD/highlights.json\`: each page's first two Highlights that day
-- \`${SITE_URL}/digests/YYYY-MM-DD/talked-about.json\`: the day's most discussed stories that no page showed
-- \`${SITE_URL}/digests/YYYY-MM-DD/coming-up.json\`: dated items of the next 30 days (deadlines, end dates)
+The manifest lists every day; the other files are the newest day's, and an earlier day's are at \`${SITE_URL}/digests/YYYY-MM-DD/<file>\`.
+
+- [manifest.json](${SITE_URL}/${MANIFEST_PATH}): every day and the pages it has, each page's label and feed
+- [highlights.json](${SITE_URL}/latest/highlights.json): each page's first two Highlights
+- [talked-about.json](${SITE_URL}/latest/talked-about.json): the day's most discussed stories that no page showed
+- [coming-up.json](${SITE_URL}/latest/coming-up.json): dated items of the next 30 days (deadlines, end dates)
 
 ## Feeds and tools
 
@@ -256,7 +244,6 @@ async function main(): Promise<void> {
     labels: REPORT_LABELS,
     weekly: WEEKLY_REPORT_IDS,
     feeds: Object.fromEntries(LIVE_REPORT_IDS.map((id) => [id, `${FEEDS_DIR}/${id}.xml`])),
-    latest: latestDates(entries),
     colors: Object.fromEntries(LIVE_REPORT_IDS.map((id) => [id, REPORTS[id].color])),
     overview: OVERVIEW.name,
     comingUp: COMING_UP.heading,

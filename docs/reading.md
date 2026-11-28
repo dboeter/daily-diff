@@ -12,9 +12,9 @@ The reports are Markdown files in [`digests/`](../digests/). The same files are 
 
 ## Latest pages and llms.txt
 
-**`latest/<id>.md`** always serves a report's newest edition, e.g. [`latest/ai-data.md`](https://dboeter.github.io/daily-diff/latest/ai-data.md), so a script or an AI client can fetch it without looking up the date first. A specific day is at `digests/YYYY-MM-DD/<id>.md`.
+**`latest/<id>.md`** always serves a report's newest edition, e.g. [`latest/ai-data.md`](https://dboeter.github.io/daily-diff/latest/ai-data.md), so a script or an AI client can fetch it without looking up the date first. A specific day is at `digests/YYYY-MM-DD/<id>.md`. The newest day's `highlights.json`, `talked-about.json` and `coming-up.json` are under `latest/` too.
 
-**[llms.txt](https://dboeter.github.io/daily-diff/llms.txt)** lists those pages, the day's JSON files, the feeds and the MCP server for an AI client, in the [llms.txt](https://llmstxt.org) format. It sits under `/daily-diff/`, not at the domain root, so a crawler that only checks the root does not find it.
+**[llms.txt](https://dboeter.github.io/daily-diff/llms.txt)** lists those pages and JSON files, the feeds and the MCP server for an AI client, in the [llms.txt](https://llmstxt.org) format. It sits under `/daily-diff/`, not at the domain root, so a crawler that only checks the root does not find it.
 
 ## MCP server
 

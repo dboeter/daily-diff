@@ -17,10 +17,12 @@ Each link serves the newest edition of that page.
 
 ## Data
 
-- [manifest.json](https://dboeter.github.io/daily-diff/manifest.json): every day and the pages it has, each page's label, feed and newest day
-- `https://dboeter.github.io/daily-diff/digests/YYYY-MM-DD/highlights.json`: each page's first two Highlights that day
-- `https://dboeter.github.io/daily-diff/digests/YYYY-MM-DD/talked-about.json`: the day's most discussed stories that no page showed
-- `https://dboeter.github.io/daily-diff/digests/YYYY-MM-DD/coming-up.json`: dated items of the next 30 days (deadlines, end dates)
+The manifest lists every day; the other files are the newest day's, and an earlier day's are at `https://dboeter.github.io/daily-diff/digests/YYYY-MM-DD/<file>`.
+
+- [manifest.json](https://dboeter.github.io/daily-diff/manifest.json): every day and the pages it has, each page's label and feed
+- [highlights.json](https://dboeter.github.io/daily-diff/latest/highlights.json): each page's first two Highlights
+- [talked-about.json](https://dboeter.github.io/daily-diff/latest/talked-about.json): the day's most discussed stories that no page showed
+- [coming-up.json](https://dboeter.github.io/daily-diff/latest/coming-up.json): dated items of the next 30 days (deadlines, end dates)
 
 ## Feeds and tools
 
