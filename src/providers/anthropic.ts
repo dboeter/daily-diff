@@ -11,9 +11,33 @@
  */
 
 import Anthropic from "@anthropic-ai/sdk";
-import { EmptyResponseError, type LlmProvider, TruncatedResponseError } from "./types.ts";
+import { EmptyResponseError, type LlmProvider, type LlmUsage, TruncatedResponseError } from "./types.ts";
 
 export type AnthropicEffort = "low" | "medium" | "high";
+
+/**
+ * US dollars per million tokens (platform.claude.com/docs/en/about-claude/pricing, read
+ * 2026-11-28). Thinking tokens bill as output and are in `output_tokens`. No call caches its
+ * prompt, so the cache prices are left out. A model not listed gets no cost.
+ */
+const PRICES: Record<string, { input: number; output: number }> = {
+  "claude-opus-5-5": { input: 4, output: 20 },
+  "claude-sonnet-5-5": { input: 2, output: 10 },
+};
+
+/** Priced by the model asked for: the answer may name a dated version of it. */
+function usageOf(asked: string, model: string, usage: Anthropic.Usage | undefined): LlmUsage | undefined {
+  if (!usage) return undefined;
+  const input = usage.input_tokens;
+  const output = usage.output_tokens;
+  const price = PRICES[asked] ?? PRICES[model];
+  return {
+    model,
+    input,
+    output,
+    ...(price ? { cost: (input * price.input + output * price.output) / 1_000_000 } : {}),
+  };
+}
 
 export class AnthropicProvider implements LlmProvider {
   readonly name = "anthropic";
@@ -28,7 +52,7 @@ export class AnthropicProvider implements LlmProvider {
     this.client = new Anthropic();
   }
 
-  async call(prompt: string, maxTokens: number): Promise<string> {
+  async call(prompt: string, maxTokens: number, onUsage?: (usage: LlmUsage) => void): Promise<string> {
     const message = await this.client.messages
       .stream({
         model: this.model,
@@ -37,6 +61,8 @@ export class AnthropicProvider implements LlmProvider {
         ...(this.effort ? { output_config: { effort: this.effort } } : {}),
       })
       .finalMessage();
+    const usage = usageOf(this.model, message.model ?? this.model, message.usage);
+    if (usage) onUsage?.(usage);
     if (message.stop_reason === "max_tokens") {
       throw new TruncatedResponseError(this.name, maxTokens, message.usage);
     }

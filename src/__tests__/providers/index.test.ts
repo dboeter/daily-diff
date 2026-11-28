@@ -232,6 +232,72 @@ describe("AnthropicProvider", () => {
 
     expect(await new AnthropicProvider().call("prompt", 100)).toBe("The article.");
   });
+
+  it("reports the tokens and the cost of the model it priced", async () => {
+    const mockCreate = await getAnthropicMockCreate();
+    mockCreate.mockResolvedValueOnce({
+      model: "claude-opus-5-5",
+      content: [{ type: "text", text: "The article." }],
+      usage: { input_tokens: 1_000_000, output_tokens: 100_000 },
+    });
+    const onUsage = vi.fn();
+
+    await new AnthropicProvider("claude-opus-5-5").call("prompt", 100, onUsage);
+    // $4 per million input tokens, $20 per million output tokens.
+    expect(onUsage).toHaveBeenCalledWith({
+      model: "claude-opus-5-5",
+      input: 1_000_000,
+      output: 100_000,
+      cost: 6,
+    });
+  });
+
+  it("prices by the model asked for when the answer names a dated version", async () => {
+    const mockCreate = await getAnthropicMockCreate();
+    mockCreate.mockResolvedValueOnce({
+      model: "claude-opus-5-5-20261101",
+      content: [{ type: "text", text: "ok" }],
+      usage: { input_tokens: 1_000_000, output_tokens: 0 },
+    });
+    const onUsage = vi.fn();
+
+    await new AnthropicProvider("claude-opus-5-5").call("prompt", 100, onUsage);
+    expect(onUsage).toHaveBeenCalledWith({
+      model: "claude-opus-5-5-20261101",
+      input: 1_000_000,
+      output: 0,
+      cost: 4,
+    });
+  });
+
+  it("reports no cost for a model without a price", async () => {
+    const mockCreate = await getAnthropicMockCreate();
+    mockCreate.mockResolvedValueOnce({
+      model: "claude-unpriced",
+      content: [{ type: "text", text: "ok" }],
+      usage: { input_tokens: 10, output_tokens: 5 },
+    });
+    const onUsage = vi.fn();
+
+    await new AnthropicProvider("claude-unpriced").call("prompt", 100, onUsage);
+    expect(onUsage).toHaveBeenCalledWith({ model: "claude-unpriced", input: 10, output: 5 });
+  });
+
+  it("reports the tokens of a cut-off answer before it throws: they are billed too", async () => {
+    const mockCreate = await getAnthropicMockCreate();
+    mockCreate.mockResolvedValueOnce({
+      model: "claude-opus-5-5",
+      content: [{ type: "text", text: "cut" }],
+      stop_reason: "max_tokens",
+      usage: { input_tokens: 1_000_000, output_tokens: 100 },
+    });
+    const onUsage = vi.fn();
+
+    await expect(
+      new AnthropicProvider("claude-opus-5-5").call("prompt", 100, onUsage),
+    ).rejects.toBeInstanceOf(TruncatedResponseError);
+    expect(onUsage).toHaveBeenCalledWith(expect.objectContaining({ input: 1_000_000, output: 100 }));
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -449,6 +515,58 @@ describe("OpenRouterProvider", () => {
     expect(String(err)).toContain("free-models-per-min");
     // llm.ts's is429 matches "429" anywhere in the message.
     expect(String(err)).toContain("429");
+  });
+
+  it("reports the model that answered, its tokens and OpenRouter's cost", async () => {
+    const mockCreate = await getOpenAIMockCreate();
+    mockCreate.mockResolvedValueOnce({
+      model: "b/one:free",
+      choices: [{ message: { content: "ok" }, finish_reason: "stop" }],
+      usage: {
+        prompt_tokens: 1200,
+        completion_tokens: 900,
+        completion_tokens_details: { reasoning_tokens: 700 },
+        cost: 0,
+      },
+    });
+    const onUsage = vi.fn();
+
+    await new OpenRouterProvider({ apiKey: "k" }).call("prompt", 1000, onUsage);
+    expect(onUsage).toHaveBeenCalledWith({
+      model: "b/one:free",
+      input: 1200,
+      output: 900,
+      reasoning: 700,
+      cost: 0,
+    });
+  });
+
+  it("reports the tokens of a cut-off answer before it throws", async () => {
+    const mockCreate = await getOpenAIMockCreate();
+    mockCreate.mockResolvedValueOnce({
+      model: "a/primary:free",
+      choices: [{ message: { content: null }, finish_reason: "length" }],
+      usage: {
+        prompt_tokens: 50,
+        completion_tokens: 100,
+        completion_tokens_details: { reasoning_tokens: 100 },
+      },
+    });
+    const onUsage = vi.fn();
+
+    await expect(new OpenRouterProvider({ apiKey: "k" }).call("prompt", 100, onUsage)).rejects.toBeInstanceOf(
+      TruncatedResponseError,
+    );
+    expect(onUsage).toHaveBeenCalledWith({ model: "a/primary:free", input: 50, output: 100, reasoning: 100 });
+  });
+
+  it("reports nothing when the answer has no usage", async () => {
+    const mockCreate = await getOpenAIMockCreate();
+    mockCreate.mockResolvedValueOnce({ choices: [{ message: { content: "ok" } }] });
+    const onUsage = vi.fn();
+
+    await new OpenRouterProvider({ apiKey: "k" }).call("prompt", 100, onUsage);
+    expect(onUsage).not.toHaveBeenCalled();
   });
 });
 

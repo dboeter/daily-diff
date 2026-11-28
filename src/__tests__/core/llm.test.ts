@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { EmptyResponseError, TruncatedResponseError } from "../../providers/index.ts";
+import { EmptyResponseError, TruncatedResponseError, type LlmUsage } from "../../providers/index.ts";
 
 // ---------------------------------------------------------------------------
 // Mock provider — intercepts createProvider() so the module-level `provider`
@@ -10,7 +10,8 @@ import { EmptyResponseError, TruncatedResponseError } from "../../providers/inde
 // ---------------------------------------------------------------------------
 
 const { mockCall } = vi.hoisted(() => ({
-  mockCall: vi.fn<(prompt: string, maxTokens: number) => Promise<string>>(),
+  mockCall:
+    vi.fn<(prompt: string, maxTokens: number, onUsage?: (usage: LlmUsage) => void) => Promise<string>>(),
 }));
 
 vi.mock("../../providers/index.ts", async (importOriginal) => {
@@ -37,6 +38,7 @@ import {
   assertLlmHealthy,
   reportLlmHealth,
   llmTraceFile,
+  llmCalls,
 } from "../../core/llm.ts";
 
 // ---------------------------------------------------------------------------
@@ -318,7 +320,7 @@ describe("callLlm", () => {
 
     expect(await callLlm("write it", 32000, "weekly", other)).toBe("the article");
 
-    expect(other.call).toHaveBeenCalledWith("write it", 32000);
+    expect(other.call).toHaveBeenCalledWith("write it", 32000, expect.any(Function));
     expect(mockCall).not.toHaveBeenCalled();
     expect(llmStats).toEqual({ attempted: 1, failed: 0 });
   });
@@ -330,7 +332,82 @@ describe("callLlm", () => {
 
     expect(result).toBe("response text");
     expect(mockCall).toHaveBeenCalledOnce();
-    expect(mockCall).toHaveBeenCalledWith("hello", 2048);
+    expect(mockCall).toHaveBeenCalledWith("hello", 2048, expect.any(Function));
+  });
+
+  it("traces the tokens and cost of every attempt, a cut-off first try included", async () => {
+    mockCall
+      .mockImplementationOnce((_p, maxTokens, onUsage) => {
+        onUsage?.({ model: "m", input: 1000, output: 500, reasoning: 500, cost: 0.01 });
+        return Promise.reject(new TruncatedResponseError("mock", maxTokens));
+      })
+      .mockImplementationOnce((_p, _m, onUsage) => {
+        onUsage?.({ model: "m", input: 1000, output: 700, reasoning: 600, cost: 0.02 });
+        return Promise.resolve("answer");
+      });
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    await callLlm("prompt", 500, "agents");
+    logged.mockRestore();
+
+    const trace = JSON.parse(llmTraceFile());
+    expect(trace.calls[0]).toEqual({
+      label: "agents",
+      outcome: "ok",
+      chars: 6,
+      model: "m",
+      input_tokens: 2000,
+      output_tokens: 1200,
+      reasoning_tokens: 1100,
+      cost_usd: 0.03,
+    });
+    expect(trace.usage).toEqual({
+      m: { calls: 1, input_tokens: 2000, output_tokens: 1200, reasoning_tokens: 1100, cost_usd: 0.03 },
+    });
+    expect(trace.cost_usd).toBe(0.03);
+  });
+
+  it("traces a failed call's tokens, and sums each model's calls in the header", async () => {
+    mockCall
+      .mockImplementationOnce((_p, _m, onUsage) => {
+        onUsage?.({ model: "writer", input: 100, output: 10, cost: 1.5 });
+        return Promise.resolve("a");
+      })
+      .mockImplementationOnce((_p, _m, onUsage) => {
+        onUsage?.({ model: "free", input: 50, output: 0 });
+        return Promise.reject(new Error("bad request"));
+      })
+      .mockImplementationOnce((_p, _m, onUsage) => {
+        onUsage?.({ model: "writer", input: 200, output: 20, cost: 2.5 });
+        return Promise.resolve("b");
+      });
+
+    await callLlm("p", 100, "one");
+    await expect(callLlm("p", 100, "two")).rejects.toThrow("bad request");
+    await callLlm("p", 100, "three");
+
+    const trace = JSON.parse(llmTraceFile());
+    expect(trace.calls[1]).toMatchObject({
+      label: "two",
+      outcome: "failed",
+      model: "free",
+      input_tokens: 50,
+    });
+    expect(trace.calls[1]).not.toHaveProperty("cost_usd");
+    expect(trace.usage).toEqual({
+      writer: { calls: 2, input_tokens: 300, output_tokens: 30, cost_usd: 4 },
+      free: { calls: 1, input_tokens: 50, output_tokens: 0 },
+    });
+    expect(trace.cost_usd).toBe(4);
+  });
+
+  it("keeps a call without reported usage as it was traced before", async () => {
+    mockCall.mockResolvedValueOnce("ok");
+    await callLlm("p", 100, "plain");
+    const trace = JSON.parse(llmTraceFile());
+    expect(trace.calls[0]).toEqual({ label: "plain", outcome: "ok", chars: 2 });
+    expect(trace.usage).toEqual({});
+    expect(trace.cost_usd).toBe(0);
   });
 
   it("uses default maxTokens of 8192", async () => {
@@ -338,7 +415,7 @@ describe("callLlm", () => {
 
     await callLlm("prompt");
 
-    expect(mockCall).toHaveBeenCalledWith("prompt", 8192);
+    expect(mockCall).toHaveBeenCalledWith("prompt", 8192, expect.any(Function));
   });
 
   it("retries on 429 with exponential backoff", async () => {
@@ -697,6 +774,61 @@ describe("reportLlmHealth", () => {
       expect.stringContaining("3/40 LLM calls failed (8%)"),
       "utf-8",
     );
+  });
+
+  it("logs the usage per model, and puts the cost of a run that paid on the run page", () => {
+    llmStats.attempted = 3;
+    llmCalls.push(
+      {
+        label: "weekly",
+        outcome: "ok",
+        chars: 9,
+        model: "claude-opus-5-5",
+        input_tokens: 75000,
+        output_tokens: 11000,
+        cost_usd: 0.52,
+      },
+      {
+        label: "agents",
+        outcome: "ok",
+        chars: 9,
+        model: "free",
+        input_tokens: 9000,
+        output_tokens: 4000,
+        cost_usd: 0,
+      },
+    );
+    const append = vi.spyOn(fs, "appendFileSync").mockReturnValue(undefined);
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    process.env["GITHUB_STEP_SUMMARY"] = "/tmp/step-summary";
+
+    reportLlmHealth();
+
+    const line =
+      "LLM cost $0.52: claude-opus-5-5 1 call, 75000 in / 11000 out tokens, $0.52; free 1 call, 9000 in / 4000 out tokens, $0";
+    expect(log).toHaveBeenCalledWith(`  [llm] ${line}`);
+    expect(append).toHaveBeenCalledWith("/tmp/step-summary", `${line}\n`, "utf-8");
+  });
+
+  it("keeps a free run's usage off the run page", () => {
+    llmStats.attempted = 3;
+    llmCalls.push({
+      label: "agents",
+      outcome: "ok",
+      chars: 9,
+      model: "free",
+      input_tokens: 9000,
+      output_tokens: 4000,
+      cost_usd: 0,
+    });
+    const append = vi.spyOn(fs, "appendFileSync").mockReturnValue(undefined);
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    process.env["GITHUB_STEP_SUMMARY"] = "/tmp/step-summary";
+
+    reportLlmHealth();
+
+    expect(log).toHaveBeenCalledWith("  [llm] LLM cost $0: free 1 call, 9000 in / 4000 out tokens, $0");
+    expect(append).not.toHaveBeenCalled();
   });
 
   it("stays silent outside Actions", () => {
