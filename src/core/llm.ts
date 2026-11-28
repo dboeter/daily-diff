@@ -80,8 +80,10 @@ export const llmStats = { attempted: 0, failed: 0 };
  * One `callLlm` call, for the day's `llm-trace.json`: `label` names the call site (`generateOr`'s
  * tag); `fallback` is a failed call whose caller then used its fallback (a placeholder, the rows'
  * descriptions); `chars` is the answer's length, so a thin answer to a listing call stands out.
- * `model` and the token and cost fields sum every attempt the provider reported usage for: a
- * cut-off first try is billed as well as its retry. They are absent when it reported none.
+ * `model` (the one that answered last) and the token and cost fields sum every attempt the
+ * provider reported usage for: a cut-off first try is billed as well as its retry. They are absent
+ * when it reported none. `by_model` splits them when the attempts were answered by more than one
+ * model (an OpenRouter fallback on the retry), so each model's usage is its own.
  */
 export interface LlmCallRecord {
   label: string;
@@ -93,8 +95,18 @@ export interface LlmCallRecord {
   output_tokens?: number;
   reasoning_tokens?: number;
   cost_usd?: number;
+  by_model?: Record<string, TokenUsage>;
 }
 export const llmCalls: LlmCallRecord[] = [];
+
+interface TokenUsage {
+  input_tokens: number;
+  output_tokens: number;
+  reasoning_tokens?: number;
+  cost_usd?: number;
+}
+
+const UNNAMED_MODEL = "unnamed model";
 
 /** Dollars to a millionth: float sums otherwise print 0.030000000000000002. */
 const roundCost = (usd: number): number => Math.round(usd * 1e6) / 1e6;
@@ -105,18 +117,33 @@ function sumOf(values: (number | undefined)[]): number | undefined {
   return known.length ? known.reduce((a, b) => a + b, 0) : undefined;
 }
 
-/** A call's attempts as its trace fields. A cost only when every attempt had one: a partial sum would read as the whole. */
-function usageFields(attempts: LlmUsage[]): Partial<LlmCallRecord> {
-  if (!attempts.length) return {};
+/** Attempts summed. A cost only when every attempt had one: a partial sum would read as the whole. */
+function tokenUsage(attempts: LlmUsage[]): TokenUsage {
   const reasoning = sumOf(attempts.map((u) => u.reasoning));
   const cost = attempts.every((u) => u.cost !== undefined) ? sumOf(attempts.map((u) => u.cost)) : undefined;
-  const model = attempts.at(-1)?.model;
   return {
-    ...(model ? { model } : {}),
     input_tokens: sumOf(attempts.map((u) => u.input)) ?? 0,
     output_tokens: sumOf(attempts.map((u) => u.output)) ?? 0,
     ...(reasoning !== undefined ? { reasoning_tokens: reasoning } : {}),
     ...(cost !== undefined ? { cost_usd: roundCost(cost) } : {}),
+  };
+}
+
+/** A call's attempts as its trace fields, split by model when more than one model answered. */
+function usageFields(attempts: LlmUsage[]): Partial<LlmCallRecord> {
+  if (!attempts.length) return {};
+  const model = attempts.at(-1)?.model;
+  const byModel = new Map<string, LlmUsage[]>();
+  for (const u of attempts) {
+    const name = u.model ?? UNNAMED_MODEL;
+    byModel.set(name, [...(byModel.get(name) ?? []), u]);
+  }
+  return {
+    ...(model ? { model } : {}),
+    ...tokenUsage(attempts),
+    ...(byModel.size > 1
+      ? { by_model: Object.fromEntries([...byModel].map(([m, us]) => [m, tokenUsage(us)])) }
+      : {}),
   };
 }
 
@@ -130,21 +157,28 @@ interface ModelUsage {
 
 /**
  * Per model, the calls that reported usage, whatever their outcome: a failed call is billed too.
- * A model's cost only when every one of its calls has one, as for a call's attempts.
+ * A call answered by two models counts once for each, with its `by_model` share. A model's cost
+ * only when every one of its calls has one, as for a call's attempts.
  */
 function llmUsageByModel(): Record<string, ModelUsage> {
   const byModel: Record<string, ModelUsage> = {};
   const unpriced = new Set<string>();
   for (const c of llmCalls) {
     if (c.input_tokens === undefined) continue;
-    const name = c.model ?? "unnamed model";
-    const m = (byModel[name] ??= { calls: 0, input_tokens: 0, output_tokens: 0 });
-    m.calls++;
-    m.input_tokens += c.input_tokens;
-    m.output_tokens += c.output_tokens ?? 0;
-    if (c.reasoning_tokens !== undefined) m.reasoning_tokens = (m.reasoning_tokens ?? 0) + c.reasoning_tokens;
-    if (c.cost_usd === undefined) unpriced.add(name);
-    else m.cost_usd = roundCost((m.cost_usd ?? 0) + c.cost_usd);
+    const { input_tokens, output_tokens = 0, reasoning_tokens, cost_usd } = c;
+    const shares: [string, TokenUsage][] = c.by_model
+      ? Object.entries(c.by_model)
+      : [[c.model ?? UNNAMED_MODEL, { input_tokens, output_tokens, reasoning_tokens, cost_usd }]];
+    for (const [name, u] of shares) {
+      const m = (byModel[name] ??= { calls: 0, input_tokens: 0, output_tokens: 0 });
+      m.calls++;
+      m.input_tokens += u.input_tokens;
+      m.output_tokens += u.output_tokens;
+      if (u.reasoning_tokens !== undefined)
+        m.reasoning_tokens = (m.reasoning_tokens ?? 0) + u.reasoning_tokens;
+      if (u.cost_usd === undefined) unpriced.add(name);
+      else m.cost_usd = roundCost((m.cost_usd ?? 0) + u.cost_usd);
+    }
   }
   for (const name of unpriced) delete byModel[name]?.cost_usd;
   return byModel;

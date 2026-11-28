@@ -367,6 +367,43 @@ describe("callLlm", () => {
     expect(trace.cost_usd).toBe(0.03);
   });
 
+  // An OpenRouter retry can be answered by a fallback model: each model keeps its own share.
+  it("splits a call's usage by model when its attempts were answered by different models", async () => {
+    mockCall
+      .mockImplementationOnce((_p, maxTokens, onUsage) => {
+        onUsage?.({ model: "a/primary", input: 1000, output: 500, cost: 0.01 });
+        return Promise.reject(new TruncatedResponseError("mock", maxTokens));
+      })
+      .mockImplementationOnce((_p, _m, onUsage) => {
+        onUsage?.({ model: "b/fallback", input: 1000, output: 700, cost: 0.02 });
+        return Promise.resolve("answer");
+      });
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    await callLlm("prompt", 500, "agents");
+    logged.mockRestore();
+
+    const trace = JSON.parse(llmTraceFile());
+    expect(trace.calls[0]).toEqual({
+      label: "agents",
+      outcome: "ok",
+      chars: 6,
+      model: "b/fallback",
+      input_tokens: 2000,
+      output_tokens: 1200,
+      cost_usd: 0.03,
+      by_model: {
+        "a/primary": { input_tokens: 1000, output_tokens: 500, cost_usd: 0.01 },
+        "b/fallback": { input_tokens: 1000, output_tokens: 700, cost_usd: 0.02 },
+      },
+    });
+    expect(trace.usage).toEqual({
+      "a/primary": { calls: 1, input_tokens: 1000, output_tokens: 500, cost_usd: 0.01 },
+      "b/fallback": { calls: 1, input_tokens: 1000, output_tokens: 700, cost_usd: 0.02 },
+    });
+    expect(trace.cost_usd).toBe(0.03);
+  });
+
   it("traces a failed call's tokens, and sums each model's calls in the header", async () => {
     mockCall
       .mockImplementationOnce((_p, _m, onUsage) => {
