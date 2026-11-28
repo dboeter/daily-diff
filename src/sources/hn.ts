@@ -19,6 +19,8 @@ export interface HnStory {
   createdAt: string;
   /** The linked page's og:description or meta description, else its article's opening, or a text post's own text; absent when none. */
   description?: string;
+  /** Its article's opening when the page has no meta description (`storyText`); for the summaries only. */
+  opening?: string;
 }
 
 export interface HnData {
@@ -198,10 +200,22 @@ const NOT_ARTICLE =
   /<(script|style|noscript|svg|nav|header|footer|aside|form|figure|template)\b[\s\S]*?<\/\1>/gi;
 
 /**
+ * A bot check's title, which can come with a 200: on 2026-11-28 Bloomberg's ("Are you a robot?")
+ * would have made three stories' opening its "supports JavaScript and cookies" notice.
+ */
+const BOT_CHECK_TITLE =
+  /are you a robot|captcha|access denied|just a moment|attention required|verify you are human/i;
+/** A notice on a page that lets the fetch through, not the article's text. */
+const NOTICE_PARAGRAPH =
+  /(enable|supports?) JavaScript|cookie (policy|settings|preferences)|we use cookies|not a robot/i;
+
+/**
  * The first paragraphs of a page's article (`<article>`, else `<main>`, else `<body>`), as plain
- * text cut at `maxChars`; "" when it has none, as a page that renders in the browser does.
+ * text cut at `maxChars`; "" when it has none, as a page that renders in the browser does, or when
+ * the page is a bot check.
  */
 export function articleOpening(html: string, maxChars = OPENING_MAX_CHARS): string {
+  if (BOT_CHECK_TITLE.test(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "")) return "";
   const scope =
     html.match(/<article\b[\s\S]*?(?:<\/article>|$)/i)?.[0] ??
     html.match(/<main\b[\s\S]*?(?:<\/main>|$)/i)?.[0] ??
@@ -209,7 +223,7 @@ export function articleOpening(html: string, maxChars = OPENING_MAX_CHARS): stri
     "";
   const paragraphs = [...scope.replace(NOT_ARTICLE, " ").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
     .map(([, p]) => plainText(p!, Infinity))
-    .filter((p) => p.length >= OPENING_MIN_PARAGRAPH);
+    .filter((p) => p.length >= OPENING_MIN_PARAGRAPH && !NOTICE_PARAGRAPH.test(p));
   return plainText(paragraphs.join(" "), maxChars);
 }
 
@@ -225,21 +239,27 @@ export async function pageDescription(url: string, maxChars = DESCRIPTION_MAX_CH
 
 /**
  * A community story's page description, else the opening of its article, from the same request.
- * Not for a release announcement or a site: a landing page's body is no description of it.
+ * The opening is a field of its own, for the summaries prompt only: news matching and Jev read the
+ * description, and on 2026-11-26 an essay's opening named Claude Code and Codex in passing, which
+ * would have made it News of both. Not for a release announcement or a site: a landing page's body
+ * describes nothing.
  */
-export async function storyDescription(url: string): Promise<string> {
+export async function storyText(url: string): Promise<{ description?: string; opening?: string }> {
   try {
     const html = await fetchHead(url);
-    return html ? metaDescription(html) || articleOpening(html) : "";
+    if (!html) return {};
+    const description = metaDescription(html);
+    if (description) return { description };
+    const opening = articleOpening(html);
+    return opening ? { opening } : {};
   } catch {
-    return "";
+    return {};
   }
 }
 
 async function withDescription(story: HnStory): Promise<HnStory> {
   if (story.url === story.hnUrl) return story;
-  const description = await storyDescription(story.url);
-  return description ? { ...story, description } : story;
+  return { ...story, ...(await storyText(story.url)) };
 }
 
 // ---------------------------------------------------------------------------

@@ -517,6 +517,11 @@ describe("buildSpottedSummariesPrompt", () => {
       "1. Story 1 (Hacker News, example.com, 10 points, 3 comments) — description: The page says this.",
     );
     expect(prompt).toContain("2. Story 2 (Lobste.rs, blog.dev, 10 points, 3 comments) — (no description)");
+    // Labelled "opening:" with its own rule, the model wrote about its input instead (2026-11-28 test).
+    const opened = numberRows([
+      { ...story("3"), opening: "The article's first lines.", page: "agents" as const },
+    ]);
+    expect(buildSpottedSummariesPrompt(opened, DATE)).toContain("— description: The article's first lines.");
     expect(prompt).toContain("`N: <1-2 sentences>`");
     expect(prompt).toContain("2 lines in total");
     expect(prompt).toMatch(/Describe no comment thread/);

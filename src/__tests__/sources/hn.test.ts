@@ -169,6 +169,20 @@ describe("articleOpening", () => {
     );
   });
 
+  // 2026-11-28: Bloomberg answered a story's link with its bot check, and its paragraphs became the opening.
+  it("gives nothing for a bot check, and drops a page's JavaScript and cookie notices", () => {
+    const notice =
+      "Please make sure your browser supports JavaScript and cookies and that you are not blocking them.";
+    const pitch = long("Get the most important global markets news with a subscription.");
+    expect(
+      articleOpening(`<title>Bloomberg - Are you a robot?</title><body><p>${notice}</p><p>${pitch}</p>`),
+    ).toBe("");
+    expect(articleOpening(`<title>Just a moment...</title><body><p>${pitch}</p>`)).toBe("");
+    expect(articleOpening(`<body><p>${notice}</p><p>${long("The real first paragraph.")}</p>`)).toMatch(
+      /^The real first paragraph\./,
+    );
+  });
+
   it("cuts at the given length, and is empty without a paragraph", () => {
     expect(articleOpening(`<article><p>${long("Cut me.")}</p></article>`, 20)).toBe("Cut me. and more wor…");
     expect(articleOpening(`<body><div id="app"></div></body>`, 800)).toBe("");
@@ -230,9 +244,11 @@ describe("fetchHnData descriptions", () => {
     });
 
     const { stories } = await fetchHnData();
-    const description = stories[0]!.description!;
-    expect(description).toMatch(/^Like many people with engineering degrees/);
-    expect(description).toHaveLength(801); // 800 and the cut's ellipsis
+    const got = stories[0]!.opening!;
+    expect(got).toMatch(/^Like many people with engineering degrees/);
+    expect(got).toHaveLength(801); // 800 and the cut's ellipsis
+    // Not its description: news matching and Jev read that, and an opening names tools in passing.
+    expect(stories[0]!.description).toBeUndefined();
   });
 
   // A release announcement or a Radar row's site is a landing page: its body is no description.

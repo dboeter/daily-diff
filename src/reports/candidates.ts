@@ -148,7 +148,8 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
       url: story.url,
       discussion: story.discussionUrl,
       published: story.published,
-      text: textOf(story.description),
+      // The opening, when its page had no description: the row's summary was written from it.
+      text: textOf(story.description ?? story.opening),
     })),
     ...s.labs.flatMap((r) =>
       r.newItems.map((post): Candidate => ({

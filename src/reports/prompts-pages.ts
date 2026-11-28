@@ -197,9 +197,15 @@ ${sourceFidelityRules()}
 `;
 }
 
-/** A story's line in a summaries prompt: title, source, site, counts and its description. */
-const storyLine = (r: StoryRow): string =>
-  `${r.title} (${SPOTTED.sources[r.source]}, ${siteOf(r.url) || r.url}, ${SPOTTED.counts(r.source, r.points, r.comments)}) — ${r.description ? `description: ${r.description}` : "(no description)"}`;
+/**
+ * A story's line in a summaries prompt: title, source, site, counts and its description, else its
+ * article's opening under the same label: labelled "opening:" with a rule of its own, the model wrote
+ * about its input ("the opening does not yet describe…", 2026-11-28 test).
+ */
+const storyLine = (r: StoryRow): string => {
+  const text = r.description ?? r.opening;
+  return `${r.title} (${SPOTTED.sources[r.source]}, ${siteOf(r.url) || r.url}, ${SPOTTED.counts(r.source, r.points, r.comments)}) — ${text ? `description: ${text}` : "(no description)"}`;
+};
 
 /**
  * The story summary rules (Spotted and Trends' Most discussed rows, one call). A story
