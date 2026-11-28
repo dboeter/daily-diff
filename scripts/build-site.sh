@@ -4,6 +4,7 @@
 # reports. Also the local preview: serve the out-dir with any static server.
 #
 # Usage: bash scripts/build-site.sh [out-dir]   (default: dist/site)
+# Needs jq (on GitHub's runners already), for the latest/ copies below.
 set -euo pipefail
 
 out="${1:-dist/site}"

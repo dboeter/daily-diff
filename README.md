@@ -58,6 +58,7 @@ Each day also has an overview with every page's highlights and the dated items o
 
 - **Web**: [dboeter.github.io/daily-diff](https://dboeter.github.io/daily-diff)
 - **RSS**: [feed.xml](https://dboeter.github.io/daily-diff/feed.xml), or one feed per page
+- **Plain Markdown**: `latest/<id>.md` is each page's newest edition, e.g. [latest/ai-data.md](https://dboeter.github.io/daily-diff/latest/ai-data.md); [llms.txt](https://dboeter.github.io/daily-diff/llms.txt) lists them all
 - **In your AI client**, through the MCP server:
 
   ```bash
