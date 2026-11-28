@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { toRfc822, escapeXml, selectFeedItems } from "../../cli/manifest.ts";
+import fs from "node:fs";
+import { toRfc822, escapeXml, selectFeedItems, buildLlmsTxt } from "../../cli/manifest.ts";
+import { LIVE_REPORT_IDS } from "../../core/strings.ts";
 
 // ---------------------------------------------------------------------------
 // toRfc822
@@ -93,5 +95,45 @@ describe("selectFeedItems", () => {
   it("caps a feed at 30 items", () => {
     const days = Array.from({ length: 40 }, (_, i) => ({ date: `2026-09-${i}`, reports: ["ai-data"] }));
     expect(selectFeedItems(days, "ai-data")).toHaveLength(30);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// buildLlmsTxt
+// ---------------------------------------------------------------------------
+
+describe("buildLlmsTxt", () => {
+  const text = buildLlmsTxt();
+
+  it("opens with the site's name and a one-line summary, as llmstxt.org asks", () => {
+    expect(text).toMatch(/^# Daily Diff\n\n> \S/);
+  });
+
+  it("links every live report's latest page and feed", () => {
+    for (const id of LIVE_REPORT_IDS) {
+      expect(text).toContain(`https://dboeter.github.io/daily-diff/latest/${id}.md`);
+      expect(text).toContain(`https://dboeter.github.io/daily-diff/feeds/${id}.xml`);
+    }
+  });
+
+  it("names the archive's path, the manifest and the MCP server", () => {
+    expect(text).toContain("https://dboeter.github.io/daily-diff/digests/YYYY-MM-DD/<id>.md");
+    expect(text).toContain("https://dboeter.github.io/daily-diff/manifest.json");
+    expect(text).toContain("https://daily-diff-mcp.dboeter.workers.dev");
+  });
+
+  // llmstxt.org's file lists are Markdown links; scripts/build-site.sh copies the newest day's files there.
+  it("links the newest day's JSON files", () => {
+    for (const file of ["highlights.json", "talked-about.json", "coming-up.json"]) {
+      expect(text).toContain(`[${file}](https://dboeter.github.io/daily-diff/latest/${file})`);
+    }
+  });
+
+  it("is the committed site/llms.txt", () => {
+    expect(fs.readFileSync("site/llms.txt", "utf8")).toBe(text);
+  });
+
+  it("links no archive-only report", () => {
+    expect(text).not.toContain("ai-hn");
   });
 });

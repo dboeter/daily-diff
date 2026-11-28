@@ -25,7 +25,7 @@ pnpm lint:fix       # ESLint --fix
 pnpm format         # Prettier --write src scripts
 pnpm format:check   # Prettier --check src scripts
 pnpm readme         # regenerate README's tracked-repo tables from config.yml (--check: fail if stale)
-pnpm site           # assemble the published site (site/ + digests/) in dist/site, for a local preview
+pnpm site           # assemble the published site (site/ + digests/) in dist/site, for a local preview (needs jq)
 pnpm feeds:check    # fetch every data.feeds and data.community source and list status and item count (also the "Check feeds" workflow)
 ```
 
@@ -255,13 +255,14 @@ Every Jev judgment except ArXiv's goes through `judgeItems` (`src/core/jev.ts`) 
 - The Markdown keeps ISO dates, for GitHub Issues, RSS and the MCP server; `decorateReport` formats them in the web UI and stacks tables of 3+ columns on a phone (2 columns too when one is prose), with the `PROSE_COLUMNS` at full width and a cell that holds only `—` left out; on a wider screen a table too wide for the column scrolls sideways.
 - MCP server: `mcp/`, a Cloudflare Worker that reads the reports from GitHub Pages, so new digests need no deploy. `.github/workflows/deploy-mcp.yml` deploys it on pushes to `main` that touch `mcp/`. `mcp/` has its own `package.json`; run `pnpm run deploy` there, not `pnpm deploy` (pnpm's workspace command).
 - RSS: `site/feed.xml` (the latest 30 items across reports) and one `site/feeds/<id>.xml` per live report, from `pnpm manifest`.
+- `pnpm manifest` also writes `site/llms.txt` (`buildLlmsTxt`: the latest pages, the newest day's JSON files, the feeds and the MCP server). It holds no date, so it changes only with its code or the strings it reads (`REPORTS`, `REPORT_ABOUT`, `WEEKLY_REPORT_IDS`); a test fails when the committed file is stale. At deploy time `scripts/build-site.sh` copies each live report's newest page to `latest/<id>.md`, and the newest day's `highlights.json`, `talked-about.json` and `coming-up.json` to `latest/`, from the manifest's `dates` with jq, so the repo holds no second copy; a missing file is a warning, not a failed deploy.
 - GitHub Pages is deployed by `.github/workflows/deploy-site.yml`, which publishes the folder `scripts/build-site.sh` assembles: the content of `site/` at the site root and `digests/` next to it, so `index.html` is not servable from the repo as it is. `pnpm site` assembles the same folder in `dist/site` for a local preview. It runs on every push to `main`. The daily workflow commits the digest, then the manifest and feeds, pushes once and, as its last step, starts the deploy itself: a push made with `GITHUB_TOKEN` starts no `on: push` workflow.
 
 ## Adding a new report type
 
 1. Create a data fetcher (or add to an existing one). For a repo-backed report, add its key to `SECTION_KEYS` in `src/core/config.ts`: that loads it as a `SectionConfig` (`title`, `subject`, `repos`) and lists it in README.md, which then needs a `<!-- tracked:<key> -->` … `<!-- /tracked:<key> -->` marker pair (`pnpm readme` fills it in). Its prompt wording comes from `PROJECT_SCOPE` (`src/core/strings.ts`) and its `subject`. Any other `config.yml` key needs its own `RawConfig`/`RadarConfig`/`loadConfig` entry: a section with no schema entry is silently ignored. Decide daily vs weekly: a weekly report gates its fetch and save on `isWeeklyRun`, and its id goes in `WEEKLY_REPORT_IDS`.
 2. Add a `buildXxxPrompt` function in `src/reports/prompts-pages.ts` (page prompts) or `src/reports/prompts.ts` (repo-level prompts).
-3. Add its square emoji and matching color, name and issue label to `REPORTS` in `src/core/strings.ts` (a square no other report uses, never green or red; the name cadence-neutral: no "daily"/"weekly"); the H1, issue title and labels derive from it.
+3. Add its square emoji and matching color, name and issue label to `REPORTS`, and its one line to `REPORT_ABOUT` (for `llms.txt`), in `src/core/strings.ts` (a square no other report uses, never green or red; the name cadence-neutral: no "daily"/"weekly"); the H1, issue title and labels derive from it.
 4. Add a `buildXxxReport` function in `src/reports/pages.ts` that returns a `SavedReport` and makes the report's LLM calls.
 5. Wire it into `fetchAllData` and the save phase in `src/index.ts`. The fetcher never throws: it catches its own failure and returns its empty value (`fetchSuccess: false`).
 6. Add a label color entry in `LABEL_COLORS` in `src/core/github.ts`.
