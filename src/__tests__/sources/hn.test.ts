@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchHnData, metaDescription } from "../../sources/hn.ts";
+import { articleOpening, fetchHnData, metaDescription, pageDescription } from "../../sources/hn.ts";
 
 function jsonResponse(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -147,6 +147,77 @@ describe("metaDescription", () => {
   });
 });
 
+describe("articleOpening", () => {
+  const long = (s: string) =>
+    `${s} ${"and more words that make this a paragraph of real text. ".repeat(2)}`.trim();
+
+  it("takes the article's paragraphs, not the page's navigation or footer", () => {
+    const html = `<body><nav><p>${long("Home, archive and about")}</p></nav>
+      <article><p>${long("I spent a month using coding agents.")}</p><p>Short byline.</p>
+      <p>${long("The production function had changed.")}</p></article>
+      <footer><p>${long("Copyright and newsletter signup")}</p></footer></body>`;
+    const text = articleOpening(html, 1000);
+    expect(text).toMatch(/^I spent a month using coding agents\./);
+    expect(text).toContain("The production function had changed.");
+    expect(text).not.toMatch(/Home, archive|Short byline|Copyright/);
+  });
+
+  it("reads <main>, else <body>, when the page has no <article>", () => {
+    expect(articleOpening(`<main><p>${long("Main text.")}</p></main>`, 1000)).toMatch(/^Main text\./);
+    expect(articleOpening(`<body><script>var x;</script><p>${long("Body text.")}</p>`, 1000)).toMatch(
+      /^Body text\./,
+    );
+  });
+
+  // 2026-11-28: Bloomberg answered a story's link with its bot check, and its paragraphs became the opening.
+  it("gives nothing for a bot check, and drops a page's JavaScript and cookie notices", () => {
+    const notice =
+      "Please make sure your browser supports JavaScript and cookies and that you are not blocking them.";
+    const pitch = long("Get the most important global markets news with a subscription.");
+    expect(
+      articleOpening(`<title>Bloomberg - Are you a robot?</title><body><p>${notice}</p><p>${pitch}</p>`),
+    ).toBe("");
+    expect(articleOpening(`<title>Just a moment...</title><body><p>${pitch}</p>`)).toBe("");
+    expect(articleOpening(`<body><p>${notice}</p><p>${long("The real first paragraph.")}</p>`)).toMatch(
+      /^The real first paragraph\./,
+    );
+  });
+
+  it("reads past an <article> without text of its own: a teaser in an aside, a card", () => {
+    expect(
+      articleOpening(
+        `<body><aside><article><p>${long("Related teaser.")}</p></article></aside><main><p>${long("Main text.")}</p></main></body>`,
+        1000,
+      ),
+    ).toMatch(/^Main text\./);
+    expect(
+      articleOpening(
+        `<body><article><a href="/x">Card</a></article><p>${long("Body text.")}</p></body>`,
+        1000,
+      ),
+    ).toMatch(/^Body text\./);
+  });
+
+  // An ASP.NET Web Forms page wraps its whole body in one <form>.
+  it("reads a page whose body is one <form>", () => {
+    expect(
+      articleOpening(`<body><form id="aspnetForm"><p>${long("Form text.")}</p></form></body>`, 1000),
+    ).toMatch(/^Form text\./);
+  });
+
+  it("keeps an article about CAPTCHAs, or one whose text names JavaScript support", () => {
+    const text = long("TypeScript 7 supports JavaScript decorators without a flag.");
+    expect(
+      articleOpening(`<title>AI agents now solve CAPTCHAs</title><article><p>${text}</p></article>`),
+    ).toMatch(/^TypeScript 7 supports JavaScript decorators/);
+  });
+
+  it("cuts at the given length, and is empty without a paragraph", () => {
+    expect(articleOpening(`<article><p>${long("Cut me.")}</p></article>`, 20)).toBe("Cut me. and more wor…");
+    expect(articleOpening(`<body><div id="app"></div></body>`, 800)).toBe("");
+  });
+});
+
 // 2026-10-19: with titles only, summaries guessed what "Neural networks are clean" argues.
 describe("fetchHnData descriptions", () => {
   afterEach(() => {
@@ -174,6 +245,52 @@ describe("fetchHnData descriptions", () => {
 
     const { stories } = await fetchHnData();
     expect(stories.map((s) => s.description)).toEqual(["Sparse features generalize.", undefined]);
+  });
+
+  // 2026-11-26: "Multiagent coding is the future" (kalzumeus.com, 62 points) showed "—": the page
+  // has no meta description. 300 characters of its opening are the author's career anecdote; 800
+  // reach the subject, and the summary written from them was right (2026-11-28 test).
+  it("gives a story whose page has no meta description the opening of its article, up to 800 characters", async () => {
+    const opening = "Like many people with engineering degrees, I did not stay an engineer. ".repeat(20);
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.endsWith("/topstories.json")) return jsonResponse([4]);
+      if (url === "https://example.com/essay") {
+        return new Response(
+          `<head><title>Essay</title></head><body><article><p>${opening}</p></article></body>`,
+          {
+            headers: { "Content-Type": "text/html" },
+          },
+        );
+      }
+      return jsonResponse({
+        id: 4,
+        type: "story",
+        title: "Multiagent coding is the future (AI)",
+        score: 62,
+        url: "https://example.com/essay",
+      });
+    });
+
+    const { stories } = await fetchHnData();
+    const got = stories[0]!.opening!;
+    expect(got).toMatch(/^Like many people with engineering degrees/);
+    expect(got).toHaveLength(801); // 800 and the cut's ellipsis
+    // Not its description: news matching and Jev read that, and an opening names tools in passing.
+    expect(stories[0]!.description).toBeUndefined();
+  });
+
+  // A release announcement or a Radar row's site is a landing page: its body is no description.
+  it("leaves pageDescription to the meta description", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        `<body><article><p>${"A landing page paragraph that is long enough to count. ".repeat(3)}</p></article></body>`,
+        {
+          headers: { "Content-Type": "text/html" },
+        },
+      ),
+    );
+    expect(await pageDescription("https://example.com/landing")).toBe("");
   });
 
   // 2026-11-25: "Ask HN: Anthropic is accusing my company of distilling" (258 points) showed "—",

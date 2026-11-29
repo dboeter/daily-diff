@@ -103,6 +103,15 @@ describe("agentMatcher", () => {
 // ---------------------------------------------------------------------------
 
 describe("matchProjectNews", () => {
+  // 2026-11-26: "Multiagent coding is the future" names Claude Code and Codex in its opening only.
+  it("does not match a story by its article opening, which names tools in passing", () => {
+    const essay = {
+      ...story("Multiagent coding is the future"),
+      opening: "A month with Claude Code changed my mind.",
+    };
+    expect(matchProjectNews([claudeCode], { stories: [essay] }).get("claude-code")).toEqual([]);
+  });
+
   it("assigns HN stories to the agents they mention", () => {
     const news = matchProjectNews([claudeCode, openclaw], {
       stories: hn("Claude Code hooks deep dive", "OpenClaw vs Claude Code", "Unrelated GPU news"),

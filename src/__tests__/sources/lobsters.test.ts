@@ -90,4 +90,34 @@ describe("fetchLobstersData", () => {
     ]);
     expect(pages).toEqual(["https://example.com/post"]);
   });
+
+  it("gives a link story whose page has no meta description the opening of its article", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const opening = "The first paragraph of the post, long enough to be its text and not a byline. ".repeat(
+      2,
+    );
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url === "https://lobste.rs/t/ai.json") {
+        return Response.json([
+          {
+            short_id: "essay",
+            title: "essay",
+            url: "https://example.com/essay",
+            comments_url: "https://lobste.rs/s/essay",
+            score: 5,
+            comment_count: 1,
+            created_at: new Date().toISOString(),
+          },
+        ]);
+      }
+      if (url.endsWith(".json")) return Response.json([]);
+      return new Response(`<body><article><p>${opening}</p></article></body>`, {
+        headers: { "content-type": "text/html" },
+      });
+    });
+    const { stories } = await fetchLobstersData();
+    expect(stories[0]).toMatchObject({ id: "essay", opening: expect.stringMatching(/^The first paragraph/) });
+    expect(stories[0]).not.toHaveProperty("description");
+  });
 });

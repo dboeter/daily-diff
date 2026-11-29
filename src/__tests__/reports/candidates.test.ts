@@ -300,6 +300,14 @@ describe("buildCandidates", () => {
     expect(out.map((c) => c.url)).toEqual(["https://openrouter.ai/o/a-pro", "https://openrouter.ai/o/b"]);
   });
 
+  it("gives a story with only an article opening that opening as its text, as its summary was written from it", () => {
+    const opened: Story = { ...story, description: undefined, opening: "The first lines." };
+    const [candidate] = buildCandidates({ ...sources, agents: [], data: [], stories: [opened] }).filter(
+      (c) => c.kind === "story",
+    );
+    expect(candidate!.text).toBe("The first lines.");
+  });
+
   it("collapses whitespace and cuts the text to 1500 characters", () => {
     const body = `${"word  ".repeat(500)}\n\n${"x".repeat(1000)}`;
     const out = buildCandidates({

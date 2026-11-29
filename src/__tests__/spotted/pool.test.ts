@@ -101,6 +101,26 @@ describe("storiesFrom", () => {
       ["devto:9", "https://dev.to/x/d", 20, undefined],
     ]);
   });
+
+  it("keeps a page's article opening apart from its description, without the cut's ellipsis", () => {
+    const hnStory = {
+      id: "2",
+      title: "Essay",
+      url: "https://e.com",
+      hnUrl: "https://news.ycombinator.com/item?id=2",
+      points: 62,
+      comments: 66,
+      createdAt: "2026-11-25T00:00:00Z",
+      opening: "I spent a month with coding agents…",
+    };
+    const [s] = storiesFrom(
+      { fetchSuccess: true, stories: [hnStory] },
+      { fetchSuccess: true, stories: [] },
+      { fetchSuccess: true, articles: [] },
+    );
+    expect(s).toMatchObject({ id: "hn:2", opening: "I spent a month with coding agents" });
+    expect(s).not.toHaveProperty("description");
+  });
 });
 
 describe("freshStories", () => {
@@ -190,6 +210,11 @@ describe("nextLog", () => {
     const next = nextLog(log, [a, b], [a.id, b.id], DATE);
     expect(next.items[a.id]).toMatchObject({ firstSeen: DATE, shown: DATE });
     expect(next.items[b.id]!.shown).toBe("2026-10-20");
+  });
+
+  it("does not log a story's article opening", () => {
+    const s = { ...story("o"), opening: "The article's first lines." };
+    expect(nextLog({ items: {} }, [s], [], DATE).items[s.id]).not.toHaveProperty("opening");
   });
 
   it("logs a story's description, cut at 300 characters", () => {
