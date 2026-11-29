@@ -13,7 +13,126 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-data.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 28 Nov 2026 07:34:25 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 07:09:01 +0000</lastBuildDate>
+    <item>
+      <title>Data Engineering 2026-11-29</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-29/ai-data</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-29/ai-data</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Data Engineering 2026-11-29 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟨 Data Engineering Vendor items: 0 | Projects: 26 | Active today: 1 | Stable releases: 1 | Prereleases skipped: 1 | Spotted: 2 | Generated: 2026-11-29 07:07 UTC Highlights No item stands out today. Action required Date Item Platform What to do 2026-11-30 Upcoming end of life for the Genie One MCP Beta endpoint Azure Databricks The Genie One MCP Beta endpoint at https://&amp;lt;workspace-hostname&amp;gt;/api/2.0/mcp/genie ...</description>
+      <content:encoded><![CDATA[<h1>Data Engineering 2026-11-29</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-29">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-29/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-29/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟨 Data Engineering</strong></p>
+<blockquote>
+<p>Vendor items: 0 | Projects: 26 | Active today: 1 | Stable releases: 1 | Prereleases skipped: 1 | Spotted: 2 | Generated: 2026-11-29 07:07 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>No item stands out today.</li>
+</ul>
+<hr>
+<h2>Action required</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Platform</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-end-of-life-for-the-genie-one-mcp-beta-endpoint">Upcoming end of life for the Genie One MCP Beta endpoint</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">The Genie One MCP Beta endpoint at <code>https://&lt;workspace-hostname&gt;/api/2.0/mcp/genie</code> reaches end of life on November 30, 2026, after which requests fail; migrate all workloads to the <code>system.ai.genie_one_mcp</code> MCP in Unity Gateway.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gpt-5-and-gpt-5-mini-will-be-retired-on-december-11-2026">GPT-5 and GPT-5 mini will be retired on December 11, 2026</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Recommended: migrate GPT-5 to OpenAI GPT-6.1 Sol and GPT-5 mini to OpenAI GPT-6.1 Terra by December 11, 2026, when both models are retired.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gpt-5-nano-will-be-retired-on-december-11-2026">GPT-5 nano will be retired on December 11, 2026</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Migrate to GPT-6 Luna (the recommended replacement) before December 11, 2026: GPT-5 nano is retired on that date and API calls to it are not redirected afterward.</td>
+</tr>
+<tr>
+<td align="left">2027-01-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-breaking-change-array_contains-with-a-constant-empty-array-will-return-null-for-a-null-value">Upcoming breaking change: array_contains with a constant empty array will return NULL for a NULL value</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Use <code>size(arr) &gt; 0 AND array_contains(arr, value)</code> to keep prior results: starting on or after January 15, 2027, with ANSI mode enabled in Databricks Runtime 19 and above, <code>array_contains(arr, value)</code> returns NULL instead of false when arr is a constant empty array and value is NULL. <code>map_contains_key(map, key)</code> with a constant empty map changes the same way, so <code>NOT array_contains(arr, value)</code> no longer matches rows where value is NULL.</td>
+</tr>
+<tr>
+<td align="left">2027-01-31</td>
+<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_06_2026">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will no longer support the following fields</a></td>
+<td align="left">BigQuery</td>
+<td align="left">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will drop support for the <code>legacyMode</code> field in the DeliveryProfile dataset schema and the <code>permitSkuSharing</code> field in the FulfillmentService dataset schema.</td>
+</tr>
+<tr>
+<td align="left">2027-02-04</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#zhipu-ai-glm-52-is-scheduled-for-retirement">Zhipu AI GLM 5.2 is scheduled for retirement</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Zhipu AI GLM 5.2 is deprecated and will be retired on February 4, 2027, requiring migration to GLM 5.3 per the Legacy, deprecated, and retired models guidance.</td>
+</tr>
+<tr>
+<td align="left">2027-02-25</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#latest-automatic-expiration-date-for-legacy-opensharing-open-recipient-tokens-moved-to-february-25-2027">Latest automatic expiration date for legacy OpenSharing open recipient tokens moved to February 25, 2027</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Recommended: rotate these tokens before February 25, 2027: OpenSharing open recipient tokens issued before February 25, 2026, with expiration dates after February 25, 2027, or with no expiration now auto-expire on February 25, 2027 (previously December 8, 2026), and rotated tokens use the new recipient-specific URL format.</td>
+</tr>
+<tr>
+<td align="left">2027-08-19</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#all-unity-catalog-managed-tables-will-be-upgraded-to-catalog-commits">All Unity Catalog managed tables will be upgraded to catalog commits</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">After Databricks Runtime 15.4 LTS end of support on August 19, 2027, all Unity Catalog managed tables will be automatically upgraded to <code>catalog commits</code>, making Unity Catalog the system of coordination and enabling multi-statement transactions, external engine writes, and consistent governance; clients must plan for this breaking change before the 2027 deadline.</td>
+</tr>
+<tr>
+<td align="left">2027-08-31</td>
+<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026">The BigQuery Storage API v1beta1 is deprecated and will be shut down on August 31, 2027</a></td>
+<td align="left">BigQuery</td>
+<td align="left">Migrate workloads from <code>v1beta1</code> to <code>v1</code> by August 31, 2027: after that date calls to the <code>v1beta1</code> endpoint fail with a <code>NOT_FOUND</code> error, so update connectors and client libraries to versions that default to the <code>v1</code> API.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Snowflake</h2>
+<h3>Apache Polaris</h3>
+<ul>
+<li><strong>Release:</strong> Apache Polaris <a href="https://github.com/apache/polaris/releases/tag/apache-polaris-1.9.1">apache-polaris-1.9.1</a> includes source and binary distributions, a Helm chart package, Maven artifacts, and Docker images <code>apache/polaris:1.9.1</code> and <code>apache/polaris-admin:1.9.1</code>, with GPG signatures and SHA-512 checksums for verification.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/snowflakedb/snowpark-python">Snowpark Python</a>, <a href="https://github.com/snowflakedb/snowflake-connector-python">Snowflake Connector for Python</a>, <a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a></p>
+<hr>
+<p>Nothing new from Databricks (<a href="https://github.com/delta-io/delta">Delta Lake</a>, <a href="https://github.com/delta-io/delta-rs">delta-rs</a>, <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/mlflow/mlflow">MLflow</a>, <a href="https://github.com/databricks/cli">Databricks CLI</a>, <a href="https://github.com/databricks/dbt-databricks">dbt-databricks</a>, <a href="https://github.com/databricks/terraform-provider-databricks">Terraform provider for Databricks</a>), Azure / Fabric &amp; GCP or Open-source stack (<a href="https://github.com/dbt-labs/dbt">dbt Core</a>, <a href="https://github.com/SQLMesh/sqlmesh">SQLMesh</a>, <a href="https://github.com/apache/airflow">Apache Airflow</a>, <a href="https://github.com/dagster-io/dagster">Dagster</a>, <a href="https://github.com/PrefectHQ/prefect">Prefect</a>, <a href="https://github.com/dlt-hub/dlt">dlt</a>, <a href="https://github.com/apache/iceberg">Apache Iceberg</a>, <a href="https://github.com/apache/iceberg-python">PyIceberg</a>, <a href="https://github.com/duckdb/duckdb">DuckDB</a>, <a href="https://github.com/pola-rs/polars">Polars</a>, <a href="https://github.com/trinodb/trino">Trino</a>, <a href="https://github.com/great-expectations/great_expectations">Great Expectations</a>, <a href="https://github.com/sodadata/soda-core">Soda Core</a>, <a href="https://github.com/OpenLineage/OpenLineage">OpenLineage</a>, <a href="https://github.com/open-metadata/OpenMetadata">OpenMetadata</a>) today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://rishigoomar.com/postgresql-19-what-changes-when-you-upgrade-from-18">What Changes When You Upgrade from PostgreSQL 18 to 19</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50658063">92 points, 24 comments</a></td>
+<td align="left">The author ran PostgreSQL 18.6 and 19.0 side by side to test day-to-day upgrade changes including faster foreign-key inserts, native REPACK, ON CONFLICT DO SELECT and WAIT FOR LSN.</td>
+</tr>
+<tr>
+<td align="left">Show HN: Peat, a fork of Neon&#39;s serverless Postgres, on Postgres 18 and 19 (<a href="https://github.com/Zabaca/peat">Zabaca/peat</a>)</td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50682897">69 points, 13 comments</a></td>
+<td align="left">A Show HN for Peat, a fork of Neon&#39;s open-source serverless Postgres kept on the latest PostgreSQL (19) with a Kubernetes operator, not affiliated with Neon or Databricks.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Data Engineering 2026-11-28</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-28/ai-data</link>
@@ -5191,195 +5310,6 @@
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50309439">11 points, 0 comments</a></td>
 <td align="left">PostgreSQL 19&#39;s release is delayed until at least November due to the burden of AI/LLM-related features.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Data Engineering 2026-10-30</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-10-30/ai-data</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-10-30/ai-data</guid>
-      <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Data Engineering 2026-10-30 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Vendor items: 10 | Projects: 17 | Active today: 7 | Stable releases: 4 | Prereleases (not covered): 0 | Generated: 2026-10-30 05:34 UTC Highlights dbt-databricks v1.13.0 introduces a breaking change for view models: views now use a single materialization regardless of use_materialization_v2; with the flag off, view_update_via_alter alters Unity Catalog views in place and fails on ...</description>
-      <content:encoded><![CDATA[<h1>Data Engineering 2026-10-30</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-10-30">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-10-30/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-10-30/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-10-30/ai-policy">🟧 AI Policy</a> · <strong>🟨 Data Engineering</strong></p>
-<blockquote>
-<p>Vendor items: 10 | Projects: 17 | Active today: 7 | Stable releases: 4 | Prereleases (not covered): 0 | Generated: 2026-10-30 05:34 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>dbt-databricks v1.13.0 introduces a breaking change for view models: views now use a single materialization regardless of <code>use_materialization_v2</code>; with the flag off, <code>view_update_via_alter</code> alters Unity Catalog views in place and fails on Hive metastore views. Databricks teams using dbt with view models must test and adjust materialization logic.</li>
-<li>dlt 1.32.0 introduces breaking changes: naive SCD2 timestamps are no longer read as UTC, <code>refresh=&quot;drop_resources&quot;</code> and <code>pipeline.drop()</code> now drop all tables belonging to resources, and Jira and Salesforce verified sources are rewritten. dlt users across platforms must test pipelines and update source configurations.</li>
-<li>Databricks CLI v1.23.0 reverts bundle file uploads to the legacy endpoint, fixing notebook uploads, and immutable-folder deploys now refuse deployment onto externally modified snapshots (use <code>--force</code> for fresh snapshot). Databricks bundle users should validate deployment workflows.</li>
-</ul>
-<hr>
-<h2>Action required</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Platform</th>
-<th align="left">Item</th>
-<th align="left">What to do</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-30</td>
-<td align="left">Azure Databricks</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-end-of-life-for-the-genie-one-mcp-beta-endpoint">Upcoming end of life for the Genie One MCP Beta endpoint</a></td>
-<td align="left">The Genie One MCP Beta endpoint at <code>https://&lt;workspace-hostname&gt;/api/2.0/mcp/genie</code> reaches end of life on November 30, 2026, after which requests fail; migrate all workloads to the <code>system.ai.genie_one_mcp</code> MCP in Unity Gateway.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Databricks</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-10-28</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#view-personal-and-shared-spend-limits-with-the-ug-cli">View personal and shared spend limits with the ug CLI</a></td>
-<td align="left">The <code>ug</code> CLI now displays up to five personal and shared spend limits ordered by highest percentage used; run <code>ug usage --all</code> to see all applicable limits.</td>
-</tr>
-</tbody></table>
-<h3>Delta Lake</h3>
-<ul>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50259697">MiniLake</a> is a local Databricks API emulator that runs real SQL, real Delta Lake, and real Spark jobs, letting developers point the Databricks SDK, Terraform, or an LLM agent at localhost for local development and testing.</li>
-</ul>
-<h3>Databricks CLI</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/databricks/cli/releases/tag/v1.23.0">v1.23.0</a> reverts bundle file uploads to the legacy <code>/workspace-files/import-file</code> endpoint, fixing notebooks being uploaded as plain files and deployments failing (e.g., SQL notebooks); immutable-folder deploys now refuse to deploy onto a snapshot modified outside the bundle, with <code>bundle deploy --force</code> moving to a fresh snapshot.</li>
-<li><strong>Release:</strong> Adds <code>lifecycle.depends_on</code> to order resources without referencing their fields, <code>bundle deploy --select</code> for resource deletion selection, and a <code>workspace.sync_mode</code> setting (<code>overwrite</code>, <code>in-place</code>, <code>immutable</code>); <code>databricks ssh connect</code> now makes <code>claude</code> and <code>codex</code> available on dedicated clusters, serverless IDE sessions, and non-interactive commands.</li>
-<li><strong>Release:</strong> Fixes <code>bundle validate</code> failing with &quot;expected a map to index&quot; when a job <code>schedule</code>, <code>trigger</code>, or <code>continuous</code> references a whole block; adds GPU_1xRTX6000 accelerator workload support and shows only workspace-available accelerator types in <code>databricks air run -h config.compute</code>.</li>
-</ul>
-<h3>dbt-databricks</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/databricks/dbt-databricks/releases/tag/v1.13.0">v1.13.0</a> <strong>BREAKING for some view models:</strong> views now use one materialization regardless of <code>use_materialization_v2</code>; with the flag off, <code>view_update_via_alter</code> alters Unity Catalog views in place and fails on Hive metastore views, grants apply after tags, and view replacement calls <code>get_create_view_as_sql</code> overrides.</li>
-<li><strong>Release:</strong> Merges <code>tblproperties</code> additively across config hierarchy levels instead of replacing parent values; adds opt-in invocation telemetry via <code>connection_parameters.enable_dbt_telemetry</code> reporting aggregate POST_PARSE model configuration and POST_RUN outcomes.</li>
-<li><strong>Release:</strong> Replaces views with <code>CREATE OR REPLACE VIEW</code> when <code>use_safer_relation_operations</code> is on (including views inheriting <code>file_format: parquet</code>), so upstream column drops or renames no longer fail with <code>UNRESOLVED_COLUMN</code>; lets Predictive Optimization manage models with <code>auto_liquid_cluster</code> instead of running synchronous <code>OPTIMIZE</code> after materialization.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/mlflow/mlflow">MLflow</a></p>
-<hr>
-<h2>Snowflake</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-10-30</td>
-<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-10-30-snowflake-postgres-external-oauth-ga">External OAuth for Snowflake Postgres (General availability)</a></td>
-<td align="left">External OAuth for Snowflake Postgres lets you authenticate connections using access tokens from an external identity provider.</td>
-</tr>
-<tr>
-<td align="left">2026-10-30</td>
-<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-10-30-hybrid-tables-gcp-preview">Hybrid table support for Google Cloud (Preview)</a></td>
-<td align="left">Hybrid tables are now supported in all Google Cloud commercial regions in Preview, while remaining generally available on AWS and Azure.</td>
-</tr>
-<tr>
-<td align="left">2026-10-29</td>
-<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-10-29-dcr">Snowflake Data Clean Rooms updates</a></td>
-<td align="left">Snowflake Data Clean Rooms receives API version 19.1 with general performance improvements, bug fixes, and updates to private preview features.</td>
-</tr>
-<tr>
-<td align="left">2026-10-28</td>
-<td align="left">🤖 <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-10-28-ai-parse-document-agentic-mode-preview">AI_PARSE_DOCUMENT introduces AGENTIC mode for intelligent document processing (Public Preview)</a></td>
-<td align="left"><code>AI_PARSE_DOCUMENT</code> adds an <code>AGENTIC</code> mode that extracts actionable information from complex documents including charts and diagrams, not just text.</td>
-</tr>
-<tr>
-<td align="left">2026-10-27</td>
-<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-10-27-copy-metadata-carry-over">Carry over comments, tags, and privileges with COPY = ( ... )</a></td>
-<td align="left">The <code>COPY</code> parameter on <code>CREATE OR REPLACE</code> statements carries over comments, tags, and privileges from the replaced object so they need not be restated.</td>
-</tr>
-</tbody></table>
-<h3>Snowpark Python</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/snowflakedb/snowpark-python/releases/tag/v1.56.0">v1.56.0</a> adds <code>DataFrameReader.documents()</code> (private preview) for reading staged documents into DataFrames with schema-based extraction and parallel processing. Eager schema validation now raises invalid column references in <code>filter</code> and <code>sort</code> at DataFrame creation. Two bugs are fixed: missing dataframe trace info in errors when debuggability is enabled, and <code>Session.client_telemetry</code> failing to obtain a workload-identity auth token on the v5 connector.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/snowflakedb/snowflake-connector-python">Snowflake Connector for Python</a>, <a href="https://github.com/apache/polaris">Apache Polaris</a></p>
-<hr>
-<h2>Azure / Fabric &amp; GCP</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-10-29</td>
-<td align="left"><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Strengthening-data-security-with-workspace-level-private/ba-p/5377347">Strengthening data security with workspace-level private connectivity for custom endpoints for Eventstream (Preview)</a></td>
-<td align="left">Eventstream adds workspace-level private links for custom endpoint sources (Preview), letting applications in restricted networks send events to Fabric without a public internet path.</td>
-</tr>
-<tr>
-<td align="left">2026-10-29</td>
-<td align="left"><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Manage-once-reuse-everywhere-Introducing-variable-library/ba-p/5377349">Manage once, reuse everywhere: Introducing variable library support for Eventstream (Preview)</a></td>
-<td align="left">Variable library integration for Eventstream (Preview) lets teams reuse a single eventstream definition across environments by referencing environment-specific resources that resolve at runtime and persist through Git and deployment pipelines.</td>
-</tr>
-<tr>
-<td align="left">2026-10-29</td>
-<td align="left">🤖 <a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Introducing-the-data-engineering-agent-for-Fabric-Project-Osmos/ba-p/5377944">Introducing the data engineering agent for Fabric (Project Osmos)</a></td>
-<td align="left">Project Osmos introduces a data engineering agent that generates Spark code from natural language and addresses validation, schema drift, and incremental-load correctness concerns.</td>
-</tr>
-<tr>
-<td align="left">2026-10-29</td>
-<td align="left">🤖 <a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Bringing-Rust-native-Spark-compatibility-to-Microsoft-OneLake/ba-p/5377595">Bringing Rust-native Spark compatibility to Microsoft OneLake with Sail and LakeSail</a></td>
-<td align="left">Sail, a Rust-native drop-in replacement for Apache Spark with built-in Delta Lake and Apache Iceberg support, connects natively to OneLake alongside LakeSail Cloud Sessions for managed execution.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Open-source stack</h2>
-<h3>Apache Airflow</h3>
-<ul>
-<li><strong>Hot issue:</strong> <a href="https://github.com/apache/airflow/issues/75865">#75865</a>: An issue tracks the testing status of Apache Airflow 3.4.0rc1, requesting contributors to verify changes in the release candidate. (23 comments, 0 👍; +17 in the last 24h)</li>
-</ul>
-<h3>dlt</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/dlt-hub/dlt/releases/tag/1.32.0">1.32.0</a> introduces breaking changes: naive scd2 timestamps are no longer read as UTC, <code>refresh=&quot;drop_resources&quot;</code> and <code>pipeline.drop()</code> now drop all tables belonging to resources, Arrow extract shares resolved schema contract per table, and Jira and Salesforce verified sources are rewritten from scratch.</li>
-</ul>
-<h3>DuckDB</h3>
-<ul>
-<li><strong>News:</strong> A Hacker News post discusses a data engineer&#39;s journey from spreadsheets to DuckLake via DuckDB, highlighting DuckDB&#39;s ability to handle analytical tasks without operational complexity.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/dbt-labs/dbt">dbt Core</a>, <a href="https://github.com/SQLMesh/sqlmesh">SQLMesh</a>, <a href="https://github.com/dagster-io/dagster">Dagster</a>, <a href="https://github.com/apache/iceberg">Apache Iceberg</a>, <a href="https://github.com/pola-rs/polars">Polars</a>, <a href="https://github.com/trinodb/trino">Trino</a></p>
-<hr>
-<h2>Across platforms</h2>
-<ul>
-<li>AI-assisted data engineering appears on Snowflake and Fabric: Snowflake&#39;s <code>AI_PARSE_DOCUMENT</code> adds <code>AGENTIC</code> mode (Public Preview) for extracting actionable information from complex documents including charts and diagrams; Fabric&#39;s Project Osmos (Preview) introduces a data engineering agent that generates Spark code from natural language and handles validation, schema drift, and incremental-load correctness. Both are in preview; Snowflake focuses on document understanding, Fabric on code generation.</li>
-</ul>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://editsqlite.com/">Edit an SQLite database in your browser</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50255161">66 points, 33 comments</a></td>
-<td align="left">A browser-based tool lets users open, edit, and re-export SQLite databases locally with a spreadsheet grid, SQL console, and a writer that passes SQLite&#39;s official integrity check.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.paradedb.com/blog/opening-a-closed-tin-part-2">Solving Postgres&#39; Count Problem</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50269668">17 points, 0 comments</a></td>
-<td align="left">ParadeDB accelerated Wikipedia COUNT queries using ctid-aware segment partitioning, an inverted DocId map, and bitmap postings, achieving 10–22x higher throughput than Tantivy on filtered, time-sorted Hacker News queries.</td>
 </tr>
 </tbody></table>
 <hr>
