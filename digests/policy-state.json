@@ -1,7 +1,5 @@
 {
   "reported": {
-    "openstates:ocd-bill/3c3597c7-6bf8-4c5d-9362-b146492ce0d7": "2026-10-29",
-    "https://www.binnenlandsbestuur.nl/digitaal/handreiking-moet-gemeenten-helpen-met-ai-toepassingen": "2026-10-29",
     "https://www.digitaleoverheid.nl/?p=142452": "2026-10-30",
     "e6562348-6f8d-4cc3-b43e-12d427997904": "2026-10-30",
     "doc-6ae4ce9711495c7155ca866e": "2026-10-31",
@@ -82,5 +80,7 @@
       "source": "Federal Register"
     }
   },
-  "zeroSince": {}
+  "zeroSince": {
+    "Digitale Overheid": "2026-11-29"
+  }
 }

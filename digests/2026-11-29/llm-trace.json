@@ -1,0 +1,16 @@
+{
+"attempted": 6,
+"failed": 0,
+"cost_usd": 0,
+"usage": {
+"baidu/ernie-5.5-flash-preview:free": {"calls":6,"input_tokens":9779,"output_tokens":18915,"reasoning_tokens":17914,"cost_usd":0}
+},
+"calls": [
+{"label":"spotted-summaries","outcome":"ok","chars":1434,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1291,"output_tokens":2142,"reasoning_tokens":1808,"cost_usd":0},
+{"label":"agents","outcome":"ok","chars":1323,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":3126,"output_tokens":6229,"reasoning_tokens":5882,"cost_usd":0},
+{"label":"data-snowflake","outcome":"ok","chars":356,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1293,"output_tokens":647,"reasoning_tokens":547,"cost_usd":0},
+{"label":"models-highlights","outcome":"ok","chars":381,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1363,"output_tokens":1120,"reasoning_tokens":1039,"cost_usd":0},
+{"label":"data-highlights","outcome":"ok","chars":41,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1360,"output_tokens":1858,"reasoning_tokens":1847,"cost_usd":0},
+{"label":"agents-highlights","outcome":"ok","chars":545,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1346,"output_tokens":6919,"reasoning_tokens":6791,"cost_usd":0}
+]
+}
