@@ -13,7 +13,777 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-trends.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 29 Nov 2026 07:09:01 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 07:58:07 +0000</lastBuildDate>
+    <item>
+      <title>Trends 2026-11-30</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-30/ai-trends</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-30/ai-trends</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Trends 2026-11-30 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟫 Trends Agents &amp;amp; tools: 45 | Models: 31 | Papers: 10 | Most discussed: 7 | Sources: GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to | Generated: 2026-11-30 07:55 UTC Highlights deepseek/deepseek-v4.1-flash-20261017 is #1 in OpenRouter usage on 2026-11-29, with 99.99T tokens. Hermes Agent has the most tokens in the last 7 days among the Agent &amp;amp; coding ...</description>
+      <content:encoded><![CDATA[<h1>Trends 2026-11-30</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-30">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-30/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-30/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟫 Trends</strong></p>
+<blockquote>
+<p>Agents &amp; tools: 45 | Models: 31 | Papers: 10 | Most discussed: 7 | Sources: GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to | Generated: 2026-11-30 07:55 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261017">deepseek/deepseek-v4.1-flash-20261017</a> is #1 in OpenRouter usage on 2026-11-29, with 99.99T tokens.</li>
+<li><a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a> has the most tokens in the last 7 days among the Agent &amp; coding tool radar&#39;s OpenRouter rows, 13.42T tokens/week (week #4 / month #3, -5.2% vs previous week).</li>
+<li><a href="https://github.com/pingdotgg/t3code">pingdotgg/t3code</a> shows the largest absolute gain across the 5 GitHub category tables, 84,327 (+11,623, +16%) in the last 7 days.</li>
+</ul>
+<hr>
+<h2>Agents &amp; coding tools</h2>
+<h3>🚀 Agent &amp; coding tool radar</h3>
+<p><em>New tools (🆕: created or listed in the last 14 days) first, then each source&#39;s top movers; 🔥 also on last week&#39;s Trends page. OpenRouter: the app&#39;s rank this week / this month among OpenRouter apps, its tokens in the last 7 days. npm: downloads in the last 7 days. OpenRouter and npm &quot;vs previous week&quot;: against the row&#39;s figure on last week&#39;s page, none when it was not there. GitHub: total stars (stars gained in the last 7 days, % on a week ago).</em></p>
+<table>
+<thead>
+<tr>
+<th align="left">Tool</th>
+<th align="left">Source</th>
+<th align="left">Signal</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/w01fb0ss/PiBot">w01fb0ss/PiBot</a></td>
+<td align="left">GitHub</td>
+<td align="left">🆕 758 (+319, +73%)</td>
+<td align="left">w01fb0ss/PiBot is an open-source, local-first AI agent team for your desktop. It supports multi-agent group chats, computer use, browser, MCP, routines and approvals across macOS, Windows, Linux and Android, and is built on pi.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://claude.ai/code">Claude Code</a></td>
+<td align="left">OpenRouter</td>
+<td align="left">week #3 / month #4, 11.90T tokens/week (+3.8% vs previous week)</td>
+<td align="left">Claude Code is Anthropic&#39;s agentic coding tool. It reads the entire codebase, plans and executes changes across files, runs tests, and iterates on failures from natural language prompts.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://kilocode.ai/">Kilo Code</a></td>
+<td align="left">OpenRouter</td>
+<td align="left">week #5 / month #5, 7.72T tokens/week (-11% vs previous week)</td>
+<td align="left">Kilo Code is an open-source AI coding agent. It works across VS Code, JetBrains, and CLI to help developers ship code faster with agentic workflows.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://pi.dev/">pi</a></td>
+<td align="left">OpenRouter</td>
+<td align="left">week #6 / month #6, 6.22T tokens/week (+6.5% vs previous week)</td>
+<td align="left">pi is a coding agent. Among many coding agents, this one is yours.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></td>
+<td align="left">OpenRouter</td>
+<td align="left">week #9 / month #12, 2.56T tokens/week</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><a href="https://www.npmjs.com/package/@blade-ai/orca">@blade-ai/orca</a></td>
+<td align="left">npm</td>
+<td align="left">14,232 downloads/week</td>
+<td align="left">@blade-ai/orca is Orca Agent. It is a DeepSeek-native terminal coding agent.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://www.npmjs.com/package/@nanobpm/nano-coder">@nanobpm/nano-coder</a></td>
+<td align="left">npm</td>
+<td align="left">13,118 downloads/week</td>
+<td align="left">@nanobpm/nano-coder is a coding agent. It can run a fleet on your laptop.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a></td>
+<td align="left">OpenRouter</td>
+<td align="left">week #4 / month #3, 13.42T tokens/week (-5.2% vs previous week)</td>
+<td align="left">Hermes Agent is an open-source, self-improving AI agent by Nous Research. It runs persistently with memory across sessions and builds reusable skills from experience, with built-in tools, scheduled automations, and subagents.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://openai.com/codex/">Codex</a></td>
+<td align="left">OpenRouter</td>
+<td align="left">week #8 / month #7, 3.18T tokens/week (-1.3% vs previous week)</td>
+<td align="left">Codex is a coding agent. It helps you build and ship with AI.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://www.npmjs.com/package/@earendil-works/pi-coding-agent">@earendil-works/pi-coding-agent</a></td>
+<td align="left">npm</td>
+<td align="left">7,122,695 downloads/week</td>
+<td align="left">@earendil-works/pi-coding-agent is a coding agent CLI. It has <code>read</code>, <code>bash</code>, <code>edit</code>, <code>write</code> tools and session management.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://omp.sh/">omp</a></td>
+<td align="left">OpenRouter; npm</td>
+<td align="left">week #11 / month #11, 2.05T tokens/week (-6.8% vs previous week); 309,675 downloads/week (+6.5% vs previous week)</td>
+<td align="left">omp is a coding agent CLI. It has <code>read</code>, <code>bash</code>, <code>edit</code>, <code>write</code> tools and session management.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://strix.ai/">Strix</a></td>
+<td align="left">OpenRouter</td>
+<td align="left">week #10 / month #10, 2.27T tokens/week (-31% vs previous week)</td>
+<td align="left">Strix is open-source AI hackers. They find and validate vulnerabilities in your code, APIs, and infrastructure, and open fix PRs.</td>
+</tr>
+</tbody></table>
+<h3>🧑‍💻 Coding agents</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="left">Lang</th>
+<th align="right">Stars (total / this week, %)</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">🔥 <a href="https://github.com/WhiteTowerAI/ohmygame">WhiteTowerAI/ohmygame</a></td>
+<td align="left">TypeScript</td>
+<td align="right">3,925 (+755, +24%)</td>
+<td align="left">WhiteTowerAI/ohmygame is an open-source studio for making games with AI. It includes a game canvas and lets you bring your own key.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/openBitFun/OpenBitFun">openBitFun/OpenBitFun</a></td>
+<td align="left">Rust</td>
+<td align="right">4,641 (+535, +13%)</td>
+<td align="left">openBitFun/OpenBitFun combines a high-performance agent runtime written in Rust with a desktop application. It pairs the depth of a Code Agent with open, general-purpose capabilities for work beyond software development.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/PurpleDoubleD/locally-uncensored">PurpleDoubleD/locally-uncensored</a></td>
+<td align="left">TypeScript</td>
+<td align="right">4,802 (+196, +4.3%)</td>
+<td align="left">PurpleDoubleD/locally-uncensored is an all-in-one local AI studio for your desktop. It combines chat, image and video generation, and a coding agent in one free, open source app, with no Docker, terminal, or cloud required.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/vastsa/PI-Desktop">vastsa/PI-Desktop</a></td>
+<td align="left">TypeScript</td>
+<td align="right">8,347 (+190, +2.3%)</td>
+<td align="left">vastsa/PI-Desktop is a local-first AI coding agent desktop. It uses Electron, a Rust host core, pi Agent Harness, and user-installable plugins.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/Gentleman-Programming/gentle-shell">Gentleman-Programming/gentle-shell</a></td>
+<td align="left">TypeScript</td>
+<td align="right">3,075 (+180, +6.2%)</td>
+<td align="left">Gentleman-Programming/gentle-shell is Gentle Shell, a Pi-native workspace for AI-assisted development. It is powered by Gentle AI and Organic Driven Development (ODD), with parallel coding agents, live tasks, Git diffs, persistent memory, and permission controls in one terminal interface.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/QwenLM/qwen-code">QwenLM/qwen-code</a></td>
+<td align="left">TypeScript</td>
+<td align="right">31,046 (+165, +0.5%)</td>
+<td align="left">QwenLM/qwen-code is an open-source AI coding agent. It lives in your terminal.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/NanmiCoder/cc-haha">NanmiCoder/cc-haha</a></td>
+<td align="left">TypeScript</td>
+<td align="right">15,649 (+120, +0.8%)</td>
+<td align="left">NanmiCoder/cc-haha is a local-first Claude Code / AI Agent desktop workspace. It provides multi-agent teams, Git worktrees, diffs, a skills marketplace, multi-model, Computer Use, task-aware desktop pets, and remote access via WeChat, Feishu, DingTalk, Telegram, WhatsApp &amp; H5.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/LodyAI/Lody">LodyAI/Lody</a></td>
+<td align="left">TypeScript</td>
+<td align="right">1,885 (+72, +4%)</td>
+<td align="left">LodyAI/Lody lets you share coding agents with your team. It works on phone and desktop.</td>
+</tr>
+</tbody></table>
+<h3>🧰 Agent harnesses &amp; frameworks</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="left">Lang</th>
+<th align="right">Stars (total / this week, %)</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">🔥 <a href="https://github.com/ccch1mneyyy/dsh-Go">ccch1mneyyy/dsh-Go</a></td>
+<td align="left">Dart</td>
+<td align="right">34,803 (+4,405, +14%)</td>
+<td align="left">ccch1mneyyy/dsh-Go is dsh-go, a way to put DeepSeek Harness in your pocket. It runs locally on a phone and can remotely control your computer.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/mdiri-ai/SoduWork">mdiri-ai/SoduWork</a></td>
+<td align="left">JavaScript</td>
+<td align="right">9,156 (+2,304, +34%)</td>
+<td align="left">mdiri-ai/SoduWork is an AI-native engine for teams and their agents. It is multi-harness, multi-agent, and self-hosted.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a></td>
+<td align="left">Go</td>
+<td align="right">57,332 (+1,958, +3.5%)</td>
+<td align="left">alibaba/open-code-review is a hybrid architecture code review tool. It combines deterministic pipelines with an LLM Agent, precise line-level comments, a built-in multi-language ruleset including <code>NPE</code>, thread-safety, <code>XSS</code>, and SQL injection, and OpenAI &amp; Anthropic compatibility.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/ag-ui-protocol/ag-ui">ag-ui-protocol/ag-ui</a></td>
+<td align="left">TypeScript</td>
+<td align="right">22,201 (+1,035, +4.9%)</td>
+<td align="left">ag-ui-protocol/ag-ui is AG-UI, the Agent-User Interaction Protocol. It brings Agents into frontend applications.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/HarnessMD/munder-difflin">HarnessMD/munder-difflin</a></td>
+<td align="left">JavaScript</td>
+<td align="right">10,206 (+507, +5.2%)</td>
+<td align="left">HarnessMD/munder-difflin is a local, multi-provider, open source app for using agents. It is a grok bot alternative and builds custom worlds for your claude code and codex like agents.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/converge-ai-labs/agent-foundation">converge-ai-labs/agent-foundation</a></td>
+<td align="left">Python</td>
+<td align="right">1,803 (+292, +19%)</td>
+<td align="left">converge-ai-labs/agent-foundation is a13n for building, running, and managing AI agents at scale on your own infrastructure. It is open source and includes a built-in harness, durable execution, multi-provider support, and a management console.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/NVIDIA/SkillEvaluator">NVIDIA/SkillEvaluator</a></td>
+<td align="left">Python</td>
+<td align="right">4,696 (+277, +6.3%)</td>
+<td align="left">NVIDIA/SkillEvaluator is a multi-tier framework for evaluating AI agent skills and plugins. It includes quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior, and ships reusable CI templates.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/agents-universe/agents-universe">agents-universe/agents-universe</a></td>
+<td align="left">Python</td>
+<td align="right">1,044 (+71, +7.3%)</td>
+<td align="left">agents-universe/agents-universe provides shared agents that can actually do work. It is described as not a Q&amp;A bot, and its agents abstract experience from materials or work into project context.</td>
+</tr>
+</tbody></table>
+<h3>🕸️ Multi-agent &amp; orchestration</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="left">Lang</th>
+<th align="right">Stars (total / this week, %)</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">🔥 <a href="https://github.com/pingdotgg/t3code">pingdotgg/t3code</a></td>
+<td align="left">TypeScript</td>
+<td align="right">84,327 (+11,623, +16%)</td>
+<td align="left">pingdotgg/t3code is a way to control coding agents. It controls Claude Code, Codex and more from any computer or phone.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/paperclipai/paperclip">paperclipai/paperclip</a></td>
+<td align="left">TypeScript</td>
+<td align="right">118,286 (+2,214, +1.9%)</td>
+<td align="left">paperclipai/paperclip is an open-source app to manage agents at work. It is described as the app everyone uses.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/ParadevAI/Paradev">ParadevAI/Paradev</a></td>
+<td align="left">TypeScript</td>
+<td align="right">16,971 (+475, +2.9%)</td>
+<td align="left">ParadevAI/Paradev is an open-source Codex App and Conductor alternative. It orchestrates an army of coding agents in parallel with your own subscriptions.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/agent-of-empires/agent-of-empires">agent-of-empires/agent-of-empires</a></td>
+<td align="left">Rust</td>
+<td align="right">5,173 (+455, +9.6%)</td>
+<td align="left">agent-of-empires/agent-of-empires manages multiple Claude Code, OpenCode agents from either TUI or Web. It supports easy access on mobile and also Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, and Factory Droid Coding.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/Tencent/LoopForge">Tencent/LoopForge</a></td>
+<td align="left">Go</td>
+<td align="right">6,218 (+452, +7.8%)</td>
+<td align="left">Tencent/LoopForge provides self-hosted workflows for coding-agent delivery. It orchestrates CodeBuddy, Codex and Claude Code with scripts and human approval gates, and includes Local workflows for coding assistants.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/OrchestratorInc/agent-orchestrator">OrchestratorInc/agent-orchestrator</a></td>
+<td align="left">TypeScript</td>
+<td align="right">15,308 (+276, +1.8%)</td>
+<td align="left">OrchestratorInc/agent-orchestrator plans, runs, and supervises fleets of agents from task to merged PR. It offers desktop apps for macOS, Windows, Linux and iPhone &amp; Android apps, and supports Claude Code, Codex and other coding agents.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/awslabs/cli-agent-orchestrator">awslabs/cli-agent-orchestrator</a></td>
+<td align="left">Python</td>
+<td align="right">1,765 (+127, +7.8%)</td>
+<td align="left">awslabs/cli-agent-orchestrator provides multi-agent orchestration for AI coding CLIs. It coordinates Claude Code, Kiro, Codex, and more in isolated <code>tmux</code> sessions.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/zqiren/Orbital">zqiren/Orbital</a></td>
+<td align="left">Python</td>
+<td align="right">1,197 (+75, +6.7%)</td>
+<td align="left">zqiren/Orbital is an agent-related project. Its stated principles are that context is yours and agents are replaceable.</td>
+</tr>
+</tbody></table>
+<h3>🔌 Agent tooling</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="left">Lang</th>
+<th align="right">Stars (total / this week, %)</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">🔥 <a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a></td>
+<td align="left">Python</td>
+<td align="right">77,737 (+4,898, +6.7%)</td>
+<td align="left">mvanhorn/last30days-skill is an AI agent skill. It researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web, then synthesizes a grounded summary.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/kajisho5/ffmpeg-skill">kajisho5/ffmpeg-skill</a></td>
+<td align="left">Python</td>
+<td align="right">12,790 (+3,016, +31%)</td>
+<td align="left">kajisho5/ffmpeg-skill is a local video editor for coding agents. It provides FFmpeg tools with a machine-readable contract and an <code>MCP</code> server for Claude Code, Cursor and Codex, supporting cut, captions, reframe, loudness, platform exports, with no cloud and no API keys.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a></td>
+<td align="left">TypeScript</td>
+<td align="right">14,525 (+2,387, +20%)</td>
+<td align="left">google-labs-code/stitch-skills is a library of Agent Skills designed to work with the Stitch <code>MCP</code> server. Each skill follows the Agent Skills open standard for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/GoogleChrome/modern-web-guidance-src">GoogleChrome/modern-web-guidance-src</a></td>
+<td align="left">TypeScript</td>
+<td align="right">11,831 (+1,662, +16%)</td>
+<td align="left">GoogleChrome/modern-web-guidance-src is guidance for coding agents. It keeps them up to date with the latest web best practices.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/obsidianmd/obsidian-skills">obsidianmd/obsidian-skills</a></td>
+<td align="left">Shell</td>
+<td align="right">55,146 (+1,465, +2.7%)</td>
+<td align="left">obsidianmd/obsidian-skills teaches your agent to use Obsidian. It covers open formats including Markdown, Bases, JSON Canvas.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/backnotprop/plannotator">backnotprop/plannotator</a></td>
+<td align="left">TypeScript</td>
+<td align="right">15,752 (+1,370, +9.5%)</td>
+<td align="left">backnotprop/plannotator is a workspace to stay in the loop and on top of agents. It lets you shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/Folkbench/folkbench">Folkbench/folkbench</a></td>
+<td align="left">TypeScript</td>
+<td align="right">4,726 (+1,288, +37%)</td>
+<td align="left">Folkbench/folkbench is an AI API relay recommendation and review project. It covers relay rankings, relay detection, Claude / GPT / Gemini relay comparisons, and Folkbench Switch for Claude Code, Codex &amp; Gemini CLI.</td>
+</tr>
+<tr>
+<td align="left">🔥 <a href="https://github.com/tradermonty/claude-trading-skills">tradermonty/claude-trading-skills</a></td>
+<td align="left">Python</td>
+<td align="right">9,136 (+1,220, +15%)</td>
+<td align="left">tradermonty/claude-trading-skills provides Claude Code skills for equity investors and traders. They cover market analysis, technical charting, economic calendars, screeners, and trading strategy development.</td>
+</tr>
+</tbody></table>
+<h3>🤖 Other agents</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="left">Lang</th>
+<th align="right">Stars (total / this week, %)</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/n8n-io/nod">n8n-io/nod</a></td>
+<td align="left">TypeScript</td>
+<td align="right">5,368 (+2,065, +63%)</td>
+<td align="left">n8n-io/nod is an open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, asks before it acts, and runs on your machine with the model you choose.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Skills: PRs and requests this week</h2>
+<blockquote>
+<p>Source: <a href="https://github.com/anthropics/skills">anthropics/skills</a></p>
+</blockquote>
+<h3>Open PRs worth watching</h3>
+<ul>
+<li><a href="https://github.com/anthropics/skills/pull/2318">PR #2318</a> adds an agent-agnostic plugin marketplace so Skills can install in agents beyond Claude Code; it is open and not merged.</li>
+<li><a href="https://github.com/anthropics/skills/pull/2316">PR #2316</a> updates skill-creator documentation to round comparator scores after combining dimensions; it is open and not merged.</li>
+<li><a href="https://github.com/anthropics/skills/pull/1965">PR #1965</a> makes skill-creator validate provided <code>compatibility</code> values, including falsy and empty values; it is open and not merged.</li>
+<li><a href="https://github.com/anthropics/skills/pull/2293">PR #2293</a> improves webapp-testing server lifecycle handling for stale ports, orphaned processes, and readiness failures; it is open and not merged.</li>
+<li><a href="https://github.com/anthropics/skills/pull/2299">PR #2299</a> makes skill-creator read <code>SKILL.md</code> with UTF-8 BOM support so Windows-created files pass validation; it is open and not merged.</li>
+</ul>
+<h3>Merged this week</h3>
+<p>No PRs with MERGED state were updated this week.</p>
+<h3>Requests</h3>
+<ul>
+<li><a href="https://github.com/anthropics/skills/issues/2317">Issue #2317</a> asks webapp-testing to stop spawned servers instead of leaving them running after exit.</li>
+<li><a href="https://github.com/anthropics/skills/issues/2298">Issue #2298</a> asks skill-creator tooling to accept UTF-8 BOM <code>SKILL.md</code> files as valid.</li>
+<li><a href="https://github.com/anthropics/skills/issues/2278">Issue #2278</a> asks mcp-builder and slack-gif-creator to raise stale <code>mcp</code> and Pillow dependency floors.</li>
+</ul>
+<h3>Takeaway</h3>
+<p>The activity centers on hardening Skills validation, portability, and runtime cleanup for coding-agent workflows.</p>
+<hr>
+<h2>Candidates to track</h2>
+<p>These repos trended two weeks in a row (🔥) and are not tracked, by the config.yml section they fit.</p>
+<ul>
+<li><code>agents.repos</code>: <a href="https://github.com/WhiteTowerAI/ohmygame">WhiteTowerAI/ohmygame</a>, <a href="https://github.com/openBitFun/OpenBitFun">openBitFun/OpenBitFun</a>, <a href="https://github.com/PurpleDoubleD/locally-uncensored">PurpleDoubleD/locally-uncensored</a>, <a href="https://github.com/vastsa/PI-Desktop">vastsa/PI-Desktop</a>, <a href="https://github.com/Gentleman-Programming/gentle-shell">Gentleman-Programming/gentle-shell</a>, <a href="https://github.com/QwenLM/qwen-code">QwenLM/qwen-code</a></li>
+<li><code>infra.repos</code>: <a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a>, <a href="https://github.com/kajisho5/ffmpeg-skill">kajisho5/ffmpeg-skill</a>, <a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a>, <a href="https://github.com/GoogleChrome/modern-web-guidance-src">GoogleChrome/modern-web-guidance-src</a>, <a href="https://github.com/backnotprop/plannotator">backnotprop/plannotator</a>, <a href="https://github.com/tradermonty/claude-trading-skills">tradermonty/claude-trading-skills</a></li>
+<li>No matching section: <a href="https://github.com/ccch1mneyyy/dsh-Go">ccch1mneyyy/dsh-Go</a>, <a href="https://github.com/mdiri-ai/SoduWork">mdiri-ai/SoduWork</a>, <a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a>, <a href="https://github.com/ag-ui-protocol/ag-ui">ag-ui-protocol/ag-ui</a>, <a href="https://github.com/converge-ai-labs/agent-foundation">converge-ai-labs/agent-foundation</a>, <a href="https://github.com/NVIDIA/SkillEvaluator">NVIDIA/SkillEvaluator</a>, <a href="https://github.com/pingdotgg/t3code">pingdotgg/t3code</a>, <a href="https://github.com/paperclipai/paperclip">paperclipai/paperclip</a>, <a href="https://github.com/ParadevAI/Paradev">ParadevAI/Paradev</a>, <a href="https://github.com/Tencent/LoopForge">Tencent/LoopForge</a>, <a href="https://github.com/OrchestratorInc/agent-orchestrator">OrchestratorInc/agent-orchestrator</a>, <a href="https://github.com/awslabs/cli-agent-orchestrator">awslabs/cli-agent-orchestrator</a>, <a href="https://github.com/zqiren/Orbital">zqiren/Orbital</a></li>
+</ul>
+<details><summary>config.yml lines to track one</summary>
+
+<p><code>agents.repos</code>:</p>
+<pre><code class="language-yaml">    - id: ohmygame
+      repo: WhiteTowerAI/ohmygame
+      name: ohmygame
+    - id: openbitfun
+      repo: openBitFun/OpenBitFun
+      name: OpenBitFun
+    - id: locally-uncensored
+      repo: PurpleDoubleD/locally-uncensored
+      name: locally-uncensored
+    - id: pi-desktop
+      repo: vastsa/PI-Desktop
+      name: PI-Desktop
+    - id: gentle-shell
+      repo: Gentleman-Programming/gentle-shell
+      name: gentle-shell
+    - id: qwen-code
+      repo: QwenLM/qwen-code
+      name: qwen-code
+</code></pre>
+<p><code>infra.repos</code>:</p>
+<pre><code class="language-yaml">    - id: last30days-skill
+      repo: mvanhorn/last30days-skill
+      name: last30days-skill
+    - id: ffmpeg-skill
+      repo: kajisho5/ffmpeg-skill
+      name: ffmpeg-skill
+    - id: stitch-skills
+      repo: google-labs-code/stitch-skills
+      name: stitch-skills
+    - id: modern-web-guidance-src
+      repo: GoogleChrome/modern-web-guidance-src
+      name: modern-web-guidance-src
+    - id: plannotator
+      repo: backnotprop/plannotator
+      name: plannotator
+    - id: claude-trading-skills
+      repo: tradermonty/claude-trading-skills
+      name: claude-trading-skills
+</code></pre>
+</details>
+
+<hr>
+<h2>Models</h2>
+<h3>OpenRouter usage</h3>
+<p>Top models by tokens (prompt + completion) on OpenRouter on 2026-11-29, one day&#39;s snapshot. Last week: the model&#39;s rank on last week&#39;s page, new when it was not ranked there.</p>
+<table>
+<thead>
+<tr>
+<th align="right">#</th>
+<th align="left">Model</th>
+<th align="right">Tokens</th>
+<th align="center">Last week</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="left"><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261017">deepseek/deepseek-v4.1-flash-20261017</a></td>
+<td align="right">99.99T</td>
+<td align="center">1</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="left"><a href="https://openrouter.ai/tencent/hy4-flash-20261116">tencent/hy4-flash-20261116</a></td>
+<td align="right">26.59T</td>
+<td align="center">4</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="left"><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20260910">deepseek/deepseek-v4.1-flash-20260910</a></td>
+<td align="right">13.49T</td>
+<td align="center">2</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="left"><a href="https://openrouter.ai/z-ai/glm-5.3-flash-20260826">z-ai/glm-5.3-flash-20260826</a></td>
+<td align="right">11.98T</td>
+<td align="center">3</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="left"><a href="https://openrouter.ai/openai/gpt-6-luna-20260922">openai/gpt-6-luna-20260922</a></td>
+<td align="right">7.39T</td>
+<td align="center">5</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="left"><a href="https://openrouter.ai/anthropic/claude-opus-5.5-20260921">anthropic/claude-opus-5.5-20260921</a></td>
+<td align="right">6.55T</td>
+<td align="center">6</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td align="left"><a href="https://openrouter.ai/minimax/minimax-m3.1-flash-20261019">minimax/minimax-m3.1-flash-20261019</a></td>
+<td align="right">4.76T</td>
+<td align="center">7</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="left"><a href="https://openrouter.ai/moonshotai/kimi-k3.1-pro-20261023">moonshotai/kimi-k3.1-pro-20261023</a></td>
+<td align="right">4.71T</td>
+<td align="center">8</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td align="left"><a href="https://openrouter.ai/z-ai/glm-5.3-20260816">z-ai/glm-5.3-20260816</a></td>
+<td align="right">4.37T</td>
+<td align="center">12</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td align="left"><a href="https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b-20260604">nvidia/nemotron-3-ultra-550b-a55b-20260604</a></td>
+<td align="right">4.33T</td>
+<td align="center">9</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td align="left"><a href="https://openrouter.ai/typesafe/jev-1.13-20260917">typesafe/jev-1.13-20260917</a></td>
+<td align="right">3.47T</td>
+<td align="center">17</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td align="left"><a href="https://openrouter.ai/meta/muse-spark-1.3-contributor-20260902">meta/muse-spark-1.3-contributor-20260902</a></td>
+<td align="right">3.45T</td>
+<td align="center">14</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td align="left"><a href="https://openrouter.ai/google/gemini-4-neon-20261118">google/gemini-4-neon-20261118</a></td>
+<td align="right">3.15T</td>
+<td align="center">new</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td align="left"><a href="https://openrouter.ai/anthropic/claude-haiku-5.5-20261007">anthropic/claude-haiku-5.5-20261007</a></td>
+<td align="right">3.11T</td>
+<td align="center">16</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td align="left"><a href="https://openrouter.ai/baidu/ernie-5.5-flash-preview-20261110">baidu/ernie-5.5-flash-preview-20261110</a></td>
+<td align="right">2.97T</td>
+<td align="center">11</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td align="left"><a href="https://openrouter.ai/deepseek/deepseek-v4-flash-20260731">deepseek/deepseek-v4-flash-20260731</a></td>
+<td align="right">2.78T</td>
+<td align="center">20</td>
+</tr>
+<tr>
+<td align="right">17</td>
+<td align="left"><a href="https://openrouter.ai/anthropic/claude-sonnet-5.5-20260928">anthropic/claude-sonnet-5.5-20260928</a></td>
+<td align="right">2.62T</td>
+<td align="center">18</td>
+</tr>
+<tr>
+<td align="right">18</td>
+<td align="left"><a href="https://openrouter.ai/typesafe/jev-1.14-20261014">typesafe/jev-1.14-20261014</a></td>
+<td align="right">2.59T</td>
+<td align="center">new</td>
+</tr>
+<tr>
+<td align="right">19</td>
+<td align="left"><a href="https://openrouter.ai/nvidia/nemotron-3.5-super-vl-20261015">nvidia/nemotron-3.5-super-vl-20261015</a></td>
+<td align="right">2.56T</td>
+<td align="center">15</td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td align="left"><a href="https://openrouter.ai/openai/gpt-6.1-sol-20260929">openai/gpt-6.1-sol-20260929</a></td>
+<td align="right">1.89T</td>
+<td align="center">19</td>
+</tr>
+</tbody></table>
+<h3>Hugging Face trending</h3>
+<p><em>Ranked by likes gained in the last 7 days; 🔥 also on last week&#39;s Trends page; quantised copies of a release share its row.</em></p>
+<table>
+<thead>
+<tr>
+<th align="right">#</th>
+<th align="left">Model</th>
+<th align="right">Likes (total)</th>
+<th align="right">Downloads (30 days)</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="left">🔥 <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">thinkingmachines/Inkling-2-Mini</a> (+ <a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF">unsloth/Inkling-2-Mini-GGUF</a>, <a href="https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF">ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF</a>)</td>
+<td align="right">6,806</td>
+<td align="right">211,843</td>
+<td align="left">26B image-text-to-text model, Apache-2.0 license.</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="left"><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF">prism-ml/Ternary-Bonsai-2.5-27B-GGUF</a></td>
+<td align="right">895</td>
+<td align="right">554,366</td>
+<td align="left">27B text-generation model, Apache-2.0 license.</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="left">🔥 <a href="https://huggingface.co/SulphurAI/Sulphur-3">SulphurAI/Sulphur-3</a></td>
+<td align="right">1,533</td>
+<td align="right">888,085</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="left">🔥 <a href="https://huggingface.co/Lightricks/LTX-2.5">Lightricks/LTX-2.5</a></td>
+<td align="right">14,000</td>
+<td align="right">3,063,511</td>
+<td align="left">Image-to-video model, other license.</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="left"><a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0">kandinskylab/Kandinsky-ImageSR-2.0</a></td>
+<td align="right">435</td>
+<td align="right">1,744</td>
+<td align="left">3.9B image-to-image model, MIT license.</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="left"><a href="https://huggingface.co/llamaindex/OCRia-nano-1">llamaindex/OCRia-nano-1</a></td>
+<td align="right">464</td>
+<td align="right">12,632</td>
+<td align="left">Image-to-text model, other license.</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td align="left"><a href="https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B">nvidia/Nemotron-Labs-Image-30B-A3B</a></td>
+<td align="right">455</td>
+<td align="right">2,331</td>
+<td align="left">30B text-to-image model, other license.</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="left">🔥 <a href="https://huggingface.co/inworld/voice-isolator">inworld/voice-isolator</a></td>
+<td align="right">1,089</td>
+<td align="right">25,148</td>
+<td align="left">Audio-to-audio model, Apache-2.0 license.</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td align="left"><a href="https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview">baidu/ERNIE-5.5-Flash-Preview</a></td>
+<td align="right">474</td>
+<td align="right">4,711</td>
+<td align="left">299B text-generation model, Apache-2.0 license.</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td align="left">🔥 <a href="https://huggingface.co/apple/DepthPro2">apple/DepthPro2</a></td>
+<td align="right">1,432</td>
+<td align="right">0</td>
+<td align="left">Depth-estimation model, other license.</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td align="left"><a href="https://huggingface.co/inclusionAI/Ling-3.2-air">inclusionAI/Ling-3.2-air</a></td>
+<td align="right">371</td>
+<td align="right">3,077</td>
+<td align="left">127B parameters</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Research</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Paper</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="http://arxiv.org/abs/2611.27294v1">HookEvo: A Framework for Coordinated Plugin Evolution on Hook-Enabled Agent Runtimes</a></td>
+<td align="left">HookEvo: A framework that uses an agent runtime&#39;s lifecycle hooks to evolve task-specific harnesses and is instantiated on DeepSeek Harness.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2611.28341v1">When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents</a></td>
+<td align="left">When Tools Fail, Agents Fabricate: Using RetryRealistic, the paper evaluates four agents over 2,100 faulted runs and finds that recovery is unreliable with a reported 19-68 range.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2611.28574v1">EvoViM: Recursively Self-Evolving Visual Agents for Exploration with Deferred Queries</a></td>
+<td align="left">EvoViM: A recursively self-evolving framework for deferred visual queries in which a frozen multimodal model turns its interaction experience into one visual program for memory and skills that retains images and computes directly on pixels.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2611.33519v1">PRECEPT: Security Self-Improvement of Coding Agents via Evolving Principles</a></td>
+<td align="left">PRECEPT: Across 14 task sequences, coding agents fixed a vulnerability 85.7% of the time when shown a failing security test and reintroduced the same vulnerability class in a new session 26.7% of the time, about as often as agents that had never seen it (27.5%).</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2611.28957v1">Micro Operational Robustness of LLMs on Code Generation</a></td>
+<td align="left">Micro Operational Robustness of LLMs on Code Generation: The paper proposes scenario domain analysis for evaluating how sensitive code-generation LLMs are to variations in natural-language coding-task descriptions.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2611.34215v1">PROVE: Mitigating Long-Horizon LLM Collusion with Reinforcement Learning from Verified Evidence</a></td>
+<td align="left">PROVE: The paper trains behavior out of long-horizon collusion that arises when accurate feedback accumulates in memory during LLM-agent verification, using reinforcement learning from verified evidence.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2611.28542v1">BIRD-Persona: A Persona-Aware Benchmark for SQL and pandas Analytics Code Generation</a></td>
+<td align="left">BIRD-Persona: Across 1,534 tasks, nine models, and 245,592 evaluations, a persona-aware benchmark for SQL and pandas analytics code generation finds SQL outperforms pandas for eight of nine systems.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2611.31185v1">CO-GRAFT: Attributing Reinforcement Learning Gains in Search Agents via Role-Level Policy Grafting</a></td>
+<td align="left">CO-GRAFT: A reward-agnostic interventional attribution framework uses role-level policy grafting with an RL-trained agent and its pre-RL initialization to study reinforcement-learning search-agent gains of up to 32 exact-match points.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2611.31198v1">ToolSmith: An Automatic Tool-Generation Framework for Multimodal Search Agents</a></td>
+<td align="left">ToolSmith: An automatic tool-generation framework for multimodal search agents that addresses the difficulty of creating and maintaining hand-crafted search and visual tools.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2611.34624v1">HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants</a></td>
+<td align="left">HoMe: An evaluation-driven framework for optimizing memory-system harnesses that iteratively evaluates candidates and derives each new candidate by editing any part of any previously evaluated harness.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Most discussed</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://tech.yahoo.com/ai/claude/articles/scoop-anthropic-openai-employees-fear-104505580.html">Anthropic and OpenAI employees fear unreleased AI models too unsafe to release</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50631691">22 points, 27 comments</a></td>
+<td align="left">Citing more than two dozen sources, a report says employees at Anthropic and OpenAI fear some internal, unreleased models are too powerful to release safely.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://topcitedscientists.com/figures/ai-at-four-us-companies/">Top-cited AI scientists at four US companies compared</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50658910">44 points, 25 comments</a></td>
+<td align="left">A comparison reports that the typical top-cited AI scientist at Anthropic received 4,830 citations in 2025, versus 2,150 at OpenAI, 1,481 at Google and 1,295 at Meta.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://www.draketo.de/software/curb-ai-impact">Curb impacts of AI on programming to maintain EU sovereignty</a></td>
+<td align="left">Lobste.rs</td>
+<td align="left"><a href="https://lobste.rs/s/lmxpfo/curb_impacts_ai_on_programming_maintain">9 points, 6 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><a href="https://dl.acm.org/doi/10.1145/3828523.3857112">SeaStore: Redesigning Ceph’s Storage Backend for CPU-Efficient NVMe Performance</a></td>
+<td align="left">Lobste.rs</td>
+<td align="left"><a href="https://lobste.rs/s/w3zni2/seastore_redesigning_ceph_s_storage">7 points, 3 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><a href="https://dev.to/katul1512/your-ai-agent-trusted-the-tool-the-tool-changed-overnight-2f65">Your AI Agent Trusted the Tool. The Tool Changed Overnight.</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/katul1512/your-ai-agent-trusted-the-tool-the-tool-changed-overnight-2f65">17 reactions, 56 comments</a></td>
+<td align="left">An article explains how changing MCP servers, modified tool schemas, and silent permission expansion can turn a tool an AI agent trusted into a problem overnight.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://dev.to/akhouri-systems/inside-apic-the-full-engineering-teardown-of-a-free-photo-editor-background-remover-that-runs-5h33">Inside APIC: The Full Engineering Teardown of a Free Photo Editor &amp; Background Remover That Runs 100% On Your Device</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/akhouri-systems/inside-apic-the-full-engineering-teardown-of-a-free-photo-editor-background-remover-that-runs-5h33">27 reactions, 41 comments</a></td>
+<td align="left">A teardown of APIC, a free photo editor and background remover that the post says runs 100% on-device.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://dev.to/gde/zero-repeat-regressions-the-golden-metric-the-future-of-agentic-trust-4857">Zero Repeat Regressions: The Golden Metric &amp; The Future of Agentic Trust</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/gde/zero-repeat-regressions-the-golden-metric-the-future-of-agentic-trust-4857">17 reactions, 27 comments</a></td>
+<td align="left">The author describes an agentic-trust method built on a 375-ticket empirical ledger, a 4-Layer Verification Stack, and Barry Boehm&#39;s $1:$500:$25,000 defect curve, where four Dart scars caught a live bug in a Python flight recorder.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Signals</h2>
+<p>Across the 5 GitHub category tables (33 rows), the largest absolute gain in stars in the last 7 days is <a href="https://github.com/pingdotgg/t3code">pingdotgg/t3code</a> (🕸️ Multi-agent &amp; orchestration, row 1), 84,327 (+11,623, +16%), and the largest relative gain is <a href="https://github.com/n8n-io/nod">n8n-io/nod</a> (🤖 Other agents, row 1), 5,368 (+2,065, +63%). Each gain is a 7-day figure sitting on the total shown in its own row.</p>
+<p>OpenRouter usage (one day&#39;s snapshot, on 2026-11-29): #1 is <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261017">deepseek/deepseek-v4.1-flash-20261017</a> with 99.99T tokens; #2 is <a href="https://openrouter.ai/tencent/hy4-flash-20261116">tencent/hy4-flash-20261116</a> with 26.59T (#1 has 3.8× #2&#39;s tokens). These are one day&#39;s tokens, not a weekly figure.</p>
+<p>Agent &amp; coding tool radar, OpenRouter rows: most tokens in the last 7 days is <a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a> (row 8), 13.42T tokens/week, with its row giving week #4 / month #3 and -5.2% vs previous week.</p>
+<p>Hugging Face trending: most total likes is <a href="https://huggingface.co/Lightricks/LTX-2.5">Lightricks/LTX-2.5</a> (#4), 14,000; most downloads in 30 days is the same row, 3,063,511.</p>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Trends 2026-11-23</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-23/ai-trends</link>
