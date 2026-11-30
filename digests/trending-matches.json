@@ -2,102 +2,122 @@
   "apps": {
     "189563": {
       "title": "OpenHands",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "190604": {
       "title": "Cline",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "2237546": {
       "title": "Cursor",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "2262242": {
       "title": "Kilo Code",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "2267189": {
       "title": "Zed Editor",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "2368812": {
       "title": "Letta",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
-        "npm:oonacode",
-        "npm:oc-pilot",
         "npm:@earendil-works/pi-coding-agent",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "2627404": {
       "title": "Claude Code",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "2637375": {
       "title": "Lemonade",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "2668297": {
       "title": "Codex",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "2725608": {
       "title": "OpenClaw",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "2735766": {
@@ -109,19 +129,22 @@
     },
     "2823243": {
       "title": "ZCode",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "2853275": {
       "title": "pi",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
-        "npm:@earendil-works/pi-coding-agent"
+        "npm:@earendil-works/pi-coding-agent",
+        "github:w01fb0ss/PiBot"
       ],
       "npm": "@rivet-dev/pi",
       "decided": "2026-11-09",
@@ -129,59 +152,70 @@
     },
     "3003505": {
       "title": "Strix",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "3067167": {
       "title": "Hermes Agent",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "3118063": {
       "title": "Paperclip",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "3248223": {
       "title": "goose",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "3296290": {
       "title": "Mira is the leading AI agent inside Telegram",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "3682314": {
       "title": "omp",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
-        "npm:@earendil-works/pi-coding-agent"
+        "npm:@earendil-works/pi-coding-agent",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "3909382": {
@@ -202,27 +236,32 @@
       "title": "Perisclaw",
       "lastSeen": "2026-11-23",
       "rejected": [
-        "npm:oonacode",
-        "npm:oc-pilot",
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code"
       ]
     },
     "4132065": {
       "title": "Hello Minds, powered by Ethoswarm",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "4706207": {
       "title": "DeepSeek Harness",
-      "lastSeen": "2026-10-26",
+      "lastSeen": "2026-11-30",
       "rejected": [
-        "npm:@earendil-works/pi-coding-agent"
+        "npm:@earendil-works/pi-coding-agent",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:@moonshot-ai/kimi-code",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "4725308": {
@@ -230,39 +269,43 @@
       "lastSeen": "2026-11-23",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
         "npm:@moonshot-ai/kimi-code"
       ]
     },
     "4749832": {
       "title": "Aura",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "4780809": {
       "title": "CodeGPT",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "4832946": {
       "title": "Digen AI",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@blade-ai/orca",
+        "npm:@nanobpm/nano-coder",
+        "npm:agentic-flow",
+        "github:w01fb0ss/PiBot"
       ]
     },
     "4885443": {
@@ -336,8 +379,6 @@
       "lastSeen": "2026-11-23",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:oonacode",
-        "npm:oc-pilot",
         "npm:@moonshot-ai/kimi-code"
       ]
     },

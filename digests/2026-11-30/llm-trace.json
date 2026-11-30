@@ -1,0 +1,19 @@
+{
+"attempted": 9,
+"failed": 0,
+"cost_usd": 0,
+"usage": {
+"baidu/ernie-5.5-flash-preview:free": {"calls":9,"input_tokens":23579,"output_tokens":51837,"reasoning_tokens":47864,"cost_usd":0}
+},
+"calls": [
+{"label":"spotted-summaries","outcome":"ok","chars":1672,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1513,"output_tokens":2215,"reasoning_tokens":1839,"cost_usd":0},
+{"label":"agents","outcome":"ok","chars":308,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":2081,"output_tokens":3962,"reasoning_tokens":3864,"cost_usd":0},
+{"label":"models-highlights","outcome":"ok","chars":373,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1021,"output_tokens":1687,"reasoning_tokens":1621,"cost_usd":0},
+{"label":"claude-code-skills","outcome":"ok","chars":1619,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":2315,"output_tokens":2404,"reasoning_tokens":2002,"cost_usd":0},
+{"label":"trends-hf-summaries","outcome":"ok","chars":417,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":578,"output_tokens":4389,"reasoning_tokens":4260,"cost_usd":0},
+{"label":"trends-summaries","outcome":"ok","chars":2085,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1549,"output_tokens":6985,"reasoning_tokens":6574,"cost_usd":0},
+{"label":"agents-highlights","outcome":"ok","chars":555,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1077,"output_tokens":10659,"reasoning_tokens":10533,"cost_usd":0},
+{"label":"trending-summaries","outcome":"ok","chars":7813,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":2363,"output_tokens":13927,"reasoning_tokens":12144,"cost_usd":0},
+{"label":"trends","outcome":"ok","chars":1777,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":11082,"output_tokens":5609,"reasoning_tokens":5027,"cost_usd":0}
+]
+}

@@ -1,7 +1,5 @@
 {
   "reported": {
-    "https://www.digitaleoverheid.nl/?p=142452": "2026-10-30",
-    "e6562348-6f8d-4cc3-b43e-12d427997904": "2026-10-30",
     "doc-6ae4ce9711495c7155ca866e": "2026-10-31",
     "tk:2026Z23514": "2026-10-31",
     "tk:2026Z23485": "2026-10-31",
@@ -80,7 +78,5 @@
       "source": "Federal Register"
     }
   },
-  "zeroSince": {
-    "Digitale Overheid": "2026-11-29"
-  }
+  "zeroSince": {}
 }
