@@ -1,0 +1,17 @@
+{
+  "ai-agents": [
+    "OpenAI Codex rust-v0.173.0 adds synchronous PreToolUse hooks that can block a tool's execution when they fail.",
+    "GoModel, an open-source AI gateway written in Go, provides one OpenAI- and Anthropic-compatible endpoint for 39 providers, with caching, failover, and usage tracking."
+  ],
+  "ai-models": [
+    "Amazon Ergo is an open-weight, mixture-of-experts agentic reasoning model with 1.1T total and 55B active parameters, built for enterprise agent and software development work.",
+    "Z.ai's GLM 5.4 pairs native vision with reasoning and generalized coding, built on Z.ai's first Loop Transformer architecture."
+  ],
+  "ai-policy": [
+    "In the Netherlands, the Autoriteit Persoonsgegevens and the ACM published guidance stating that chatbots used to help customers and citizens often fall short on quality. The European Commission states that, as of 2 December 2026, the EU AI Act applies to AI systems that generate non-consensual sexually explicit and intimate content. Politico Europe reports that this move threatens to expose gaps between Brussels and national regulators in how EU AI rules are enforced. Politico also reports that the White House is seeking to codify the voluntary AI commitments signed in September by executives including Dario Amodei, Greg Brockman, Jensen Huang and Elon Musk."
+  ],
+  "ai-data": [
+    "On Databricks Runtime 19 and above and on serverless, Delta writes relying on legacy struct matching can be rejected under the new INSERT ... BY NAME / MERGE / UPDATE field matching; rebuild source structs to match the intended target schema before December 10, 2026.",
+    "− Terraform provider for Databricks v1.146.0 removes the connection secrets argument; put entries in the existing options map as inline Unity Catalog secret references, each secret name wrapped in {{secrets/...}}."
+  ]
+}
