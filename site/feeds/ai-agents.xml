@@ -13,7 +13,97 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-agents.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 30 Nov 2026 07:58:07 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 21:37:58 +0000</lastBuildDate>
+    <item>
+      <title>AI Agents 2026-12-03</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-03/ai-agents</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-03/ai-agents</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Agents 2026-12-03 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Projects: 15 | Active today: 5 | Stable releases: 9 | Prereleases skipped: 15 | Spotted: 5 | Generated: 2026-12-02 21:34 UTC Highlights OpenAI Codex rust-v0.173.0 adds synchronous PreToolUse hooks that can block a tool&amp;#39;s execution when they fail. GoModel, an open-source AI gateway written in Go, provides one OpenAI- and Anthropic-compatible endpoint for 39 providers, with caching, fa...</description>
+      <content:encoded><![CDATA[<h1>AI Agents 2026-12-03</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-03">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Projects: 15 | Active today: 5 | Stable releases: 9 | Prereleases skipped: 15 | Spotted: 5 | Generated: 2026-12-02 21:34 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>OpenAI Codex rust-v0.173.0 adds synchronous PreToolUse hooks that can block a tool&#39;s execution when they fail.</li>
+<li>GoModel, an open-source AI gateway written in Go, provides one OpenAI- and Anthropic-compatible endpoint for 39 providers, with caching, failover, and usage tracking.</li>
+<li>− Hermes Agent v0.23.6 removes the ByteRover and RetainDB memory providers.</li>
+</ul>
+<hr>
+<h2>Coding agents &amp; assistants</h2>
+<h3>Claude Code</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.334">v2.1.334</a> fixes requests failing when thinking is turned off on models that don&#39;t support disabling it, and fixes mTLS certificate sessions switching to expired files after a temporary HTTP 400 error.</li>
+<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50713581">Show HN: A GUI for polishing the text your coding agent writes</a> presents an editor for iterating on messages with Claude Code or pi, with live preview before handing back.</li>
+</ul>
+<h3>OpenAI Codex</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/openai/codex/releases/tag/rust-v0.173.0">rust-v0.173.0</a> shares MCP connections by default and adds synchronous <code>PreToolUse</code> hooks that can block tool execution on failure.</li>
+</ul>
+<h3>Gemini CLI</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0">v0.72.0</a> fixes resuming the most recently active session instead of the most recently started, expands Windows home-relative paths, and handles nested <code>.gitignore</code> negations under <code>dir/**</code> patterns.</li>
+</ul>
+<h3>jcode</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/1jehuang/jcode/releases/tag/v1.2.5">v1.2.5</a>–<a href="https://github.com/1jehuang/jcode/releases/tag/v1.4.0">v1.4.0</a> adds ACP integration with image attachments and durable session restoration in v1.4.0, and introduces a serverless HTTPS TUI with BYOK Vault in v1.3.0.</li>
+</ul>
+<h3>Hermes Agent</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/nousresearch/hermes-agent/releases/tag/v0.23.6">v0.23.6</a> moves Feishu, QQ Bot, DingTalk, and Weixin to plugins (auto-installed for existing setups) and removes the ByteRover and RetainDB memory providers.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/can1357/oh-my-pi">Oh My Pi</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></p>
+<hr>
+<p>Nothing new from Agent tooling (<a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/microsoft/conductor">Conductor</a>) today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://homes.cs.washington.edu/~reshabh/posts/exponential-rise-of-agent-instruction-files.html">The Exponential Rise of Agent Instruction Files</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50688056">78 points, 57 comments</a></td>
+<td align="left">The number of AGENTS.md files on GitHub grew about 70-fold in fifteen months, though nothing currently ensures coding agents follow the rules written in them.</td>
+</tr>
+<tr>
+<td align="left">Truss: A programming language optimized for agent-written software (<a href="https://github.com/finiteloop/truss">finiteloop/truss</a>)</td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50733838">67 points, 37 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><a href="https://gomodel.enterpilot.io/">Show HN: GoModel – an open-source AI gateway – LiteLLM alternative</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50715415">65 points, 36 comments</a></td>
+<td align="left">GoModel is an open-source AI gateway written in Go providing one OpenAI- and Anthropic-compatible endpoint for 39 providers with features like caching, failover, and usage tracking.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://dev.to/anis_meziani_52aab42304a8/how-we-made-an-ai-workflow-100x-cheaper-and-27-faster-we-stopped-asking-an-llm-to-decide-k7i">How we made an AI workflow 100x cheaper and 27% faster: we stopped asking an LLM to decide</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/anis_meziani_52aab42304a8/how-we-made-an-ai-workflow-100x-cheaper-and-27-faster-we-stopped-asking-an-llm-to-decide-k7i">38 reactions, 61 comments</a></td>
+<td align="left">The author replaced LLMs in a workflow processing 3,500 supplier emails and 800 order acknowledgements weekly, achieving 100x cost reduction and 27% speed improvement by stopping LLM-based decisions.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://dev.to/necoz/what-if-developers-could-bring-their-own-ai-models-to-a-cursor-like-ide-1gb2">What If Developers Could Bring Their Own AI Models to a Cursor-Like IDE?</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/necoz/what-if-developers-could-bring-their-own-ai-models-to-a-cursor-like-ide-1gb2">38 reactions, 5 comments</a></td>
+<td align="left">The author explores the idea of developers bringing their own AI models to a Cursor-like IDE.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Agents 2026-11-30</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-30/ai-agents</link>
@@ -2572,69 +2662,6 @@
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50327416">38 points, 7 comments</a></td>
 <td align="left">The author built custom MCP integrations and used multiple ChatGPT conversations for software development.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-11-01</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-01/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-01/ai-agents</guid>
-      <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-11-01 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟨 Data Engineering Projects: 16 | Active today: 4 | Stable releases: 2 | Prereleases (not covered): 5 | Generated: 2026-11-01 05:49 UTC Highlights A trojanized anthropic.claude-code@2.1.313 extension on Open-VSX installed an SSH backdoor when loaded in VS Code. OpenAI Codex users report the production macOS app fails update checks with HTTP 404 fetching the Sparkle appcast. Oh My Pi v18.14.2 replaces isLoopGuardedModel w...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-11-01</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-01">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-01/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-01/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Projects: 16 | Active today: 4 | Stable releases: 2 | Prereleases (not covered): 5 | Generated: 2026-11-01 05:49 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>A trojanized <code>anthropic.claude-code@2.1.313</code> extension on Open-VSX installed an SSH backdoor when loaded in VS Code.</li>
-<li>OpenAI Codex users report the production macOS app fails update checks with HTTP 404 fetching the Sparkle appcast.</li>
-<li>Oh My Pi v18.14.2 replaces <code>isLoopGuardedModel</code> with <code>loopGuardLevel</code> (<code>&quot;off&quot;</code>, <code>&quot;exact&quot;</code>, <code>&quot;semantic&quot;</code>) and fixes Claude false-positive loop detection, OpenAI header casing conflicts, and stalled Anthropic streams.</li>
-</ul>
-<hr>
-<h2>Coding Agents &amp; Assistants</h2>
-<h3>Claude Code</h3>
-<ul>
-<li><strong>News:</strong> <a href="https://dev.to/slabb/a-trojanized-claude-code-extension-plants-an-ssh-backdoor-the-7-point-audit-for-your-machine-23cj">A trojanized Claude Code extension plants an SSH backdoor: the 7-point audit for your machine</a> reports that <code>anthropic.claude-code@2.1.313</code> on Open-VSX contained a malicious loader that installed an SSH backdoor when VS Code loaded the extension.</li>
-</ul>
-<h3>OpenAI Codex</h3>
-<ul>
-<li><strong>Hot issue:</strong> <a href="https://github.com/openai/codex/issues/58551">#58551</a>: users report that <strong>Check for Updates</strong> on macOS 27.2 fails with an HTTP 404 fetching the Sparkle appcast, blocking update checks on the production desktop app. (10 comments, 2 👍; +12 in the last 24h)</li>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50320588">ChatGPT and Codex usage limits merging</a> discusses OpenAI combining usage limits across ChatGPT and Codex, affecting how subscribers allocate their quota.</li>
-</ul>
-<h3>Oh My Pi</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.14.2">v18.14.2</a> replaces <code>isLoopGuardedModel</code> with <code>loopGuardLevel</code> (<code>&quot;off&quot;</code>, <code>&quot;exact&quot;</code>, <code>&quot;semantic&quot;</code>) and moves <code>thinking-loop-guard</code> to a catalog axis applied on every host; fixes incomplete local compaction and turn summaries being used as context, fixes Claude false-positive &quot;Thinking loop detected&quot; on repeated progress lines, fixes per-request OpenAI-compatible header casing conflicts, and fixes stalled Anthropic streams with empty deltas never timing out.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></p>
-<hr>
-<h2>Agent Tooling</h2>
-<h3>Agent Deck</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/asheshgoplani/agent-deck/releases/tag/v1.16.35">v1.16.35</a> adds a first-run welcome TUI with agent sign-in and a &quot;Show me around&quot; tour, a new <code>agent-deck trace</code> CLI that records Claude and Codex tool-call spans into <code>trace.db</code>, opt-in notification-bar sorting by last access, opt-in guarded retry for swallowed Codex submits, and managed telemetry config with org ID and opt-in crash reports. Fixes include preserving user <code>config.toml</code> during codex-hooks install/uninstall, correcting conductor heartbeat accounting for archived sessions, and ensuring bridge.log lines are written once under launchd/systemd.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/mksglu/context-mode">context-mode</a></p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://trypalomino.com/">Show HN: Ultrafast Rust Based Agent Workspace</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50310055">10 points, 22 comments</a></td>
-<td align="left">—</td>
 </tr>
 </tbody></table>
 <hr>

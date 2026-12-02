@@ -13,7 +13,193 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-models.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 30 Nov 2026 07:58:07 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 21:37:58 +0000</lastBuildDate>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-03</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-03/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-03/ai-models</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-03 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Lab posts: 8 | New models: 6 | Spotted: 7 | Generated: 2026-12-02 21:34 UTC Highlights Amazon Ergo is an open-weight, mixture-of-experts agentic reasoning model with 1.1T total and 55B active parameters, built for enterprise agent and software development work. Z.ai&amp;#39;s GLM 5.4 pairs native vision with reasoning and generalized coding, built on Z.ai&amp;#39;s first Loop Transfor...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-03</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-03">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Lab posts: 8 | New models: 6 | Spotted: 7 | Generated: 2026-12-02 21:34 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>Amazon Ergo is an open-weight, mixture-of-experts agentic reasoning model with 1.1T total and 55B active parameters, built for enterprise agent and software development work.</li>
+<li>Z.ai&#39;s GLM 5.4 pairs native vision with reasoning and generalized coding, built on Z.ai&#39;s first Loop Transformer architecture.</li>
+<li>Anthropic used an unreleased internal research model to find CVE-2026-97631, a remote code execution flaw in the TianoCore EDK II network-boot driver dating to April 2008, and Claude wrote a patch the EDK II maintainers merged on October 15.</li>
+</ul>
+<hr>
+<h2>Lab announcements</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Lab</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://openai.com/index/openai-aws-reinvent-2026/">Openai Aws Reinvent 2026</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://openai.com/index/expanding-our-salesforce-partnership/">Expanding Our Salesforce Partnership</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/">Bringing Dots To More People In Chatgpt</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://openai.com/index/people-must-remain-in-control-of-the-future/">People Must Remain In Control Of The Future</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://openai.com/index/guide-parentalite-ia-chatgpt-internet-sans-crainte/">Guide Parentalite Ia Chatgpt Internet Sans Crainte</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://www.anthropic.com/research/wellbeing-ai-use">Wellbeing and AI use: a study of 2,000 Claude users</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic ran a paid observational study of around 2,000 Claude users examining how their wellbeing related to their AI use, an early attempt at studying whether AI is good for the people who use it. It found that intentionality of AI use was associated with wellbeing and age, and that how people used Claude said more about wellbeing than how much they used it.</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://www.anthropic.com/research/finding-logic-bugs">Finding logic bugs without general-purpose bug oracles</a></td>
+<td align="left">Anthropic</td>
+<td align="left">This Frontier Red Team post describes and evaluates several ways of using LLMs to identify logic bugs, using a benchmark of 21 historical (since-patched) logic bugs collected from the change history of open-source codebases. It reports that simpler techniques such as using LLMs to perform agentic code reviews achieved the best results, suggesting recent LLMs can identify logic bugs without human guidance or specialized tooling.</td>
+</tr>
+<tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://www.anthropic.com/research/server-firmware-vulnerability">Finding and fixing an 18-year-old vulnerability in server firmware</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic used an unreleased internal research model to identify <code>CVE-2026-97631</code>, a remote code execution flaw in the TianoCore EDK II network-boot driver dating back to April 2008, and Claude developed a patch that EDK II maintainers merged on October 15. The post covers the vulnerability overview, implications for modern security audits, and coordination on the disclosure.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>New on OpenRouter</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Listed</th>
+<th align="left">Model</th>
+<th align="left">Context</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://openrouter.ai/z-ai/glm-5.4">Z.ai: GLM 5.4</a> <code>z-ai/glm-5.4</code></td>
+<td align="left">1M</td>
+<td align="left">Z.ai&#39;s GLM-5.4 is a model with native vision capabilities for reasoning and generalized coding, built on Z.ai&#39;s first Loop Transformer architecture.</td>
+</tr>
+<tr>
+<td align="left">2026-12-01</td>
+<td align="left"><a href="https://openrouter.ai/amazon/ergo-1.0">Amazon Ergo</a> <code>amazon/ergo-1.0</code></td>
+<td align="left">1M</td>
+<td align="left">Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work, a mixture-of-experts transformer with 1.1T total and 55B active parameters.</td>
+</tr>
+<tr>
+<td align="left">2026-12-01</td>
+<td align="left"><a href="https://openrouter.ai/scaledown/toolcall:free">ScaleDown: Toolcall (free)</a> <code>scaledown/toolcall:free</code></td>
+<td align="left">1M</td>
+<td align="left">Toolcall is a Constrained Decoding Model (<code>CDM</code>) from ScaleDown that is constrained to the tools you supply, so it never generates text or content and only returns the tool call.</td>
+</tr>
+<tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://openrouter.ai/~google/gemini-hydrogen-latest">Google: Gemini Hydrogen Latest</a> <code>~google/gemini-hydrogen-latest</code></td>
+<td align="left">1M</td>
+<td align="left">This model always redirects to the latest model in the Gemini Hydrogen family.</td>
+</tr>
+<tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://openrouter.ai/~google/gemini-carbon-latest">Google: Gemini Carbon Latest</a> <code>~google/gemini-carbon-latest</code></td>
+<td align="left">1M</td>
+<td align="left">This model always redirects to the latest model in the Gemini Carbon family.</td>
+</tr>
+<tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://openrouter.ai/~google/gemini-neon-latest">Google: Gemini Neon Latest</a> <code>~google/gemini-neon-latest</code></td>
+<td align="left">1M</td>
+<td align="left">This model always redirects to the latest model in the Gemini Neon family.</td>
+</tr>
+</tbody></table>
+<hr>
+<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://cirg.org/statements/1/">Initial Assessment of Anthropic&#39;s Findings on Lattice Cryptography</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50707834">807 points, 439 comments</a></td>
+<td align="left">The Cryptography Incident Review Group issued a statement assessing Anthropic&#39;s findings on lattice cryptography.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://www.crowdgpt.net/">CrowdGPT – A Collaboratively Trained AI</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50705136">595 points, 241 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><a href="https://scottaaronson.blog/?p=10405">Cryptanalytic result from Anthropic: paper title leaked</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50701252">559 points, 775 comments</a></td>
+<td align="left">Anthropic is reportedly about to release a paper titled &quot;Quasi-Polynomial Quantum Algorithms for Integral Lattices and Module Lattices of Small Rank Over Power-of-Two Cy...&quot; according to a leaked title.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://www.hetzner.com/ai/inference-api/">Hetzner Inference API</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50712416">556 points, 190 comments</a></td>
+<td align="left">Hetzner offers an OpenAI-compatible API hosted in the EU for running open models like GLM, Kolibri, and BGE M3 with transparent per-token pricing.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/">Anthropic suspended us in the busiest week of the year</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50716345">496 points, 363 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache">Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50717029">453 points, 201 comments</a></td>
+<td align="left">Across 30 days of coding-agent traffic, Claude lost 15.2% of its bill to 5-30 minute pauses while GPT lost 0.8%, according to Requesty.ai.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://dev.to/startupcafe/found-a-six-month-old-agi-whitepaper-sitting-in-my-drafts-today-4fep">Found a six-month-old AGI whitepaper sitting in my drafts today</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/startupcafe/found-a-six-month-old-agi-whitepaper-sitting-in-my-drafts-today-4fep">29 reactions, 2 comments</a></td>
+<td align="left">The author found a six-month-old AGI whitepaper in their drafts and plans a deep dive.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Models &amp; Labs 2026-11-30</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-30/ai-models</link>
@@ -3249,90 +3435,6 @@
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50306361">23 points, 8 comments</a></td>
 <td align="left">OpenAI CEO Sam Altman said having DRAM instead of data centers is &quot;terrible,&quot; suggesting the memory crisis is caused by people with DRAM sitting in their own computers.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-01</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-01/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-01/ai-models</guid>
-      <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-01 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟨 Data Engineering Lab posts: 0 | New models: 0 | Spotted: 8 | Generated: 2026-11-01 05:49 UTC Highlights No lab or model news today. Anthropic is blocking accounts and downgrading access for work involving RFT, SFT, or training larger models; users report broad enforcement that affects legitimate development. Claude now refuses video‑game reverse‑engineering and cloning requests, with developers saying the re...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-01</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-01">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-01/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-01/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Lab posts: 0 | New models: 0 | Spotted: 8 | Generated: 2026-11-01 05:49 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>No lab or model news today.</li>
-<li>Anthropic is blocking accounts and downgrading access for work involving RFT, SFT, or training larger models; users report broad enforcement that affects legitimate development.</li>
-<li>Claude now refuses video‑game reverse‑engineering and cloning requests, with developers saying the restriction also blocks routine troubleshooting on their own projects.</li>
-</ul>
-<hr>
-<p>Nothing new from Anthropic or OpenAI, OpenRouter&#39;s new listings or OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://twitter.com/jiahaoshao1/status/2116475922190922088">Anthropic blocks users for anything touching training larger models</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50319358">286 points, 160 comments</a></td>
-<td align="left">A user reports Anthropic blocked their account for allegedly &quot;training a competitor&quot; after using Claude for job submission and analysis, with the restriction now applying to any work touching RFT, SFT, or training larger models and resulting in an Opus 5.5 downgrade.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://mashable.com/tech/anthropic-takes-steps-to-block-video-game-cloning-and-reverse-engineering">Anthropic takes steps to block Claude from reverse-engineering video games</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50320255">125 points, 77 comments</a></td>
-<td align="left">Anthropic has implemented broad restrictions preventing Claude from reverse-engineering video games, which are reportedly hindering legitimate game developers and basic troubleshooting tasks.</td>
-</tr>
-<tr>
-<td align="left">Show HN: A language model that lives in a boot sector (<a href="https://github.com/kerlenton/bootgpt">kerlenton/bootgpt</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50315782">71 points, 3 comments</a></td>
-<td align="left">A language model has been implemented to run entirely within a computer&#39;s boot sector.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-ai-model-is-now-blocking-attempts-at-video-game-recreation-and-cloning-users-also-claim-non-malicious-generic-reverse-engineering-tasks-are-blocked">Anthropic&#39;s Claude AI blocks video game cloning and reverse-engineering</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50315987">69 points, 41 comments</a></td>
-<td align="left">Anthropic&#39;s Claude now refuses to assist with video game cloning and reverse-engineering, with many game developers reporting it will not work on their own projects.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.gamedeveloper.com/programming/anthropic-appears-to-have-ordered-ai-tool-claude-to-stop-remaking-video-games">Anthropic orders AI tool Claude to stop remaking video games</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50316635">29 points, 16 comments</a></td>
-<td align="left">Anthropic updated Claude with a new rule that bars the AI from remaking video games, according to user reports.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://quoththeraven.substack.com/p/very-intentional-steve-eisman-thinks">&quot;Very Intentional&quot;: Steve Eisman Thinks Anthropic Is Hiding Something</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50320601">7 points, 1 comment</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://aatishb.com/myriad/lets-build-a-brain/">Let’s Build a Brain</a></td>
-<td align="left">Lobste.rs</td>
-<td align="left"><a href="https://lobste.rs/s/bmmj1e/let_s_build_brain">10 points, 1 comment</a></td>
-<td align="left">The article demonstrates how simple circuits can give rise to complex behaviors in a brain-building exploration.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/sizzlebop/i-retested-my-moe-offloading-benchmarks-some-of-my-conclusions-changed-6f4">I Retested My MoE Offloading Benchmarks. Some of My Conclusions Changed.</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/sizzlebop/i-retested-my-moe-offloading-benchmarks-some-of-my-conclusions-changed-6f4">16 reactions, 7 comments</a></td>
-<td align="left">The author retested their Mixture of Experts offloading benchmarks on a 16GB GPU using consistent quantization, finding that some of their original conclusions changed.</td>
 </tr>
 </tbody></table>
 <hr>

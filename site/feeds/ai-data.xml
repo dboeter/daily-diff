@@ -13,7 +13,290 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-data.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 30 Nov 2026 07:58:07 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 21:37:58 +0000</lastBuildDate>
+    <item>
+      <title>Data Engineering 2026-12-03</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-03/ai-data</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-03/ai-data</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Data Engineering 2026-12-03 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Vendor items: 13 | Also new: 11 | Projects: 26 | Active today: 6 | Stable releases: 4 | Prereleases skipped: 1 | Spotted: 0 | Generated: 2026-12-02 21:34 UTC Highlights On Databricks Runtime 19 and above and on serverless, Delta writes relying on legacy struct matching can be rejected under the new INSERT ... BY NAME / MERGE / UPDATE field matching; rebuild source structs to match...</description>
+      <content:encoded><![CDATA[<h1>Data Engineering 2026-12-03</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-03">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-policy">🟧 AI Policy</a> · <strong>🟨 Data Engineering</strong></p>
+<blockquote>
+<p>Vendor items: 13 | Also new: 11 | Projects: 26 | Active today: 6 | Stable releases: 4 | Prereleases skipped: 1 | Spotted: 0 | Generated: 2026-12-02 21:34 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>On Databricks Runtime 19 and above and on serverless, Delta writes relying on legacy struct matching can be rejected under the new <code>INSERT ... BY NAME</code> / <code>MERGE</code> / <code>UPDATE</code> field matching; rebuild source structs to match the intended target schema before December 10, 2026.</li>
+<li>− Terraform provider for Databricks v1.146.0 removes the connection <code>secrets</code> argument; put entries in the existing <code>options</code> map as inline Unity Catalog secret references, each secret name wrapped in <code>{{secrets/...}}</code>.</li>
+<li>Prefect 3.9.6 requires raising pinned dependency versions to upgrade, so users pinning <code>fastapi&lt;0.165</code> or <code>redis&lt;8.2</code> must bump those pins.</li>
+</ul>
+<hr>
+<h2>Action required</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Platform</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-behavior-changes-for-delta-table-writes">Upcoming behavior changes for Delta table writes</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Rebuild source structs so their field names, order, and values match the intended target schema before December 10, 2026: on Databricks Runtime 19 and above and on serverless, <code>INSERT... BY NAME</code> matches nested struct fields by name while positional inserts match by position and <code>MERGE</code>/<code>UPDATE</code> match struct fields by name inside maps and nested arrays, so writes that rely on legacy matching can be rejected.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gpt-5-and-gpt-5-mini-will-be-retired-on-december-11-2026">GPT-5 and GPT-5 mini will be retired on December 11, 2026</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Recommended: migrate GPT-5 to OpenAI GPT-6.1 Sol and GPT-5 mini to OpenAI GPT-6.1 Terra by December 11, 2026, when both models are retired.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gpt-5-nano-will-be-retired-on-december-11-2026">GPT-5 nano will be retired on December 11, 2026</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Migrate to GPT-6 Luna (the recommended replacement) before December 11, 2026: GPT-5 nano is retired on that date and API calls to it are not redirected afterward.</td>
+</tr>
+<tr>
+<td align="left">2027-01-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-breaking-change-array_contains-with-a-constant-empty-array-will-return-null-for-a-null-value">Upcoming breaking change: array_contains with a constant empty array will return NULL for a NULL value</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Use <code>size(arr) &gt; 0 AND array_contains(arr, value)</code> to keep prior results: starting on or after January 15, 2027, with ANSI mode enabled in Databricks Runtime 19 and above, <code>array_contains(arr, value)</code> returns NULL instead of false when arr is a constant empty array and value is NULL. <code>map_contains_key(map, key)</code> with a constant empty map changes the same way, so <code>NOT array_contains(arr, value)</code> no longer matches rows where value is NULL.</td>
+</tr>
+<tr>
+<td align="left">2027-01-31</td>
+<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_06_2026">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will no longer support the following fields</a></td>
+<td align="left">BigQuery</td>
+<td align="left">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will drop support for the <code>legacyMode</code> field in the DeliveryProfile dataset schema and the <code>permitSkuSharing</code> field in the FulfillmentService dataset schema.</td>
+</tr>
+<tr>
+<td align="left">2027-02-04</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#zhipu-ai-glm-52-is-scheduled-for-retirement">Zhipu AI GLM 5.2 is scheduled for retirement</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Zhipu AI GLM 5.2 is deprecated and will be retired on February 4, 2027, requiring migration to GLM 5.3 per the Legacy, deprecated, and retired models guidance.</td>
+</tr>
+<tr>
+<td align="left">2027-02-25</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#latest-automatic-expiration-date-for-legacy-opensharing-open-recipient-tokens-moved-to-february-25-2027">Latest automatic expiration date for legacy OpenSharing open recipient tokens moved to February 25, 2027</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Recommended: rotate these tokens before February 25, 2027: OpenSharing open recipient tokens issued before February 25, 2026, with expiration dates after February 25, 2027, or with no expiration now auto-expire on February 25, 2027 (previously December 8, 2026), and rotated tokens use the new recipient-specific URL format.</td>
+</tr>
+<tr>
+<td align="left">2027-08-19</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#all-unity-catalog-managed-tables-will-be-upgraded-to-catalog-commits">All Unity Catalog managed tables will be upgraded to catalog commits</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">After Databricks Runtime 15.4 LTS end of support on August 19, 2027, all Unity Catalog managed tables will be automatically upgraded to <code>catalog commits</code>, making Unity Catalog the system of coordination and enabling multi-statement transactions, external engine writes, and consistent governance; clients must plan for this breaking change before the 2027 deadline.</td>
+</tr>
+<tr>
+<td align="left">2027-08-31</td>
+<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026">The BigQuery Storage API v1beta1 is deprecated and will be shut down on August 31, 2027</a></td>
+<td align="left">BigQuery</td>
+<td align="left">Migrate workloads from <code>v1beta1</code> to <code>v1</code> by August 31, 2027: after that date calls to the <code>v1beta1</code> endpoint fail with a <code>NOT_FOUND</code> error, so update connectors and client libraries to versions that default to the <code>v1</code> API.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Databricks</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-30</td>
+<td align="left">⚠️ <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-behavior-changes-for-delta-table-writes">Upcoming behavior changes for Delta table writes</a></td>
+<td align="left">Rebuild source structs so their field names, order, and values match the intended target schema before December 10, 2026: on Databricks Runtime 19 and above and on serverless, <code>INSERT... BY NAME</code> matches nested struct fields by name while positional inserts match by position and <code>MERGE</code>/<code>UPDATE</code> match struct fields by name inside maps and nested arrays, so writes that rely on legacy matching can be rejected.</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#rtx-pro-6000-gpus-are-generally-available-on-ai-runtime">RTX PRO 6000 GPUs are generally available on AI Runtime</a></td>
+<td align="left">AI Runtime supports the <code>1xRTX6000</code> accelerator—a single NVIDIA RTX PRO 6000 GPU with 96 GB of GPU memory—selected from the Serverless GPU menu, set via <code>accelerator_type: GPU_1xRTX6000</code> in a workload YAML file, or set via <code>hardware_accelerator: GPU_1xRTX6000</code> for a bundle task, and notebooks on it require environment version 5 and above.</td>
+</tr>
+<tr>
+<td align="left">2026-12-01</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#replace-using-flows-are-now-generally-available">REPLACE USING flows are now generally available</a></td>
+<td align="left"><code>REPLACE USING</code> flows work in Lakeflow pipelines and in standalone streaming tables defined in SQL on Databricks Runtime 18.2 and above, replacing target rows whose key columns match a series of partial snapshots, with a <code>SEQUENCE BY</code> column making the highest sequence per key win even when updates arrive out of order.</td>
+</tr>
+<tr>
+<td align="left">2026-12-01</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#large-task-values-will-soon-be-available-by-default-for-workspaces-with-the-compliance-security-profile-enabled">Large task values will soon be available by default for workspaces with the compliance security profile enabled</a></td>
+<td align="left">Starting in January 2027, workspaces with the compliance security profile enabled get large task values by default, letting tasks in Lakeflow Jobs set task values up to 8 MB (up from 48 KiB) on Databricks Runtime 19 and above on classic compute or environment version 6 and above on serverless compute.</td>
+</tr>
+<tr>
+<td align="left">2026-12-01</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#lakewatch-investigations-experimental">Lakewatch investigations (Experimental)</a></td>
+<td align="left">Investigations in Lakewatch collect one or more alerts so Genie can triage them together—planning the work as tasks, querying security data, recording findings with supporting evidence, and proposing a verdict you can review, correct, and close. On alerts, <code>Create investigation</code> replaces <code>Triage</code>.</td>
+</tr>
+<tr>
+<td align="left">2026-11-30</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#new-azure-databricks-provided-mcp-connectors-will-use-systemconnectors">New Azure Databricks-provided MCP connectors will use system.connectors</a></td>
+<td align="left">New Azure Databricks-provided MCP connectors will be created in the <code>system.connectors</code> schema while existing ones stay in <code>system.ai</code>, starting the week of December 7, 2026. A managed ABAC policy grants account users <code>EXECUTE</code> on Azure Databricks-provided MCPs in the <code>system</code> catalog (including the Genie One MCP), and applying the governed tag <code>block_default_mcp_access</code> excludes an MCP service from that default grant.</td>
+</tr>
+<tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#publish-metric-views-to-power-bi-beta">Publish metric views to Power BI (Beta)</a></td>
+<td align="left">Unity Catalog metric views can be published to Power BI as semantic models that reference the metric view so Power BI queries it directly, with eligible metric view measures becoming DAX measures; workspace admins enable <code>Publish Metric Views To Power BI</code> from the Previews page.</td>
+</tr>
+</tbody></table>
+<p><em>Also new:</em> <a href="https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#power-bi-and-tableau-cloud-connectors-for-bi-imports-public-preview">Power BI and Tableau Cloud connectors for BI imports (Public Preview)</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#query-templates-in-the-azure-databricks-excel-add-in">Query templates in the Azure Databricks Excel Add-in</a> · <a href="https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#dashboard-enhancements">Dashboard enhancements</a></p>
+<h3>Databricks CLI</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/databricks/cli/releases/tag/v1.29.0">v1.29.0</a> fixes automatic installation of Databricks AI tools: a Databricks skill you placed in a coding agent&#39;s skills directory (for example <code>~/.cursor/skills/databricks-sql</code>) is no longer moved to a temporary directory before <code>databricks aitools install</code> has run, and a coding agent&#39;s CLI is no longer run after a command you ran for something else, which could make a Databricks plugin install run out of time.</li>
+</ul>
+<h3>Terraform provider for Databricks</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.146.0">v1.146.0</a> removes the connection <code>secrets</code> argument; entries now go in the existing <code>options</code> map as inline Unity Catalog secret references, with each secret name wrapped in <code>{{secrets/...}}</code>.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/delta-io/delta">Delta Lake</a>, <a href="https://github.com/delta-io/delta-rs">delta-rs</a>, <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/mlflow/mlflow">MLflow</a>, <a href="https://github.com/databricks/dbt-databricks">dbt-databricks</a></p>
+<hr>
+<h2>Snowflake</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-01</td>
+<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-temporary-role-grants-ga">Temporary role grants to users (General availability)</a></td>
+<td align="left">GRANT ROLE lets you set an account-role grant to a user to expire, so the user loses access through that grant without a separate revoke.</td>
+</tr>
+<tr>
+<td align="left">2026-12-01</td>
+<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-dcm-define-integrations-preview">CREATE OR ALTER and DCM Projects DEFINE for API, external access, and storage integrations (Preview)</a></td>
+<td align="left">DCM Projects definition files can use <code>DEFINE API INTEGRATION</code>, <code>DEFINE EXTERNAL ACCESS INTEGRATION</code>, and <code>DEFINE STORAGE INTEGRATION</code> to declaratively manage API integrations, external access integrations, and storage integrations.</td>
+</tr>
+<tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-30-iceberg-orphan-file-deletion-preview">Orphan file deletion for Snowflake-managed Apache Iceberg™ tables (Preview)</a></td>
+<td align="left">For Snowflake-managed Apache Iceberg tables that use an external volume on Amazon S3, orphan file deletion detects files in table storage that no table references, tags them, and, if you choose, deletes them after a configurable period.</td>
+</tr>
+</tbody></table>
+<p><em>Also new:</em> <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-semantic-view-autopilot-connected-bi-import-azure-preview">Semantic View Autopilot import from Horizon Catalog connectors on Azure (Preview)</a> · <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-26-workspaces-map-charts-preview">Map charts in Workspaces (Preview)</a> · <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-glm-5-4-preview">Z.ai GLM 5.4 model (Preview)</a></p>
+<p><strong>Quiet today:</strong> <a href="https://github.com/snowflakedb/snowpark-python">Snowpark Python</a>, <a href="https://github.com/snowflakedb/snowflake-connector-python">Snowflake Connector for Python</a>, <a href="https://github.com/apache/polaris">Apache Polaris</a>, <a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a></p>
+<hr>
+<h2>Azure / Fabric &amp; GCP</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/On-Demand-Billing-for-OneLake-Pay-Only-for-What-You-Use/ba-p/5428932">On-Demand Billing for OneLake: Pay Only for What You Use</a></td>
+<td align="left">Microsoft Fabric</td>
+<td align="left">On-demand billing and Fabric Zero-Provisioned (F0) bill OneLake transactions separately from Fabric capacity based on consumption, so you can read and write OneLake—alongside Fabric, Databricks, or Snowflake—at the existing pay-as-you-go price without maintaining Fabric capacity or hitting capacity constraints.</td>
+</tr>
+<tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://azure.microsoft.com/updates?id=582067">[Launched] Generally Available: Major Version Upgrade Validation for 8.0 to 8.4 – Azure Database for MySQL</a></td>
+<td align="left">Azure updates</td>
+<td align="left">Azure Database for MySQL major version upgrades from 8.0 to 8.4 validate beforehand, checking for things 8.4 no longer supports—such as removed or changed server parameters and the <code>mysql_native_password</code> plugin—so problems surface before the upgrade starts rather than during it.</td>
+</tr>
+<tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://azure.microsoft.com/updates?id=582195">[Launched] Generally Available: Support for Up to Four Geo-Replicas with Hyperscale</a></td>
+<td align="left">Azure updates</td>
+<td align="left">Azure SQL Database Hyperscale supports up to four geo-replicas for disaster recovery, regional scale-out, and migration scenarios.</td>
+</tr>
+</tbody></table>
+<p><em>Also new:</em> <a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Publish-and-consume-Business-Events-with-Eventstream-Generally/ba-p/5410767">Publish and consume Business Events with Eventstream (Generally Available)</a> · <a href="https://docs.cloud.google.com/bigquery/docs/release-notes#December_02_2026">You can view the data products that a Delta Sharing connection catalog has published to SAP Business Data Cloud (BDC), and unpublish them, in the Google Cloud console or with the gcloud biglake data-p…</a> · <a href="https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026">You can now use Google Drive objects with ObjectRef values and the OBJ.LIST, OBJ.MAKE_REF, and OBJ.FETCH_METADATA functions to discover and analyze unstructured data that&#39;s stored in Google Drive (Pre…</a> · <a href="https://azure.microsoft.com/updates?id=582185">[In preview] Public Preview: PITR Immutability</a> · <a href="https://azure.microsoft.com/updates?id=582247">[In preview] Public Preview: IPv6 support for Azure Storage</a></p>
+<hr>
+<h2>Open-source stack</h2>
+<h3>dbt Core</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/dbt-labs/dbt/releases/tag/v1.12.8">v1.12.8</a> fixes JSON schema validation to recognize the Databricks <code>merge_actions_explicit</code> config, plus additional Databricks, BigQuery and Snowflake configs such as BigQuery <code>enable_change_history</code> and Snowflake snapshot <code>table_format</code>.</li>
+</ul>
+<h3>DuckDB</h3>
+<ul>
+<li><strong>News:</strong> <a href="https://duckdb.org/2026/12/01/duckdb-scales.html">DuckDB Scales and DuckDB in Amazon Athena</a>: DuckDB is now available as a managed service in Amazon Athena, and DuckDB says DuckDB Scales lets it scale out horizontally for workloads beyond 100 TB.</li>
+</ul>
+<h3>Polars</h3>
+<ul>
+<li><strong>News:</strong> <a href="https://pola.rs/posts/polars-nanook-0-14/">Announcing Polars Nanook 0.14</a>: Polars Nanook 0.14 brings connected Glue and S3 Tables catalogs, serverless compute that starts in about a second, and query profiling from your agent through the MCP server.</li>
+<li><strong>News:</strong> <a href="https://pola.rs/posts/announcing-agentic-polars-cli/">Introducing Polars CLI</a>: Polars SQL is available as a CLI, optimized for agentic iteration.</li>
+</ul>
+<h3>Soda Core</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/sodadata/soda-core/releases/tag/v4.33.0">v4.33.0</a> fixes the <code>sqlserver</code> connector to read <code>INFORMATION_SCHEMA</code> in uppercase so case-sensitive collations resolve it, and fixes <code>soda-cloud</code> to send only log levels Soda Cloud knows and fail clearly when a request does not complete.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/SQLMesh/sqlmesh">SQLMesh</a>, <a href="https://github.com/apache/airflow">Apache Airflow</a>, <a href="https://github.com/dagster-io/dagster">Dagster</a>, <a href="https://github.com/PrefectHQ/prefect">Prefect</a>, <a href="https://github.com/dlt-hub/dlt">dlt</a>, <a href="https://github.com/apache/iceberg">Apache Iceberg</a>, <a href="https://github.com/apache/iceberg-python">PyIceberg</a>, <a href="https://github.com/trinodb/trino">Trino</a>, <a href="https://github.com/great-expectations/great_expectations">Great Expectations</a>, <a href="https://github.com/OpenLineage/OpenLineage">OpenLineage</a>, <a href="https://github.com/open-metadata/OpenMetadata">OpenMetadata</a></p>
+<hr>
+<h2>Releases this week</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Project</th>
+<th align="left">Version</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-01</td>
+<td align="left"><a href="https://github.com/pola-rs/polars">Polars</a></td>
+<td align="left"><a href="https://github.com/pola-rs/polars/releases/tag/polars-cli-0.10.0">polars-cli-0.10.0</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-01</td>
+<td align="left"><a href="https://github.com/snowflakedb/snowpark-python">Snowpark Python</a></td>
+<td align="left"><a href="https://github.com/snowflakedb/snowpark-python/releases/tag/v1.59.0">v1.59.0</a></td>
+<td align="left">Adds change-tracking reads via the <code>CHANGES</code> clause—<code>Session.table</code>, <code>DataFrameReader.table</code>, and <code>Table</code> accept <code>changes</code> (<code>&quot;default&quot;</code> or <code>&quot;append_only&quot;</code>) alongside <code>end_statement</code>, <code>end_offset</code>, <code>end_timestamp</code>, and <code>end_timestamp_type</code>, plus the <code>METADATA_ACTION</code>, <code>METADATA_ISUPDATE</code>, and <code>METADATA_ROW_ID</code> columns (not supported in local testing)—and a <code>snowflake.snowpark.mcp</code> module (Private Preview) whose <code>mcp_tool</code>, <code>Tool.from_procedure</code>, and <code>Tool.from_function</code> turn Python functions, stored procedures, and UDFs into Snowflake-managed MCP server tools.</td>
+</tr>
+<tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://github.com/PrefectHQ/prefect">Prefect</a></td>
+<td align="left"><a href="https://github.com/PrefectHQ/prefect/releases/tag/3.9.6">3.9.6</a></td>
+<td align="left">Requires raising pinned dependency versions to upgrade—users pinning <code>fastapi&lt;0.165</code> or <code>redis&lt;8.2</code> must bump those pins—alongside fixes including a <code>redis</code> 8.2.0 bump that fixes docket worker spin/OOM after silent Redis connection loss and correcting <code>.state</code> of futures returned by <code>wait(timeout=...)</code> and <code>as_completed()</code>.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>News &amp; discussion</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-01</td>
+<td align="left"><a href="https://medium.com/snowflake/your-map-is-lying-to-you-5-sql-checks-for-bad-coordinates-in-snowflake-25165b0505c0">Your Map is Lying to You: 5 SQL Checks for Bad Coordinates in Snowflake</a></td>
+<td align="left">Snowflake on Medium</td>
+<td align="left">The author shows that latitude/longitude columns can be populated yet wrong—placeholders, swapped pairs, or points that only know the ZIP—in ways a null count won&#39;t reveal, and offers five plain-SQL checks (illustrated on a <code>my_schema.customer_locations</code> table) to catch them in Snowflake.</td>
+</tr>
+<tr>
+<td align="left">2026-12-01</td>
+<td align="left"><a href="https://duckdb.org/2026/12/01/atlan-metadata-platform-duckdb.html">How Atlan Moved Its Data Platform from Spark and StarRocks to DuckDB on S3</a></td>
+<td align="left">DuckDB blog</td>
+<td align="left">Atlan moved its metadata platform off Spark to in-process DuckDB over Parquet files and Iceberg tables in S3, then replaced StarRocks with a DuckDB service on ephemeral compute, cutting costs by about 40%.</td>
+</tr>
+<tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://medium.com/snowflake/the-fast-and-the-spurious-taming-semantic-drift-a09a0a66735d">The Fast and the Spurious: Taming Semantic Drift</a></td>
+<td align="left">Snowflake on Medium</td>
+<td align="left">Through an anecdote where a new <code>partially_refunded</code> order status made orders quietly vanish from a revenue metric&#39;s filter, the author explains what semantic drift is and aims to show how to spot its kinds, recognize warning signs, and build processes to prevent it.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Data Engineering 2026-11-29</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-29/ai-data</link>
@@ -5020,296 +5303,6 @@
 <td align="left">Lobste.rs</td>
 <td align="left"><a href="https://lobste.rs/s/drwd4j/jepsen_particledb_1_1_4">83 points, 18 comments</a></td>
 <td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Data Engineering 2026-10-31</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-10-31/ai-data</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-10-31/ai-data</guid>
-      <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Data Engineering 2026-10-31 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Vendor items: 14 | Projects: 27 | Active today: 11 | Stable releases: 4 | Prereleases (not covered): 1 | Generated: 2026-10-31 05:21 UTC Highlights − Azure Databricks users of Thinking Machine Labs Inkling and Moonshot AI Kimi K2.7: both models retired 2026-10-30; migrate to GLM 5.3 or Kimi K3 per deprecated models guide. Databricks Unity Catalog REST API clients: unpaginated list...</description>
-      <content:encoded><![CDATA[<h1>Data Engineering 2026-10-31</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-10-31">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-10-31/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-10-31/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-10-31/ai-policy">🟧 AI Policy</a> · <strong>🟨 Data Engineering</strong></p>
-<blockquote>
-<p>Vendor items: 14 | Projects: 27 | Active today: 11 | Stable releases: 4 | Prereleases (not covered): 1 | Generated: 2026-10-31 05:21 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>− Azure Databricks users of Thinking Machine Labs Inkling and Moonshot AI Kimi K2.7: both models retired 2026-10-30; migrate to GLM 5.3 or Kimi K3 per deprecated models guide.</li>
-<li>Databricks Unity Catalog REST API clients: unpaginated list requests will soon return HTTP 400; adopt <code>max_results=0</code> with <code>next_page_token</code> or upgrade the Databricks SDK/CLI.</li>
-<li>OpenLineage 1.55.0 users on dbt Core v2: integration breaks with node jobs keyed by <code>unique_id</code>, unit tests typed as <code>UNIT_TEST</code>, and zero-lineage commands running without wrapper events; test pipelines for these changes.</li>
-</ul>
-<hr>
-<h2>Action required</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Platform</th>
-<th align="left">Item</th>
-<th align="left">What to do</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-30</td>
-<td align="left">Azure Databricks</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-end-of-life-for-the-genie-one-mcp-beta-endpoint">Upcoming end of life for the Genie One MCP Beta endpoint</a></td>
-<td align="left">The Genie One MCP Beta endpoint at <code>https://&lt;workspace-hostname&gt;/api/2.0/mcp/genie</code> reaches end of life on November 30, 2026, after which requests fail; migrate all workloads to the <code>system.ai.genie_one_mcp</code> MCP in Unity Gateway.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Databricks</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-10-30</td>
-<td align="left">⚠️ 🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#thinking-machine-labs-inkling-is-retired">Thinking Machine Labs Inkling is retired</a></td>
-<td align="left">The Thinking Machine Labs Inkling model was retired on October 30, 2026; migrate to GLM 5.3 or Kimi K3 per the deprecated models guide.</td>
-</tr>
-<tr>
-<td align="left">2026-10-30</td>
-<td align="left">⚠️ 🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#moonshot-ai-kimi-k27-is-retired">Moonshot AI Kimi K2.7 is retired</a></td>
-<td align="left">The Moonshot AI Kimi K2.7 model was retired on October 30, 2026; migrate to Kimi K3 per the deprecated models guide.</td>
-</tr>
-<tr>
-<td align="left">2026-10-28</td>
-<td align="left">⚠️ <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#unpaginated-requests-to-some-unity-catalog-rest-api-operations-will-soon-be-rejected">Unpaginated requests to some Unity Catalog REST API operations will soon be rejected</a></td>
-<td align="left">Unpaginated requests to Unity Catalog REST API list operations will return HTTP 400; update clients to use <code>max_results=0</code> and <code>next_page_token</code> or upgrade the Databricks SDK/CLI.</td>
-</tr>
-<tr>
-<td align="left">2026-10-30</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#azure-west-us-2-south-central-us-and-australia-southeast-now-have-dedicated-regional-control-planes">Azure West US 2, South Central US, and Australia Southeast now have dedicated regional control planes</a></td>
-<td align="left">New workspaces in Azure West US 2, South Central US, and Australia Southeast require updated firewall allowlists for new regional control plane endpoints and storage; existing workspaces are unaffected unless migrated.</td>
-</tr>
-<tr>
-<td align="left">2026-10-30</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#microsoft-graph-logs-connector-is-available-in-beta">Microsoft Graph Logs connector is available in Beta</a></td>
-<td align="left">The Microsoft Graph Logs connector in Lakeflow Connect Beta ingests security alerts from Microsoft Defender XDR and Sentinel using OAuth machine-to-machine authentication with incremental ingestion.</td>
-</tr>
-<tr>
-<td align="left">2026-10-29</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#real-time-mode-in-lakeflow-pipelines-is-now-generally-available">Real-time mode in Lakeflow pipelines is now generally available</a></td>
-<td align="left">Real-time mode in Lakeflow pipelines is generally available on classic and serverless compute for operational workloads requiring end-to-end latency as low as five milliseconds.</td>
-</tr>
-<tr>
-<td align="left">2026-10-29</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#native-xml-file-format-support-is-now-generally-available">Native XML file format support is now generally available</a></td>
-<td align="left">Native XML support enables ingesting, querying, and parsing XML files via Auto Loader, <code>read_files</code>, <code>COPY INTO</code>, and the <code>from_xml</code> and <code>schema_of_xml</code> SQL functions.</td>
-</tr>
-<tr>
-<td align="left">2026-10-29</td>
-<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#dashboard-relationships-are-now-generally-available">Dashboard relationships are now generally available</a></td>
-<td align="left">Dashboard relationships let you build multi-fact data models scoped to an AI/BI dashboard.</td>
-</tr>
-<tr>
-<td align="left">2026-10-29</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#xero-connector-is-available-in-beta">Xero connector is available in Beta</a></td>
-<td align="left">The Xero connector in Lakeflow Connect Beta ingests accounting data such as invoices, payments, and contacts via OAuth user authorization with incremental ingestion and deleted record removal.</td>
-</tr>
-</tbody></table>
-<p><em>Also new:</em> <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#multiple-real-time-flows-per-serverless-pipeline-and-source-stage-adaptive-repartitioning-are-in-beta">Multiple real-time flows per serverless pipeline and source stage adaptive repartitioning are in Beta</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/lakebase#lakebase-snapshots-and-backup-schedule-apis-are-generally-available">Lakebase snapshots and backup schedule APIs are generally available</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#choose-a-billing-workspace-for-private-endpoint-charges-public-preview">Choose a billing workspace for private endpoint charges (Public Preview)</a> · <a href="https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#genie-agents-enhancements-and-bug-fixes">Genie Agents enhancements and bug fixes</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#relationships-between-metric-views-beta">Relationships between metric views (Beta)</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#managed-warehouse-for-mlflow-beta">Managed warehouse for MLflow (Beta)</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#claude-code-auto-mode-for-anthropic-and-non-anthropic-models">Claude Code auto mode for Anthropic and non-Anthropic models</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/unity-gateway#track-unity-gateway-skill-usage-with-audit-logs-and-the-usage-dashboard">Track Unity Gateway skill usage with audit logs and the usage dashboard</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/october#simba-jdbc-driver-legacy-286-is-available">Simba JDBC Driver (Legacy) 2.8.6 is available</a></p>
-<p><strong>Quiet today:</strong> <a href="https://github.com/delta-io/delta">Delta Lake</a>, <a href="https://github.com/delta-io/delta-rs">delta-rs</a>, <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/mlflow/mlflow">MLflow</a>, <a href="https://github.com/databricks/cli">Databricks CLI</a>, <a href="https://github.com/databricks/dbt-databricks">dbt-databricks</a>, <a href="https://github.com/databricks/terraform-provider-databricks">Terraform provider for Databricks</a></p>
-<hr>
-<h2>Snowflake</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-10-30</td>
-<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-10-30-iceberg-snowflake-storage-tss-ga">Tri-Secret Secure for Snowflake storage for Apache Iceberg™ tables (General availability)</a></td>
-<td align="left">Tri-Secret Secure for Snowflake storage for Iceberg tables is generally available on AWS and Azure, allowing encryption of Snowflake-managed storage volumes with a customer-managed key.</td>
-</tr>
-<tr>
-<td align="left">2026-10-29</td>
-<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-10-29-externally-managed-iceberg-tables-horizon-irc-ga">Access externally managed Apache Iceberg™ tables through Snowflake Horizon Catalog (General availability)</a></td>
-<td align="left">Externally managed Apache Iceberg tables can now be queried through Snowflake Horizon Catalog.</td>
-</tr>
-<tr>
-<td align="left">2026-10-29</td>
-<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-10-29-horizon-irc-telemetry-ga">Horizon Iceberg REST Catalog telemetry (General availability)</a></td>
-<td align="left">Horizon Iceberg REST Catalog telemetry captures HTTP requests from external query engines into the account event table for monitoring and troubleshooting.</td>
-</tr>
-</tbody></table>
-<p><em>Also new:</em> <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-10-30-uuid-hybrid-tables-ga">UUID data type in hybrid tables (General availability)</a> · <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-10-30-cortex-training-preview">Cortex Training (Preview)</a> · <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-10-30-snowflake-cowork-deep-research-web">Deep Research in Snowflake CoWork can research the web</a></p>
-<h3>Snowpark Python</h3>
-<ul>
-<li><strong>News:</strong> Snowpark Python&#39;s <code>DataFrame.to_polars()</code> is now generally available, letting users convert query results directly into a Polars DataFrame with a single call; the default Parquet transport reads files in parallel to accelerate large data transfers. <a href="https://medium.com/snowflake/snowpark-python-supports-native-to-polars-b84e03721b5d">Snowpark Python Supports Native to_polars()</a></li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/snowflakedb/snowflake-connector-python">Snowflake Connector for Python</a>, <a href="https://github.com/apache/polaris">Apache Polaris</a>, <a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a></p>
-<hr>
-<h2>Azure / Fabric &amp; GCP</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Source</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-10-30</td>
-<td align="left">Azure updates</td>
-<td align="left"><a href="https://azure.microsoft.com/updates?id=577491">[In preview] Public Preview: Support database-level managed identity (including FIC) in Create Database Scoped Credential T-SQL</a></td>
-<td align="left">Database-level managed identity in Azure SQL Database enables using a user-assigned managed identity per database to query Azure Blob Storage and ADLS Gen2 via external tables and <code>OPENROWSET</code>.</td>
-</tr>
-<tr>
-<td align="left">2026-10-30</td>
-<td align="left">BigQuery</td>
-<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#October_30_2026">You can now retrieve query results directly in the Apache Arrow format for faster retrieval speed and improved serialization efficiency (Preview)</a></td>
-<td align="left">BigQuery query results can be retrieved directly in Apache Arrow format for faster retrieval and improved serialization efficiency in Preview.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Open-source stack</h2>
-<h3>dbt Core</h3>
-<ul>
-<li><strong>News:</strong> Hacker News showcases &quot;Fitness Functions for Dbt Projects,&quot; a guided evolution approach for data transformation projects. <a href="https://news.ycombinator.com/item?id=50294526">https://news.ycombinator.com/item?id=50294526</a></li>
-<li><strong>News:</strong> Obie Insurance cut month-end close from 25 hours to 2 by rebuilding on dbt and Apache Iceberg. <a href="https://www.getdbt.com/blog/obie-insurance-month-end-close-dbt-state-lakehouse">https://www.getdbt.com/blog/obie-insurance-month-end-close-dbt-state-lakehouse</a></li>
-<li><strong>News:</strong> Okta uses dbt as the single source of truth for governing context for AI agents at scale. <a href="https://www.getdbt.com/blog/okta-ai-agent-context-governance">https://www.getdbt.com/blog/okta-ai-agent-context-governance</a></li>
-</ul>
-<h3>Apache Airflow</h3>
-<ul>
-<li><strong>News:</strong> Apache Airflow CI now runs trusted builds on self-hosted runners to relieve pressure on shared GitHub-hosted capacity. <a href="https://airflow.apache.org/blog/self-hosted-ci-runners/">https://airflow.apache.org/blog/self-hosted-ci-runners/</a></li>
-</ul>
-<h3>Dagster</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/dagster-io/dagster/releases/tag/1.13.28">1.13.28</a> fixes <code>UPathIOManager.storage_options</code> AttributeError with universal-pathlib 0.3.0+, fixes dbt hook crashes when using <code>select</code>/<code>exclude</code>, fixes <code>ModuleNotFoundError</code> for <code>dateutil</code> when importing <code>dagster-dbt</code> without <code>dbt-core</code>, adds protobuf 7 support, UI selection input improvements, background tab polling reductions, and Databricks <code>run_job()</code> preview.</li>
-<li><strong>News:</strong> Sigma runs a 2,883-model semantic layer on dbt and Dagster, managing it as version-controlled code. <a href="https://www.getdbt.com/blog/sigma-dbt-dagster-semantic-layer">https://www.getdbt.com/blog/sigma-dbt-dagster-semantic-layer</a></li>
-</ul>
-<h3>Prefect</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/PrefectHQ/prefect/releases/tag/3.9.1">3.9.1</a> fixes state persistence errors failing successful flows, fixes retry logic for flows returning failed states, fixes forked child processes exiting with code 1 from QueueService drain, fixes <code>GitRepository.pull_code()</code> re-cloning shallow clones, adds custom state discovery and filters, Run action in React flows list, task run duration sorting, <code>get_timezones()</code> caching, and shared orchestration clients.</li>
-</ul>
-<h3>Apache Iceberg</h3>
-<ul>
-<li><strong>News:</strong> Obie Insurance rebuilt on dbt and Apache Iceberg, cutting month-end close from 25 hours to 2. <a href="https://www.getdbt.com/blog/obie-insurance-month-end-close-dbt-state-lakehouse">https://www.getdbt.com/blog/obie-insurance-month-end-close-dbt-state-lakehouse</a></li>
-<li><strong>News:</strong> Apache Iceberg on Snowflake simplified in 2026 with dbt&#39;s new catalog config enabling small-team setup in an afternoon. <a href="https://www.getdbt.com/blog/apache-iceberg-snowflake-dbt-catalog-configuration">https://www.getdbt.com/blog/apache-iceberg-snowflake-dbt-catalog-configuration</a></li>
-<li><strong>News:</strong> Snowflake introduces AI Functions in dynamic Iceberg tables to pay model costs only for changed rows during backfills. <a href="https://medium.com/snowflake/the-missing-ai-layer-in-your-iceberg-lakehouse-19a4b4bf8a94">https://medium.com/snowflake/the-missing-ai-layer-in-your-iceberg-lakehouse-19a4b4bf8a94</a></li>
-</ul>
-<h3>DuckDB</h3>
-<ul>
-<li><strong>News:</strong> Data engineer Matt Martin details moving from spreadsheets to DuckLake, handling analytical tasks without operational complexity. <a href="https://duckdb.org/2026/10/29/from-spreadsheets-to-ducklake.html">https://duckdb.org/2026/10/29/from-spreadsheets-to-ducklake.html</a></li>
-<li><strong>News:</strong> DuckDB 2.0.0 gems highlighted including performance and usability improvements. <a href="https://duckdb.org/2026/10/26/gems-of-duckdb-200.html">https://duckdb.org/2026/10/26/gems-of-duckdb-200.html</a></li>
-<li><strong>News:</strong> dbt v2 ships built-in DuckDB adapter for local, offline warehouse-free transformation. <a href="https://www.getdbt.com/blog/dbt-duckdb-warehouse-free-data-transformation">https://www.getdbt.com/blog/dbt-duckdb-warehouse-free-data-transformation</a></li>
-</ul>
-<h3>Polars</h3>
-<ul>
-<li><strong>News:</strong> Polars 2.1 releases out-of-core group-bys, recursive SQL, attached Iceberg catalogs, encrypted Parquet, and ~90 performance improvements. <a href="https://pola.rs/posts/polars-2-1-changelog/">https://pola.rs/posts/polars-2-1-changelog/</a></li>
-<li><strong>News:</strong> Snowpark Python adds native <code>to_polars()</code> with parallel Parquet transport for accelerated large data transfers. <a href="https://medium.com/snowflake/snowpark-python-supports-native-to-polars-b84e03721b5d">https://medium.com/snowflake/snowpark-python-supports-native-to-polars-b84e03721b5d</a></li>
-</ul>
-<h3>OpenLineage</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/OpenLineage/OpenLineage/releases/tag/1.55.0">1.55.0</a> breaks dbt Core v2 integration: node jobs now named by <code>unique_id</code>, unit tests get <code>UNIT_TEST</code> job type and no datasets, commands with no lineage run without wrapper events; adds Go OAuth 2.0 client credentials auth, experimental OData catalog integration, Dataproc Metastore properties in Hive catalog facets, and default database parameter in SQL parser APIs.</li>
-</ul>
-<h3>OpenMetadata</h3>
-<ul>
-<li><strong>News:</strong> October 2026 community news covers data lineage, data contracts, and metadata layer behind NL-to-SQL assistants, plus three v2.1 previews. <a href="https://blog.open-metadata.org/october-2026-openmetadata-community-news-3010803f5f73">https://blog.open-metadata.org/october-2026-openmetadata-community-news-3010803f5f73</a></li>
-<li><strong>News:</strong> September 2026 community news highlights contributor blogs, four Ask the Experts videos, and training meetups in Brazil and Belgium. <a href="https://blog.open-metadata.org/september-2026-openmetadata-community-news-47623585d3a1">https://blog.open-metadata.org/september-2026-openmetadata-community-news-47623585d3a1</a></li>
-</ul>
-<h3>SQLFluff</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/sqlfluff/sqlfluff/releases/tag/4.5.0">4.5.0</a> speeds linting by removing quadratic work in layout rules and <code>LT09</code>, improves parse error diagnostics with unexpected token and expected grammar, adds <code>LT05</code> <code>list_wrapping = fill</code> and <code>indented_using_on_newline</code> options, expands Databricks/SparkSQL support for SQL scripting, Unity Catalog, <code>GEOGRAPHY</code>/<code>GEOMETRY</code> types, and enhances Jinja templater for dbt materialization blocks and <code>fromjson</code>/<code>tojson</code> helpers.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/SQLMesh/sqlmesh">SQLMesh</a>, <a href="https://github.com/dlt-hub/dlt">dlt</a>, <a href="https://github.com/apache/iceberg-python">PyIceberg</a>, <a href="https://github.com/trinodb/trino">Trino</a>, <a href="https://github.com/great-expectations/great_expectations">Great Expectations</a>, <a href="https://github.com/sodadata/soda-core">Soda Core</a></p>
-<hr>
-<h2>Releases this week</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Project</th>
-<th align="left">Version</th>
-<th align="left">Date</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a></td>
-<td align="left"><a href="https://github.com/snowflakedb/terraform-provider-snowflake/releases/tag/v2.22.1">v2.22.1</a></td>
-<td align="left">2026-10-29</td>
-<td align="left">The Terraform provider for Snowflake v2.22.1 rebuilds with Go 1.26.10 to fix certificate verification rejecting intermediates in CVE-2026-111943 with no configuration changes.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/sodadata/soda-core">Soda Core</a></td>
-<td align="left"><a href="https://github.com/sodadata/soda-core/releases/tag/v4.29.0">v4.29.0</a></td>
-<td align="left">2026-10-27</td>
-<td align="left">Soda Core v4.29.0 fixes YAML parsing errors and logging, adds a data product file type and public <code>execute_command</code>/<code>execute_query</code> for Soda Cloud, limits Postgres discovery to readable objects, and names filters and grants when discover finds nothing.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/open-metadata/OpenMetadata">OpenMetadata</a></td>
-<td align="left"><a href="https://github.com/open-metadata/OpenMetadata/releases/tag/2.0.7-release">2.0.7-release</a></td>
-<td align="left">2026-10-27</td>
-<td align="left">OpenMetadata 2.0.7 fixes Pub/Sub impersonation, MS SQL catalog timeouts, Unity Catalog cross-database lineage, Hex lineage source attribution, dbt Cloud test result ingestion, Power BI page ingestion, Tableau backfill safety, and BigQuery lineage SQL parsing, plus security updates.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/databricks/terraform-provider-databricks">Terraform provider for Databricks</a></td>
-<td align="left"><a href="https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.140.0">v1.140.0</a></td>
-<td align="left">2026-10-26</td>
-<td align="left">The Terraform provider for Databricks v1.140.0 updates the Go toolchain to 1.26.10 for updated certificates with no user-facing changes.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/databricks/terraform-provider-databricks">Terraform provider for Databricks</a></td>
-<td align="left"><a href="https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.139.1">v1.139.1</a></td>
-<td align="left">2026-10-24</td>
-<td align="left">The Terraform provider for Databricks v1.139.1 updates the Go toolchain to 1.26.10 for updated certificates with no user-facing changes.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>News &amp; discussion</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Post</th>
-<th align="left">Source</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-10-29</td>
-<td align="left"><a href="https://medium.com/snowflake/the-agent-is-now-a-pipeline-step-keeping-coco-automations-and-cloud-agents-reproducible-e29cfabde47b">The Agent Is Now a Pipeline Step: Keeping CoCo Automations and Cloud Agents Reproducible</a></td>
-<td align="left">Snowflake on Medium</td>
-<td align="left">The author learned that scheduled agents must be treated as versioned, reviewed pipeline steps after a 3 a.m. agent run reported success but produced incorrect results without failing.</td>
-</tr>
-<tr>
-<td align="left">2026-10-27</td>
-<td align="left"><a href="https://www.getdbt.com/blog/columnar-adbc-drivers-zero-copy-lessons">What a year of building ADBC drivers taught Columnar about zero-copy&#39;s non-zero problems</a></td>
-<td align="left">dbt Labs blog</td>
-<td align="left">Matt Topol shares type-system challenges encountered building production ADBC drivers now used by dbt v2.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://www.phoronix.com/news/PostgreSQL-19-Late">PostgreSQL 19 Running Behind Schedule Due to AI/LLM Burden</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50309439">11 points, 0 comments</a></td>
-<td align="left">PostgreSQL 19&#39;s release is delayed until at least November due to the burden of AI/LLM-related features.</td>
 </tr>
 </tbody></table>
 <hr>
