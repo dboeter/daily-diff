@@ -1,6 +1,5 @@
 {
   "reported": {
-    "z-ai/glm-5.3-flashx-legal": "2026-11-03",
     "tencent/hy4": "2026-11-04",
     "inclusionai/ling-3.0-tiny": "2026-11-05",
     "ricursiveai/ripple-65b-preview": "2026-11-05",
@@ -47,7 +46,10 @@
     "scaledown/toolcall:free": "2026-12-03",
     "~google/gemini-hydrogen-latest": "2026-12-03",
     "~google/gemini-carbon-latest": "2026-12-03",
-    "~google/gemini-neon-latest": "2026-12-03"
+    "~google/gemini-neon-latest": "2026-12-03",
+    "minimax/minimax-m4": "2026-12-04",
+    "~recursive/flint-latest:free": "2026-12-04",
+    "recursive/flint-v1.1:free": "2026-12-04"
   },
   "stages": {}
 }

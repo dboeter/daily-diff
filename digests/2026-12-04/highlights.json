@@ -1,0 +1,17 @@
+{
+  "ai-agents": [
+    "Oh My Pi v19.4.2 fires an assistant message's tool calls concurrently, dropping AgentTool.concurrency and resolveToolConcurrency, so dependent calls must use ctx.toolCall.earlierSettled(matches).",
+    "Pi v1.8.0 has getShellConfig() report commandTransport: \"env\" on Git Bash and non-WSL Windows bash.exe, so extensions must set SHELL_COMMAND_ENV_VAR."
+  ],
+  "ai-models": [
+    "MiniMax releases M4, an open-weight natively multimodal Mixture-of-Experts model with 1M-token context built for demanding agentic workloads and complex software engineering.",
+    "Anthropic demonstrates honeytokens combined with inference hooks can detect and stop agents that attempt to expand their scope or escape sandboxes."
+  ],
+  "ai-policy": [
+    "The EU's AI Act now applies to AI systems that generate non-consensual sexually explicit and intimate content, the European Commission confirming the ban on \"nudification\" apps has started to apply from 2 December 2026. According to Covington, the EDPB has selected automated decision-making in recruitment as its 2027 enforcement priority. In a blog, the Autoriteit Persoonsgegevens says AI is dramatically accelerating mass surveillance, pointing to AI camera glasses."
+  ],
+  "ai-data": [
+    "− Azure Databricks users: an upcoming release makes the refreshed UI the default for all users, after which the previous design remains switchable back only in settings and only for a limited time.",
+    "dlt users: dlt 1.33.0 ships breaking changes—follow-up SQL jobs (merge, scd2, upsert, replace from staging) now run in a transaction on duckdb, motherduck, ducklake, snowflake, and bigquery (disable via use_transactions_for_sql_jobs=False), plus behavior-changing fixes for qdrant, decimal columns, and empty snowflake results."
+  ]
+}
