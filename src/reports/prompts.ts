@@ -5,7 +5,7 @@
 import type { RepoConfig, GitHubItem, GitHubRelease } from "../core/github.ts";
 import type { HotIssue } from "../core/hot-issues.ts";
 import type { NewsItem } from "./project-news.ts";
-import { GOING_AWAY, HOT_ISSUE, hotIssueGain, SECTIONS } from "../core/strings.ts";
+import { GOING_AWAY, HOT_ISSUE, SECTIONS } from "../core/strings.ts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -58,7 +58,7 @@ const ISSUE_TEMPLATE_LINE_RE = /^[ \t]*(?:_No response_|[-*][ \t]+\[[ xX]\][ \t]
  * An issue or PR body on one line, without template comments and lines, code blocks (logs, stack
  * traces), HTML tags and link noise (`stripLinkNoise`), cut at `maxChars`.
  */
-function issueBody(body: string | null | undefined, maxChars: number): string {
+export function issueBody(body: string | null | undefined, maxChars: number): string {
   const text = stripLinkNoise(
     withoutCodeAndTags((body ?? "").replace(/<!--[\s\S]*?(?:-->|$)/g, " "), " ").replace(
       ISSUE_TEMPLATE_LINE_RE,
@@ -131,7 +131,14 @@ export const goingAwayRule = (item: "bullet" | "highlight") =>
   `a breaking change or a call that now raises an error is not going away. Give every other ${item} no sign.`;
 
 /**
- * What a Highlights, Signals or highlights.json claim may say beyond its source: nothing. On
+ * No trend from co-occurrence. Weekly Diff's article leaves this one rule out: it may state a
+ * trend as a marked reading (`buildWeeklyArticlePrompt`).
+ */
+export const NO_TREND_RULE =
+  "Several items on one theme in the same period are not a trend: a trend or causal claim needs rows that show it (a summary that states it, or figures such as gains or ranks), never titles, descriptions or co-occurrence alone.";
+
+/**
+ * What a Highlights or Signals claim may say beyond its source: nothing. On
  * 2026-10-26 the models wrote "GA" for two Snowflake notes that said no such thing, added "audit
  * your invocations immediately", stated a vendor's design target as achieved throughput, dropped
  * the limits of a 200-case self-published study and built a trend from three paper titles. The
@@ -147,7 +154,7 @@ export const SOURCE_FIDELITY_RULES = [
   "Keep every qualifier the source gives: 'the default Fable model' never becomes 'the default model', and 'in internal benchmarks' stays with its figure.",
   "Keep the source's strength: 'recommends', 'can' or 'should' never becomes 'must', and 'upcoming' or 'planned' never becomes 'released'.",
   "Separate changes stay separate: never merge two fixes, or a fix and a feature, into one claim, and a changed default is not a new feature.",
-  "Several items on one theme in the same period are not a trend: a trend or causal claim needs rows that show it (a summary that states it, or figures such as gains or ranks), never titles, descriptions or co-occurrence alone.",
+  NO_TREND_RULE,
 ];
 
 /** SOURCE_FIDELITY_RULES as prompt rule lines. */
@@ -383,8 +390,7 @@ export function formatProject(a: ProjectActivity): string {
     a.hotIssues
       .map(
         (i) =>
-          `${formatItem(i, HOT_ISSUE_BODY_CHARS)}\n  ${hotIssueGain(i.gain, i.gainSince)}` +
-          (i.fix ? `\n  Fix: PR #${i.fix.number} ${i.fix.state}` : ""),
+          formatItem(i, HOT_ISSUE_BODY_CHARS) + (i.fix ? `\n  Fix: PR #${i.fix.number} ${i.fix.state}` : ""),
       )
       .join("\n") || "None";
   const news =
@@ -418,6 +424,9 @@ export const NEWS_TITLE_ONLY = "Title only: no description";
  * its prereleases), hot issues and news.
  * Issue and PR churn is deliberately absent — it produced most of the filler
  * in the old per-repo reports ("X remains focused on…").
+ * One Release bullet per project, worded as a selection of one or two changes, not a list of the release: asked only for "one or
+ * two sentences", the model split a release over three bullets ("It fixes …", "It adds …") and
+ * wrote one of 1,294 characters (2026-11-17). Replay: `.scratch/page-grammar/`.
  */
 export function buildProjectDigestPrompt(
   active: ProjectActivity[],
@@ -433,10 +442,10 @@ ${sections}
 ---
 
 Write the report in English: one section per project above that has something left to report, in the order given, headed \`## <Project name>\`, with at most 3 bullets, one or two sentences each. Write no other sections:
-- **Release**: what the stable release(s) change for users, in this order: ${RELEASE_ORDER}. Several releases in a range: summarize the range, do not list each one. Link each release you name as a plain Markdown link, [tag](url), never inside backticks; a range as its oldest and newest, [v1.2.0](url)–[v1.2.5](url). A release with an Announcement: describe it from the announcement, not from its first changelog entries.
+- **Release**: exactly one bullet per project, however many releases or changes it has. It names the one or two changes that matter most to the reader, picked in this order: ${RELEASE_ORDER}. Leave the other changes out: the release link shows them. Never continue a release in a second bullet ("It also fixes …"). Several releases in a range: one bullet for the range, do not list each one. Link each release you name as a plain Markdown link, [tag](url), never inside backticks; a range as its oldest and newest, [v1.2.0](url)–[v1.2.5](url). A release with an Announcement: describe it from the announcement, not from its first changelog entries.
 - **Prerelease**: only from a "Prereleases (no stable release yet)" list, and only when it adds notable features or breaking changes; skip routine alpha/rc bumps. Say it is a prerelease and link it.
 - **News**: what the news item says about the project and why it matters. Link it as a plain Markdown link, [<title>](<url>), never a bare URL. An item marked "${NEWS_TITLE_ONLY}": say only what its title says, with no consequence or reason it matters, and never describe a discussion ("discusses", "commenters").
-- **${HOT_ISSUE.label}**: one bullet per issue, written "- **${HOT_ISSUE.label}:** #<number>: <description>". The description says what the issue reports and how serious it is, worded as one report ("an issue reports"), never as an established fact, however many comments or 👍 it has. When the body shows a tracking, announcement or FAQ thread rather than a bug report, say so. For a security issue, say where the problem shows and who is affected, as far as the body says. Write no link, label, comment or 👍 count, gain or fix status: code adds them to the bullet.
+- **${HOT_ISSUE.label}**: one bullet per issue, written "- **${HOT_ISSUE.label}:** #<number>: <description>". The description says what the issue reports and how serious it is, worded as one report ("an issue reports"), never as an established fact, however many comments or 👍 it has. When the body shows a tracking, announcement or FAQ thread rather than a bug report, say so. For a security issue, say where the problem shows and who is affected, as far as the body says. Write no link, label, comment or 👍 count, gain or fix status: code links the issue, and the bullet shows no counts.
 
 Rules:
 - Use only the data above. Omit a bullet type that has no data. Never state what did not happen ("no release today", "no breaking issues were reported").
@@ -449,6 +458,22 @@ ${sourceFidelityRules()}
 `;
 }
 
+/**
+ * One rule for the Highlights of the agents, models and policy pages: a bullet (policy: a sentence
+ * per item) says one fact in the model's own words. The models page's Highlights repeated their
+ * row summaries almost word for word (2026-11-17). "State the fact itself" is for the policy call:
+ * asked which items matter, it wrote "is the day's only EU item, so it is the EU reference point
+ * today" (replay of 2026-11-18, `.scratch/page-grammar/`).
+ */
+export const ownWordsRule = (unit: "bullet" | "item") => {
+  // The agents page's sections are project bullets, not table rows: "the sections" covers both.
+  const [copied, shown, states] =
+    unit === "bullet"
+      ? ["sentence of the sections", "them", "the sections state"]
+      : ["Summary cell", "the table", "the table states"];
+  return `One sentence per ${unit}: the item and the one fact about it that matters most to the reader, in your own words. State the fact itself: never write that or why an item matters, and nothing about the page ("the day's only EU item"). Never copy a ${copied}: the reader sees ${shown} right below. Add a consequence only when ${states} one.`;
+};
+
 /** How every page's Highlights bullets are cut: one subject each, with its window. */
 export const HIGHLIGHTS_PICK_RULE =
   "One subject per bullet. Keep an item's window as the sections give it ('this week', 'in 7 days'): never present a weekly figure as today's.";
@@ -456,7 +481,7 @@ export const HIGHLIGHTS_PICK_RULE =
 /**
  * The models page's Highlights note on a day without a lab post or new model. No absence bullet:
  * "No lab or model news today." stood above Highlights on OpenAI's raise and Anthropic's power
- * deal (2026-11-09), and highlights.json then left the page out.
+ * deal (2026-11-09).
  */
 export const NO_MODEL_NEWS_NOTE =
   "The page has no lab post and no new model today: write at most 2 bullets and state no absence; the sections already say what is missing.";
@@ -494,6 +519,7 @@ Rules:
 - ${NO_TITLE_RULE}
 - ${goingAwayRule("bullet")}
 - ${HIGHLIGHTS_PICK_RULE}${note ? `\n- ${note}` : ""}
+- ${ownWordsRule("bullet")}
 - About 100 words in total. Write no other sections.
 - Name each item in at most one bullet. Write no links or URLs: the sections below link every item.
 - Base every claim on the sections. Do not invent versions, dates or features.

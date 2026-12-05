@@ -108,6 +108,13 @@ describe("dropShownRepeats: the 2026-11-01 pool against earlier days", () => {
     const earlier = (ask.mock.calls[0]![0] as { earlier: { title: string }[] }).earlier.map((e) => e.title);
     expect(earlier).toEqual(["Six days ago"]);
   });
+
+  it("does not send a story's article opening", async () => {
+    const top = { ...byId(TOP), opening: "The article's first lines." };
+    const ask = vi.fn(truth);
+    await dropShownRepeats([top], { log, apiKey: "k", cache: { items: {} }, dateStr: DATE, ask });
+    expect(ask.mock.calls[0]![0]).not.toHaveProperty("opening");
+  });
 });
 
 describe("dropSameDayRepeats: among what shows today", () => {

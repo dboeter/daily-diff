@@ -19,12 +19,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { AnthropicProvider } from "../src/providers/anthropic.ts";
 import { type LlmProvider, TruncatedResponseError } from "../src/providers/types.ts";
+import { WEEKLY_CALL_LABEL } from "../src/weekly/writer.ts";
 
 interface Captured {
   label: string;
   maxTokens: number;
   prompt: string;
   output: string;
+  /** The provider of a call that did not go to the run's own (the writer). */
+  via?: string;
 }
 
 interface Claim {
@@ -55,9 +58,7 @@ async function answerLikeCallLlm(provider: LlmProvider, prompt: string, budget: 
     return await provider.call(prompt, budget);
   } catch (err) {
     if (!(err instanceof TruncatedResponseError)) throw err;
-    // The Anthropic SDK refuses a non-streaming request it expects to run over 10 minutes (about
-    // 21,000 output tokens), so the doubled budget stays under that.
-    return provider.call(prompt, Math.min(budget * 2, 20000));
+    return provider.call(prompt, budget * 2);
   }
 }
 
@@ -145,7 +146,11 @@ async function main() {
         day: path.basename(dir),
         file: f,
         ...(JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as Captured),
-      })),
+      }))
+      // A call the writer answered (Weekly Diff's article, Trends' calls) is Opus's, not the production
+      // model's; the article's prompt alone is about 150,000 tokens, sent to the candidate and the judge.
+      // The article also by its label: a capture from before 2026-11-17 has no `via`.
+      .filter((c) => !c.via && c.label !== WEEKLY_CALL_LABEL),
   );
   const promptTokens = calls.reduce((n, c) => n + c.prompt.length / 4, 0);
   console.log(

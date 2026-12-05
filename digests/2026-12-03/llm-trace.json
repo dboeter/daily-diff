@@ -1,0 +1,22 @@
+{
+"attempted": 11,
+"failed": 0,
+"cost_usd": 0,
+"usage": {
+"nvidia/nemotron-3-ultra-550b-a55b:free": {"calls":2,"input_tokens":5700,"output_tokens":4542,"reasoning_tokens":3725,"cost_usd":0},
+"baidu/ernie-5.5-flash-preview:free": {"calls":9,"input_tokens":20651,"output_tokens":61342,"reasoning_tokens":58045,"cost_usd":0}
+},
+"calls": [
+{"label":"spotted-summaries","outcome":"ok","chars":1436,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1446,"output_tokens":1866,"reasoning_tokens":1514,"cost_usd":0},
+{"label":"agents","outcome":"ok","chars":1610,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":4254,"output_tokens":2676,"reasoning_tokens":2211,"cost_usd":0},
+{"label":"policy-summaries","outcome":"ok","chars":2149,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1095,"output_tokens":3908,"reasoning_tokens":3472,"cost_usd":0},
+{"label":"models-summaries","outcome":"ok","chars":1978,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1816,"output_tokens":4309,"reasoning_tokens":3895,"cost_usd":0},
+{"label":"policy","outcome":"ok","chars":1192,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1638,"output_tokens":5230,"reasoning_tokens":4940,"cost_usd":0},
+{"label":"agents-highlights","outcome":"ok","chars":373,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1776,"output_tokens":5432,"reasoning_tokens":5342,"cost_usd":0},
+{"label":"data-data_stack","outcome":"ok","chars":1352,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1765,"output_tokens":3966,"reasoning_tokens":3613,"cost_usd":0},
+{"label":"models-highlights","outcome":"ok","chars":564,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":2535,"output_tokens":5214,"reasoning_tokens":5083,"cost_usd":0},
+{"label":"data-databricks","outcome":"ok","chars":833,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":2099,"output_tokens":12707,"reasoning_tokens":12500,"cost_usd":0},
+{"label":"data-vendor-summaries","outcome":"ok","chars":5438,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":3913,"output_tokens":16103,"reasoning_tokens":14888,"cost_usd":0},
+{"label":"data-highlights","outcome":"ok","chars":654,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":4014,"output_tokens":4473,"reasoning_tokens":4312,"cost_usd":0}
+]
+}
