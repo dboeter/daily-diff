@@ -68,9 +68,9 @@ function parseArgs(argv: string[]): Args {
 }
 
 const git = (cwd: string, ...a: string[]): string => execFileSync("git", a, { cwd, encoding: "utf8" }).trim();
-/** Something is staged in `cwd`'s index (`git diff --cached --quiet` exits 1). */
-const hasStaged = (cwd: string): boolean =>
-  spawnSync("git", ["diff", "--cached", "--quiet"], { cwd }).status === 1;
+/** Something under `paths` is staged in `cwd`'s index (`git diff --cached --quiet` exits 1). */
+const hasStaged = (cwd: string, paths: string[]): boolean =>
+  spawnSync("git", ["diff", "--cached", "--quiet", "--", ...paths], { cwd }).status === 1;
 
 interface Artifact {
   created_at: string;
@@ -187,7 +187,7 @@ function runPipeline(cwd: string, env: NodeJS.ProcessEnv, logFile: string): Prom
 /** Stage `paths` and commit them as `message`, when anything in them changed. */
 function commitStaged(root: string, message: string, ...paths: string[]): void {
   git(root, "add", "--all", "--", ...paths);
-  if (hasStaged(root)) git(root, "commit", "--quiet", "-m", message, "--", ...paths);
+  if (hasStaged(root, paths)) git(root, "commit", "--quiet", "-m", message, "--", ...paths);
 }
 
 async function publish(root: string, date: string, day: string, push: boolean): Promise<void> {
