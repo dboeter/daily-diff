@@ -1,0 +1,126 @@
+name: Replay a digest day
+
+# Rebuilds a recorded day with the current code from that day's network recording (artifact
+# digest-recording-<date>-<run id>, kept 90 days): scripts/replay.ts, .scratch/replay/spec.md.
+# Without `publish` it uploads the replayed folder and a diff and commits nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "CST day to replay (YYYY-MM-DD)"
+        required: true
+        type: string
+      publish:
+        description: "Replace the day's folder and edit its issues (the latest digest day only)"
+        type: boolean
+        default: false
+      notify:
+        description: "Send Telegram and Teams again (needs publish)"
+        type: boolean
+        default: false
+      live_jev:
+        description: "Ask Jev live the questions the recording lacks (spends TypeSafe credits)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write # downloads the daily run's artifact, starts deploy-site.yml
+
+# The daily workflow's group, queued: a replay never runs beside a daily run that moves the same state.
+# GitHub keeps one pending run per group, so a run queued behind it cancels an older pending one.
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # The worktree checks out the recorded run's digests/, an older commit.
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Replay
+        id: replay
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIGEST_REPO: ${{ github.repository }}
+          DATE: ${{ inputs.date }}
+          # The daily workflow's LLM settings: a replay writes every LLM text again.
+          # src/__tests__/replay-workflow.test.ts fails when they differ from daily-digest.yml's.
+          LLM_PROVIDER: openrouter
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: baidu/ernie-5.5-flash-preview:free
+          OPENROUTER_FALLBACK_MODELS: nvidia/nemotron-3-super-120b-a12b:free,nvidia/nemotron-3-ultra-550b-a55b:free
+          OPENROUTER_REASONING_EFFORT: high
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+          TYPESAFE_API_KEY: ${{ inputs.live_jev && secrets.TYPESAFE_API_KEY || '' }}
+          TELEGRAM_BOT_TOKEN: ${{ inputs.notify && secrets.TELEGRAM_BOT_TOKEN || '' }}
+          TELEGRAM_CHAT_ID: ${{ inputs.notify && secrets.TELEGRAM_CHAT_ID || '' }}
+          TEAMS_WEBHOOK_URL: ${{ inputs.notify && secrets.TEAMS_WEBHOOK_URL || '' }}
+        # With publish, the script commits and pushes the day before it edits an issue, then notifies.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          args=("$DATE")
+          [ "${{ inputs.live_jev }}" = "true" ] && args+=(--live-jev)
+          [ "${{ inputs.publish }}" = "true" ] && args+=(--publish --push)
+          [ "${{ inputs.notify }}" = "true" ] && args+=(--notify)
+          pnpm tsx scripts/replay.ts "${args[@]}"
+
+      - name: Summary
+        if: ${{ !cancelled() }}
+        env:
+          DATE: ${{ inputs.date }}
+        run: |
+          stat=".scratch/replay/$DATE/diff.stat"
+          {
+            echo "## Replay of $DATE"
+            echo
+            if [ -s "$stat" ]; then echo '```'; cat "$stat"; echo '```'; else echo "No difference from the published day, or no output."; fi
+            echo
+            grep -E "\[recording\] [0-9]+ request" ".scratch/replay/$DATE/replay.log" || true
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the replayed day
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: replay-${{ inputs.date }}-${{ github.run_id }}
+          path: |
+            .scratch/replay/${{ inputs.date }}/day/
+            .scratch/replay/${{ inputs.date }}/diff.patch
+            .scratch/replay/${{ inputs.date }}/diff.stat
+            .scratch/replay/${{ inputs.date }}/replay.log
+          retention-days: 30
+          if-no-files-found: ignore
+          # .scratch/ is a hidden folder, which upload-artifact skips by default
+          include-hidden-files: true
+
+      # A push made with GITHUB_TOKEN starts no `on: push` workflow. Also after a failed issue edit,
+      # which comes after the push; with nothing pushed it deploys main unchanged.
+      - name: Deploy the site
+        if: ${{ inputs.publish && !cancelled() && steps.replay.outcome != 'skipped' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-site.yml --ref main

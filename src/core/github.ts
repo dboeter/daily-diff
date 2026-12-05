@@ -3,6 +3,7 @@
  * Reads GITHUB_TOKEN and DIGEST_REPO from environment at call time.
  */
 
+import { nowMs } from "./clock.ts";
 import { LIVE_REPORT_IDS, REPORTS, WEEKLY_REPORT_IDS } from "./strings.ts";
 import { toCstDateStr, sleep } from "./date.ts";
 import { FETCH_TIMEOUT_MS } from "./http.ts";
@@ -285,7 +286,7 @@ export function gainFromHistory(weeks: StarHistoryWeek[], now: Date): number {
  * gain is the stars before the window. The endpoint answers 422 when
  * "spammed": callers make these calls one at a time.
  */
-export async function fetchWeeklyStarGain(repo: string, now = new Date()): Promise<number> {
+export async function fetchWeeklyStarGain(repo: string, now = new Date(nowMs())): Promise<number> {
   const weeks = await githubGet<StarHistoryWeek[]>(
     `https://api.github.com/repos/${repo}/stargazers/history`,
     {
@@ -522,12 +523,47 @@ export async function closeSupersededIssues(): Promise<number> {
   return closed;
 }
 
-export async function createGitHubIssue(title: string, body: string, label: string): Promise<string> {
-  const digestRepo = process.env["DIGEST_REPO"] ?? "";
+/** A report as an issue body: GitHub links neutralized, cut at the issue size limit. */
+function issueBody(body: string): string {
   body = neutralizeGitHubRefs(body);
   if (body.length > GITHUB_ISSUE_BODY_LIMIT) {
     body = body.slice(0, GITHUB_ISSUE_BODY_LIMIT - TRUNCATION_NOTICE.length) + TRUNCATION_NOTICE;
   }
+  return body;
+}
+
+/**
+ * Replace the body of the issue titled `title` with label `label` (a replayed day,
+ * `scripts/replay.ts`). Returns its URL, or null when no such issue exists or DIGEST_REPO is unset:
+ * none is opened. Throws when the edit fails.
+ */
+export async function editGitHubIssue(title: string, body: string, label: string): Promise<string | null> {
+  const digestRepo = process.env["DIGEST_REPO"] ?? "";
+  if (!digestRepo) return null;
+  const issues = await githubGet<
+    { number: number; title: string; html_url: string; pull_request?: unknown }[]
+  >(`https://api.github.com/repos/${digestRepo}/issues`, {
+    state: "all",
+    labels: label,
+    sort: "created",
+    direction: "desc",
+    per_page: "100",
+  });
+  const issue = issues.find((i) => i.title === title && !i.pull_request);
+  if (!issue) return null;
+  const resp = await fetch(`https://api.github.com/repos/${digestRepo}/issues/${issue.number}`, {
+    method: "PATCH",
+    headers: { ...headers(), "Content-Type": "application/json" },
+    body: JSON.stringify({ body: issueBody(body) }),
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
+  if (!resp.ok) throw new Error(`Failed to edit #${issue.number}: ${resp.status} ${await resp.text()}`);
+  return issue.html_url;
+}
+
+export async function createGitHubIssue(title: string, body: string, label: string): Promise<string> {
+  const digestRepo = process.env["DIGEST_REPO"] ?? "";
+  body = issueBody(body);
   await ensureLabel(label, LABEL_COLORS[label] ?? "0075ca");
   const resp = await fetch(`https://api.github.com/repos/${digestRepo}/issues`, {
     method: "POST",

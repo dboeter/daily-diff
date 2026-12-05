@@ -126,6 +126,9 @@ jobs:
           # Every LLM prompt and answer, uploaded below, for replaying the day on another model
           # (scripts/model-compare.ts).
           LLM_CAPTURE_DIR: llm-capture
+          # Every data response (no LLM call, no AgentMail mail, no request header), uploaded below,
+          # for rebuilding this day with later code (.scratch/replay/spec.md).
+          DIGEST_RECORD: digest-recording.json.gz
         run: pnpm start
 
       # Never blocks publishing: a failed upload only loses that day's comparison data.
@@ -139,6 +142,54 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
           overwrite: true
+
+      # The CST day the run built, from the recording: a date read before or after the run can fall on
+      # the other side of CST midnight, and the replay rejects an artifact whose name differs from it.
+      - name: Recorded date
+        id: date
+        if: ${{ !cancelled() }}
+        run: |
+          f=digest-recording.json.gz
+          [ -f "$f" ] && echo "date=$(zcat "$f" | jq -r .date)" >> "$GITHUB_OUTPUT" || true
+
+      # A second net under src/core/recording.ts, which stores no request header: an artifact of a
+      # public repo cannot be taken back, so a recording holding any secret's value is deleted.
+      - name: Check the network recording for secrets
+        if: ${{ !cancelled() }}
+        env:
+          S1: ${{ secrets.GITHUB_TOKEN }}
+          S2: ${{ secrets.OPENROUTER_API_KEY }}
+          S3: ${{ secrets.ANTHROPIC_API_KEY }}
+          S4: ${{ secrets.ANTHROPIC_BASE_URL }}
+          S5: ${{ secrets.TYPESAFE_API_KEY }}
+          S6: ${{ secrets.PLURAL_API_KEY }}
+          S7: ${{ secrets.USA_GOV_API_KEY }}
+          S8: ${{ secrets.AGENTMAIL_API_KEY }}
+        run: |
+          f=digest-recording.json.gz
+          [ -f "$f" ] || exit 0
+          for v in "$S1" "$S2" "$S3" "$S4" "$S5" "$S6" "$S7" "$S8"; do
+            if [ -n "$v" ] && zcat "$f" | grep -qF -- "$v"; then
+              echo "::error::The network recording holds a secret's value: deleted, not uploaded"
+              rm "$f"
+              exit 0
+            fi
+          done
+
+      # Named by the CST date, which the replay looks it up by. The repo is public, so anyone signed
+      # in can download it: src/core/recording.ts keeps secrets and the maintainer's mail out of it.
+      # 90 days is GitHub's maximum. Never blocks publishing.
+      - name: Upload network recording
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: digest-recording-${{ steps.date.outputs.date }}-${{ github.run_id }}
+          path: digest-recording.json.gz
+          retention-days: 90
+          if-no-files-found: ignore
+          overwrite: true
+          compression-level: 0
 
       # One push per run. The pull comes before `pnpm manifest`, so the rebase
       # only replays digests/ (which only this workflow writes) and the manifest

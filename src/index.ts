@@ -134,6 +134,8 @@ import {
 import { DATA_SECTION_KEYS, loadConfig, type SectionKey } from "./core/config.ts";
 import { resolvePagesUrl } from "./cli/notify.ts";
 import { toCstDateStr, toUtcStr, isWeeklyRun } from "./core/date.ts";
+import { pinClock } from "./core/clock.ts";
+import { installFetchLog } from "./core/recording.ts";
 import {
   LIVE_REPORT_IDS,
   MSG,
@@ -365,9 +367,11 @@ function summarizeProjects(id: SectionKey, activities: ProjectActivity[], dateSt
 async function main(): Promise<void> {
   requireEnv("GITHUB_TOKEN");
 
-  const now = new Date();
+  // One instant for every data window, so a replay of this run builds the same request URLs.
+  const now = new Date(pinClock(fetchLog?.replayStart));
   const dateStr = toCstDateStr(now);
   const utcStr = toUtcStr(now);
+  fetchLog?.begin(now.toISOString(), dateStr);
   const digestRepo = process.env["DIGEST_REPO"] ?? "";
 
   const providerName = process.env["LLM_PROVIDER"] ?? "anthropic";
@@ -849,11 +853,17 @@ async function main(): Promise<void> {
   console.log("Done!");
 }
 
-main().catch((err) => {
-  console.error(err);
-  // The tally is the first thing worth seeing when a run dies — it separates
-  // "the provider was unreachable" from a genuine bug in the pipeline.
-  console.error(`  [llm] ${llmHealthLine()}`);
-  reportLlmUsage();
-  process.exit(1);
-});
+// Before anything fetches: DIGEST_RECORD records every data response, DIGEST_REPLAY serves them.
+const fetchLog = installFetchLog();
+
+main()
+  .then(() => fetchLog?.finish())
+  .catch(async (err) => {
+    await fetchLog?.finish();
+    console.error(err);
+    // The tally is the first thing worth seeing when a run dies — it separates
+    // "the provider was unreachable" from a genuine bug in the pipeline.
+    console.error(`  [llm] ${llmHealthLine()}`);
+    reportLlmUsage();
+    process.exit(1);
+  });

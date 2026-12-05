@@ -11,6 +11,7 @@
  * State is persisted in digests/labs-state.json (committed to git by the Actions workflow).
  */
 
+import { nowMs } from "../core/clock.ts";
 import fs from "node:fs";
 import path from "node:path";
 import { sleep } from "../core/date.ts";
@@ -388,7 +389,7 @@ async function fetchSite(
   for (const { loc, lastmod } of allDiscovered) {
     siteState.seenUrls[loc] = lastmod ?? "seen";
   }
-  siteState.lastChecked = new Date().toISOString();
+  siteState.lastChecked = new Date(nowMs()).toISOString();
   siteState.newOn = isFirstRun
     ? { date: dateStr, urls: [], firstRun: true }
     : { date: dateStr, urls: newUrls.map(({ loc }) => loc) };

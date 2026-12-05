@@ -5,6 +5,7 @@
  * `composeTrendingReport`, which classifies, ranks, matches and selects the page's rows.
  */
 
+import { nowMs } from "../core/clock.ts";
 import { fetchOpenRouterData, type OpenRouterData } from "../sources/openrouter.ts";
 import { pageDescription } from "../sources/hn.ts";
 import { fetchNpmData, type NpmData } from "./npm.ts";
@@ -372,7 +373,7 @@ export const EMPTY_TRENDING: TrendingData = {
 };
 
 async function fetchTrending(period: TrendingPeriod, dateStr: string): Promise<TrendingData> {
-  const daysAgo = (n: number) => new Date(Date.now() - n * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const daysAgo = (n: number) => new Date(nowMs() - n * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const weekly = period === "weekly";
 
   const [{ repos: trendingRepos, success }, search, openrouter, npm] = await Promise.all([

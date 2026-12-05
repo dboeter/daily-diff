@@ -293,6 +293,33 @@ describe("fetchHnData descriptions", () => {
     expect(await pageDescription("https://example.com/landing")).toBe("");
   });
 
+  // The page arrives as one chunk past the limit, as a replay serves it: only its first 64 KiB count,
+  // so a run reads the same description whatever chunk sizes the network gave.
+  describe("reads only the first 64 KiB of a page", () => {
+    const LIMIT = 64 * 1024;
+    const tag = `<meta name="description" content="Past the head.">`;
+    const pageWithTagAt = (offset: number) => `${" ".repeat(offset)}${tag}${" ".repeat(LIMIT)}`;
+    const serve = (html: string) =>
+      vi
+        .spyOn(globalThis, "fetch")
+        .mockResolvedValue(new Response(html, { headers: { "Content-Type": "text/html" } }));
+
+    it("reads a meta tag that ends at the limit", async () => {
+      serve(pageWithTagAt(LIMIT - tag.length));
+      expect(await pageDescription("https://example.com/at-limit")).toBe("Past the head.");
+    });
+
+    it("drops a meta tag that straddles the limit", async () => {
+      serve(pageWithTagAt(LIMIT - tag.length + 1));
+      expect(await pageDescription("https://example.com/straddle")).toBe("");
+    });
+
+    it("drops a meta tag past the limit", async () => {
+      serve(pageWithTagAt(LIMIT + 10));
+      expect(await pageDescription("https://example.com/past")).toBe("");
+    });
+  });
+
   // 2026-11-25: "Ask HN: Anthropic is accusing my company of distilling" (258 points) showed "—",
   // though its post says what happened, as Lobste.rs's submitter text does.
   it("gives a text post its own text, as plain text", async () => {
