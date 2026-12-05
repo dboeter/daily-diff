@@ -190,8 +190,10 @@ function itemsWithHits(
 
 /** A (community item, project) pair Jev is asked about: is the item about the project? */
 export interface AboutPair {
-  /** `<item id>#<project id>`. */
+  /** `<item id>#<project id>` (`aboutPairId`): the verdict cache's key. */
   id: string;
+  itemId: string;
+  projectId: string;
   title: string;
   description?: string;
   /** The project's display name. */
@@ -216,6 +218,8 @@ export function aboutPairs(
     if (item.source === "GitHub Trending" || itemId === undefined) return [];
     return hits.map((m) => ({
       id: aboutPairId(itemId, m.id),
+      itemId,
+      projectId: m.id,
       title: item.title,
       ...(item.description ? { description: item.description } : {}),
       project: m.name,

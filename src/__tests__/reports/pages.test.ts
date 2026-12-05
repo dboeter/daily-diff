@@ -1435,6 +1435,55 @@ describe("buildDataReport", () => {
     expect(JSON.parse(fs.readFileSync(stateFile, "utf-8")).actions.g.urgentNamed).toBe("2026-10-31");
   });
 
+  it("names only the nearest urgent row, the one the prompt asks a bullet for", async () => {
+    generateBody.mockReset();
+    generateBody.mockImplementation(async (prompt: string) => reply(prompt));
+    const data = await vendorData();
+    const near = { date: "2026-11-20", title: "Near end of life", link: "https://x/near", source: "S" };
+    const later = { date: "2026-11-28", title: "Later end of life", link: "https://x/later", source: "S" };
+    const vendor: VendorData = { ...data, nextState: { reported: {}, actions: { near, later } } };
+    await buildDataReport(
+      sections(true),
+      vendor,
+      [],
+      NO_SPOTTED,
+      "00:00",
+      "2026-10-31",
+      stateFile,
+      verdictsFile,
+    );
+    const actions = JSON.parse(fs.readFileSync(stateFile, "utf-8")).actions;
+    expect(actions.near.urgentNamed).toBe("2026-10-31");
+    expect(actions.later.urgentNamed).toBeUndefined();
+  });
+
+  it("names no urgent row when the Highlights call fails", async () => {
+    generateBody.mockReset();
+    generateBody.mockImplementation(async (prompt: string) => {
+      if (prompt.startsWith("You are the editor")) throw new Error("HTTP 504");
+      return reply(prompt);
+    });
+    const data = await vendorData();
+    const genie = {
+      date: "2026-11-30",
+      title: "Genie One MCP Beta end of life",
+      link: "https://x",
+      source: "S",
+    };
+    const vendor: VendorData = { ...data, nextState: { reported: {}, actions: { g: genie } } };
+    await buildDataReport(
+      sections(true),
+      vendor,
+      [],
+      NO_SPOTTED,
+      "00:00",
+      "2026-10-31",
+      stateFile,
+      verdictsFile,
+    );
+    expect(JSON.parse(fs.readFileSync(stateFile, "utf-8")).actions.g.urgentNamed).toBeUndefined();
+  });
+
   it("reads Highlights, Action required, the vendor and repo sections, Spotted, then EU data law", async () => {
     generateBody.mockReset();
     generateBody.mockImplementation(async (prompt: string) =>

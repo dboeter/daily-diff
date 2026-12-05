@@ -517,6 +517,17 @@ describe("selectSpotted floors", () => {
     expect(dropped.get(blank.id)).toBe("threshold");
   });
 
+  it("does not count flagged rows toward the 3 rows before the description rule", () => {
+    const flagged = (id: string, points: number) =>
+      story(id, "hn", points, { security: { confirmed: true } });
+    const bare = ["b1", "b2", "b3", "b4"].map((id, i) => story(id, "hn", 300 - i * 50));
+    const dropped = new Map<string, DroppedReason>();
+    const rows = selectSpotted([flagged("f1", 500), flagged("f2", 450), ...bare], agents, dropped);
+    // Two flagged rows above them: the first 3 title-only rows still make a row, the 4th does not.
+    expect(rows.map((r) => r.id)).toEqual(["hn:f1", "hn:f2", "hn:b1", "hn:b2", "hn:b3"]);
+    expect(dropped.get("hn:b4")).toBe("threshold");
+  });
+
   it("counts an article opening as a row's text past the first 3 rows", () => {
     const said = { description: "What it is." };
     const top = [story("a", "hn", 400, said), story("b", "hn", 300, said), story("c", "hn", 200, said)];

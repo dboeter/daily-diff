@@ -28,7 +28,7 @@ export interface Story {
   /** The article's opening when the page has no description (`storyText`): the summaries prompt reads it, news matching and Jev do not. */
   opening?: string;
   published: string; // ISO
-  /** Rebuilt from the log (`carriedStories`): `published` is a stand-in, and the story is never recent in `selectSpotted`. */
+  /** Rebuilt from the log (`carriedStories`): never recent (`recentIn`), as an entry logged before 2026-11-16 has its first-seen date as `published`. */
   carried?: true;
   /** Present only when Jev flagged it as a security event (`judgeSecurityStories`); confirmed: the claim is backed. */
   security?: { confirmed: boolean };
@@ -406,7 +406,11 @@ export const SECURITY_MIN_POINTS: Record<StorySource, number> = { hn: 10, lobste
  * Once a page has this many rows, a further row also needs a description or an article opening:
  * four of eight models rows showed only a title on 2026-11-08. A flagged story skips it and is not counted.
  */
-export const SPOTTED_ROWS_BEFORE_FLOOR = 3;
+export const SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE = 3;
+
+/** The day's window (`recentIn`) opens at 12:00 CST (04:00 UTC) on the day before the run's CST date. */
+const RECENT_WINDOW_DAYS = 1;
+const RECENT_WINDOW_START_UTC = "04:00:00";
 
 /**
  * Whether a story is in the day's window: a story inside it beats an older one at any points (on
@@ -416,7 +420,9 @@ export const SPOTTED_ROWS_BEFORE_FLOOR = 3;
  * story is never recent; without a date nothing is.
  */
 export function recentIn(dateStr: string | undefined): (s: Pick<Story, "published" | "carried">) => boolean {
-  const since = dateStr ? Date.parse(`${daysBefore(dateStr, 1)}T04:00:00Z`) : undefined;
+  const since = dateStr
+    ? Date.parse(`${daysBefore(dateStr, RECENT_WINDOW_DAYS)}T${RECENT_WINDOW_START_UTC}Z`)
+    : undefined;
   return (s) => since !== undefined && !s.carried && Date.parse(s.published) >= since;
 }
 
@@ -431,7 +437,7 @@ export const isContestEntry = (s: Pick<Story, "title" | "description">): boolean
  * Left out before ranking (`threshold`): a topic probability under SPOTTED_MIN_TOPIC_PROBABILITY,
  * a story over SPOTTED_MAX_AGE_DAYS old (when `dateStr` is given) and a contest entry; while
  * ranking, a story under SPOTTED_MIN_POINTS, and one without a description or article opening once
- * its page has SPOTTED_ROWS_BEFORE_FLOOR rows.
+ * its page has SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE rows.
  * A story Jev flagged as a security event (`security`) has its own slot: it skips the per-source cap
  * and the description rule and does not count toward either, and needs SECURITY_MIN_POINTS instead of
  * SPOTTED_MIN_POINTS. The topic bar stays on
@@ -485,7 +491,7 @@ export function selectSpotted(
           (s, sourceRows) =>
             s.points >= (s.security ? SECURITY_MIN_POINTS : SPOTTED_MIN_POINTS)[source] &&
             (s.security !== undefined ||
-              rows.filter((r) => !r.security).length + sourceRows < SPOTTED_ROWS_BEFORE_FLOOR ||
+              rows.filter((r) => !r.security).length + sourceRows < SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE ||
               Boolean(s.description?.trim() || s.opening?.trim())),
         );
         rows.push(...claimed);

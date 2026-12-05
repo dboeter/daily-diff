@@ -117,11 +117,8 @@ export async function judgeNewsAbout(
     nextCache: judgment.nextCache,
     traceFile(news, repeatPairs) {
       const rows = pairs.map((p) => {
-        const hash = p.id.lastIndexOf("#");
-        const itemId = p.id.slice(0, hash);
-        const projectId = p.id.slice(hash + 1);
         const v = judgment.verdicts.get(p.id);
-        const rank = (news.get(projectId) ?? []).findIndex((n) => n.id === itemId) + 1;
+        const rank = (news.get(p.projectId) ?? []).findIndex((n) => n.id === p.itemId) + 1;
         return {
           id: p.id,
           title: p.title,

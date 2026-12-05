@@ -212,3 +212,73 @@ describe("judgeNewsAbout with matchProjectNews", () => {
     });
   });
 });
+
+describe("judgeNewsAbout edge cases", () => {
+  it("asks nothing and traces nothing for no pairs", async () => {
+    const ask = stub({});
+    const judgment = await judgeNewsAbout([], { apiKey: "k", cache: { items: {} }, dateStr: DATE, ask });
+    expect(ask).not.toHaveBeenCalled();
+    expect(judgment.notAbout.size).toBe(0);
+    expect((JSON.parse(judgment.traceFile(new Map(), new Set())) as { items: unknown[] }).items).toEqual([]);
+  });
+
+  it("keeps a pair whose answer has no score, and traces it with no verdict", async () => {
+    const ask: AskJev = vi.fn(async (state: unknown) => {
+      const s = state as { title: string };
+      return s.title === release.title
+        ? { model: "jev-test", answers: { about: { type: "noul" } } }
+        : { model: "jev-test", answers: { about: { type: "noul", noul: 0.9 } } };
+    });
+    const other = story("other", "Claude Code plugins, a tour");
+    const { judgment, news } = await newsFor([claudeCode], { stories: [release, other] }, ask);
+    expect(judgment.notAbout.size).toBe(0);
+    expect(titles(news, "claude-code")).toContain(release.title);
+    const rows = (JSON.parse(judgment.traceFile(news, new Set())) as { items: Record<string, unknown>[] })
+      .items;
+    expect(rows.find((r) => r["id"] === "hn:release#claude-code")).toMatchObject({ is_about: null });
+  });
+
+  it("asks about a community feed post and leaves it out of a project it only names", async () => {
+    const post = {
+      id: "post:example.com/polars-tips",
+      source: "A data blog",
+      kind: "blog" as const,
+      title: "Ten DuckDB tips, and a word on Polars",
+      url: "https://example.com/polars-tips",
+      published: `${DATE}T08:00:00Z`,
+      date: DATE,
+      description: "",
+    };
+    const ask = stub({
+      "Ten DuckDB tips, and a word on Polars | DuckDB": 0.9,
+      "Ten DuckDB tips, and a word on Polars | Polars": 0.2,
+    });
+    const { news } = await newsFor([duckdb, polars], { posts: [post] }, ask, { maxPerItem: FIRST_NAMED });
+    expect(titles(news, "duckdb")).toEqual([post.title]);
+    expect(titles(news, "polars")).toEqual([]);
+  });
+
+  it("traces a same-day news repeat as repeat and an unlisted copy of a listed link as cap", async () => {
+    const copy = { ...story("copy", "Claude Code 3.0 is out"), url: release.url };
+    const ask = stub({
+      "Claude Code 3.0 ships background agents | Claude Code": 0.9,
+      "Claude Code 3.0 is out | Claude Code": 0.9,
+      "How I Fight AI Brain Fry | Claude Code": 0.9,
+      "How I Fight AI Brain Fry | OpenAI Codex": 0.9,
+    });
+    const { judgment, news } = await newsFor(agents, { stories: [release, copy, brainFry] }, ask);
+    const rows = (
+      JSON.parse(judgment.traceFile(news, new Set(["hn:brainfry#codex"]))) as {
+        items: Record<string, unknown>[];
+      }
+    ).items;
+    expect(rows.find((r) => r["id"] === "hn:copy#claude-code")).toMatchObject({
+      rendered: false,
+      dropped_reason: "cap",
+    });
+    expect(rows.find((r) => r["id"] === "hn:brainfry#codex")).toMatchObject({
+      rendered: false,
+      dropped_reason: "repeat",
+    });
+  });
+});

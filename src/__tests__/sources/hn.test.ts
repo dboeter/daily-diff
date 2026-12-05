@@ -155,6 +155,8 @@ describe("isAiOrDataRelated", () => {
     expect(related("Shakespeare's Sonnet 18")).toBe(false);
     expect(related("Beethoven's Opus 131")).toBe(false);
     expect(related("Magnum Opus 2")).toBe(false);
+    // The Opus audio codec's releases are 1.x.
+    expect(related("Opus 1.5 released")).toBe(false);
   });
 });
 

@@ -939,7 +939,7 @@ export function renderSpottedTable(
   const dated = rows.every((r) => r.published);
   const lines = rows.map(
     (r) =>
-      `| ${dated ? `${r.published!.slice(0, 10)} | ` : ""}${storyLink(r)} | ${SPOTTED.sources[r.source]} | ` +
+      `| ${dated ? `${(r.published ?? "").slice(0, 10)} | ` : ""}${storyLink(r)} | ${SPOTTED.sources[r.source]} | ` +
       `[${SPOTTED.counts(r.source, r.points, r.comments)}](${cell(r.discussionUrl)}) | ` +
       `${claimLabel(r)}${cell(summaryText(summaries, { n: r.n, description: r.description ?? "" }))} |`,
   );
