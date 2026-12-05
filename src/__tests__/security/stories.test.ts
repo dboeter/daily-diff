@@ -133,6 +133,17 @@ describe("judgeSecurityStories", () => {
     expect(k.decisions.get("hn:s354")).toEqual({ flagged: true, banner: true, confirmed: true });
   });
 
+  it("does not send a story's article opening", async () => {
+    const ask = vi.fn(recorded);
+    await judgeSecurityStories([{ ...story("s000"), opening: "The article's first lines." }], {
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask,
+    });
+    expect(ask.mock.calls[0]![0]).not.toHaveProperty("opening");
+  });
+
   it("flags nothing without Jev: keywords cannot tell a security event", async () => {
     const j = await judgeSecurityStories([story("s354")], { cache: { items: {} }, dateStr: DATE });
     expect(j.rankedBy).toBe("keywords");

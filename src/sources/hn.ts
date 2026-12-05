@@ -17,8 +17,10 @@ export interface HnStory {
   points: number;
   comments: number;
   createdAt: string;
-  /** The linked page's og:description or meta description; absent for a text post or a failed fetch. */
+  /** The linked page's og:description or meta description, or a text post's own text; absent when none. */
   description?: string;
+  /** Its article's opening when the page has no meta description (`storyText`); for the summaries only. */
+  opening?: string;
 }
 
 export interface HnData {
@@ -50,6 +52,8 @@ interface HnFirebaseItem {
   time?: number;
   title?: string;
   url?: string;
+  /** A text post's body (Ask HN), as HTML. */
+  text?: string;
   score?: number;
   descendants?: number;
 }
@@ -121,6 +125,8 @@ export function isAiOrDataRelated(item: Pick<HnFirebaseItem, "title" | "url">): 
 function toHnStory(item: HnFirebaseItem): HnStory {
   const id = String(item.id);
   const hnUrl = `https://news.ycombinator.com/item?id=${id}`;
+  // A text post links no page: its own text is its description, as a Lobste.rs submitter's is.
+  const description = item.url ? "" : plainText(item.text ?? "");
 
   return {
     id,
@@ -130,6 +136,7 @@ function toHnStory(item: HnFirebaseItem): HnStory {
     points: item.score ?? 0,
     comments: item.descendants ?? 0,
     createdAt: item.time ? new Date(item.time * 1000).toISOString() : new Date(0).toISOString(),
+    ...(description ? { description } : {}),
   };
 }
 
@@ -185,6 +192,52 @@ async function fetchHead(url: string): Promise<string | null> {
   return Buffer.concat(chunks).toString("utf8");
 }
 
+/**
+ * An opening is cut at 800 characters, not 300: on 2026-11-26 "Multiagent coding is the future"
+ * (kalzumeus.com, no meta description) opened with 300 characters of the author's career, and the
+ * summary written from them described that. The first 800 reach the subject, and its summary was
+ * right (one story, tested 2026-11-28).
+ */
+export const OPENING_MAX_CHARS = 800;
+/** Under this a paragraph is a byline, caption or button label, not the article's text. */
+const OPENING_MIN_PARAGRAPH_CHARS = 80;
+/** Not `<form>`: an ASP.NET page wraps its whole body in one. */
+const NOT_ARTICLE = /<(script|style|noscript|svg|nav|header|footer|aside|figure|template)\b[\s\S]*?<\/\1>/gi;
+const ARTICLE_SCOPES = [
+  /<article\b[\s\S]*?(?:<\/article>|$)/i,
+  /<main\b[\s\S]*?(?:<\/main>|$)/i,
+  /<body\b[\s\S]*$/i,
+];
+
+/**
+ * A bot check's whole title, which can come with a 200: on 2026-11-28 Bloomberg's ("Bloomberg - Are
+ * you a robot?") would have made three stories' opening its "supports JavaScript and cookies"
+ * notice. Whole titles, so an article about CAPTCHAs keeps its text.
+ */
+const BOT_CHECK_TITLE =
+  /^\s*(?:.{0,30}\bare you a robot\??|just a moment\.*|access denied|attention required!?(?: \| cloudflare)?|verify you are human|captcha)\s*$/i;
+/** A notice on a page that lets the fetch through, not the article's text. */
+const NOTICE_PARAGRAPH =
+  /(?:please )?enable JavaScript|browser supports JavaScript|JavaScript is (?:disabled|required)|cookie (?:policy|settings|preferences)|we use cookies|not a robot/i;
+
+/**
+ * The first paragraphs of a page's article (`<article>`, else `<main>`, else `<body>`: the first
+ * with a paragraph, so a teaser `<article>` in an aside is skipped), as plain text cut at
+ * `maxChars`; "" when it has none, as a page that renders in the browser does, or when the page is
+ * a bot check.
+ */
+export function articleOpening(html: string, maxChars = OPENING_MAX_CHARS): string {
+  if (BOT_CHECK_TITLE.test(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "")) return "";
+  const page = html.replace(NOT_ARTICLE, " ");
+  for (const scope of ARTICLE_SCOPES) {
+    const paragraphs = [...(page.match(scope)?.[0] ?? "").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+      .map(([, p]) => plainText(p ?? "", Infinity))
+      .filter((p) => p.length >= OPENING_MIN_PARAGRAPH_CHARS && !NOTICE_PARAGRAPH.test(p));
+    if (paragraphs.length) return plainText(paragraphs.join(" "), maxChars);
+  }
+  return "";
+}
+
 /** A page's meta description (also the agents and data reports' release announcements); "" on any failure. */
 export async function pageDescription(url: string, maxChars = DESCRIPTION_MAX_CHARS): Promise<string> {
   try {
@@ -195,10 +248,30 @@ export async function pageDescription(url: string, maxChars = DESCRIPTION_MAX_CH
   }
 }
 
+/**
+ * A community story's page description, else the opening of its article, from the same request.
+ * The opening is a field of its own, for the summaries prompt only: news matching and Jev read the
+ * description, and on 2026-11-26 an essay's opening named Claude Code and Codex in passing, which
+ * would have made it News of both. Not for a release announcement or a site: a landing page's body
+ * describes nothing. A GitHub repo gets no opening: its README starts past DESCRIPTION_MAX_BYTES
+ * (five repos without a description, 2026-11-28).
+ */
+export async function storyText(url: string): Promise<{ description?: string; opening?: string }> {
+  try {
+    const html = await fetchHead(url);
+    if (!html) return {};
+    const description = metaDescription(html);
+    if (description) return { description };
+    const opening = articleOpening(html);
+    return opening ? { opening } : {};
+  } catch {
+    return {};
+  }
+}
+
 async function withDescription(story: HnStory): Promise<HnStory> {
   if (story.url === story.hnUrl) return story;
-  const description = await pageDescription(story.url);
-  return description ? { ...story, description } : story;
+  return { ...story, ...(await storyText(story.url)) };
 }
 
 // ---------------------------------------------------------------------------
@@ -255,7 +328,8 @@ export async function fetchHnData(isShown: (story: HnStory) => boolean = () => f
     const described = await Promise.all(stories.map(withDescription));
     console.log(
       `  [hn] ${stories.length} AI and data stories, ${unshown} not shown before (scanned ${topIds.length} topstories), ` +
-        `${described.filter((s) => s.description).length} with a page description`,
+        `${described.filter((s) => s.description).length} with a description, ` +
+        `${described.filter((s) => !s.description && s.opening).length} with only an article opening`,
     );
     return { stories: described, fetchSuccess: stories.length > 0 };
   } catch (err) {

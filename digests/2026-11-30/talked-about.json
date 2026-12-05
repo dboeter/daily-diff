@@ -1,0 +1,57 @@
+[
+  {
+    "id": "hn:50635246",
+    "source": "hn",
+    "title": "New York Ban AI Chatbot Toys for 5 Years",
+    "url": "https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50635246",
+    "points": 121,
+    "comments": 57,
+    "topic": "policy",
+    "counts": "121 points, 57 comments"
+  },
+  {
+    "id": "hn:50687973",
+    "source": "hn",
+    "title": "Google account banned due to Gemini usage?",
+    "url": "https://twitter.com/complex_maths/status/2126864616538165581",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50687973",
+    "points": 572,
+    "comments": 366,
+    "topic": "other",
+    "counts": "572 points, 366 comments"
+  },
+  {
+    "id": "hn:50693649",
+    "source": "hn",
+    "title": "Claude and I found a dwarf planet candidate",
+    "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50693649",
+    "points": 318,
+    "comments": 132,
+    "topic": "other",
+    "counts": "318 points, 132 comments"
+  },
+  {
+    "id": "hn:50637871",
+    "source": "hn",
+    "title": "Top open problems in mathematics ranked by LLM-assessed importance",
+    "url": "https://www.proofatlas.ai/open-problems/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50637871",
+    "points": 106,
+    "comments": 56,
+    "topic": "other",
+    "counts": "106 points, 56 comments"
+  },
+  {
+    "id": "devto:5140828",
+    "source": "devto",
+    "title": "Formal Verification, Pac-Man, and Me: 1 + 1 = 2. Until It's 255.",
+    "url": "https://dev.to/necoz/formal-verification-pac-man-and-me-1-1-2-until-its-255-55e5",
+    "discussionUrl": "https://dev.to/necoz/formal-verification-pac-man-and-me-1-1-2-until-its-255-55e5",
+    "points": 43,
+    "comments": 24,
+    "topic": "other",
+    "counts": "43 reactions, 24 comments"
+  }
+]

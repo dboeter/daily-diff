@@ -1,0 +1,21 @@
+{
+  "ai-agents": [
+    "Attest framework adds AI agent behavior testing with tool call verification and CI enforcement"
+  ],
+  "ai-models": [
+    "Qwen4 Max now on OpenRouter with 1M-token context and native text, image, video input"
+  ],
+  "ai-policy": [
+    "European Commission consults on revised DSA election guidelines for large platforms and search engines"
+  ],
+  "ai-data": [
+    "Databricks Terraform provider v1.143.0 breaks databricks_app updates: async API clears omitted fields like compute size and git source"
+  ],
+  "ai-weekly": [
+    "Anthropic released Claude Fable 5.2 and Claude Mythos 5.2."
+  ],
+  "ai-trends": [
+    "Tencent/LoopForge gains 1,767 stars (+633%) in Multi-Agent category",
+    "Hermes Agent leads OpenRouter at 13.02T tokens/week"
+  ]
+}

@@ -16,6 +16,7 @@ import {
   SECTIONS,
   MODELS_PAGE,
   TRENDS_REPORT,
+  WEEKLY_REPORT,
   reportHeading,
   type ReportId,
 } from "../core/strings.ts";
@@ -33,9 +34,24 @@ import {
   storiesNoHighlightNote,
   modelSources,
   dropNoHighlightRows,
+  type NoHighlightRow,
   isGroupOrAbsenceBullet,
+  buildWeeklyArticlePrompt,
 } from "./prompts-pages.ts";
-import { generateOr, saveFile, autoGenFooter, LLM_TOKENS_LISTING } from "../core/llm.ts";
+import {
+  generateBody,
+  generateOr,
+  markLlmRerouted,
+  saveFile,
+  autoGenFooter,
+  LLM_TOKENS_LISTING,
+  warnStep,
+} from "../core/llm.ts";
+import type { LlmProvider } from "../providers/index.ts";
+import type { Candidate } from "./candidates.ts";
+import { buildWeekSource, type GitHubFetch, type WeekDay, type WeekSource } from "../weekly/source.ts";
+import { fetchGitHubObject } from "../weekly/week.ts";
+import { LLM_TOKENS_WRITER, WEEKLY_CALL_LABEL, WEEKLY_WRITER, weeklyWriter } from "../weekly/writer.ts";
 import { saveLabsState, type LabsFetchResult, type LabPost, type LabsState } from "../sources/labs.ts";
 import { loadReportedState, newItems, nextReportedState, saveReportedState } from "../core/report-state.ts";
 import type { TrendingData } from "../trending/compose.ts";
@@ -65,6 +81,8 @@ import {
   buildStealthSection,
   groupsMarkdown,
   highlightsOnly,
+  tidyHighlights,
+  dropEmptySections,
   signListItems,
   isNewStealthModel,
   renderCandidates,
@@ -98,7 +116,7 @@ import type { ResearchPaper } from "../trending/research.ts";
 import { POLICY_STATE_FILE, type PolicyData, type PolicyItem } from "../policy/items.ts";
 import { POLICY_VERDICTS_FILE } from "../policy/relevance.ts";
 import { nearPolicyDeadlines, renderDeadlines } from "../policy/deadlines.ts";
-import type { ModelCatalog } from "../sources/openrouter.ts";
+import { newModelRows, type ModelCatalog } from "../sources/openrouter.ts";
 import { DATA_STATE_FILE, type DataState, type VendorData } from "../data/vendors.ts";
 import { DATA_VERDICTS_FILE } from "../data/relevance.ts";
 import {
@@ -115,7 +133,7 @@ import type { CommunityFeed } from "../core/config.ts";
 import { saveItemsFile, type AskJev } from "../core/jev.ts";
 import { commitWrites, planWrites } from "../core/new-items.ts";
 import type { DataSectionKey } from "../core/config.ts";
-import { linkKey, type SpottedSection, type StoryRow } from "../spotted/pool.ts";
+import { linkKey, type SpottedSection, type Story, type StoryRow } from "../spotted/pool.ts";
 
 /** A finished report: main() writes its file and opens its issue (title and label from REPORTS). */
 export interface SavedReport {
@@ -148,6 +166,51 @@ export interface TrendsInput {
   stories: { rows: StoryRow[]; summaries: Map<number, string> };
   /** Every config.yml repo: Candidates to track leaves them out. */
   tracked: RepoConfig[];
+  /** null: no key, so the run's own model writes the page. A test passes its own. */
+  writer?: LlmProvider | null;
+}
+
+/**
+ * A daily page's Highlights section from its prose call: only that section, without the bullets
+ * about rows that make no Highlight, tidied (tidyHighlights). A failed call leaves the failure notice.
+ */
+function pageHighlights(
+  prose: string | null,
+  noHighlight: readonly NoHighlightRow[],
+  tag: string,
+  alsoDrop?: (bullet: string) => boolean,
+): string {
+  return tidyHighlights(
+    dropNoHighlightRows(highlightsOnly(prose ?? MSG.summaryFailed), noHighlight, tag, alsoDrop),
+    tag,
+  );
+}
+
+/**
+ * One of Trends' calls, by the writer. Trends is built before the LLM health gate and was a page
+ * before the writer wrote it, so a call the writer fails (after `callLlm`'s retries) goes to the
+ * run's own model at that model's budget, as every call does without a writer. That failure is
+ * no lost call: it is `rerouted` in the trace and a warning on the run page.
+ */
+async function writtenOr<T>(
+  writer: LlmProvider | null,
+  tag: string,
+  prompt: string,
+  fallback: T,
+  maxTokens?: number,
+): Promise<string | T> {
+  if (writer) {
+    console.log(`  [${tag}] Calling the writer...`);
+    try {
+      return await generateBody(prompt, LLM_TOKENS_WRITER, tag, writer);
+    } catch (err) {
+      markLlmRerouted(tag);
+      warnStep(
+        `[${tag}] The writer's call failed, the run's own model writes it: ${String(err).split("\n")[0]}`,
+      );
+    }
+  }
+  return generateOr(tag, prompt, fallback, maxTokens);
 }
 
 /**
@@ -228,17 +291,26 @@ export async function buildTrendsReport(
     console.log("  [trends] No trending rows, models, Skills activity, papers or stories, skipping report.");
     return null;
   }
+  const writer = input.writer === undefined ? weeklyWriter() : input.writer;
+  if (!writer) console.log("  [trends] ANTHROPIC_API_KEY is not set: the run's own model writes the page.");
 
   const [summaries, models, skillsSummary, rowSummaries] = await Promise.all([
     rows.length
-      ? generateOr("trending-summaries", buildTrendingSummariesPrompt(rows, dateStr), "", LLM_TOKENS_LISTING)
+      ? writtenOr(
+          writer,
+          "trending-summaries",
+          buildTrendingSummariesPrompt(rows, dateStr),
+          "",
+          LLM_TOKENS_LISTING,
+        )
       : "",
     hfTableRows.length
-      ? generateOr("trends-hf-summaries", buildHfSummariesPrompt(hfTableRows, dateStr), "")
+      ? writtenOr(writer, "trends-hf-summaries", buildHfSummariesPrompt(hfTableRows, dateStr), "")
       : "",
     // No item, no call: the notice only when the fetch failed, else no section.
     hasSkills
-      ? generateOr(
+      ? writtenOr(
+          writer,
           "claude-code-skills",
           buildSkillsPrompt(skills.prs, skills.issues, dateStr),
           MSG.skillsFailed,
@@ -247,7 +319,13 @@ export async function buildTrendsReport(
         ? ""
         : MSG.skillsFailed,
     papers.length
-      ? generateOr("trends-summaries", buildTrendsSummariesPrompt(papers, dateStr), "", LLM_TOKENS_LISTING)
+      ? writtenOr(
+          writer,
+          "trends-summaries",
+          buildTrendsSummariesPrompt(papers, dateStr),
+          "",
+          LLM_TOKENS_LISTING,
+        )
       : "",
   ]);
 
@@ -265,7 +343,7 @@ export async function buildTrendsReport(
     tables && `## ${T.agentsHeading}\n\n${nestHeadings(tables, 3)}`,
     // Code renders the section heading; the body's own sections go below it.
     skillsSummary &&
-      `## ${T.skillsHeading}\n\n${T.skillsSource(skills.repo)}\n\n${nestHeadings(skillsSummary, 3)}`,
+      `## ${T.skillsHeading}\n\n${T.skillsSource(skills.repo)}\n\n${nestHeadings(dropEmptySections(skillsSummary), 3)}`,
     report ? renderCandidates(report.onFire, input.tracked) : "",
     (hasOpenRouter || hfTable) &&
       `## ${T.modelsHeading}\n\n${nestHeadings(
@@ -287,7 +365,8 @@ export async function buildTrendsReport(
     .filter(Boolean)
     .join("\n\n---\n\n");
   const noHighlight = unsummarizedRows(report, trendingSummaries, hfTableRows, hfSummaries);
-  const prose = await generateOr(
+  const prose = await writtenOr(
+    writer,
     "trends",
     buildTrendsProsePrompt(
       page,
@@ -310,13 +389,31 @@ export async function buildTrendsReport(
     prose === null
       ? `## ${SECTIONS.highlights}\n\n${MSG.summaryFailed}`
       : // Signed first: a Highlight opened with the sign but no marker is a bullet only after it.
-        checkTrendsLinks(dropNoHighlightRows(signListItems(prose), noHighlight, "trends")),
+        // Tightened, not capped: the prompt's own limit stands for Trends.
+        checkTrendsLinks(
+          dropNoHighlightRows(
+            tidyHighlights(signListItems(prose), "trends", Infinity),
+            noHighlight,
+            "trends",
+          ),
+        ),
     `---\n\n${page}\n\n---`,
   );
   const content = assembleReport(
     "ai-trends",
     dateStr,
-    REPORT_META.line([REPORT_META.sources(T.sources)], utcStr),
+    REPORT_META.line(
+      [
+        T.counts(
+          (report?.radar.length ?? 0) + (report?.categories ?? []).reduce((n, c) => n + c.rows.length, 0),
+          trending.openrouter.topModels.length + hfTableRows.length,
+          papers.length,
+          stories.length,
+        ),
+        REPORT_META.sources(T.sources),
+      ],
+      utcStr,
+    ),
     body,
   );
 
@@ -333,6 +430,84 @@ export async function buildTrendsReport(
   }
 
   return { id: "ai-trends", content };
+}
+
+// ---------------------------------------------------------------------------
+// Weekly Diff — weekly, the week's article (src/weekly/)
+// ---------------------------------------------------------------------------
+
+/** What the article is built from (`loadWeek`). A test passes its own `writer` and `fetchGitHub`. */
+export interface WeeklyInput {
+  /** The week's days, oldest first; the last is the run's own. */
+  days: WeekDay[];
+  vendorNotes: Candidate[];
+  /** null: no key, so no article. */
+  writer?: LlmProvider | null;
+  fetchGitHub?: GitHubFetch;
+}
+
+/** The links of `article` that `source` does not hold: a link the writer did not take from a row. */
+export function linksOutside(article: string, source: string): string[] {
+  const links = [...article.matchAll(/\]\((https?:[^)\s]+)\)/g)].flatMap((m) => m[1] ?? []);
+  return [...new Set(links)].filter((url) => !source.includes(url));
+}
+
+/**
+ * Weekly Diff: one article on the week, the model's own text from the lede to the last section.
+ * It is built after the LLM health gate and by another provider, so no outcome of it fails the
+ * run: without a key, without an item, with a failed call, or when `week` or the source builder
+ * throws (logged), there is no page.
+ */
+export async function buildWeeklyReport(
+  week: () => WeeklyInput,
+  utcStr: string,
+  dateStr: string,
+): Promise<SavedReport | null> {
+  let writer: LlmProvider;
+  let source: WeekSource;
+  let from: string;
+  try {
+    const input = week();
+    const chosen = input.writer === undefined ? weeklyWriter() : input.writer;
+    if (!chosen) {
+      warnStep("[weekly] ANTHROPIC_API_KEY is not set: no Weekly Diff page.");
+      return null;
+    }
+    writer = chosen;
+    from = input.days[0]?.date ?? dateStr;
+    source = await buildWeekSource(input.days, input.vendorNotes, input.fetchGitHub ?? fetchGitHubObject);
+  } catch (err) {
+    // Every other page is built and not yet written: an unreadable day folder or a fetch that
+    // throws costs this page only.
+    warnStep(`[weekly] No Weekly Diff page: ${String(err).split("\n")[0]}`);
+    return null;
+  }
+  if (!source.items) {
+    console.log("  [weekly] The week's pages showed no item, skipping report.");
+    return null;
+  }
+  console.log(`  [weekly] ${source.items} items, ${source.text.length} characters of source.`);
+  const article = await generateOr(
+    WEEKLY_CALL_LABEL,
+    buildWeeklyArticlePrompt(source.text, dateStr),
+    null,
+    LLM_TOKENS_WRITER,
+    writer,
+  );
+  if (article === null) return null;
+  const outside = linksOutside(article, source.text);
+  if (outside.length) warnStep(`[weekly] ${outside.length} link(s) not in the source: ${outside.join(", ")}`);
+  const W = WEEKLY_REPORT;
+  const meta = REPORT_META.line(
+    [
+      W.items(source.items),
+      REPORT_META.sources(W.sources(from, dateStr)),
+      W.writtenBy(WEEKLY_WRITER.model),
+      W.italics,
+    ],
+    utcStr,
+  );
+  return { id: "ai-weekly", content: assembleReport("ai-weekly", dateStr, meta, article.trim()) };
 }
 
 // ---------------------------------------------------------------------------
@@ -373,11 +548,7 @@ export async function buildAgentsReport(
       null,
       LLM_TOKENS_LISTING,
     );
-    highlights = dropNoHighlightRows(
-      highlightsOnly(prose ?? MSG.summaryFailed),
-      [...titleOnly, ...claims],
-      "agents",
-    );
+    highlights = pageHighlights(prose, [...titleOnly, ...claims], "agents");
   }
   const content = buildProjectReportContent({
     heading: reportHeading("ai-agents", dateStr),
@@ -385,6 +556,7 @@ export async function buildAgentsReport(
     groups,
     period: PROJECT_SCOPE.period,
     ...(highlights ? { preamble: `${highlights}\n\n---\n\n` } : {}),
+    trailingCounts: REPORT_META.spotted(spotted.rows.length),
     ...(spottedMd ? { epilogue: `\n\n---\n\n${spottedMd}` } : {}),
     footer: autoGenFooter(),
   });
@@ -410,14 +582,35 @@ export function labPosts(labs: LabsFetchResult[]): LabPost[] {
 }
 
 /**
+ * The labs' new posts, a post without page text (OpenAI's pages answer 403 on CI) given the
+ * description of a Hacker News story with its link: the linked page's own meta description. Not a
+ * Lobste.rs story's, which opens with the submitter's words, and the summaries prompt reads it as
+ * the lab's page text. A post with page text keeps it.
+ */
+export function labPostsWithStoryText(labs: LabsFetchResult[], stories: Story[]): LabsFetchResult[] {
+  const described = new Map<string, string>();
+  for (const s of stories) {
+    if (s.source === "hn" && s.description && !described.has(linkKey(s.url)))
+      described.set(linkKey(s.url), s.description);
+  }
+  return labs.map((r) => ({
+    ...r,
+    newItems: r.newItems.map((p) =>
+      p.content.trim() ? p : { ...p, content: described.get(linkKey(p.url)) ?? p.content },
+    ),
+  }));
+}
+
+/**
  * The models page: Highlights, Lab announcements (the sitemaps' new posts,
  * newest first, at most LAB_POSTS_MAX; a lab on its first crawl gets one line
  * with its count instead), New on OpenRouter (models listed in the last 2 days
  * that no earlier page listed), the stealth table (always shown) and Spotted.
  * Two LLM calls: the posts' and models' row summaries, then Highlights over the
  * rendered sections. A failed summaries call shows the descriptions, a failed
- * Highlights call the failure notice. A post without page text shows "—" and
- * makes no Highlight (`dropNoHighlightRows`). Null when there is no new post, new
+ * Highlights call the failure notice. A post without page text (after
+ * `labPostsWithStoryText`) shows "—" and makes no Highlight
+ * (`dropNoHighlightRows`). Null when there is no new post, new
  * model, 🆕 stealth model or Spotted row. The labs state is saved either way, the
  * models state only once the page is built.
  */
@@ -437,12 +630,14 @@ export async function buildModelsPage(
   const posts = labPosts(labs);
   const shownPosts = numberRows(posts.slice(0, LAB_POSTS_MAX));
   const state = loadReportedState(stateFile);
+  const listed = catalog?.newModels ?? [];
+  // Every new entry is saved, variants included, so none comes back as a row of its own.
   const fresh = newItems(
-    (catalog?.newModels ?? []).map((m) => ({ ...m, published: m.created })),
+    listed.map((m) => ({ ...m, published: m.created })),
     state,
     dateStr,
   );
-  const models = numberRows(fresh, shownPosts.length);
+  const models = numberRows(newModelRows(listed, state, dateStr), shownPosts.length);
   const newStealth = (catalog?.stealth ?? []).some((m) => isNewStealthModel(m, now));
   const firstCrawls = labs
     .filter((r) => r.isFirstRun && r.totalDiscovered)
@@ -465,7 +660,10 @@ export async function buildModelsPage(
     ),
     new Map([
       ...shownPosts.map((p): [number, string] => [p.n, `${p.title} ${p.url} ${p.content ?? ""}`]),
-      ...models.map((m): [number, string] => [m.n, `${m.name} ${m.id} ${m.description ?? ""}`]),
+      ...models.map((m): [number, string] => [
+        m.n,
+        `${m.name} ${m.id} ${m.variants.map((v) => v.id).join(" ")} ${m.description ?? ""}`,
+      ]),
     ]),
     "models-summaries",
   );
@@ -543,13 +741,16 @@ export async function buildModelsPage(
     null,
     LLM_TOKENS_LISTING,
   );
-  const highlights = dropNoHighlightRows(
-    highlightsOnly(prose ?? MSG.summaryFailed),
+  const highlights = pageHighlights(
+    prose,
     [...noText.map((p) => ({ name: p.title, url: p.url })), ...titleOnly, ...claims],
     "models",
   );
 
-  const meta = REPORT_META.line([P.counts(posts.length, models.length, spotted.rows.length)], utcStr);
+  const meta = REPORT_META.line(
+    [P.counts(posts.length, models.length), REPORT_META.spotted(spotted.rows.length)],
+    utcStr,
+  );
   const body = `${[highlights, ...tracked].map((s) => `${s}\n\n---\n\n`).join("")}${spottedMd}`;
   saveReportedState(nextReportedState(state, fresh, dateStr), stateFile);
   return {
@@ -609,20 +810,20 @@ export async function buildPolicyReport(
   if (prose === null) return null;
 
   const sources = [...new Set(items.map((i) => i.source))].join(" + ");
-  const ranked = policyData.rankedBy === "jev" ? REPORT_META.jevRanked : "";
   const meta = REPORT_META.line(
-    [REPORT_META.sources(sources), `${POLICY_REPORT.newItems(items.length)}${ranked}`],
+    [POLICY_REPORT.newItemsCount(items.length), REPORT_META.sources(sources)],
     utcStr,
   );
   const body = spliceTables(
     highlightsOnly(prose),
-    tables(
-      checkCodeTokens(
-        dropInputTalk(parseRowSummaries(summaries), "policy-summaries"),
-        new Map(items.map((i) => [i.n, `${i.title} ${i.description}`])),
-        "policy-summaries",
+    "---\n\n" +
+      tables(
+        checkCodeTokens(
+          dropInputTalk(parseRowSummaries(summaries), "policy-summaries"),
+          new Map(items.map((i) => [i.n, `${i.title} ${i.description}`])),
+          "policy-summaries",
+        ),
       ),
-    ),
   );
   // Only once the report exists.
   commitWrites(writes.onReported, files, dateStr);
@@ -857,15 +1058,16 @@ export async function buildDataReport(
   };
   // Report order; Azure and GCP have no repo section.
   const groupsWith = (tables: ReturnType<typeof renderVendorTables>): ProjectGroup[] => [
-    { title: H.databricks, ...repo("databricks"), preamble: tables.databricks, namedWhenEmpty: true },
-    { title: H.snowflake, ...repo("snowflake"), preamble: tables.snowflake, namedWhenEmpty: true },
-    { title: H.cloud, activities: [], summary: "", preamble: tables.cloud, namedWhenEmpty: true },
-    { title: H.data_stack, ...repo("data_stack"), namedWhenEmpty: true },
+    { title: H.databricks, ...repo("databricks"), preamble: tables.databricks },
+    { title: H.snowflake, ...repo("snowflake"), preamble: tables.snowflake },
+    { title: H.cloud, activities: [], summary: "", preamble: tables.cloud },
+    { title: H.data_stack, ...repo("data_stack") },
     {
       title: DATA_REPORT.releasesHeading,
       activities: [],
       summary: "",
       preamble: renderReleaseTable(releases, summaries),
+      hideWhenEmpty: true,
     },
   ];
   const groups = groupsWith(tables);
@@ -892,8 +1094,8 @@ export async function buildDataReport(
     null,
     LLM_TOKENS_LISTING,
   );
-  const highlights = dropNoHighlightRows(
-    highlightsOnly(prose ?? MSG.summaryFailed),
+  const highlights = pageHighlights(
+    prose,
     [...minor, ...titleOnly, ...claims],
     "data",
     isGroupOrAbsenceBullet,
@@ -919,6 +1121,7 @@ export async function buildDataReport(
       .join(""),
     // On 2026-10-19 "Projects: 17 | Active today: 0" was all the header said above 16 vendor rows.
     leadingCounts: DATA_REPORT.vendorCount(items.length, vendor.alsoNew?.length),
+    trailingCounts: REPORT_META.spotted(spotted.rows.length),
     ...(epilogue ? { epilogue: `\n\n---\n\n${epilogue}` } : {}),
     footer: autoGenFooter(),
   });

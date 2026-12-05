@@ -16,7 +16,7 @@ export const MSG = {
 
 /**
  * A page's only Highlight when code dropped every bullet the model wrote (`dropNoHighlightRows`).
- * Not in MSG: highlights.json reads a MSG notice as a failed call and falls back to the page body.
+ * Not in MSG: MSG notices mark a failed call. highlights.json leaves both out.
  */
 export const NO_HIGHLIGHT_NOTE = "No item stands out today.";
 
@@ -26,20 +26,24 @@ export const NO_HIGHLIGHT_NOTE = "No item stands out today.";
 
 /**
  * Report names and GitHub issue labels. Each live report has one name: its H1, its GitHub issue title,
- * its sidebar and RSS label and its Telegram label all derive from it. Until
+ * its web UI tab and RSS label and its Telegram label all derive from it. Until
  * October 2026 a report could carry four different ones ("Agent Tooling
  * Weekly" in the H1, "AI Infrastructure Digest" in the sidebar). Names stay
  * cadence-neutral: the archive holds daily and weekly issues of a report.
  */
-// In reading order: the report bar and the sidebar list them this way. A report's mark is a
+// In reading order: the report bar and the web UI's tabs list them this way. A report's mark is a
 // square: `emoji` where only text goes (issue titles, the report bar, Telegram, Teams), `color` in
 // the web UI (manifest.json `colors`), so every channel shows the same one. Green and red squares
-// are left out: those colors mean added and going away (the diff gutter).
+// are left out: those colors mean added and going away (the diff gutter), and the black square is
+// the Overview's.
 export const REPORTS = {
   "ai-agents": { emoji: "🟪", color: "#9D7BDB", name: "AI Agents", label: "agents" },
   "ai-models": { emoji: "🟦", color: "#55ACEE", name: "AI Models & Labs", label: "models" },
   "ai-policy": { emoji: "🟧", color: "#F4900C", name: "AI Policy", label: "policy" },
   "ai-data": { emoji: "🟨", color: "#FDCB58", name: "Data Engineering", label: "data" },
+  // Weekly Diff is the article's own name, the maintainer's choice of 2026-11-16: the one name
+  // with a cadence word, on a page that has no daily edition.
+  "ai-weekly": { emoji: "⬜", color: "#B0B7BF", name: "Weekly Diff", label: "weekly" },
   "ai-trends": { emoji: "🟫", color: "#C1694F", name: "Trends", label: "trends" },
 } as const satisfies Record<string, { emoji: string; color: string; name: string; label: string }>;
 
@@ -51,9 +55,20 @@ export const LIVE_REPORT_IDS = Object.keys(REPORTS) as ReportId[];
 /**
  * The reports that run weekly (see WEEKLY_REPORT_WEEKDAY in date.ts); the
  * rest are daily. The one list: the issue retention groups (github.ts) and the
- * sidebar's "This week" group (manifest.json `weekly`) derive from it.
+ * web UI's "This week" tabs (manifest.json `weekly`) derive from it.
  */
-export const WEEKLY_REPORT_IDS: ReportId[] = ["ai-trends"];
+export const WEEKLY_REPORT_IDS: ReportId[] = ["ai-weekly", "ai-trends"];
+
+/** Each live report in one line, for `llms.txt` (`pnpm manifest`); README's page table says the same. */
+export const REPORT_ABOUT: Record<ReportId, string> = {
+  "ai-agents": "Releases, hot issues and news of the coding agents and agent tooling it tracks",
+  "ai-models": "New posts from Anthropic and OpenAI, newly listed models and stealth models",
+  "ai-policy":
+    "New AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates",
+  "ai-data": "Vendor changes that need action, release notes and the open-source data stack",
+  "ai-weekly": "One article on what changed in the week and what it means",
+  "ai-trends": "What is rising: tools, models, papers and the week's most discussed stories",
+};
 
 /** A report file's H1. */
 export const reportHeading = (id: ReportId, dateStr: string) => `# ${REPORTS[id].name} ${dateStr}`;
@@ -71,23 +86,12 @@ export const reportIssueTitle = (id: ReportId, dateStr: string) =>
  */
 export const PROJECT_SCOPE = { window: "last 24h", period: "today" } as const;
 
-/** A hot issue's gain period: since `since` when its snapshot baseline is older than yesterday, else the window. */
-const gainPeriod = (since?: string) => (since ? `since ${since}` : `in the ${PROJECT_SCOPE.window}`);
-
-/** A hot issue's engagement gained (`selectHotIssues`), next to its totals in the prompt. */
-export const hotIssueGain = (gain: number, since?: string) =>
-  `Gained: +${gain} comments and 👍 ${gainPeriod(since)}`;
-
 /**
- * A hot issue's row, written by code (`withHotIssueFacts`): `label` is the bullet's bold label, in
- * the prompt's bullet form and matched in the rendered section; the rest are the facts' parts.
+ * A hot issue's row, written by code (`withHotIssueLinks`): `label` is the bullet's bold label, in
+ * the prompt's bullet form and matched in the rendered section.
  */
 export const HOT_ISSUE = {
   label: "Hot issue",
-  totals: (comments: number, thumbs: number) => `${plural(comments, "comment")}, ${thumbs} 👍`,
-  gain: (gain: number, since?: string) => `+${gain} ${gainPeriod(since)}`,
-  fix: (state: "open" | "merged", link: string) =>
-    state === "merged" ? `fix ${link} merged` : `fix PR ${link} open`,
 } as const;
 
 const SOURCES = "Sources:";
@@ -96,10 +100,15 @@ const generated = (utcStr: string) => `Generated: ${utcStr} UTC`;
 /** The meta line under every report's H1. */
 export const REPORT_META = {
   sources: (list: string) => `${SOURCES} ${list}`,
-  /** The meta line itself, one template on every page: the page's counts, then when it was generated. */
+  /**
+   * The meta line itself, one template on every page: the page's counts (each `Name: n`), then its
+   * sources where the list says something (policy, Trends, Weekly Diff), then when it was generated.
+   */
   line: (parts: string[], utcStr: string) => `> ${[...parts, generated(utcStr)].filter(Boolean).join(" | ")}`,
-  /** After a listing's item count when Jev ordered it (policy). */
-  jevRanked: " ranked by [Jev](https://typesafe.ai) relevance",
+  /** A repo page's count of prereleases its sections left out (stable releases only). */
+  prereleasesSkipped: (n: number) => `Prereleases skipped: ${n}`,
+  /** The count of a page's Spotted rows, last of its counts. */
+  spotted: (n: number) => `Spotted: ${n}`,
 } as const;
 
 /** "1 comment", "2 comments". */
@@ -129,6 +138,9 @@ export const GOING_AWAY = "−";
  */
 export const PROSE_COLUMNS = ["Summary", "What to do"];
 
+// Every table of dated items has one column order: the date, the linked item, its source (or lab,
+// platform), the table's own columns, the prose column last. Headings are in sentence case.
+
 /** The Overview's lists of stories routed to no page (talked-about.json): `policy`, then the rest. */
 export const TALKED_ABOUT = { heading: "Also talked about", policyHeading: "Policy talk" } as const;
 
@@ -150,8 +162,21 @@ export const SECTIONS = {
   signals: "Signals",
 } as const;
 
+// Weekly: the week's article (src/weekly/). The model writes the whole body; these are its meta line.
+export const WEEKLY_REPORT = {
+  /** The items the week's pages showed, which the article was written from. */
+  items: (n: number) => `Items: ${n}`,
+  sources: (from: string, to: string) => `the pages of ${from} to ${to}`,
+  writtenBy: (model: string) => `Written by ${model}`,
+  /** The reader's one key to the page: the writer sets its own reading in italics, and only that. */
+  italics: "Text in italics is interpretation",
+} as const;
+
 // Weekly: what is moving. The prose call writes Highlights and Signals around the rest.
 export const TRENDS_REPORT = {
+  /** The meta line's counts: the rows of each table section the page shows. */
+  counts: (tools: number, models: number, papers: number, discussed: number) =>
+    `Agents & tools: ${tools} | Models: ${models} | Papers: ${papers} | Most discussed: ${discussed}`,
   sources:
     "GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to",
   agentsHeading: "Agents & coding tools",
@@ -184,7 +209,7 @@ export const TRENDS_REPORT = {
   researchTableHeader: "| Paper | Summary |\n| :--- | :--- |",
   mostDiscussedHeading: "Most discussed",
   // Tables rendered in code (renderTrendingTables), one `##` per table, nested under agentsHeading.
-  radarHeading: "🚀 Agent & Coding Tool Radar",
+  radarHeading: "🚀 Agent & coding tool radar",
   radarHeader: "| Tool | Source | Signal | Summary |\n| :--- | :--- | :--- | :--- |",
   radarLegend:
     "*New tools (🆕: created or listed in the last 14 days) first, then each source's top movers; 🔥 also on last week's Trends page. " +
@@ -195,11 +220,11 @@ export const TRENDS_REPORT = {
   categoryHeader:
     "| Project | Lang | Stars (total / this week, %) | Summary |\n| :--- | :--- | ---: | :--- |",
   categoryTitles: {
-    coding_agent: "🧑‍💻 Coding Agents",
-    harness_framework: "🧰 Agent Harnesses & Frameworks",
-    multi_agent: "🕸️ Multi-Agent & Orchestration",
-    agent_tooling: "🔌 Agent Tooling",
-    other_agent: "🤖 Other Agents",
+    coding_agent: "🧑‍💻 Coding agents",
+    harness_framework: "🧰 Agent harnesses & frameworks",
+    multi_agent: "🕸️ Multi-agent & orchestration",
+    agent_tooling: "🔌 Agent tooling",
+    other_agent: "🤖 Other agents",
   },
 } as const;
 
@@ -239,18 +264,20 @@ export const POLICY_REPORT = {
     other: "Elsewhere",
   } satisfies Record<Jurisdiction, string>,
   // Stage is "—" for items without one (most feed items).
-  tableHeader: "| Date | Source | Title | Stage | Summary |\n| :--- | :--- | :--- | :--- | :--- |",
+  tableHeader: "| Date | Item | Source | Stage | Summary |\n| :--- | :--- | :--- | :--- | :--- |",
   /** The last section: open deadlines and calendar dates of the next 30 days (src/policy/deadlines.ts). */
   deadlinesHeading: "Coming up",
   deadlinesWindow: "Deadlines and dates in the next 30 days.",
-  deadlinesHeader: "| Date | Source | Item |\n| :--- | :--- | :--- |",
+  deadlinesHeader: "| Date | Item | Source |\n| :--- | :--- | :--- |",
   /** The source column of a config.yml `policy.calendar` date. */
   calendarSource: "Calendar",
   /** After the jurisdiction sections: items from `kind: news` feeds (news and commentary outlets). */
   newsHeading: "News & commentary",
-  newsTableHeader: "| Date | Source | Title | Summary |\n| :--- | :--- | :--- | :--- |",
+  newsTableHeader: "| Date | Item | Source | Summary |\n| :--- | :--- | :--- | :--- |",
   /** The meta line's count, and the log's. */
   newItems: (n: number) => plural(n, "new item"),
+  /** The meta line's count, in the `Name: n` form every page's counts have. */
+  newItemsCount: (n: number) => `New items: ${n}`,
   noNewItems: "No new items, skipping report.",
   noData: "No data available, skipping report.",
 } as const;
@@ -267,7 +294,7 @@ export const DATA_REPORT = {
   /** The table rows, and apart the links of the `alsoNew` lines: on 2026-11-10 "15" stood above 20 linked notes. */
   vendorCount: (count: number, alsoNew = 0) =>
     `Vendor items: ${count}${alsoNew ? ` | Also new: ${alsoNew}` : ""}`,
-  vendorTableHeader: "| Date | Source | Item | Summary |\n| :--- | :--- | :--- | :--- |",
+  vendorTableHeader: "| Date | Item | Source | Summary |\n| :--- | :--- | :--- | :--- |",
   /** A section whose rows all share one source: the Source column would repeat it in every row. */
   vendorTableHeaderOneSource: "| Date | Item | Summary |\n| :--- | :--- | :--- |",
   /** Leads the line of links under a vendor table: today's kept items over the cap. */
@@ -279,10 +306,10 @@ export const DATA_REPORT = {
   communityTableHeader: "| Date | Post | Source | Summary |\n| :--- | :--- | :--- | :--- |",
   /** Code-rendered after Open-source stack: the data repos' stable releases no earlier report showed. */
   releasesHeading: "Releases this week",
-  releasesTableHeader: "| Project | Version | Date | Summary |\n| :--- | :--- | :--- | :--- |",
+  releasesTableHeader: "| Date | Project | Version | Summary |\n| :--- | :--- | :--- | :--- |",
   /** Code-rendered after Highlights: the open end dates of reported deprecations. */
   actionHeading: "Action required",
-  actionTableHeader: "| Date | Platform | Item | What to do |\n| :--- | :--- | :--- | :--- |",
+  actionTableHeader: "| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |",
   /** Marks an AI feature in a data platform (`aiInData`) in the Item cell. */
   aiMarker: "🤖",
   /** The last section, code only: links to today's AI Policy items that are EU data law. */
@@ -293,7 +320,7 @@ export const DATA_REPORT = {
 // Daily: Anthropic and OpenAI posts, models newly listed on OpenRouter, stealth models, Spotted.
 export const MODELS_PAGE = {
   labHeading: "Lab announcements",
-  labTableHeader: "| Date | Lab | Post | Summary |\n| :--- | :--- | :--- | :--- |",
+  labTableHeader: "| Date | Post | Lab | Summary |\n| :--- | :--- | :--- | :--- |",
   /** The Lab column. */
   labs: { anthropic: "Anthropic", openai: "OpenAI" },
   /** Below the table when more new posts came in than it shows. */
@@ -304,7 +331,9 @@ export const MODELS_PAGE = {
   noPosts: "No new posts today.",
   siteFailed: (lab: string) => `⚠️ ${lab}: sitemap fetch failed.`,
   modelsHeading: "New on OpenRouter",
-  modelsTableHeader: "| Model | Listed | Context | Summary |\n| :--- | :--- | :--- | :--- |",
+  modelsTableHeader: "| Listed | Model | Context | Summary |\n| :--- | :--- | :--- | :--- |",
+  /** Before a new model's variants in its Model cell: "also: Pro, batch". */
+  variantsLead: "also:",
   noModels: "No new models listed today.",
   catalogUnavailable: "⚠️ OpenRouter model catalog unavailable.",
   /** One line in place of the tracked sections with nothing to show, named by `emptyNames`. */
@@ -314,17 +343,16 @@ export const MODELS_PAGE = {
     models: "OpenRouter's new listings",
     stealth: "OpenRouter's stealth models",
   },
-  counts: (posts: number, models: number, spotted: number) =>
-    `Lab posts: ${posts} | New models: ${models} | Spotted: ${spotted}`,
+  counts: (posts: number, models: number) => `Lab posts: ${posts} | New models: ${models}`,
   noContent: "No lab posts, new models, new stealth models or Spotted stories, skipping report.",
 } as const;
 
 // Rendered daily on the models page (buildStealthSection).
 export const STEALTH_SECTION = {
-  title: "Stealth Models on OpenRouter",
+  title: "Stealth models on OpenRouter",
   none: "No stealth models listed on OpenRouter today.",
   unavailable: "⚠️ OpenRouter model catalog unavailable — stealth model status unknown.",
-  header: "| Model | Listed | Expires | Status |\n| :--- | :--- | :--- | :--- |",
+  header: "| Listed | Model | Expires | Status |\n| :--- | :--- | :--- | :--- |",
   isNew: "🆕 new",
   expiring: (days: number) => (days <= 0 ? "⏳ expires today" : `⏳ expires in ${days}d`),
   live: "live",
@@ -340,20 +368,20 @@ export const FOOTER = {
 
 // ---------------------------------------------------------------------------
 // Report labels: RSS item titles, the Telegram message, and published in
-// manifest.json (`labels`) for the sidebar (index.html) and the MCP server
+// manifest.json (`labels`) for the web UI (site/index.html) and the MCP server
 // (mcp/src/index.ts). The live reports' names plus the retired ones.
 // ---------------------------------------------------------------------------
 
 export const REPORT_LABELS: Record<string, string> = {
   ...Object.fromEntries(LIVE_REPORT_IDS.map((id) => [id, REPORTS[id].name])),
   // No longer generated: listed so archived reports stay reachable from the
-  // sidebar and RSS feed (REPORT_FILES) with a title. October 2026: ai-hn
+  // web UI and RSS feed (REPORT_FILES) with a title. October 2026: ai-hn
   // (the daily Hacker News, Dev.to and Lobste.rs stories) moved to each page's
   // Spotted section and ai-web to ai-models; ai-trending, ai-hf and ai-arxiv
   // became sections of the weekly Trends page; ai-infra (weekly, its older
   // files cover inference engines, hence the label) and ai-cli were folded into
-  // ai-agents, ai-community into ai-hn, and ai-ph dropped. The weekly and
-  // monthly rollups were removed earlier.
+  // ai-agents, ai-community into ai-hn, and ai-ph dropped. The monthly
+  // rollup was removed earlier.
   "ai-hn": "AI Discussions",
   "ai-web": "Lab Announcements",
   "ai-trending": "Agent & AI Coding Trends",
@@ -363,7 +391,6 @@ export const REPORT_LABELS: Record<string, string> = {
   "ai-community": "Tech Community AI Digest",
   "ai-cli": "AI CLI Tools Digest",
   "ai-ph": "Product Hunt AI Products Digest",
-  "ai-weekly": "AI Tools Weekly Digest",
   "ai-monthly": "AI Tools Monthly Digest",
 };
 

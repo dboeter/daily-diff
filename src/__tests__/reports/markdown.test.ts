@@ -8,6 +8,9 @@ import {
   buildProjectReportContent,
   buildStealthSection,
   highlightsOnly,
+  tidyHighlights,
+  MAX_HIGHLIGHTS,
+  dropEmptySections,
   nestHeadings,
   renderCandidates,
   renderOpenRouterUsage,
@@ -23,6 +26,7 @@ import {
   unwrapCodeLinks,
   withReportBar,
   renderHfTable,
+  renderNewModelsTable,
   unsummarizedRows,
   markSecurityBullets,
   unconfirmedClaims,
@@ -149,9 +153,7 @@ describe("buildProjectReportContent", () => {
   it("renders title, counts, the group heading, the LLM body and the footer", () => {
     const result = buildProjectReportContent(input);
     expect(result).toContain("# AI Agents 2026-10-04");
-    expect(result).toContain(
-      "Projects: 3 | Active today: 1 | Stable releases: 1 | Prereleases (not covered): 7",
-    );
+    expect(result).toContain("Projects: 3 | Active today: 1 | Stable releases: 1 | Prereleases skipped: 7");
     expect(result).toContain("## Coding Agents\n\n### Overview\n\nLLM_BODY");
     expect(result.endsWith("FOOTER")).toBe(true);
   });
@@ -378,7 +380,7 @@ describe("buildProjectReportContent", () => {
     const result = buildProjectReportContent(withAgents({ summary: "", activities: [beta] }));
     expect(result).not.toContain("**Release:**");
     expect(result).toContain("Stable releases: 0 |");
-    expect(result).toContain("**Quiet today:** [BETA](https://github.com/org/beta)");
+    expect(result).toContain("Nothing new from Coding Agents ([BETA](https://github.com/org/beta)) today.");
   });
 
   it("drops a project section without a bullet; a project without a release then goes quiet", () => {
@@ -418,7 +420,7 @@ describe("buildProjectReportContent", () => {
     expect(result).toContain("## Stack\n\n**Unavailable today:** [DELTA](https://github.com/org/delta)");
   });
 
-  it("leaves out a group with neither projects nor a preamble, and shows one with only a preamble", () => {
+  it("names a group with neither projects nor a preamble in the Nothing new line, and shows one with only a preamble", () => {
     const result = buildProjectReportContent({
       ...input,
       groups: [
@@ -427,13 +429,14 @@ describe("buildProjectReportContent", () => {
       ],
     });
     expect(result).not.toContain("## Empty");
+    expect(result).toContain("Nothing new from Empty today.");
     expect(result).toContain("## Table\n\n| t |");
   });
 
   it("renders the preamble between the header and the groups", () => {
     const result = buildProjectReportContent({ ...input, preamble: "PREAMBLE\n\n---\n\n" });
     expect(result).toMatch(
-      /Prereleases \(not covered\): 7 \| Generated: [^\n]+ UTC\n\n---\n\nPREAMBLE\n\n---\n\n## Coding Agents\n/,
+      /Prereleases skipped: 7 \| Generated: [^\n]+ UTC\n\n---\n\nPREAMBLE\n\n---\n\n## Coding Agents\n/,
     );
   });
 
@@ -472,16 +475,17 @@ describe("buildProjectReportContent", () => {
     const render = (summary: string, hotIssues: HotIssue[]) =>
       buildProjectReportContent(withAgents({ summary, activities: [makeActivity("alpha", { hotIssues })] }));
 
-    it("links the issue and appends its label, counts and gain in code (Gemini #15404, 2026-10-28)", () => {
+    it("links the issue and drops the counts the model wrote; code appends no label, count, gain or fix status", () => {
       const gemini = hot(15404, { labels: [{ name: "priority/p2" }, { name: "area/security" }] });
       const result = render(
         "## ALPHA\n- **Hot issue**: #15404: users report temp files flagged by antivirus (16 comments, +3 in 24h)",
         [gemini],
       );
       expect(result).toContain(
-        "- **Hot issue:** [#15404](https://github.com/org/alpha/issues/15404): users report temp files flagged by antivirus" +
-          " (area/security; 16 comments, 2 👍; +3 in the last 24h)",
+        "- **Hot issue:** [#15404](https://github.com/org/alpha/issues/15404): users report temp files flagged by antivirus",
       );
+      expect(result).not.toContain("area/security");
+      expect(result).not.toMatch(/👍|\bcomments?\b/);
     });
 
     it("takes a Hot Issue label in any case, so the issue gets no second bullet", () => {
@@ -494,7 +498,7 @@ describe("buildProjectReportContent", () => {
       expect(result.match(/#15404\]/g)).toHaveLength(1);
     });
 
-    it("keeps the model's link, names the gain's date and shows the fix PR, per issue when a bullet names two", () => {
+    it("keeps the model's link and links a second issue the bullet names", () => {
       const result = render(
         "## ALPHA\n- **Hot issue:** [#1](https://github.com/org/alpha/issues/1) and #2: an issue says logins fail",
         [
@@ -511,10 +515,10 @@ describe("buildProjectReportContent", () => {
         ],
       );
       expect(result).toContain(
-        "- **Hot issue:** [#1](https://github.com/org/alpha/issues/1) and [#2](https://github.com/org/alpha/issues/2): an issue says logins fail" +
-          " (#1: 16 comments, 2 👍; +3 since 2026-10-02; fix PR [#5](https://github.com/org/alpha/pull/5) open)" +
-          " (#2: 9 comments, 1 👍; +10 in the last 24h; fix [#6](u6) merged)",
+        "- **Hot issue:** [#1](https://github.com/org/alpha/issues/1) and [#2](https://github.com/org/alpha/issues/2): an issue says logins fail",
       );
+      expect(result).not.toContain("pull/5");
+      expect(result).not.toMatch(/👍|\bcomments?\b/);
     });
 
     it("leaves a bullet that names no hot issue as written", () => {
@@ -528,8 +532,8 @@ describe("buildProjectReportContent", () => {
         hot(2, { title: "Login loops after update", comments: 1, reactions: { "+1": 9 }, gain: 10 }),
       ]);
       expect(result).toContain(
-        "- **Hot issue:** [#1](https://github.com/org/alpha/issues/1): users report a crash (16 comments, 2 👍; +3 in the last 24h)\n" +
-          "- **Hot issue:** [#2](https://github.com/org/alpha/issues/2): Login loops after update (1 comment, 9 👍; +10 in the last 24h)",
+        "- **Hot issue:** [#1](https://github.com/org/alpha/issues/1): users report a crash\n" +
+          "- **Hot issue:** [#2](https://github.com/org/alpha/issues/2): Login loops after update",
       );
     });
 
@@ -539,7 +543,7 @@ describe("buildProjectReportContent", () => {
         [hot(1)],
       );
       expect(result).toContain(
-        "### ALPHA\n\n- **Hot issue:** [#1](https://github.com/org/alpha/issues/1): users report a crash (16 comments, 2 👍; +3 in the last 24h)",
+        "### ALPHA\n\n- **Hot issue:** [#1](https://github.com/org/alpha/issues/1): users report a crash",
       );
       expect(result.match(/^### ALPHA/gm)).toHaveLength(1);
       expect(result.match(/#1\]/g)).toHaveLength(1);
@@ -553,7 +557,7 @@ describe("buildProjectReportContent", () => {
         }),
       );
       expect(result).toContain(
-        "### ALPHA\n\n- **Hot issue:** [#1](https://github.com/org/alpha/issues/1): Issue 1 (16 comments, 2 👍; +3 in the last 24h)",
+        "### ALPHA\n\n- **Hot issue:** [#1](https://github.com/org/alpha/issues/1): Issue 1",
       );
       expect(result).not.toContain("[ALPHA](https://github.com/org/alpha)");
     });
@@ -575,14 +579,16 @@ describe("buildStealthSection", () => {
 
   it("flags new and soon-expiring models", () => {
     const out = buildStealthSection([model("2026-10-03", "2026-10-05")], now);
-    expect(out).toContain("## Stealth Models on OpenRouter");
+    expect(out).toContain("## Stealth models on OpenRouter");
     expect(out).toContain(
-      "| [Space Bunny Alpha](https://openrouter.ai/stealth/space-bunny-alpha) `stealth/space-bunny-alpha` | 2026-10-03 | 2026-10-05 | 🆕 new, ⏳ expires in 1d |",
+      "| 2026-10-03 | [Space Bunny Alpha](https://openrouter.ai/stealth/space-bunny-alpha) `stealth/space-bunny-alpha` | 2026-10-05 | 🆕 new, ⏳ expires in 1d |",
     );
   });
 
   it("marks an established model without a near expiry as live", () => {
-    expect(buildStealthSection([model("2026-09-23", null)], now)).toContain("| 2026-09-23 | — | live |");
+    expect(buildStealthSection([model("2026-09-23", null)], now)).toContain(
+      "`stealth/space-bunny-alpha` | — | live |",
+    );
   });
 
   it("says so when no stealth model is listed or the catalog failed", () => {
@@ -875,26 +881,26 @@ describe("renderPolicyTable", () => {
     stage: "Stemmen - aangenomen",
   };
 
-  it("renders one section per jurisdiction, date, source, title and stage (— without one) from the data, the summary from the model", () => {
+  it("renders one section per jurisdiction, date, linked title, source and stage (— without one) from the data, the summary from the model", () => {
     const summaries = new Map([
       [1, "Guidelines for providers."],
       [3, "A motion passed."],
     ]);
     expect(renderPolicyTable(numberRows([...items, motion]), summaries)).toBe(
       "## EU\n\n" +
-        "| Date | Source | Title | Stage | Summary |\n| :--- | :--- | :--- | :--- | :--- |\n" +
-        "| 2026-10-09 | European Commission | [AI Act \\| guidelines](https://example.eu/a) | — | Guidelines for providers. |\n" +
-        "| 2026-10-08 | European Commission | [Scientific panel](https://example.eu/b) | — | — |\n\n" +
+        "| Date | Item | Source | Stage | Summary |\n| :--- | :--- | :--- | :--- | :--- |\n" +
+        "| 2026-10-09 | [AI Act \\| guidelines](https://example.eu/a) | European Commission | — | Guidelines for providers. |\n" +
+        "| 2026-10-08 | [Scientific panel](https://example.eu/b) | European Commission | — | — |\n\n---\n\n" +
         "## Netherlands\n\n" +
-        "| Date | Source | Title | Stage | Summary |\n| :--- | :--- | :--- | :--- | :--- |\n" +
-        "| 2026-10-08 | Tweede Kamer | [Motie AI](https://example.nl/m) | Stemmen - aangenomen | A motion passed. |",
+        "| Date | Item | Source | Stage | Summary |\n| :--- | :--- | :--- | :--- | :--- |\n" +
+        "| 2026-10-08 | [Motie AI](https://example.nl/m) | Tweede Kamer | Stemmen - aangenomen | A motion passed. |",
     );
   });
 
   it("renders news items in their own section after every jurisdiction, without a stage column", () => {
     const news = { ...items[0]!, id: "4", source: "Politico Europe", news: true };
     expect(renderPolicyTable(numberRows([items[1]!, motion, news]), new Map([[3, "A report."]]))).toMatch(
-      /## Netherlands\n[\s\S]*\n\n## News & commentary\n\n\| Date \| Source \| Title \| Summary \|\n\| :--- \| :--- \| :--- \| :--- \|\n\| 2026-10-09 \| Politico Europe \| \[AI Act \\\| guidelines\]\(https:\/\/example\.eu\/a\) \| A report\. \|$/,
+      /## Netherlands\n[\s\S]*\n\n---\n\n## News & commentary\n\n\| Date \| Item \| Source \| Summary \|\n\| :--- \| :--- \| :--- \| :--- \|\n\| 2026-10-09 \| \[AI Act \\\| guidelines\]\(https:\/\/example\.eu\/a\) \| Politico Europe \| A report\. \|$/,
     );
   });
 
@@ -1201,7 +1207,7 @@ describe("rendering conventions", () => {
       vendorRow(3, { vendor: "azure", source: "Microsoft Fabric", date: "2026-10-01", deprecation: true }),
     ];
     const table = renderVendorTables(rows, new Map()).cloud!;
-    expect(table.split("\n")[0]).toBe("| Date | Source | Item | Summary |");
+    expect(table.split("\n")[0]).toBe("| Date | Item | Source | Summary |");
     const at = (s: string) => table.indexOf(s);
     expect(at("example.com/3")).toBeLessThan(at("example.com/2"));
     expect(at("example.com/2")).toBeLessThan(at("example.com/1"));
@@ -1224,7 +1230,7 @@ describe("rendering conventions", () => {
     expect(result).toContain("- **Release:** [v1](https://x) does a thing.");
     expect(result).toContain("- **Hot issue:** already right.");
     // The meta line ends with when it was generated, as on every page.
-    expect(result).toMatch(/\n> Projects: 1 \| .*Prereleases \(not covered\): 0 \| Generated: 04:31 UTC\n/);
+    expect(result).toMatch(/\n> Projects: 1 \| .*Prereleases skipped: 0 \| Generated: 04:31 UTC\n/);
   });
 });
 
@@ -1343,5 +1349,78 @@ describe("urgentActions", () => {
     expect(names(named, "2026-11-22")).toEqual([]);
     for (const day of ["2026-11-23", "2026-11-27", "2026-11-30"])
       expect(names(named, day)).toEqual([genie.title]);
+  });
+});
+
+describe("tidyHighlights", () => {
+  it("keeps every bullet when the caller sets no cap", () => {
+    expect(tidyHighlights("- A.\n\n- B.\n\n- C.\n\n- D.", "t", Infinity)).toBe("- A.\n- B.\n- C.\n- D.");
+  });
+
+  it("makes a loose list tight", () => {
+    expect(tidyHighlights("## Highlights\n\n- One.\n\n- Two.", "t")).toBe("## Highlights\n\n- One.\n- Two.");
+  });
+
+  it("keeps the first MAX_HIGHLIGHTS bullets, each cut with its continuation lines", () => {
+    expect(MAX_HIGHLIGHTS).toBe(3);
+    expect(tidyHighlights("## Highlights\n\n- A.\n- B.\n- C.\n- D.\n  more of D.\n- E.", "t")).toBe(
+      "## Highlights\n\n- A.\n- B.\n- C.",
+    );
+  });
+
+  it("keeps a kept bullet's continuation line and the blank line before text after the list", () => {
+    expect(tidyHighlights("## Highlights\n\n- A.\n  more of A.\n\nAfter.", "t")).toBe(
+      "## Highlights\n\n- A.\n  more of A.\n\nAfter.",
+    );
+  });
+
+  it("returns prose unchanged", () => {
+    const prose = "## Highlights\n\nThe Commission published guidelines.\n\nA second paragraph.";
+    expect(tidyHighlights(prose, "t")).toBe(prose);
+  });
+});
+
+describe("dropEmptySections", () => {
+  it("drops a section whose body only says None", () => {
+    expect(dropEmptySections("## Merged this week\n*None.*\n\n## Requests\n- x")).toBe("## Requests\n- x");
+  });
+
+  it("drops N/A, — and empty bodies", () => {
+    expect(dropEmptySections("## A\nN/A\n## B\n—\n## C\n\n## D\n- y")).toBe("## D\n- y");
+  });
+
+  it("keeps a section with real text and the text before the first heading", () => {
+    const md = "Intro.\n\n## Requests\nNone of these merged yet, but two are close.";
+    expect(dropEmptySections(md)).toBe(md);
+  });
+
+  it("keeps text without headings", () => {
+    expect(dropEmptySections("None")).toBe("None");
+  });
+});
+
+describe("renderNewModelsTable", () => {
+  it("links a model's variants in its Model cell", () => {
+    const md = renderNewModelsTable(
+      [
+        {
+          n: 1,
+          id: "openai/gpt-6.2-astra",
+          name: "OpenAI: GPT-6.2 Astra",
+          description: "The flagship model.",
+          created: "2026-11-17",
+          contextLength: 1_050_000,
+          variants: [
+            { id: "openai/gpt-6.2-astra-pro", label: "Pro" },
+            { id: "openai/gpt-6.2-astra:batch", label: "batch" },
+          ],
+        },
+      ],
+      new Map([[1, "The flagship model."]]),
+    );
+    expect(md).toContain(
+      "| 2026-11-17 | [OpenAI: GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra) `openai/gpt-6.2-astra` · also: " +
+        "[Pro](https://openrouter.ai/openai/gpt-6.2-astra-pro), [batch](https://openrouter.ai/openai/gpt-6.2-astra:batch) | 1.1M |",
+    );
   });
 });

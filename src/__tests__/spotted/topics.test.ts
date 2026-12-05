@@ -89,6 +89,14 @@ describe("routeStories", () => {
     expect(judgment.nextCache?.items[s.id]).toMatchObject({ answers: answers("models"), decided: DATE });
   });
 
+  // An opening names tools in passing; the topic is the story's, from its title and description.
+  it("does not send a story's article opening", async () => {
+    const ask = vi.fn(answer("agents"));
+    const s = { ...story("o", "Multiagent coding is the future"), opening: "A month with Claude Code." };
+    await routeStories([s], { apiKey: "k", cache: { items: {} }, dateStr: DATE, ask });
+    expect(ask.mock.calls[0]![0]).toEqual({ title: "Multiagent coding is the future", site: "example.com" });
+  });
+
   it("reuses a saved topic without asking", async () => {
     const ask = vi.fn(answer("models"));
     const s = story("2", "Anything");

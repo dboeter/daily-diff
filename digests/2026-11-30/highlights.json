@@ -1,0 +1,14 @@
+{
+  "ai-agents": [
+    "An issue reports that Google Antigravity's ACP using a custom-agent consumes four times the quota per token, with the regression appearing in CLI version 1.5.17 when compared with CLI version 1.5.16.",
+    "OpenCode v2.4.3 is a release for a coding agent that fixes the edit command so that it replaces all matches in a single pass."
+  ],
+  "ai-models": [
+    "An X post credits Anthropic with a breakthrough in theoretical cryptanalysis, presented November 17th at the invitation-only Lattice Frontier Workshop at MIT CSAIL.",
+    "The author reports Claude began degrading output and giving odd explanations when asked to compile Unqualified Reservations material, after translating other copyrighted books without issue."
+  ],
+  "ai-trends": [
+    "deepseek/deepseek-v4.1-flash-20261017 is #1 in OpenRouter usage on 2026-11-29, with 99.99T tokens.",
+    "Hermes Agent has the most tokens in the last 7 days among the Agent & coding tool radar's OpenRouter rows, 13.42T tokens/week (week #4 / month #3, -5.2% vs previous week)."
+  ]
+}

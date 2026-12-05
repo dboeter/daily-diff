@@ -105,6 +105,26 @@ describe("storiesFrom", () => {
       ["devto:9", "https://dev.to/x/d", 20, undefined],
     ]);
   });
+
+  it("keeps a page's article opening apart from its description, without the cut's ellipsis", () => {
+    const hnStory = {
+      id: "2",
+      title: "Essay",
+      url: "https://e.com",
+      hnUrl: "https://news.ycombinator.com/item?id=2",
+      points: 62,
+      comments: 66,
+      createdAt: "2026-11-25T00:00:00Z",
+      opening: "I spent a month with coding agents…",
+    };
+    const [s] = storiesFrom(
+      { fetchSuccess: true, stories: [hnStory] },
+      { fetchSuccess: true, stories: [] },
+      { fetchSuccess: true, articles: [] },
+    );
+    expect(s).toMatchObject({ id: "hn:2", opening: "I spent a month with coding agents" });
+    expect(s).not.toHaveProperty("description");
+  });
 });
 
 describe("freshStories", () => {
@@ -194,6 +214,11 @@ describe("nextLog", () => {
     const next = nextLog(log, [a, b], [a.id, b.id], DATE);
     expect(next.items[a.id]).toMatchObject({ firstSeen: DATE, shown: DATE });
     expect(next.items[b.id]!.shown).toBe("2026-10-20");
+  });
+
+  it("does not log a story's article opening", () => {
+    const s = { ...story("o"), opening: "The article's first lines." };
+    expect(nextLog({ items: {} }, [s], [], DATE).items[s.id]).not.toHaveProperty("opening");
   });
 
   it("logs a story's description, cut at 300 characters", () => {
@@ -356,11 +381,11 @@ describe("splitPool", () => {
 describe("selectSpotted", () => {
   it("caps each page at 6 HN, 2 Lobste.rs and 2 Dev.to by points, numbered agents, models, data", () => {
     const stories = [
-      ...Array.from({ length: 8 }, (_, i) => described(`h${i}`, "hn", 10 + i)),
-      ...Array.from({ length: 3 }, (_, i) => described(`l${i}`, "lobsters", 10 + i)),
-      ...Array.from({ length: 3 }, (_, i) => described(`d${i}`, "devto", 10 + i)),
-      described("data1", "hn", 1),
-      described("models1", "devto", 1),
+      ...Array.from({ length: 8 }, (_, i) => described(`h${i}`, "hn", 100 + i)),
+      ...Array.from({ length: 3 }, (_, i) => described(`l${i}`, "lobsters", 100 + i)),
+      ...Array.from({ length: 3 }, (_, i) => described(`d${i}`, "devto", 100 + i)),
+      described("data1", "hn", 30),
+      described("models1", "devto", 25),
       described("dropped", "hn", 1000),
     ];
     const pageOf = (s: Story): SpottedPage | null =>
@@ -387,9 +412,9 @@ describe("selectSpotted", () => {
 describe("selectSpotted by link", () => {
   it("leaves a link to another copy when one is routed nowhere or misses its source's cut", () => {
     const routedNowhere = described("1", "hn", 500, { url: "https://example.com/a" });
-    const copyA = described("x", "lobsters", 5, { url: "https://www.example.com/a/" });
+    const copyA = described("x", "lobsters", 15, { url: "https://www.example.com/a/" });
     const top = Array.from({ length: 6 }, (_, i) => described(`t${i}`, "hn", 100 + i));
-    const belowCut = described("low", "hn", 1, { url: "https://example.com/b" });
+    const belowCut = described("low", "hn", 50, { url: "https://example.com/b" });
     const copyB = described("d", "devto", 50, { url: "https://example.com/b" });
     const pageOf = (s: Story): SpottedPage | null => (s === routedNowhere ? null : "agents");
     const ids = selectSpotted([routedNowhere, copyA, ...top, belowCut, copyB], pageOf).map((r) => r.id);
@@ -415,8 +440,8 @@ describe("selectSpotted by link", () => {
   it("takes each link once across pages in numbering order, and a skipped copy takes no slot", () => {
     const first = story("1", "hn", 100, { url: "https://example.com/a" });
     const sameSource = story("l1", "lobsters", 50, { url: "https://example.com/a" });
-    const [l2, l3] = [story("l2", "lobsters", 20), story("l3", "lobsters", 10)];
-    const otherPage = story("m", "hn", 5, { url: "https://example.com/a" });
+    const [l2, l3] = [story("l2", "lobsters", 20), story("l3", "lobsters", 15)];
+    const otherPage = story("m", "hn", 30, { url: "https://example.com/a" });
     const pageOf = (s: Story): SpottedPage => (s === otherPage ? "models" : "agents");
     const rows = selectSpotted([first, sameSource, l2, l3, otherPage], pageOf);
     expect(rows.map((r) => [r.n, r.page, r.id])).toEqual([
@@ -453,26 +478,27 @@ describe("selectSpotted floors", () => {
 
   it("ranks by points over the topic bar; topic probability breaks ties only", () => {
     // 2026-11-01: a 7-point finance story at 0.81 outranked a 75-point one at 0.62.
-    const sure = story("sure", "hn", 7);
+    const sure = story("sure", "hn", 40);
     const loud = story("loud", "hn", 75);
-    const tieSure = story("tieSure", "hn", 7);
+    const tieSure = story("tieSure", "hn", 40);
     const rows = selectSpotted([sure, loud, tieSure], agents, undefined, {
       probabilityOf: (s) => (s === loud ? 0.62 : s === sure ? 0.81 : 0.95),
     });
     expect(rows.map((r) => r.id)).toEqual([loud.id, tieSure.id, sure.id]);
   });
 
-  it("needs SPOTTED_MIN_POINTS once a page has 3 rows", () => {
-    const hn = [story("a", "hn", 400), story("b", "hn", 300), story("c", "hn", 2), story("d", "hn", 200)];
-    const lob = story("l", "lobsters", 1);
+  it("needs SPOTTED_MIN_POINTS from the first row", () => {
+    const hn = [described("a", "hn", 400), described("b", "hn", 29), described("c", "hn", 30)];
+    const lob = [described("l1", "lobsters", 15), described("l2", "lobsters", 14)];
+    const dev = [described("d1", "devto", 25), described("d2", "devto", 24)];
     const dropped = new Map<string, DroppedReason>();
-    const rows = selectSpotted([...hn, lob], agents, dropped);
-    // By points c comes fourth, past the first 3 rows, and has 2 points: dropped, as is the lobsters story.
-    expect(rows.map((r) => r.id)).toEqual(["hn:a", "hn:b", "hn:d"]);
-    expect(dropped.get("hn:c")).toBe("threshold");
-    expect(dropped.get(lob.id)).toBe("threshold");
-    // Under 3 rows no floor applies: a 1-point story still makes a row.
-    expect(selectSpotted([lob], agents).map((r) => r.id)).toEqual([lob.id]);
+    const rows = selectSpotted([...hn, ...lob, ...dev], agents, dropped);
+    expect(rows.map((r) => r.id)).toEqual(["hn:a", "hn:c", "lobsters:l1", "devto:d1"]);
+    expect(dropped.get("hn:b")).toBe("threshold");
+    expect(dropped.get("lobsters:l2")).toBe("threshold");
+    expect(dropped.get("devto:d2")).toBe("threshold");
+    // An empty page has no exemption: a lone story under its floor makes no row.
+    expect(selectSpotted([story("q", "lobsters", 1)], agents)).toEqual([]);
   });
 
   it("needs a description once a page has 3 rows, except a flagged story", () => {
@@ -491,12 +517,24 @@ describe("selectSpotted floors", () => {
     expect(dropped.get(blank.id)).toBe("threshold");
   });
 
+  it("counts an article opening as a row's text past the first 3 rows", () => {
+    const said = { description: "What it is." };
+    const top = [story("a", "hn", 400, said), story("b", "hn", 300, said), story("c", "hn", 200, said)];
+    const opened = story("o", "hn", 150, { opening: "The article's first paragraph." });
+    expect(selectSpotted([...top, opened], agents).map((r) => r.id)).toEqual([
+      "hn:a",
+      "hn:b",
+      "hn:c",
+      "hn:o",
+    ]);
+  });
+
   it("ranks a story from the last 24 hours above an older one within its source, then by points", () => {
     // 2026-11-08: 5 of 8 agents rows predated the 24h window and cut in-window stories.
     // The window starts at 12:00 CST the day before the run's CST date, whenever the run starts.
     const old = described("old", "hn", 400, { published: "2026-11-06T09:00:00Z" });
-    const fresh = described("fresh", "hn", 20, { published: "2026-11-07T22:00:00Z" });
-    const edge = described("edge", "hn", 30, { published: "2026-11-07T04:00:00Z" });
+    const fresh = described("fresh", "hn", 40, { published: "2026-11-07T22:00:00Z" });
+    const edge = described("edge", "hn", 50, { published: "2026-11-07T04:00:00Z" });
     const before = described("before", "hn", 500, { published: "2026-11-07T03:59:00Z" });
     const lob = described("lob", "lobsters", 50, { published: "2026-11-01T09:00:00Z" });
     const rows = selectSpotted([old, fresh, edge, before, lob], agents, undefined, { dateStr: "2026-11-08" });
@@ -514,7 +552,7 @@ describe("selectSpotted floors", () => {
       items: { "hn:c": logged(story("c", "hn", 300), { firstSeen: day, lastSeen: day, cut: day }) },
     };
     const [carried] = carriedStories(log, [], "2026-11-08");
-    const fresh = described("fresh", "hn", 20, { published: "2026-11-07T15:00:00Z" });
+    const fresh = described("fresh", "hn", 40, { published: "2026-11-07T15:00:00Z" });
     const rows = selectSpotted([{ ...carried!, description: "x" }, fresh], agents, undefined, {
       dateStr: "2026-11-08",
     });
@@ -525,8 +563,8 @@ describe("selectSpotted floors", () => {
     const top = [described("l1", "lobsters", 30), described("l2", "lobsters", 20)];
     const fill = [described("a", "hn", 400), described("b", "hn", 300)];
     const underFloor = described("l3", "lobsters", 1);
-    const copy = described("l4", "lobsters", 10, { url: top[0]!.url });
-    const capped = described("l5", "lobsters", 5);
+    const copy = described("l4", "lobsters", 25, { url: top[0]!.url });
+    const capped = described("l5", "lobsters", 18);
     const dropped = new Map<string, DroppedReason>();
     selectSpotted([...fill, ...top, underFloor, copy, capped], agents, dropped);
     expect(Object.fromEntries(dropped)).toEqual({
@@ -554,7 +592,7 @@ describe("ticket 10 replay: the 2026-10-26 pool", () => {
   };
   const titled = (part: string) => day.pool.find((s) => s.title.includes(part))!.id;
 
-  it("drops DetectorScope and the AI graveyard and keeps AgentTrust", () => {
+  it("drops DetectorScope and the AI graveyard, and AgentTrust under the points floor", () => {
     const rows = selectSpotted(
       day.pool,
       (s) => PAGE[(s as (typeof day.pool)[number]).topic ?? ""] ?? null,
@@ -570,7 +608,8 @@ describe("ticket 10 replay: the 2026-10-26 pool", () => {
     const ids = rows.map((r) => r.id);
     expect(ids).not.toContain(titled("DetectorScope"));
     expect(ids).not.toContain(titled("The AI graveyard"));
-    expect(ids).toContain(titled("AgentTrust"));
+    // Ticket 10 kept AgentTrust (7 points at fetch); the floors of 2026-11-18 drop it on purpose.
+    expect(ids).not.toContain(titled("AgentTrust"));
   });
 
   it("Most discussed drops the 0-point, 0-comment Lobste.rs row", () => {
@@ -763,11 +802,21 @@ describe("flagged stories take their own slot", () => {
     expect(ids).toEqual(["lobsters:l1", "lobsters:l2", "lobsters:sec"]);
   });
 
-  it("a flagged low-point story past the floor makes a row", () => {
-    const top = [story("a", "hn", 100), story("b", "hn", 90), story("c", "hn", 80)];
-    const low = story("low", "hn", 1, flag);
-    const ids = selectSpotted([...top, low], () => "agents").map((r) => r.id);
-    expect(ids).toContain("hn:low");
+  it("a flagged story needs SECURITY_MIN_POINTS, not SPOTTED_MIN_POINTS", () => {
+    const stories = [
+      story("hn10", "hn", 10, flag),
+      story("hn9", "hn", 9, flag),
+      story("lob5", "lobsters", 5, flag),
+      story("lob4", "lobsters", 4, flag),
+      story("dev25", "devto", 25, flag),
+      story("dev24", "devto", 24, flag),
+    ];
+    const dropped = new Map<string, DroppedReason>();
+    const ids = selectSpotted(stories, () => "agents", dropped).map((r) => r.id);
+    expect(ids).toEqual(["hn:hn10", "lobsters:lob5", "devto:dev25"]);
+    expect(dropped.get("hn:hn9")).toBe("threshold");
+    expect(dropped.get("lobsters:lob4")).toBe("threshold");
+    expect(dropped.get("devto:dev24")).toBe("threshold");
   });
 
   it("a flagged story under the topic bar makes no row", () => {

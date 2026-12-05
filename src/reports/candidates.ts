@@ -9,7 +9,8 @@ import type { PolicyItem } from "../policy/items.ts";
 import type { VendorAction, VendorItem } from "../data/vendors.ts";
 import type { CommunityPost } from "../data/community.ts";
 import type { LabsFetchResult } from "../sources/labs.ts";
-import type { ModelCatalog } from "../sources/openrouter.ts";
+import { newModelRows, type ModelCatalog } from "../sources/openrouter.ts";
+import type { ReportedState } from "../core/report-state.ts";
 import type { TrendingRepo } from "../trending/compose.ts";
 import type { Story } from "../spotted/pool.ts";
 import { SPOTTED } from "../core/strings.ts";
@@ -44,6 +45,18 @@ export interface Candidate {
   text: string;
 }
 
+const CANDIDATE_TEXT_FIELDS = ["page", "kind", "source", "title", "url", "published", "text"];
+
+/**
+ * Whether an entry of a parsed `candidates.json` has a candidate's required fields, each a
+ * string: the boundary check of the file's readers. It does not check the page or kind names.
+ */
+export function isCandidate(value: unknown): value is Candidate {
+  if (typeof value !== "object" || value === null) return false;
+  const fields: Record<string, unknown> = { ...value };
+  return CANDIDATE_TEXT_FIELDS.every((field) => typeof fields[field] === "string");
+}
+
 export type ProjectItems = Pick<
   ProjectActivity,
   "config" | "releases" | "previews" | "hotIssues" | "weekReleases"
@@ -57,6 +70,8 @@ export interface CandidateSources {
   stories: Story[];
   labs: LabsFetchResult[];
   catalog: ModelCatalog | null;
+  /** The models page's state after its run (today's ids included): models an earlier page listed are left out. */
+  modelsState: ReportedState | null;
   trending: TrendingRepo[];
   posts: CommunityPost[];
   /** Every new policy item before selection (`NewItems.candidates`). */
@@ -70,7 +85,7 @@ export interface CandidateSources {
 }
 
 /** Plain cut, no ellipsis: the reviewer reads at most this many characters of an item. */
-const MAX_TEXT_CHARS = 1500;
+export const MAX_TEXT_CHARS = 1500;
 
 const textOf = (text: string | null | undefined): string =>
   (text ?? "").replace(/\s+/g, " ").trim().slice(0, MAX_TEXT_CHARS);
@@ -133,7 +148,9 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
       url: story.url,
       discussion: story.discussionUrl,
       published: story.published,
-      text: textOf(story.description),
+      // The opening, when its page had no description: a Spotted row's summary was written from it
+      // (a project's News bullet was not), and the Weekly Diff source reads it.
+      text: textOf(story.description ?? story.opening),
     })),
     ...s.labs.flatMap((r) =>
       r.newItems.map((post): Candidate => ({
@@ -146,7 +163,10 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
         text: textOf(post.content),
       })),
     ),
-    ...(s.catalog?.newModels ?? []).map((m) => modelCandidate(m, textOf(m.description))),
+    // The page's rows: a variant it links in its base's row is not a shown item of its own.
+    ...newModelRows(s.catalog?.newModels ?? [], s.modelsState, s.dateStr).map((m) =>
+      modelCandidate(m, textOf(m.description)),
+    ),
     ...(s.catalog?.stealth ?? []).map((m) => modelCandidate(m, "")),
     ...s.trending.map((r): Candidate => ({
       page: "ai-agents",

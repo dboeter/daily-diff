@@ -103,6 +103,15 @@ describe("agentMatcher", () => {
 // ---------------------------------------------------------------------------
 
 describe("matchProjectNews", () => {
+  // 2026-11-26: "Multiagent coding is the future" names Claude Code and Codex in its opening only.
+  it("does not match a story by its article opening, which names tools in passing", () => {
+    const essay = {
+      ...story("Multiagent coding is the future"),
+      opening: "A month with Claude Code changed my mind.",
+    };
+    expect(matchProjectNews([claudeCode], { stories: [essay] }).get("claude-code")).toEqual([]);
+  });
+
   it("assigns HN stories to the agents they mention", () => {
     const news = matchProjectNews([claudeCode, openclaw], {
       stories: hn("Claude Code hooks deep dive", "OpenClaw vs Claude Code", "Unrelated GPU news"),
@@ -112,6 +121,43 @@ describe("matchProjectNews", () => {
       "OpenClaw vs Claude Code",
     ]);
     expect(news.get("openclaw")!.map((n) => n.title)).toEqual(["OpenClaw vs Claude Code"]);
+  });
+
+  it("leaves out a story under NEWS_MIN_POINTS of its source", () => {
+    const at = (id: string, source: Story["source"], points: number): Story => ({
+      ...story(`Claude Code ${id}`, id),
+      id: `${source}:${id}`,
+      source,
+      points,
+    });
+    const stories = [
+      at("hn10", "hn", 10),
+      at("hn9", "hn", 9),
+      at("lob5", "lobsters", 5),
+      at("lob4", "lobsters", 4),
+      at("dev15", "devto", 15),
+      at("dev14", "devto", 14),
+    ];
+    const ids = matchProjectNews([claudeCode], { stories })
+      .get("claude-code")!
+      .map((n) => n.id);
+    expect(ids).toEqual(["hn:hn10", "lobsters:lob5", "devto:dev15"]);
+  });
+
+  it("leaves the link of a story under NEWS_MIN_POINTS to a post that shares it", () => {
+    const low: Story = { ...story("Claude Code memory", "low"), points: 3 };
+    const post: CommunityPost = {
+      id: "post:low",
+      source: "Some blog",
+      kind: "blog",
+      title: "Claude Code memory",
+      url: low.url,
+      published: "2026-10-04T00:00:00Z",
+      date: "2026-10-04",
+      description: "",
+    };
+    const [item] = matchProjectNews([claudeCode], { stories: [low], posts: [post] }).get("claude-code")!;
+    expect(item!.id).toBe("post:low");
   });
 
   it("links HN items to the discussion and carries their score and story id", () => {

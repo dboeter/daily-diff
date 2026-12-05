@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hn:50740554",
+    "source": "hn",
+    "title": "Joint statement on transition to post-quantum cryptography",
+    "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50740554",
+    "points": 460,
+    "comments": 427,
+    "topic": "policy",
+    "counts": "460 points, 427 comments"
+  },
+  {
+    "id": "hn:50752383",
+    "source": "hn",
+    "title": "Redmond WA Police secretly implemented AI mass surveillance",
+    "url": "https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50752383",
+    "points": 214,
+    "comments": 201,
+    "topic": "policy",
+    "counts": "214 points, 201 comments"
+  },
+  {
+    "id": "hn:50736464",
+    "source": "hn",
+    "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+    "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50736464",
+    "points": 984,
+    "comments": 224,
+    "topic": "other",
+    "counts": "984 points, 224 comments"
+  },
+  {
+    "id": "hn:50732864",
+    "source": "hn",
+    "title": "The end of freelance web development",
+    "url": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50732864",
+    "points": 614,
+    "comments": 507,
+    "topic": "other",
+    "counts": "614 points, 507 comments"
+  },
+  {
+    "id": "hn:50742477",
+    "source": "hn",
+    "title": "A fictional, and simplified, account of an AI-enabled attack",
+    "url": "https://ai-killchain.airwars.org",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50742477",
+    "points": 533,
+    "comments": 411,
+    "topic": "other",
+    "counts": "533 points, 411 comments"
+  },
+  {
+    "id": "devto:5171506",
+    "source": "devto",
+    "title": "🛠️🐈 Catbot's Job Hunting Tool",
+    "url": "https://dev.to/annavi11arrea1/catbots-job-hunting-tool-1bp1",
+    "discussionUrl": "https://dev.to/annavi11arrea1/catbots-job-hunting-tool-1bp1",
+    "points": 25,
+    "comments": 6,
+    "topic": "other",
+    "counts": "25 reactions, 6 comments"
+  }
+]

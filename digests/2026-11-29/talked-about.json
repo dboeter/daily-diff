@@ -1,0 +1,57 @@
+[
+  {
+    "id": "hn:50681538",
+    "source": "hn",
+    "title": "🔓 Character.ai Bankruptcy Auctions 21M Users' Private Conversations",
+    "url": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50681538",
+    "points": 65,
+    "comments": 15,
+    "topic": "policy",
+    "counts": "65 points, 15 comments"
+  },
+  {
+    "id": "hn:50673521",
+    "source": "hn",
+    "title": "Woman evicted after landlord's AI assistant told her she could delay rent",
+    "url": "https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50673521",
+    "points": 222,
+    "comments": 181,
+    "topic": "other",
+    "counts": "222 points, 181 comments"
+  },
+  {
+    "id": "hn:50644980",
+    "source": "hn",
+    "title": "The polynomial Hirsch conjecture is false [pdf]",
+    "url": "https://github.com/openai/math/blob/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50644980",
+    "points": 180,
+    "comments": 49,
+    "topic": "other",
+    "counts": "180 points, 49 comments"
+  },
+  {
+    "id": "hn:50678273",
+    "source": "hn",
+    "title": "Physics Breakthrough Simulator",
+    "url": "https://pages.ethanmdavidson.com/ai-physics-breakthrough",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50678273",
+    "points": 175,
+    "comments": 66,
+    "topic": "other",
+    "counts": "175 points, 66 comments"
+  },
+  {
+    "id": "devto:5131295",
+    "source": "devto",
+    "title": "How I built my own OS",
+    "url": "https://dev.to/cloudwerx/how-i-built-my-own-os-942",
+    "discussionUrl": "https://dev.to/cloudwerx/how-i-built-my-own-os-942",
+    "points": 38,
+    "comments": 20,
+    "topic": "other",
+    "counts": "38 reactions, 20 comments"
+  }
+]
