@@ -62,7 +62,8 @@ export const WEEKLY_REPORT_IDS: ReportId[] = ["ai-weekly", "ai-trends"];
 /** Each live report in one line, for `llms.txt` (`pnpm manifest`); README's page table says the same. */
 export const REPORT_ABOUT: Record<ReportId, string> = {
   "ai-agents": "Releases, hot issues and news of the coding agents and agent tooling it tracks",
-  "ai-models": "New posts from Anthropic and OpenAI, newly listed models and stealth models",
+  "ai-models":
+    "New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models",
   "ai-policy":
     "New AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates",
   "ai-data": "Vendor changes that need action, release notes and the open-source data stack",

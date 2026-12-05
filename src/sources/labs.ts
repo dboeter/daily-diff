@@ -363,9 +363,14 @@ async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Prom
 
   console.log(`  [labs/${site}] Discovering URLs...`);
   // An index page gives no dates: a post found there is dated the day it was first seen, so it
-  // sorts with the day's dated posts instead of after them (and is not the first cut).
+  // sorts with the day's dated posts instead of after them (and is not the first cut). That date is
+  // kept from the state, so the state does not change for every known post on every run.
+  const firstSeen = (loc: string) => {
+    const saved = siteState.seenUrls[loc];
+    return saved && saved !== "seen" ? saved : dateStr;
+  };
   const allDiscovered = (await discoverUrls(site)).map((u) =>
-    cfg.indexUrl && !u.lastmod ? { ...u, lastmod: dateStr } : u,
+    cfg.indexUrl && !u.lastmod ? { ...u, lastmod: firstSeen(u.loc) } : u,
   );
   console.log(`  [labs/${site}] Discovered ${allDiscovered.length} URLs`);
 

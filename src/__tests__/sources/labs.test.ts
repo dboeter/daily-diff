@@ -409,6 +409,24 @@ describe("fetchSiteContent: Google DeepMind and Meta AI", () => {
     ]);
   });
 
+  it("keeps a Meta AI post's first-seen date in the state on later runs", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
+      String(input) === "https://ai.meta.com/blog/"
+        ? new Response(
+            `<a href="https://ai.meta.com/blog/older-post/">a</a><a href="https://ai.meta.com/blog/new-post/">b</a>`,
+          )
+        : new Response("", { status: 403 }),
+    );
+    const state = emptyState();
+    state.meta.seenUrls = { "https://ai.meta.com/blog/older-post/": "2026-11-10" };
+    await fetchSiteContent("meta", state, "2026-11-15");
+    expect(state.meta.seenUrls).toEqual({
+      "https://ai.meta.com/blog/older-post/": "2026-11-10",
+      "https://ai.meta.com/blog/new-post/": "2026-11-15",
+    });
+  });
+
   it("fails Meta AI's fetch when its index page links no post (changed markup, not a quiet day)", async () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     vi.spyOn(console, "error").mockImplementation(() => {});
