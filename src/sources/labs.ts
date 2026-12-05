@@ -1,8 +1,9 @@
 /**
- * The lab posts of the models page: new posts on the Anthropic and OpenAI sitemaps.
+ * The lab posts of the models page: new posts from Anthropic, OpenAI, Google DeepMind and Meta AI.
  *
  * Strategy:
- *   - Discover article URLs via sitemaps
+ *   - Discover article URLs via sitemaps, or (Meta AI, whose sitemap answers 403) the post
+ *     links on its blog index page
  *   - Compare with stored state to find new URLs (an edited post is not an announcement)
  *   - Fetch content only for new URLs; on first run, cap at MAX_CONTENT_FETCH_FIRST_RUN per site
  *   - After every run, mark ALL discovered URLs as seen so future runs stay incremental
@@ -25,8 +26,13 @@ export interface LabPost {
   title: string;
   lastmod: string;
   content: string;
-  site: "anthropic" | "openai";
+  site: LabSite;
 }
+
+export type LabSite = "anthropic" | "openai" | "deepmind" | "meta";
+
+/** Every lab, in the order its posts are fetched and listed. */
+export const LAB_SITES: LabSite[] = ["anthropic", "openai", "deepmind", "meta"];
 
 interface SiteState {
   lastChecked: string;
@@ -40,16 +46,13 @@ interface SiteState {
   newOn?: { date: string; urls: string[]; firstRun?: true };
 }
 
-export interface LabsState {
-  anthropic: SiteState;
-  openai: SiteState;
-}
+export type LabsState = Record<LabSite, SiteState>;
 
 export interface LabsFetchResult {
-  site: "anthropic" | "openai";
+  site: LabSite;
   isFirstRun: boolean;
   newItems: LabPost[];
-  /** Total URLs discovered in sitemap (for context in the report) */
+  /** Total post URLs discovered on the site's sitemaps or index page (for the first-crawl count line) */
   totalDiscovered: number;
   /** False when the fetch threw (a sub-sitemap that fails is skipped on its own). */
   fetchSuccess: boolean;
@@ -59,43 +62,70 @@ export interface LabsFetchResult {
 // Site config
 // ---------------------------------------------------------------------------
 
+/** Where a site's post URLs come from. */
+type Discovery =
+  /** One sitemap; only the URLs under these path prefixes are posts. */
+  | { kind: "sitemap"; url: string; prefixes: string[] }
+  /** Named sub-sitemaps of a sitemap index; `{name}` in the template is each name. */
+  | { kind: "subSitemaps"; names: string[]; template: string }
+  /** The post links of an HTML index page (no lastmod); group 1 of the pattern is the post URL. */
+  | { kind: "indexPage"; url: string; postLinkPattern: RegExp };
+
 interface SiteConfig {
-  /** For single sitemaps: URL to fetch */
-  sitemapUrl: string;
-  /** For single sitemaps: only keep URLs starting with these path prefixes */
-  prefixes?: string[];
-  /** For sitemap indexes: named sub-sitemaps to fetch */
-  subSitemapNames?: string[];
-  /** URL template for sub-sitemaps; {name} is replaced with each sub-sitemap name */
-  subSitemapTemplate?: string;
+  discovery: Discovery;
   /** Skip fetching article pages; derive title from URL slug instead. Use when the
    *  site blocks bot requests (e.g. Cloudflare WAF on datacenter IPs). */
   metadataOnly?: boolean;
+  /** The site name its page titles end with, removed from the Post cell. */
+  titleSuffix?: RegExp;
+  /** A failed page fetch keeps the post with its URL-slug title and no text, instead of dropping it. */
+  slugOnFetchFailure?: boolean;
 }
 
-const SITE_CONFIGS: Record<"anthropic" | "openai", SiteConfig> = {
+const SITE_CONFIGS: Record<LabSite, SiteConfig> = {
   anthropic: {
-    sitemapUrl: "https://www.anthropic.com/sitemap.xml",
-    prefixes: ["/news/", "/research/", "/engineering/", "/learn/"],
+    discovery: {
+      kind: "sitemap",
+      url: "https://www.anthropic.com/sitemap.xml",
+      prefixes: ["/news/", "/research/", "/engineering/", "/learn/"],
+    },
   },
   openai: {
-    sitemapUrl: "https://openai.com/sitemap.xml",
-    // Fetch only content-focused sub-sitemaps; skip app-category and i18n sitemaps
-    subSitemapNames: [
-      "research",
-      "publication",
-      "release",
-      "company",
-      "engineering",
-      "milestone",
-      "learn-guides",
-      "safety",
-      "product",
-    ],
-    subSitemapTemplate: "https://openai.com/sitemap.xml/{name}/",
+    discovery: {
+      kind: "subSitemaps",
+      // Fetch only content-focused sub-sitemaps; skip app-category and i18n sitemaps
+      names: [
+        "research",
+        "publication",
+        "release",
+        "company",
+        "engineering",
+        "milestone",
+        "learn-guides",
+        "safety",
+        "product",
+      ],
+      template: "https://openai.com/sitemap.xml/{name}/",
+    },
     // Article pages return 403 from datacenter IPs (Cloudflare WAF);
     // sitemaps are accessible, so use metadata-only mode.
     metadataOnly: true,
+  },
+  deepmind: {
+    discovery: { kind: "sitemap", url: "https://deepmind.google/sitemap.xml", prefixes: ["/blog/"] },
+    titleSuffix: /\s+[—|-]\s+Google DeepMind$/,
+  },
+  meta: {
+    // The sitemap answers 403 and the blog has no RSS feed (2026-11-15); the index page answers 200.
+    // The index also links "/blog/" and "/blog/?page=2", which the one-segment slug leaves out.
+    discovery: {
+      kind: "indexPage",
+      url: "https://ai.meta.com/blog/",
+      postLinkPattern: /href="((?:https:\/\/ai\.meta\.com)?\/blog\/[^"/?#]+\/?)"/gi,
+    },
+    // Unverified on CI: Meta may answer 403 to GitHub's runners as OpenAI does, so a post whose
+    // page fails keeps its slug title, and without page text it makes no Highlight.
+    slugOnFetchFailure: true,
   },
 };
 
@@ -159,6 +189,22 @@ export function dedupeSitemapUrls(
   return [...byLoc.values()];
 }
 
+/** The post URLs an index page links, absolute, once each, in page order. `pattern` needs the g flag. */
+function parseIndexLinks(html: string, pattern: RegExp, baseUrl: string): string[] {
+  const urls = new Set<string>();
+  for (const m of html.matchAll(pattern)) {
+    if (!m[1]) continue;
+    // One form per post (the state is keyed by the exact URL): a link without its trailing slash,
+    // or in another case, would otherwise read as a new post. Meta AI serves a slug in any case
+    // (checked 2026-12-05), so the lowercased path is the same page.
+    const url = new URL(m[1], baseUrl);
+    url.pathname = url.pathname.toLowerCase();
+    if (!url.pathname.endsWith("/")) url.pathname += "/";
+    urls.add(url.href);
+  }
+  return [...urls];
+}
+
 export function isSitemapIndex(xml: string): boolean {
   return /<sitemapindex[\s>]/.test(xml);
 }
@@ -215,15 +261,22 @@ export function titleFromUrl(url: string): string {
 // URL discovery
 // ---------------------------------------------------------------------------
 
-async function discoverUrls(site: "anthropic" | "openai"): Promise<Array<{ loc: string; lastmod?: string }>> {
-  const cfg = SITE_CONFIGS[site];
+async function discoverUrls(site: LabSite): Promise<Array<{ loc: string; lastmod?: string }>> {
+  const discovery = SITE_CONFIGS[site].discovery;
   const results: Array<{ loc: string; lastmod?: string }> = [];
 
-  if (cfg.subSitemapNames && cfg.subSitemapTemplate) {
+  if (discovery.kind === "indexPage") {
+    const html = await httpGet(discovery.url);
+    const links = parseIndexLinks(html, discovery.postLinkPattern, discovery.url);
+    // An index always links posts: none means its markup changed, which must read as a failure,
+    // not as a quiet day (and an empty first crawl would never end).
+    if (links.length === 0) throw new Error(`no post links on ${discovery.url}`);
+    results.push(...links.map((loc) => ({ loc })));
+  } else if (discovery.kind === "subSitemaps") {
     // Sitemap index: fetch each named sub-sitemap; a failing one loses only its URLs
     let failed = 0;
-    for (const name of cfg.subSitemapNames) {
-      const subUrl = cfg.subSitemapTemplate.replace("{name}", name);
+    for (const name of discovery.names) {
+      const subUrl = discovery.template.replace("{name}", name);
       try {
         const xml = await httpGet(subUrl);
         results.push(...parseSitemapUrls(xml));
@@ -234,19 +287,20 @@ async function discoverUrls(site: "anthropic" | "openai"): Promise<Array<{ loc: 
       }
     }
     // All of them failing is the site failing, not a day without new posts.
-    if (failed === cfg.subSitemapNames.length) throw new Error("every sub-sitemap failed");
+    if (failed === discovery.names.length) throw new Error("every sub-sitemap failed");
   } else {
-    // Single sitemap
-    const xml = await httpGet(cfg.sitemapUrl);
+    const xml = await httpGet(discovery.url);
     const all = isSitemapIndex(xml)
       ? [] // unexpected; skip rather than recurse
       : parseSitemapUrls(xml);
 
-    const prefixes = cfg.prefixes ?? [];
+    const { prefixes } = discovery;
     results.push(
       ...all.filter(({ loc }) => {
         try {
-          return prefixes.some((p) => new URL(loc).pathname.startsWith(p));
+          // The prefix itself is the section's index page (DeepMind lists "/blog/"), not a post.
+          const { pathname } = new URL(loc);
+          return prefixes.some((p) => pathname.startsWith(p) && pathname !== p);
         } catch {
           return false;
         }
@@ -263,19 +317,64 @@ async function discoverUrls(site: "anthropic" | "openai"): Promise<Array<{ loc: 
 
 const STATE_FILE = path.join("digests", "labs-state.json");
 
+const emptySiteState = (): SiteState => ({ lastChecked: "", seenUrls: {} });
+
+/** The state of a first run: every lab with no seen URL. */
 export function emptyState(): LabsState {
   return {
-    anthropic: { lastChecked: "", seenUrls: {} },
-    openai: { lastChecked: "", seenUrls: {} },
+    anthropic: emptySiteState(),
+    openai: emptySiteState(),
+    deepmind: emptySiteState(),
+    meta: emptySiteState(),
   };
 }
 
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+/** One lab's saved state, or null when it has no `seenUrls` map. A malformed `newOn` is dropped. */
+function parseSiteState(raw: unknown): SiteState | null {
+  if (!isRecord(raw) || !isRecord(raw.seenUrls)) return null;
+  const seenUrls: Record<string, string> = {};
+  for (const [url, mod] of Object.entries(raw.seenUrls)) if (typeof mod === "string") seenUrls[url] = mod;
+  const state: SiteState = {
+    lastChecked: typeof raw.lastChecked === "string" ? raw.lastChecked : "",
+    seenUrls,
+  };
+  const n = raw.newOn;
+  if (isRecord(n) && typeof n.date === "string" && Array.isArray(n.urls)) {
+    const urls = n.urls.filter((u): u is string => typeof u === "string");
+    state.newOn = n.firstRun === true ? { date: n.date, urls, firstRun: true } : { date: n.date, urls };
+  } else if (n !== undefined) {
+    console.warn(`  [labs] malformed newOn in ${STATE_FILE}: dropped`);
+  }
+  return state;
+}
+
+/**
+ * The saved labs state. A missing or malformed file reads as a first run; a malformed lab, or one
+ * missing from the file (added after it was written), reads as empty: its first crawl.
+ */
 export function loadLabsState(): LabsState {
+  let saved: unknown;
   try {
-    return JSON.parse(fs.readFileSync(STATE_FILE, "utf-8")) as LabsState;
-  } catch {
+    saved = JSON.parse(fs.readFileSync(STATE_FILE, "utf-8"));
+  } catch (err) {
+    console.warn(`  [labs] ${STATE_FILE} unreadable, every lab starts a first crawl: ${err}`);
     return emptyState();
   }
+  if (!isRecord(saved)) {
+    console.warn(`  [labs] ${STATE_FILE} is not an object, every lab starts a first crawl`);
+    return emptyState();
+  }
+  const state = emptyState();
+  for (const site of LAB_SITES) {
+    if (saved[site] === undefined) continue;
+    const parsed = parseSiteState(saved[site]);
+    if (parsed) state[site] = parsed;
+    else console.warn(`  [labs/${site}] malformed state in ${STATE_FILE}: starts a first crawl`);
+  }
+  return state;
 }
 
 export function saveLabsState(state: LabsState): void {
@@ -292,7 +391,7 @@ export function saveLabsState(state: LabsState): void {
  * same CST day. Never throws: a failed fetch is an empty result with `fetchSuccess: false`.
  */
 export async function fetchSiteContent(
-  site: "anthropic" | "openai",
+  site: LabSite,
   state: LabsState,
   dateStr: string,
 ): Promise<LabsFetchResult> {
@@ -305,21 +404,26 @@ export async function fetchSiteContent(
   }
 }
 
-async function fetchSite(
-  site: "anthropic" | "openai",
-  state: LabsState,
-  dateStr: string,
-): Promise<LabsFetchResult> {
+async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Promise<LabsFetchResult> {
   const cfg = SITE_CONFIGS[site];
   const siteState = state[site];
   const today = siteState.newOn?.date === dateStr ? siteState.newOn : undefined;
   // A first crawl stays one on a same-day re-run, so a post published between the two runs is
-  // counted with it, not listed (once per site: both labs are past their first crawl).
+  // counted with it, not listed (once per site).
   const isFirstRun = today ? today.firstRun === true : Object.keys(siteState.seenUrls).length === 0;
   const newToday = new Set(today?.urls);
 
-  console.log(`  [labs/${site}] Discovering URLs from sitemap...`);
-  const allDiscovered = await discoverUrls(site);
+  console.log(`  [labs/${site}] Discovering URLs...`);
+  // An index page gives no dates: a post found there is dated the day it was first seen, so it
+  // sorts with the day's dated posts instead of after them (and is not the first cut). That date is
+  // kept from the state, so the state does not change for every known post on every run.
+  const firstSeen = (loc: string) => {
+    const saved = siteState.seenUrls[loc];
+    return saved && saved !== "seen" ? saved : dateStr;
+  };
+  const allDiscovered = (await discoverUrls(site)).map((u) =>
+    cfg.discovery.kind === "indexPage" && !u.lastmod ? { ...u, lastmod: firstSeen(u.loc) } : u,
+  );
   console.log(`  [labs/${site}] Discovered ${allDiscovered.length} URLs`);
 
   // Newest first
@@ -370,15 +474,22 @@ async function fetchSite(
     for (const { loc, lastmod } of toFetch) {
       try {
         const html = await httpGet(loc);
+        const title = cfg.titleSuffix
+          ? extractTitle(html).replace(cfg.titleSuffix, "").trim()
+          : extractTitle(html);
         items.push({
           url: loc,
-          title: extractTitle(html),
+          // A page with no title (a bot check or a script-only shell answers 200 too) gets the slug's.
+          title: title || titleFromUrl(loc),
           lastmod: lastmod ?? "",
           content: extractText(html),
           site,
         });
       } catch (err) {
         console.error(`  [labs/${site}] Failed to fetch ${loc}: ${err}`);
+        if (cfg.slugOnFetchFailure) {
+          items.push({ url: loc, title: titleFromUrl(loc), lastmod: lastmod ?? "", content: "", site });
+        }
       }
       await sleep(FETCH_DELAY_MS);
     }

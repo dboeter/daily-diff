@@ -921,7 +921,7 @@ describe("buildModelsPage", () => {
     const content = (await build([site([])], catalog(), spotted))!.content;
     expect(headings(content)).toEqual(["Highlights", "Spotted"]);
     expect(content).toContain(
-      "Nothing new from Anthropic and OpenAI, OpenRouter's new listings or OpenRouter's stealth models today.",
+      "Nothing new from the labs (Anthropic, OpenAI, Google DeepMind and Meta AI), OpenRouter's new listings or OpenRouter's stealth models today.",
     );
   });
 
@@ -932,7 +932,9 @@ describe("buildModelsPage", () => {
     const spotted = { rows: [spottedRow(1, "models")], summaries: new Map<number, string>() };
     const report = await build([site([])], null, spotted);
     // The lab section has nothing to show: one line names it. An unavailable catalog is news.
-    expect(report?.content).toContain("Nothing new from Anthropic and OpenAI today.");
+    expect(report?.content).toContain(
+      "Nothing new from the labs (Anthropic, OpenAI, Google DeepMind and Meta AI) today.",
+    );
     expect(report?.content).not.toContain("## Lab announcements");
     expect(report?.content).toContain("⚠️ OpenRouter model catalog unavailable.");
   });

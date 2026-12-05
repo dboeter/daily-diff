@@ -261,7 +261,7 @@ ${summaryOutputRule(papers.length)}
 /**
  * The models page's one summaries call: its lab posts (numbered first) and its
  * newly listed models (numbered after them). parseRowSummaries reads the reply.
- * An OpenAI post has no page content: its title comes from the URL slug.
+ * An OpenAI post (and a Meta AI post whose page failed) has no page content: its title comes from the URL slug.
  */
 export function buildModelsSummariesPrompt(
   posts: Numbered<LabPost>[],
@@ -285,7 +285,7 @@ export function buildModelsSummariesPrompt(
   const count = posts.length + models.length;
   return `You summarize AI lab announcements and newly listed models for AI practitioners.
 
-Below are ${count} numbered items, new as of ${dateStr}: posts from Anthropic and OpenAI${models.length ? ", then models newly listed in OpenRouter's catalog" : ""}.
+Below are ${count} numbered items, new as of ${dateStr}: posts from Anthropic, OpenAI, Google DeepMind and Meta AI${models.length ? ", then models newly listed in OpenRouter's catalog" : ""}.
 
 ${list}
 

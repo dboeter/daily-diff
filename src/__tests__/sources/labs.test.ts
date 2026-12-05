@@ -1,5 +1,8 @@
+import fs from "node:fs";
+import path from "node:path";
 import { afterEach, describe, it, expect, vi } from "vitest";
 import {
+  loadLabsState,
   fetchSiteContent,
   parseSitemapUrls,
   dedupeSitemapUrls,
@@ -88,6 +91,12 @@ describe("isSitemapIndex", () => {
 // ---------------------------------------------------------------------------
 
 describe("extractTitle", () => {
+  it("extracts a <title> that has attributes (Meta AI's post pages)", () => {
+    expect(extractTitle(`<title id="pageTitle">Introducing Muse Spark 1.1</title>`)).toBe(
+      "Introducing Muse Spark 1.1",
+    );
+  });
+
   it("extracts og:title (property first)", () => {
     const html = `<meta property="og:title" content="My Title">`;
     expect(extractTitle(html)).toBe("My Title");
@@ -187,6 +196,8 @@ describe("emptyState", () => {
     expect(state).toEqual({
       anthropic: { lastChecked: "", seenUrls: {} },
       openai: { lastChecked: "", seenUrls: {} },
+      deepmind: { lastChecked: "", seenUrls: {} },
+      meta: { lastChecked: "", seenUrls: {} },
     });
   });
 
@@ -286,5 +297,195 @@ describe("fetchSiteContent", () => {
       newItems: [],
     });
     expect(state).toEqual(before);
+  });
+});
+
+describe("Meta AI's blog index", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("lists a post linked with and without its trailing slash, or in another case, once", async () => {
+    const html =
+      `<a href="/blog/muse-spark/">a</a><a href="https://ai.meta.com/blog/muse-spark">b</a>` +
+      `<a href="/blog/Muse-Spark/">c</a><a href="/blog/llama_4.1-notes/">d</a>`;
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
+      String(input) === "https://ai.meta.com/blog/"
+        ? new Response(html)
+        : new Response("<title>A post</title>"),
+    );
+    const state = emptyState();
+    state.meta.seenUrls = { "https://ai.meta.com/blog/older-post/": "seen" };
+    const result = await fetchSiteContent("meta", state, "2026-11-15");
+    expect(result.newItems.map((i) => i.url)).toEqual([
+      "https://ai.meta.com/blog/muse-spark/",
+      "https://ai.meta.com/blog/llama_4.1-notes/",
+    ]);
+  });
+
+  it("lists its post links, absolute and once each, without the index's own pages", async () => {
+    const html = fs.readFileSync(
+      path.join(import.meta.dirname, "../fixtures/meta-ai-blog-index.html"),
+      "utf-8",
+    );
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
+      String(input) === "https://ai.meta.com/blog/"
+        ? new Response(html)
+        : new Response("<title>A post</title>"),
+    );
+    const state = emptyState();
+    state.meta.seenUrls = { "https://ai.meta.com/blog/older-post/": "seen" };
+    const result = await fetchSiteContent("meta", state, "2026-11-15");
+    expect(result.newItems.map((i) => i.url)).toEqual([
+      "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/",
+      "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/",
+      "https://ai.meta.com/blog/tribe-v2-brain-predictive-foundation-model/",
+    ]);
+  });
+});
+
+describe("a post page without a title", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("takes its title from the URL slug, not an empty Post cell", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
+      String(input).endsWith("/sitemap.xml")
+        ? new Response("<urlset><url><loc>https://deepmind.google/blog/gemini-robotics/</loc></url></urlset>")
+        : new Response("<html><body><div id='root'></div></body></html>"),
+    );
+    const state = emptyState();
+    state.deepmind.seenUrls = { "https://deepmind.google/blog/older/": "seen" };
+    const result = await fetchSiteContent("deepmind", state, "2026-11-15");
+    expect(result.newItems.map((i) => i.title)).toEqual(["Gemini Robotics"]);
+  });
+});
+
+describe("loadLabsState", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it.each([
+    ["null", null],
+    ["an array", []],
+    ["a lab that is null", { meta: null }],
+    ["a lab without seenUrls", { meta: { lastChecked: "x", seenUrls: null } }],
+  ])("reads %s as empty for that lab, and logs it", (_, saved) => {
+    vi.spyOn(fs, "readFileSync").mockReturnValue(JSON.stringify(saved));
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(loadLabsState()).toEqual(emptyState());
+    expect(warn).toHaveBeenCalled();
+  });
+
+  it("drops a malformed newOn and keeps the lab's seen URLs", () => {
+    const seenUrls = { "https://ai.meta.com/blog/a/": "seen" };
+    const saved = { meta: { lastChecked: "x", seenUrls, newOn: { date: "2026-11-15", urls: "bad" } } };
+    vi.spyOn(fs, "readFileSync").mockReturnValue(JSON.stringify(saved));
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(loadLabsState().meta).toEqual({ lastChecked: "x", seenUrls });
+  });
+
+  it("reads a missing file as empty, and logs it", () => {
+    vi.spyOn(fs, "readFileSync").mockImplementation(() => {
+      throw new Error("ENOENT");
+    });
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(loadLabsState()).toEqual(emptyState());
+    expect(warn).toHaveBeenCalled();
+  });
+
+  it("reads a lab missing from an older labs-state.json as empty, so its next fetch is a first crawl", async () => {
+    const saved = {
+      anthropic: { lastChecked: "x", seenUrls: { "https://www.anthropic.com/news/a": "seen" } },
+    };
+    vi.spyOn(fs, "readFileSync").mockReturnValue(JSON.stringify(saved));
+    const state = loadLabsState();
+    expect(state.anthropic).toEqual(saved.anthropic);
+    expect(state.deepmind).toEqual({ lastChecked: "", seenUrls: {} });
+    expect(state.meta).toEqual({ lastChecked: "", seenUrls: {} });
+
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response("<urlset><url><loc>https://deepmind.google/blog/a/</loc></url></urlset>"),
+    );
+    expect((await fetchSiteContent("deepmind", state, "2026-11-15")).isFirstRun).toBe(true);
+  });
+});
+
+describe("fetchSiteContent: Google DeepMind and Meta AI", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("keeps only DeepMind's /blog/ URLs from its sitemap", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const locs = [
+      "/blog/",
+      "/blog/gemini-4/",
+      "/research/publications/x/",
+      "/models/gemini/",
+      "/blog/alphafold-5/",
+    ];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
+      String(input) === "https://deepmind.google/sitemap.xml"
+        ? new Response(
+            `<urlset>${locs.map((p) => `<url><loc>https://deepmind.google${p}</loc><lastmod>2026-11-14</lastmod></url>`).join("")}</urlset>`,
+          )
+        : new Response("<title>A post — Google DeepMind</title><p>Its text.</p>"),
+    );
+    const state = emptyState();
+    state.deepmind.seenUrls = { "https://deepmind.google/blog/old/": "2026-11-01" };
+    const result = await fetchSiteContent("deepmind", state, "2026-11-15");
+    expect(result.newItems.map((i) => i.url).sort()).toEqual([
+      "https://deepmind.google/blog/alphafold-5/",
+      "https://deepmind.google/blog/gemini-4/",
+    ]);
+    expect(result.newItems[0]?.title).toBe("A post");
+  });
+
+  it("keeps a Meta AI post whose page answers 403, with its slug title and no text", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
+      String(input) === "https://ai.meta.com/blog/"
+        ? new Response(`<a href="https://ai.meta.com/blog/introducing-muse-spark-msl/">Muse</a>`)
+        : new Response("", { status: 403 }),
+    );
+    const state = emptyState();
+    state.meta.seenUrls = { "https://ai.meta.com/blog/older-post/": "seen" };
+    const result = await fetchSiteContent("meta", state, "2026-11-15");
+    expect(result.newItems).toEqual([
+      {
+        url: "https://ai.meta.com/blog/introducing-muse-spark-msl/",
+        title: "Introducing Muse Spark Msl",
+        lastmod: "2026-11-15",
+        content: "",
+        site: "meta",
+      },
+    ]);
+  });
+
+  it("keeps a Meta AI post's first-seen date in the state on later runs", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
+      String(input) === "https://ai.meta.com/blog/"
+        ? new Response(
+            `<a href="https://ai.meta.com/blog/older-post/">a</a><a href="https://ai.meta.com/blog/new-post/">b</a>`,
+          )
+        : new Response("", { status: 403 }),
+    );
+    const state = emptyState();
+    state.meta.seenUrls = { "https://ai.meta.com/blog/older-post/": "2026-11-10" };
+    await fetchSiteContent("meta", state, "2026-11-15");
+    expect(state.meta.seenUrls).toEqual({
+      "https://ai.meta.com/blog/older-post/": "2026-11-10",
+      "https://ai.meta.com/blog/new-post/": "2026-11-15",
+    });
+  });
+
+  it("fails Meta AI's fetch when its index page links no post (changed markup, not a quiet day)", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response("<div>Blog</div>"));
+    const state = emptyState();
+    state.meta.seenUrls = { "https://ai.meta.com/blog/older-post/": "seen" };
+    expect((await fetchSiteContent("meta", state, "2026-11-15")).fetchSuccess).toBe(false);
   });
 });

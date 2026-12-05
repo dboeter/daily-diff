@@ -62,7 +62,8 @@ export const WEEKLY_REPORT_IDS: ReportId[] = ["ai-weekly", "ai-trends"];
 /** Each live report in one line, for `llms.txt` (`pnpm manifest`); README's page table says the same. */
 export const REPORT_ABOUT: Record<ReportId, string> = {
   "ai-agents": "Releases, hot issues and news of the coding agents and agent tooling it tracks",
-  "ai-models": "New posts from Anthropic and OpenAI, newly listed models and stealth models",
+  "ai-models":
+    "New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models",
   "ai-policy":
     "New AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates",
   "ai-data": "Vendor changes that need action, release notes and the open-source data stack",
@@ -317,19 +318,19 @@ export const DATA_REPORT = {
   noNewItems: "No vendor items, releases, hot issues or news in the tracked data projects, skipping report.",
 } as const;
 
-// Daily: Anthropic and OpenAI posts, models newly listed on OpenRouter, stealth models, Spotted.
+// Daily: Anthropic, OpenAI, Google DeepMind and Meta AI posts, models newly listed on OpenRouter, stealth models, Spotted.
 export const MODELS_PAGE = {
   labHeading: "Lab announcements",
   labTableHeader: "| Date | Post | Lab | Summary |\n| :--- | :--- | :--- | :--- |",
   /** The Lab column. */
-  labs: { anthropic: "Anthropic", openai: "OpenAI" },
+  labs: { anthropic: "Anthropic", openai: "OpenAI", deepmind: "Google DeepMind", meta: "Meta AI" },
   /** Below the table when more new posts came in than it shows. */
   morePosts: (n: number) => `${n} more posts not shown.`,
-  /** A lab's line on its first crawl, when every URL in its sitemaps is new. */
+  /** A lab's line on its first crawl, when every post URL it lists is new. */
   firstCrawl: (lab: string, n: number) =>
     `First crawl of ${lab}: ${n} posts recorded; new posts are listed from the next run.`,
   noPosts: "No new posts today.",
-  siteFailed: (lab: string) => `⚠️ ${lab}: sitemap fetch failed.`,
+  siteFailed: (lab: string) => `⚠️ ${lab}: post list fetch failed.`,
   modelsHeading: "New on OpenRouter",
   modelsTableHeader: "| Listed | Model | Context | Summary |\n| :--- | :--- | :--- | :--- |",
   /** Before a new model's variants in its Model cell: "also: Pro, batch". */
@@ -339,7 +340,7 @@ export const MODELS_PAGE = {
   /** One line in place of the tracked sections with nothing to show, named by `emptyNames`. */
   emptyNames: {
     // "and": nothingNew joins the names with "or", and a second "or" made the list unreadable (2026-11-01).
-    labs: "Anthropic and OpenAI",
+    labs: "the labs (Anthropic, OpenAI, Google DeepMind and Meta AI)",
     models: "OpenRouter's new listings",
     stealth: "OpenRouter's stealth models",
   },

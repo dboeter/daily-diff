@@ -14,6 +14,7 @@ import type { ReportedState } from "../core/report-state.ts";
 import type { TrendingRepo } from "../trending/compose.ts";
 import type { Story } from "../spotted/pool.ts";
 import { SPOTTED } from "../core/strings.ts";
+import { labPosts } from "./pages.ts";
 
 export interface Candidate {
   page: "ai-agents" | "ai-models" | "ai-data" | "ai-policy" | "spotted";
@@ -152,17 +153,16 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
       // (a project's News bullet was not), and the Weekly Diff source reads it.
       text: textOf(story.description ?? story.opening),
     })),
-    ...s.labs.flatMap((r) =>
-      r.newItems.map((post): Candidate => ({
-        page: "ai-models",
-        kind: "lab-post",
-        source: post.site,
-        title: post.title,
-        url: post.url,
-        published: post.lastmod,
-        text: textOf(post.content),
-      })),
-    ),
+    // A first crawl's posts are the lab's back catalogue, which the page only counts.
+    ...labPosts(s.labs).map((post): Candidate => ({
+      page: "ai-models",
+      kind: "lab-post",
+      source: post.site,
+      title: post.title,
+      url: post.url,
+      published: post.lastmod,
+      text: textOf(post.content),
+    })),
     // The page's rows: a variant it links in its base's row is not a shown item of its own.
     ...newModelRows(s.catalog?.newModels ?? [], s.modelsState, s.dateStr).map((m) =>
       modelCandidate(m, textOf(m.description)),

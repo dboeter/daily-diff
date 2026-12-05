@@ -52,7 +52,7 @@ The line under a report's title linking the day's Overview and its other reports
 _Avoid_: Nav, menu
 
 **Tracked**:
-The part of a daily page built from the lists in `config.yml` (projects, vendor feeds, legislative files, policy feeds) and the Anthropic and OpenAI sitemaps, with a quiet line on a day without news. Nothing moves from Spotted to Tracked without a config edit.
+The part of a daily page built from the lists in `config.yml` (projects, vendor feeds, legislative files, policy feeds) and the lab posts (Anthropic, OpenAI, Google DeepMind and Meta AI), with a quiet line on a day without news. Nothing moves from Spotted to Tracked without a config edit.
 
 **Spotted**:
 The part of a daily page holding the best community stories (Hacker News, Lobste.rs, Dev.to) that are no Tracked Project's News Item, routed to the page by topic and shown once.
