@@ -1,16 +1,16 @@
 /**
  * The run's clock: one instant for every data window (`since=` parameters, age cut-offs, "new in the
  * last N days"), so a replay rebuilds the same request URLs as the recorded run (`recording.ts`).
- * `main()` pins it at start, from `DIGEST_NOW` on a replay; unpinned (tests) it is `Date.now()`.
+ * `main()` pins it at start, to the recording's start time on a replay; unpinned (tests) it is `Date.now()`.
  * Elapsed time (timeouts, backoff, rate-limit spacing) keeps `Date.now()`.
  */
 
 let pinned: number | undefined;
 
-/** Pin the run clock; `iso` (from `DIGEST_NOW`) replays a recorded run's start. Returns the instant. */
+/** Pin the run clock; `iso` (the recording's `startedAt`) replays a recorded run's start. Returns the instant. */
 export function pinClock(iso?: string): number {
   const ms = iso ? Date.parse(iso) : Date.now();
-  if (Number.isNaN(ms)) throw new Error(`DIGEST_NOW is not a date: ${iso}`);
+  if (Number.isNaN(ms)) throw new Error(`The replay start is not a date: ${iso}`);
   pinned = ms;
   return ms;
 }

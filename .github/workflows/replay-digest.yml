@@ -29,6 +29,7 @@ permissions:
   actions: write # downloads the daily run's artifact, starts deploy-site.yml
 
 # The daily workflow's group, queued: a replay never runs beside a daily run that moves the same state.
+# GitHub keeps one pending run per group, so a run queued behind it cancels an older pending one.
 concurrency:
   group: daily-digest
   cancel-in-progress: false
@@ -40,16 +41,16 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # The worktree checks out the recorded run's digests/, an older commit.
           fetch-depth: 0
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -94,7 +95,7 @@ jobs:
 
       - name: Upload the replayed day
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: replay-${{ inputs.date }}-${{ github.run_id }}
           path: |
