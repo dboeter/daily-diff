@@ -1,0 +1,21 @@
+{
+"attempted": 11,
+"failed": 0,
+"cost_usd": 0,
+"usage": {
+"baidu/ernie-5.5-flash-preview:free": {"calls":11,"input_tokens":19106,"output_tokens":67862,"reasoning_tokens":65658,"cost_usd":0}
+},
+"calls": [
+{"label":"spotted-summaries","outcome":"ok","chars":1165,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1143,"output_tokens":4249,"reasoning_tokens":4014,"cost_usd":0},
+{"label":"infra","outcome":"ok","chars":368,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1962,"output_tokens":4250,"reasoning_tokens":4158,"cost_usd":0},
+{"label":"agents","outcome":"ok","chars":867,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":2625,"output_tokens":5742,"reasoning_tokens":5478,"cost_usd":0},
+{"label":"models-summaries","outcome":"ok","chars":422,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":727,"output_tokens":422,"reasoning_tokens":332,"cost_usd":0},
+{"label":"policy-summaries","outcome":"ok","chars":368,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":416,"output_tokens":764,"reasoning_tokens":696,"cost_usd":0},
+{"label":"models-highlights","outcome":"ok","chars":456,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1786,"output_tokens":1359,"reasoning_tokens":1255,"cost_usd":0},
+{"label":"policy","outcome":"ok","chars":505,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":859,"output_tokens":2014,"reasoning_tokens":1901,"cost_usd":0},
+{"label":"data-data_stack","outcome":"ok","chars":900,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1787,"output_tokens":3199,"reasoning_tokens":2979,"cost_usd":0},
+{"label":"agents-highlights","outcome":"ok","chars":591,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1386,"output_tokens":11753,"reasoning_tokens":11598,"cost_usd":0},
+{"label":"data-vendor-summaries","outcome":"ok","chars":3252,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":3554,"output_tokens":25245,"reasoning_tokens":24554,"cost_usd":0},
+{"label":"data-highlights","outcome":"ok","chars":734,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":2861,"output_tokens":8865,"reasoning_tokens":8693,"cost_usd":0}
+]
+}

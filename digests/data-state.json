@@ -39,7 +39,6 @@
     "579226": "2026-11-18",
     "579231": "2026-11-18",
     "579300": "2026-11-05",
-    "579305": "2026-11-04",
     "579349": "2026-11-18",
     "579354": "2026-11-18",
     "579359": "2026-11-18",
@@ -71,23 +70,6 @@
     "582185": "2026-12-03",
     "582195": "2026-12-03",
     "582247": "2026-12-03",
-    "ai functions usage is now included in unity gateway budgets|2026-11-01": "2026-11-04",
-    "data quality monitoring anomaly detection is now generally available|2026-10-29": "2026-11-04",
-    "request for access is now generally available|2026-10-28": "2026-11-04",
-    "zerobus ingest into default storage is now generally available|2026-11-02": "2026-11-04",
-    "monitor data freshness in lakeflow connect database connector pipelines (public preview)|2026-10-30": "2026-11-04",
-    "trigger lakeflow jobs when upstream jobs complete (beta)|2026-11-03": "2026-11-04",
-    "nov 3, 2026: cortex ai gateway inference, observability, and cost management (general availability)|2026-11-03": "2026-11-04",
-    "nov 03, 2026: snowflake coco for excel and snowflake coco for google sheets (preview)|2026-11-03": "2026-11-04",
-    "nov 03, 2026: google gemini 4 argon model (general availability)|2026-11-03": "2026-11-04",
-    "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Announcing-support-for-Materialized-views-and-streaming-tables/ba-p/5377928": "2026-11-04",
-    "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/OneLake-The-file-system-for-agent-first-data-engineering/ba-p/5383035": "2026-11-04",
-    "okta connector is available in beta|2026-11-03": "2026-11-04",
-    "user-aware workspace instructions for genie one|2026-10-28": "2026-11-04",
-    "control lakebase sink upserts with merge strategies|2026-11-03": "2026-11-04",
-    "release:dbt-labs/dbt@v2.0.11": "2026-11-04",
-    "post:medium.com/snowflake/before-you-model-a-single-table-data-modelling-questions-to-ask-for-ai-agents-in-snowflake-0ac71edf8172": "2026-11-04",
-    "post:dlthub.com/blog/introducing-pipeline-observability": "2026-11-04",
     "simba jdbc driver (legacy) 2.8.7 is available|2026-11-02": "2026-11-05",
     "nov 3, 2026: delta direct: structured type evolution (general availability)|2026-11-03": "2026-11-05",
     "nov 4, 2026: backups for snowflake storage for apache iceberg™ tables (general availability)|2026-11-04": "2026-11-05",
@@ -489,7 +471,26 @@
     "release:databricks/cli@v1.30.0": "2026-12-04",
     "release:dbt-labs/dbt@v2.0.15": "2026-12-04",
     "release:dlt-hub/dlt@1.33.0": "2026-12-04",
-    "post:dlthub.com/blog/dlthub-ai-harness-for-cortex-code": "2026-12-04"
+    "post:dlthub.com/blog/dlthub-ai-harness-for-cortex-code": "2026-12-04",
+    "upcoming change for genie model selection|2026-12-03": "2026-12-05",
+    "databricks runtime 19: december 2, 2026|2026-12-02": "2026-12-05",
+    "create or replace view will soon preserve grants, comments, and tags by default for workspaces with the compliance security profile enabled|2026-12-03": "2026-12-05",
+    "create or replace view now preserves grants, comments, and tags by default|2026-12-02": "2026-12-05",
+    "choose models and reasoning effort across genie|2026-12-04": "2026-12-05",
+    "oauth device code authorization will soon be generally available|2026-12-02": "2026-12-05",
+    "undrop catalog and undrop schema are generally available|2026-12-03": "2026-12-05",
+    "custom tooltips for dashboard charts|2026-12-03": "2026-12-05",
+    "store your own unity gateway skills in my skills (beta)|2026-12-03": "2026-12-05",
+    "dec 3, 2026: data movement policy events scanner in the trust center (general availability)|2026-12-03": "2026-12-05",
+    "dec 4, 2026: snowflake app runtime in snowflake native apps (preview)|2026-12-04": "2026-12-05",
+    "dec 4, 2026: faster scd type 2 pipelines with dynamic tables|2026-12-04": "2026-12-05",
+    "genie one enhancements|2026-12-03": "2026-12-05",
+    "slack and microsoft teams genie app notification destinations are generally available|2026-12-03": "2026-12-05",
+    "dec 03, 2026: moonshot ai kimi k3.1 pro model (preview)|2026-12-03": "2026-12-05",
+    "dashboard enhancements|2026-12-03": "2026-12-05",
+    "use github copilot subscriptions and the copilot app with unity gateway|2026-12-03": "2026-12-05",
+    "release:dagster-io/dagster@1.13.32": "2026-12-05",
+    "post:docs.getdbt.com/blog/ai-function-guardrails": "2026-12-05"
   },
   "stages": {
     "snowflake-bcr:2026_08": "2026-10-16 Introduced in the 10.37 release (October 8-16, 2026) as Disabled by Default; account admins can enable for testing."
@@ -557,6 +558,13 @@
       "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-behavior-changes-for-delta-table-writes",
       "source": "Azure Databricks",
       "summary": "Rebuild source structs so their field names, order, and values match the intended target schema before December 10, 2026: on Databricks Runtime 19 and above and on serverless, `INSERT... BY NAME` matches nested struct fields by name while positional inserts match by position and `MERGE`/`UPDATE` match struct fields by name inside maps and nested arrays, so writes that rely on legacy matching can be rejected."
+    },
+    "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-for-genie-model-selection": {
+      "date": "2026-12-15",
+      "title": "Upcoming change for Genie model selection",
+      "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-for-genie-model-selection",
+      "source": "Azure Databricks",
+      "summary": "From December 15, 2026, requests that use a specific model stop being covered by the free monthly Genie allowance; only requests using `Auto`, `Cost optimized`, or `Flash` remain covered. Current Genie promotions continue to apply to all requests through January 31, 2027."
     }
   }
 }

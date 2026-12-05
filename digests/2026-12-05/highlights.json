@@ -1,0 +1,17 @@
+{
+  "ai-agents": [
+    "Conductor v0.1.49 and v0.1.50 fix conductor registry update so cached workflows required by runs already executing from a registry snapshot are no longer deleted.",
+    "− Oh My Pi v19.4.4 removes models that their providers have retired from the bundled catalog, including Grok 4.5, Claude Opus 5, Claude Opus 4.7, Gemini 3.5/3.6/3.7 Flash, and Kimi K2.7 Code."
+  ],
+  "ai-models": [
+    "Qwen4 35B A3B is an open-weight multimodal model from Alibaba's Qwen team with a 1M-token context, aimed at coding, tool-driven agents, and long-running knowledge work.",
+    "BFL presents FLUX 3.1 Image, which it claims is the fastest frontier image model in the world."
+  ],
+  "ai-policy": [
+    "Transformer put out a weekly digest touching on Huang's troubles in Washington, encryption concerns, and pending SI Force deadlines. CSET flagged an Associated Press article featuring its analyst Owen J. Daniels, in which lawmakers are weighing new safeguards against AI's worst harms."
+  ],
+  "ai-data": [
+    "Users of dagster-ssh's SSHResource/ssh_resource now have host keys verified by default, so connections fail unless the host is in a known-hosts file, and dagster-ssh now requires paramiko 2.12 or later.",
+    "For Azure Databricks workspaces with the compliance security profile enabled, from January 5, 2027 dropping a column with governed tags via CREATE OR REPLACE VIEW fails with CANNOT_DROP_TAGGED_COLUMN unless the governed tags are removed first."
+  ]
+}
