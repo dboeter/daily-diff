@@ -1,5 +1,16 @@
-import { describe, expect, it } from "vitest";
-import { type Recording, recordingFetch, redactUrl, replayingFetch } from "../../core/recording.ts";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { gzipSync } from "node:zlib";
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  installFetchLog,
+  type Recording,
+  readRecording,
+  recordingFetch,
+  redactUrl,
+  replayingFetch,
+} from "../../core/recording.ts";
 
 const opts = { llmPrefixes: ["https://openrouter.ai/api/v1/chat/", "https://gateway.example/anthropic"] };
 
@@ -113,6 +124,26 @@ describe("recordingFetch's tap", () => {
     expect(Object.values(recording.entries)[0]![0]!.body).toBe("aaa");
   });
 
+  it("records the bytes before a body failed, and the failure", async () => {
+    const failing = (async () =>
+      new Response(
+        new ReadableStream({
+          pull(c) {
+            if (failing.sent) return c.error(new TypeError("terminated"));
+            failing.sent = true;
+            c.enqueue(enc.encode("<meta>"));
+          },
+        }),
+        { status: 200 },
+      )) as typeof fetch & { sent?: boolean };
+    const { recording, f } = setup(failing);
+    await expect((await f("https://x.test/page")).text()).rejects.toThrow("terminated");
+    expect(Object.values(recording.entries)[0]![0]).toMatchObject({
+      body: "<meta>",
+      bodyError: "TypeError: terminated",
+    });
+  });
+
   it("records an unread body as empty at finish, in the order the responses came", async () => {
     let n = 0;
     const { recording, open, f } = setup(
@@ -166,11 +197,55 @@ describe("replayingFetch", () => {
     expect(misses).toHaveLength(3);
   });
 
-  it("sends Jev live with liveJev", async () => {
+  it("sends a Jev question the recording lacks live with liveJev", async () => {
     const { fetchStub, calls } = stubNetwork({});
     const f = replayingFetch(fetchStub, emptyRecording(), { ...opts, liveJev: true }, []);
     await f("https://api.typesafe.ai/v1/systemone", { method: "POST", body: "{}" });
     expect(calls).toHaveLength(1);
+  });
+
+  it("serves a recorded Jev answer even with liveJev", async () => {
+    const recording = (
+      await record({ "https://api.typesafe.ai/v1/systemone": ["verdict"] }, async (f) => {
+        await (await f("https://api.typesafe.ai/v1/systemone", { method: "POST", body: "{}" })).text();
+      })
+    ).recording;
+    const { fetchStub, calls } = stubNetwork({});
+    const f = replayingFetch(fetchStub, recording, { ...opts, liveJev: true }, []);
+    const res = await f("https://api.typesafe.ai/v1/systemone", { method: "POST", body: "{}" });
+    expect(await res.text()).toBe("verdict");
+    expect(calls).toEqual([]);
+  });
+
+  it("delivers a failed body's bytes, then fails the read as the recorded run did", async () => {
+    const rec = emptyRecording();
+    rec.entries["GET https://x.test/p accept=- body=-"] = [
+      {
+        status: 200,
+        url: "https://x.test/p",
+        headers: {},
+        body: "<meta>",
+        bodyError: "TypeError: terminated",
+      },
+    ];
+    const f = replayingFetch(stubNetwork({}).fetchStub, rec, { ...opts, liveJev: false }, []);
+    const reader = (await f("https://x.test/p")).body!.getReader();
+    expect(new TextDecoder().decode((await reader.read()).value)).toBe("<meta>");
+    await expect(reader.read()).rejects.toThrow("terminated");
+  });
+
+  it("serves a 204 and a 304 without a body", async () => {
+    const rec = emptyRecording();
+    rec.entries["GET https://x.test/n accept=- body=-"] = [
+      { status: 204, url: "https://x.test/n", headers: {}, body: "" },
+      { status: 304, url: "https://x.test/n", headers: {}, body: "" },
+    ];
+    const f = replayingFetch(stubNetwork({}).fetchStub, rec, { ...opts, liveJev: false }, []);
+    for (const status of [204, 304]) {
+      const res = await f("https://x.test/n");
+      expect(res.status).toBe(status);
+      expect(res.body).toBeNull();
+    }
   });
 
   it("restores the final URL and the status", async () => {
@@ -190,5 +265,83 @@ describe("redactUrl", () => {
     expect(redactUrl("https://a.test/?key=s&apikey=s&page=2")).toBe(
       "https://a.test/?key=REDACTED&apikey=REDACTED&page=2",
     );
+  });
+});
+
+describe("redactUrl", () => {
+  it("drops credentials", () => {
+    expect(redactUrl("https://user:pass@a.test/x")).toBe("https://a.test/x");
+  });
+
+  it("returns an invalid URL unchanged", () => {
+    expect(redactUrl("not a url")).toBe("not a url");
+  });
+});
+
+describe("readRecording", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "recording-test-"));
+  const write = (name: string, data: unknown) => {
+    const file = path.join(dir, name);
+    writeFileSync(file, gzipSync(typeof data === "string" ? data : JSON.stringify(data)));
+    return file;
+  };
+
+  it("reads a recording without keys or forceWeekly as having neither", () => {
+    const { keys: _keys, forceWeekly: _forceWeekly, ...legacy } = emptyRecording();
+    const rec = readRecording(write("legacy.json.gz", legacy));
+    expect(rec.keys).toEqual([]);
+    expect(rec.forceWeekly).toBe(false);
+  });
+
+  it("rejects JSON that is no recording", () => {
+    for (const [i, data] of [null, 1, "[]", { ...emptyRecording(), version: 2 }].entries()) {
+      expect(() => readRecording(write(`bad-${i}.json.gz`, data))).toThrow("is no recording");
+    }
+  });
+
+  it("rejects a recording whose entries are malformed", () => {
+    const rec = { ...emptyRecording(), entries: { k: [{ status: "200" }] } };
+    expect(() => readRecording(write("entries.json.gz", rec))).toThrow("is no recording");
+  });
+
+  it("throws on a file that is not gzipped JSON", () => {
+    const file = path.join(dir, "corrupt.json.gz");
+    writeFileSync(file, "plain text");
+    expect(() => readRecording(file)).toThrow();
+  });
+});
+
+describe("installFetchLog", () => {
+  const realFetch = globalThis.fetch;
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+  });
+
+  it("installs nothing without DIGEST_RECORD or DIGEST_REPLAY", () => {
+    expect(installFetchLog({})).toBeNull();
+    expect(globalThis.fetch).toBe(realFetch);
+  });
+
+  it("writes a recording that a replay serves back", async () => {
+    const file = path.join(mkdtempSync(path.join(tmpdir(), "fetch-log-")), "rec.json.gz");
+    globalThis.fetch = stubNetwork({ "https://x.test/a": ["one"] }).fetchStub;
+    const recorder = installFetchLog({ DIGEST_RECORD: file, GITHUB_SHA: "abc", PLURAL_API_KEY: "k" })!;
+    recorder.begin("2026-11-21T03:40:00.000Z", "2026-11-21");
+    expect(await (await fetch("https://x.test/a")).text()).toBe("one");
+    await recorder.finish();
+    expect(readRecording(file)).toMatchObject({ sha: "abc", date: "2026-11-21", keys: ["PLURAL_API_KEY"] });
+
+    globalThis.fetch = stubNetwork({}).fetchStub;
+    const replayer = installFetchLog({ DIGEST_REPLAY: file })!;
+    expect(replayer.replayStart).toBe("2026-11-21T03:40:00.000Z");
+    expect(await (await fetch("https://x.test/a")).text()).toBe("one");
+  });
+
+  it("names the checked-out commit when GITHUB_SHA is unset", async () => {
+    const file = path.join(mkdtempSync(path.join(tmpdir(), "fetch-log-")), "rec.json.gz");
+    const recorder = installFetchLog({ DIGEST_RECORD: file })!;
+    recorder.begin("2026-11-21T03:40:00.000Z", "2026-11-21");
+    await recorder.finish();
+    expect(readRecording(file).sha).toMatch(/^[0-9a-f]{40}$/);
   });
 });

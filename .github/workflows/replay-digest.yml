@@ -19,7 +19,7 @@ on:
         type: boolean
         default: false
       live_jev:
-        description: "Ask Jev live instead of replaying its answers (spends TypeSafe credits)"
+        description: "Ask Jev live the questions the recording lacks (spends TypeSafe credits)"
         type: boolean
         default: false
 
@@ -59,12 +59,14 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Replay
+        id: replay
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DIGEST_REPO: ${{ github.repository }}
           DATE: ${{ inputs.date }}
           # The daily workflow's LLM settings: a replay writes every LLM text again.
+          # src/__tests__/replay-workflow.test.ts fails when they differ from daily-digest.yml's.
           LLM_PROVIDER: openrouter
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: baidu/ernie-5.5-flash-preview:free
@@ -73,10 +75,17 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
           TYPESAFE_API_KEY: ${{ inputs.live_jev && secrets.TYPESAFE_API_KEY || '' }}
+          TELEGRAM_BOT_TOKEN: ${{ inputs.notify && secrets.TELEGRAM_BOT_TOKEN || '' }}
+          TELEGRAM_CHAT_ID: ${{ inputs.notify && secrets.TELEGRAM_CHAT_ID || '' }}
+          TEAMS_WEBHOOK_URL: ${{ inputs.notify && secrets.TEAMS_WEBHOOK_URL || '' }}
+        # With publish, the script commits and pushes the day before it edits an issue, then notifies.
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           args=("$DATE")
           [ "${{ inputs.live_jev }}" = "true" ] && args+=(--live-jev)
-          [ "${{ inputs.publish }}" = "true" ] && args+=(--publish)
+          [ "${{ inputs.publish }}" = "true" ] && args+=(--publish --push)
+          [ "${{ inputs.notify }}" = "true" ] && args+=(--notify)
           pnpm tsx scripts/replay.ts "${args[@]}"
 
       - name: Summary
@@ -108,35 +117,10 @@ jobs:
           # .scratch/ is a hidden folder, which upload-artifact skips by default
           include-hidden-files: true
 
-      # Only the day's folder and the manifest: the worktree's state files stay in the worktree.
-      - name: Commit and push the replayed day
-        id: push
-        if: ${{ inputs.publish }}
-        env:
-          DATE: ${{ inputs.date }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add "digests/$DATE" site/manifest.json site/feed.xml site/feeds/
-          if git diff --cached --quiet; then
-            echo "The replay changed nothing"
-          else
-            git commit -m "replay: $DATE"
-            git pull --rebase
-            git push
-          fi
-
-      - name: Send Telegram notification
-        if: ${{ inputs.publish && inputs.notify }}
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
-        run: pnpm notify
-
-      # A push made with GITHUB_TOKEN starts no `on: push` workflow.
+      # A push made with GITHUB_TOKEN starts no `on: push` workflow. Also after a failed issue edit,
+      # which comes after the push; with nothing pushed it deploys main unchanged.
       - name: Deploy the site
-        if: ${{ inputs.publish && steps.push.outcome == 'success' }}
+        if: ${{ inputs.publish && !cancelled() && steps.replay.outcome != 'skipped' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run deploy-site.yml --ref main

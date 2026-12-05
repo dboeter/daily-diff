@@ -88,11 +88,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # The CST day the run builds, read before it starts, as main() pins its clock at start.
-      - name: CST date
-        id: date
-        run: echo "date=$(TZ=Asia/Shanghai date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
-
       - name: Run daily digest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -147,6 +142,15 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
           overwrite: true
+
+      # The CST day the run built, from the recording: a date read before or after the run can fall on
+      # the other side of CST midnight, and the replay rejects an artifact whose name differs from it.
+      - name: Recorded date
+        id: date
+        if: ${{ !cancelled() }}
+        run: |
+          f=digest-recording.json.gz
+          [ -f "$f" ] && echo "date=$(zcat "$f" | jq -r .date)" >> "$GITHUB_OUTPUT" || true
 
       # A second net under src/core/recording.ts, which stores no request header: an artifact of a
       # public repo cannot be taken back, so a recording holding any secret's value is deleted.

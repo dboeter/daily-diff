@@ -534,10 +534,12 @@ function issueBody(body: string): string {
 
 /**
  * Replace the body of the issue titled `title` with label `label` (a replayed day,
- * `scripts/replay.ts`). Returns its URL, or null when no such issue exists: none is opened.
+ * `scripts/replay.ts`). Returns its URL, or null when no such issue exists or DIGEST_REPO is unset:
+ * none is opened. Throws when the edit fails.
  */
 export async function editGitHubIssue(title: string, body: string, label: string): Promise<string | null> {
   const digestRepo = process.env["DIGEST_REPO"] ?? "";
+  if (!digestRepo) return null;
   const issues = await githubGet<
     { number: number; title: string; html_url: string; pull_request?: unknown }[]
   >(`https://api.github.com/repos/${digestRepo}/issues`, {

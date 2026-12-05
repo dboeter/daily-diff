@@ -13,6 +13,7 @@
  * its tap passes every byte on as it comes.
  */
 
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync, gzipSync } from "node:zlib";
@@ -20,7 +21,13 @@ import { gunzipSync, gzipSync } from "node:zlib";
 type Fetch = typeof fetch;
 
 /** Response headers some fetcher reads (`headers.get(`): store more when a fetcher reads more. */
-const KEPT_HEADERS = ["content-type", "retry-after"];
+const KEPT_HEADERS = [
+  "content-type",
+  "retry-after",
+  "x-ratelimit-resource",
+  "x-ratelimit-remaining",
+  "x-ratelimit-reset",
+];
 
 /** POST requests that read data (Jev answers, the EUR-Lex SPARQL query); every other POST is a write or an LLM call. */
 const RECORDED_POST_HOSTS = ["api.typesafe.ai", "publications.europa.eu"];
@@ -47,6 +54,9 @@ const DEFAULT_LLM_PREFIXES = [
 ];
 const PRIVATE_URL = [/^https:\/\/api\.agentmail\.to\//, /\/redirection\/item\//];
 
+/** 64 bits of a POST body's SHA-256 tell a run's request bodies apart and keep the keys short. */
+const BODY_HASH_HEX_CHARS = 16;
+
 /** Query parameters whose value is a secret wherever they appear. */
 const SECRET_PARAM = /^(api[_-]?key|apikey|key|token|access_token|secret|client_secret)$/i;
 
@@ -56,6 +66,8 @@ export interface RecordedResponse {
   url: string;
   headers: Record<string, string>;
   body: string;
+  /** The body failed after `body`'s bytes: a replay delivers them, then fails the same way. */
+  bodyError?: string;
 }
 
 export interface Recording {
@@ -79,13 +91,14 @@ export interface RecordingOptions {
 }
 
 /** The LLM endpoints of this environment: the defaults plus the base URLs the providers read from env. */
-export function llmPrefixesFromEnv(env: NodeJS.ProcessEnv = process.env): string[] {
+function llmPrefixesFromEnv(env: NodeJS.ProcessEnv = process.env): string[] {
   const fromEnv = ["ANTHROPIC_BASE_URL", "OPENAI_BASE_URL", "DASHSCOPE_BASE_URL"]
     .map((k) => env[k])
     .filter((v): v is string => !!v);
   return [...DEFAULT_LLM_PREFIXES, ...fromEnv];
 }
 
+/** `url` with key-like query parameters set to REDACTED and no credentials; an invalid URL unchanged. */
 export function redactUrl(url: string): string {
   try {
     const u = new URL(url);
@@ -127,7 +140,7 @@ function describe(
     !llm && !isPrivate && (method === "GET" || (method === "POST" && RECORDED_POST_HOSTS.includes(host)));
   const headers = new Headers(init?.headers ?? (isRequest ? input.headers : undefined));
   const body = typeof init?.body === "string" ? init.body : "";
-  const bodyHash = body ? createHash("sha256").update(body).digest("hex").slice(0, 16) : "-";
+  const bodyHash = body ? createHash("sha256").update(body).digest("hex").slice(0, BODY_HASH_HEX_CHARS) : "-";
   const key = `${method} ${redactUrl(url)} accept=${headers.get("accept") ?? "-"} body=${bodyHash}`;
   return { method, url, key, data, llm };
 }
@@ -202,6 +215,7 @@ function tapped(res: Response, info: RequestInfo, recording: Recording, open: Se
           chunks.push(value);
           ctl.enqueue(value);
         } catch (err) {
+          entry.bodyError = String(err);
           store();
           ctl.error(err);
         }
@@ -222,7 +236,10 @@ function tapped(res: Response, info: RequestInfo, recording: Recording, open: Se
 /** A body is not allowed on these statuses. */
 const NULL_BODY_STATUS = new Set([101, 204, 205, 304]);
 
-/** Wrap `inner` so data requests are served from `recording`; LLM calls (and Jev with `liveJev`) go live. */
+/**
+ * Wrap `inner` so data requests are served from `recording`; LLM calls go live, and with `liveJev`
+ * a Jev request the recording lacks. Any other miss throws a TypeError and is added to `misses`.
+ */
 export function replayingFetch(
   inner: Fetch,
   recording: Recording,
@@ -233,32 +250,100 @@ export function replayingFetch(
   return async (input, init) => {
     const info = describe(input, init, opts);
     if (info.llm) return inner(input, init);
-    if (opts.liveJev && new URL(info.url).hostname === JEV_HOST) return inner(input, init);
-    const list = recording.entries[info.key];
-    if (!info.data || !list?.length) {
+    const list = recording.entries[info.key] ?? [];
+    const n = served.get(info.key) ?? 0;
+    // More requests than recorded (a code change retries more): repeat the last answer.
+    const rec = list[Math.min(n, list.length - 1)];
+    if (!info.data || !rec) {
+      // A recorded Jev answer is served even with liveJev: only a new question spends credits.
+      if (opts.liveJev && new URL(info.url).hostname === JEV_HOST) return inner(input, init);
       misses.push(info.key);
       // undici's own failure shape, so every fetcher handles it as a dropped connection
       throw new TypeError(`fetch failed (not in the recording: ${info.key})`);
     }
-    const n = served.get(info.key) ?? 0;
     served.set(info.key, n + 1);
-    // More requests than recorded (a code change retries more): repeat the last answer.
-    const rec = list[Math.min(n, list.length - 1)]!;
-    const res = new Response(NULL_BODY_STATUS.has(rec.status) ? null : rec.body, {
-      status: rec.status,
-      headers: rec.headers,
-    });
+    const body = NULL_BODY_STATUS.has(rec.status) ? null : replayedBody(rec);
+    const res = new Response(body, { status: rec.status, headers: rec.headers });
     Object.defineProperty(res, "url", { value: rec.url });
     return res;
   };
 }
 
+/** The recorded body, failing after its bytes when the recorded read failed. */
+function replayedBody(rec: RecordedResponse): string | ReadableStream<Uint8Array> {
+  const { bodyError } = rec;
+  if (bodyError === undefined) return rec.body;
+  const bytes = new TextEncoder().encode(rec.body);
+  let sent = bytes.length === 0;
+  // The error comes on the pull after the bytes: an error in the same pull would discard them.
+  return new ReadableStream<Uint8Array>({
+    pull(ctl) {
+      if (sent) {
+        ctl.error(new TypeError(bodyError));
+        return;
+      }
+      sent = true;
+      ctl.enqueue(bytes);
+    },
+  });
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+function isRecordedResponse(v: unknown): v is RecordedResponse {
+  return (
+    isRecord(v) &&
+    typeof v["status"] === "number" &&
+    typeof v["url"] === "string" &&
+    typeof v["body"] === "string" &&
+    (v["bodyError"] === undefined || typeof v["bodyError"] === "string") &&
+    isRecord(v["headers"]) &&
+    Object.values(v["headers"]).every((h) => typeof h === "string")
+  );
+}
+
+/**
+ * The recording in gzipped `file`; a file from before `keys` and `forceWeekly` reads as having
+ * neither. Throws when the file is not a recording.
+ */
 export function readRecording(file: string): Recording {
-  const rec = JSON.parse(gunzipSync(readFileSync(file)).toString("utf8")) as Recording;
-  if (rec.version !== 1 || !rec.entries || !rec.startedAt) throw new Error(`${file} is no recording`);
-  rec.keys ??= [];
-  rec.forceWeekly ??= false;
-  return rec;
+  const raw: unknown = JSON.parse(gunzipSync(readFileSync(file)).toString("utf8"));
+  const notOne = new Error(`${file} is no recording`);
+  if (!isRecord(raw) || raw["version"] !== 1) throw notOne;
+  const { startedAt, sha, date, keys, forceWeekly, entries } = raw;
+  if (typeof startedAt !== "string" || !startedAt) throw notOne;
+  if (typeof sha !== "string" || typeof date !== "string") throw notOne;
+  if (!isRecord(entries)) throw notOne;
+  const checked: Record<string, RecordedResponse[]> = {};
+  for (const [key, list] of Object.entries(entries)) {
+    if (!Array.isArray(list) || !list.every(isRecordedResponse)) throw notOne;
+    checked[key] = list;
+  }
+  if (keys !== undefined && !(Array.isArray(keys) && keys.every((k) => typeof k === "string"))) throw notOne;
+  if (forceWeekly !== undefined && typeof forceWeekly !== "boolean") throw notOne;
+  return {
+    version: 1,
+    startedAt,
+    sha,
+    date,
+    keys: keys ?? [],
+    forceWeekly: forceWeekly ?? false,
+    entries: checked,
+  };
+}
+
+/** HEAD's commit, for a local recording (Actions sets GITHUB_SHA); "" outside a git checkout. */
+function checkedOutCommit(): string {
+  try {
+    return execFileSync("git", ["rev-parse", "HEAD"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+  } catch (err) {
+    console.error(`  [recording] no commit found, the recording cannot be replayed: ${err}`);
+    return "";
+  }
 }
 
 export interface FetchLog {
@@ -272,7 +357,8 @@ export interface FetchLog {
 
 /**
  * Install the recorder or the replayer on `globalThis.fetch` from `DIGEST_RECORD` /
- * `DIGEST_REPLAY` (`DIGEST_REPLAY_LIVE_JEV=1`: Jev answers live). Null when neither is set.
+ * `DIGEST_REPLAY` (`DIGEST_REPLAY_LIVE_JEV=1`: the Jev questions the recording lacks go live).
+ * Null when neither is set. Throws when `DIGEST_REPLAY` is no recording.
  */
 export function installFetchLog(env: NodeJS.ProcessEnv = process.env): FetchLog | null {
   const opts = { llmPrefixes: llmPrefixesFromEnv(env) };
@@ -304,7 +390,7 @@ export function installFetchLog(env: NodeJS.ProcessEnv = process.env): FetchLog 
   const recording: Recording = {
     version: 1,
     startedAt: "",
-    sha: env["GITHUB_SHA"] ?? "",
+    sha: env["GITHUB_SHA"] || checkedOutCommit(),
     date: "",
     keys: SOURCE_KEYS.filter((k) => !!env[k]),
     forceWeekly: env["DIGEST_FORCE_WEEKLY"] === "1",

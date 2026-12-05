@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
   closeSupersededIssues,
   createGitHubIssue,
+  editGitHubIssue,
   fetchRecentReleases,
   fetchSkillsData,
   fetchWeeklyStarGain,
@@ -495,5 +496,70 @@ describe("closeSupersededIssues", () => {
     const writes = fetchSpy.mock.calls.filter(([, init]) => init?.method);
     expect(writes.map(([, init]) => init!.method)).toEqual(["PATCH", "POST", "POST"]);
     for (const [, init] of writes) expect(init!.signal).toBeInstanceOf(AbortSignal);
+  });
+});
+
+describe("editGitHubIssue", () => {
+  const originalRepo = process.env["DIGEST_REPO"];
+
+  beforeEach(() => {
+    process.env["DIGEST_REPO"] = "owner/repo";
+  });
+
+  afterEach(() => {
+    if (originalRepo === undefined) delete process.env["DIGEST_REPO"];
+    else process.env["DIGEST_REPO"] = originalRepo;
+  });
+
+  /** The repo's issues of the label, and the PATCH requests made. */
+  function stubIssues(issues: { number: number; title: string; pull_request?: unknown }[], patchOk = true) {
+    const patches: { url: string; body: string }[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      if (init?.method === "PATCH") {
+        patches.push({ url: String(input), body: String(init.body) });
+        return new Response("nope", { status: patchOk ? 200 : 422 });
+      }
+      return new Response(
+        JSON.stringify(
+          issues.map((i) => ({ ...i, html_url: `https://github.com/owner/repo/issues/${i.number}` })),
+        ),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    });
+    return patches;
+  }
+
+  it("replaces the body of the issue with that title, not a pull request's", async () => {
+    const patches = stubIssues([
+      { number: 7, title: "Agents 2026-11-21", pull_request: { url: "x" } },
+      { number: 5, title: "Agents 2026-11-21" },
+      { number: 4, title: "Agents 2026-11-20" },
+    ]);
+    expect(await editGitHubIssue("Agents 2026-11-21", "New body", "agents")).toBe(
+      "https://github.com/owner/repo/issues/5",
+    );
+    expect(patches).toEqual([
+      { url: "https://api.github.com/repos/owner/repo/issues/5", body: JSON.stringify({ body: "New body" }) },
+    ]);
+  });
+
+  it("returns null and opens no issue when none has that title", async () => {
+    const patches = stubIssues([{ number: 4, title: "Agents 2026-11-20" }]);
+    expect(await editGitHubIssue("Agents 2026-11-21", "New body", "agents")).toBeNull();
+    expect(patches).toEqual([]);
+  });
+
+  it("throws when the edit fails", async () => {
+    stubIssues([{ number: 5, title: "Agents 2026-11-21" }], false);
+    await expect(editGitHubIssue("Agents 2026-11-21", "New body", "agents")).rejects.toThrow(
+      "Failed to edit #5",
+    );
+  });
+
+  it("is a no-op when DIGEST_REPO is unset", async () => {
+    delete process.env["DIGEST_REPO"];
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    expect(await editGitHubIssue("Agents 2026-11-21", "New body", "agents")).toBeNull();
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

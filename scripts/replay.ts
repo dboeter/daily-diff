@@ -2,24 +2,27 @@
  * Rebuild a recorded digest day with the current code (`.scratch/replay/spec.md`).
  *
  * Usage:
- *   pnpm tsx scripts/replay.ts <YYYY-MM-DD> [--recording <file>] [--live-jev] [--publish [--notify]]
+ *   pnpm tsx scripts/replay.ts <YYYY-MM-DD> [--recording <file>] [--live-jev] [--publish [--push] [--notify]]
  *
  * - Takes the day's network recording (`--recording`, else the daily workflow's artifact
  *   `digest-recording-<date>-<run id>`, downloaded with `gh`; kept 90 days).
  * - Runs the pipeline in a temporary git worktree of HEAD whose `digests/` is the recorded run's
  *   commit's, so it starts from the state that day's run started from. Every data request is served
  *   from the recording; a request it lacks fails as a network error (listed at the end of the log).
- *   LLM calls go live, with the run's LLM_PROVIDER settings. Jev is served too, and with
- *   `--live-jev` asked live instead (spends TypeSafe credits: check the balance first).
+ *   LLM calls go live, with the run's LLM_PROVIDER settings. Jev is served too; a Jev question the
+ *   recording lacks takes the keyword fallback, and with `--live-jev` is asked live (spends TypeSafe
+ *   credits: check the balance first).
  * - Writes the day folder, the log and a diff against the published day to `.scratch/replay/<date>/`.
  *   Nothing else changes, no issue is opened and no message is sent.
  * - `--publish` (the latest digest day only: later days' states were built from the original pages)
  *   replaces `digests/<date>/` with the replayed folder, regenerates the manifest and edits the
- *   bodies of that day's existing issues (DIGEST_REPO, GITHUB_TOKEN). It commits nothing.
+ *   bodies of that day's existing issues (DIGEST_REPO, GITHUB_TOKEN). It commits nothing, unless
+ *   `--push`: then it commits the day folder and the site files and pushes them before it edits an
+ *   issue, so a failed push never leaves the issues ahead of the repo (the replay workflow).
  *   `--notify` then sends Telegram and Teams again (`pnpm notify`).
  */
 
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -30,33 +33,58 @@ import { LIVE_REPORT_IDS, REPORTS, reportIssueTitle } from "../src/core/strings.
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 /** Never sent: the replay serves these sources from the recording; set so the code still asks them. */
 const PLACEHOLDER_KEY = "replay-placeholder";
+/** `gh api --paginate` lists every artifact of the repo, and a day's diff holds whole pages: well past Node's 1 MiB default. */
+const CHILD_OUTPUT_MAX_BYTES = 64 * 1024 * 1024;
+/** The files `pnpm manifest` writes (`src/cli/manifest.ts`), committed with a published day. */
+const SITE_FILES = ["site/manifest.json", "site/feed.xml", "site/feeds/", "site/llms.txt"];
+const USAGE =
+  "usage: replay.ts <YYYY-MM-DD> [--recording <file>] [--live-jev] [--publish [--push] [--notify]]";
 
 interface Args {
   date: string;
   recording?: string;
   liveJev: boolean;
   publish: boolean;
+  push: boolean;
   notify: boolean;
 }
 
 function parseArgs(argv: string[]): Args {
   const date = argv[0];
-  if (!date || !DAY_RE.test(date))
-    throw new Error("usage: replay.ts <YYYY-MM-DD> [--recording <file>] [--live-jev] [--publish [--notify]]");
+  if (!date || !DAY_RE.test(date)) throw new Error(USAGE);
   const at = argv.indexOf("--recording");
   const args: Args = {
     date,
     recording: at >= 0 ? argv[at + 1] : undefined,
     liveJev: argv.includes("--live-jev"),
     publish: argv.includes("--publish"),
+    push: argv.includes("--push"),
     notify: argv.includes("--notify"),
   };
   if (at >= 0 && !args.recording) throw new Error("--recording needs a file");
   if (args.notify && !args.publish) throw new Error("--notify needs --publish: it sends the published day");
+  if (args.push && !args.publish) throw new Error("--push needs --publish: it pushes the published day");
   return args;
 }
 
 const git = (cwd: string, ...a: string[]): string => execFileSync("git", a, { cwd, encoding: "utf8" }).trim();
+/** Something is staged in `cwd`'s index (`git diff --cached --quiet` exits 1). */
+const hasStaged = (cwd: string): boolean =>
+  spawnSync("git", ["diff", "--cached", "--quiet"], { cwd }).status === 1;
+
+interface Artifact {
+  created_at: string;
+  run_id: number;
+  name: string;
+}
+
+function isArtifact(v: unknown): v is Artifact {
+  if (typeof v !== "object" || v === null) return false;
+  const a: Record<string, unknown> = { ...v };
+  return (
+    typeof a["created_at"] === "string" && typeof a["run_id"] === "number" && typeof a["name"] === "string"
+  );
+}
 
 function repoName(): string {
   return (
@@ -71,29 +99,32 @@ function repoName(): string {
 /** The newest unexpired recording artifact of `date`, downloaded into `dir`. */
 function downloadRecording(date: string, dir: string): string {
   const prefix = `digest-recording-${date}-`;
-  const lines = execFileSync(
+  // One compact JSON object per line.
+  const artifacts = execFileSync(
     "gh",
     [
       "api",
       "--paginate",
       `repos/${repoName()}/actions/artifacts?per_page=100`,
       "--jq",
-      `.artifacts[] | select(.name | startswith("${prefix}")) | select(.expired | not) | "\\(.created_at) \\(.workflow_run.id) \\(.name)"`,
+      `.artifacts[] | select(.name | startswith("${prefix}")) | select(.expired | not) | {created_at, run_id: .workflow_run.id, name}`,
     ],
-    { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+    { encoding: "utf8", maxBuffer: CHILD_OUTPUT_MAX_BYTES },
   )
     .split("\n")
     .filter(Boolean)
-    .sort();
-  const newest = lines.at(-1);
+    .map((line): unknown => JSON.parse(line))
+    .filter(isArtifact)
+    .sort((a, b) => a.created_at.localeCompare(b.created_at));
+  const newest = artifacts.at(-1);
   if (!newest)
     throw new Error(
       `No recording of ${date}: none uploaded (before the recorder shipped) or expired (90 days)`,
     );
-  const [, runId, name] = newest.split(" ");
+  const { run_id: runId, name } = newest;
   console.log(`[replay] Downloading ${name} (run ${runId})`);
   fs.rmSync(dir, { recursive: true, force: true });
-  execFileSync("gh", ["run", "download", runId!, "-R", repoName(), "-n", name!, "-D", dir], {
+  execFileSync("gh", ["run", "download", String(runId), "-R", repoName(), "-n", name, "-D", dir], {
     stdio: "inherit",
   });
   return path.join(dir, "digest-recording.json.gz");
@@ -153,7 +184,13 @@ function runPipeline(cwd: string, env: NodeJS.ProcessEnv, logFile: string): Prom
   });
 }
 
-async function publish(root: string, date: string, day: string): Promise<void> {
+/** Stage `paths` and commit them as `message`, when anything in them changed. */
+function commitStaged(root: string, message: string, ...paths: string[]): void {
+  git(root, "add", "--all", "--", ...paths);
+  if (hasStaged(root)) git(root, "commit", "--quiet", "-m", message, "--", ...paths);
+}
+
+async function publish(root: string, date: string, day: string, push: boolean): Promise<void> {
   const target = path.join(root, "digests", date);
   // A replay cannot rebuild everything (the Commission mail is not recorded): never drop a published page.
   const lost = fs.existsSync(target)
@@ -164,7 +201,17 @@ async function publish(root: string, date: string, day: string): Promise<void> {
   fs.rmSync(target, { recursive: true, force: true });
   fs.cpSync(day, target, { recursive: true });
   console.log(`[replay] Replaced ${path.relative(root, target)}`);
+  // As the daily workflow: the rebase before the manifest, so the manifest covers what landed meanwhile.
+  if (push) {
+    commitStaged(root, `replay: ${date}`, path.relative(root, target));
+    git(root, "pull", "--rebase", "--autostash", "--quiet");
+  }
   execFileSync("pnpm", ["manifest"], { cwd: root, stdio: "inherit" });
+  if (push) {
+    commitStaged(root, "chore: update manifest.json", ...SITE_FILES);
+    git(root, "push", "--quiet");
+    console.log("[replay] Pushed the replayed day");
+  }
   if (!process.env["DIGEST_REPO"]) {
     console.log("[replay] DIGEST_REPO not set: no issue edited");
     return;
@@ -231,11 +278,11 @@ async function main(): Promise<void> {
       try {
         return execFileSync("git", ["diff", "--no-index", ...a, published, day], {
           encoding: "utf8",
-          maxBuffer: 64 * 1024 * 1024,
+          maxBuffer: CHILD_OUTPUT_MAX_BYTES,
         });
       } catch (err) {
         // exit 1 = the folders differ
-        return (err as { stdout?: string }).stdout ?? "";
+        return err instanceof Error && "stdout" in err && typeof err.stdout === "string" ? err.stdout : "";
       }
     };
     fs.writeFileSync(path.join(out, "diff.patch"), diff());
@@ -245,7 +292,7 @@ async function main(): Promise<void> {
     console.log(`[replay] Output in ${path.relative(root, out)}/ (day/, replay.log, diff.patch)`);
     if (code !== 0) throw new Error(`the pipeline exited ${code}: nothing published`);
 
-    if (args.publish) await publish(root, args.date, day);
+    if (args.publish) await publish(root, args.date, day, args.push);
   } finally {
     git(root, "worktree", "remove", "--force", wt);
   }
