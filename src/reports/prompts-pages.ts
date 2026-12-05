@@ -47,7 +47,8 @@ import { formatParameters, type HfData, type HfRow } from "../sources/huggingfac
 import type { ResearchPaper } from "../trending/research.ts";
 import type { PolicyItem } from "../policy/items.ts";
 import type { KeptVendorItem } from "../data/relevance.ts";
-import { signHighlight } from "./markdown.ts";
+import { signHighlight, URGENT_ACTION_DAYS } from "./markdown.ts";
+import type { VendorAction } from "../data/vendors.ts";
 import { escapeRegex } from "../core/regex.ts";
 import { daysBefore, WEEK_DAYS } from "../core/date.ts";
 import { siteOf, type StoryRow } from "../spotted/pool.ts";
@@ -409,8 +410,13 @@ export function buildDataProsePrompt(
   titleOnlyTitles: string[] = [],
   /** Flagged security stories not confirmed by the vendor, a researcher or the press (`unconfirmedClaims`): never a Highlight. */
   unconfirmedTitles: string[] = [],
+  /** Action required rows ending soon (`urgentActions`): the table is not in `sectionsMd`, so they are given here. */
+  urgent: VendorAction[] = [],
 ): string {
   const storiesNote = storiesNoHighlightNote(titleOnlyTitles, unconfirmedTitles);
+  const urgentRule = urgent.length
+    ? `\n- The Action required table is not shown here, so these of its rows are given to you: each ends within ${URGENT_ACTION_DAYS} days. Such a near date ranks above a new feature: give the nearest one a bullet, even when an earlier report opened it, with its date as the "by when". Say who is affected and what to do by then; that bullet is not a restated row:\n${urgent.map((a) => `  - ${a.date}, ${a.source}: "${a.title}" (${a.link}): ${a.summary ?? "—"}`).join("\n")}`
+    : "";
   return `You are the editor of a daily data engineering report for ${DATA_READER}.
 
 Below are today's report sections, ${dateStr}: vendor release-note tables (⚠️ marks a deprecation, retirement or breaking change; 🤖 an AI feature in a data platform), the releases and hot issues of tracked open-source projects, under ${DATA_REPORT.communityHeading} posts from engineering blogs and newsletters, and, under Spotted, community stories about data engineering.
@@ -424,7 +430,7 @@ Write only \`## ${SECTIONS.highlights}\`: 1-3 bullets, the most consequential ch
 Rules:
 - ${NO_TITLE_RULE}
 - In ${SECTIONS.highlights}: ${goingAwayRule("bullet")} ${HIGHLIGHTS_PICK_RULE}
-- When no item qualifies, ${SECTIONS.highlights} is the one bullet "- ${NO_HIGHLIGHT_NOTE}". Never a bullet about the rows as a group or about what is absent ("all notes are minor", "no deprecations"): the Action required table above the sections is not shown here.${minorTitles.length ? `\n- These rows are minor: no Highlight for them. ${minorTitles.map((t) => `"${t}"`).join(", ")}` : ""}${storiesNote ? `\n- ${storiesNote}` : ""}
+- When no item qualifies, ${SECTIONS.highlights} is the one bullet "- ${NO_HIGHLIGHT_NOTE}". Never a bullet about the rows as a group or about what is absent ("all notes are minor", "no deprecations"): the Action required table above the sections is not shown here.${minorTitles.length ? `\n- These rows are minor: no Highlight for them. ${minorTitles.map((t) => `"${t}"`).join(", ")}` : ""}${storiesNote ? `\n- ${storiesNote}` : ""}${urgentRule}
 - Length: at most ~150 words.
 - A major release in ${DATA_REPORT.releasesHeading} (a version x.0.0, or one whose summary names breaking changes) is a Highlights candidate: say who it affects, and a test or migration step only when its summary gives one.
 - Never restate a row: the reader sees the tables right below. A bullet that only says what changed, without who is affected, is left out.

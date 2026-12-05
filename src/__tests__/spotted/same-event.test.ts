@@ -137,6 +137,22 @@ describe("dropSameDayRepeats: among what shows today", () => {
     );
   });
 
+  it("ranks a story from the day's window above an older one with more points, as Spotted does", async () => {
+    // Window: from 12:00 CST the day before DATE. The older, higher-scored copy is the repeat.
+    const recent = { ...byId("hn:50315987"), points: 50, published: "2026-10-31T12:00:00Z" };
+    const older = { ...byId(TOP), points: 900, published: "2026-10-30T12:00:00Z" };
+    const shown = [recent, older];
+    const check = await dropSameDayRepeats(
+      [],
+      (removed) => {
+        const rows = shown.filter((s) => !removed.has(s.id));
+        return { selection: rows.map((s) => s.id), shown: rows };
+      },
+      { ...opts, cache: { items: {} }, ask: truth },
+    );
+    expect(check.repeats.map((s) => s.id)).toEqual([TOP]);
+  });
+
   it("keeps a story whose only same-event story does not show", async () => {
     const check = await dropSameDayRepeats([], lane([byId("hn:50315987"), byId(BYSTANDER)], 2), {
       ...opts,

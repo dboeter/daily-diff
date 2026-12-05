@@ -55,7 +55,7 @@ _Avoid_: Nav, menu
 The part of a daily page built from the lists in `config.yml` (projects, vendor feeds, legislative files, policy feeds) and the Anthropic and OpenAI sitemaps, with a quiet line on a day without news. Nothing moves from Spotted to Tracked without a config edit.
 
 **Spotted**:
-The part of a daily page holding the best community stories (Hacker News, Lobste.rs, Dev.to) that name no Tracked Project, routed to the page by topic and shown once.
+The part of a daily page holding the best community stories (Hacker News, Lobste.rs, Dev.to) that are no Tracked Project's News Item, routed to the page by topic and shown once.
 _Avoid_: Discussions, Worth a Look
 
 **Also talked about**:
@@ -89,7 +89,7 @@ _Avoid_: Release, preview
 An open issue on a Tracked Project's repo that gained real engagement (comments plus 👍), or less on a regression or security issue, however old. The gain is the issue's comments and 👍 created in the window, counted without bots and bare slash commands; the rise since an earlier day's snapshot total, or a new issue's whole total, only caps it. A page shows it once.
 
 **News Item**:
-A community story (Hacker News, Lobste.rs, Dev.to) or a Community Feed post that names a Tracked Project, or a Tracked Project's own repo on GitHub Trending. Lab posts are not News Items.
+A community story (Hacker News, Lobste.rs, Dev.to) or a Community Feed post that names a Tracked Project and that Jev judges is about it (not a passing mention), or a Tracked Project's own repo on GitHub Trending. Lab posts are not News Items.
 _Avoid_: Mention
 
 **News Match**:
@@ -101,11 +101,11 @@ A data platform's release notes (Databricks, Snowflake, Azure / Fabric, BigQuery
 _Avoid_: Blog, vendor news
 
 **Community Feed**:
-An engineering blog or newsletter (RSS or Atom) the data report reads; a post that names a Tracked Project is its News Item, the rest Jev judges for News & discussion. Not a Vendor Feed: it carries no release notes.
+An engineering blog or newsletter (RSS or Atom) the data report reads; a post about a Tracked Project is its News Item, the rest Jev judges for News & discussion. Not a Vendor Feed: it carries no release notes.
 _Avoid_: Blog feed, source
 
 **News & discussion**:
-The data report's section of Community Feed posts Jev kept that named no Tracked Project, one row per post, each shown once. Not Spotted, which holds community stories from Hacker News, Lobste.rs and Dev.to.
+The data report's section of Community Feed posts Jev kept that are no Tracked Project's News Item, one row per post, each shown once. Not Spotted, which holds community stories from Hacker News, Lobste.rs and Dev.to.
 _Avoid_: Blogs, Reading list
 
 **Quiet**:

@@ -26,6 +26,7 @@ import { hfDescription, hfKeys, type HfRow } from "../sources/huggingface.ts";
 import type { PolicyItem } from "../policy/items.ts";
 import type { KeptVendorItem } from "../data/relevance.ts";
 import type { VendorAction } from "../data/vendors.ts";
+import { daysBefore } from "../core/date.ts";
 import type { CommunityRow } from "../data/community.ts";
 import { linkKey, type StoryRow } from "../spotted/pool.ts";
 import type { ResearchPaper } from "../trending/research.ts";
@@ -844,6 +845,31 @@ export function renderVendorActions(actions: Record<string, VendorAction>, dateS
 }
 
 /**
+ * An Action required row ending this many days after the run is urgent: a month leaves a client
+ * time to migrate, and the Genie One MCP Beta endpoint (ending 2026-11-30) went unnamed on 11-10.
+ */
+export const URGENT_ACTION_DAYS = 30;
+
+/** The last days before its end date in which an Action required row is named on every data report. */
+export const FINAL_ACTION_DAYS = 7;
+
+/**
+ * The open Action required rows to name to the Highlights call as urgent (`buildDataProsePrompt`),
+ * nearest first, whichever report opened them: within URGENT_ACTION_DAYS of `dateStr` on the first
+ * report that names it (`urgentNamed` unset, or today for a same-day re-run), then only in its last
+ * FINAL_ACTION_DAYS. Named on every report for 30 days, one deadline led Highlights, Telegram and
+ * Teams daily (maintainer decision, 2026-11-16).
+ */
+export function urgentActions(actions: Record<string, VendorAction>, dateStr: string): VendorAction[] {
+  const last = daysBefore(dateStr, -URGENT_ACTION_DAYS);
+  const final = daysBefore(dateStr, -FINAL_ACTION_DAYS);
+  return Object.values(actions)
+    .filter((a) => a.date >= dateStr && a.date <= last)
+    .filter((a) => a.urgentNamed === undefined || a.urgentNamed === dateStr || a.date <= final)
+    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+}
+
+/**
  * The data report's vendor tables, one per vendor section with items. Each row
  * shows the summary for its own number (`n`, set by selectVendorItems).
  * Date, source, title and the ⚠️/🤖 markers come from the data, never the model.
@@ -900,8 +926,10 @@ const claimLabel = (r: Pick<StoryRow, "security">): string =>
 /**
  * A page's Spotted section (or Trends' Most discussed, under `heading`): each
  * story linked to its article, its discussion linked with its counts, and the
- * summary for its own number (else its description, truncated). Empty when
- * the page has no rows.
+ * summary for its own number (else its description, truncated). A Date column
+ * (the publish date, UTC) opens it when every row has one: a Spotted row may be
+ * up to SPOTTED_MAX_AGE_DAYS old; a Most discussed row, from the log, has none.
+ * Empty when the page has no rows.
  */
 export function renderSpottedTable(
   rows: StoryRow[],
@@ -909,13 +937,14 @@ export function renderSpottedTable(
   heading: string = SPOTTED.heading,
 ): string {
   if (!rows.length) return "";
+  const dated = rows.every((r) => r.published);
   const lines = rows.map(
     (r) =>
-      `| ${storyLink(r)} | ${SPOTTED.sources[r.source]} | ` +
+      `| ${dated ? `${(r.published ?? "").slice(0, 10)} | ` : ""}${storyLink(r)} | ${SPOTTED.sources[r.source]} | ` +
       `[${SPOTTED.counts(r.source, r.points, r.comments)}](${cell(r.discussionUrl)}) | ` +
       `${claimLabel(r)}${cell(summaryText(summaries, { n: r.n, description: r.description ?? "" }))} |`,
   );
-  return `## ${heading}\n\n${SPOTTED.tableHeader}\n${lines.join("\n")}`;
+  return `## ${heading}\n\n${dated ? SPOTTED.datedTableHeader : SPOTTED.tableHeader}\n${lines.join("\n")}`;
 }
 
 /**

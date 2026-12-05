@@ -9,6 +9,7 @@ import {
   fetchVendorData,
   fetchVendorFeeds,
   recentVendorItems,
+  withMovedUnnamed,
 } from "../../data/vendors.ts";
 import { parseBigQueryNotes } from "../../data/bigquery.ts";
 
@@ -413,5 +414,26 @@ describe("vendor state", () => {
       reported: { kept: "2026-10-01", [key("new")]: DATE },
       stages: { bcr: " Planned" },
     });
+  });
+});
+
+describe("withMovedUnnamed", () => {
+  const action = { date: "2026-11-30", title: "Endpoint retires", link: "https://x", source: "S" };
+
+  it("drops the naming of an action whose end date moved, and keeps it on an unmoved one", () => {
+    const saved = {
+      moved: { ...action, urgentNamed: "2026-11-05" },
+      held: { ...action, urgentNamed: "2026-11-05" },
+    };
+    const next = withMovedUnnamed(saved, {
+      moved: { ...action, date: "2027-01-31", urgentNamed: "2026-11-05" },
+      held: { ...action, urgentNamed: "2026-11-05" },
+    });
+    expect(next["moved"]).toEqual({ ...action, date: "2027-01-31" });
+    expect(next["held"]?.urgentNamed).toBe("2026-11-05");
+  });
+
+  it("leaves a new action as it is", () => {
+    expect(withMovedUnnamed(undefined, { a: action })).toEqual({ a: action });
   });
 });

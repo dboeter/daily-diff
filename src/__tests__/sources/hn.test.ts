@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { articleOpening, fetchHnData, metaDescription, pageDescription } from "../../sources/hn.ts";
+import {
+  articleOpening,
+  fetchHnData,
+  isAiOrDataRelated,
+  metaDescription,
+  pageDescription,
+} from "../../sources/hn.ts";
 
 function jsonResponse(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -128,6 +134,29 @@ describe("fetchHnData", () => {
     const result = await fetchHnData();
 
     expect(result).toEqual({ stories: [], fetchSuccess: false });
+  });
+});
+
+describe("isAiOrDataRelated", () => {
+  const related = (title: string) => isAiOrDataRelated({ title });
+
+  it("matches a model named with its version, which names no lab (the missed Opus thread, 2026-11-09)", () => {
+    expect(related("Tell HN: A flood of reports of Opus 5.5 being nerfed")).toBe(true);
+    expect(related("GPT-6 Cyber is out")).toBe(true);
+    expect(related("Running Qwen 4 on a laptop")).toBe(true);
+  });
+
+  it("leaves a model's word without a version alone: a codec, a poem", () => {
+    expect(related("Opus codec gets a new release")).toBe(false);
+    expect(related("A haiku a day")).toBe(false);
+  });
+
+  it("leaves a sonnet or opus numbered without a dotted version alone: music, poetry", () => {
+    expect(related("Shakespeare's Sonnet 18")).toBe(false);
+    expect(related("Beethoven's Opus 131")).toBe(false);
+    expect(related("Magnum Opus 2")).toBe(false);
+    // The Opus audio codec's releases are 1.x.
+    expect(related("Opus 1.5 released")).toBe(false);
   });
 });
 

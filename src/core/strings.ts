@@ -245,6 +245,7 @@ export const SECURITY = {
 export const SPOTTED = {
   heading: "Spotted",
   tableHeader: "| Story | Source | Discussion | Summary |\n| :--- | :--- | :--- | :--- |",
+  datedTableHeader: "| Date | Story | Source | Discussion | Summary |\n| :--- | :--- | :--- | :--- | :--- |",
   /** The Source column, and the source of a story matched as project news. */
   sources: { hn: "Hacker News", lobsters: "Lobste.rs", devto: "Dev.to" },
   /** The Discussion cell, e.g. "312 points, 95 comments"; a Dev.to story's points are reactions. */

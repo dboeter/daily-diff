@@ -63,12 +63,13 @@ const askWith =
 /** main()'s two steps in one: judge the posts, then select the rows. */
 const judgeAndSelect = async (
   posts: CommunityPost[],
-  opts: Omit<Parameters<typeof selectCommunityPosts>[1], "judgment"> &
+  opts: Omit<Parameters<typeof selectCommunityPosts>[1], "judgment" | "dateStr"> &
     Parameters<typeof judgeCommunityPosts>[1],
 ) => {
   const { apiKey, cache, dateStr, ask, ...rest } = opts;
   return selectCommunityPosts(posts, {
     ...rest,
+    dateStr,
     judgment: await judgeCommunityPosts(posts, { apiKey, cache, dateStr, ...(ask ? { ask } : {}) }),
   });
 };
@@ -262,6 +263,24 @@ describe("keywordVerdict", () => {
 
 describe("selectCommunityPosts", () => {
   const feeds = [feed("DuckDB blog"), feed("Snowflake on Medium", { cap: 2 })];
+
+  it("gives a feed's slot to a post in the day's window over an older one with more insight", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const older = post("older", { title: "Iceberg internals", published: "2026-10-28T20:00:00Z" });
+    const fresh = post("fresh", { title: "DuckDB release recap", published: "2026-10-29T05:00:00Z" });
+    const sel = await judgeAndSelect([older, fresh], {
+      feeds,
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: "2026-10-30",
+      fetched: { "DuckDB blog": 2 },
+      ask: askWith({
+        "Iceberg internals": answers(1.9, "open_source_stack"),
+        "DuckDB release recap": answers(1.3, "open_source_stack"),
+      }),
+    });
+    expect(sel.rows.map((r) => r.id)).toEqual([fresh.id]);
+  });
 
   it("keeps Jev's rows, one per feed unless its cap says more, newest first, numbered after the given count", async () => {
     vi.spyOn(console, "log").mockImplementation(() => {});

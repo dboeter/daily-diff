@@ -32,6 +32,10 @@ const story = (id: string, source: StorySource = "hn", points = 10, extra: Parti
   ...extra,
 });
 
+/** A story with a description: past a page's third row a story needs one (`selectSpotted`). */
+const described = (id: string, source: StorySource = "hn", points = 10, extra: Partial<Story> = {}): Story =>
+  story(id, source, points, { description: "What it is.", ...extra });
+
 const logged = (
   s: Story,
   fields: Partial<SpottedLog["items"][string]> = {},
@@ -377,12 +381,12 @@ describe("splitPool", () => {
 describe("selectSpotted", () => {
   it("caps each page at 6 HN, 2 Lobste.rs and 2 Dev.to by points, numbered agents, models, data", () => {
     const stories = [
-      ...Array.from({ length: 8 }, (_, i) => story(`h${i}`, "hn", 100 + i)),
-      ...Array.from({ length: 3 }, (_, i) => story(`l${i}`, "lobsters", 100 + i)),
-      ...Array.from({ length: 3 }, (_, i) => story(`d${i}`, "devto", 100 + i)),
-      story("data1", "hn", 30),
-      story("models1", "devto", 25),
-      story("dropped", "hn", 1000),
+      ...Array.from({ length: 8 }, (_, i) => described(`h${i}`, "hn", 100 + i)),
+      ...Array.from({ length: 3 }, (_, i) => described(`l${i}`, "lobsters", 100 + i)),
+      ...Array.from({ length: 3 }, (_, i) => described(`d${i}`, "devto", 100 + i)),
+      described("data1", "hn", 30),
+      described("models1", "devto", 25),
+      described("dropped", "hn", 1000),
     ];
     const pageOf = (s: Story): SpottedPage | null =>
       s.id.includes("data")
@@ -407,11 +411,11 @@ describe("selectSpotted", () => {
 
 describe("selectSpotted by link", () => {
   it("leaves a link to another copy when one is routed nowhere or misses its source's cut", () => {
-    const routedNowhere = story("1", "hn", 500, { url: "https://example.com/a" });
-    const copyA = story("x", "lobsters", 15, { url: "https://www.example.com/a/" });
-    const top = Array.from({ length: 6 }, (_, i) => story(`t${i}`, "hn", 100 + i));
-    const belowCut = story("low", "hn", 50, { url: "https://example.com/b" });
-    const copyB = story("d", "devto", 50, { url: "https://example.com/b" });
+    const routedNowhere = described("1", "hn", 500, { url: "https://example.com/a" });
+    const copyA = described("x", "lobsters", 15, { url: "https://www.example.com/a/" });
+    const top = Array.from({ length: 6 }, (_, i) => described(`t${i}`, "hn", 100 + i));
+    const belowCut = described("low", "hn", 50, { url: "https://example.com/b" });
+    const copyB = described("d", "devto", 50, { url: "https://example.com/b" });
     const pageOf = (s: Story): SpottedPage | null => (s === routedNowhere ? null : "agents");
     const ids = selectSpotted([routedNowhere, copyA, ...top, belowCut, copyB], pageOf).map((r) => r.id);
     expect(ids).toContain(copyA.id);
@@ -484,9 +488,9 @@ describe("selectSpotted floors", () => {
   });
 
   it("needs SPOTTED_MIN_POINTS from the first row", () => {
-    const hn = [story("a", "hn", 400), story("b", "hn", 29), story("c", "hn", 30)];
-    const lob = [story("l1", "lobsters", 15), story("l2", "lobsters", 14)];
-    const dev = [story("d1", "devto", 25), story("d2", "devto", 24)];
+    const hn = [described("a", "hn", 400), described("b", "hn", 29), described("c", "hn", 30)];
+    const lob = [described("l1", "lobsters", 15), described("l2", "lobsters", 14)];
+    const dev = [described("d1", "devto", 25), described("d2", "devto", 24)];
     const dropped = new Map<string, DroppedReason>();
     const rows = selectSpotted([...hn, ...lob, ...dev], agents, dropped);
     expect(rows.map((r) => r.id)).toEqual(["hn:a", "hn:c", "lobsters:l1", "devto:d1"]);
@@ -497,12 +501,81 @@ describe("selectSpotted floors", () => {
     expect(selectSpotted([story("q", "lobsters", 1)], agents)).toEqual([]);
   });
 
+  it("needs a description once a page has 3 rows, except a flagged story", () => {
+    // 2026-11-08: four of the eight models Spotted rows showed only a title.
+    const said = { description: "What it is." };
+    const top = [story("a", "hn", 400, said), story("b", "hn", 300), story("c", "hn", 200, said)];
+    const bare = story("d", "hn", 150);
+    const blank = story("e", "hn", 140, { description: "  " });
+    const flagged = story("f", "hn", 130, { security: { confirmed: true } });
+    const described = story("g", "hn", 120, said);
+    const dropped = new Map<string, DroppedReason>();
+    const rows = selectSpotted([...top, bare, blank, flagged, described], agents, dropped);
+    // Under 3 rows a title-only story still makes a row (b); past them it is dropped.
+    expect(rows.map((r) => r.id)).toEqual(["hn:a", "hn:b", "hn:c", "hn:f", "hn:g"]);
+    expect(dropped.get(bare.id)).toBe("threshold");
+    expect(dropped.get(blank.id)).toBe("threshold");
+  });
+
+  it("does not count flagged rows toward the 3 rows before the description rule", () => {
+    const flagged = (id: string, points: number) =>
+      story(id, "hn", points, { security: { confirmed: true } });
+    const bare = ["b1", "b2", "b3", "b4"].map((id, i) => story(id, "hn", 300 - i * 50));
+    const dropped = new Map<string, DroppedReason>();
+    const rows = selectSpotted([flagged("f1", 500), flagged("f2", 450), ...bare], agents, dropped);
+    // Two flagged rows above them: the first 3 title-only rows still make a row, the 4th does not.
+    expect(rows.map((r) => r.id)).toEqual(["hn:f1", "hn:f2", "hn:b1", "hn:b2", "hn:b3"]);
+    expect(dropped.get("hn:b4")).toBe("threshold");
+  });
+
+  it("counts an article opening as a row's text past the first 3 rows", () => {
+    const said = { description: "What it is." };
+    const top = [story("a", "hn", 400, said), story("b", "hn", 300, said), story("c", "hn", 200, said)];
+    const opened = story("o", "hn", 150, { opening: "The article's first paragraph." });
+    expect(selectSpotted([...top, opened], agents).map((r) => r.id)).toEqual([
+      "hn:a",
+      "hn:b",
+      "hn:c",
+      "hn:o",
+    ]);
+  });
+
+  it("ranks a story from the last 24 hours above an older one within its source, then by points", () => {
+    // 2026-11-08: 5 of 8 agents rows predated the 24h window and cut in-window stories.
+    // The window starts at 12:00 CST the day before the run's CST date, whenever the run starts.
+    const old = described("old", "hn", 400, { published: "2026-11-06T09:00:00Z" });
+    const fresh = described("fresh", "hn", 40, { published: "2026-11-07T22:00:00Z" });
+    const edge = described("edge", "hn", 50, { published: "2026-11-07T04:00:00Z" });
+    const before = described("before", "hn", 500, { published: "2026-11-07T03:59:00Z" });
+    const lob = described("lob", "lobsters", 50, { published: "2026-11-01T09:00:00Z" });
+    const rows = selectSpotted([old, fresh, edge, before, lob], agents, undefined, { dateStr: "2026-11-08" });
+    // edge opens the window: inside it; before, a minute earlier, ranks with the older ones.
+    // Lobste.rs still follows HN (sources in order).
+    expect(rows.map((r) => r.id)).toEqual([edge.id, fresh.id, before.id, old.id, lob.id]);
+    // Without the run date, points alone rank.
+    expect(selectSpotted([old, fresh, edge], agents).map((r) => r.id)).toEqual([old.id, edge.id, fresh.id]);
+  });
+
+  it("never ranks a carried story as recent, even on a run early in the CST day", () => {
+    // Its publish date is the log's first-seen date (yesterday, 00:00 UTC): 16h before a 00:00 CST run.
+    const day = "2026-11-07";
+    const log = {
+      items: { "hn:c": logged(story("c", "hn", 300), { firstSeen: day, lastSeen: day, cut: day }) },
+    };
+    const [carried] = carriedStories(log, [], "2026-11-08");
+    const fresh = described("fresh", "hn", 40, { published: "2026-11-07T15:00:00Z" });
+    const rows = selectSpotted([{ ...carried!, description: "x" }, fresh], agents, undefined, {
+      dateStr: "2026-11-08",
+    });
+    expect(rows.map((r) => r.id)).toEqual([fresh.id, "hn:c"]);
+  });
+
   it("labels a story cap only when it would otherwise have made a row", () => {
-    const top = [story("l1", "lobsters", 30), story("l2", "lobsters", 20)];
-    const fill = [story("a", "hn", 400), story("b", "hn", 300)];
-    const underFloor = story("l3", "lobsters", 1);
-    const copy = story("l4", "lobsters", 25, { url: top[0]!.url });
-    const capped = story("l5", "lobsters", 18);
+    const top = [described("l1", "lobsters", 30), described("l2", "lobsters", 20)];
+    const fill = [described("a", "hn", 400), described("b", "hn", 300)];
+    const underFloor = described("l3", "lobsters", 1);
+    const copy = described("l4", "lobsters", 25, { url: top[0]!.url });
+    const capped = described("l5", "lobsters", 18);
     const dropped = new Map<string, DroppedReason>();
     selectSpotted([...fill, ...top, underFloor, copy, capped], agents, dropped);
     expect(Object.fromEntries(dropped)).toEqual({
@@ -566,7 +639,11 @@ describe("cap-cut stories stay eligible", () => {
 
     const carried = carriedStories(log, [refetched], "2026-10-26");
     expect(carried.map((s) => s.id)).toEqual([cut.id]);
-    expect(carried[0]).toMatchObject({ title: cut.title, url: cut.url, published: "2026-10-25T00:00:00Z" });
+    // The log keeps the publish time, so the Date column shows the real date, not the first-seen one.
+    expect(carried[0]).toMatchObject({ title: cut.title, url: cut.url, published: cut.published });
+    const oldEntry = { ...log.items[cut.id]!, published: undefined };
+    const [fromOldLog] = carriedStories({ items: { [cut.id]: oldEntry } }, [], "2026-10-26");
+    expect(fromOldLog!.published).toBe("2026-10-25T00:00:00Z");
     expect(carriedStories(log, [], "2026-10-27")).toEqual([]);
 
     const shown = nextLog(log, [], [cut.id], "2026-10-26");

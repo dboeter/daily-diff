@@ -40,7 +40,15 @@ import {
   hasActivity,
   isMajorRelease,
 } from "./reports/prompts.ts";
-import { FIRST_NAMED, matchProjectNews, type NewsItem } from "./reports/project-news.ts";
+import {
+  aboutPairId,
+  aboutPairs,
+  FIRST_NAMED,
+  MAX_AGENTS_PER_ITEM,
+  matchProjectNews,
+  type NewsItem,
+} from "./reports/project-news.ts";
+import { judgeNewsAbout, loadAboutVerdicts, saveAboutVerdicts } from "./reports/news-about.ts";
 import {
   dropSameDayNewsRepeats,
   dropSameDayRepeats,
@@ -447,12 +455,34 @@ async function main(): Promise<void> {
     if (d?.flagged) s.security = { confirmed: d.confirmed === true };
   }
 
+  // The community feeds' posts no earlier report showed (`unshownPosts`: a post stays in its feed for
+  // 7 days, and is news once) are judged before news matching: the release and technical ones are
+  // data news candidates (a DuckDB blog post is DuckDB news; a vendor's customer story is not).
+  const posts = unshownPosts(communityData.posts, vendorData.nextState.reported, dateStr);
+  const communityJudgment = await judgeCommunityPosts(posts, {
+    apiKey: process.env["TYPESAFE_API_KEY"],
+    cache: loadCommunityVerdicts(),
+    dateStr,
+  });
+
   // Agent news is matched against the other sources' data, so it waits for them.
   // Agents and tooling in one pass: an item naming 3+ of them is a compatibility list.
-  const matchedProjectNews = matchProjectNews([...AGENTS, ...INFRA_REPOS], {
-    stories: fresh,
-    trending: trendingData,
-  });
+  const agentsProjects = [...AGENTS, ...INFRA_REPOS];
+  const agentsSources = { stories: fresh, trending: trendingData };
+  const dataProjects = DATA_SECTIONS.flatMap((s) => s.repos);
+  const dataSources = { stories: fresh, trending: trendingData, posts: newsPosts(posts, communityJudgment) };
+  // A story that names a project in passing is not its News (2026-11-09: "How I Fight AI Brain Fry"
+  // under Claude Code and Codex): Jev is asked per (item, project) pair, both pools in one call.
+  const about = await judgeNewsAbout(
+    [...aboutPairs(agentsProjects, agentsSources), ...aboutPairs(dataProjects, dataSources, FIRST_NAMED)],
+    { apiKey: process.env["TYPESAFE_API_KEY"], cache: loadAboutVerdicts(), dateStr },
+  );
+  const matchedProjectNews = matchProjectNews(
+    agentsProjects,
+    agentsSources,
+    MAX_AGENTS_PER_ITEM,
+    about.notAbout,
+  );
   // Two outlets on one event are one news bullet: a story repeating a higher-ranked news story's
   // event leaves its pool's news (and stays out of Spotted, its link being matched).
   const sameEventOpts = { apiKey: process.env["TYPESAFE_API_KEY"], dateStr };
@@ -473,21 +503,9 @@ async function main(): Promise<void> {
   const infraActivities = infraFetches.map(withNews);
   // The data projects are a pool of their own, without the compatibility-list
   // drop: a story naming DuckDB, Polars and Iceberg is news about the stack, listed once, under
-  // the project it names first. The community feeds' posts no earlier report showed
-  // (`unshownPosts`: a post stays in its feed for 7 days, and is news once) are judged first, and
-  // the release and technical ones join it (a DuckDB blog post is DuckDB news; a vendor's customer
-  // story is not); the posts no project takes are the data report's News & discussion candidates.
-  const posts = unshownPosts(communityData.posts, vendorData.nextState.reported, dateStr);
-  const communityJudgment = await judgeCommunityPosts(posts, {
-    apiKey: process.env["TYPESAFE_API_KEY"],
-    cache: loadCommunityVerdicts(),
-    dateStr,
-  });
-  const matchedDataNews = matchProjectNews(
-    DATA_SECTIONS.flatMap((s) => s.repos),
-    { stories: fresh, trending: trendingData, posts: newsPosts(posts, communityJudgment) },
-    FIRST_NAMED,
-  );
+  // the project it names first. The release and technical community posts join it; the posts no
+  // project takes are the data report's News & discussion candidates.
+  const matchedDataNews = matchProjectNews(dataProjects, dataSources, FIRST_NAMED, about.notAbout);
   const dataNewsRepeats = await dropSameDayNewsRepeats(
     fresh.filter((s) => newsIds(matchedDataNews).has(s.id)),
     "data",
@@ -740,6 +758,7 @@ async function main(): Promise<void> {
     )}`,
   );
   if (security.nextCache) saveSecurityVerdicts(security.nextCache);
+  if (about.nextCache) saveAboutVerdicts(about.nextCache);
   const placed = new Map<string, Placement>([
     ...shownNews.map((s): [string, Placement] => [s.id, "news"]),
     ...pool.lab.map((s): [string, Placement] => [s.id, "lab"]),
@@ -760,6 +779,19 @@ async function main(): Promise<void> {
       ),
       dateStr,
       "security-trace.json",
+    )}`,
+  );
+  console.log(
+    `  Saved ${saveFile(
+      about.traceFile(
+        new Map([...matchedProjectNews, ...matchedDataNews]),
+        new Set([
+          ...agentsNewsRepeats.repeats.flatMap((s) => agentsProjects.map((p) => aboutPairId(s.id, p.id))),
+          ...dataNewsRepeats.repeats.flatMap((s) => dataProjects.map((p) => aboutPairId(s.id, p.id))),
+        ]),
+      ),
+      dateStr,
+      "about-trace.json",
     )}`,
   );
   // Research: the day's top papers for the weekly Trends page; the arXiv cutoff moves on every run.

@@ -97,6 +97,7 @@ import {
   renderVendorActions,
   renderReleaseTable,
   renderSpottedTable,
+  urgentActions,
   renderCommunityTable,
   policyTitleLabel,
   type ProjectGroup,
@@ -1003,6 +1004,7 @@ export async function buildDataReport(
     fetched: community.counts,
     taken: community.taken,
     numberAfter: items.length + releases.length,
+    dateStr,
   });
   if (community.feeds.length) {
     console.log(`  Saved ${saveFile(selection.traceFile, dateStr, "community-trace.json")}`);
@@ -1047,6 +1049,7 @@ export async function buildDataReport(
     const summary = summaryText(summaries, i);
     actions[i.id] = { ...actions[i.id]!, summary: summary === "—" ? summaryText(new Map(), i) : summary };
   }
+  const urgent = urgentActions(actions, dateStr);
   const actionTable = renderVendorActions(actions, dateStr);
   const repo = (key: DataSectionKey) => {
     const r = repos.find((s) => s.key === key);
@@ -1085,10 +1088,18 @@ export async function buildDataReport(
       minor.map((r) => r.name),
       titleOnly.map((r) => r.name),
       claims.map((r) => r.name),
+      urgent,
     ),
     null,
     LLM_TOKENS_LISTING,
   );
+  // The prompt asks a bullet for the nearest urgent row only, so only that row is named, and only
+  // when the Highlights call answered. Saved with the state once the report exists, so a later report
+  // names the row again only in its last days; the other rows stay urgent for the next report.
+  const nearest = urgent[0]; // urgentActions sorts nearest first
+  if (prose !== null && nearest && nearest.urgentNamed === undefined)
+    for (const [id, a] of Object.entries(actions))
+      if (a === nearest) actions[id] = { ...a, urgentNamed: dateStr };
   const highlights = pageHighlights(
     prose,
     [...minor, ...titleOnly, ...claims],

@@ -130,6 +130,27 @@ export async function fetchVendorFeeds(
 export interface VendorAction extends Deadline {
   /** The row summary of the day it was reported ("what to do"); set by buildDataReport. */
   summary?: string;
+  /** CST date of the published report that first named it to the Highlights call as urgent (`urgentActions`). */
+  urgentNamed?: string;
+}
+
+/**
+ * `next` with `urgentNamed` dropped from each action whose end date moved since `saved`: the naming
+ * was for the old date, so a deadline pushed out past URGENT_ACTION_DAYS is named again when the new
+ * date comes within them.
+ */
+export function withMovedUnnamed(
+  saved: Record<string, VendorAction> | undefined,
+  next: Record<string, VendorAction>,
+): Record<string, VendorAction> {
+  return Object.fromEntries(
+    Object.entries(next).map(([id, a]) => {
+      const before = saved?.[id];
+      if (!before || before.date === a.date || a.urgentNamed === undefined) return [id, a];
+      const { urgentNamed: _named, ...rest } = a;
+      return [id, rest];
+    }),
+  );
 }
 
 /**
@@ -296,12 +317,15 @@ export async function fetchVendorData(
       const bundles = fetched.filter((i) => i.stage !== undefined);
       const known = bundles.filter((i) => i.endDate && state?.stages?.[i.id] !== undefined);
       return {
-        actions: nextDeadlines(
+        actions: withMovedUnnamed(
           state?.actions,
-          [...known, ...kept.filter((i) => i.endDate)].map((i) => ({ ...i, deadline: i.endDate })),
-          bundles.map((i) => ({ ...i, deadline: i.endDate })),
-          dateStr,
-        ) as Record<string, VendorAction>,
+          nextDeadlines(
+            state?.actions,
+            [...known, ...kept.filter((i) => i.endDate)].map((i) => ({ ...i, deadline: i.endDate })),
+            bundles.map((i) => ({ ...i, deadline: i.endDate })),
+            dateStr,
+          ) as Record<string, VendorAction>,
+        ),
       };
     },
     select: async (candidates) => {

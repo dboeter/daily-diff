@@ -138,6 +138,18 @@ describe("selectPolicyItems", () => {
     expect(sel.items.map((i) => i.id)).toEqual(["high", "low"]);
   });
 
+  it("lists a section's items in the day's window first, then by relevance", async () => {
+    const ask = stub({ old: answers(1, 1, 1, 2), fresh: answers(1, 0, 1, 1) });
+    const sel = await selectPolicyItems(
+      [
+        item("old", { published: "2026-10-13T03:00:00Z" }),
+        item("fresh", { published: "2026-10-13T05:00:00Z" }),
+      ],
+      { ...base, apiKey: "k", cache: { items: {} }, ask },
+    );
+    expect(sel.items.map((i) => i.id)).toEqual(["fresh", "old"]);
+  });
+
   it("returns items in report order, so a trace row's rank is its row number", async () => {
     const ask = stub({ nl: answers(1, 1, 1, 2), eu: answers(1, 0, 1, 1) });
     const sel = await selectPolicyItems([item("nl", { jurisdiction: "nl" }), item("eu")], {

@@ -282,6 +282,32 @@ describe("labPostsNoHighlightNote", () => {
 describe("buildDataProsePrompt", () => {
   const prompt = buildDataProsePrompt("## Databricks\n\n(table)", "2026-10-19");
 
+  it("names a near Action required date as urgent, ranked above a new feature, even when carried", () => {
+    // 2026-11-10: the Genie One MCP Beta endpoint, opened by an earlier report, ends on 2026-11-30.
+    const urgent = buildDataProsePrompt(
+      "## Databricks\n\n(table)",
+      "2026-11-10",
+      [],
+      [],
+      [],
+      [
+        {
+          date: "2026-11-30",
+          title: "Upcoming end of life for the Genie One MCP Beta endpoint",
+          link: "https://e.com/genie",
+          source: "Azure Databricks",
+          summary: "Requests fail after November 30, 2026; migrate to `system.ai.genie_one_mcp`.",
+        },
+      ],
+    );
+    expect(urgent).toContain(
+      '2026-11-30, Azure Databricks: "Upcoming end of life for the Genie One MCP Beta endpoint" (https://e.com/genie): Requests fail after November 30, 2026',
+    );
+    expect(urgent).toMatch(/ranks above a new feature/);
+    expect(urgent).toMatch(/even when an earlier report opened it/);
+    expect(prompt).not.toMatch(/ranks above a new feature/);
+  });
+
   it("asks Highlights for who is affected, what to do and by when, not a restated row", () => {
     expect(prompt).toContain("who is affected");
     expect(prompt).toContain("what to do");

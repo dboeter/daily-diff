@@ -1,3 +1,4 @@
+import type { VendorAction } from "../../data/vendors.ts";
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { GitHubRelease } from "../../core/github.ts";
@@ -17,6 +18,7 @@ import {
   renderReportBar,
   renderResearchTable,
   renderSpottedTable,
+  urgentActions,
   renderTrendingTables,
   renderVendorTables,
   signListItems,
@@ -1112,9 +1114,23 @@ describe("renderSpottedTable", () => {
     const md = renderSpottedTable(rows, new Map([[1, "What it is."]]));
     expect(md).toBe(
       "## Spotted\n\n" +
+        "| Date | Story | Source | Discussion | Summary |\n| :--- | :--- | :--- | :--- | :--- |\n" +
+        "| 2026-10-21 | [Story 1](https://example.com/1) | Hacker News | [312 points, 95 comments](https://news.ycombinator.com/item?id=1) | What it is. |\n" +
+        "| 2026-10-21 | [Story 2](https://example.com/2) | Dev.to | [40 reactions, 3 comments](https://dev.to/a/2) | An article \\| with a pipe |",
+    );
+  });
+
+  it("leaves the Date column out for Most discussed rows, which carry no publish date", () => {
+    const row = { n: 1, id: "hn:1", source: "hn" as const, title: "T", url: "https://e.com/1" };
+    const md = renderSpottedTable(
+      [{ ...row, discussionUrl: "https://news.ycombinator.com/item?id=1", points: 9, comments: 30 }],
+      new Map([[1, "What it is."]]),
+      "Most discussed",
+    );
+    expect(md).toBe(
+      "## Most discussed\n\n" +
         "| Story | Source | Discussion | Summary |\n| :--- | :--- | :--- | :--- |\n" +
-        "| [Story 1](https://example.com/1) | Hacker News | [312 points, 95 comments](https://news.ycombinator.com/item?id=1) | What it is. |\n" +
-        "| [Story 2](https://example.com/2) | Dev.to | [40 reactions, 3 comments](https://dev.to/a/2) | An article \\| with a pipe |",
+        "| [T](https://e.com/1) | Hacker News | [9 points, 30 comments](https://news.ycombinator.com/item?id=1) | What it is. |",
     );
   });
 
@@ -1290,6 +1306,49 @@ describe("security marker", () => {
       "## Highlights\n\n- Something else shipped.",
     );
     expect(unconfirmedClaims(numberRows([flagged(true)]), [])).toEqual([]);
+  });
+});
+
+describe("urgentActions", () => {
+  // The 2026-11-10 data report: Highlights led with a 2027-02-04 retirement and left out the Genie One
+  // MCP Beta endpoint, which stops answering on 2026-11-30, because an earlier report opened its row.
+  const genie: VendorAction = {
+    date: "2026-11-30",
+    title: "Upcoming end of life for the Genie One MCP Beta endpoint",
+    link: "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-end-of-life-for-the-genie-one-mcp-beta-endpoint",
+    source: "Azure Databricks",
+    summary:
+      "The Genie One MCP Beta endpoint reaches end of life on November 30, 2026; migrate to `system.ai.genie_one_mcp`.",
+  };
+  const glm: VendorAction = {
+    ...genie,
+    date: "2027-02-04",
+    title: "Zhipu GLM 5.2 retirement",
+    link: "https://e.com/glm",
+  };
+
+  it("names the open rows ending within 30 days, nearest first, carried ones included", () => {
+    const edge = { ...genie, date: "2026-12-10", title: "Edge", link: "https://e.com/edge" };
+    const past = { ...genie, date: "2026-11-09", title: "Past", link: "https://e.com/past" };
+    const rows = urgentActions({ g: genie, z: glm, e: edge, p: past }, "2026-11-10");
+    expect(rows.map((a) => a.title)).toEqual([genie.title, "Edge"]);
+  });
+
+  it("names none without actions", () => {
+    expect(urgentActions({}, "2026-11-10")).toEqual([]);
+  });
+
+  // 2026-11-16: named on every report for 30 days, one deadline led Highlights, Telegram and Teams daily.
+  it("names a row on the first report within 30 days, then only in its last 7 days", () => {
+    const names = (a: VendorAction, day: string) => urgentActions({ g: a }, day).map((r) => r.title);
+    expect(names(genie, "2026-10-31")).toEqual([genie.title]);
+    const named = { ...genie, urgentNamed: "2026-10-31" };
+    // A same-day re-run names it again.
+    expect(names(named, "2026-10-31")).toEqual([genie.title]);
+    expect(names(named, "2026-11-10")).toEqual([]);
+    expect(names(named, "2026-11-22")).toEqual([]);
+    for (const day of ["2026-11-23", "2026-11-27", "2026-11-30"])
+      expect(names(named, day)).toEqual([genie.title]);
   });
 });
 

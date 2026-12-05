@@ -6,7 +6,7 @@
  */
 
 import path from "node:path";
-import { daysBefore } from "../core/date.ts";
+import { daysBefore, inDayWindow } from "../core/date.ts";
 import { loadItemsFile, saveItemsFile, type DroppedReason, type ItemsFile } from "../core/jev.ts";
 import { numberRows, type Numbered } from "../reports/summarized-table.ts";
 import type { HnData } from "../sources/hn.ts";
@@ -28,6 +28,8 @@ export interface Story {
   /** The article's opening when the page has no description (`storyText`): the summaries prompt reads it, news matching and Jev do not. */
   opening?: string;
   published: string; // ISO
+  /** Rebuilt from the log (`carriedStories`): never recent (`recentIn`), as an entry logged before 2026-11-16 has its first-seen date as `published`. */
+  carried?: true;
   /** Present only when Jev flagged it as a security event (`judgeSecurityStories`); confirmed: the claim is backed. */
   security?: { confirmed: boolean };
 }
@@ -46,7 +48,8 @@ export type StoryRow = Numbered<
     | "description"
     | "opening"
     | "security"
-  >
+  > &
+    Partial<Pick<Story, "published">>
 >;
 
 /** The link's host, which often says what a title does not (arxiv.org, a lab's blog); "" for a bad URL. */
@@ -161,6 +164,7 @@ export interface LoggedStory {
   points: number; // latest fetched
   comments: number; // latest fetched
   description?: string; // cut at LOGGED_DESCRIPTION_CHARS, for Trends' Most discussed summaries
+  published?: string; // ISO; absent in entries logged before 2026-11-16
   firstSeen: string; // CST date
   lastSeen: string; // CST date
   shown?: string; // CST date a page first showed it
@@ -239,7 +243,9 @@ export function splitPool(
  * The stories Spotted's cap cut yesterday (`cut`) that no page showed and today's fetch did not
  * return, rebuilt from the log for one more chance in today's pool. On 2026-10-25 a Dev.to story
  * about OpenShell (agents 0.99) was cut by the cap and Dev.to's 2-day window dropped it the next day.
- * Its publish date is unknown: the log's first-seen date stands in.
+ * Its publish date is the log's (an entry logged before 2026-11-16 has none: its first-seen date stands
+ * in). `carried` marks it, so it is never recent: that stand-in can fall within the last 24 hours of a
+ * run early in the CST day.
  */
 export function carriedStories(log: SpottedLog, fetched: Story[], dateStr: string): Story[] {
   const yesterday = daysBefore(dateStr, 1);
@@ -259,7 +265,8 @@ export function carriedStories(log: SpottedLog, fetched: Story[], dateStr: strin
       points: e.points,
       comments: e.comments,
       ...describedBy(e.description),
-      published: `${e.firstSeen}T00:00:00Z`,
+      published: e.published ?? `${e.firstSeen}T00:00:00Z`,
+      carried: true as const,
     }));
 }
 
@@ -289,6 +296,8 @@ export function nextLog(
       points: s.points,
       comments: s.comments,
       ...(s.description ? { description: s.description.slice(0, LOGGED_DESCRIPTION_CHARS) } : {}),
+      // A carried story's own publish time, not a stand-in, unless it was carried in already.
+      ...(s.carried ? (prev?.published ? { published: prev.published } : {}) : { published: s.published }),
       firstSeen: prev?.firstSeen ?? dateStr,
       lastSeen: dateStr,
       ...(prev?.shown ? { shown: prev.shown } : {}),
@@ -345,14 +354,14 @@ function claimRows<T extends Pick<Story, "url" | "security">>(
   cap: number,
   taken: Set<string>,
   onDrop?: (story: T, reason: DroppedReason) => void,
-  /** A floor on each row: a story under it is dropped as `threshold`. */
-  passes?: (story: T) => boolean,
+  /** A floor on each row, given the rows this call claimed so far: a story under it is dropped as `threshold`. */
+  passes?: (story: T, claimed: number) => boolean,
 ): T[] {
   const rows: T[] = [];
   let counted = 0;
   for (const s of stories) {
     const own = s.security !== undefined;
-    if (passes && !passes(s)) {
+    if (passes && !passes(s, counted)) {
       onDrop?.(s, "threshold");
       continue;
     }
@@ -393,6 +402,20 @@ export const SPOTTED_MIN_POINTS: Record<StorySource, number> = { hn: 30, lobster
  * 2026-11). Dev.to keeps the Spotted floor: its flagged rows are personal accounts, not advisories.
  */
 export const SECURITY_MIN_POINTS: Record<StorySource, number> = { hn: 10, lobsters: 5, devto: 25 };
+/**
+ * Once a page has this many rows, a further row also needs a description or an article opening:
+ * four of eight models rows showed only a title on 2026-11-08. A flagged story skips it and is not counted.
+ */
+export const SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE = 3;
+
+/**
+ * Whether a story is in the day's window (`inDayWindow`): a story inside it beats an older one at any
+ * points (on 2026-11-08, 5 of 8 agents rows were older than 24 hours and cut stories from inside it).
+ * A carried story is never recent; without a date nothing is.
+ */
+export function recentIn(dateStr: string | undefined): (s: Pick<Story, "published" | "carried">) => boolean {
+  return (s) => dateStr !== undefined && !s.carried && inDayWindow(s.published, dateStr);
+}
 
 /** Dev.to challenge entries open with this line: three Hacktoberfest entries in two days on 2026-10-25/26. */
 export const isContestEntry = (s: Pick<Story, "title" | "description">): boolean =>
@@ -400,12 +423,15 @@ export const isContestEntry = (s: Pick<Story, "title" | "description">): boolean
 
 /**
  * Each page's rows: per source up to SPOTTED_PER_SOURCE, sources in SPOTTED_PER_SOURCE order,
- * ranked by points, topic probability breaking ties; numbered across pages in SPOTTED_PAGES order.
+ * ranked by points, topic probability breaking ties, with the stories published since 12:00 CST
+ * the day before `dateStr` (when given) first, a carried story never among them; numbered across pages in SPOTTED_PAGES order.
  * Left out before ranking (`threshold`): a topic probability under SPOTTED_MIN_TOPIC_PROBABILITY,
  * a story over SPOTTED_MAX_AGE_DAYS old (when `dateStr` is given) and a contest entry; while
- * ranking, a story under SPOTTED_MIN_POINTS.
+ * ranking, a story under SPOTTED_MIN_POINTS, and one without a description or article opening once
+ * its page has SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE rows.
  * A story Jev flagged as a security event (`security`) has its own slot: it skips the per-source cap
- * and does not count toward it, and needs SECURITY_MIN_POINTS instead of SPOTTED_MIN_POINTS. The topic bar stays on
+ * and the description rule and does not count toward either, and needs SECURITY_MIN_POINTS instead of
+ * SPOTTED_MIN_POINTS. The topic bar stays on
  * purpose: the maintainer deferred the page of a flagged story (.scratch/security-section/spec.md).
  * Each link once: a row claims its link in that order, so a copy below its source's cut, or on no
  * page, leaves the link to a copy that makes a row. `pageOf` is null for a story no page takes;
@@ -421,6 +447,7 @@ export function selectSpotted(
   const sources = Object.keys(SPOTTED_PER_SOURCE) as StorySource[];
   const probability = (s: Story) => opts.probabilityOf?.(s);
   const oldest = opts.dateStr ? daysBefore(opts.dateStr, SPOTTED_MAX_AGE_DAYS) : "";
+  const isRecent = recentIn(opts.dateStr);
   const eligible = stories.filter((s) => {
     if (pageOf(s) === null) {
       dropped?.set(s.id, "routing");
@@ -441,13 +468,22 @@ export function selectSpotted(
       for (const source of sources) {
         const ranked = eligible
           .filter((s) => s.source === source && pageOf(s) === page)
-          .sort((a, b) => b.points - a.points || (probability(b) ?? 1) - (probability(a) ?? 1));
+          .sort(
+            (a, b) =>
+              Number(isRecent(b)) - Number(isRecent(a)) ||
+              b.points - a.points ||
+              (probability(b) ?? 1) - (probability(a) ?? 1),
+          );
         const claimed = claimRows(
           ranked,
           SPOTTED_PER_SOURCE[source],
           taken,
           (s, reason) => dropped?.set(s.id, reason),
-          (s) => s.points >= (s.security ? SECURITY_MIN_POINTS : SPOTTED_MIN_POINTS)[source],
+          (s, sourceRows) =>
+            s.points >= (s.security ? SECURITY_MIN_POINTS : SPOTTED_MIN_POINTS)[source] &&
+            (s.security !== undefined ||
+              rows.filter((r) => !r.security).length + sourceRows < SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE ||
+              Boolean(s.description?.trim() || s.opening?.trim())),
         );
         rows.push(...claimed);
       }
