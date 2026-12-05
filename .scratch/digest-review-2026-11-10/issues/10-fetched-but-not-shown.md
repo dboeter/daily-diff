@@ -16,16 +16,12 @@ Related: issue 08 covers news no source fetches, and its last item asks the same
 
 ## Decide
 
-- [x] Same event, several submissions: rank the event once, by its best or summed points, before the row cap (Jev's same-event check already groups them after selection)
+- [ ] Same event, several submissions: rank the event once, by its best or summed points, before the row cap (Jev's same-event check already groups them after selection)
 - [ ] The Hacker News cap of 6 rows a page on a launch day: keep it, or let it grow with the number of stories over the topic bar
 - [ ] AI Policy: replay the four dropped items in the Jev lab (`scripts/jev-lab.ts`) and decide whether a jurisdiction with no kept item takes its best item near the bar, as a data section does
-- [x] Review repo: a story the Overview lists ("Also talked about", `talked-about.json`) counts as shown. `scripts/collect.sh` and `scripts/candidates.py` do not read that file, so the TPU story reads as `excluded`
+- [ ] Review repo: a story the Overview lists ("Also talked about", `talked-about.json`) counts as shown. `scripts/collect.sh` and `scripts/candidates.py` do not read that file, so the TPU story reads as `excluded`
 
 ## Comments
 
 - 2026-11-11: the maintainer chose a dedicated Security section on every page, incidents and fixes: `../../security-section/spec.md`. It gives a security story its own slots, so the Fireworks case leaves this issue; the row cap and the policy items stay here.
 - 2026-11-11, later: the placement changed. There is no Security section: a severe incident is a banner on every page, and any other flagged story is marked and keeps an own slot where it shows today. The Fireworks case is still covered by that slot.
-- 2026-11-16:
-  - Same event: no change (maintainer, 2026-11-15). Ranking an event by its best submission changes no row: that submission already ranks at its own points, and `dropSameDayRepeats` removes the weaker copies after selection and refills their slots. Only summed points could lift an event, at an estimated 70,000 to 95,000 Jev tokens a night (50 to 68 routed stories a day, 11-04 to 11-15), and the security slot already covers the Fireworks case.
-  - Review repo: `scripts/candidates.py` reads `talked-about.json`, so an Overview story is `shown` (`shown_in: overview`); the TPU story of 11-10 now reads as shown (`~/daily-diff-review` `a3006c0`).
-  - Still open: the Hacker News cap on a launch day, and the AI Policy replay in the Jev lab (it spends TypeSafe credits: needs the balance first).

@@ -385,6 +385,10 @@ describe("buildCandidates", () => {
   it("is empty when nothing was fetched", () => {
     expect(buildCandidates(nothing)).toEqual([]);
   });
+
+  it("lists no post of a lab on its first crawl: those are its back catalogue, not the day's news", () => {
+    expect(buildCandidates({ ...nothing, labs: [{ ...labs[0]!, isFirstRun: true }] })).toEqual([]);
+  });
 });
 
 describe("candidatesFile", () => {

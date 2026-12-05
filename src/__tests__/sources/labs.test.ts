@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { afterEach, describe, it, expect, vi } from "vitest";
 import {
-  parseIndexLinks,
   loadLabsState,
   fetchSiteContent,
   parseSitemapUrls,
@@ -304,15 +303,23 @@ describe("fetchSiteContent", () => {
 describe("Meta AI's blog index", () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it("lists a post linked with and without its trailing slash once", () => {
-    const html = `<a href="/blog/muse-spark/">a</a><a href="https://ai.meta.com/blog/muse-spark">b</a>`;
-    expect(
-      parseIndexLinks(
-        html,
-        /href="((?:https:\/\/ai\.meta\.com)?\/blog\/[a-z0-9-]+\/?)"/gi,
-        "https://ai.meta.com/blog/",
-      ),
-    ).toEqual(["https://ai.meta.com/blog/muse-spark/"]);
+  it("lists a post linked with and without its trailing slash, or in another case, once", async () => {
+    const html =
+      `<a href="/blog/muse-spark/">a</a><a href="https://ai.meta.com/blog/muse-spark">b</a>` +
+      `<a href="/blog/Muse-Spark/">c</a><a href="/blog/llama_4.1-notes/">d</a>`;
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
+      String(input) === "https://ai.meta.com/blog/"
+        ? new Response(html)
+        : new Response("<title>A post</title>"),
+    );
+    const state = emptyState();
+    state.meta.seenUrls = { "https://ai.meta.com/blog/older-post/": "seen" };
+    const result = await fetchSiteContent("meta", state, "2026-11-15");
+    expect(result.newItems.map((i) => i.url)).toEqual([
+      "https://ai.meta.com/blog/muse-spark/",
+      "https://ai.meta.com/blog/llama_4.1-notes/",
+    ]);
   });
 
   it("lists its post links, absolute and once each, without the index's own pages", async () => {
@@ -337,8 +344,54 @@ describe("Meta AI's blog index", () => {
   });
 });
 
+describe("a post page without a title", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("takes its title from the URL slug, not an empty Post cell", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
+      String(input).endsWith("/sitemap.xml")
+        ? new Response("<urlset><url><loc>https://deepmind.google/blog/gemini-robotics/</loc></url></urlset>")
+        : new Response("<html><body><div id='root'></div></body></html>"),
+    );
+    const state = emptyState();
+    state.deepmind.seenUrls = { "https://deepmind.google/blog/older/": "seen" };
+    const result = await fetchSiteContent("deepmind", state, "2026-11-15");
+    expect(result.newItems.map((i) => i.title)).toEqual(["Gemini Robotics"]);
+  });
+});
+
 describe("loadLabsState", () => {
   afterEach(() => vi.restoreAllMocks());
+
+  it.each([
+    ["null", null],
+    ["an array", []],
+    ["a lab that is null", { meta: null }],
+    ["a lab without seenUrls", { meta: { lastChecked: "x", seenUrls: null } }],
+  ])("reads %s as empty for that lab, and logs it", (_, saved) => {
+    vi.spyOn(fs, "readFileSync").mockReturnValue(JSON.stringify(saved));
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(loadLabsState()).toEqual(emptyState());
+    expect(warn).toHaveBeenCalled();
+  });
+
+  it("drops a malformed newOn and keeps the lab's seen URLs", () => {
+    const seenUrls = { "https://ai.meta.com/blog/a/": "seen" };
+    const saved = { meta: { lastChecked: "x", seenUrls, newOn: { date: "2026-11-15", urls: "bad" } } };
+    vi.spyOn(fs, "readFileSync").mockReturnValue(JSON.stringify(saved));
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(loadLabsState().meta).toEqual({ lastChecked: "x", seenUrls });
+  });
+
+  it("reads a missing file as empty, and logs it", () => {
+    vi.spyOn(fs, "readFileSync").mockImplementation(() => {
+      throw new Error("ENOENT");
+    });
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(loadLabsState()).toEqual(emptyState());
+    expect(warn).toHaveBeenCalled();
+  });
 
   it("reads a lab missing from an older labs-state.json as empty, so its next fetch is a first crawl", async () => {
     const saved = {

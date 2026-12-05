@@ -572,7 +572,7 @@ export const MODELS_STATE_FILE = "digests/models-state.json";
 /** Lab announcements rows; the rest is one "N more posts not shown." line. */
 export const LAB_POSTS_MAX = 15;
 
-/** The sitemaps' new posts, newest first; a first-crawled site only gets a count line: every URL in its sitemaps is new. */
+/** The labs' new posts (sitemaps, Meta AI's index page), newest first; a first-crawled lab only gets a count line: every URL it lists is new. */
 export function labPosts(labs: LabsFetchResult[]): LabPost[] {
   return labs
     .filter((r) => !r.isFirstRun)
@@ -581,10 +581,10 @@ export function labPosts(labs: LabsFetchResult[]): LabPost[] {
 }
 
 /**
- * The labs' new posts, a post without page text (OpenAI's pages answer 403 on CI) given the
- * description of a Hacker News story with its link: the linked page's own meta description. Not a
- * Lobste.rs story's, which opens with the submitter's words, and the summaries prompt reads it as
- * the lab's page text. A post with page text keeps it.
+ * The labs' new posts, a post without page text (OpenAI's pages answer 403 on CI; a Meta AI post
+ * whose page fetch failed) given the description of a Hacker News story with its link: the linked
+ * page's own meta description. Not a Lobste.rs story's, which opens with the submitter's words, and
+ * the summaries prompt reads it as the lab's page text. A post with page text keeps it.
  */
 export function labPostsWithStoryText(labs: LabsFetchResult[], stories: Story[]): LabsFetchResult[] {
   const described = new Map<string, string>();
@@ -601,9 +601,9 @@ export function labPostsWithStoryText(labs: LabsFetchResult[], stories: Story[])
 }
 
 /**
- * The models page: Highlights, Lab announcements (the sitemaps' new posts,
- * newest first, at most LAB_POSTS_MAX; a lab on its first crawl gets one line
- * with its count instead), New on OpenRouter (models listed in the last 2 days
+ * The models page: Highlights, Lab announcements (the labs' new posts from their
+ * sitemaps or index page, newest first, at most LAB_POSTS_MAX; a lab on its first
+ * crawl gets one line with its count instead), New on OpenRouter (models listed in the last 2 days
  * that no earlier page listed), the stealth table (always shown) and Spotted.
  * Two LLM calls: the posts' and models' row summaries, then Highlights over the
  * rendered sections. A failed summaries call shows the descriptions, a failed
