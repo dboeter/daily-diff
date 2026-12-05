@@ -13,7 +13,137 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-models.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 04 Dec 2026 00:59:35 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 07:31:14 +0000</lastBuildDate>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-05</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-05/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-05/ai-models</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-05 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Lab posts: 1 | New models: 1 | Spotted: 7 | Generated: 2026-12-05 07:27 UTC Highlights Qwen4 35B A3B is an open-weight multimodal model from Alibaba&amp;#39;s Qwen team with a 1M-token context, aimed at coding, tool-driven agents, and long-running knowledge work. BFL presents FLUX 3.1 Image, which it claims is the fastest frontier image model in the world. Anthropic shares its pre...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-05</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-05">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-05/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-05/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-05/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Lab posts: 1 | New models: 1 | Spotted: 7 | Generated: 2026-12-05 07:27 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>Qwen4 35B A3B is an open-weight multimodal model from Alibaba&#39;s Qwen team with a 1M-token context, aimed at coding, tool-driven agents, and long-running knowledge work.</li>
+<li>BFL presents FLUX 3.1 Image, which it claims is the fastest frontier image model in the world.</li>
+<li>Anthropic shares its pretraining loss curve, weighing how loss works as a measure for pacing the frontier while avoiding recursive self-improvement beyond human oversight.</li>
+</ul>
+<hr>
+<h2>Lab announcements</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Lab</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-04</td>
+<td align="left"><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Measuring model capabilities for pacing the frontier</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic&#39;s post shares its pretraining loss curve in response to OpenAI Chief Scientist Jakub Pachocki&#39;s pretraining loss trend, expanding on the advantages and disadvantages of loss as a pacing measure to help avoid recursive self-improvement without human oversight.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>New on OpenRouter</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Listed</th>
+<th align="left">Model</th>
+<th align="left">Context</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-04</td>
+<td align="left"><a href="https://openrouter.ai/qwen/qwen4-35b-a3b">Qwen: Qwen4 35B A3B</a> <code>qwen/qwen4-35b-a3b</code></td>
+<td align="left">1M</td>
+<td align="left">Qwen4-35B-A3B is an open-weight multimodal model from Alibaba&#39;s Qwen team, suited for coding, tool-driven agents, and long-running knowledge work.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Stealth models on OpenRouter</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Listed</th>
+<th align="left">Model</th>
+<th align="left">Expires</th>
+<th align="left">Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-04</td>
+<td align="left"><a href="https://openrouter.ai/stealth/tinsel-alpha">Tinsel Alpha</a> <code>stealth/tinsel-alpha</code></td>
+<td align="left">—</td>
+<td align="left">🆕 new</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/">Google sent me to collections: GCP&#39;s 20-min AI alert fired 10h late ($76K bill)</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50760520">588 points, 328 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><a href="https://futurism.com/artificial-intelligence/openai-financial-trouble">OpenAI Is Struggling to Raise Capital: &quot;Air has come out of the bubble&quot;</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50756365">362 points, 334 comments</a></td>
+<td align="left">Futurism reports that OpenAI is having trouble reaching a recently lowered fundraising goal as investors stay skeptical of its spending.</td>
+</tr>
+<tr>
+<td align="left">🔓 <a href="https://spectrum.ieee.org/anthropic-ipo-security">Claude still falls for old jailbreak exploits</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50764475">345 points, 195 comments</a></td>
+<td align="left">IEEE Spectrum reports that Claude still falls for old jailbreak exploits, and that its maker seems unresponsive to reports of pre-existing vulnerabilities in the chatbot.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off">Fears over OpenAI missing revenue targets prompt tech sell-off</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50760716">258 points, 148 comments</a></td>
+<td align="left">The Guardian reports that concerns about OpenAI missing revenue targets triggered a tech sell-off, with the ChatGPT maker said to have struggled to grow sales since September and facing pressure ahead of a possible IPO.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://bfl.ai/blog/flux-3-1">Flux 3.1 Image</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50750293">183 points, 76 comments</a></td>
+<td align="left">BFL presents FLUX 3.1 Image, which it claims is the fastest frontier image model in the world.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf">OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50769342">166 points, 89 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><a href="https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/">OpenAI&#39;s matrix multiplication paper solved a harder problem in computer science</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50767519">162 points, 25 comments</a></td>
+<td align="left">New Scientist reports that a mathematics paper OpenAI published last week, generated by its AI, turns out to solve a much tougher problem, and the finding suggests no one at OpenAI had realized what the model achieved.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Models &amp; Labs 2026-12-04</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-04/ai-models</link>
@@ -3394,144 +3524,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/chet103cc/nano-banana-21-fourteen-references-four-that-matter-247b">59 reactions, 4 comments</a></td>
 <td align="left">The author tested Nano Banana 2.1 with fourteen reference images and discovered only four actually mattered; using all fourteen degraded the result.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-03</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-03/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-03/ai-models</guid>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-03 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Lab posts: 5 | New models: 1 | Spotted: 7 | Generated: 2026-11-03 06:30 UTC Highlights Z.ai releases GLM 5.3 FlashX Legal on OpenRouter, a native multimodal model with 1M-token context accepting text, image, and video input for legal-domain tasks. LongCat-2.5 launches as a 1.6-trillion-parameter multimodal model trained entirely on domestically produced chips. Research demonst...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-03</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-03">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-03/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-03/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-03/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Lab posts: 5 | New models: 1 | Spotted: 7 | Generated: 2026-11-03 06:30 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Z.ai releases GLM 5.3 FlashX Legal on OpenRouter, a native multimodal model with 1M-token context accepting text, image, and video input for legal-domain tasks.</li>
-<li>LongCat-2.5 launches as a 1.6-trillion-parameter multimodal model trained entirely on domestically produced chips.</li>
-<li>Research demonstrates frontier LLMs can natively read and write neural-network weights, surpassing human and conventional algorithm performance.</li>
-</ul>
-<hr>
-<h2>Lab announcements</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Lab</th>
-<th align="left">Post</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-03</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/lifeval/">Lifeval</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-03</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/scaling-git-at-openai/">Scaling Git At Openai</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-03</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/dan-driscoll-joins-openai/">Dan Driscoll Joins Openai</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-03</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/forward-deployed-engineering-means/">Forward Deployed Engineering Means</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-03</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/grid-protectors-program/">Grid Protectors Program</a></td>
-<td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>New on OpenRouter</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Model</th>
-<th align="left">Listed</th>
-<th align="left">Context</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://openrouter.ai/z-ai/glm-5.3-flashx-legal">Z.ai: GLM 5.3 FlashX Legal</a> <code>z-ai/glm-5.3-flashx-legal</code></td>
-<td align="left">2026-11-02</td>
-<td align="left">1M</td>
-<td align="left"><code>GLM-5.3-FlashX-Legal</code> (<code>GLM-Legal</code>) is Z.ai&#39;s legal-domain variant of <code>GLM-5.3-FlashX</code>, a native multimodal model that accepts text, image, and video input and produces text.</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://www.businessinsider.com/anthropic-claude-internal-ai-use-exceeds-employee-pay-tokens-2026-11">Anthropic&#39;s internal AI use, at retail prices, now exceeds its employee pay</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50339494">310 points, 246 comments</a></td>
-<td align="left">Anthropic’s IPO filing shows its internal AI usage, valued at retail prices, now exceeds total employee compensation.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.cnbc.com/2026/11/02/anthropic-ant-s-1-quarter-financials.html">Anthropic reports $17B in Q3 revenue, commitments of $895B in revised S-1</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50337439">228 points, 270 comments</a></td>
-<td align="left">Anthropic’s revised S‑1 reports $17 billion in Q3 revenue and $895 billion in committed spending.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.regenerator1.com/p/anthropics-growth-just-flattened">Anthropic&#39;s growth just flattened</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50344958">197 points, 226 comments</a></td>
-<td align="left">An analysis of monthly metrics indicates Anthropic’s growth has plateaued.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://stephenjgallagher.substack.com/p/ai-can-draw-blueprints-now">Claude Opus 5.5 Can Draw Permit-Level Architectural Drawings</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50339224">94 points, 31 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://longcat.ai/blog/longcat-2.5/">LongCat-2.5: Native Multimodality for Agentic Tasks</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50337716">82 points, 22 comments</a></td>
-<td align="left">LongCat‑2.5 is a 1.6 trillion‑parameter multimodal model trained entirely on domestically produced chips.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.ft.com/content/4d91dbab-6fe4-45ab-beee-d77e091cb37f">Anthropic reveals $900B AI spending commitments ahead of IPO</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50342424">71 points, 44 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://rikiyat.github.io/blog/weight-space-programming/">Sparks of Weight-Space Programming: LLMs can natively read &amp; write neural network weights</a></td>
-<td align="left">Lobste.rs</td>
-<td align="left"><a href="https://lobste.rs/s/u7wdqj/sparks_weight_space_programming_llms_can">14 points, 1 comment</a></td>
-<td align="left">Research demonstrates that frontier LLMs can natively read and write neural‑network weights, surpassing human and conventional algorithm performance.</td>
 </tr>
 </tbody></table>
 <hr>

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T00:59:35.000Z",
+  "generated": "2026-12-05T07:31:14.509Z",
   "labels": {
     "ai-agents": "AI Agents",
     "ai-models": "AI Models & Labs",
@@ -48,6 +48,15 @@
     "What to do"
   ],
   "dates": [
+    {
+      "date": "2026-12-05",
+      "reports": [
+        "ai-agents",
+        "ai-models",
+        "ai-policy",
+        "ai-data"
+      ]
+    },
     {
       "date": "2026-12-04",
       "reports": [
