@@ -24,7 +24,9 @@ export interface Story {
   discussionUrl: string; // HN item page, Lobste.rs comments, the Dev.to article
   points: number; // HN points, Lobste.rs score, Dev.to positive reactions
   comments: number;
-  description?: string; // HN page description, Lobste.rs text or page description, Dev.to description
+  description?: string; // HN page description or text post's text, Lobste.rs text or page description, Dev.to description
+  /** The article's opening when the page has no description (`storyText`): the summaries prompt reads it, news matching and Jev do not. */
+  opening?: string;
   published: string; // ISO
   /** Present only when Jev flagged it as a security event (`judgeSecurityStories`); confirmed: the claim is backed. */
   security?: { confirmed: boolean };
@@ -34,7 +36,16 @@ export interface Story {
 export type StoryRow = Numbered<
   Pick<
     Story,
-    "id" | "source" | "title" | "url" | "discussionUrl" | "points" | "comments" | "description" | "security"
+    | "id"
+    | "source"
+    | "title"
+    | "url"
+    | "discussionUrl"
+    | "points"
+    | "comments"
+    | "description"
+    | "opening"
+    | "security"
   >
 >;
 
@@ -91,6 +102,12 @@ const describedBy = (description: string | undefined) => {
   return d ? { description: d } : {};
 };
 
+/** `cleanStoryDescription` as an optional `opening` field: it drops the cut's trailing ellipsis too. */
+const openedBy = (opening: string | undefined) => {
+  const o = cleanStoryDescription(opening);
+  return o ? { opening: o } : {};
+};
+
 /** Every fetched story, shown before or not: the log takes the latest counts of each. */
 export function storiesFrom(hn: HnData, lobsters: LobstersData, devto: DevtoData): Story[] {
   return [
@@ -103,6 +120,7 @@ export function storiesFrom(hn: HnData, lobsters: LobstersData, devto: DevtoData
       points: s.points,
       comments: s.comments,
       ...describedBy(s.description),
+      ...openedBy(s.opening),
       published: s.createdAt,
     })),
     ...lobsters.stories.map((s): Story => ({
@@ -114,6 +132,7 @@ export function storiesFrom(hn: HnData, lobsters: LobstersData, devto: DevtoData
       points: s.score,
       comments: s.commentCount,
       ...describedBy(s.description),
+      ...openedBy(s.opening),
       published: s.publishedAt,
     })),
     ...devto.articles.map((a): Story => ({

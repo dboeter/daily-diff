@@ -74,13 +74,13 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -140,7 +140,7 @@ jobs:
       - name: Upload LLM prompts
         if: ${{ !cancelled() }}
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: llm-prompts-${{ github.run_id }}
           path: llm-capture/
@@ -204,7 +204,7 @@ jobs:
           fi
           git pull --rebase
           pnpm manifest
-          git add site/manifest.json site/feed.xml site/feeds/
+          git add site/manifest.json site/feed.xml site/feeds/ site/llms.txt
           if ! git diff --cached --quiet; then
             git commit -m "chore: update manifest.json"
           fi

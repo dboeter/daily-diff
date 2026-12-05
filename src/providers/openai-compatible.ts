@@ -5,7 +5,24 @@
  */
 
 import OpenAI from "openai";
-import { EmptyResponseError, type LlmProvider, TruncatedResponseError } from "./types.ts";
+import { EmptyResponseError, type LlmProvider, type LlmUsage, TruncatedResponseError } from "./types.ts";
+
+/**
+ * OpenRouter adds `cost` to every answer's usage, in its credits, whose "base currency is US
+ * dollars" (openrouter.ai/docs/faq). The other providers send no cost.
+ */
+function usageOf(model: string, usage: OpenAI.CompletionUsage | undefined): LlmUsage | undefined {
+  if (!usage) return undefined;
+  const cost = "cost" in usage ? usage.cost : undefined;
+  const reasoning = usage.completion_tokens_details?.reasoning_tokens;
+  return {
+    model,
+    input: usage.prompt_tokens,
+    output: usage.completion_tokens,
+    ...(reasoning !== undefined ? { reasoning } : {}),
+    ...(typeof cost === "number" ? { cost } : {}),
+  };
+}
 
 /**
  * Per-request timeout. Just over OpenRouter's 5-minute gateway timeout, so its
@@ -39,7 +56,7 @@ export abstract class OpenAICompatibleProvider implements LlmProvider {
     });
   }
 
-  async call(prompt: string, maxTokens: number): Promise<string> {
+  async call(prompt: string, maxTokens: number, onUsage?: (usage: LlmUsage) => void): Promise<string> {
     const response = await this.client.chat.completions.create({
       ...this.extraBody,
       model: this.model,
@@ -54,6 +71,8 @@ export abstract class OpenAICompatibleProvider implements LlmProvider {
       const body = JSON.stringify((response as { error?: unknown }).error ?? response);
       throw new Error(`${this.name} returned no choices: ${body.slice(0, 500)}`);
     }
+    const usage = usageOf(response.model ?? this.model, response.usage);
+    if (usage) onUsage?.(usage);
     const choice = response.choices[0];
     // Before the empty check: a reasoning model that spends the whole budget
     // thinking returns "length" with no content, and that is worth a retry.

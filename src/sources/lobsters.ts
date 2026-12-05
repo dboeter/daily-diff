@@ -5,7 +5,7 @@
 
 import { nowMs } from "../core/clock.ts";
 import { plainText } from "../core/rss.ts";
-import { DESCRIPTION_MAX_CHARS, pageDescription } from "./hn.ts";
+import { DESCRIPTION_MAX_CHARS, storyText } from "./hn.ts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -22,6 +22,8 @@ export interface LobstersStory {
   publishedAt: string;
   /** The submitter's text, else the linked page's meta description; absent when neither has one. */
   description?: string;
+  /** Its article's opening when the page has no meta description (`storyText`); for the summaries only. */
+  opening?: string;
 }
 
 export interface LobstersData {
@@ -79,11 +81,10 @@ export function toLobstersStory(s: LobstersApiStory): LobstersStory {
   };
 }
 
-/** A link story without the submitter's text gets its page's description, as an HN story does. */
+/** A link story without the submitter's text gets its page's description or article opening, as an HN story does. */
 async function withDescription(story: LobstersStory): Promise<LobstersStory> {
   if (story.description || story.url === story.commentsUrl) return story;
-  const description = await pageDescription(story.url);
-  return description ? { ...story, description } : story;
+  return { ...story, ...(await storyText(story.url)) };
 }
 
 // ---------------------------------------------------------------------------

@@ -10,6 +10,12 @@ The reports are Markdown files in [`digests/`](../digests/). The same files are 
 
 **[feed.xml](https://dboeter.github.io/daily-diff/feed.xml)** carries the latest 30 reports of every type. Each report also has its own feed, `feeds/<id>.xml` (e.g. [`feeds/ai-data.xml`](https://dboeter.github.io/daily-diff/feeds/ai-data.xml) for Data Engineering alone).
 
+## Latest pages and llms.txt
+
+**`latest/<id>.md`** always serves a report's newest edition, e.g. [`latest/ai-data.md`](https://dboeter.github.io/daily-diff/latest/ai-data.md), so a script or an AI client can fetch it without looking up the date first. A specific day is at `digests/YYYY-MM-DD/<id>.md`. The newest day's `highlights.json`, `talked-about.json` and `coming-up.json` are under `latest/` too.
+
+**[llms.txt](https://dboeter.github.io/daily-diff/llms.txt)** lists those pages and JSON files, the feeds and the MCP server for an AI client, in the [llms.txt](https://llmstxt.org) format. It sits under `/daily-diff/`, not at the domain root, so a crawler that only checks the root does not find it.
+
 ## MCP server
 
 **`https://daily-diff-mcp.dboeter.workers.dev`** is a [Model Context Protocol](https://modelcontextprotocol.io) server (a Cloudflare Worker in `mcp/`) that reads the reports from GitHub Pages. Add it to any client as an HTTP MCP server, e.g. `claude mcp add --transport http daily-diff https://daily-diff-mcp.dboeter.workers.dev`.
