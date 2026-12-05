@@ -16,6 +16,22 @@ export function daysBefore(dateStr: string, days: number): string {
   return new Date(Date.parse(dateStr) - days * DAY_MS).toISOString().slice(0, 10);
 }
 
+/** The day's window (`inDayWindow`) opens at 12:00 CST (04:00 UTC) on the day before the run's CST date. */
+const DAY_WINDOW_DAYS = 1;
+const DAY_WINDOW_START_UTC = "04:00:00";
+
+/**
+ * Whether `published` is in the day's window of the run's CST date `dateStr`: since 12:00 CST the day
+ * before, about 24 hours before the late-starting scheduled run, anchored to the date so a re-run hours
+ * later ranks the same. A date without a time (a vendor note's) counts from the day before, and a
+ * later date (a note dated by its coming release) is in it; "" or an unparsable date is not.
+ */
+export function inDayWindow(published: string, dateStr: string): boolean {
+  const since = daysBefore(dateStr, DAY_WINDOW_DAYS);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(published)) return published >= since;
+  return Date.parse(published) >= Date.parse(`${since}T${DAY_WINDOW_START_UTC}Z`);
+}
+
 /** Format a Date as a compact UTC string like "2026-03-11 00:00". */
 export function toUtcStr(date: Date): string {
   return date.toISOString().slice(0, 16).replace("T", " ");

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { toCstDateStr, toUtcStr, weekdayOf, isWeeklyRun } from "../../core/date.ts";
+import { toCstDateStr, toUtcStr, weekdayOf, isWeeklyRun, inDayWindow } from "../../core/date.ts";
 
 describe("toCstDateStr", () => {
   it("shifts a late-UTC timestamp to the next CST day", () => {
@@ -45,5 +45,19 @@ describe("isWeeklyRun", () => {
 
   it("can be forced on any day", () => {
     expect(isWeeklyRun("2026-10-04", true)).toBe(true);
+  });
+});
+
+describe("inDayWindow", () => {
+  it("opens at 12:00 CST (04:00 UTC) the day before the run's date", () => {
+    expect(inDayWindow("2026-12-03T03:59:59Z", "2026-12-04")).toBe(false);
+    expect(inDayWindow("2026-12-03T04:00:00Z", "2026-12-04")).toBe(true);
+  });
+
+  it("counts a date without a time from the day before, a later date in, and no date out", () => {
+    expect(inDayWindow("2026-12-03", "2026-12-04")).toBe(true);
+    expect(inDayWindow("2026-12-02", "2026-12-04")).toBe(false);
+    expect(inDayWindow("2026-12-10", "2026-12-04")).toBe(true);
+    expect(inDayWindow("", "2026-12-04")).toBe(false);
   });
 });

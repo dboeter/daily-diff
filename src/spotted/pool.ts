@@ -6,7 +6,7 @@
  */
 
 import path from "node:path";
-import { daysBefore } from "../core/date.ts";
+import { daysBefore, inDayWindow } from "../core/date.ts";
 import { loadItemsFile, saveItemsFile, type DroppedReason, type ItemsFile } from "../core/jev.ts";
 import { numberRows, type Numbered } from "../reports/summarized-table.ts";
 import type { HnData } from "../sources/hn.ts";
@@ -408,22 +408,13 @@ export const SECURITY_MIN_POINTS: Record<StorySource, number> = { hn: 10, lobste
  */
 export const SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE = 3;
 
-/** The day's window (`recentIn`) opens at 12:00 CST (04:00 UTC) on the day before the run's CST date. */
-const RECENT_WINDOW_DAYS = 1;
-const RECENT_WINDOW_START_UTC = "04:00:00";
-
 /**
- * Whether a story is in the day's window: a story inside it beats an older one at any points (on
- * 2026-11-08, 5 of 8 agents rows were older than 24 hours and cut stories from inside it). Anchored
- * to the CST date, not the run's start, so a re-run hours later ranks the same rows; 12:00 CST
- * (04:00 UTC) the day before is about 24 hours before the late-starting scheduled run. A carried
- * story is never recent; without a date nothing is.
+ * Whether a story is in the day's window (`inDayWindow`): a story inside it beats an older one at any
+ * points (on 2026-11-08, 5 of 8 agents rows were older than 24 hours and cut stories from inside it).
+ * A carried story is never recent; without a date nothing is.
  */
 export function recentIn(dateStr: string | undefined): (s: Pick<Story, "published" | "carried">) => boolean {
-  const since = dateStr
-    ? Date.parse(`${daysBefore(dateStr, RECENT_WINDOW_DAYS)}T${RECENT_WINDOW_START_UTC}Z`)
-    : undefined;
-  return (s) => since !== undefined && !s.carried && Date.parse(s.published) >= since;
+  return (s) => dateStr !== undefined && !s.carried && inDayWindow(s.published, dateStr);
 }
 
 /** Dev.to challenge entries open with this line: three Hacktoberfest entries in two days on 2026-10-25/26. */

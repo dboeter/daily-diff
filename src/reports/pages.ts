@@ -1003,6 +1003,7 @@ export async function buildDataReport(
     fetched: community.counts,
     taken: community.taken,
     numberAfter: items.length + releases.length,
+    dateStr,
   });
   if (community.feeds.length) {
     console.log(`  Saved ${saveFile(selection.traceFile, dateStr, "community-trace.json")}`);

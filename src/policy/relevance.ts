@@ -5,6 +5,7 @@
  * is asked once (a stage item once per stage). Without Jev, watchlisted items and keyword hits are kept.
  */
 
+import { inDayWindow } from "../core/date.ts";
 import path from "node:path";
 import {
   droppedFor,
@@ -389,10 +390,14 @@ export async function selectPolicyItems(
     return v ? v.keep : !i.jevOnly && fallbackKeywordHit(i);
   };
   const score = (i: PolicyItem): number => verdicts.get(i.id)?.relevance ?? -1;
-  // Report order: one section per jurisdiction in JURISDICTIONS order, then News & commentary,
-  // by relevance within each, so a trace row's rank is its row number on the page.
+  // Report order: one section per jurisdiction in JURISDICTIONS order, then News & commentary; within
+  // each the items in the day's window (`inDayWindow`) first, then by relevance, so a trace row's rank
+  // is its row number on the page. No cap: the order is all the window changes.
   const section = (i: PolicyItem) => (i.news ? JURISDICTIONS.length : JURISDICTIONS.indexOf(i.jurisdiction));
-  const selected = items.filter(kept).sort((a, b) => section(a) - section(b) || score(b) - score(a));
+  const stale = (i: PolicyItem) => Number(!inDayWindow(i.published, opts.dateStr));
+  const selected = items
+    .filter(kept)
+    .sort((a, b) => section(a) - section(b) || stale(a) - stale(b) || score(b) - score(a));
   console.log(
     `  [policy] Kept ${selected.length}/${items.length} items${rankedBy === "keywords" ? " (no Jev: watchlist and keywords only)" : ""}`,
   );

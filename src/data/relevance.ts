@@ -6,6 +6,7 @@
  * rules decide. Behavior-change bundles skip Jev: always kept, as deprecations.
  */
 
+import { inDayWindow } from "../core/date.ts";
 import path from "node:path";
 import {
   droppedFor,
@@ -320,14 +321,28 @@ export type VendorSelection = Selection<Numbered<KeptVendorItem>, DataVerdicts, 
 const SECTION_FLOORS: Record<VendorSection, number> = { databricks: 6, snowflake: 3, cloud: 3 };
 
 /**
- * Every deprecation, plus up to SECTION_FLOORS non-deprecations per section by
- * relevance; slots still left under MAX_VENDOR_ITEMS go Databricks, Snowflake,
- * then Azure/GCP. Returned in report order.
+ * Every deprecation, plus up to SECTION_FLOORS non-deprecations per section, ranked Notable before
+ * `minor`, then those in the day's window (`inDayWindow`) before older ones, then by relevance; slots
+ * still left under MAX_VENDOR_ITEMS go Databricks, Snowflake, then Azure/GCP. Returned in report order.
+ * Fresh after Notable: an over-cap item goes to the "Also new" line and is reported, so it never gets
+ * a row later, and a strict fresh-first rule (as Spotted's) gave a Notable row's slot to a minor one
+ * on 2026-12-04 (ticket 06 replay).
  */
-function orderAndCap(kept: KeptVendorItem[], score: (i: VendorItem) => number): KeptVendorItem[] {
+function orderAndCap(
+  kept: KeptVendorItem[],
+  score: (i: VendorItem) => number,
+  dateStr: string,
+): KeptVendorItem[] {
   const rank = (i: VendorItem) => VENDOR_SECTIONS.indexOf(vendorSection(i.vendor));
+  const stale = (i: KeptVendorItem) => Number(!inDayWindow(i.date, dateStr));
   // Stable: items without a verdict (score -1) keep feed order.
-  const byRelevance = [...kept].sort((a, b) => rank(a) - rank(b) || score(b) - score(a));
+  const byRelevance = [...kept].sort(
+    (a, b) =>
+      rank(a) - rank(b) ||
+      Number(a.minor === true) - Number(b.minor === true) ||
+      stale(a) - stale(b) ||
+      score(b) - score(a),
+  );
   const rest = byRelevance.filter((i) => !i.deprecation);
   const picked = new Set([
     ...byRelevance.filter((i) => i.deprecation),
@@ -425,7 +440,7 @@ export async function selectVendorItems(
         ]
       : [];
   });
-  const selected = orderAndCap(kept, (i) => verdicts.get(i.id)?.relevance ?? -1);
+  const selected = orderAndCap(kept, (i) => verdicts.get(i.id)?.relevance ?? -1, opts.dateStr);
   console.log(
     `  [data] Kept ${selected.length}/${items.length} vendor items` +
       `${kept.length > selected.length ? ` (${kept.length - selected.length} over the cap)` : ""}` +
@@ -468,7 +483,7 @@ export async function selectVendorItems(
     weights: DATA_WEIGHTS,
   });
 
-  // By relevance, as orderAndCap ranked them; `kept` is in feed order.
+  // By relevance; `kept` is in feed order.
   const alsoNew = [...kept]
     .filter((i) => !selectedIds.has(i.id))
     .sort((a, b) => (verdicts.get(b.id)?.relevance ?? -1) - (verdicts.get(a.id)?.relevance ?? -1));

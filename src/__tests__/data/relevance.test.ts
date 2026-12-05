@@ -312,6 +312,27 @@ describe("selectVendorItems", () => {
   });
 });
 
+describe("selectVendorItems day window", () => {
+  // Ticket 06: a Notable item first, then the day's window, then relevance.
+  const ask = vi.fn(async (state: unknown) => {
+    const id = (state as { title: string }).title.replace("Title ", "");
+    const significance = id === "notable" ? 2 : id === "fresh" ? 0.6 : 0.8;
+    return { model: "jev-test", answers: answers(1, 0, significance) };
+  });
+
+  it("gives a capped slot to a fresh minor item over an older, more relevant minor one, never over a Notable one", async () => {
+    const old = Array.from({ length: 12 }, (_, i) => item(`old${i}`, { date: "2026-10-10" }));
+    const items = [...old, item("fresh", { date: "2026-10-16" }), item("notable", { date: "2026-10-09" })];
+    const sel = await selectVendorItems(items, { apiKey: "k", cache: { items: {} }, dateStr: DATE, ask });
+    expect(sel.items.map((i) => i.id)).toEqual([
+      "notable",
+      "fresh",
+      ...Array.from({ length: 10 }, (_, i) => `old${i}`),
+    ]);
+    expect(sel.alsoNew!.map((i) => i.id)).toEqual(["old10", "old11"]);
+  });
+});
+
 describe("dateCandidates", () => {
   it("reads the feeds' date formats as ISO dates, US order for slashes, once each", () => {
     expect(

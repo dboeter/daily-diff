@@ -8,6 +8,7 @@
  * `.scratch/data-watch/issues/12-community-sources.md`.
  */
 
+import { inDayWindow } from "../core/date.ts";
 import path from "node:path";
 import type { CommunityFeed, CommunityKind } from "../core/config.ts";
 import {
@@ -365,8 +366,9 @@ export function newsPosts(posts: CommunityPost[], judgment: CommunityJudgment): 
  * The News & discussion rows among `posts` (the fetched posts no project took as
  * news and no earlier report showed): the verdict in `judgment` (else `keywordVerdict`)
  * keeps a post; a kept post whose link another row of the report already shows
- * (`taken`, `linkKey`s) is `repeat`; per feed the top `cap` by insight, then the
- * top MAX_COMMUNITY_ROWS overall (`cap` in the trace), shown newest first.
+ * (`taken`, `linkKey`s) is `repeat`; per feed the top `cap`, then the top MAX_COMMUNITY_ROWS overall
+ * (`cap` in the trace), each ranked with the posts in the day's window (`inDayWindow`) first, then by
+ * insight; shown newest first.
  * `numberAfter`: the rows are numbered after the report's vendor and release
  * rows, for the one summaries call.
  */
@@ -380,9 +382,11 @@ export function selectCommunityPosts(
     /** Links the report's other rows show (project news, Spotted). */
     taken?: Set<string>;
     numberAfter?: number;
+    /** The run's CST date, for the day's window. */
+    dateStr: string;
   },
 ): CommunitySelection {
-  const { feeds, judgment, fetched, taken = new Set<string>(), numberAfter = 0 } = opts;
+  const { feeds, judgment, fetched, taken = new Set<string>(), numberAfter = 0, dateStr } = opts;
   const verdictOf = verdictIn(judgment);
   const dropped = new Map<string, DroppedReason>();
   const kept = posts.filter((p) => {
@@ -392,8 +396,11 @@ export function selectCommunityPosts(
     return v.keep && !taken.has(linkKey(p.url));
   });
   const capOf = new Map(feeds.map((f) => [f.name, f.cap]));
+  const stale = (p: CommunityPost) => Number(!inDayWindow(p.published, dateStr));
   const byInsight = (a: CommunityPost, b: CommunityPost) =>
-    verdictOf(b).relevance - verdictOf(a).relevance || b.published.localeCompare(a.published);
+    stale(a) - stale(b) ||
+    verdictOf(b).relevance - verdictOf(a).relevance ||
+    b.published.localeCompare(a.published);
   const perFeed = [...new Set(kept.map((p) => p.source))].flatMap((source) => {
     const ranked = kept.filter((p) => p.source === source).sort(byInsight);
     const cap = capOf.get(source) ?? 1;
