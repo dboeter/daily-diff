@@ -408,6 +408,18 @@ export const SECURITY_MIN_POINTS: Record<StorySource, number> = { hn: 10, lobste
  */
 export const SPOTTED_ROWS_BEFORE_FLOOR = 3;
 
+/**
+ * Whether a story is in the day's window: a story inside it beats an older one at any points (on
+ * 2026-11-08, 5 of 8 agents rows were older than 24 hours and cut stories from inside it). Anchored
+ * to the CST date, not the run's start, so a re-run hours later ranks the same rows; 12:00 CST
+ * (04:00 UTC) the day before is about 24 hours before the late-starting scheduled run. A carried
+ * story is never recent; without a date nothing is.
+ */
+export function recentIn(dateStr: string | undefined): (s: Pick<Story, "published" | "carried">) => boolean {
+  const since = dateStr ? Date.parse(`${daysBefore(dateStr, 1)}T04:00:00Z`) : undefined;
+  return (s) => since !== undefined && !s.carried && Date.parse(s.published) >= since;
+}
+
 /** Dev.to challenge entries open with this line: three Hacktoberfest entries in two days on 2026-10-25/26. */
 export const isContestEntry = (s: Pick<Story, "title" | "description">): boolean =>
   /\bthis is a submission for\b/i.test(`${s.title} ${s.description ?? ""}`);
@@ -438,13 +450,7 @@ export function selectSpotted(
   const sources = Object.keys(SPOTTED_PER_SOURCE) as StorySource[];
   const probability = (s: Story) => opts.probabilityOf?.(s);
   const oldest = opts.dateStr ? daysBefore(opts.dateStr, SPOTTED_MAX_AGE_DAYS) : "";
-  // A story inside the day's window beats an older one at any points: on 2026-11-08, 5 of 8 agents
-  // rows were older than 24 hours and cut stories from inside it. Older stories fill what is left.
-  // Anchored to the CST date, not the run's start, so a re-run hours later ranks the same rows;
-  // 12:00 CST (04:00 UTC) the day before is about 24 hours before the late-starting scheduled run.
-  const since = opts.dateStr ? Date.parse(`${daysBefore(opts.dateStr, 1)}T04:00:00Z`) : undefined;
-  const isRecent = (s: Story): boolean =>
-    since !== undefined && !s.carried && Date.parse(s.published) >= since;
+  const isRecent = recentIn(opts.dateStr);
   const eligible = stories.filter((s) => {
     if (pageOf(s) === null) {
       dropped?.set(s.id, "routing");

@@ -301,7 +301,7 @@ describe("buildDataProsePrompt", () => {
       ],
     );
     expect(urgent).toContain(
-      '2026-11-30, Azure Databricks: "Upcoming end of life for the Genie One MCP Beta endpoint": Requests fail after November 30, 2026',
+      '2026-11-30, Azure Databricks: "Upcoming end of life for the Genie One MCP Beta endpoint" (https://e.com/genie): Requests fail after November 30, 2026',
     );
     expect(urgent).toMatch(/ranks above a new feature/);
     expect(urgent).toMatch(/even when an earlier report opened it/);

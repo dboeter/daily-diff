@@ -415,7 +415,7 @@ export function buildDataProsePrompt(
 ): string {
   const storiesNote = storiesNoHighlightNote(titleOnlyTitles, unconfirmedTitles);
   const urgentRule = urgent.length
-    ? `\n- The Action required table is not shown here, so these of its rows are given to you: each ends within ${URGENT_ACTION_DAYS} days. Such a near date ranks above a new feature: give the nearest one a bullet, even when an earlier report opened it, with its date as the "by when". Say who is affected and what to do by then; that bullet is not a restated row:\n${urgent.map((a) => `  - ${a.date}, ${a.source}: "${a.title}": ${a.summary ?? "—"}`).join("\n")}`
+    ? `\n- The Action required table is not shown here, so these of its rows are given to you: each ends within ${URGENT_ACTION_DAYS} days. Such a near date ranks above a new feature: give the nearest one a bullet, even when an earlier report opened it, with its date as the "by when". Say who is affected and what to do by then; that bullet is not a restated row:\n${urgent.map((a) => `  - ${a.date}, ${a.source}: "${a.title}" (${a.link}): ${a.summary ?? "—"}`).join("\n")}`
     : "";
   return `You are the editor of a daily data engineering report for ${DATA_READER}.
 

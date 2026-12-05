@@ -26,6 +26,7 @@ import {
   siteOf,
   SPOTTED_MAX_AGE_DAYS,
   SPOTTED_PER_SOURCE,
+  recentIn,
   type SpottedLog,
   type Story,
   type StorySource,
@@ -83,12 +84,16 @@ export function isRepeatEvent(answers: SameEventAnswers): boolean {
 /**
  * Today's ranking for "higher-ranked": sources in SPOTTED_PER_SOURCE order, then points, then id.
  * Points are not comparable across sources, so an HN story outranks every Lobste.rs and Dev.to one.
+ * `isRecent` puts a source's stories from the day's window first, as `selectSpotted` ranks its rows.
  */
-export function rankFresh(stories: Story[]): Story[] {
+export function rankFresh(stories: Story[], isRecent: (s: Story) => boolean = () => false): Story[] {
   const order = Object.keys(SPOTTED_PER_SOURCE) as StorySource[];
   return [...stories].sort(
     (a, b) =>
-      order.indexOf(a.source) - order.indexOf(b.source) || b.points - a.points || a.id.localeCompare(b.id),
+      order.indexOf(a.source) - order.indexOf(b.source) ||
+      Number(isRecent(b)) - Number(isRecent(a)) ||
+      b.points - a.points ||
+      a.id.localeCompare(b.id),
   );
 }
 
@@ -235,7 +240,7 @@ export async function dropSameDayNewsRepeats(
 
 /**
  * After selection: what shows today ranked as project news first (`news`, context only, never
- * removed), then the Spotted and talked-about rows by `rankFresh`. Each row with a story above it
+ * removed), then the Spotted and talked-about rows by `rankFresh`, recent stories first within a source. Each row with a story above it
  * (a copy of its own link left out) is asked once per run; a repeat is removed and `select` runs
  * again without it, so its slot goes to the next candidate, which is checked the same way. A row
  * judged no repeat stays one when a story above it is later removed: its list only shrank.
@@ -251,7 +256,7 @@ export async function dropSameDayRepeats<T>(
   let cache = opts.cache;
   for (;;) {
     const { selection, shown } = select(new Set(removed.keys()));
-    const order = [...rankFresh(news), ...rankFresh(shown)];
+    const order = [...rankFresh(news), ...rankFresh(shown, recentIn(opts.dateStr))];
     const earlier = new Map(order.map((s, i) => [s.id, earlierOf(order.slice(0, i), s)]));
     const asked = shown.flatMap((story) => {
       const list = earlier.get(story.id) ?? [];
