@@ -10,7 +10,6 @@ import {
   highlightsOnly,
   tidyHighlights,
   MAX_HIGHLIGHTS,
-  dropEmptySections,
   nestHeadings,
   renderCandidates,
   renderOpenRouterUsage,
@@ -1377,25 +1376,6 @@ describe("tidyHighlights", () => {
   it("returns prose unchanged", () => {
     const prose = "## Highlights\n\nThe Commission published guidelines.\n\nA second paragraph.";
     expect(tidyHighlights(prose, "t")).toBe(prose);
-  });
-});
-
-describe("dropEmptySections", () => {
-  it("drops a section whose body only says None", () => {
-    expect(dropEmptySections("## Merged this week\n*None.*\n\n## Requests\n- x")).toBe("## Requests\n- x");
-  });
-
-  it("drops N/A, — and empty bodies", () => {
-    expect(dropEmptySections("## A\nN/A\n## B\n—\n## C\n\n## D\n- y")).toBe("## D\n- y");
-  });
-
-  it("keeps a section with real text and the text before the first heading", () => {
-    const md = "Intro.\n\n## Requests\nNone of these merged yet, but two are close.";
-    expect(dropEmptySections(md)).toBe(md);
-  });
-
-  it("keeps text without headings", () => {
-    expect(dropEmptySections("None")).toBe("None");
   });
 });
 

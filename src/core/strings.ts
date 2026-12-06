@@ -11,7 +11,6 @@ import type { Jurisdiction } from "./config.ts";
 export const MSG = {
   projectsNoActivity: "No stable releases, hot issues or news items today.",
   summaryFailed: "⚠️ Summary generation failed.",
-  skillsFailed: "⚠️ Skills summary generation failed.",
 } as const;
 
 /**
@@ -181,8 +180,6 @@ export const TRENDS_REPORT = {
   sources:
     "GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to",
   agentsHeading: "Agents & coding tools",
-  skillsHeading: "Skills: PRs and requests this week",
-  skillsSource: (repo: string) => `> Source: [${repo}](https://github.com/${repo})`,
   /** Code only: 🔥 GitHub repos in no config.yml section, with the lines to add. */
   candidatesHeading: "Candidates to track",
   candidatesIntro:

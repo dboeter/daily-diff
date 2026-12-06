@@ -66,11 +66,10 @@ import {
   NO_MODEL_NEWS_NOTE,
   buildPageHighlightsPrompt,
   buildProjectDigestPrompt,
-  buildSkillsPrompt,
   hasActivity,
   type ProjectActivity,
 } from "./prompts.ts";
-import type { GitHubRelease, RepoConfig, SkillsData } from "../core/github.ts";
+import type { GitHubRelease, RepoConfig } from "../core/github.ts";
 import {
   renderHfTable,
   renderOpenRouterUsage,
@@ -83,7 +82,6 @@ import {
   groupsMarkdown,
   highlightsOnly,
   tidyHighlights,
-  dropEmptySections,
   signListItems,
   isNewStealthModel,
   renderCandidates,
@@ -159,7 +157,6 @@ function assembleReport(id: ReportId, dateStr: string, meta: string, body: strin
 /** What the Trends page is built from; main() gathers it. */
 export interface TrendsInput {
   trending: TrendingData;
-  skills: SkillsData & { repo: string };
   hf: HfData;
   /** The week's papers (`weekPapers`). */
   papers: ResearchPaper[];
@@ -258,10 +255,10 @@ export function checkTrendsLinks(prose: string): string {
 
 /**
  * The weekly Trends page: Highlights, Agents & coding tools (the Radar and
- * category tables), Skills: PRs and requests this week, Candidates to track (code only),
+ * category tables), Candidates to track (code only),
  * Models, Research, Most discussed, Signals. An empty section is left out; the
  * page is null when every section is. First round, in parallel: the trending
- * row summaries, the Hugging Face row summaries, Skills, and the Research rows'
+ * row summaries, the Hugging Face row summaries and the Research rows'
  * call (the Most discussed rows come summarized from main()'s Spotted call).
  * Second round: the prose call over the page rendered from them and the
  * code-computed comparisons (`trendsFacts`) writes Highlights and Signals,
@@ -269,8 +266,7 @@ export function checkTrendsLinks(prose: string): string {
  * page between them; a row
  * showing "—" is named to it as no Highlight. A failed summaries call shows the
  * descriptions (Hugging Face: task and size), a failed prose call the notice
- * under Highlights; a failed Skills fetch or call leaves MSG.skillsFailed, and
- * a fetched week with no Skills item leaves the section out.
+ * under Highlights.
  */
 export async function buildTrendsReport(
   input: TrendsInput,
@@ -278,7 +274,7 @@ export async function buildTrendsReport(
   dateStr: string,
 ): Promise<SavedReport | null> {
   const T = TRENDS_REPORT;
-  const { trending, skills, hf } = input;
+  const { trending, hf } = input;
   const report = trending.report;
   const rows = report ? summaryRows(report) : [];
   const { hasHf, hasOpenRouter } = modelSources(hf, trending.openrouter);
@@ -287,15 +283,14 @@ export async function buildTrendsReport(
   const history = report?.nextStarHistory;
   const papers = numberRows(input.papers);
   const stories = input.stories.rows;
-  const hasSkills = skills.prs.length + skills.issues.length > 0;
-  if (!rows.length && !hasHf && !hasOpenRouter && !hasSkills && !papers.length && !stories.length) {
-    console.log("  [trends] No trending rows, models, Skills activity, papers or stories, skipping report.");
+  if (!rows.length && !hasHf && !hasOpenRouter && !papers.length && !stories.length) {
+    console.log("  [trends] No trending rows, models, papers or stories, skipping report.");
     return null;
   }
   const writer = input.writer === undefined ? weeklyWriter() : input.writer;
   if (!writer) console.log("  [trends] ANTHROPIC_API_KEY is not set: the run's own model writes the page.");
 
-  const [summaries, models, skillsSummary, rowSummaries] = await Promise.all([
+  const [summaries, models, rowSummaries] = await Promise.all([
     rows.length
       ? writtenOr(
           writer,
@@ -308,17 +303,6 @@ export async function buildTrendsReport(
     hfTableRows.length
       ? writtenOr(writer, "trends-hf-summaries", buildHfSummariesPrompt(hfTableRows, dateStr), "")
       : "",
-    // No item, no call: the notice only when the fetch failed, else no section.
-    hasSkills
-      ? writtenOr(
-          writer,
-          "claude-code-skills",
-          buildSkillsPrompt(skills.prs, skills.issues, dateStr),
-          MSG.skillsFailed,
-        )
-      : skills.fetchSuccess
-        ? ""
-        : MSG.skillsFailed,
     papers.length
       ? writtenOr(
           writer,
@@ -342,9 +326,6 @@ export async function buildTrendsReport(
   const page = [
     // The tables' own `##` headings go below the section's.
     tables && `## ${T.agentsHeading}\n\n${nestHeadings(tables, 3)}`,
-    // Code renders the section heading; the body's own sections go below it.
-    skillsSummary &&
-      `## ${T.skillsHeading}\n\n${T.skillsSource(skills.repo)}\n\n${nestHeadings(dropEmptySections(skillsSummary), 3)}`,
     report ? renderCandidates(report.onFire, input.tracked) : "",
     (hasOpenRouter || hfTable) &&
       `## ${T.modelsHeading}\n\n${nestHeadings(

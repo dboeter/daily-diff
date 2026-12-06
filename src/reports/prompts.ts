@@ -105,12 +105,6 @@ export function formatItem(item: GitHubItem, bodyChars = ITEM_BODY_CHARS): strin
 // Sampling helpers (shared)
 // ---------------------------------------------------------------------------
 
-// Without explicit caps the model wrote 10–12 KB per project, pushing the old
-// per-repo reports to 77–114 KB — past GitHub's 64 KB issue body limit.
-const REPO_LENGTH_RULE =
-  "Length: at most ~300 words in total. Use at most 3 bullets per section, one or two sentences each. " +
-  "Omit any section that has nothing notable instead of writing filler.";
-
 /** Every LLM-written report body starts at its first `##` section: code renders the title. */
 export const NO_TITLE_RULE =
   "Do not write a title, a date line or any `#` heading: code adds the report title. " +
@@ -170,11 +164,6 @@ export const RELEASE_ORDER =
 /** Identifiers and names exactly as the source writes them: a reader copies them. */
 export const IDENTIFIER_RULE =
   "Copy identifiers (types, functions, settings, flags) verbatim from the text, in `code`; write a project or repo name exactly as given, even at the start of a sentence (pstack-claude, never Pstack-claude).";
-
-/** Sort by comment count desc, take top N. */
-export function topN(items: GitHubItem[], n: number): GitHubItem[] {
-  return [...items].sort((a, b) => b.comments - a.comments).slice(0, n);
-}
 
 // ---------------------------------------------------------------------------
 // Prompts
@@ -525,51 +514,5 @@ Rules:
 - Base every claim on the sections. Do not invent versions, dates or features.
 ${sourceFidelityRules()}
 - English, concise and concrete.
-`;
-}
-
-/**
- * The Skills section. `prs` are open or merged (selectSkillsItems drops a PR closed without
- * merging), so code, not the model, decides what shipped: a merged PR is listed as MERGED.
- */
-export function buildSkillsPrompt(prs: GitHubItem[], issues: GitHubItem[], dateStr: string): string {
-  const topPrs = topN(prs, 20);
-  const topIssues = topN(issues, 15);
-
-  const noneStr = "None";
-  const prsText =
-    topPrs.map((p) => formatItem(p.merged_at ? { ...p, state: "merged" } : p)).join("\n") || noneStr;
-  const issuesText = topIssues.map((i) => formatItem(i)).join("\n") || noneStr;
-
-  return `You are a technical analyst writing for engineers who use coding agents and build data/AI systems. The following data is from github.com/anthropics/skills, Anthropic's Claude Code Skills repository: its pull requests and issues updated in the last 7 days (data as of ${dateStr}).
-
-## Repository Context
-A PR proposes a new or changed Skill; most are third-party submissions, and an open PR is not a released Skill. Issues are bug reports and requests.
-
-## Pull Requests updated this week (sorted by comments, ${prs.length} total, showing top ${topPrs.length})
-${prsText}
-
-## Issues updated this week (sorted by comments, ${issues.length} total, showing top ${topIssues.length})
-${issuesText}
-
----
-
-Write the section in English with these headings. ${NO_TITLE_RULE}
-Leave out every item that is not about coding agents or data/AI engineering (e.g. games, blockchain, resumes, media production).
-
-## Open PRs worth watching
-Up to 5 open PRs: what each would add or fix, and that it is not merged yet. Describe what the PR does; do not call it critical or an overhaul unless its text says so.
-
-## Merged this week
-The PRs with state MERGED, if any: what each ships.
-
-## Requests
-From the issues, what people ask the Skills to do or fix.
-
-## Takeaway
-One sentence on what the open PRs, merged PRs and issues you wrote about have in common.
-
-Style: concise and professional, include GitHub links for each item.
-${REPO_LENGTH_RULE}
 `;
 }

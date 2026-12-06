@@ -42,7 +42,6 @@ export const SECTION_KEYS = [...AGENT_SECTION_KEYS, ...DATA_SECTION_KEYS] as con
 export type SectionKey = (typeof SECTION_KEYS)[number];
 
 type RawConfig = Partial<Record<SectionKey, RawSection>> & {
-  skills_repo?: unknown;
   policy?: unknown;
   data?: unknown;
 };
@@ -149,7 +148,6 @@ export interface DataConfig {
 }
 
 export interface RadarConfig extends Record<SectionKey, SectionConfig> {
-  skillsRepo: string;
   policy: PolicyConfig;
   data: DataConfig;
 }
@@ -322,14 +320,11 @@ export function loadConfig(configPath = "config.yml"): RadarConfig {
   const sections = Object.fromEntries(
     SECTION_KEYS.map((key) => [key, toSection(raw[key], key, configPath)]),
   ) as Record<SectionKey, SectionConfig>;
-  if (!nonEmptyString(raw.skills_repo))
-    throw new Error(`${configPath}: skills_repo must be a non-empty string`);
-  const skillsRepo = raw.skills_repo.trim();
   const policy = toPolicy(raw.policy, configPath);
   const data = toData(raw.data, configPath);
 
   const counts = SECTION_KEYS.map((key) => `${sections[key].repos.length} ${key}`).join(", ");
   console.log(`[config] Loaded from ${configPath}: ${counts}`);
 
-  return { ...sections, skillsRepo, policy, data };
+  return { ...sections, policy, data };
 }

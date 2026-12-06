@@ -568,23 +568,6 @@ export function tidyHighlights(section: string, tag: string, max: number = MAX_H
   return out.join("\n");
 }
 
-/** A heading's body that says only that there is nothing: "None", "*None.*", "N/A", "—". */
-const NOTHING_BODY = /^[*_]*(?:none|n\/a|nothing|—|-)[*_.]*$/i;
-
-/**
- * A model-written body (Trends' Skills section) without the sections that say only that they are
- * empty ("## Merged this week" over "*None.*"): a page names nothing it does not show.
- */
-export function dropEmptySections(md: string): string {
-  return md
-    .split(/^(?=#{1,6}\s)/m)
-    .filter((chunk) => {
-      const [heading, ...body] = chunk.split("\n");
-      return !/^#{1,6}\s/.test(heading ?? "") || !NOTHING_BODY.test(body.join(" ").trim() || "—");
-    })
-    .join("");
-}
-
 /** Lines with their heading level (0 = not a heading), ignoring code fences. */
 function headingLevels(lines: string[]): number[] {
   let inFence = false;
@@ -596,9 +579,7 @@ function headingLevels(lines: string[]): number[] {
 
 /**
  * Shift a body's headings so its top heading sits at `level`, for a body
- * placed under a code-rendered heading (Skills inside trending). Before
- * October 2026 the Skills body's own H1 and H2s outranked its "## Claude Code
- * Skills" section.
+ * placed under a code-rendered heading.
  */
 export function nestHeadings(md: string, level: number): string {
   const lines = md.split("\n");

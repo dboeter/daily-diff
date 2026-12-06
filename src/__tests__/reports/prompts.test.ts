@@ -11,7 +11,6 @@ import {
   announcementLinks,
   buildPageHighlightsPrompt,
   buildProjectDigestPrompt,
-  buildSkillsPrompt,
   formatItem,
   HOT_ISSUE_BODY_CHARS,
   hasActivity,
@@ -20,7 +19,6 @@ import {
   releaseNotes,
   SOURCE_FIDELITY_RULES,
   stripLinkNoise,
-  topN,
 } from "../../reports/prompts.ts";
 
 // ---------------------------------------------------------------------------
@@ -153,42 +151,6 @@ describe("formatItem", () => {
     expect(formatItem(makeItem({ body }), HOT_ISSUE_BODY_CHARS)).toContain(
       `${body.slice(0, HOT_ISSUE_BODY_CHARS)}...`,
     );
-  });
-});
-
-// ---------------------------------------------------------------------------
-// topN
-// ---------------------------------------------------------------------------
-
-describe("topN", () => {
-  it("returns top N items sorted by comment count desc", () => {
-    const items = [
-      makeItem({ number: 1, comments: 2 }),
-      makeItem({ number: 2, comments: 10 }),
-      makeItem({ number: 3, comments: 5 }),
-      makeItem({ number: 4, comments: 8 }),
-    ];
-    const result = topN(items, 2);
-    expect(result).toHaveLength(2);
-    expect(result[0]!.number).toBe(2);
-    expect(result[1]!.number).toBe(4);
-  });
-
-  it("returns all items if n >= items.length", () => {
-    const items = [makeItem({ comments: 1 }), makeItem({ comments: 2 })];
-    expect(topN(items, 5)).toHaveLength(2);
-  });
-
-  it("does not mutate the original array", () => {
-    const items = [makeItem({ comments: 1 }), makeItem({ comments: 5 })];
-    const original = [...items];
-    topN(items, 1);
-    expect(items[0]!.comments).toBe(original[0]!.comments);
-    expect(items[1]!.comments).toBe(original[1]!.comments);
-  });
-
-  it("returns empty array for empty input", () => {
-    expect(topN([], 3)).toEqual([]);
   });
 });
 
@@ -567,47 +529,6 @@ describe("buildPageHighlightsPrompt", () => {
     expect(prompt).not.toContain(SECTIONS.signals);
     expect(prompt).not.toContain("Worth a Look");
     expect(prompt).not.toContain("Overview");
-  });
-});
-
-// ---------------------------------------------------------------------------
-// buildSkillsPrompt
-// ---------------------------------------------------------------------------
-
-describe("buildSkillsPrompt", () => {
-  it("includes skills repository context", () => {
-    const result = buildSkillsPrompt([makeItem()], [makeItem()], "2026-03-09");
-    expect(result).toContain("anthropics/skills");
-    expect(result).toContain("Claude Code Skills");
-  });
-
-  it("shows None when no data", () => {
-    const result = buildSkillsPrompt([], [], "2026-03-09");
-    expect(result).toContain("None");
-  });
-
-  it("heads open PRs as unmerged and leaves off-audience items out", () => {
-    const result = buildSkillsPrompt([makeItem()], [], "2026-10-26");
-    expect(result).toContain("## Open PRs worth watching");
-    expect(result).toContain("an open PR is not a released Skill");
-    expect(result).toContain("not about coding agents or data/AI engineering");
-    expect(result).not.toContain("## Top Skills");
-  });
-
-  it("lists a merged PR as MERGED, under Merged this week, with no 'do not say which'", () => {
-    const merged = makeItem({
-      number: 1990,
-      state: "closed",
-      closed_at: "2026-10-24T00:00:00Z",
-      merged_at: "2026-10-24T00:00:00Z",
-    });
-    const result = buildSkillsPrompt([makeItem({ number: 1742 }), merged], [], "2026-10-26");
-    expect(result).toContain("#1990 [MERGED]");
-    expect(result).toContain("#1742 [OPEN]");
-    expect(result).toContain("## Merged this week");
-    expect(result).not.toContain("Closed this week");
-    expect(result).not.toContain("do not say which");
-    expect(result).toContain("open PRs, merged PRs and issues");
   });
 });
 

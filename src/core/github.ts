@@ -309,48 +309,6 @@ export async function ensureLabel(name: string, color: string): Promise<void> {
   }
 }
 
-export interface SkillsData {
-  prs: GitHubItem[];
-  issues: GitHubItem[];
-  fetchSuccess: boolean;
-}
-
-/** Never throws: a failed fetch is no PRs and no issues, with `fetchSuccess: false`. */
-export async function fetchSkillsData(repo: string, since: Date): Promise<SkillsData> {
-  try {
-    const data = await fetchSkills(repo, since);
-    console.log(`  [claude-code-skills] prs: ${data.prs.length}, issues: ${data.issues.length}`);
-    return { ...data, fetchSuccess: true };
-  } catch (err) {
-    console.error(`  [claude-code-skills] fetch failed: ${err}`);
-    return { prs: [], issues: [], fetchSuccess: false };
-  }
-}
-
-/**
- * The PRs and issues of a skills repo (e.g. anthropics/skills) updated most
- * recently, any state, so a PR merged or closed this week is seen too. The
- * pulls endpoint has no `since`: sorted by update, page 1 covers a week.
- */
-async function fetchSkills(repo: string, since: Date): Promise<{ prs: GitHubItem[]; issues: GitHubItem[] }> {
-  const [prs, issuesRaw] = await Promise.all([
-    githubGet<GitHubItem[]>(`https://api.github.com/repos/${repo}/pulls`, {
-      state: "all",
-      sort: "updated",
-      direction: "desc",
-      per_page: "50",
-    }),
-    githubGet<GitHubItem[]>(`https://api.github.com/repos/${repo}/issues`, {
-      state: "all",
-      sort: "updated",
-      direction: "desc",
-      since: since.toISOString(),
-      per_page: "50",
-    }),
-  ]);
-  return { prs, issues: issuesRaw.filter((i) => !i.pull_request) };
-}
-
 const GITHUB_ISSUE_BODY_LIMIT = 65536;
 const TRUNCATION_NOTICE =
   "\n\n---\n> ⚠️ Content exceeds the GitHub Issue size limit; see the committed Markdown file for the full report.";

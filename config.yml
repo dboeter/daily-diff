@@ -2,7 +2,7 @@
 # Edit this file to customize which repositories are tracked, then run
 # `pnpm readme` to refresh the tracked-repo tables in README.md (pre-commit and
 # CI fail while they are stale). Changes take effect on the next workflow run.
-# Every section is required (agents, skills_repo, infra, databricks, snowflake,
+# Every section is required (agents, infra, databricks, snowflake,
 # data_stack, policy): the run stops with an error instead of falling back to a
 # built-in list.
 #
@@ -69,12 +69,6 @@ agents:
     - id: hermes-agent
       repo: nousresearch/hermes-agent
       name: Hermes Agent
-
-# ── Claude Code Skills ────────────────────────────────────────────────────────
-# No date filter, sorted by community engagement. A section of the weekly
-# Trends page (ai-trends).
-
-skills_repo: anthropics/skills
 
 # ── Infra ─────────────────────────────────────────────────────────────────────
 # The second section of the daily agents report, same pipeline: stable releases,
