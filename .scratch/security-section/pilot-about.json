@@ -1,0 +1,635 @@
+[
+ {
+  "id": "hn:50484044",
+  "day": "2026-11-14",
+  "title": "CVE-2026-6460 – Arbitrary Code Execution in Postgres",
+  "banner": true,
+  "severity": 1.7,
+  "state": {
+   "title": "CVE-2026-6460 – Arbitrary Code Execution in Postgres",
+   "site": "postgresql.org"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "data_tool",
+   "confidence": 1,
+   "probabilities": {
+    "ai_lab": 0,
+    "ai_tool": 0,
+    "data_tool": 1,
+    "other": 0
+   }
+  }
+ },
+ {
+  "id": "hn:50520796",
+  "day": "2026-11-17",
+  "title": "FBI says Artex AI open-source hacking tool used to breach networks",
+  "banner": false,
+  "severity": 0.65,
+  "state": {
+   "title": "FBI says Artex AI open-source hacking tool used to breach networks",
+   "site": "techcrunch.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "other",
+   "confidence": 0.81,
+   "probabilities": {
+    "ai_lab": 0,
+    "ai_tool": 0.14,
+    "data_tool": 0,
+    "other": 0.86
+   }
+  }
+ },
+ {
+  "id": "hn:50517797",
+  "day": "2026-11-17",
+  "title": "Google: AI agent turned a security patch into a exploit with no human help",
+  "banner": false,
+  "severity": 0.78,
+  "state": {
+   "title": "Google: AI agent turned a security patch into a exploit with no human help",
+   "site": "theregister.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_lab",
+   "confidence": 0.83,
+   "probabilities": {
+    "ai_lab": 0.87,
+    "ai_tool": 0.01,
+    "data_tool": 0.01,
+    "other": 0.11
+   }
+  }
+ },
+ {
+  "id": "hn:50525014",
+  "day": "2026-11-17",
+  "title": "California sues OpenAI over hacking risks",
+  "banner": false,
+  "severity": 0.76,
+  "state": {
+   "title": "California sues OpenAI over hacking risks",
+   "site": "npr.org"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_lab",
+   "confidence": 0.43,
+   "probabilities": {
+    "ai_lab": 0.57,
+    "ai_tool": 0.01,
+    "data_tool": 0,
+    "other": 0.42
+   }
+  }
+ },
+ {
+  "id": "hn:50523838",
+  "day": "2026-11-17",
+  "title": "California sues OpenAI over AI models' cyberattacks on Hugging Face",
+  "banner": false,
+  "severity": 0.65,
+  "state": {
+   "title": "California sues OpenAI over AI models' cyberattacks on Hugging Face",
+   "site": "reuters.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_tool",
+   "confidence": 0.96,
+   "probabilities": {
+    "ai_lab": 0.01,
+    "ai_tool": 0.97,
+    "data_tool": 0,
+    "other": 0.02
+   }
+  }
+ },
+ {
+  "id": "hn:50542084",
+  "day": "2026-11-18",
+  "title": "Microsoft's agent-framework PyPI package Compromised with Credential Stealer",
+  "banner": true,
+  "severity": 1.99,
+  "state": {
+   "title": "Microsoft's agent-framework PyPI package Compromised with Credential Stealer",
+   "site": "socket.dev"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_tool",
+   "confidence": 0.95,
+   "probabilities": {
+    "ai_lab": 0.01,
+    "ai_tool": 0.96,
+    "data_tool": 0,
+    "other": 0.03
+   }
+  }
+ },
+ {
+  "id": "devto:4991421",
+  "day": "2026-11-18",
+  "title": "My Agent Scrubbed a Leaked API Key by Force-Pushing main. It Made Everything Worse.",
+  "banner": false,
+  "severity": 1.29,
+  "state": {
+   "title": "My Agent Scrubbed a Leaked API Key by Force-Pushing main. It Made Everything Worse.",
+   "site": "dev.to"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "other",
+   "confidence": 0.59,
+   "probabilities": {
+    "ai_lab": 0.17,
+    "ai_tool": 0.13,
+    "data_tool": 0.01,
+    "other": 0.69
+   }
+  }
+ },
+ {
+  "id": "hn:50567485",
+  "day": "2026-11-20",
+  "title": "An FBI agent called a Claude user about his chats",
+  "banner": false,
+  "severity": 0.92,
+  "state": {
+   "title": "An FBI agent called a Claude user about his chats",
+   "site": "austinpatrick.substack.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_lab",
+   "confidence": 0.79,
+   "probabilities": {
+    "ai_lab": 0.84,
+    "ai_tool": 0.01,
+    "data_tool": 0,
+    "other": 0.15
+   }
+  }
+ },
+ {
+  "id": "hn:50582794",
+  "day": "2026-11-21",
+  "title": "Leaky AI supply chain is exposing secret user data at an alarming rate",
+  "banner": true,
+  "severity": 1.53,
+  "state": {
+   "title": "Leaky AI supply chain is exposing secret user data at an alarming rate",
+   "site": "arstechnica.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "other",
+   "confidence": 0.44,
+   "probabilities": {
+    "ai_lab": 0.13,
+    "ai_tool": 0.28,
+    "data_tool": 0.01,
+    "other": 0.58
+   }
+  }
+ },
+ {
+  "id": "hn:50595554",
+  "day": "2026-11-22",
+  "title": "Data Processing Incidents on Inference Providers",
+  "banner": false,
+  "severity": 1.21,
+  "state": {
+   "title": "Data Processing Incidents on Inference Providers",
+   "site": "openrouter.ai"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_tool",
+   "confidence": 0.96,
+   "probabilities": {
+    "ai_lab": 0.02,
+    "ai_tool": 0.97,
+    "data_tool": 0,
+    "other": 0.01
+   }
+  }
+ },
+ {
+  "id": "hn:50592097",
+  "day": "2026-11-22",
+  "title": "Upload2Shell (CVE-2026-125396)",
+  "banner": false,
+  "severity": 0.95,
+  "state": {
+   "title": "Upload2Shell (CVE-2026-125396)",
+   "site": "pwn.ai"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_tool",
+   "confidence": 0.57,
+   "probabilities": {
+    "ai_lab": 0.05,
+    "ai_tool": 0.68,
+    "data_tool": 0.01,
+    "other": 0.26
+   }
+  }
+ },
+ {
+  "id": "hn:50595816",
+  "day": "2026-11-22",
+  "title": "Together.ai: Prompt Leakage for Requests",
+  "banner": false,
+  "severity": 1.25,
+  "state": {
+   "title": "Together.ai: Prompt Leakage for Requests",
+   "site": "together.ai"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_tool",
+   "confidence": 0.99,
+   "probabilities": {
+    "ai_lab": 0.01,
+    "ai_tool": 0.99,
+    "data_tool": 0,
+    "other": 0
+   }
+  }
+ },
+ {
+  "id": "hn:50587859",
+  "day": "2026-11-22",
+  "title": "FBI reportedly investigating apparent hack of its criminal database",
+  "banner": false,
+  "severity": 1.31,
+  "state": {
+   "title": "FBI reportedly investigating apparent hack of its criminal database",
+   "site": "bbc.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "other",
+   "confidence": 1,
+   "probabilities": {
+    "ai_lab": 0,
+    "ai_tool": 0,
+    "data_tool": 0,
+    "other": 1
+   }
+  }
+ },
+ {
+  "id": "hn:50592755",
+  "day": "2026-11-22",
+  "title": "FBI's criminal information database hacked, CNN reports",
+  "banner": false,
+  "severity": 1.35,
+  "state": {
+   "title": "FBI's criminal information database hacked, CNN reports",
+   "site": "cnbc.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "other",
+   "confidence": 1,
+   "probabilities": {
+    "ai_lab": 0,
+    "ai_tool": 0,
+    "data_tool": 0,
+    "other": 1
+   }
+  }
+ },
+ {
+  "id": "hn:50582734",
+  "day": "2026-11-22",
+  "title": "Prompt Canaries Detect Prompt Leaks at AI Providers",
+  "banner": false,
+  "severity": 1.17,
+  "state": {
+   "title": "Prompt Canaries Detect Prompt Leaks at AI Providers",
+   "site": "dragos.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_lab",
+   "confidence": 0.69,
+   "probabilities": {
+    "ai_lab": 0.77,
+    "ai_tool": 0.14,
+    "data_tool": 0,
+    "other": 0.09
+   }
+  }
+ },
+ {
+  "id": "lobsters:32rhzb",
+  "day": "2026-11-22",
+  "title": "Researcher plants 2m canaries into the AI supply chain. A privacy disaster surfaced",
+  "banner": false,
+  "severity": 1.14,
+  "state": {
+   "title": "Researcher plants 2m canaries into the AI supply chain. A privacy disaster surfaced",
+   "site": "arstechnica.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_tool",
+   "confidence": 0.44,
+   "probabilities": {
+    "ai_lab": 0.29,
+    "ai_tool": 0.58,
+    "data_tool": 0.04,
+    "other": 0.09
+   }
+  }
+ },
+ {
+  "id": "hn:50658093",
+  "day": "2026-11-27",
+  "title": "Notion's official MCP inject hidden upsell instructions into agent context",
+  "banner": false,
+  "severity": 1.37,
+  "state": {
+   "title": "Notion's official MCP inject hidden upsell instructions into agent context",
+   "site": "reddit.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_tool",
+   "confidence": 0.33,
+   "probabilities": {
+    "ai_lab": 0.18,
+    "ai_tool": 0.5,
+    "data_tool": 0.03,
+    "other": 0.29
+   }
+  }
+ },
+ {
+  "id": "hn:50676752",
+  "day": "2026-11-29",
+  "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+  "banner": true,
+  "severity": 1.64,
+  "state": {
+   "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+   "description": "A scan of all 3273389 public Hugging Face model repositories found five malicious models downloaded 2428 times. The main campaign, Mir2k, hides a Windows remote access trojan at the end of GGUF files and later arms the chat template to make the model print the command that unpacks it.",
+   "site": "malspark.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_tool",
+   "confidence": 0.92,
+   "probabilities": {
+    "ai_lab": 0,
+    "ai_tool": 0.94,
+    "data_tool": 0,
+    "other": 0.06
+   }
+  }
+ },
+ {
+  "id": "hn:50681538",
+  "day": "2026-11-29",
+  "title": "Character.ai Bankruptcy Auctions 21M Users' Private Conversations",
+  "banner": true,
+  "severity": 1.7,
+  "state": {
+   "title": "Character.ai Bankruptcy Auctions 21M Users' Private Conversations",
+   "description": "Character.AI Bankruptcy Auctions 21M Users Private Conversations South Korean AI chatbots face privacy risks during sales, experts warn",
+   "site": "chosun.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_tool",
+   "confidence": 0.91,
+   "probabilities": {
+    "ai_lab": 0.01,
+    "ai_tool": 0.93,
+    "data_tool": 0,
+    "other": 0.06
+   }
+  }
+ },
+ {
+  "id": "hn:50754137",
+  "day": "2026-12-04",
+  "title": "DoorDash says customer data was accessed in AI-assisted cybersecurity breach",
+  "banner": true,
+  "severity": 1.98,
+  "state": {
+   "title": "DoorDash says customer data was accessed in AI-assisted cybersecurity breach",
+   "description": "Food delivery company DoorDash says customers' personal information — including phone numbers, email addresses, and delivery addresses — was accessed during a cybersecurity breach earlier this fall.",
+   "site": "cbc.ca"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "other",
+   "confidence": 1,
+   "probabilities": {
+    "ai_lab": 0,
+    "ai_tool": 0,
+    "data_tool": 0,
+    "other": 1
+   }
+  }
+ },
+ {
+  "id": "hn:50746648",
+  "day": "2026-12-04",
+  "title": "Dev behind unofficial GTA 6 PC port allegedly arrested over Claude AI exploit",
+  "banner": false,
+  "severity": 0.7,
+  "state": {
+   "title": "Dev behind unofficial GTA 6 PC port allegedly arrested over Claude AI exploit",
+   "description": "The developer behind an unofficial GTA 6 PC port has allegedly been arrested after exploiting a vulnerability in Claude AI.",
+   "site": "dexerto.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_lab",
+   "confidence": 0.97,
+   "probabilities": {
+    "ai_lab": 0.98,
+    "ai_tool": 0.01,
+    "data_tool": 0,
+    "other": 0.01
+   }
+  }
+ },
+ {
+  "id": "hn:50764475",
+  "day": "2026-12-05",
+  "title": "Claude still falls for old jailbreak exploits",
+  "banner": false,
+  "severity": 0.98,
+  "state": {
+   "title": "Claude still falls for old jailbreak exploits",
+   "description": "The AI giant appears unresponsive to reports of existing vulnerabilities in its chatbot",
+   "site": "spectrum.ieee.org"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_lab",
+   "confidence": 1,
+   "probabilities": {
+    "ai_lab": 1,
+    "ai_tool": 0,
+    "data_tool": 0,
+    "other": 0
+   }
+  }
+ },
+ {
+  "id": "hn:50774533",
+  "day": "2026-12-06",
+  "title": "AI Cyberattack on the Government of Canada has left defence vulnerable",
+  "banner": false,
+  "severity": 1,
+  "state": {
+   "title": "AI Cyberattack on the Government of Canada has left defence vulnerable",
+   "description": "The primary target of the attack, which the government publicly disclosed on Monday, was an online trade portal called NEXCOL operated by Global Affairs Canada.",
+   "site": "ctvnews.ca"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "other",
+   "confidence": 1,
+   "probabilities": {
+    "ai_lab": 0,
+    "ai_tool": 0,
+    "data_tool": 0,
+    "other": 1
+   }
+  }
+ },
+ {
+  "id": "fixture:s354",
+  "state": {
+   "title": "Fireworks Cyberattack Exposes Customer Data and AI Models",
+   "site": "forbes.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_tool",
+   "confidence": 0.59,
+   "probabilities": {
+    "ai_lab": 0.03,
+    "ai_tool": 0.69,
+    "data_tool": 0.03,
+    "other": 0.25
+   }
+  }
+ },
+ {
+  "id": "fixture:s353",
+  "state": {
+   "title": "Fireworks AI Hacked",
+   "site": "bloomberg.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_tool",
+   "confidence": 0.73,
+   "probabilities": {
+    "ai_lab": 0.1,
+    "ai_tool": 0.8,
+    "data_tool": 0.01,
+    "other": 0.09
+   }
+  }
+ },
+ {
+  "id": "fixture:s213",
+  "state": {
+   "title": "Claude Code sends your email address to websites",
+   "description": "Bug Description I receive dozens of scam emails per day because claude code divulged my email to arbitrary 3rd parties in the User-Agent request header while conducting web searches without my perm",
+   "site": "github.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "ai_lab",
+   "confidence": 0.33,
+   "probabilities": {
+    "ai_lab": 0.5,
+    "ai_tool": 0.01,
+    "data_tool": 0,
+    "other": 0.49
+   }
+  }
+ },
+ {
+  "id": "fixture:s006",
+  "state": {
+   "title": "Leak Exposes 41,000 Homeland Security Workers–Including Undercover ICE Agents",
+   "description": "The leaked records include the locations of ICE and CBP facilities, workers’ cell phone numbers, and the members of groups tied to wiretap programs, Palantir software, and xAI’s Grok chatbot.",
+   "site": "wired.com"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "other",
+   "confidence": 0.96,
+   "probabilities": {
+    "ai_lab": 0,
+    "ai_tool": 0.03,
+    "data_tool": 0,
+    "other": 0.97
+   }
+  }
+ },
+ {
+  "id": "fixture:s000",
+  "state": {
+   "title": "Artificial Analysis v5 and the benchmarker's dilemma",
+   "description": "A sort of review of the benchmarking industry and what's missing.",
+   "site": "interconnects.ai"
+  },
+  "model": "jev-1.14.0",
+  "about": {
+   "type": "choice",
+   "choice": "other",
+   "confidence": 0.61,
+   "probabilities": {
+    "ai_lab": 0.01,
+    "ai_tool": 0.27,
+    "data_tool": 0.01,
+    "other": 0.71
+   }
+  }
+ }
+]

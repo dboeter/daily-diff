@@ -26,7 +26,7 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/security-section/spec.md, Order of work steps 5 and 6.)
 
 - [x] T-150 Check three weeks of security traces (done)
-- [ ] T-151 Ask what a flagged event concerns (to do)
+- [ ] T-151 Ask what a flagged event concerns (in progress)
 - [ ] T-152 Show the banner on the pages and the Overview (to do)
 - [ ] T-153 Carry the banner in Telegram and Teams (to do)
 

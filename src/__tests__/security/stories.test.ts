@@ -60,6 +60,7 @@ describe("judgeSecurityStories decisions", () => {
       flagged: true,
       banner: true,
       confirmed: true,
+      about: "ai_tool",
     });
   });
 
@@ -68,6 +69,7 @@ describe("judgeSecurityStories decisions", () => {
       flagged: true,
       banner: false,
       confirmed: true,
+      about: "ai_tool",
     });
   });
 
@@ -76,6 +78,7 @@ describe("judgeSecurityStories decisions", () => {
       flagged: true,
       banner: false,
       confirmed: false,
+      about: "ai_lab",
     });
   });
 
@@ -84,6 +87,7 @@ describe("judgeSecurityStories decisions", () => {
       flagged: false,
       banner: false,
       confirmed: null,
+      about: null,
     });
   });
 });
@@ -95,6 +99,35 @@ describe("flagDecision and detailDecision", () => {
     expect(() => detailDecision({ ...a, claim_by: { ...a.claim_by, choice: "blogger" } })).toThrow(
       /Unexpected/,
     );
+  });
+
+  it("throw on a saved detail entry from before `about` was asked, so it is asked again", () => {
+    const { about: _about, ...before } = RECORDED["s354"]!.answers;
+    expect(() => detailDecision(before as unknown as DetailAnswers)).toThrow(/Unexpected/);
+  });
+
+  const choice = (c: string): DetailAnswers["about"] => ({
+    choice: c,
+    confidence: 1,
+    probabilities: { [c]: 1 },
+  });
+  const detail = (score: number, about: string, claim = "press"): DetailAnswers => ({
+    ...RECORDED["s354"]!.answers,
+    severity: { score },
+    claim_by: choice(claim),
+    about: choice(about),
+  });
+
+  it("give no banner for an event outside AI and data tooling, however severe (DoorDash, 2026-12-04)", () => {
+    expect(detailDecision(detail(1.98, "other"))).toEqual({ banner: false, confirmed: true, about: "other" });
+  });
+
+  it("give a banner from severity 1.15 for AI and data tooling (the prompt leaks of 2026-11-22)", () => {
+    for (const about of ["ai_lab", "ai_tool", "data_tool"]) {
+      expect(detailDecision(detail(1.17, about)).banner).toBe(true);
+    }
+    expect(detailDecision(detail(1.14, "ai_tool")).banner).toBe(false);
+    expect(detailDecision(detail(1.98, "ai_tool", "individual")).banner).toBe(false);
   });
 });
 
@@ -111,7 +144,7 @@ describe("judgeSecurityStories", () => {
       expect.arrayContaining([
         [RECORDED["s354"]!.title, "is_security"],
         [RECORDED["s000"]!.title, "is_security"],
-        [RECORDED["s354"]!.title, "claim_by,kind,severity"],
+        [RECORDED["s354"]!.title, "about,claim_by,kind,severity"],
       ]),
     );
     expect(ask.mock.calls[0]![0]).toEqual({ title: RECORDED["s354"]!.title, site: "forbes.com" });
@@ -130,7 +163,12 @@ describe("judgeSecurityStories", () => {
       RECORDED["s213"]!.title,
       RECORDED["s213"]!.title,
     ]);
-    expect(k.decisions.get("hn:s354")).toEqual({ flagged: true, banner: true, confirmed: true });
+    expect(k.decisions.get("hn:s354")).toEqual({
+      flagged: true,
+      banner: true,
+      confirmed: true,
+      about: "ai_tool",
+    });
   });
 
   it("does not send a story's article opening", async () => {
@@ -156,7 +194,7 @@ describe("judgeSecurityStories", () => {
       return recorded(state, questions, key);
     };
     const j = await judge(["s354"], ask);
-    expect(j.decisions.get("hn:s354")).toEqual({ flagged: true, banner: null, confirmed: null });
+    expect(j.decisions.get("hn:s354")).toEqual({ flagged: true, banner: null, confirmed: null, about: null });
   });
 });
 
@@ -180,6 +218,7 @@ describe("securityTraceFile", () => {
       flagged: true,
       banner: true,
       confirmed: true,
+      about: { choice: "ai_tool" },
       placed: null,
       dropped_reason: "cap",
       shown: false,
@@ -192,6 +231,7 @@ describe("securityTraceFile", () => {
       flagged: true,
       banner: false,
       confirmed: false,
+      about: { choice: "ai_lab" },
       placed: "news",
       shown: true,
     });
@@ -204,5 +244,6 @@ describe("securityTraceFile", () => {
     });
     expect(trace.items[2]).toHaveProperty("is_security");
     expect(trace.items[2]).not.toHaveProperty("severity");
+    expect(trace.items[2]).not.toHaveProperty("about");
   });
 });
