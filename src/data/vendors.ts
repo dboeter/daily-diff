@@ -270,17 +270,19 @@ export async function fetchVendorData(
     state = loadDataState(),
     jev = { apiKey: process.env["TYPESAFE_API_KEY"], cache: loadDataVerdicts() },
     trackedProjects = [],
+    dateStr = toUtcDateStr(now),
   }: {
     /** null: a first run. Default: `digests/data-state.json`. */
     state?: DataState | null;
     jev?: { apiKey?: string; cache: DataVerdicts | null; ask?: AskJev };
     /** The Tracked data projects: an item naming one is kept on a weaker real-change answer. */
     trackedProjects?: RepoConfig[];
+    /** The run's date; on a replay the recording's, which can differ from `now`'s UTC date. */
+    dateStr?: string;
   } = {},
 ): Promise<VendorData> {
   const matchers = trackedProjects.map(agentMatcher);
   const tracked = (i: VendorItem) => matchers.some((re) => re.test(`${i.title} ${i.description}`));
-  const dateStr = toUtcDateStr(now);
   let counts: Record<string, number | null> = {};
   return collectNewItems({
     tag: "data",

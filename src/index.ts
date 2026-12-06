@@ -257,6 +257,8 @@ async function fetchProject(
 
 async function fetchAllData(
   now: Date,
+  /** The run's date (on a replay, the recording's): never derived from `now` here. */
+  dateStr: string,
   labsState: LabsState,
   weekly: boolean,
   /** A Hacker News story out of the Spotted pool: a page showed it or a copy of its link (`isFresh`). */
@@ -317,14 +319,17 @@ async function fetchAllData(
     ),
     // No fetcher here throws: each returns its empty value (fetchSuccess false) on a failure.
     weekly ? fetchSkillsData(CLAUDE_SKILLS_REPO, weekSince) : Promise.resolve(noSkills),
-    Promise.all(LAB_SITES.map((site) => fetchSiteContent(site, labsState, toUtcDateStr(now)))),
+    Promise.all(LAB_SITES.map((site) => fetchSiteContent(site, labsState, dateStr))),
     // Fetched every day — the agents report matches trending repos as news —
     // but only reported weekly.
-    fetchTrendingData(weekly ? "weekly" : "daily", toUtcDateStr(now)),
+    fetchTrendingData(weekly ? "weekly" : "daily", dateStr),
     fetchHnData(hnShown),
-    fetchArxivData(toUtcDateStr(now)),
-    fetchPolicyData(CONFIG.policy, now, toUtcDateStr(now)),
-    fetchVendorData(CONFIG.data, now, { trackedProjects: DATA_SECTION_KEYS.flatMap((k) => CONFIG[k].repos) }),
+    fetchArxivData(dateStr),
+    fetchPolicyData(CONFIG.policy, now, dateStr),
+    fetchVendorData(CONFIG.data, now, {
+      dateStr,
+      trackedProjects: DATA_SECTION_KEYS.flatMap((k) => CONFIG[k].repos),
+    }),
     fetchCommunityPosts(CONFIG.data.community, now),
     weekly ? fetchHfData() : Promise.resolve<HfData>({ models: [], fetchSuccess: false }),
     fetchDevtoData(),
@@ -428,6 +433,7 @@ async function main(): Promise<void> {
     modelCatalog,
   } = await fetchAllData(
     now,
+    dateStr,
     labsState,
     weekly,
     (s) => !inPool({ id: `hn:${s.id}`, url: s.url }),

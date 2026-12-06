@@ -107,6 +107,17 @@ describe("fetchVendorData", () => {
     ]);
   });
 
+  it("dates the state by the given run date, not now's UTC date: a replay of a CST-era recording", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(fixture("snowflake-bcr.html")));
+    const data = await fetchVendorData({ feeds, community: [] }, new Date("2026-10-16T21:00:00Z"), {
+      state: null,
+      jev: { cache: { items: {} } },
+      dateStr: "2026-10-17",
+    });
+    expect(data.nextState!.reported).toEqual({ "snowflake-bcr:2026_08": "2026-10-17" });
+  });
+
   it("lists a reported bundle's end date once its plan gets a day, and follows a reschedule", async () => {
     const page = (planned: string) =>
       `<table><tr><th>Pending Changes</th></tr><tr><td><strong>2026_09</strong></td><td><p>Introduced in the 10.38 release (October 14-20, 2026) as Disabled by Default; account admins can enable for testing.</p><p>Status planned to change in ${planned} to Generally Enabled.</p></td></tr></table>`;
