@@ -26,7 +26,8 @@
    "kind_b": "release",
    "quote_b": "v0.23.4 is a patch release that, per its notes, rolls up the ~229 PRs merged since v0.23.3",
    "new_development": "no",
-   "confidence": "high"
+   "confidence": "high",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-11-28",
@@ -40,7 +41,8 @@
    "kind_b": "release",
    "quote_b": "v1.1.7 fixes todo completion 'finished Xs ago' timestamps freezing at 0s ago",
    "new_development": "no",
-   "confidence": "high"
+   "confidence": "high",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-11-24",
@@ -54,7 +56,8 @@
    "kind_b": "vendor_note",
    "quote_b": "Version 1.1 of the TabFM model is now available as the default model for AI.PREDICT and AI.EVALUATE",
    "new_development": "no",
-   "confidence": "high"
+   "confidence": "high",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-11-23",
@@ -68,7 +71,8 @@
    "kind_b": "other: skills_pr_request",
    "quote_b": "#2247 would make the v1 Node streamable HTTP example bind to loopback only and validate the Host hea",
    "new_development": "no",
-   "confidence": "medium"
+   "confidence": "medium",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-11-30",
@@ -82,7 +86,8 @@
    "kind_b": "other: skills_pr_request",
    "quote_b": "PR #2299 makes skill-creator read SKILL.md with UTF-8 BOM support so Windows-created files pass",
    "new_development": "no",
-   "confidence": "medium"
+   "confidence": "medium",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-11-30",
@@ -96,7 +101,8 @@
    "kind_b": "other: skills_pr_request",
    "quote_b": "PR #2293 improves webapp-testing server lifecycle handling for stale ports, orphaned processes",
    "new_development": "no",
-   "confidence": "low"
+   "confidence": "low",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-11-23",
@@ -111,7 +117,8 @@
    "quote_b": "| 3 | tencent/Hy4-flash | 629 | 6,617 | 220B image-text-to-text model, custom (other) license.",
    "new_development": "no",
    "confidence": "low",
-   "note": "same model in two usage tables on one page"
+   "note": "same model in two usage tables on one page",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-11-27",
@@ -126,7 +133,8 @@
    "quote_b": "Claude sabotaging ML research tasks?",
    "new_development": "no",
    "confidence": "low",
-   "note": "11-28 post is a tester's confirmation of the same claim"
+   "note": "11-28 post is a tester's confirmation of the same claim",
+   "seen_by_current_check": true
   },
   {
    "day_a": "2026-11-29",
@@ -141,7 +149,8 @@
    "quote_b": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
    "new_development": "yes",
    "confidence": "medium",
-   "note": "11-30 names Anthropic and the workshop"
+   "note": "11-30 names Anthropic and the workshop",
+   "seen_by_current_check": true
   },
   {
    "day_a": "2026-11-30",
@@ -156,7 +165,8 @@
    "quote_b": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
    "new_development": "yes",
    "confidence": "medium",
-   "note": "3 calendar days apart (no 12-01/12-02 pages)"
+   "note": "3 calendar days apart (no 12-01/12-02 pages)",
+   "seen_by_current_check": true
   },
   {
    "day_a": "2026-11-30",
@@ -171,7 +181,8 @@
    "quote_b": "Cryptanalytic result from Anthropic: paper title leaked",
    "new_development": "yes",
    "confidence": "medium",
-   "note": "3 calendar days apart (no 12-01/12-02 pages)"
+   "note": "3 calendar days apart (no 12-01/12-02 pages)",
+   "seen_by_current_check": true
   },
   {
    "day_a": "2026-12-03",
@@ -185,7 +196,8 @@
    "kind_b": "spotted_story",
    "quote_b": "Cryptanalytic result from Anthropic: paper title leaked",
    "new_development": "no",
-   "confidence": "medium"
+   "confidence": "medium",
+   "seen_by_current_check": true
   },
   {
    "day_a": "2026-12-03",
@@ -200,7 +212,8 @@
    "quote_b": "Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensua",
    "new_development": "no",
    "confidence": "high",
-   "note": "identical title and date, two rows"
+   "note": "identical title and date, two rows",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-12-03",
@@ -214,7 +227,8 @@
    "kind_b": "other: news_item",
    "quote_b": "Leidraad ACM en AP: Chatbot is geen vervanging voor een medewerker (Binnenlands Bestuur)",
    "new_development": "no",
-   "confidence": "high"
+   "confidence": "high",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-12-03",
@@ -229,7 +243,8 @@
    "quote_b": "Europe's 'nudifier' ban tests limits of policing AI-powered internet (Politico Europe)",
    "new_development": "yes",
    "confidence": "low",
-   "note": "commentary on the same event"
+   "note": "commentary on the same event",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-12-03",
@@ -244,7 +259,8 @@
    "quote_b": "EU ban on AI 'nudification' apps starts to apply",
    "new_development": "no",
    "confidence": "high",
-   "note": "same item and date repeated"
+   "note": "same item and date repeated",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-12-04",
@@ -258,7 +274,8 @@
    "kind_b": "spotted_story",
    "quote_b": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
    "new_development": "no",
-   "confidence": "high"
+   "confidence": "high",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-12-03",
@@ -272,7 +289,8 @@
    "kind_b": "release",
    "quote_b": "polars-cli-0.10.0 (2026-12-01)",
    "new_development": "no",
-   "confidence": "medium"
+   "confidence": "medium",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-12-05",
@@ -286,7 +304,8 @@
    "kind_b": "spotted_story",
    "quote_b": "Qwen4-35B-A3B | Hacker News | 1019 points (dated 2026-12-04)",
    "new_development": "no",
-   "confidence": "high"
+   "confidence": "high",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-12-05",
@@ -300,7 +319,8 @@
    "kind_b": "spotted_story",
    "quote_b": "Fears over OpenAI missing revenue targets prompt tech sell-off (Guardian)",
    "new_development": "no",
-   "confidence": "medium"
+   "confidence": "medium",
+   "seen_by_current_check": true
   },
   {
    "day_a": "2026-12-05",
@@ -315,7 +335,8 @@
    "quote_b": "CREATE OR REPLACE VIEW will soon preserve grants, comments, and tags by default (compliance security",
    "new_development": "no",
    "confidence": "high",
-   "note": "same page, rows dated 2026-12-02 and 2026-12-03"
+   "note": "same page, rows dated 2026-12-02 and 2026-12-03",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-12-05",
@@ -330,7 +351,8 @@
    "quote_b": "Databricks Runtime 19: December 2, 2026 (Remove governed tags on a view column before dropping it...",
    "new_development": "no",
    "confidence": "medium",
-   "note": "same page, rows dated 2026-12-02 and 2026-12-02"
+   "note": "same page, rows dated 2026-12-02 and 2026-12-02",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-12-05",
@@ -345,7 +367,8 @@
    "quote_b": "Databricks Runtime 19: December 2, 2026 (Remove governed tags on a view column before dropping it...",
    "new_development": "no",
    "confidence": "medium",
-   "note": "same page, rows dated 2026-12-03 and 2026-12-02"
+   "note": "same page, rows dated 2026-12-03 and 2026-12-02",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-12-05",
@@ -359,7 +382,8 @@
    "kind_b": "vendor_note",
    "quote_b": "Choose models and reasoning effort across Genie (mentions the upcoming change)",
    "new_development": "yes",
-   "confidence": "low"
+   "confidence": "low",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-12-06",
@@ -373,7 +397,8 @@
    "kind_b": "hot_issue",
    "quote_b": "#114273: the same amazon.com blocking in Claude in Chrome starting 2026-12-05",
    "new_development": "no",
-   "confidence": "high"
+   "confidence": "high",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-11-23",
@@ -387,7 +412,8 @@
    "kind_b": "spotted_story",
    "quote_b": "Anthropic breaks below $83 IPO price",
    "new_development": "yes",
-   "confidence": "low"
+   "confidence": "low",
+   "seen_by_current_check": true
   },
   {
    "day_a": "2026-11-24",
@@ -402,7 +428,8 @@
    "quote_b": "On-demand billing for Fabric Data Warehouse (Preview)",
    "new_development": "no",
    "confidence": "low",
-   "note": "related announcements of one feature family"
+   "note": "related announcements of one feature family",
+   "seen_by_current_check": false
   },
   {
    "day_a": "2026-11-23",
@@ -417,7 +444,8 @@
    "quote_b": "What Happened in Fall 2026: AI and P vs. NP",
    "new_development": "no",
    "confidence": "low",
-   "note": "unclear if same event"
+   "note": "unclear if same event",
+   "seen_by_current_check": true
   },
   {
    "day_a": "2026-11-24",
@@ -432,7 +460,8 @@
    "quote_b": "OpenAI reveals they solved VP != VNP before Anthropic",
    "new_development": "yes",
    "confidence": "low",
-   "note": "unclear if same event"
+   "note": "unclear if same event",
+   "seen_by_current_check": true
   }
  ]
 }
