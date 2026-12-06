@@ -1,0 +1,9 @@
+{
+"models": ["jev-1.14.0"],
+"rankedBy": "jev",
+"about_min": 0.65,
+"not_about": 1,
+"items": [
+{"id":"hn:50776426#polars","title":"Show HN: Ibex a C++ engine for Polars and standalone DSL","project":"Polars","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.5},"decided":null}
+]
+}

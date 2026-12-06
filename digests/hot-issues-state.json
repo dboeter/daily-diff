@@ -64,7 +64,9 @@
     "issue:can1357/oh-my-pi#18937": "2026-11-19",
     "issue:anthropics/claude-code#92276": "2026-11-20",
     "issue:openai/codex#62650": "2026-11-20",
-    "issue:anthropics/claude-code#111275": "2026-11-24"
+    "issue:anthropics/claude-code#111275": "2026-11-24",
+    "issue:anthropics/claude-code#114233": "2026-12-06",
+    "issue:anthropics/claude-code#114273": "2026-12-06"
   },
   "stages": {}
 }

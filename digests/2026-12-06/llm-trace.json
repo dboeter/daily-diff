@@ -1,0 +1,18 @@
+{
+"attempted": 7,
+"failed": 0,
+"cost_usd": 0,
+"usage": {
+"nvidia/nemotron-3-ultra-550b-a55b:free": {"calls":2,"input_tokens":5248,"output_tokens":2691,"reasoning_tokens":1987,"cost_usd":0},
+"baidu/ernie-5.5-flash-preview:free": {"calls":5,"input_tokens":6266,"output_tokens":18068,"reasoning_tokens":17565,"cost_usd":0}
+},
+"calls": [
+{"label":"agents","outcome":"ok","chars":1180,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":3796,"output_tokens":967,"reasoning_tokens":648,"cost_usd":0},
+{"label":"spotted-summaries","outcome":"ok","chars":1649,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1452,"output_tokens":1724,"reasoning_tokens":1339,"cost_usd":0},
+{"label":"models-summaries","outcome":"ok","chars":453,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":611,"output_tokens":307,"reasoning_tokens":223,"cost_usd":0},
+{"label":"data-vendor-summaries","outcome":"ok","chars":174,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":484,"output_tokens":522,"reasoning_tokens":490,"cost_usd":0},
+{"label":"models-highlights","outcome":"ok","chars":531,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1662,"output_tokens":4677,"reasoning_tokens":4571,"cost_usd":0},
+{"label":"agents-highlights","outcome":"ok","chars":529,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1795,"output_tokens":5309,"reasoning_tokens":5198,"cost_usd":0},
+{"label":"data-highlights","outcome":"ok","chars":679,"model":"baidu/ernie-5.5-flash-preview:free","input_tokens":1714,"output_tokens":7253,"reasoning_tokens":7083,"cost_usd":0}
+]
+}

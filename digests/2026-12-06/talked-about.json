@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hn:50777949",
+    "source": "hn",
+    "title": "Brazil Sends Google the Bill for YouTube's Fake AI Doctors",
+    "url": "https://latinamericanpost.com/business-and-finance/brazil-sends-google-the-bill-for-youtubes-fake-ai-doctors/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50777949",
+    "points": 179,
+    "comments": 70,
+    "topic": "policy",
+    "counts": "179 points, 70 comments"
+  },
+  {
+    "id": "hn:50768834",
+    "source": "hn",
+    "title": "My OpenAI Dot made a discovery without me asking",
+    "url": "https://echo.ls/dots-cwc/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50768834",
+    "points": 801,
+    "comments": 414,
+    "topic": "agents",
+    "counts": "801 points, 414 comments"
+  },
+  {
+    "id": "hn:50777628",
+    "source": "hn",
+    "title": "Anthropic is not living up to its ideals",
+    "url": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50777628",
+    "points": 340,
+    "comments": 230,
+    "topic": "other",
+    "counts": "340 points, 230 comments"
+  },
+  {
+    "id": "hn:50773867",
+    "source": "hn",
+    "title": "AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment",
+    "url": "https://journals.sagepub.com/doi/10.1177/10949968261487442",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50773867",
+    "points": 134,
+    "comments": 52,
+    "topic": "other",
+    "counts": "134 points, 52 comments"
+  },
+  {
+    "id": "hn:50774533",
+    "source": "hn",
+    "title": "🔓 AI Cyberattack on the Government of Canada has left defence vulnerable",
+    "url": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50774533",
+    "points": 81,
+    "comments": 12,
+    "topic": "other",
+    "counts": "81 points, 12 comments"
+  },
+  {
+    "id": "devto:5190773",
+    "source": "devto",
+    "title": "I Wanted to Build Something Using AI... So I Made a Ninja Game That Learns From You",
+    "url": "https://dev.to/necoz/i-wanted-to-build-something-using-ai-so-i-made-a-ninja-game-that-learns-from-you-2dpn",
+    "discussionUrl": "https://dev.to/necoz/i-wanted-to-build-something-using-ai-so-i-made-a-ninja-game-that-learns-from-you-2dpn",
+    "points": 61,
+    "comments": 27,
+    "topic": "agents",
+    "counts": "61 reactions, 27 comments"
+  }
+]

@@ -38,7 +38,6 @@
     "579221": "2026-11-18",
     "579226": "2026-11-18",
     "579231": "2026-11-18",
-    "579300": "2026-11-05",
     "579349": "2026-11-18",
     "579354": "2026-11-18",
     "579359": "2026-11-18",
@@ -70,22 +69,6 @@
     "582185": "2026-12-03",
     "582195": "2026-12-03",
     "582247": "2026-12-03",
-    "simba jdbc driver (legacy) 2.8.7 is available|2026-11-02": "2026-11-05",
-    "nov 3, 2026: delta direct: structured type evolution (general availability)|2026-11-03": "2026-11-05",
-    "nov 4, 2026: backups for snowflake storage for apache iceberg™ tables (general availability)|2026-11-04": "2026-11-05",
-    "nov 02, 2026: level of detail (lod) expressions in semantic views (preview)|2026-11-02": "2026-11-05",
-    "nov 3, 2026: coco desktop v1.24.0|2026-11-03": "2026-11-05",
-    "november 4, 2026: background runs and additional supplementary tools for agents in the snowflake-managed mcp server|2026-11-04": "2026-11-05",
-    "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/OneLake-table-APIs-Now-with-Iceberg-writes-plus-richer-table/ba-p/5391262": "2026-11-05",
-    "you can now use persistent and temporary sql user-defined functions (udfs) in bigquery continuous queries to encapsulate and reuse custom real-time transformation logic|2026-11-03": "2026-11-05",
-    "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Eventhouse-support-for-OneLake-security-Generally-Available/ba-p/5377875": "2026-11-05",
-    "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Salesforce-Data-360-integration-with-OneLake-Preview/ba-p/5384626": "2026-11-05",
-    "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Find-expensive-queries-from-Capacity-Metrics-Generally-Available/ba-p/5393588": "2026-11-05",
-    "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Govern-Fabric-connections-with-admin-APIs-and-data-connection/ba-p/5383656": "2026-11-05",
-    "release:databricks/cli@v1.24.0": "2026-11-05",
-    "release:mlflow/mlflow@v3.18.0": "2026-11-05",
-    "post:medium.com/snowflake/cortex-agent-versioning-and-multi-environment-deployment-18cb43e8097e": "2026-11-05",
-    "post:medium.com/snowflake/enterprise-ml-architecture-making-every-boundary-earn-its-place-c0ffaac36fd4": "2026-11-05",
     "upcoming removal of ai functions support on older runtimes|2026-11-05": "2026-11-06",
     "deepseek v4 flash (0731) is retired|2026-11-05": "2026-11-06",
     "ai functions require databricks runtime 17.3 lts or above|2026-11-04": "2026-11-06",
@@ -490,7 +473,8 @@
     "dashboard enhancements|2026-12-03": "2026-12-05",
     "use github copilot subscriptions and the copilot app with unity gateway|2026-12-03": "2026-12-05",
     "release:dagster-io/dagster@1.13.32": "2026-12-05",
-    "post:docs.getdbt.com/blog/ai-function-guardrails": "2026-12-05"
+    "post:docs.getdbt.com/blog/ai-function-guardrails": "2026-12-05",
+    "dec 4, 2026: hybrid table support for google cloud (general availability)|2026-12-04": "2026-12-06"
   },
   "stages": {
     "snowflake-bcr:2026_08": "2026-10-16 Introduced in the 10.37 release (October 8-16, 2026) as Disabled by Default; account admins can enable for testing."
@@ -557,7 +541,8 @@
       "title": "Upcoming behavior changes for Delta table writes",
       "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-behavior-changes-for-delta-table-writes",
       "source": "Azure Databricks",
-      "summary": "Rebuild source structs so their field names, order, and values match the intended target schema before December 10, 2026: on Databricks Runtime 19 and above and on serverless, `INSERT... BY NAME` matches nested struct fields by name while positional inserts match by position and `MERGE`/`UPDATE` match struct fields by name inside maps and nested arrays, so writes that rely on legacy matching can be rejected."
+      "summary": "Rebuild source structs so their field names, order, and values match the intended target schema before December 10, 2026: on Databricks Runtime 19 and above and on serverless, `INSERT... BY NAME` matches nested struct fields by name while positional inserts match by position and `MERGE`/`UPDATE` match struct fields by name inside maps and nested arrays, so writes that rely on legacy matching can be rejected.",
+      "urgentNamed": "2026-12-06"
     },
     "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-for-genie-model-selection": {
       "date": "2026-12-15",

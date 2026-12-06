@@ -1,0 +1,14 @@
+{
+  "ai-agents": [
+    "DeepSeek Harness's dsh-v0.2.3-alpha.4 prerelease adds an experimental Environment plugin that runs tools on remote hosts over SSH under sandbox policy, plus an experimental session-resumption plugin to continue interrupted sessions after a restart.",
+    "Oh My Pi v19.4.5 makes DesktopCapabilities.displayCount optional in a breaking change."
+  ],
+  "ai-models": [
+    "Qwen4-35B-A3B, an image-text-to-text model, can be downloaded and run from Hugging Face.",
+    "Anthropic and OpenAI jointly reported that their researchers, while testing unreleased models, separately found mathematical weaknesses in some internet cryptography that don't affect NIST's post-quantum standards and aren't an immediate public threat."
+  ],
+  "ai-data": [
+    "− Azure Databricks: GPT-5 and GPT-5 mini are retired on December 11, 2026; Databricks recommends migrating GPT-5 to OpenAI GPT-6.1 Sol and GPT-5 mini to OpenAI GPT-6.1 Terra by then.",
+    "− Azure Databricks: GPT-5 nano is retired on December 11, 2026; migrate to GPT-6 Luna, the recommended replacement, before then, as API calls to it are not redirected afterward."
+  ]
+}
