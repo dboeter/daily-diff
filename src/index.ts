@@ -380,7 +380,7 @@ async function main(): Promise<void> {
 
   // One instant for every data window, so a replay of this run builds the same request URLs.
   const now = new Date(pinClock(fetchLog?.replayStart));
-  const dateStr = toUtcDateStr(now);
+  const dateStr = fetchLog?.replayDate ?? toUtcDateStr(now);
   const utcStr = toUtcStr(now);
   fetchLog?.begin(now.toISOString(), dateStr);
   const digestRepo = process.env["DIGEST_REPO"] ?? "";

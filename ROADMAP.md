@@ -50,6 +50,10 @@ Not doing:
 - Older .scratch specs and issue notes still say 'CST date' (from T-166). Reason: They record past designs; docs describe the current state, and the history stays as written
 - closeSupersededIssues groups issues by UTC creation date; a run straddling 00:00 UTC could split its issues across two days (from T-166). Reason: Runs start hours after 00:07 UTC, so a run crossing midnight is rarer than under CST; the code comment says so
 
+Not doing:
+
+- Older .scratch specs and issue notes still say 'CST date' (from T-166). Reason: They record past designs; docs describe the current state, and the history stays as written
+
 ## Backlog
 
 - B-78 No digest for 2026-12-01 and 2026-12-02: the 12-01 scheduled run was cancelled and the 12-02 run started at 21:21Z and wrote 12-03 (expires 2027-01-05). Reason: Belongs to ticket .scratch/digest-review-2026-11-10/issues/07-late-runs.md, which waits on Daan's choice of option

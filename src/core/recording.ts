@@ -349,6 +349,11 @@ function checkedOutCommit(): string {
 export interface FetchLog {
   /** On a replay: the recorded run's start, to pin the clock to. */
   replayStart?: string;
+  /**
+   * On a replay: the day the recorded run built. Not derived from `replayStart`: a recording from before
+   * 2026-12-06 is named by its CST date, a day after the UTC date of a run started after 16:00 UTC.
+   */
+  replayDate?: string;
   /** Set the header once the run has pinned its clock. */
   begin(startedAt: string, date: string): void;
   /** Write the recording (record mode) or log the misses (replay mode). Never throws. */
@@ -375,6 +380,7 @@ export function installFetchLog(env: NodeJS.ProcessEnv = process.env): FetchLog 
     console.log(`  [recording] replaying ${replayFile} (run of ${recording.startedAt}, ${recording.sha})`);
     return {
       replayStart: recording.startedAt,
+      replayDate: recording.date,
       begin: () => undefined,
       finish: async () => {
         const unique = [...new Set(misses)];
