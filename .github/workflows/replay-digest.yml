@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: "CST day to replay (YYYY-MM-DD)"
+        description: "UTC day to replay (YYYY-MM-DD)"
         required: true
         type: string
       publish:

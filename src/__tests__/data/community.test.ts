@@ -286,7 +286,7 @@ describe("selectCommunityPosts", () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     const posts = [
       post("a", { title: "Iceberg internals", published: "2026-10-27T00:00:00Z", date: "2026-10-27" }),
-      post("b", { title: "DuckDB release recap", published: "2026-10-29T00:00:00Z", date: "2026-10-29" }),
+      post("b", { title: "DuckDB release recap", published: "2026-10-28T12:00:00Z", date: "2026-10-28" }),
       post("c", {
         source: "Snowflake on Medium",
         title: "Snowpark to_polars",

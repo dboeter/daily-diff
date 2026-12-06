@@ -29,9 +29,9 @@ export interface MatchEntry {
   github?: string;
   /** Candidate keys: "npm:<name>", "github:<owner/repo>". */
   rejected: string[];
-  /** CST date this app was last in the Radar pool. */
+  /** UTC date this app was last in the Radar pool. */
   lastSeen: string;
-  /** CST date of the last saved match. */
+  /** UTC date of the last saved match. */
   decided?: string;
   /** Jev model that made it. */
   model?: string;

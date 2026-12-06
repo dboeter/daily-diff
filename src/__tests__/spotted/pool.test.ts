@@ -542,11 +542,11 @@ describe("selectSpotted floors", () => {
 
   it("ranks a story from the last 24 hours above an older one within its source, then by points", () => {
     // 2026-11-08: 5 of 8 agents rows predated the 24h window and cut in-window stories.
-    // The window starts at 12:00 CST the day before the run's CST date, whenever the run starts.
+    // The window starts at 00:00 UTC the day before the run's date, whenever the run starts.
     const old = described("old", "hn", 400, { published: "2026-11-06T09:00:00Z" });
     const fresh = described("fresh", "hn", 40, { published: "2026-11-07T22:00:00Z" });
-    const edge = described("edge", "hn", 50, { published: "2026-11-07T04:00:00Z" });
-    const before = described("before", "hn", 500, { published: "2026-11-07T03:59:00Z" });
+    const edge = described("edge", "hn", 50, { published: "2026-11-07T00:00:00Z" });
+    const before = described("before", "hn", 500, { published: "2026-11-06T23:59:00Z" });
     const lob = described("lob", "lobsters", 50, { published: "2026-11-01T09:00:00Z" });
     const rows = selectSpotted([old, fresh, edge, before, lob], agents, undefined, { dateStr: "2026-11-08" });
     // edge opens the window: inside it; before, a minute earlier, ranks with the older ones.
@@ -556,8 +556,8 @@ describe("selectSpotted floors", () => {
     expect(selectSpotted([old, fresh, edge], agents).map((r) => r.id)).toEqual([old.id, edge.id, fresh.id]);
   });
 
-  it("never ranks a carried story as recent, even on a run early in the CST day", () => {
-    // Its publish date is the log's first-seen date (yesterday, 00:00 UTC): 16h before a 00:00 CST run.
+  it("never ranks a carried story as recent, even on a run early in the UTC day", () => {
+    // Its publish date is the log's first-seen date (yesterday, 00:00 UTC), the very start of the day window.
     const day = "2026-11-07";
     const log = {
       items: { "hn:c": logged(story("c", "hn", 300), { firstSeen: day, lastSeen: day, cut: day }) },

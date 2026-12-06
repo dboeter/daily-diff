@@ -348,21 +348,20 @@ describe("closeSupersededIssues", () => {
     else process.env["DIGEST_REPO"] = originalRepo;
   });
 
-  it("keeps the newest CST day and closes everything older", async () => {
+  it("keeps the newest UTC day and closes everything older", async () => {
     const { closed } = mockIssues([
       { number: 1, created_at: "2026-08-25T23:10:00Z" },
       { number: 2, created_at: "2026-08-26T23:10:00Z" },
       { number: 3, created_at: "2026-08-27T23:10:00Z" },
     ]);
 
-    // #3 was created at 23:10 UTC on 08-27, which is 07:10 CST on 08-28.
     expect(await closeSupersededIssues()).toBe(2);
     expect(closed.sort()).toEqual([1, 2]);
   });
 
   it("keeps every issue from the retained day, including a duplicate run", async () => {
     // A manual catch-up run at 01:29 UTC and the delayed cron at 04:14 UTC both
-    // published on 2026-08-27 CST, matching the digests/2026-08-27 folder.
+    // published on 2026-08-27 UTC, matching the digests/2026-08-27 folder.
     const { closed } = mockIssues([
       { number: 1, created_at: "2026-08-25T23:10:00Z" },
       { number: 2, created_at: "2026-08-27T01:29:00Z" },
@@ -430,7 +429,7 @@ describe("closeSupersededIssues", () => {
   });
 
   it("keeps the newest weekly issue open through the week", async () => {
-    // Monday 2026-10-05 CST: weekly Trends and the daily agents report.
+    // Monday 2026-10-05 UTC: weekly Trends and the daily agents report.
     // By Thursday's run, only the daily report is superseded.
     const { closed } = mockIssues([
       { number: 1, created_at: "2026-10-04T22:40:00Z", labels: ["agents"] },

@@ -19,7 +19,7 @@ import { fetchCommissionMail } from "./commission-mail.ts";
 export interface PolicySourceContext {
   config: PolicyConfig;
   now: Date;
-  /** The CST date of the run (the digest folder). */
+  /** The UTC date of the run (the digest folder). */
   dateStr: string;
   /** The saved state; null on a first run or a malformed file. */
   state: PolicyState | null;

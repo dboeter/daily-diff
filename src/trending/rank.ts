@@ -16,7 +16,7 @@ import type { Numbered } from "../reports/summarized-table.ts";
 import type { SearchRepo, TrendingRepo } from "./compose.ts";
 import { formatTokens, type OpenRouterApp } from "../sources/openrouter.ts";
 import type { NpmData, NpmPackage } from "./npm.ts";
-import { toCstDateStr } from "../core/date.ts";
+import { toUtcDateStr } from "../core/date.ts";
 import { STAR_GAIN_DAYS } from "../core/github.ts";
 import { inScope, onRadar, type Classification, type TrendingVerdicts } from "./classify.ts";
 import { type MatchState } from "./match.ts";
@@ -103,18 +103,18 @@ export interface TrendingReportData {
   nextStarHistory?: StarHistory;
 }
 
-/** `digests/trending-state.json`: [CST date, total stars] points per repo, oldest first. */
+/** `digests/trending-state.json`: [UTC date, total stars] points per repo, oldest first. */
 export interface StarHistory {
   /** Key: `fullName` lowercased — GitHub names are case-insensitive, and the trending page and search may differ in case. */
   repos: Record<string, [string, number][]>;
-  /** CST date of a weekly report → the lowercased item keys it showed (`reportedKeys`, plus `hf:<id>`), for 🔥. */
+  /** UTC date of a weekly report → the lowercased item keys it showed (`reportedKeys`, plus `hf:<id>`), for 🔥. */
   reported?: Record<string, string[]>;
   /**
-   * CST date → the figure each shown Radar member's Signal leads with (OpenRouter tokens in the
+   * UTC date → the figure each shown Radar member's Signal leads with (OpenRouter tokens in the
    * last 7 days, npm downloads in the last 7 days), by lowercased key: next week's "vs previous week".
    */
   figures?: Record<string, Record<string, number>>;
-  /** CST date → OpenRouter usage's model slugs in rank order, for next week's Last week column. */
+  /** UTC date → OpenRouter usage's model slugs in rank order, for next week's Last week column. */
   modelRanking?: Record<string, string[]>;
 }
 
@@ -192,14 +192,14 @@ export const githubKey = (fullName: string) => `github:${fullName}`;
 export const openrouterKey = (app: OpenRouterApp) => `openrouter:${app.appId}`;
 export const npmKey = (pkg: NpmPackage) => `npm:${pkg.name}`;
 
-/** Whole days between two CST dates (`YYYY-MM-DD`). */
+/** Whole days between two UTC dates (`YYYY-MM-DD`). */
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
 
-/** Whole days from the CST date of `iso` to `dateStr`; null when `iso` is missing or unparseable. */
+/** Whole days from the UTC date of `iso` to `dateStr`; null when `iso` is missing or unparseable. */
 function ageDays(iso: string | undefined, dateStr: string): number | null {
   const t = iso ? Date.parse(iso) : NaN;
   if (Number.isNaN(t)) return null;
-  return Math.round((Date.parse(dateStr) - Date.parse(toCstDateStr(new Date(t)))) / DAY_MS);
+  return Math.round((Date.parse(dateStr) - Date.parse(toUtcDateStr(new Date(t)))) / DAY_MS);
 }
 
 // ---------------------------------------------------------------------------
@@ -402,7 +402,7 @@ export function rankGithubRepos(
     //   1. trending `periodStars` > 0 — GitHub's own "this week";
     //   2. the star-history point from exactly a week ago;
     //   3. a repo created less than a week ago — every star it has; one
-    //      created on the CST date a week back can predate the previous
+    //      created on the UTC date a week back can predate the previous
     //      weekly run, so its count could overshoot and it goes to the API;
     //   4. `fetched` — the stargazers/history API;
     //   5. otherwise null, sorted after every other row.

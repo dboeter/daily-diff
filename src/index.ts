@@ -147,7 +147,7 @@ import {
 } from "./security/stories.ts";
 import { DATA_SECTION_KEYS, loadConfig, type SectionKey } from "./core/config.ts";
 import { resolvePagesUrl } from "./cli/notify.ts";
-import { toCstDateStr, toUtcStr, isWeeklyRun } from "./core/date.ts";
+import { toUtcDateStr, toUtcStr, isWeeklyRun } from "./core/date.ts";
 import { pinClock } from "./core/clock.ts";
 import { installFetchLog } from "./core/recording.ts";
 import {
@@ -317,13 +317,13 @@ async function fetchAllData(
     ),
     // No fetcher here throws: each returns its empty value (fetchSuccess false) on a failure.
     weekly ? fetchSkillsData(CLAUDE_SKILLS_REPO, weekSince) : Promise.resolve(noSkills),
-    Promise.all(LAB_SITES.map((site) => fetchSiteContent(site, labsState, toCstDateStr(now)))),
+    Promise.all(LAB_SITES.map((site) => fetchSiteContent(site, labsState, toUtcDateStr(now)))),
     // Fetched every day — the agents report matches trending repos as news —
     // but only reported weekly.
-    fetchTrendingData(weekly ? "weekly" : "daily", toCstDateStr(now)),
+    fetchTrendingData(weekly ? "weekly" : "daily", toUtcDateStr(now)),
     fetchHnData(hnShown),
-    fetchArxivData(toCstDateStr(now)),
-    fetchPolicyData(CONFIG.policy, now, toCstDateStr(now)),
+    fetchArxivData(toUtcDateStr(now)),
+    fetchPolicyData(CONFIG.policy, now, toUtcDateStr(now)),
     fetchVendorData(CONFIG.data, now, { trackedProjects: DATA_SECTION_KEYS.flatMap((k) => CONFIG[k].repos) }),
     fetchCommunityPosts(CONFIG.data.community, now),
     weekly ? fetchHfData() : Promise.resolve<HfData>({ models: [], fetchSuccess: false }),
@@ -380,7 +380,7 @@ async function main(): Promise<void> {
 
   // One instant for every data window, so a replay of this run builds the same request URLs.
   const now = new Date(pinClock(fetchLog?.replayStart));
-  const dateStr = toCstDateStr(now);
+  const dateStr = toUtcDateStr(now);
   const utcStr = toUtcStr(now);
   fetchLog?.begin(now.toISOString(), dateStr);
   const digestRepo = process.env["DIGEST_REPO"] ?? "";

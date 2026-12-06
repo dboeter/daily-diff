@@ -81,7 +81,7 @@ export interface CandidateSources {
   vendor: VendorItem[];
   /** The data report's open Action required rows by item id (`DataState.actions`), today's included. */
   actions: Record<string, VendorAction>;
-  /** The run's CST date: a trending repo has no date of its own. */
+  /** The run's UTC date: a trending repo has no date of its own. */
   dateStr: string;
 }
 

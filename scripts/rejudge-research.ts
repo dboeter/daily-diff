@@ -54,7 +54,7 @@ export interface RelevanceChange {
   new: number | null;
 }
 
-/** The entries saved before `cutoff` (a CST date), by id. */
+/** The entries saved before `cutoff` (a UTC date), by id. */
 export function entriesBefore(state: ResearchState, cutoff: string): [string, ResearchEntry][] {
   return Object.entries(state.items).filter(([, e]) => e.date < cutoff);
 }

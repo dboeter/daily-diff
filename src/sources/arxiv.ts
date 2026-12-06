@@ -44,7 +44,7 @@ export interface ArxivData {
 
 /** `digests/arxiv-state.json`: where the previous run's pool ended. */
 export interface ArxivState {
-  /** CST date of the run that wrote this. */
+  /** UTC date of the run that wrote this. */
   date: string;
   /** Submission-time lower bound that run used (ISO). */
   cutoff: string;

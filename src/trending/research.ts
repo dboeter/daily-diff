@@ -16,7 +16,7 @@ export interface ResearchEntry {
   published: string; // ISO
   relevance: number;
   abstract: string; // cut at ABSTRACT_CHARS
-  date: string; // CST date of the run that ranked it
+  date: string; // UTC date of the run that ranked it
 }
 
 export type ResearchState = ItemsFile<ResearchEntry>;

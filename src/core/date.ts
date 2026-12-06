@@ -2,11 +2,13 @@
  * Date and timing utilities used across the pipeline.
  */
 
-const CST_OFFSET_MS = 8 * 60 * 60 * 1000;
-
-/** Convert a Date to a CST (UTC+8) date string like "2026-03-11". */
-export function toCstDateStr(date: Date): string {
-  return new Date(date.getTime() + CST_OFFSET_MS).toISOString().slice(0, 10);
+/**
+ * The run's date, which names the digest folder: the UTC date, like "2026-03-11". It was the CST (UTC+8)
+ * date until 2026-12-06, when a run 21 hours late on 12-02 wrote the 12-03 folder; both dates agree for
+ * a run from 00:00 to 16:00 UTC, so the folders before and after the switch line up.
+ */
+export function toUtcDateStr(date: Date): string {
+  return date.toISOString().slice(0, 10);
 }
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
@@ -16,13 +18,13 @@ export function daysBefore(dateStr: string, days: number): string {
   return new Date(Date.parse(dateStr) - days * DAY_MS).toISOString().slice(0, 10);
 }
 
-/** The day's window (`inDayWindow`) opens at 12:00 CST (04:00 UTC) on the day before the run's CST date. */
+/** The day's window (`inDayWindow`) opens at 00:00 UTC on the day before the run's date. */
 const DAY_WINDOW_DAYS = 1;
-const DAY_WINDOW_START_UTC = "04:00:00";
+const DAY_WINDOW_START_UTC = "00:00:00";
 
 /**
- * Whether `published` is in the day's window of the run's CST date `dateStr`: since 12:00 CST the day
- * before, about 24 hours before the late-starting scheduled run, anchored to the date so a re-run hours
+ * Whether `published` is in the day's window of the run's date `dateStr`: since 00:00 UTC the day
+ * before, 24 hours before the scheduled run (00:07 UTC), which starts hours late, anchored to the date so a re-run hours
  * later ranks the same. A date without a time (a vendor note's) counts from the day before, and a
  * later date (a note dated by its coming release) is in it; "" or an unparsable date is not.
  */
@@ -58,7 +60,7 @@ export function weekdayOf(dateStr: string): number {
  * Infra was weekly too (on a given day 5 of 6 projects shipped no release)
  * until October 2026, when it became a section of the daily agents report: a
  * quiet project there costs one name in the quiet line.
- * 1 = Monday, against the CST date the digest folder is named for.
+ * 1 = Monday, against the UTC date the digest folder is named for.
  */
 export const WEEKLY_REPORT_WEEKDAY = 1;
 

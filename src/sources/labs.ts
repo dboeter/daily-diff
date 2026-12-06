@@ -7,7 +7,7 @@
  *   - Compare with stored state to find new URLs (an edited post is not an announcement)
  *   - Fetch content only for new URLs; on first run, cap at MAX_CONTENT_FETCH_FIRST_RUN per site
  *   - After every run, mark ALL discovered URLs as seen so future runs stay incremental
- *   - Keep the run's new URLs under its CST date, so a same-day re-run lists them again
+ *   - Keep the run's new URLs under its UTC date, so a same-day re-run lists them again
  *
  * State is persisted in digests/labs-state.json (committed to git by the Actions workflow).
  */
@@ -39,7 +39,7 @@ interface SiteState {
   /** url → lastmod string (or "seen" if no lastmod available) */
   seenUrls: Record<string, string>;
   /**
-   * The last run's CST date and the URLs new on it (none on a first crawl), so
+   * The last run's UTC date and the URLs new on it (none on a first crawl), so
    * a same-day re-run lists the same posts: it rebuilds the models page, and on
    * the 2026-10-23 e2e re-run its 4 lab posts were already seen and gone.
    */
@@ -388,7 +388,7 @@ export function saveLabsState(state: LabsState): void {
 
 /**
  * One site's new pages: URLs not seen before, or new on an earlier run of the
- * same CST day. Never throws: a failed fetch is an empty result with `fetchSuccess: false`.
+ * same UTC day. Never throws: a failed fetch is an empty result with `fetchSuccess: false`.
  */
 export async function fetchSiteContent(
   site: LabSite,

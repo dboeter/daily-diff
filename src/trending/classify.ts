@@ -41,7 +41,7 @@ export interface Classification {
   probabilities?: Record<string, number>;
   /** Jev only: the versioned model that answered. */
   model?: string;
-  /** Saved verdicts only: the CST date Jev decided it, or "by hand". */
+  /** Saved verdicts only: the UTC date Jev decided it, or "by hand". */
   decided?: string;
 }
 
