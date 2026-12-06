@@ -21,15 +21,16 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 - [ ] T-154 Verify the first CI recording with a local replay (to do)
 - [ ] T-155 Dispatch the replay workflow once (to do)
 
-### M-15 Security banner (1 of 4 tickets done)
+### M-15 Security banner (2 of 4 tickets done)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/security-section/spec.md, Order of work steps 5 and 6.)
 
 - [x] T-150 Check three weeks of security traces (done)
-- [ ] T-151 Ask what a flagged event concerns (in progress)
+- [x] T-151 Ask what a flagged event concerns (done)
 - [ ] T-152 Show the banner on the pages and the Overview (to do)
 - [ ] T-153 Carry the banner in Telegram and Teams (to do)
 
 ## Backlog
 
 - B-78 No digest for 2026-12-01 and 2026-12-02: the 12-01 scheduled run was cancelled and the 12-02 run started at 21:21Z and wrote 12-03 (expires 2027-01-05). Reason: Belongs to ticket .scratch/digest-review-2026-11-10/issues/07-late-runs.md, which waits on Daan's choice of option
+- B-81 Three banner-grade stories on 2026-11-22 report one event (prompt leaks at inference providers); the same-event check runs on Spotted rows, not on banner lines, so the banner needs its own dedup (expires 2027-01-05). Reason: Belongs to T-152, which builds the banner lines; recorded in the spec

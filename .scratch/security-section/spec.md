@@ -144,7 +144,7 @@ Decided by the maintainer on 2026-12-06: the fifth question goes into the banner
 
 Pilot (`pilot-about.ts`, answers in `pilot-about.json`; the first wording in `pilot-about-v1.json`): `about` asked alone of the 23 stories flagged from 11-14 to 12-06 and the 5 test-fixture stories, 56 Jev calls over two wordings. A story the Spotted log had pruned went without its description. The first wording put the Forbes story on the Fireworks breach under `other` (0.36), so the second asks for the victim, not the attacker, and lists an inference provider under `ai_tool`.
 
-With the second wording, the new rule (severity 1.15 or more, a vendor, researcher or press claim, `about` not `other`) gives 8 banner events in 23 days, against 6 for the old rule:
+With the second wording, the new rule (severity 1.15 or more, a vendor, researcher or press claim, `about` not `other`) gives 7 banner-grade stories in 23 days, 5 events once the three prompt-leak stories of 11-22 count as one, against 6 events for the old rule:
 
 | Day   | Story                                                       | Severity   | `about` (confidence) | Old rule | New rule | Right?                                                           |
 | ----- | ----------------------------------------------------------- | ---------- | -------------------- | -------- | -------- | ---------------------------------------------------------------- |
@@ -159,7 +159,7 @@ With the second wording, the new rule (severity 1.15 or more, a vendor, research
 | 11-29 | Character.ai auctions 21M users' conversations              | 1.70       | ai_tool (0.91)       | banner   | banner   | doubtful: an AI service by the letter, but no tool a reader uses |
 | 12-04 | DoorDash customer data, AI-assisted breach                  | 1.98       | other (1.00)         | banner   | none     | yes                                                              |
 
-So 7 of 8 are right, against 3 of 6. Three of the eight are one event on 11-22. The same-event check of the Spotted pool (`dropSameDayRepeats`) runs on rows, not on banner lines, so T-152 has to make one banner line of one event. Character.ai stays a banner under any wording that keeps "an AI service" in scope, as the spec's scope sentence does.
+So 6 of 7 stories are right (4 of 5 events), against 3 of 6. Three of the seven are one event on 11-22. The same-event check of the Spotted pool (`dropSameDayRepeats`) runs on rows, not on banner lines, so T-152 has to make one banner line of one event. Character.ai stays a banner under any wording that keeps "an AI service" in scope, as the spec's scope sentence does.
 
 ### Decisions the banner build waits on
 

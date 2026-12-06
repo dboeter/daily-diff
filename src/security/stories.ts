@@ -194,8 +194,9 @@ export const BANNER_MIN_SEVERITY = 1.15;
  */
 const BANNER_CLAIMS: ReadonlySet<ClaimBy> = new Set(["vendor_or_researcher", "press"]);
 /**
- * A banner is about AI or data tooling: 3 of the 6 banner-grade events of 2026-11-14 to 12-06 were not
- * (DoorDash's breach, Character.ai's auction, a trend article), `.scratch/security-section/spec.md` step 5.
+ * A banner is about AI or data tooling: 3 of the 6 banner-grade events of 2026-11-14 to 12-06 were not.
+ * The pilot drops DoorDash's breach and a trend article; Character.ai's auction still passes as an AI
+ * service (`.scratch/security-section/spec.md`, "The fifth question").
  */
 const BANNER_ABOUT: ReadonlySet<About> = new Set(["ai_lab", "ai_tool", "data_tool"]);
 
