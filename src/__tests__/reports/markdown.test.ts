@@ -987,7 +987,7 @@ describe("stripModelTitle", () => {
     expect(stripModelTitle(md)).toBe("## Highlights\n\nText.");
   });
 
-  it("drops the Skills summary's title (2026-10-12 trending report)", () => {
+  it("drops a model-written title above its first section (2026-10-12 trending report)", () => {
     const md =
       "# Claude Code Skills Community Highlights (2026-10-12)\n\n" +
       "## Top Skills Ranking (Most Active PRs)\n\n| Skill | Status |\n|---|---|";
