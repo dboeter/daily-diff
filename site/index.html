@@ -195,6 +195,8 @@
     .tab.off { color: var(--off); }
     .tab .short { display: none; }
     .tab .signs { display: flex; gap: 6px; font-family: var(--mono); font-size: 13px; font-weight: 600; }
+    /* No count shown: no empty flex item, which would still take the tab's gap. */
+    .tab .signs:not(:has(> :not([hidden]))) { display: none; }
     .tab .add { color: var(--added); }
     .tab .gone { color: var(--removed); }
 
