@@ -12,6 +12,7 @@
 
 import path from "node:path";
 import {
+  askJev,
   judgeItems,
   type DroppedReason,
   loadItemsFile,
@@ -232,9 +233,9 @@ const isChoice = (v: unknown, criteria: object): v is string =>
 
 /**
  * Whether a flagged story is banner-grade; throws on an unexpected shape, so a new call counts as
- * failed. A saved entry from before `about` was asked (2026-12-06) has no `about`: it keeps its
- * `confirmed`, gets `about: null` and no banner, so a day Jev is down, or a pinned entry, does not
- * lose it. A banner needs `about`.
+ * failed (a new answer without `about` fails in `judgeSecurityStories`). A saved entry from before
+ * `about` was asked (2026-12-06) has no `about`: it keeps its `confirmed`, gets `about: null` and no
+ * banner, so a day Jev is down, or a pinned entry, does not lose it. A banner needs `about`.
  */
 export function detailDecision(a: DetailAnswers): {
   banner: boolean;
@@ -321,12 +322,22 @@ export async function judgeSecurityStories(
   });
   const flagged = stories.filter((s) => flag.verdicts.get(s.id)?.flagged);
   const asDetail = (s: Story): Story => ({ ...s, id: detailId(s) });
+  // detailDecision lets a saved entry lack `about`; a new answer without it is a failed call, or it
+  // would be saved and never asked again.
+  const ask = opts.ask ?? askJev;
+  const askDetail: AskJev = async (state, questions, apiKey) => {
+    const r = await ask(state, questions, apiKey);
+    if ((r.answers as Partial<DetailAnswers> | null)?.about === undefined)
+      throw new Error(`Jev left out about: ${JSON.stringify(r.answers)}`);
+    return r;
+  };
   const detail = await judgeItems(flagged.map(asDetail), {
     ...opts,
     cache: flag.nextCache as VerdictCache<DetailAnswers> | null,
     tag: "security",
     request: (story) => ({ state: securityState(story), questions: DETAIL_QUESTIONS }),
     decide: (a: DetailAnswers) => detailDecision(a),
+    ask: askDetail,
     unseenDays: SECURITY_UNSEEN_DAYS,
   });
   const decisions = new Map<string, SecurityDecision>();

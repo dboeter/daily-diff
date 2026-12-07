@@ -206,6 +206,18 @@ describe("judgeSecurityStories", () => {
     const j = await judge(["s354"], ask);
     expect(j.decisions.get("hn:s354")).toEqual({ flagged: true, banner: null, confirmed: null, about: null });
   });
+
+  it("counts a new detail answer without `about` as a failed call and saves none (T-172 review)", async () => {
+    // Only a saved entry may lack `about`: saved fresh, it would never be asked again, nor get a banner.
+    const ask: AskJev = async (state, questions, key) => {
+      const r = await recorded(state, questions, key);
+      const { about: _about, ...rest } = r.answers as Record<string, unknown>;
+      return { ...r, answers: rest };
+    };
+    const j = await judge(["s354"], ask);
+    expect(j.decisions.get("hn:s354")).toEqual({ flagged: true, banner: null, confirmed: null, about: null });
+    expect(j.nextCache?.items["hn:s354#detail"]).toBeUndefined();
+  });
 });
 
 describe("securityTraceFile", () => {
