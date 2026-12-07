@@ -568,7 +568,7 @@ export async function buildAgentsReport(
 // Models page (Anthropic, OpenAI, Google DeepMind and Meta AI posts, OpenRouter's new and stealth models) — daily
 // ---------------------------------------------------------------------------
 
-/** `digests/models-state.json`: the OpenRouter models a page listed (model id → CST date). */
+/** `digests/models-state.json`: the OpenRouter models a page listed (model id → UTC date). */
 export const MODELS_STATE_FILE = "digests/models-state.json";
 
 /** Lab announcements rows; the rest is one "N more posts not shown." line. */

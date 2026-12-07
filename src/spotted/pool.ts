@@ -165,11 +165,11 @@ export interface LoggedStory {
   comments: number; // latest fetched
   description?: string; // cut at LOGGED_DESCRIPTION_CHARS, for Trends' Most discussed summaries
   published?: string; // ISO; absent in entries logged before 2026-11-16
-  firstSeen: string; // CST date
-  lastSeen: string; // CST date
-  shown?: string; // CST date a page first showed it
-  cut?: string; // CST date Spotted's per-source cap alone left it out: next day's pool takes it again
-  repeat?: string; // CST date the same-event check dropped it: never a Most discussed row
+  firstSeen: string; // UTC date
+  lastSeen: string; // UTC date
+  shown?: string; // UTC date a page first showed it
+  cut?: string; // UTC date Spotted's per-source cap alone left it out: next day's pool takes it again
+  repeat?: string; // UTC date the same-event check dropped it: never a Most discussed row
 }
 
 export type SpottedLog = ItemsFile<LoggedStory>;
@@ -245,7 +245,7 @@ export function splitPool(
  * about OpenShell (agents 0.99) was cut by the cap and Dev.to's 2-day window dropped it the next day.
  * Its publish date is the log's (an entry logged before 2026-11-16 has none: its first-seen date stands
  * in). `carried` marks it, so it is never recent: that stand-in can fall within the last 24 hours of a
- * run early in the CST day.
+ * run early in the UTC day.
  */
 export function carriedStories(log: SpottedLog, fetched: Story[], dateStr: string): Story[] {
   const yesterday = daysBefore(dateStr, 1);
@@ -423,7 +423,7 @@ export const isContestEntry = (s: Pick<Story, "title" | "description">): boolean
 
 /**
  * Each page's rows: per source up to SPOTTED_PER_SOURCE, sources in SPOTTED_PER_SOURCE order,
- * ranked by points, topic probability breaking ties, with the stories published since 12:00 CST
+ * ranked by points, topic probability breaking ties, with the stories published since 00:00 UTC
  * the day before `dateStr` (when given) first, a carried story never among them; numbered across pages in SPOTTED_PAGES order.
  * Left out before ranking (`threshold`): a topic probability under SPOTTED_MIN_TOPIC_PROBABILITY,
  * a story over SPOTTED_MAX_AGE_DAYS old (when `dateStr` is given) and a contest entry; while

@@ -65,7 +65,7 @@ export function cleanPostUrl(url: string): string {
 
 /**
  * The posts no earlier report showed, as news under a project or as a News &
- * discussion row: `reported` is the data state's map (`post:` keys → CST date
+ * discussion row: `reported` is the data state's map (`post:` keys → UTC date
  * first reported). A post reported today stays, so a same-day re-run shows the
  * same ones. Applied before `matchProjectNews` (a post is a project's news once,
  * not for the 7 days it stays in its feed) and again in the builder for callers
@@ -82,7 +82,7 @@ export function unshownPosts(
 /**
  * Every configured feed's posts of the last NEWS_MAX_AGE_DAYS at `now`
  * (`recentNewsItems`: timestamps, not calendar dates, so a UTC post date and
- * the CST run date cannot disagree at the edge), fetched in parallel, one per
+ * the UTC run date cannot disagree at the edge), fetched in parallel, one per
  * link. `counts` is per feed name: null when its fetch failed. Never throws.
  */
 export async function fetchCommunityPosts(
@@ -382,7 +382,7 @@ export function selectCommunityPosts(
     /** Links the report's other rows show (project news, Spotted). */
     taken?: Set<string>;
     numberAfter?: number;
-    /** The run's CST date, for the day's window. */
+    /** The run's UTC date, for the day's window. */
     dateStr: string;
   },
 ): CommunitySelection {

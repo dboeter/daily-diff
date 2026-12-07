@@ -11,7 +11,7 @@ import path from "node:path";
 import { daysBefore } from "./date.ts";
 
 export interface ReportedState {
-  /** Item id → the CST date it was first reported (for a stage item: the day its stage last changed). */
+  /** Item id → the UTC date it was first reported (for a stage item: the day its stage last changed). */
   reported: Record<string, string>;
   /**
    * Stage item id → its last reported `stageKey`. Never pruned: a procedure can

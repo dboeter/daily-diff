@@ -243,13 +243,13 @@ describe("rankGithubRepos", () => {
     expect(cell("s/old")).toBe("86,392");
   });
 
-  it("dates creation in CST and flags repos up to 14 days old", () => {
+  it("dates creation in UTC and flags repos up to 14 days old", () => {
     const rows = rankGithubRepos(
       [],
       [
-        // 2026-09-20T20:00Z is 2026-09-21 in CST: 14 days.
-        search("s/edge", { createdAt: "2026-09-20T20:00:00Z" }),
-        search("s/old", { createdAt: "2026-09-20T10:00:00Z" }),
+        // 2026-09-21 is 14 days before DATE; a minute before its start is 15.
+        search("s/edge", { createdAt: "2026-09-21T00:00:00Z" }),
+        search("s/old", { createdAt: "2026-09-20T23:59:00Z" }),
       ],
       DATE,
     );

@@ -9,7 +9,7 @@
 [![MCP server](https://img.shields.io/badge/MCP-server-3A423D?style=flat-square&labelColor=151917)](docs/reading.md#mcp-server)
 [![License: MIT](https://img.shields.io/github/license/dboeter/daily-diff?style=flat-square&labelColor=151917&color=3A423D)](LICENSE)
 
-Daily Diff is a morning digest of what changed overnight in AI and the data stack. Every night it reads the release notes, lab announcements, legislative registers and community threads, and by about 05:00 Amsterdam time the day's pages are ready to read, one per topic.
+Daily Diff is a morning digest of what changed overnight in AI and the data stack. Every night it reads the release notes, lab announcements, legislative registers and community threads, and each morning the day's pages are ready to read, one per topic.
 
 The digest answers three questions: what changed since yesterday, what is coming up, and what is rising.
 

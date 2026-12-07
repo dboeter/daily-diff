@@ -169,7 +169,7 @@ export interface VerdictEntry<A> {
   fingerprint?: string;
   /** A hand fix: reused whatever the fingerprint, never asked again. */
   pinned?: true;
-  /** CST date Jev answered; absent on a hand-added entry. */
+  /** UTC date Jev answered; absent on a hand-added entry. */
   decided?: string;
   model?: string;
   lastSeen: string;
@@ -230,7 +230,7 @@ export type RankedBy = "jev" | "keywords";
 
 /**
  * An item's decision with the answers it came from. `decided` is set when they came
- * from the cache: the CST date Jev answered, or "by hand" for a hand-added entry.
+ * from the cache: the UTC date Jev answered, or "by hand" for a hand-added entry.
  */
 export type Judged<A, D> = D & { answers: A; model?: string; decided?: string };
 

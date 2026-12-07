@@ -21,7 +21,7 @@ import { daysBefore } from "../core/date.ts";
 
 const FR_URL = "https://www.federalregister.gov/api/v1/documents.json";
 const REGS_URL = "https://api.regulations.gov/v4/documents";
-/** Covers a missed run; the policy state drops repeats. Also: dateStr is CST, a day ahead of US publication. */
+/** Covers a missed run; the policy state drops repeats. Also: dateStr is the UTC date, which can be a day ahead of US publication. */
 const LOOKBACK_DAYS = 7;
 /** The API's maximum: a 7-day window (~700 documents) is one page. */
 const FR_PER_PAGE = 1000;

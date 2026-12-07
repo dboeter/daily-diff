@@ -5,7 +5,7 @@
 
 import { nowMs } from "./clock.ts";
 import { LIVE_REPORT_IDS, REPORTS, WEEKLY_REPORT_IDS } from "./strings.ts";
-import { toCstDateStr, sleep } from "./date.ts";
+import { toUtcDateStr, sleep } from "./date.ts";
 import { FETCH_TIMEOUT_MS } from "./http.ts";
 
 // ---------------------------------------------------------------------------
@@ -463,9 +463,9 @@ const CLOSE_BATCH = 10;
  *
  * The retained day is derived from the newest digest issue that is actually
  * open, not from today's date: when a run fails, yesterday's reports stay up
- * rather than the repo being left with nothing open. Dates are compared as CST
+ * rather than the repo being left with nothing open. Dates are compared as UTC
  * days so that one run's issues group together the way the digests/YYYY-MM-DD
- * folders do; a run, around 02:00 UTC, never straddles CST midnight (16:00 UTC).
+ * folders do; a run, which starts hours after the 00:07 UTC cron, rarely straddles midnight.
  *
  * The full open list is collected before anything is closed. Closing shifts
  * pagination, so interleaving the two skips items.
@@ -493,11 +493,11 @@ export async function closeSupersededIssues(): Promise<number> {
   const keepDate = new Map<string, string>();
   for (const i of digestIssues) {
     const group = retentionGroup(i);
-    const day = toCstDateStr(new Date(i.created_at));
+    const day = toUtcDateStr(new Date(i.created_at));
     if (day > (keepDate.get(group) ?? "")) keepDate.set(group, day);
   }
   const toClose = digestIssues.filter(
-    (i) => toCstDateStr(new Date(i.created_at)) !== keepDate.get(retentionGroup(i)),
+    (i) => toUtcDateStr(new Date(i.created_at)) !== keepDate.get(retentionGroup(i)),
   );
   if (toClose.length === 0) return 0;
 
