@@ -2,8 +2,9 @@
 
 # Daily Diff
 
-[![Daily Diff](https://img.shields.io/github/actions/workflow/status/dboeter/daily-diff/daily-digest.yml?style=flat-square&labelColor=151917&label=daily%20run)](https://github.com/dboeter/daily-diff/actions/workflows/daily-digest.yml)
-[![CI](https://img.shields.io/github/actions/workflow/status/dboeter/daily-diff/ci.yml?style=flat-square&labelColor=151917&label=CI)](https://github.com/dboeter/daily-diff/actions/workflows/ci.yml)
+[![Daily Diff](https://img.shields.io/github/actions/workflow/status/dboeter/daily-diff/daily-digest.yml?branch=main&style=flat-square&labelColor=151917&label=daily%20run)](https://github.com/dboeter/daily-diff/actions/workflows/daily-digest.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/dboeter/daily-diff/ci.yml?branch=main&style=flat-square&labelColor=151917&label=CI)](https://github.com/dboeter/daily-diff/actions/workflows/ci.yml)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/dboeter/daily-diff/deploy-site.yml?branch=main&style=flat-square&labelColor=151917&label=deploy)](https://github.com/dboeter/daily-diff/actions/workflows/deploy-site.yml)
 [![Web UI](https://img.shields.io/badge/read-web%20UI-3A423D?style=flat-square&labelColor=151917)](https://dboeter.github.io/daily-diff/)
 [![RSS](https://img.shields.io/badge/feed-RSS-3A423D?style=flat-square&labelColor=151917&logo=rss&logoColor=DCE3DE)](https://dboeter.github.io/daily-diff/feed.xml)
 [![MCP server](https://img.shields.io/badge/MCP-server-3A423D?style=flat-square&labelColor=151917)](docs/reading.md#mcp-server)
