@@ -20,7 +20,7 @@ import { stripModelTitle, unwrapCodeLinks } from "../reports/markdown.ts";
 // make those providers reject the request.
 export const LLM_TOKENS_DEFAULT = 8192;
 /** The agents-report sections, the pages' row-summaries and Highlights calls and
- *  the Trends calls (Skills aside): multi-row tables plus 2-sentence summaries,
+ *  the Trends calls: multi-row tables plus 2-sentence summaries,
  *  and the reasoning that counts against the budget. */
 export const LLM_TOKENS_LISTING = 16384;
 import {

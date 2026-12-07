@@ -66,7 +66,7 @@ function issue(o: {
   };
 }
 
-// The window of fetchHotIssues: `since` and a time inside and before it; TODAY is the CST date of the run.
+// The window of fetchHotIssues: `since` and a time inside and before it; TODAY is the UTC date of the run.
 const IN_WINDOW = "2026-10-04T03:00:00Z";
 const BEFORE_WINDOW = "2026-09-01T00:00:00Z";
 const TODAY = "2026-10-04";

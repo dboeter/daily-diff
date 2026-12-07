@@ -1,6 +1,6 @@
 /**
  * The story security question: whether a fresh community story is a security event,
- * and for a flagged one its kind, severity and who makes the claim, through `judgeItems`,
+ * and for a flagged one its kind, severity, who makes the claim and what it concerns, through `judgeItems`,
  * cached in `digests/security-verdicts.json` and traced in `security-trace.json`. A flagged
  * story carries the 🔓 marker on the pages; the banner is not built yet
  * (`.scratch/security-section/spec.md`).
@@ -12,6 +12,7 @@
 
 import path from "node:path";
 import {
+  askJev,
   judgeItems,
   type DroppedReason,
   loadItemsFile,
@@ -120,15 +121,49 @@ export const SECURITY_QUESTIONS = {
       unclear: { what: "The text does not show who makes the claim, or there is no claim" },
     },
   },
+  about: {
+    type: "choice",
+    instructions:
+      "Whose product, service or data is hit by the event in the story described by `title`, `description` " +
+      "and `site`? Answer for the victim, not for the attacker or the attacker's tools.",
+    criteria: {
+      ai_lab: {
+        what: "Anthropic, OpenAI or Google, or one of their own products",
+        examples: ["Claude Code", "ChatGPT", "Codex", "Gemini CLI", "the OpenAI API"],
+      },
+      ai_tool: {
+        what: "Any other AI company, AI tool, model, model hub or AI service",
+        examples: [
+          "an inference or model-hosting provider",
+          "an agent framework on PyPI",
+          "models on Hugging Face",
+          "an MCP server",
+        ],
+      },
+      data_tool: {
+        what: "A data platform or data tool",
+        examples: ["PostgreSQL", "Databricks", "Snowflake", "dbt", "Airflow", "a data pipeline library"],
+      },
+      other: {
+        what: "A company, government or app outside AI and data tooling, or no single product",
+        examples: [
+          "a delivery company's customer database, even when the attacker used AI",
+          "a government agency",
+          "a trend across many companies",
+        ],
+      },
+    },
+  },
 };
 
 type ClaimBy = keyof typeof SECURITY_QUESTIONS.claim_by.criteria;
+export type About = keyof typeof SECURITY_QUESTIONS.about.criteria;
 
 const { is_security: _flagQuestion, ...detailQuestions } = SECURITY_QUESTIONS;
-/** Asked of every story. Alone it costs about 490 tokens a story, all four about 1,370 (2026-11-14). */
+/** Asked of every story. Alone it costs about 490 tokens a story, the first four about 1,370 (2026-11-14). */
 const FLAG_QUESTIONS = { is_security: _flagQuestion };
 /**
- * Asked of a flagged story only, about 1,170 tokens. Jev answers each question on its own: asked apart,
+ * Asked of a flagged story only, about 1,170 tokens before `about` was added. Jev answers each question on its own: asked apart,
  * the flag (0.95/0.94, 0.03/0.03) and these (severity 1.98/1.98, 0.95/0.91, 1.92/1.92, same kind and
  * claim) matched the spike's answers to all four (2026-11-14).
  */
@@ -143,17 +178,28 @@ export interface DetailAnswers {
   /** Probability-weighted level, 0–2. */
   severity: { score: number; confidence?: number };
   claim_by: ChoiceAnswer;
+  /** What the event concerns: decides the banner (not `other`) and the Teams post (`ai_lab`, `data_tool`). */
+  about: ChoiceAnswer;
 }
 
 /** Spike: 15 of 17 true stories found, 5 false hits of 363 (all security news outside the scope). */
 export const FLAG_MIN = 0.6;
-/** Spike: with the claim rule, 5 events in 13 days; severity alone does not separate (12 of 15 flagged score ≥ 1.6). */
-export const BANNER_MIN_SEVERITY = 1.5;
+/**
+ * Lowered from the spike's 1.5 (maintainer, 2026-12-06) to take in the prompt leaks at inference providers
+ * of 2026-11-22 (1.17 to 1.25); `about` drops the out-of-scope events the lower bar lets in.
+ */
+export const BANNER_MIN_SEVERITY = 1.15;
 /**
  * One person's claim is never a banner, however many points it has (maintainer, 2026-11-13: points
  * say a story is popular, not true). The Claude Code email leak (severity 1.92) was a GitHub issue.
  */
 const BANNER_CLAIMS: ReadonlySet<ClaimBy> = new Set(["vendor_or_researcher", "press"]);
+/**
+ * A banner is about AI or data tooling: 3 of the 6 banner-grade events of 2026-11-14 to 12-06 were not.
+ * The pilot drops DoorDash's breach and a trend article; Character.ai's auction still passes as an AI
+ * service (`.scratch/security-section/spec.md`, "The fifth question").
+ */
+const BANNER_ABOUT: ReadonlySet<About> = new Set(["ai_lab", "ai_tool", "data_tool"]);
 
 export interface SecurityDecision {
   flagged: boolean;
@@ -167,6 +213,8 @@ export interface SecurityDecision {
    * (not flagged, or its call failed); anything but true shows as not confirmed (`SECURITY.unconfirmed`).
    */
   confirmed: boolean | null;
+  /** What the event concerns; null when the detail answers are missing. */
+  about: About | null;
 }
 
 const isNumber = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
@@ -180,21 +228,38 @@ export function flagDecision(a: FlagAnswers): { flagged: boolean } {
   return { flagged: a.is_security.noul >= FLAG_MIN };
 }
 
-/** Whether a flagged story is banner-grade; throws on an unexpected shape. */
-export function detailDecision(a: DetailAnswers): { banner: boolean; confirmed: boolean } {
+const isChoice = (v: unknown, criteria: object): v is string =>
+  typeof v === "string" && Object.hasOwn(criteria, v);
+
+/**
+ * Whether a flagged story is banner-grade; throws on an unexpected shape, so a new call counts as
+ * failed (a new answer without `about` fails in `judgeSecurityStories`). A saved entry from before
+ * `about` was asked (2026-12-06) has no `about`: it keeps its `confirmed`, gets `about: null` and no
+ * banner, so a day Jev is down, or a pinned entry, does not lose it. A banner needs `about`.
+ */
+export function detailDecision(a: DetailAnswers): {
+  banner: boolean;
+  confirmed: boolean;
+  about: About | null;
+} {
   const kind = a?.kind?.choice;
   const claim = a?.claim_by?.choice;
+  const about = a?.about === undefined ? null : a.about?.choice;
   if (
     !isNumber(a?.severity?.score) ||
-    typeof kind !== "string" ||
-    !Object.hasOwn(SECURITY_QUESTIONS.kind.criteria, kind) ||
-    typeof claim !== "string" ||
-    !Object.hasOwn(SECURITY_QUESTIONS.claim_by.criteria, claim)
+    !isChoice(kind, SECURITY_QUESTIONS.kind.criteria) ||
+    !isChoice(claim, SECURITY_QUESTIONS.claim_by.criteria) ||
+    (about !== null && !isChoice(about, SECURITY_QUESTIONS.about.criteria))
   ) {
-    unexpected(a);
+    return unexpected(a);
   }
   const confirmed = BANNER_CLAIMS.has(claim as ClaimBy);
-  return { banner: a.severity.score >= BANNER_MIN_SEVERITY && confirmed, confirmed };
+  const known = about as About | null;
+  return {
+    banner: a.severity.score >= BANNER_MIN_SEVERITY && confirmed && known !== null && BANNER_ABOUT.has(known),
+    confirmed,
+    about: known,
+  };
 }
 
 /** One file for both stages: a story's flag under its id, its other answers under `<id>#detail`. */
@@ -235,7 +300,8 @@ export interface SecurityJudgment {
 
 /**
  * Two stages through `judgeItems`, one cache: the flag question for every story not in the cache,
- * then the kind, severity and claim questions for each flagged story without them. No fingerprint:
+ * then the kind, severity, claim and about questions for each flagged story without saved answers (one
+ * saved before `about` was asked is kept, see `detailDecision`). No fingerprint:
  * a story's text flips between filled and empty when its page fetch fails (11 of 103 stories seen on
  * two days or more, 2026-11-07 to 11-10, none from empty to filled), so a text hash would only ask
  * again. Without a key, or when more than half the new calls fail, nothing new is flagged: there is no
@@ -256,12 +322,22 @@ export async function judgeSecurityStories(
   });
   const flagged = stories.filter((s) => flag.verdicts.get(s.id)?.flagged);
   const asDetail = (s: Story): Story => ({ ...s, id: detailId(s) });
+  // detailDecision lets a saved entry lack `about`; a new answer without it is a failed call, or it
+  // would be saved and never asked again.
+  const ask = opts.ask ?? askJev;
+  const askDetail: AskJev = async (state, questions, apiKey) => {
+    const r = await ask(state, questions, apiKey);
+    if ((r.answers as Partial<DetailAnswers> | null)?.about === undefined)
+      throw new Error(`Jev left out about: ${JSON.stringify(r.answers)}`);
+    return r;
+  };
   const detail = await judgeItems(flagged.map(asDetail), {
     ...opts,
     cache: flag.nextCache as VerdictCache<DetailAnswers> | null,
     tag: "security",
     request: (story) => ({ state: securityState(story), questions: DETAIL_QUESTIONS }),
     decide: (a: DetailAnswers) => detailDecision(a),
+    ask: askDetail,
     unseenDays: SECURITY_UNSEEN_DAYS,
   });
   const decisions = new Map<string, SecurityDecision>();
@@ -273,6 +349,7 @@ export async function judgeSecurityStories(
       flagged: f.flagged,
       banner: f.flagged ? (d?.banner ?? null) : false,
       confirmed: d?.confirmed ?? null,
+      about: d?.about ?? null,
     });
   }
   const decided = [...decisions.values()];
@@ -303,7 +380,7 @@ export type Placement = "news" | "lab" | "spotted" | "talked_about";
 
 /**
  * `digests/YYYY-MM-DD/security-trace.json`: every judged story with `flagged`, `banner`, `confirmed`,
- * its answers, where today's selection placed it (`placed`) and whether a published page
+ * its answers (a flagged story's `about` among them), where today's selection placed it (`placed`) and whether a published page
  * showed it (`shown`). A story placed nowhere gets the reason (`dropped_reason`: Spotted's
  * `cap`, `threshold` or `routing`, or `repeat`; null when it has none), so a flagged story
  * lost to selection reads apart from one a same-event check removed. The header counts the

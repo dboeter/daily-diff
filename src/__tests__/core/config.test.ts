@@ -41,7 +41,6 @@ agents:
       repo: org/custom
       name: Custom Tool
       keywords: [custom tool]
-skills_repo: custom/skills
 policy:
   reader_profile: A practitioner.
   watchlist:
@@ -117,14 +116,13 @@ data:
     return loadConfig("test.yml");
   }
 
-  it("loads every section and skills_repo from valid YAML", () => {
+  it("loads every section from valid YAML", () => {
     expect(load(VALID)).toEqual({
       agents: {
         title: "Agents Title",
         subject: "agents subject",
         repos: [{ id: "custom", repo: "org/custom", name: "Custom Tool", keywords: ["custom tool"] }],
       },
-      skillsRepo: "custom/skills",
       policy: {
         readerProfile: "A practitioner.",
         watchlist: { eu: ["ai-act"], nl: [], usFederal: [], usStates: [] },
@@ -252,7 +250,7 @@ data:
 
   it("throws when repos is empty", () => {
     expect(() =>
-      load(VALID.replace(/repos:\n {4}- id: custom\n[\s\S]*?skills_repo/, "repos: []\nskills_repo")),
+      load(VALID.replace(/repos:\n {4}- id: custom\n[\s\S]*?policy:/, "repos: []\npolicy:")),
     ).toThrow("agents.repos must be a non-empty list");
   });
 
@@ -268,12 +266,6 @@ data:
   it("throws when a repo entry lacks a field", () => {
     expect(() => load(VALID.replace("      name: Custom Engine\n", ""))).toThrow(
       "infra.repos[0] needs id, repo and name",
-    );
-  });
-
-  it("throws when skills_repo is empty", () => {
-    expect(() => load(VALID.replace("skills_repo: custom/skills", "skills_repo: ''"))).toThrow(
-      "skills_repo must be a non-empty string",
     );
   });
 

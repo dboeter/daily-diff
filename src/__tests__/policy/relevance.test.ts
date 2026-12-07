@@ -142,8 +142,8 @@ describe("selectPolicyItems", () => {
     const ask = stub({ old: answers(1, 1, 1, 2), fresh: answers(1, 0, 1, 1) });
     const sel = await selectPolicyItems(
       [
-        item("old", { published: "2026-10-13T03:00:00Z" }),
-        item("fresh", { published: "2026-10-13T05:00:00Z" }),
+        item("old", { published: "2026-10-12T23:00:00Z" }),
+        item("fresh", { published: "2026-10-13T01:00:00Z" }),
       ],
       { ...base, apiKey: "k", cache: { items: {} }, ask },
     );

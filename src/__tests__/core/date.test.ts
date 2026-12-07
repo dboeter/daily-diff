@@ -1,14 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { toCstDateStr, toUtcStr, weekdayOf, isWeeklyRun, inDayWindow } from "../../core/date.ts";
+import { toUtcDateStr, toUtcStr, weekdayOf, isWeeklyRun, inDayWindow } from "../../core/date.ts";
 
-describe("toCstDateStr", () => {
-  it("shifts a late-UTC timestamp to the next CST day", () => {
-    // 22:37 UTC (the cron time until October 2026) is 06:37 CST the following day.
-    expect(toCstDateStr(new Date("2026-08-27T22:37:00Z"))).toBe("2026-08-28");
-  });
-
-  it("keeps a mid-UTC-day timestamp on the same CST day", () => {
-    expect(toCstDateStr(new Date("2026-08-27T04:00:00Z"))).toBe("2026-08-27");
+describe("toUtcDateStr", () => {
+  it("names the UTC day, however late in it the run starts", () => {
+    // 2026-12-02: a run started at 21:21 UTC wrote the 12-03 folder while the date was CST.
+    expect(toUtcDateStr(new Date("2026-12-02T21:21:47Z"))).toBe("2026-12-02");
+    expect(toUtcDateStr(new Date("2026-12-03T00:07:00Z"))).toBe("2026-12-03");
   });
 });
 
@@ -34,7 +31,7 @@ describe("weekdayOf", () => {
 });
 
 describe("isWeeklyRun", () => {
-  it("is true on Monday (CST date)", () => {
+  it("is true on Monday (UTC date)", () => {
     expect(isWeeklyRun("2026-10-05")).toBe(true);
   });
 
@@ -49,9 +46,9 @@ describe("isWeeklyRun", () => {
 });
 
 describe("inDayWindow", () => {
-  it("opens at 12:00 CST (04:00 UTC) the day before the run's date", () => {
-    expect(inDayWindow("2026-12-03T03:59:59Z", "2026-12-04")).toBe(false);
-    expect(inDayWindow("2026-12-03T04:00:00Z", "2026-12-04")).toBe(true);
+  it("opens at 00:00 UTC the day before the run's date, 24 hours before the 00:07 UTC cron", () => {
+    expect(inDayWindow("2026-12-02T23:59:59Z", "2026-12-04")).toBe(false);
+    expect(inDayWindow("2026-12-03T00:00:00Z", "2026-12-04")).toBe(true);
   });
 
   it("counts a date without a time from the day before, a later date in, and no date out", () => {

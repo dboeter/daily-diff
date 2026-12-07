@@ -5,7 +5,7 @@
 
 import { nowMs } from "./clock.ts";
 import { LIVE_REPORT_IDS, REPORTS, WEEKLY_REPORT_IDS } from "./strings.ts";
-import { toCstDateStr, sleep } from "./date.ts";
+import { toUtcDateStr, sleep } from "./date.ts";
 import { FETCH_TIMEOUT_MS } from "./http.ts";
 
 // ---------------------------------------------------------------------------
@@ -309,48 +309,6 @@ export async function ensureLabel(name: string, color: string): Promise<void> {
   }
 }
 
-export interface SkillsData {
-  prs: GitHubItem[];
-  issues: GitHubItem[];
-  fetchSuccess: boolean;
-}
-
-/** Never throws: a failed fetch is no PRs and no issues, with `fetchSuccess: false`. */
-export async function fetchSkillsData(repo: string, since: Date): Promise<SkillsData> {
-  try {
-    const data = await fetchSkills(repo, since);
-    console.log(`  [claude-code-skills] prs: ${data.prs.length}, issues: ${data.issues.length}`);
-    return { ...data, fetchSuccess: true };
-  } catch (err) {
-    console.error(`  [claude-code-skills] fetch failed: ${err}`);
-    return { prs: [], issues: [], fetchSuccess: false };
-  }
-}
-
-/**
- * The PRs and issues of a skills repo (e.g. anthropics/skills) updated most
- * recently, any state, so a PR merged or closed this week is seen too. The
- * pulls endpoint has no `since`: sorted by update, page 1 covers a week.
- */
-async function fetchSkills(repo: string, since: Date): Promise<{ prs: GitHubItem[]; issues: GitHubItem[] }> {
-  const [prs, issuesRaw] = await Promise.all([
-    githubGet<GitHubItem[]>(`https://api.github.com/repos/${repo}/pulls`, {
-      state: "all",
-      sort: "updated",
-      direction: "desc",
-      per_page: "50",
-    }),
-    githubGet<GitHubItem[]>(`https://api.github.com/repos/${repo}/issues`, {
-      state: "all",
-      sort: "updated",
-      direction: "desc",
-      since: since.toISOString(),
-      per_page: "50",
-    }),
-  ]);
-  return { prs, issues: issuesRaw.filter((i) => !i.pull_request) };
-}
-
 const GITHUB_ISSUE_BODY_LIMIT = 65536;
 const TRUNCATION_NOTICE =
   "\n\n---\n> ⚠️ Content exceeds the GitHub Issue size limit; see the committed Markdown file for the full report.";
@@ -463,9 +421,9 @@ const CLOSE_BATCH = 10;
  *
  * The retained day is derived from the newest digest issue that is actually
  * open, not from today's date: when a run fails, yesterday's reports stay up
- * rather than the repo being left with nothing open. Dates are compared as CST
+ * rather than the repo being left with nothing open. Dates are compared as UTC
  * days so that one run's issues group together the way the digests/YYYY-MM-DD
- * folders do; a run, around 02:00 UTC, never straddles CST midnight (16:00 UTC).
+ * folders do; a run, which starts hours after the 00:07 UTC cron, rarely straddles midnight.
  *
  * The full open list is collected before anything is closed. Closing shifts
  * pagination, so interleaving the two skips items.
@@ -493,11 +451,11 @@ export async function closeSupersededIssues(): Promise<number> {
   const keepDate = new Map<string, string>();
   for (const i of digestIssues) {
     const group = retentionGroup(i);
-    const day = toCstDateStr(new Date(i.created_at));
+    const day = toUtcDateStr(new Date(i.created_at));
     if (day > (keepDate.get(group) ?? "")) keepDate.set(group, day);
   }
   const toClose = digestIssues.filter(
-    (i) => toCstDateStr(new Date(i.created_at)) !== keepDate.get(retentionGroup(i)),
+    (i) => toUtcDateStr(new Date(i.created_at)) !== keepDate.get(retentionGroup(i)),
   );
   if (toClose.length === 0) return 0;
 

@@ -74,7 +74,7 @@ const CUT_SECTIONS = new Set<string>([
   "Across platforms",
   TRENDS_REPORT.candidatesHeading,
 ]);
-/** The same under a `###`: the Skills section's model-written conclusion. */
+/** The same under a `###`: the Skills section's model-written conclusion, in the Trends pages up to 2026-11-16. */
 const CUT_SUBSECTIONS = new Set(["Takeaway"]);
 /** Row markers the digest's code sets: a security event, a deprecation or behavior change, an AI feature in a data platform. */
 const MARKERS = [SECURITY.marker.trim(), DATA_REPORT.deprecationMarker, DATA_REPORT.aiMarker];

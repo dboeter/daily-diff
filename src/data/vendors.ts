@@ -24,7 +24,7 @@ import { loadDataVerdicts, selectVendorItems, type DataVerdicts, type KeptVendor
 import type { AskJev } from "../core/jev.ts";
 import type { RepoConfig } from "../core/github.ts";
 import { agentMatcher } from "../reports/project-news.ts";
-import { daysBefore, toCstDateStr } from "../core/date.ts";
+import { daysBefore, toUtcDateStr } from "../core/date.ts";
 
 export interface VendorItem {
   /** Stable per note: the guid, or the parser's own key. */
@@ -87,7 +87,7 @@ const dedupeKey = (i: VendorItem): string => `${i.title.toLowerCase().replace(/\
  * Every configured feed's items, fetched in parallel. Deduped within the run on
  * title + date: Databricks lists a note on its topic page and on the monthly
  * product page, under two guids; the first one listed is kept. `now` is unused:
- * the age limit is applied by fetchVendorData (`recentVendorItems`), on the CST date.
+ * the age limit is applied by fetchVendorData (`recentVendorItems`), on the UTC date.
  */
 export async function fetchVendorFeeds(
   config: DataConfig,
@@ -130,7 +130,7 @@ export async function fetchVendorFeeds(
 export interface VendorAction extends Deadline {
   /** The row summary of the day it was reported ("what to do"); set by buildDataReport. */
   summary?: string;
-  /** CST date of the published report that first named it to the Highlights call as urgent (`urgentActions`). */
+  /** UTC date of the published report that first named it to the Highlights call as urgent (`urgentActions`). */
   urgentNamed?: string;
 }
 
@@ -154,7 +154,7 @@ export function withMovedUnnamed(
 }
 
 /**
- * Note key (`stateId`) or bundle id → CST date first reported; `stages`: behavior-change bundle id → its last reported stageKey;
+ * Note key (`stateId`) or bundle id → UTC date first reported; `stages`: behavior-change bundle id → its last reported stageKey;
  * `actions`: item id → the open end date of a reported deprecation, until it passes.
  */
 export interface DataState extends ReportedState {
@@ -270,17 +270,19 @@ export async function fetchVendorData(
     state = loadDataState(),
     jev = { apiKey: process.env["TYPESAFE_API_KEY"], cache: loadDataVerdicts() },
     trackedProjects = [],
+    dateStr = toUtcDateStr(now),
   }: {
     /** null: a first run. Default: `digests/data-state.json`. */
     state?: DataState | null;
     jev?: { apiKey?: string; cache: DataVerdicts | null; ask?: AskJev };
     /** The Tracked data projects: an item naming one is kept on a weaker real-change answer. */
     trackedProjects?: RepoConfig[];
+    /** The run's date; on a replay the recording's, which can differ from `now`'s UTC date. */
+    dateStr?: string;
   } = {},
 ): Promise<VendorData> {
   const matchers = trackedProjects.map(agentMatcher);
   const tracked = (i: VendorItem) => matchers.some((re) => re.test(`${i.title} ${i.description}`));
-  const dateStr = toCstDateStr(now);
   let counts: Record<string, number | null> = {};
   return collectNewItems({
     tag: "data",

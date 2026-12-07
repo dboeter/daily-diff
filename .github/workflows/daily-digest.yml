@@ -2,20 +2,16 @@ name: Daily Diff
 
 on:
   schedule:
-    # The digest is wanted by 05:00 Amsterdam time, but GitHub creates this
-    # workflow's scheduled runs 2.5–4 h late: 2h32m–3h50m on every run from
-    # 2026-09-29 to 10-11, when the cron was 22:37 UTC. So the cron is set at
-    # 01:07, which lands the start around 03:40–05:00. If the delay changes,
-    # move the cron, not the timezone. GitHub applies Amsterdam's DST itself.
-    # Report dates and the Monday weekly run are CST, the same calendar day
-    # as Amsterdam at that hour.
+    # 00:07 UTC, no timezone, so DST does not move it, and the folder date (UTC, `toUtcDateStr`) is the
+    # day the cron fires. GitHub creates the scheduled runs hours late: about 2 h until 2026-10-25, then
+    # 4.5–8 h from 10-26 (05:46Z–07:44Z on most days), with 14.7 h on 12-01 and 21 h on 12-02. A cron
+    # moved earlier is not created any earlier, so the delay is GitHub's queue, not the cron time.
     #
     # The minute is deliberately off the hour. GitHub queues scheduled runs and
     # drops them under load, and the :00 slot is the most contended one. At
     # "0 23 * * *" (UTC) this workflow degraded badly in August 2026: the 08-26
     # run was dispatched 5h07m late and the 08-27 run was never created at all.
-    - cron: "7 1 * * *"
-      timezone: "Europe/Amsterdam"
+    - cron: "7 0 * * *"
   workflow_dispatch:
     inputs:
       force_weekly:
@@ -29,7 +25,7 @@ permissions:
   actions: write # starts deploy-site.yml
 
 # A late scheduled run must not overlap a manual catch-up run: both would build
-# the same CST day's digest and open a duplicate set of issues (as happened on
+# the same UTC day's digest and open a duplicate set of issues (as happened on
 # 2026-08-27, which produced 18 duplicates). Queue rather than cancel, so the
 # scheduled run reaches the guard job below only after the manual one has
 # committed its digest — and then skips.
@@ -54,8 +50,8 @@ jobs:
             echo "should_run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # CST date, matching the digests/YYYY-MM-DD/ folder produced by toCstDateStr
-          DATE=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          # UTC date, matching the digests/YYYY-MM-DD/ folder produced by toUtcDateStr
+          DATE=$(date -u +%Y-%m-%d)
           if gh api "repos/${{ github.repository }}/contents/digests/$DATE" --silent 2>/dev/null; then
             echo "digests/$DATE is already committed — a manual run covered today. Skipping."
             echo "should_run=false" >> "$GITHUB_OUTPUT"
@@ -143,8 +139,8 @@ jobs:
           if-no-files-found: ignore
           overwrite: true
 
-      # The CST day the run built, from the recording: a date read before or after the run can fall on
-      # the other side of CST midnight, and the replay rejects an artifact whose name differs from it.
+      # The UTC day the run built, from the recording: a date read before or after the run can fall on
+      # the other side of midnight, and the replay rejects an artifact whose name differs from it.
       - name: Recorded date
         id: date
         if: ${{ !cancelled() }}
@@ -176,7 +172,7 @@ jobs:
             fi
           done
 
-      # Named by the CST date, which the replay looks it up by. The repo is public, so anyone signed
+      # Named by the UTC date, which the replay looks it up by. The repo is public, so anyone signed
       # in can download it: src/core/recording.ts keeps secrets and the maintainer's mail out of it.
       # 90 days is GitHub's maximum. Never blocks publishing.
       - name: Upload network recording
@@ -203,8 +199,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new digest files to commit"
           else
-            # CST date, matching the digests/YYYY-MM-DD/ folder produced by toCstDateStr
-            DATE=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+            # UTC date, matching the digests/YYYY-MM-DD/ folder produced by toUtcDateStr
+            DATE=$(date -u +%Y-%m-%d)
             git commit -m "digest: ${DATE} daily digest"
           fi
           git pull --rebase

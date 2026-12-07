@@ -337,6 +337,16 @@ describe("installFetchLog", () => {
     expect(await (await fetch("https://x.test/a")).text()).toBe("one");
   });
 
+  it("gives a replay the recorded day, which a CST-era run late in the UTC day named for the next day", async () => {
+    const file = path.join(mkdtempSync(path.join(tmpdir(), "fetch-log-")), "rec.json.gz");
+    globalThis.fetch = stubNetwork({}).fetchStub;
+    const recorder = installFetchLog({ DIGEST_RECORD: file, GITHUB_SHA: "abc" })!;
+    // 2026-12-02 21:21 UTC was 12-03 in CST: that run wrote digests/2026-12-03.
+    recorder.begin("2026-12-02T21:21:47.000Z", "2026-12-03");
+    await recorder.finish();
+    expect(installFetchLog({ DIGEST_REPLAY: file })!.replayDate).toBe("2026-12-03");
+  });
+
   it("names the checked-out commit when GITHUB_SHA is unset", async () => {
     const file = path.join(mkdtempSync(path.join(tmpdir(), "fetch-log-")), "rec.json.gz");
     const recorder = installFetchLog({ DIGEST_RECORD: file })!;

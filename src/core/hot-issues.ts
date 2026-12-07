@@ -87,7 +87,7 @@ export interface FixStatus {
 }
 
 /**
- * A hot issue with `gain`: its comments + 👍 gained since `gainSince` (a CST
+ * A hot issue with `gain`: its comments + 👍 gained since `gainSince` (a UTC
  * date, from a snapshot baseline older than yesterday), else in the report window.
  * `fix`: its linked fix PR, when the lookup found one.
  */
@@ -153,7 +153,7 @@ export const HOT_ISSUES_SNAPSHOT_FILE = "digests/hot-issues-snapshot.json";
  */
 const SNAPSHOT_BASELINE_MAX_DAYS = 2;
 
-/** One day's observation: comments + 👍 (`issueEngagement`) and the CST date seen. */
+/** One day's observation: comments + 👍 (`issueEngagement`) and the UTC date seen. */
 export interface SnapshotTotal {
   date: string;
   total: number;
@@ -249,7 +249,7 @@ export function engagementGained(activity: IssueActivity, since: Date): number {
 export interface HotIssueContext {
   repo: string;
   snapshot: HotIssueSnapshot;
-  /** Today, CST. */
+  /** Today, UTC. */
   dateStr: string;
   /** The report window's start. */
   since: Date;

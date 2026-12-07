@@ -14,8 +14,6 @@ import {
   fetchRecentReleases,
   isPrerelease,
   type GitHubRelease,
-  fetchSkillsData,
-  type SkillsData,
   createGitHubIssue,
 } from "./core/github.ts";
 import {
@@ -94,7 +92,6 @@ import { fetchTrendingData, type TrendingData } from "./trending/compose.ts";
 import { fetchModelCatalogDaily, type ModelCatalog } from "./sources/openrouter.ts";
 import { fetchHnData, pageDescription, type HnData, type HnStory } from "./sources/hn.ts";
 import { fetchArxivData, saveArxivState, type ArxivData } from "./sources/arxiv.ts";
-import { loadShownSkills, selectSkillsItems } from "./trending/skills.ts";
 import { loadResearchState, nextResearchState, saveResearchState, weekPapers } from "./trending/research.ts";
 import { fetchPolicyData, loadPolicyState, type PolicyData } from "./policy/items.ts";
 import { isDataLaw } from "./policy/relevance.ts";
@@ -147,7 +144,7 @@ import {
 } from "./security/stories.ts";
 import { DATA_SECTION_KEYS, loadConfig, type SectionKey } from "./core/config.ts";
 import { resolvePagesUrl } from "./cli/notify.ts";
-import { toCstDateStr, toUtcStr, isWeeklyRun } from "./core/date.ts";
+import { toUtcDateStr, toUtcStr, isWeeklyRun } from "./core/date.ts";
 import { pinClock } from "./core/clock.ts";
 import { installFetchLog } from "./core/recording.ts";
 import {
@@ -165,7 +162,6 @@ import {
 // ---------------------------------------------------------------------------
 
 const CONFIG = loadConfig();
-const CLAUDE_SKILLS_REPO = CONFIG.skillsRepo;
 const DATA_SECTIONS = DATA_SECTION_KEYS.map((key) => CONFIG[key]);
 const AGENTS = CONFIG.agents.repos;
 const INFRA_REPOS = CONFIG.infra.repos;
@@ -257,6 +253,8 @@ async function fetchProject(
 
 async function fetchAllData(
   now: Date,
+  /** The run's date (on a replay, the recording's): never derived from `now` here. */
+  dateStr: string,
   labsState: LabsState,
   weekly: boolean,
   /** A Hacker News story out of the Spotted pool: a page showed it or a copy of its link (`isFresh`). */
@@ -267,7 +265,6 @@ async function fetchAllData(
   infraFetches: ProjectFetch[];
   /** One list per data report section, in DATA_SECTIONS order. */
   dataFetches: ProjectFetch[][];
-  skillsData: SkillsData;
   labsResults: LabsFetchResult[];
   trendingData: TrendingData;
   hnData: HnData;
@@ -286,16 +283,13 @@ async function fetchAllData(
   const weekSince = new Date(now.getTime() - 7 * DAY_MS);
   console.log(
     `  Tracking daily: ${[...AGENTS, ...INFRA_REPOS, ...DATA_SECTIONS.flatMap((s) => s.repos)].map((r) => r.id).join(", ")}, labs, openrouter catalog, hn, devto, lobsters, community feeds, arxiv, policy, trending (news only)` +
-      (weekly ? " | weekly: skills, trending, hf" : ""),
+      (weekly ? " | weekly: trending, hf" : ""),
   );
-
-  const noSkills: SkillsData = { prs: [], issues: [], fetchSuccess: false };
 
   const [
     agentFetches,
     infraFetches,
     dataFetches,
-    skillsData,
     labsResults,
     trendingData,
     hnData,
@@ -316,15 +310,17 @@ async function fetchAllData(
       ),
     ),
     // No fetcher here throws: each returns its empty value (fetchSuccess false) on a failure.
-    weekly ? fetchSkillsData(CLAUDE_SKILLS_REPO, weekSince) : Promise.resolve(noSkills),
-    Promise.all(LAB_SITES.map((site) => fetchSiteContent(site, labsState, toCstDateStr(now)))),
+    Promise.all(LAB_SITES.map((site) => fetchSiteContent(site, labsState, dateStr))),
     // Fetched every day — the agents report matches trending repos as news —
     // but only reported weekly.
-    fetchTrendingData(weekly ? "weekly" : "daily", toCstDateStr(now)),
+    fetchTrendingData(weekly ? "weekly" : "daily", dateStr),
     fetchHnData(hnShown),
-    fetchArxivData(toCstDateStr(now)),
-    fetchPolicyData(CONFIG.policy, now, toCstDateStr(now)),
-    fetchVendorData(CONFIG.data, now, { trackedProjects: DATA_SECTION_KEYS.flatMap((k) => CONFIG[k].repos) }),
+    fetchArxivData(dateStr),
+    fetchPolicyData(CONFIG.policy, now, dateStr),
+    fetchVendorData(CONFIG.data, now, {
+      dateStr,
+      trackedProjects: DATA_SECTION_KEYS.flatMap((k) => CONFIG[k].repos),
+    }),
     fetchCommunityPosts(CONFIG.data.community, now),
     weekly ? fetchHfData() : Promise.resolve<HfData>({ models: [], fetchSuccess: false }),
     fetchDevtoData(),
@@ -337,7 +333,6 @@ async function fetchAllData(
     agentFetches,
     infraFetches,
     dataFetches,
-    skillsData,
     labsResults,
     trendingData,
     hnData,
@@ -380,7 +375,7 @@ async function main(): Promise<void> {
 
   // One instant for every data window, so a replay of this run builds the same request URLs.
   const now = new Date(pinClock(fetchLog?.replayStart));
-  const dateStr = toCstDateStr(now);
+  const dateStr = fetchLog?.replayDate ?? toUtcDateStr(now);
   const utcStr = toUtcStr(now);
   fetchLog?.begin(now.toISOString(), dateStr);
   const digestRepo = process.env["DIGEST_REPO"] ?? "";
@@ -414,7 +409,6 @@ async function main(): Promise<void> {
     agentFetches,
     infraFetches,
     dataFetches,
-    skillsData,
     labsResults,
     trendingData,
     hnData,
@@ -428,6 +422,7 @@ async function main(): Promise<void> {
     modelCatalog,
   } = await fetchAllData(
     now,
+    dateStr,
     labsState,
     weekly,
     (s) => !inPool({ id: `hn:${s.id}`, url: s.url }),
@@ -674,10 +669,6 @@ async function main(): Promise<void> {
           buildTrendsReport(
             {
               trending: trendingData,
-              skills: {
-                ...selectSkillsItems(skillsData, loadShownSkills(CLAUDE_SKILLS_REPO, dateStr), now),
-                repo: CLAUDE_SKILLS_REPO,
-              },
               hf: hfData,
               // Both read the days before today: today's papers and stories are saved after the gate.
               papers: weekPapers(researchState, dateStr),

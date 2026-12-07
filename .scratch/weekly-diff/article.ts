@@ -27,7 +27,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
-import { toCstDateStr } from "../../src/core/date.ts";
+import { toUtcDateStr } from "../../src/core/date.ts";
 import type { Candidate } from "../../src/reports/candidates.ts";
 import { buildWeeklyArticlePrompt, WEEK_SOURCE_NOTE } from "../../src/reports/prompts-pages.ts";
 import { buildWeekSource, WEEK_PAGE_IDS, type GitHubFetch } from "../../src/weekly/source.ts";
@@ -40,7 +40,7 @@ const option = (name: string, fallback: string): string => {
   const i = args.indexOf(name);
   return i === -1 ? fallback : (args[i + 1] ?? fallback);
 };
-const DATE = args.find((a) => /^\d{4}-\d{2}-\d{2}$/.test(a)) ?? toCstDateStr(new Date());
+const DATE = args.find((a) => /^\d{4}-\d{2}-\d{2}$/.test(a)) ?? toUtcDateStr(new Date());
 const MODEL = option("--model", "claude-opus-5-5");
 const EFFORT = option("--effort", "low") as Effort;
 const JUDGE = option("--judge", "claude-opus-5-5");
