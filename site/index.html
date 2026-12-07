@@ -194,7 +194,7 @@
     /* A live page this day has not got: in its place, not a link. */
     .tab.off { color: var(--off); }
     .tab .short { display: none; }
-    .tab .signs { display: flex; gap: 4px; font-family: var(--mono); font-weight: 600; }
+    .tab .signs { display: flex; gap: 6px; font-family: var(--mono); font-size: 13px; font-weight: 600; }
     .tab .add { color: var(--added); }
     .tab .gone { color: var(--removed); }
 
@@ -1111,8 +1111,7 @@ function syncShell(date, report) {
     const from = d === date ? '' : escapeHtml(dayLabel(d, d.slice(0, 4) !== date.slice(0, 4)));
     return `<a class="tab" href="#${pageKey(d, id)}" data-id="${escapeHtml(id ?? '')}"${d === date && id === report ? ' aria-current="page"' : ''}${from ? ` title="${escapeHtml(name)} of ${from}"` : ''}>` +
       `${labels}${from ? `<span class="sr">, ${from}</span>` : ''}<span class="signs">` +
-      '<span class="add" title="This page has something new" hidden><span aria-hidden="true">+</span><span class="sr">, something new</span></span>' +
-      '<span class="gone" title="A highlight of this page is going away" hidden><span aria-hidden="true">−</span><span class="sr">, something is going away</span></span></span></a>';
+      '<span class="add" hidden></span><span class="gone" hidden></span></span></a>';
   };
   const live = livePages();
   const own = entry ? entry.reports.filter((id) => !WEEKLY.includes(id) && !live.includes(id)) : [];
@@ -1133,8 +1132,9 @@ function syncShell(date, report) {
 }
 
 /**
- * Marks each page in the list by the signs of its highlights (+ for one added, − for one going
- * away), from the highlights of the page's own day: the week group's pages are another day's.
+ * Marks each page in the list with the count of its highlights by sign, like a pull request's
+ * +x −y (a zero is left out), from the highlights of the page's own day: the week group's pages
+ * are another day's.
  */
 async function markSigns() {
   for (const a of document.querySelectorAll('#tabList a.tab')) {
@@ -1143,8 +1143,13 @@ async function markSigns() {
     const items = (await dayFile(day, 'highlights.json'))?.[id];
     const lines = Array.isArray(items) ? items.filter((h) => typeof h === 'string') : [];
     const going = lines.filter((h) => h.startsWith(`${GOING_AWAY} `)).length;
-    a.querySelector('.add').hidden = lines.length === going;
-    a.querySelector('.gone').hidden = going === 0;
+    const count = (el, n, sign, what) => {
+      el.hidden = n === 0;
+      el.title = `${n} ${what}`;
+      el.innerHTML = `<span aria-hidden="true">${sign}${n}</span><span class="sr">, ${n} ${what}</span>`;
+    };
+    count(a.querySelector('.add'), lines.length - going, '+', 'new');
+    count(a.querySelector('.gone'), going, '−', 'going away');
   }
 }
 
