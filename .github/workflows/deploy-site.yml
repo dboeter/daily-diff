@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
 
     steps:
       - name: Checkout
@@ -41,6 +41,20 @@ jobs:
         with:
           path: _site
 
+      # Pages fails about 1 deploy in 7 on its side ("No artifacts named
+      # github-pages were found" right after the upload, or "Deployment failed,
+      # try again later"), so one retry in the same run. Not "Re-run jobs": a
+      # re-run uploads a second artifact and deploy-pages refuses two.
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before retrying
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (retry)
+        id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
