@@ -697,7 +697,7 @@ document.getElementById('dayBtn').onclick = () => {
   const day = calDlg.querySelector('[aria-current]');
   if (!day) return;
   body.scrollTop += day.getBoundingClientRect().top - body.getBoundingClientRect().top - body.clientHeight / 2;
-  // Tab and the arrow keys start from the day shown, not from the first day of the newest month.
+  // Tab and the arrow keys start from the day shown, not from the first day of the oldest month.
   day.focus({ preventScroll: true });
 };
 
@@ -1139,8 +1139,8 @@ async function markGoing() {
 }
 
 /**
- * The archive: a month grid per month from the reader's today back to the first digest, newest
- * first; a day with a digest links its overview. The legend sits in the dialog's header.
+ * The archive: a month grid per month from the first digest to the reader's today, oldest first
+ * (so it reads top to bottom like the days in a month); a day with a digest links its overview. The legend sits in the dialog's header.
  */
 function buildCalendar(dates) {
   const byDate = new Map(dates.map((d) => [d.date, d]));
@@ -1154,7 +1154,7 @@ function buildCalendar(dates) {
   for (let [y, m] = lastDay.split('-').map(Number); ; m--) {
     if (m === 0) [y, m] = [y - 1, 12];
     const month = `${y}-${String(m).padStart(2, '0')}`;
-    months.push(month);
+    months.unshift(month);
     if (month <= firstMonth) break;
   }
   const html = months.map((month) => {
