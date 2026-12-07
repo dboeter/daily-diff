@@ -255,7 +255,7 @@
     .ov-aside h2, .talk h2 { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
     .ov-aside, .talk { margin-top: 40px; }
     @media (min-width: 1240px) {
-      .ov { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); gap: 0 32px; }
+      .ov { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 32px; }
       .ov-main, .talk { grid-column: 1; }
       .ov-aside { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
       .ov-aside .items > li { padding: 8px 0; }
@@ -311,7 +311,8 @@
        from its value carries its column's name (data-label). */
     .md table.stack, .md table.stack tbody { display: block; }
     .md table.stack { border-top: 1px solid var(--rule); }
-    .md table.stack thead { display: none; }
+    /* Hidden from sight, not from a screen reader: the header row still names the columns. */
+    .md table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .md table.stack tr { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
     .md table.stack td { display: block; padding: 0; border: 0; font-size: 13px; color: var(--muted); }
     .md table.stack td[data-label]::before { content: attr(data-label) ': '; }
@@ -441,7 +442,7 @@
       /* A table that compares numbers stacks too on a phone, every short cell with its column's name. */
       .md table.cmp, .md table.cmp tbody { display: block; }
       .md table.cmp { border-top: 1px solid var(--rule); }
-      .md table.cmp thead { display: none; }
+      .md table.cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
       .md table.cmp tr { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
       .md table.cmp td { display: block; padding: 0; border: 0; font-size: 13px; color: var(--muted); min-width: 0; }
       .md table.cmp td[data-label]::before { content: attr(data-label) ': '; }
@@ -457,6 +458,9 @@
       #dayBtn { padding: 0 6px; }
       #dayBtn svg { display: none; }
       #latestLink { margin-left: 4px; }
+    }
+    /* "Back to latest" in full needs about 430 px of bar; below that, with a margin, "Latest". */
+    @media (max-width: 460px) {
       #latestLink .ll-long { display: none; }
       #latestLink .ll-short { display: inline; }
     }
@@ -517,14 +521,14 @@
       <div id="rail"></div>
     </header>
 
-    <main id="page">
-      <div id="content"><p class="note">Loading…</p></div>
+    <div id="page">
+      <main id="content"><p class="note">Loading…</p></main>
       <footer id="foot">
         <a href="./feed.xml">RSS feed</a>
         <a href="https://github.com/dboeter/daily-diff" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
         <span class="keys"><kbd>←</kbd> <kbd>→</kbd> change the day, <kbd>/</kbd> search</span>
       </footer>
-    </main>
+    </div>
   </div>
 
   <dialog id="calDlg" aria-labelledby="calTitle">
@@ -989,12 +993,22 @@ const SHORT_LABELS = { 'ai-agents': 'Agents', 'ai-models': 'Models', 'ai-policy'
 const shortLabel = (id) => SHORT_LABELS[id] ?? (LABELS[id] || id).replace(/^AI /, '');
 
 // A day's JSON file (highlights.json, talked-about.json, coming-up.json), fetched once. A missing
-// or unreadable one is null: older days have none of them.
+// one (404) is null for good: older days have none of them. A failed fetch is null for this
+// render only, so the next visit to the day asks again.
 const dayFiles = new Map();
 function dayFile(date, name) {
   const key = `${date}/${name}`;
   if (!dayFiles.has(key)) {
-    dayFiles.set(key, fetch(`./digests/${key}`).then((res) => (res.ok ? res.json() : null)).catch(() => null));
+    dayFiles.set(key, fetch(`./digests/${key}`)
+      .then((res) => {
+        if (res.ok) return res.json();
+        if (res.status !== 404) throw new Error(`HTTP ${res.status}`);
+        return null;
+      })
+      .catch(() => {
+        dayFiles.delete(key);
+        return null;
+      }));
   }
   return dayFiles.get(key);
 }
@@ -1078,7 +1092,7 @@ function syncShell(date, report) {
     const labels = short === name
       ? `<span class="long">${escapeHtml(name)}</span>`
       : `<span class="long has-short">${escapeHtml(name)}</span><span class="short">${escapeHtml(short)}</span>`;
-    if (!has) return `<span class="tab off" aria-disabled="true" title="No ${escapeHtml(name)} page on ${escapeHtml(dayLabel(d, true))}">${labels}<span class="sr">, no page this day</span></span>`;
+    if (!has) return `<span class="tab off" title="No ${escapeHtml(name)} page on ${escapeHtml(dayLabel(d, true))}">${labels}<span class="sr">, no page this day</span></span>`;
     return `<a class="tab" href="#${pageKey(d, id)}" data-id="${escapeHtml(id ?? '')}"${d === date && id === report ? ' aria-current="page"' : ''}>` +
       `${labels}<span class="gone" title="A highlight of this page is going away" hidden><span aria-hidden="true">−</span><span class="sr">, something is going away</span></span></a>`;
   };
@@ -1092,7 +1106,7 @@ function syncShell(date, report) {
   document.getElementById('tabList').innerHTML =
     `<div class="grp">${day.join('')}</div>` +
     [...new Set(week.map((w) => w.date))].map((d) => weekGroup(d, week)).join('');
-  markGoing(date);
+  markGoing();
 
   calDlg.querySelectorAll('a.cal-day').forEach((a) => {
     if (a.dataset.date === date) a.setAttribute('aria-current', 'date'); else a.removeAttribute('aria-current');
@@ -1101,13 +1115,15 @@ function syncShell(date, report) {
   document.title = isDay ? `${name}, ${dayLabel(date, true)} | Daily Diff` : 'Daily Diff';
 }
 
-/** Marks a page of the day whose highlights hold one going away (− in the page list). */
-async function markGoing(date) {
-  if (date < SIGNED_SINCE) return;
-  const highlights = await dayFile(date, 'highlights.json');
-  if (!highlights) return;
-  for (const a of document.querySelectorAll(`#tabList a.tab[href^="#${date}/"]`)) {
-    const items = highlights[a.dataset.id];
+/**
+ * Marks each page in the list whose highlights hold one going away (− in the page list), from
+ * the highlights of the page's own day: the week group's pages are another day's.
+ */
+async function markGoing() {
+  for (const a of document.querySelectorAll('#tabList a.tab')) {
+    const [day, id] = a.getAttribute('href').slice(1).split('/');
+    if (!id || day < SIGNED_SINCE) continue;
+    const items = (await dayFile(day, 'highlights.json'))?.[id];
     a.querySelector('.gone').hidden = !(Array.isArray(items) && items.some((h) => typeof h === 'string' && h.startsWith(`${GOING_AWAY} `)));
   }
 }
@@ -1355,6 +1371,12 @@ function decorateReport(root, date, report) {
     const compares = ths.some((th) => th.getAttribute('align') === 'right');
     if (!compares && headers.length < 3 && !prose.some(Boolean)) continue;
     table.classList.add(compares ? 'cmp' : 'stack');
+    // The CSS lays the rows out as blocks, and a browser may then drop the table's implicit
+    // roles: stated here, a screen reader still reads rows, cells and their column headers.
+    table.setAttribute('role', 'table');
+    for (const [selector, role] of [['thead, tbody', 'rowgroup'], ['tr', 'row'], ['th', 'columnheader'], ['td', 'cell']]) {
+      table.querySelectorAll(selector).forEach((el) => el.setAttribute('role', role));
+    }
     if (compares) wrap.classList.add('wide');
     let title = headers.findIndex((h) => TITLE_COLUMNS.includes(h));
     if (title === -1) title = headers.findIndex((h, i) => !prose[i] && h !== 'Date' && h !== '#');
@@ -1531,9 +1553,11 @@ async function loadReport(date, report, push = true) {
       addToc(md);
     }
     if (moveFocus) focusHeading(document.querySelector('#content h1'));
+    // Read before findOnPage clears it: a search match on this page keeps the focus.
+    const finding = pendingFind?.key === key;
     if (report) findOnPage();
     // A highlight opened this report: go to the section it is about, if one is named in it.
-    const jump = pendingJump?.key === key && !pendingFind && jumpTarget(document.querySelector('#content .md'), pendingJump.text);
+    const jump = pendingJump?.key === key && !finding && jumpTarget(document.querySelector('#content .md'), pendingJump.text);
     if (jump) {
       jump.scrollIntoView();
       focusHeading(jump);
