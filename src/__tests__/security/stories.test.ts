@@ -101,9 +101,19 @@ describe("flagDecision and detailDecision", () => {
     );
   });
 
-  it("throw on a saved detail entry from before `about` was asked, so it is asked again", () => {
+  it("keep a saved detail entry from before `about` was asked: confirmed stays, no banner (PR #354 review)", () => {
+    // Thrown, it was asked again, and on a day Jev is down its story showed as not confirmed.
     const { about: _about, ...before } = RECORDED["s354"]!.answers;
-    expect(() => detailDecision(before as unknown as DetailAnswers)).toThrow(/Unexpected/);
+    expect(detailDecision(before as unknown as DetailAnswers)).toEqual({
+      banner: false,
+      confirmed: true,
+      about: null,
+    });
+  });
+
+  it("throw on an `about` that is no known choice", () => {
+    const a = RECORDED["s354"]!.answers;
+    expect(() => detailDecision({ ...a, about: { ...a.about, choice: "bank" } })).toThrow(/Unexpected/);
   });
 
   const choice = (c: string): DetailAnswers["about"] => ({

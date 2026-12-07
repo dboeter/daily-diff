@@ -231,26 +231,33 @@ const isChoice = (v: unknown, criteria: object): v is string =>
   typeof v === "string" && Object.hasOwn(criteria, v);
 
 /**
- * Whether a flagged story is banner-grade; throws on an unexpected shape, so a saved entry from before
- * `about` was asked (2026-12-06) is asked again.
+ * Whether a flagged story is banner-grade; throws on an unexpected shape, so a new call counts as
+ * failed. A saved entry from before `about` was asked (2026-12-06) has no `about`: it keeps its
+ * `confirmed`, gets `about: null` and no banner, so a day Jev is down, or a pinned entry, does not
+ * lose it. A banner needs `about`.
  */
-export function detailDecision(a: DetailAnswers): { banner: boolean; confirmed: boolean; about: About } {
+export function detailDecision(a: DetailAnswers): {
+  banner: boolean;
+  confirmed: boolean;
+  about: About | null;
+} {
   const kind = a?.kind?.choice;
   const claim = a?.claim_by?.choice;
-  const about = a?.about?.choice;
+  const about = a?.about === undefined ? null : a.about?.choice;
   if (
     !isNumber(a?.severity?.score) ||
     !isChoice(kind, SECURITY_QUESTIONS.kind.criteria) ||
     !isChoice(claim, SECURITY_QUESTIONS.claim_by.criteria) ||
-    !isChoice(about, SECURITY_QUESTIONS.about.criteria)
+    (about !== null && !isChoice(about, SECURITY_QUESTIONS.about.criteria))
   ) {
     return unexpected(a);
   }
   const confirmed = BANNER_CLAIMS.has(claim as ClaimBy);
+  const known = about as About | null;
   return {
-    banner: a.severity.score >= BANNER_MIN_SEVERITY && confirmed && BANNER_ABOUT.has(about as About),
+    banner: a.severity.score >= BANNER_MIN_SEVERITY && confirmed && known !== null && BANNER_ABOUT.has(known),
     confirmed,
-    about: about as About,
+    about: known,
   };
 }
 
@@ -292,7 +299,8 @@ export interface SecurityJudgment {
 
 /**
  * Two stages through `judgeItems`, one cache: the flag question for every story not in the cache,
- * then the kind, severity, claim and about questions for each flagged story without them. No fingerprint:
+ * then the kind, severity, claim and about questions for each flagged story without saved answers (one
+ * saved before `about` was asked is kept, see `detailDecision`). No fingerprint:
  * a story's text flips between filled and empty when its page fetch fails (11 of 103 stories seen on
  * two days or more, 2026-11-07 to 11-10, none from empty to filled), so a text hash would only ask
  * again. Without a key, or when more than half the new calls fail, nothing new is flagged: there is no
