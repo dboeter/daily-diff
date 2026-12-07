@@ -19,7 +19,6 @@ import {
 import { EMPTY_OPENROUTER, EMPTY_TRENDING, type TrendingData } from "../../trending/compose.ts";
 import { MSG, TRENDS_REPORT } from "../../core/strings.ts";
 import { NO_MODEL_NEWS_NOTE, type ProjectActivity } from "../../reports/prompts.ts";
-import type { GitHubItem } from "../../core/github.ts";
 import type { PolicyData, PolicyItem } from "../../policy/items.ts";
 import { isDataLaw } from "../../policy/relevance.ts";
 import type { LabsFetchResult, LabPost } from "../../sources/labs.ts";
@@ -31,7 +30,6 @@ import { selectVendorItems } from "../../data/relevance.ts";
 import { type DataState, fetchVendorData } from "../../data/vendors.ts";
 import { numberRows } from "../../reports/summarized-table.ts";
 import type { SpottedRow, Story } from "../../spotted/pool.ts";
-import { selectSkillsItems } from "../../trending/skills.ts";
 
 const NO_SPOTTED = { rows: [], summaries: new Map<number, string>() };
 /** A page's `##` headings, in order. */
@@ -120,20 +118,8 @@ describe("buildTrendsReport", () => {
       classifiedBy: "jev",
     },
   };
-  const skillPr: GitHubItem = {
-    number: 7,
-    title: "Add a code review skill",
-    state: "open",
-    user: { login: "a" },
-    labels: [],
-    created_at: "2026-10-20T00:00:00Z",
-    updated_at: "2026-10-25T00:00:00Z",
-    comments: 3,
-    html_url: "https://github.com/anthropics/skills/pull/7",
-  };
   const input: TrendsInput = {
     trending: data,
-    skills: { prs: [skillPr], issues: [], fetchSuccess: true, repo: "anthropics/skills" },
     hf: {
       models: [
         {
@@ -192,20 +178,17 @@ describe("buildTrendsReport", () => {
         ? "1: The paper shows X."
         : isModels(p)
           ? "1: A 7B text model."
-          : isProse(p)
-            ? "## Highlights\n\n- H.\n\n<!-- tables -->\n\n## Signals\n\nS."
-            : "## Open PRs worth watching\n\nK.";
+          : "## Highlights\n\n- H.\n\n<!-- tables -->\n\n## Signals\n\nS.";
   const build = (over: Partial<TrendsInput> = {}) =>
     buildTrendsReport({ ...input, ...over }, "00:00", "2026-10-26");
 
-  it("reads Highlights, Agents & coding tools, Skills, Candidates, Models, Research, Most discussed, Signals", async () => {
+  it("reads Highlights, Agents & coding tools, Candidates, Models, Research, Most discussed, Signals", async () => {
     generateBody.mockReset();
     generateBody.mockImplementation(async (p: string) => reply(p));
     const content = (await build())!.content;
     expect(headings(content)).toEqual([
       "Highlights",
       TRENDS_REPORT.agentsHeading,
-      TRENDS_REPORT.skillsHeading,
       TRENDS_REPORT.candidatesHeading,
       TRENDS_REPORT.modelsHeading,
       TRENDS_REPORT.researchHeading,
@@ -214,7 +197,7 @@ describe("buildTrendsReport", () => {
     ]);
     expect(content).toContain(`### ${TRENDS_REPORT.radarHeading}`);
     expect(content).toContain(`### ${TRENDS_REPORT.categoryTitles.coding_agent}`);
-    expect(content).toContain("### Open PRs worth watching\n\nK.");
+    expect(content).not.toContain("Skills");
     expect(content).toContain("### OpenRouter usage");
     expect(content).toContain("| Kilo is an agent. |");
     expect(content).toContain("| [Paper 1](https://arxiv.org/abs/p1) | The paper shows X. |");
@@ -274,17 +257,17 @@ describe("buildTrendsReport", () => {
     expect(content).toContain("o/fast loses its free tier.");
   });
 
-  it("makes four calls in the first round, then the prose call over the rendered page", async () => {
+  it("makes three calls in the first round, then the prose call over the rendered page", async () => {
     generateBody.mockReset();
     generateBody.mockImplementation(async (p: string) => reply(p));
     await build();
     const prompts = generateBody.mock.calls.map((c) => c[0]);
-    expect(prompts).toHaveLength(5);
-    expect(isProse(prompts[4]!)).toBe(true);
-    expect(prompts.slice(0, 4).some(isProse)).toBe(false);
+    expect(prompts).toHaveLength(4);
+    expect(isProse(prompts[3]!)).toBe(true);
+    expect(prompts.slice(0, 3).some(isProse)).toBe(false);
     // The prose call reads the page with the first round's summaries in it.
-    expect(prompts[4]).toContain("| The paper shows X. |");
-    expect(prompts[4]).toContain("### OpenRouter usage");
+    expect(prompts[3]).toContain("| The paper shows X. |");
+    expect(prompts[3]).toContain("### OpenRouter usage");
   });
 
   it("leaves out an empty section, and the failure notice under Highlights when the prose call fails", async () => {
@@ -298,23 +281,21 @@ describe("buildTrendsReport", () => {
     expect(headings(content)).toEqual([
       "Highlights",
       TRENDS_REPORT.agentsHeading,
-      TRENDS_REPORT.skillsHeading,
       TRENDS_REPORT.modelsHeading,
       TRENDS_REPORT.mostDiscussedHeading,
     ]);
     expect(content).toContain(`## Highlights\n\n${MSG.summaryFailed}`);
   });
 
-  it("shows the descriptions when a summaries call fails, and the Skills notice without a Skills fetch", async () => {
+  it("shows the descriptions when a summaries call fails", async () => {
     generateBody.mockReset();
     generateBody.mockImplementation(async (p: string) => {
       if (isTrendingSummaries(p) || isRowSummaries(p)) throw new Error("HTTP 504");
       return reply(p);
     });
-    const content = (await build({ skills: { ...input.skills, prs: [], fetchSuccess: false } }))!.content;
+    const content = (await build())!.content;
     expect(content).toContain("| Kilo description. |");
     expect(content).toContain("| Paper abstract. |");
-    expect(content).toContain(MSG.skillsFailed);
     expect(generateBody).toHaveBeenCalledTimes(4);
   });
 
@@ -371,84 +352,17 @@ describe("buildTrendsReport", () => {
     expect(prose).toContain('no Highlight for them. "o/Model-7B"');
   });
 
-  it("leaves the Skills section out, without a call, when no item moved this week", async () => {
-    generateBody.mockReset();
-    generateBody.mockImplementation(async (p: string) => reply(p));
-    const content = (await build({ skills: { ...input.skills, prs: [] } }))!.content;
-    expect(headings(content)).not.toContain(TRENDS_REPORT.skillsHeading);
-    expect(content).not.toContain(MSG.skillsFailed);
-    expect(content).not.toContain("Takeaway");
-    expect(generateBody).toHaveBeenCalledTimes(4);
-  });
-
   it("is skipped without an LLM call when no section has data", async () => {
     generateBody.mockReset();
     expect(
       await build({
         trending: EMPTY_TRENDING,
-        skills: { ...input.skills, prs: [] },
         hf: { models: [], fetchSuccess: false },
         papers: [],
         stories: { rows: [], summaries: new Map() },
       }),
     ).toBeNull();
     expect(generateBody).not.toHaveBeenCalled();
-  });
-
-  it("is built from Skills activity alone", async () => {
-    generateBody.mockReset();
-    generateBody.mockImplementation(async (p: string) => reply(p));
-    const pr: GitHubItem = {
-      number: 1,
-      title: "Add a skill",
-      state: "open",
-      user: { login: "a" },
-      labels: [],
-      created_at: "2026-10-25T00:00:00Z",
-      updated_at: "2026-10-25T00:00:00Z",
-      comments: 0,
-      html_url: "https://github.com/anthropics/skills/pull/1",
-    };
-    const report = await build({
-      trending: EMPTY_TRENDING,
-      hf: { models: [], fetchSuccess: false },
-      papers: [],
-      stories: { rows: [], summaries: new Map() },
-      skills: { ...input.skills, prs: [pr] },
-    });
-    expect(report?.content).toContain(`## ${TRENDS_REPORT.skillsHeading}`);
-  });
-
-  it("shows a PR merged this week under Merged this week and leaves out one closed without merging", async () => {
-    const closed = (number: number, merged: boolean): GitHubItem => ({
-      ...skillPr,
-      number,
-      title: `skill-creator: change ${number}`,
-      state: "closed",
-      closed_at: "2026-10-24T00:00:00Z",
-      merged_at: merged ? "2026-10-24T00:00:00Z" : null,
-      html_url: `https://github.com/anthropics/skills/pull/${number}`,
-    });
-    const selected = selectSkillsItems(
-      { prs: [closed(1990, true), closed(1961, false)], issues: [], fetchSuccess: true },
-      new Set(),
-      new Date("2026-10-26T03:00:00Z"),
-    );
-    // The Skills call writes a bullet for every PR it is given, so a PR the selection kept shows.
-    const isSkills = (p: string) => p.includes("## Merged this week");
-    generateBody.mockReset();
-    generateBody.mockImplementation(async (p: string) =>
-      isSkills(p)
-        ? `## Merged this week\n\n${[...p.matchAll(/^#(\d+) \[\w+\]/gm)]
-            .map((m) => `- [#${m[1]}](https://github.com/anthropics/skills/pull/${m[1]}) ships it.`)
-            .join("\n")}`
-        : reply(p),
-    );
-    const content = (await build({ skills: { ...input.skills, ...selected } }))!.content;
-    const section = content.slice(content.indexOf(`## ${TRENDS_REPORT.skillsHeading}`));
-    expect(section).toContain("### Merged this week");
-    expect(section).toContain("https://github.com/anthropics/skills/pull/1990");
-    expect(content).not.toContain("1961");
   });
 
   it("stays under 60 KB with the largest plausible inputs", async () => {
@@ -524,9 +438,7 @@ describe("buildTrendsReport", () => {
           ? lines(10)
           : isModels(p)
             ? lines(15)
-            : isProse(p)
-              ? `## Highlights\n\n${"x".repeat(2000)}\n\n<!-- tables -->\n\n## Signals\n\n${"x".repeat(2000)}`
-              : `## Top Skills\n\n${"k".repeat(3000)}`,
+            : `## Highlights\n\n${"x".repeat(2000)}\n\n<!-- tables -->\n\n## Signals\n\n${"x".repeat(2000)}`,
     );
     const content = (await build(big))!.content;
     const kb = Buffer.byteLength(content, "utf-8") / 1024;
