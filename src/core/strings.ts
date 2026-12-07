@@ -25,14 +25,14 @@ export const NO_HIGHLIGHT_NOTE = "No item stands out today.";
 
 /**
  * Report names and GitHub issue labels. Each live report has one name: its H1, its GitHub issue title,
- * its web UI tab and RSS label and its Telegram label all derive from it. Until
+ * its web UI page-list entry and RSS label and its Telegram label all derive from it. Until
  * October 2026 a report could carry four different ones ("Agent Tooling
  * Weekly" in the H1, "AI Infrastructure Digest" in the sidebar). Names stay
  * cadence-neutral: the archive holds daily and weekly issues of a report.
  */
-// In reading order: the report bar and the web UI's tabs list them this way. A report's mark is a
-// square: `emoji` where only text goes (issue titles, the report bar, Telegram, Teams), `color` in
-// the web UI (manifest.json `colors`), so every channel shows the same one. Green and red squares
+// In reading order: the report bar and the web UI's page list show them this way. A report's mark is a
+// square: `emoji` where only text goes (issue titles, the report bar, Telegram, Teams), `color` its
+// hex value (manifest.json `colors`; the web UI shows no report colors). Green and red squares
 // are left out: those colors mean added and going away (the diff gutter), and the black square is
 // the Overview's.
 export const REPORTS = {
@@ -54,7 +54,7 @@ export const LIVE_REPORT_IDS = Object.keys(REPORTS) as ReportId[];
 /**
  * The reports that run weekly (see WEEKLY_REPORT_WEEKDAY in date.ts); the
  * rest are daily. The one list: the issue retention groups (github.ts) and the
- * web UI's "This week" tabs (manifest.json `weekly`) derive from it.
+ * web UI's week group (manifest.json `weekly`) derive from it.
  */
 export const WEEKLY_REPORT_IDS: ReportId[] = ["ai-weekly", "ai-trends"];
 
@@ -132,9 +132,9 @@ export const WORDMARK = "daily diff";
 export const GOING_AWAY = "−";
 
 /**
- * The table columns of prose (a row's summary, an action's what to do), by header. On a phone the
- * web UI puts such a cell under the row's other cells at full width; a table without one wraps as
- * one line. A header renamed in a table below must be renamed here too.
+ * The table columns of prose (a row's summary, an action's what to do), by header. The web UI
+ * shows a table with such a column as items: the prose cell at full width under the row's other
+ * cells. A header renamed in a table below must be renamed here too.
  */
 export const PROSE_COLUMNS = ["Summary", "What to do"];
 

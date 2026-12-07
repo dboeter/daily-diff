@@ -40,67 +40,74 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
   <style>
-    /* Green and red mean added and going away (the diff gutter of a Highlights list); nothing
-       else uses them: the selected day, tab and search hit are ink or the link color.
-       --dim is for rules and scrollbars only: it fails contrast as text. */
+    /* Green and red mean added and going away (a Highlight's sign, a page's going-away mark);
+       nothing else uses them: the day shown, the current page and a search match are ink or the
+       link color. --dim is for rules and scrollbars only: it fails contrast as text. */
     :root {
       /* Native controls (the search field's clear button, scrollbars) follow the theme. */
       color-scheme: dark;
-      --bg:             #0E1110;
-      --surface:        #131716;
-      --raised:         #1A1F1C;
-      --rule:           #262D29;
-      --text:           #DCE3DE;
-      --muted:          #8C968F;
-      --dim:            #3A423D;
-      --added:          #4CC38A;
-      --added-bg:       rgba(76,195,138,0.09);
-      --added-gutter:   rgba(76,195,138,0.17);
-      --removed:        #F0716A;
-      --removed-bg:     rgba(240,113,106,0.09);
-      --removed-gutter: rgba(240,113,106,0.17);
-      --link:           #8DBBFF;
-      --found:          rgba(141,187,255,0.28);
-      --backdrop:       rgba(0,0,0,0.6);
+      --bg:         #0E1110;
+      --surface:    #131716;
+      --raised:     #1A1F1C;
+      --rule:       #262D29;
+      --text:       #DCE3DE;
+      --muted:      #8C968F;
+      --dim:        #3A423D;
+      --added:      #4CC38A;
+      --removed:    #F0716A;
+      /* A highlight row's faint fill, and the stronger one of its sign's gutter cell. */
+      --added-bg:       rgba(76,195,138,0.07);
+      --added-gutter:   rgba(76,195,138,0.20);
+      --removed-bg:     rgba(240,113,106,0.08);
+      --removed-gutter: rgba(240,113,106,0.22);
+      --link:       #8DBBFF;
+      --found:      rgba(141,187,255,0.28);
+      --backdrop:   rgba(0,0,0,0.6);
       /* The mark stays a dark tile in both themes: its green and red are fixed (logo colors). */
-      --mark-bg:        #1A1F1C;
-      --code-bg:        color-mix(in srgb, var(--text) 8%, transparent);
+      --mark-bg:    #1A1F1C;
+      --code-bg:    color-mix(in srgb, var(--text) 8%, transparent);
+      /* Every link: ink text, underlined in the link color. */
+      --underline:  color-mix(in srgb, var(--link) 50%, transparent);
       --sans:  'IBM Plex Sans', system-ui, sans-serif;
       --mono:  'IBM Plex Mono', ui-monospace, monospace;
       --serif: 'IBM Plex Serif', Georgia, serif;
-      /* The sticky top: the bar and the tabs. Headings scroll to just under it. */
-      --bar-h:  52px;
-      --tabs-h: 44px;
-      --top-h:  calc(var(--bar-h) + var(--tabs-h));
-      /* The diff gutter's width: the sign column of a Highlights list. */
-      --gutter: 48px;
+      /* One system of widths: text, lists and stacked tables at the measure; a table that
+         compares numbers at the wide width; the page list beside them on a desktop. */
+      --measure: 40rem;
+      --wide:    56rem;
+      --side:    232px;
+      --gap:     48px;
+      /* The sticky bar below 1100 px. */
+      --bar-h:   52px;
+      /* The sign column of a Highlights list. */
+      --gutter:  28px;
     }
     [data-theme="light"] {
-      --bg:             #F5F7F5;
-      --surface:        #FFFFFF;
-      --raised:         #EBEEEB;
-      --rule:           #D8DDD8;
-      --text:           #151917;
-      --muted:          #59625C;
-      --dim:            #C4C8C0;
       color-scheme: light;
-      /* The signs are darker than the mark's green and red: 4.5:1 on their gutter tints. */
-      --added:          #146C42;
-      --added-bg:       #EDF7F1;
-      --added-gutter:   #D6EEDF;
-      --removed:        #A83028;
-      --removed-bg:     #FCEFED;
-      --removed-gutter: #F7DAD6;
-      --link:           #1F5FBF;
-      --found:          rgba(31,95,191,0.16);
-      --backdrop:       rgba(21,25,23,0.35);
-      --mark-bg:        #151917;
+      --bg:         #F5F7F5;
+      --surface:    #FFFFFF;
+      --raised:     #E8ECE8;
+      --rule:       #D8DDD8;
+      --text:       #151917;
+      --muted:      #59625C;
+      --dim:        #C4C8C0;
+      /* Darker than the mark's green and red: 4.5:1 on the page, on a row's fill and on its gutter cell. */
+      --added:      #146C42;
+      --removed:    #A83028;
+      --added-bg:       #EEF6F0;
+      --added-gutter:   #D5EBDC;
+      --removed-bg:     #FCEFEC;
+      --removed-gutter: #F7D8D2;
+      --link:       #1F5FBF;
+      --found:      rgba(31,95,191,0.16);
+      --backdrop:   rgba(21,25,23,0.35);
+      --mark-bg:    #151917;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     [hidden] { display: none !important; }
     /* The scrollbar's width stays reserved, so the page does not shift when a dialog locks scrolling. */
-    html { scroll-padding-top: calc(var(--top-h) + 20px); scrollbar-gutter: stable; }
+    html { scroll-padding-top: 24px; scrollbar-gutter: stable; }
     html:has(dialog[open]) { overflow: hidden; }
     body {
       font-family: var(--sans);
@@ -109,199 +116,187 @@
       line-height: 1.5;
       -webkit-text-size-adjust: 100%;
     }
-    a { color: inherit; }
     button { font: inherit; color: inherit; }
+    /* One link style everywhere: ink, a thin underline in the link color, solid on hover. */
+    a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--underline); }
+    a:hover { text-decoration-color: var(--link); }
     :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
     /* A heading that code moved the focus to (a new page, a contents jump) shows no ring. */
     h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus, mark.found:focus { outline: none; }
-    /* The first Tab stop: past the bar and the tabs, to the page. Shown only while focused. */
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    /* The first Tab stop: past the navigation, to the page. Shown only while focused. */
     #skipBtn {
       position: fixed; left: 12px; top: -60px; z-index: 20; height: 36px; padding: 0 12px;
       border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); cursor: pointer;
     }
     #skipBtn:focus { top: 8px; }
     ::selection { background: var(--found); }
-    /* A report's square (REPORTS color in src/core/strings.ts, manifest `colors`); set as --tile. */
-    .tile {
-      display: inline-block; flex-shrink: 0; width: 10px; height: 10px; border-radius: 2px;
-      background: var(--tile, var(--muted));
-    }
-    /* The page's one container: the bar, the tabs, the page and the footer share its edges. */
-    .wrap { max-width: 1136px; margin: 0 auto; padding: 0 32px; }
 
-    /* ── Top: the bar (brand, day, actions) and the day's report tabs ── */
-    #top { position: sticky; top: 0; z-index: 10; background: var(--bg); }
-    #bar { border-bottom: 1px solid var(--rule); }
-    .bar-in { display: flex; align-items: center; gap: 8px; height: var(--bar-h); }
+    /* ── Shell: on a desktop the page list is a column beside the page ── */
+    #shell {
+      display: grid; grid-template-columns: var(--side) minmax(0, var(--wide)); gap: 0 var(--gap);
+      max-width: calc(var(--side) + var(--gap) + var(--wide) + 64px); margin: 0 auto; padding: 0 32px;
+    }
+    /* It scrolls on its own when the page list and the contents are taller than the window. */
+    #side {
+      position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 24px; padding: 20px 4px 24px 0;
+      scrollbar-width: thin; scrollbar-color: var(--dim) transparent;
+    }
+    .side-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 4px; }
     .brand {
-      display: flex; align-items: center; gap: 10px; margin-right: 20px;
+      display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0;
       font-family: var(--mono); font-size: 17px; font-weight: 600; letter-spacing: -0.03em;
       text-decoration: none; white-space: nowrap;
     }
     .mark { display: block; flex-shrink: 0; }
-    .stepper { display: flex; align-items: center; gap: 2px; }
     .step, .act, #dayBtn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       height: 34px; min-width: 34px; border-radius: 6px; cursor: pointer;
       background: none; border: 1px solid transparent; color: var(--muted);
       text-decoration: none; white-space: nowrap;
-      transition: color 0.12s, border-color 0.12s, background 0.12s;
     }
     .step:hover, .act:hover, #dayBtn:hover { color: var(--text); background: var(--raised); }
     .step[aria-disabled="true"] { opacity: 0.35; pointer-events: none; }
     .step svg, .act svg, #dayBtn svg { display: block; flex-shrink: 0; }
+    #themeBtn { order: 1; }
+    /* The day: the day before, the day shown (it opens the archive), the day after. */
+    .stepper { order: 2; flex-basis: 100%; display: flex; align-items: center; gap: 2px; }
     #dayBtn {
-      padding: 0 10px; color: var(--text);
+      flex: 1; justify-content: space-between; padding: 0 8px; border-color: var(--rule); color: var(--text);
       font-family: var(--mono); font-size: 14px; font-weight: 500;
     }
     #dayBtn svg { color: var(--muted); }
-    /* The newest run's tag. Not green: green means added. */
-    .run-tag {
-      padding: 0 6px; border: 1px solid var(--link); border-radius: 4px;
-      font-family: var(--sans); font-size: 12px; font-weight: 500; line-height: 18px; color: var(--link);
-    }
-    .actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
-    .act-search { padding: 0 10px; border-color: var(--rule); font-size: 14px; }
+    #latestLink { order: 3; flex-basis: 100%; font-size: 14px; }
+    #latestLink .ll-short { display: none; }
+    .act-search { order: 4; flex-basis: 100%; justify-content: flex-start; padding: 0 10px; border-color: var(--rule); font-size: 14px; }
     .act-search kbd {
-      font-family: var(--mono); font-size: 12px; line-height: 18px; padding: 0 5px;
+      margin-left: auto; font-family: var(--mono); font-size: 12px; line-height: 18px; padding: 0 5px;
       border: 1px solid var(--rule); border-radius: 4px;
     }
     /* The theme button shows the theme it switches to. */
     [data-theme="dark"] #themeBtn .icon-moon, [data-theme="light"] #themeBtn .icon-sun { display: none; }
 
-    #tabs { border-bottom: 1px solid var(--rule); }
-    .tabs-in {
-      display: flex; align-items: stretch; gap: 0 24px; height: var(--tabs-h);
-      overflow-x: auto; scrollbar-width: none; font-size: 14px;
-    }
-    .tabs-in::-webkit-scrollbar { display: none; }
-    /* More tabs than fit (a phone, an archive day of eight reports): the edge with more fades. */
-    .tabs-in { --fade-l: 0px; --fade-r: 0px; mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); }
-    .tabs-in.more-left { --fade-l: 48px; }
-    .tabs-in.more-right { --fade-r: 48px; }
+    /* ── The page list: the day's pages in one fixed order, then the week's ── */
+    .grp { display: flex; flex-direction: column; }
+    .grp + .grp { margin-top: 20px; }
+    .grp-name { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
     .tab {
-      display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
-      padding-top: 2px; border-bottom: 2px solid transparent;
-      color: var(--muted); text-decoration: none; white-space: nowrap;
-      transition: color 0.12s;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      padding: 5px 10px; margin-left: -10px; border-radius: 6px;
+      font-size: 15px; text-decoration: none; white-space: nowrap;
     }
-    .tab:hover { color: var(--text); }
-    .tab[aria-current] { color: var(--text); font-weight: 600; border-bottom-color: var(--tile, var(--text)); }
-    .tab time { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); }
-    /* The latest weekly pages, pinned at the end of the tabs while they are of another day. */
-    .tabs-pin {
-      display: flex; align-items: stretch; gap: 0 24px; flex-shrink: 0;
-      margin-left: auto; padding-left: 24px; border-left: 1px solid var(--rule);
-    }
-    .tabs-pin > span { align-self: center; font-size: 13px; color: var(--muted); white-space: nowrap; }
+    a.tab:hover { background: var(--raised); }
+    .tab[aria-current] { background: var(--raised); font-weight: 600; box-shadow: inset 2px 0 0 var(--text); }
+    /* A live page this day has not got: in its place, not a link. */
+    .tab.off { color: var(--muted); }
+    .tab .short { display: none; }
+    .tab .gone { font-family: var(--mono); font-weight: 600; color: var(--removed); }
 
-    /* ── Page: the text column and the rail beside it ── */
-    #page {
-      display: grid; grid-template-columns: minmax(0, 44rem) minmax(0, 17.5rem);
-      justify-content: space-between; gap: 0 48px;
-      padding-top: 40px; padding-bottom: 72px;
-    }
-    #rail { align-self: start; position: sticky; top: calc(var(--top-h) + 40px); max-height: calc(100vh - var(--top-h) - 64px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--dim) transparent; }
-    #rail h2 { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+    /* ── The contents of a long report, under the page list ── */
+    #rail:empty { display: none; }
+    #rail h2 { font-size: 13px; font-weight: 400; color: var(--muted); margin-bottom: 4px; }
+    .toc-rail ol { list-style: none; font-size: 14px; border-left: 1px solid var(--rule); }
+    .toc-rail a { display: block; padding: 3px 0 3px 12px; margin-left: -1px; border-left: 1px solid transparent; color: var(--muted); text-decoration: none; }
+    .toc-rail a:hover { color: var(--text); }
+    .toc-rail a.here { color: var(--text); border-left-color: var(--text); }
+    .toc-rail li.sub a { padding-left: 24px; font-size: 13px; }
+
+    #page { min-width: 0; padding: 40px 0 40px; }
     .note { color: var(--muted); font-size: 15px; padding: 48px 0; }
     .note p + p { margin-top: 12px; }
-    .note button {
+    .note button, .pager button {
       height: 34px; padding: 0 12px; border-radius: 6px; cursor: pointer;
       background: none; border: 1px solid var(--rule); color: var(--text);
     }
-    .note button:hover { background: var(--raised); }
+    .note button:hover, .pager button:hover { background: var(--raised); }
     @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
     .fade { animation: fadein 0.18s ease; }
-
     #foot {
-      display: flex; flex-wrap: wrap; gap: 6px 24px; padding-top: 20px; padding-bottom: 40px;
-      font-size: 13px; color: var(--muted);
+      display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 56px; padding-top: 16px;
+      border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted);
     }
-    #foot::before { content: ''; flex-basis: 100%; border-top: 1px solid var(--rule); margin-bottom: 14px; }
     #foot a:hover { color: var(--text); }
     #foot .keys { margin-left: auto; }
     #foot kbd { font-family: var(--mono); font-size: 12px; padding: 0 4px; border: 1px solid var(--rule); border-radius: 4px; }
 
-    /* ── The on-this-page list (rail) ── */
-    .toc-rail ol { list-style: none; font-size: 14px; border-left: 1px solid var(--rule); }
-    .toc-rail a {
-      display: block; padding: 3px 0 3px 14px; margin-left: -1px; border-left: 1px solid transparent;
-      color: var(--muted); text-decoration: none;
+    /* ── One way to show an item: a meta line, the title, a summary ── */
+    .items { list-style: none; max-width: var(--measure); }
+    .items > li { padding: 10px 0; border-top: 1px solid var(--rule); }
+    .items > li:last-child { border-bottom: 1px solid var(--rule); }
+    .meta { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 13px; color: var(--muted); }
+    .meta time { font-family: var(--mono); }
+    .meta .tag { color: var(--text); font-weight: 500; }
+    .item-title { display: block; font-size: 15px; }
+    .hint { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+
+    /* ── Highlights: a diff hunk, + for what arrived, − for what is going away. Each row has a
+       faint fill in its sign's color; the sign stands in a stronger gutter cell. ── */
+    ul.hl { list-style: none; max-width: var(--measure); }
+    ul.hl > li { position: relative; padding: 5px 10px 5px var(--gutter); border-radius: 4px; }
+    ul.hl > li + li { margin-top: 2px; }
+    ul.hl.gutter > li { padding-left: calc(var(--gutter) + 10px); background: var(--added-bg); }
+    ul.hl.gutter > li::before {
+      content: '+'; position: absolute; left: 0; top: 0; bottom: 0; width: var(--gutter); padding-top: 5px; text-align: center;
+      font-family: var(--mono); font-weight: 600; color: var(--added); background: var(--added-gutter); border-radius: 4px 0 0 4px;
     }
-    .toc-rail a:hover { color: var(--text); }
-    .toc-rail a.here { color: var(--text); border-left-color: var(--text); }
-    .toc-rail li.sub a { padding-left: 28px; font-size: 13px; }
+    ul.hl.gutter > li.gone { background: var(--removed-bg); }
+    ul.hl.gutter > li.gone::before { content: '−'; color: var(--removed); background: var(--removed-gutter); }
+    /* On the overview a highlight is a link to its report as a whole row: underlined only on
+       hover or focus, so a column of highlights does not read as a wall of underlines. */
+    ul.hl > li > a[data-jump] { text-decoration: none; }
+    ul.hl > li > a[data-jump]:hover, ul.hl > li > a[data-jump]:focus-visible { text-decoration: underline; text-decoration-color: var(--link); }
+    /* Days before the signs: a plain list, no gutter. */
+    ul.hl:not(.gutter) > li { padding-left: 0; }
 
     /* ── Overview ── */
-    /* The day as a diff header: the day before (a link back) and the day shown. Its signs are
-       ink, not green and red: those are the Highlights' own. */
-    .hero { margin-bottom: 28px; font-family: var(--mono); letter-spacing: -0.03em; }
-    .hero .sign { color: var(--muted); font-weight: 400; margin-right: 0.5ch; }
-    .hero-old { display: inline-block; font-size: 16px; color: var(--muted); text-decoration: none; }
-    .hero-old:hover { color: var(--text); }
-    .hero h1 { font-size: 40px; font-weight: 600; line-height: 1.15; white-space: nowrap; }
+    .ov-head h1 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+    /* The nearest dated item, for the widths without Coming up beside the highlights. */
+    .next-date { margin-top: 12px; max-width: var(--measure); font-size: 14px; color: var(--muted); }
+    .next-date time { font-family: var(--mono); color: var(--text); margin-right: 6px; }
+    .next-date a { color: var(--text); }
+    .next-date button { margin-left: 6px; min-height: 24px; border: 0; background: none; color: var(--muted); cursor: pointer; text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
+    .next-date button:hover { color: var(--text); }
+    .ov { margin-top: 24px; }
+    .group + .group { margin-top: 20px; }
+    .group h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .group .none { font-size: 14px; color: var(--muted); }
+    .ov-aside h2, .talk h2 { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+    .ov-aside, .talk { margin-top: 40px; }
+    @media (min-width: 1240px) {
+      .ov { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 32px; }
+      .ov-main, .talk { grid-column: 1; }
+      .ov-aside { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+      .ov-aside .items > li { padding: 8px 0; }
+      .ov-aside .item-title { font-size: 14px; }
+      .next-date { display: none; }
+    }
 
-    /* One pane for the day's highlights: a header per report (a diff's file header, a link to
-       the report), its highlights as that file's lines. */
-    .diff { border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); overflow: hidden; }
-    .file + .file { border-top: 1px solid var(--rule); }
-    .file-hdr { font-size: 15px; font-weight: 600; background: var(--raised); }
-    .file-hdr a { display: flex; align-items: center; padding: 9px 16px 9px 0; text-decoration: none; }
-    .file-hdr a:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
-    .file-hdr .tile { margin: 0 calc((var(--gutter) - 10px) / 2); }
-    .file .none { padding: 9px 16px 9px var(--gutter); font-size: 14px; color: var(--muted); }
-
-    .overview h2.sec { font-size: 18px; font-weight: 600; margin: 40px 0 10px; }
-    .stories { list-style: none; }
-    .stories li { padding: 9px 0; border-top: 1px solid var(--rule); }
-    .stories li:last-child { border-bottom: 1px solid var(--rule); }
-    .stories a, .upcoming a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--dim); }
-    .stories a:hover, .upcoming a:hover { text-decoration-color: currentColor; }
-    .stories .counts { display: block; font-size: 13px; color: var(--muted); }
-    .upcoming { list-style: none; font-size: 14px; line-height: 1.45; }
-    .upcoming li { display: grid; grid-template-columns: 3.75rem 1fr; gap: 0 10px; padding: 8px 0; border-top: 1px solid var(--rule); }
-    .upcoming time, .upcoming .when { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
-    .upcoming .src { display: block; font-size: 13px; color: var(--muted); }
-
-    /* ── Markdown (a report) ── */
+    /* ── A report ── */
     /* A long identifier or URL breaks inside the column rather than widening the page. */
     .md { font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
     .md h1 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
-    /* A report's H1 carries its square (--tile on .md, set by decorateReport). */
-    .md.report > h1:first-child { display: flex; align-items: center; gap: 12px; }
-    .md.report > h1:first-child::before {
-      content: ''; flex-shrink: 0; width: 14px; height: 14px; border-radius: 3px;
-      background: var(--tile, var(--muted));
-    }
-    .md h2 { font-size: 21px; font-weight: 600; line-height: 1.3; margin: 44px 0 12px; letter-spacing: -0.01em; }
-    .md h3 { font-size: 17px; font-weight: 600; margin: 28px 0 8px; }
-    .md h4 { font-size: 14px; font-weight: 600; margin: 18px 0 6px; color: var(--muted); }
-    /* Text keeps a readable measure; tables and the Highlights take the column's full width. */
-    .md > p, .md > ul:not(.gutter), .md > ol, .md > blockquote { max-width: 41rem; }
+    .md h2 { font-size: 22px; font-weight: 600; line-height: 1.3; margin: 44px 0 12px; letter-spacing: -0.01em; }
+    .md h3 { font-size: 18px; font-weight: 600; margin: 28px 0 8px; }
+    .md h4 { font-size: 15px; font-weight: 600; margin: 18px 0 6px; color: var(--muted); }
+    .md > * { max-width: var(--measure); }
+    .md > .table-wrap.wide { max-width: var(--wide); }
     .md p { margin-bottom: 12px; }
-    /* Underlined, faintly: a link in a sentence must not depend on its color alone. */
-    .md a {
-      color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
-      text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
-    }
-    .md a:hover { text-decoration-color: currentColor; }
     .md strong { font-weight: 600; }
     /* The Markdown's rules sit before headings, whose spacing already separates the sections. */
     .md hr { display: none; }
-    .md ul, .md ol { padding-left: 22px; margin-bottom: 12px; }
+    .md ul:not(.hl), .md ol { padding-left: 22px; margin-bottom: 12px; }
     .md li { margin-bottom: 6px; }
     .md li > ul, .md li > ol { margin-top: 6px; margin-bottom: 0; }
+    .md ul.hl { margin-bottom: 12px; }
+    .md ul.hl > li { margin-bottom: 0; }
     .md blockquote { border-left: 2px solid var(--rule); padding: 4px 16px; margin: 12px 0; color: var(--muted); }
-    /* A report's meta line, under its H1 (the report bar between them is removed here: the tabs
-       are the web UI's bar). decorateReport splits it at its " | " into items. */
-    .md blockquote.report-meta {
-      max-width: none; border: none; padding: 0 0 20px; margin: 10px 0 0;
-      border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
+    /* The meta line under the H1 (the report bar between them is removed: the page list is the
+       web UI's bar), split at its " | " into items; its counts are moved to the report's end. */
+    .md blockquote.report-meta { border: none; padding: 0; margin: 8px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; }
     .md blockquote.report-meta p { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; }
-    .md blockquote.report-meta a { color: inherit; text-decoration-color: currentColor; }
-    .md blockquote.report-meta a:hover { color: var(--text); }
+    .md blockquote.report-meta a { color: inherit; }
+    .md blockquote.report-end { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
     .md code {
       font-family: var(--mono); font-size: 0.875em;
       background: var(--code-bg); padding: 1px 4px; border-radius: 4px;
@@ -310,83 +305,72 @@
     .md pre { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; overflow-x: auto; margin: 14px 0; }
     .md pre code { background: none; padding: 0; font-size: 13px; }
     .md .table-wrap { overflow-x: auto; margin: 14px 0; }
-    .md table {
-      width: 100%; border-collapse: collapse;
-      font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums;
-      border-top: 1px solid var(--text);
-    }
-    .md th {
-      padding: 8px 14px 8px 0; border-bottom: 1px solid var(--rule);
-      font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap;
-    }
+    .md table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    .md th { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--rule); font-size: 13px; font-weight: 600; color: var(--muted); }
     /* A number column's header keeps the alignment its Markdown gives it (`---:`). */
     .md th:not([align]) { text-align: left; }
     .md td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
     .md th:last-child, .md td:last-child { padding-right: 0; }
     .md td.date { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+    /* A table that compares numbers keeps its columns; its name column does not wrap narrow. */
+    .md table.cmp td.title { min-width: 12rem; }
+    .md table.cmp td[align="right"] { white-space: nowrap; }
+    /* A list of dated or sourced items is shown as items: the short cells as a meta line, the
+       title, then the prose cell. The header row is hidden; a cell whose column is not obvious
+       from its value carries its column's name (data-label). */
+    .md table.stack, .md table.stack tbody { display: block; }
+    .md table.stack { border-top: 1px solid var(--rule); }
+    /* Hidden from sight, not from a screen reader: the header row still names the columns. */
+    .md table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .md table.stack tr { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+    .md table.stack td { display: block; padding: 0; border: 0; font-size: 13px; color: var(--muted); }
+    .md table.stack td[data-label]::before { content: attr(data-label) ': '; }
+    .md table.stack td.title { order: 1; flex-basis: 100%; font-size: 15px; color: var(--text); }
+    .md table.stack td.prose { order: 2; flex-basis: 100%; margin-top: 2px; font-size: 15px; color: var(--text); }
+    .md table.stack td:empty, .md table.stack td.blank { display: none; }
     .md details { border: 1px solid var(--rule); border-radius: 6px; margin: 10px 0; overflow: hidden; }
     .md summary {
-      cursor: pointer; padding: 8px 14px;
-      font-size: 14px; color: var(--muted);
+      cursor: pointer; padding: 8px 14px; font-size: 14px; color: var(--muted);
       background: var(--surface); user-select: none; list-style: none;
-      display: flex; align-items: center; gap: 8px; transition: color 0.12s;
+      display: flex; align-items: center; gap: 8px;
     }
     .md summary::-webkit-details-marker { display: none; }
     .md summary::before { content: '▶'; font-size: 8px; flex-shrink: 0; }
     .md details[open] summary::before { content: '▼'; }
     .md summary:hover { color: var(--text); }
     .md details > *:not(summary) { padding: 12px 14px; }
-    /* The contents list inside the page: for the widths without the rail. */
+    /* The contents list inside the page: for the widths without the page column. */
     .md details.toc { display: none; margin: 20px 0 0; }
     .md details.toc > *:not(summary) { padding: 8px 14px 8px 34px; margin: 0; }
     .md details.toc li { margin-bottom: 2px; }
     .md details.toc li.sub { margin-left: 16px; list-style: circle; }
+    .md details.toc a { text-decoration: none; }
     .md mark, .hit mark { background: var(--found); color: inherit; border-radius: 2px; }
 
-    /* Weekly Diff is an article, not a report of tables: a serif at a narrower measure. Its
-       italics are the writer's interpretation (the meta line says so). */
+    /* Weekly Diff is an article: the serif, at the same measure. Its italics are the writer's
+       interpretation (the meta line says so). */
     .md.article { font-family: var(--serif); font-size: 18px; line-height: 1.7; }
-    .md.article > p, .md.article > ul, .md.article > ol { max-width: 36rem; }
     .md.article p { margin-bottom: 18px; }
     .md.article h1, .md.article h2, .md.article h3, .md.article blockquote.report-meta { font-family: var(--sans); }
     .md.article h2 { margin-top: 40px; }
     .md.article blockquote.report-meta { margin-bottom: 28px; }
 
-    /* Highlights as a diff hunk: + for what arrived, − for what is going away (gutterList).
-       After the .md rules, so these win over its list defaults. A list without signs (a day
-       before SIGNED_SINCE) keeps a plain gutter on the overview and its bullets in a report. */
-    ul.highlights, ul.gutter { list-style: none; padding: 0; margin: 0; }
-    .md ul.gutter { border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); overflow: hidden; margin: 0 0 12px; }
-    ul.highlights > li, ul.gutter > li {
-      position: relative; margin: 0; padding: 9px 16px 9px calc(var(--gutter) + 14px);
-    }
-    ul.highlights > li + li, ul.gutter > li + li { border-top: 1px solid var(--surface); }
-    ul.highlights > li::before, ul.gutter > li::before {
-      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--gutter);
-      padding-top: 9px; text-align: center;
-      font-family: var(--mono); font-weight: 600; background: var(--raised);
-    }
-    /* No signs, so no gutter: plain lines with a rule between them. */
-    ul.highlights:not(.gutter) > li { padding-left: 16px; }
-    ul.highlights:not(.gutter) > li + li { border-top-color: var(--rule); }
-    ul.highlights:not(.gutter) > li::before { content: none; }
-    ul.gutter > li { background: var(--added-bg); }
-    ul.gutter > li::before { content: '+'; color: var(--added); background: var(--added-gutter); }
-    ul.gutter > li.gone { background: var(--removed-bg); }
-    ul.gutter > li.gone::before { content: '−'; color: var(--removed); background: var(--removed-gutter); }
+    /* The end of a report: the way on, for a reader whose page list has scrolled away. */
+    .pager { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 32px; font-size: 15px; }
 
     /* ── Dialogs: the archive calendar and search ── */
     dialog {
-      margin: calc(var(--bar-h) + 8px) auto 0; padding: 0; border: 1px solid var(--rule); border-radius: 10px;
+      margin: 10vh auto 0; padding: 0; border: 1px solid var(--rule); border-radius: 10px;
       background: var(--surface); color: var(--text);
-      width: min(calc(100vw - 24px), 640px); max-height: calc(100vh - var(--bar-h) - 32px);
+      width: min(calc(100vw - 24px), 640px); max-height: 80vh;
     }
     dialog[open] { display: flex; flex-direction: column; }
     dialog::backdrop { background: var(--backdrop); }
-    .dlg-head { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--rule); }
+    .dlg-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--rule); }
     .dlg-head h2 { font-size: 16px; font-weight: 600; margin-right: auto; }
     .dlg-body { overflow-y: auto; padding: 16px 20px 20px; }
     #calDlg { width: min(calc(100vw - 24px), 360px); }
+    #calNote { flex-basis: 100%; font-size: 13px; color: var(--muted); }
     .cal-month + .cal-month { margin-top: 20px; }
     .cal-month h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; font-family: var(--mono); font-size: 13px; text-align: center; }
@@ -402,9 +386,6 @@
       content: ''; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; margin-left: -2px;
       border-radius: 50%; background: currentColor; opacity: 0.6;
     }
-    .cal-foot { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
-    .cal-foot a { color: var(--link); text-decoration: none; }
-    .cal-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     #searchDlg .dlg-head { padding: 10px 12px; }
     #searchInput {
@@ -418,63 +399,79 @@
     #searchStatus:not(:empty), #searchProgress:not(:empty) { margin-bottom: 8px; }
     #searchResults { list-style: none; }
     .hit a { display: block; padding: 10px 0; border-top: 1px solid var(--rule); text-decoration: none; }
-    .hit a:hover .hit-name { text-decoration: underline; text-underline-offset: 3px; }
-    .hit-head { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-    .hit-name { font-weight: 600; }
-    .hit-head time, .hit-n { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .hit-n { margin-left: auto; white-space: nowrap; }
-    .hit-line { display: block; margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+    .hit a:hover .hit-name { text-decoration: underline; text-decoration-color: var(--link); text-underline-offset: 3px; }
+    .hit .hit-name { color: var(--text); font-weight: 600; font-size: 14px; }
+    .hit-line { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
     .hit-line mark { color: var(--text); }
 
-    /* ── Without the rail: one column, the contents list inside the page ── */
+    /* ── Below 1100 px: one column; a sticky bar for the day, the page list under it ── */
     @media (max-width: 1099px) {
-      .wrap { max-width: calc(44rem + 64px); }
-      #page { grid-template-columns: minmax(0, 1fr); }
-      #rail { position: static; max-height: none; overflow: visible; margin-top: 40px; }
-      #rail h2 { font-size: 18px; }
-      #rail:empty, .toc-rail { display: none; }
+      html { scroll-padding-top: calc(var(--bar-h) + 16px); }
+      #shell { display: block; max-width: none; padding: 0; }
+      #side { display: contents; }
+      /* The bar, the page list and the page share one edge, centred on the wide width. */
+      .side-top, #tabs, #page { padding-left: max(16px, calc((100% - var(--wide)) / 2)); padding-right: max(16px, calc((100% - var(--wide)) / 2)); }
+      .side-top {
+        position: sticky; top: 0; z-index: 10; height: var(--bar-h); flex-wrap: nowrap; gap: 4px;
+        background: var(--bg); border-bottom: 1px solid var(--rule);
+      }
+      .brand { flex: 0 0 auto; margin-right: 12px; }
+      .stepper { order: 1; flex-basis: auto; }
+      #dayBtn { flex: 0 0 auto; gap: 6px; }
+      #latestLink { order: 2; flex-basis: auto; margin-left: 8px; white-space: nowrap; }
+      .act-search { order: 3; flex-basis: auto; margin-left: auto; }
+      #themeBtn { order: 4; }
+      /* The page list as rows of tabs, which wrap rather than hide a page. */
+      #tabs { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+      .grp { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
+      .grp + .grp { margin-top: 0; }
+      .grp-name { margin: 0; }
+      .tab { padding: 4px 0; margin: 0; border-radius: 0; font-size: 15px; }
+      a.tab:hover { background: none; text-decoration: underline; text-decoration-color: var(--link); }
+      .tab[aria-current] { background: none; box-shadow: inset 0 -2px 0 var(--text); }
+      .tab .gone { margin-left: -4px; }
+      #rail { display: none; }
       .md details.toc { display: block; }
-      .upcoming { font-size: 15px; }
     }
     /* ── Phone ── */
     @media (max-width: 680px) {
-      :root { --gutter: 36px; }
-      .wrap { padding: 0 16px; }
+      :root { --gutter: 24px; }
+      .brand span, .act-search span, .act-search kbd, #foot .keys, #dayLabel .yr { display: none; }
       .brand { margin-right: 4px; }
-      .brand span, .wide-only, .act-search span, .act-search kbd, #foot .keys { display: none; }
-      .act-search { border-color: transparent; padding: 0; }
-      #page { padding-top: 24px; padding-bottom: 48px; }
-      .tabs-in { gap: 0 20px; }
-      .hero { margin-bottom: 20px; }
-      .hero-old { font-size: 14px; }
-      .hero h1 { font-size: 26px; }
-      ul.highlights > li, ul.gutter > li { padding-left: calc(var(--gutter) + 12px); padding-right: 12px; }
+      .act-search { border-color: transparent; padding: 0; justify-content: center; }
+      #page { padding-top: 20px; padding-bottom: 32px; }
+      #tabs { column-gap: 20px; }
+      .grp { column-gap: 16px; }
+      .tab .long.has-short { display: none; }
+      .tab .short { display: inline; }
+      .ov-head h1, .md h1 { font-size: 24px; }
       .md { font-size: 15px; }
-      .md h1 { font-size: 24px; }
       .md h2 { font-size: 20px; margin-top: 36px; }
       .md.article { font-size: 17px; }
-      .md table.stack, .md table.stack tbody { display: block; }
-      .md table.stack thead { display: none; }
-      .md table.stack tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); }
-      /* Inline, so a long title wraps as text. The separator opens with a no-break space and
-         decorateReport removes the white space between the cells, so a line can break only
-         after the separator: it stays on the line of the cell before it. */
-      .md table.stack td { display: inline; padding: 0; border: 0; font-size: 13px; color: var(--muted); }
-      .md table.stack td:not(:empty):not(.prose):not(.blank) ~ td:not(:empty):not(.prose):not(.blank)::before { content: '\00a0\00a0·  '; white-space: pre-wrap; }
-      .md table.stack td.prose { display: block; margin-top: 4px; font-size: 14px; color: var(--text); }
-      .md table.stack td:empty, .md table.stack td.blank { display: none; }
+      /* A table that compares numbers stacks too on a phone, every short cell with its column's name. */
+      .md table.cmp, .md table.cmp tbody { display: block; }
+      .md table.cmp { border-top: 1px solid var(--rule); }
+      .md table.cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .md table.cmp tr { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+      .md table.cmp td { display: block; padding: 0; border: 0; font-size: 13px; color: var(--muted); min-width: 0; }
+      .md table.cmp td[data-label]::before { content: attr(data-label) ': '; }
+      .md table.cmp td.title { order: 1; flex-basis: 100%; font-size: 15px; color: var(--text); min-width: 0; }
+      .md table.cmp td.prose { order: 2; flex-basis: 100%; margin-top: 2px; font-size: 15px; color: var(--text); }
+      .md table.cmp td:empty, .md table.cmp td.blank { display: none; }
       dialog { margin-top: 8px; max-height: calc(100vh - 16px); }
     }
-    /* Most phones: the bar is tighter, and fits from 363 px. Narrower ones (to 320 px) drop the
-       newest day's tag. */
-    @media (max-width: 420px) {
-      .wrap { padding: 0 12px; }
-      .bar-in { gap: 4px; }
+    /* The narrowest phones (to 320 px): the bar's controls tighten. */
+    @media (max-width: 400px) {
+      .side-top { gap: 2px; }
       .step, .act { min-width: 30px; }
       #dayBtn { padding: 0 6px; }
+      #dayBtn svg { display: none; }
+      #latestLink { margin-left: 4px; }
     }
-    @media (max-width: 365px) {
-      .run-tag { display: none; }
+    /* "Back to latest" in full needs about 430 px of bar; below that, with a margin, "Latest". */
+    @media (max-width: 460px) {
+      #latestLink .ll-long { display: none; }
+      #latestLink .ll-short { display: inline; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -495,62 +492,53 @@
 
   <!-- A button, not a link to an anchor: the hash holds the route. -->
   <button id="skipBtn" type="button">Skip to the page</button>
-  <div id="top">
-    <header id="bar">
-      <div class="wrap bar-in">
+  <div id="shell">
+    <!-- On a desktop a column beside the page; below 1100 px its parts become the sticky bar and,
+         under it, the page list (display: contents). -->
+    <header id="side">
+      <div class="side-top">
         <a id="brand" class="brand" href="./" title="Go to the latest day">
           <svg class="mark" width="24" height="24" aria-hidden="true"><use href="#mark"/></svg>
           <span>daily diff</span>
         </a>
-        <!-- Icons on the 16 px grid they render at, 2 px round strokes like the mark; zero-length round-capped strokes (h0) are the dots. GitHub's is its own mark, unchanged. -->
+        <!-- Icons on the 16 px grid they render at, 2 px round strokes like the mark; zero-length round-capped strokes (h0) are the dots. -->
         <div class="stepper" role="group" aria-label="Day">
           <a id="prevDay" class="step" aria-disabled="true">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
           </a>
           <button id="dayBtn" type="button" aria-haspopup="dialog" title="Open the archive">
             <span id="dayLabel">…</span>
-            <span id="runTag" class="run-tag" hidden></span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 7h11M5.5 1.5v3M10.5 1.5v3"/></svg>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
           </button>
           <a id="nextDay" class="step" aria-disabled="true">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
           </a>
         </div>
-        <div class="actions">
-          <button id="searchBtn" class="act act-search" type="button" aria-label="Search all reports" aria-keyshortcuts="/">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
-            <span>Search</span><kbd>/</kbd>
-          </button>
-          <a class="act wide-only" href="./feed.xml" title="RSS feed" aria-label="RSS feed">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8a5 5 0 0 1 5 5M3 3a10 10 0 0 1 10 10M3 13h0"/></svg>
-          </a>
-          <a class="act wide-only" href="https://github.com/dboeter/daily-diff" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-            </svg>
-          </a>
-          <button id="themeBtn" class="act" type="button">
-            <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><path d="M8 1.5h0M8 14.5h0M1.5 8h0M14.5 8h0M3.4 3.4h0M12.6 3.4h0M3.4 12.6h0M12.6 12.6h0"/></svg>
-            <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.5 9.6A6.75 6.75 0 1 1 6.4 1.5a6 6 0 0 0 8.1 8.1z"/></svg>
-          </button>
-        </div>
+        <a id="latestLink" href="./" hidden><span class="ll-long">Back to latest</span><span class="ll-short">Latest</span></a>
+        <button id="searchBtn" class="act act-search" type="button" aria-label="Search all reports" aria-keyshortcuts="/">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+          <span>Search</span><kbd>/</kbd>
+        </button>
+        <button id="themeBtn" class="act" type="button">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><path d="M8 1.5h0M8 14.5h0M1.5 8h0M14.5 8h0M3.4 3.4h0M12.6 3.4h0M3.4 12.6h0M12.6 12.6h0"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.5 9.6A6.75 6.75 0 1 1 6.4 1.5a6 6 0 0 0 8.1 8.1z"/></svg>
+        </button>
       </div>
+      <nav id="tabs" aria-label="Pages">
+        <div id="tabList" style="display: contents"></div>
+      </nav>
+      <div id="rail"></div>
     </header>
-    <nav id="tabs" aria-label="Reports of this day">
-      <div id="tabList" class="wrap tabs-in"></div>
-    </nav>
+
+    <div id="page">
+      <main id="content"><p class="note">Loading…</p></main>
+      <footer id="foot">
+        <a href="./feed.xml">RSS feed</a>
+        <a href="https://github.com/dboeter/daily-diff" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+        <span class="keys"><kbd>←</kbd> <kbd>→</kbd> change the day, <kbd>/</kbd> search</span>
+      </footer>
+    </div>
   </div>
-
-  <main id="page" class="wrap">
-    <div id="content"><p class="note">Loading…</p></div>
-    <aside id="rail"></aside>
-  </main>
-
-  <footer id="foot" class="wrap">
-    <a href="./feed.xml">RSS feed</a>
-    <a href="https://github.com/dboeter/daily-diff" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
-    <span class="keys"><kbd>←</kbd> <kbd>→</kbd> change the day, <kbd>/</kbd> search</span>
-  </footer>
 
   <dialog id="calDlg" aria-labelledby="calTitle">
     <div class="dlg-head">
@@ -558,6 +546,7 @@
       <button class="act" type="button" data-close aria-label="Close the archive">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
       </button>
+      <p id="calNote"></p>
     </div>
     <div id="calBody" class="dlg-body"></div>
   </dialog>
@@ -651,12 +640,10 @@ function escapeHtml(s) {
 // Highlights heading (SECTIONS).
 let DATES = [];
 let WEEKLY = [];
-let COLORS = {};
 let FEEDS = {};
 let OVERVIEW_LABEL = 'Overview';
 let COMING_UP_HEADING = 'Coming up';
 let TALKED_ABOUT_HEADING = 'Also talked about';
-let POLICY_TALK_HEADING = 'Policy talk';
 let HIGHLIGHTS_HEADING = 'Highlights';
 let PROSE_COLUMNS = ['Summary', 'What to do'];
 
@@ -818,9 +805,9 @@ function applySearch(query) {
   setSearchStatus(`${reportsText}${hits.length > MAX_HITS ? `; the newest ${MAX_HITS} are listed` : ''}${missing}`);
   searchResults.innerHTML = hits.slice(0, MAX_HITS).map(({ date, report, count, line }) =>
     `<li class="hit"><a href="#${pageKey(date, report)}">` +
-      `<span class="hit-head">${tileHtml(report)}<span class="hit-name">${escapeHtml(LABELS[report] || report)}</span>` +
+      `<span class="meta"><span class="hit-name">${escapeHtml(LABELS[report] || report)}</span>` +
       `<time datetime="${date}">${dayLabel(date, true)}</time>` +
-      `<span class="hit-n">${count} match${count === 1 ? '' : 'es'}</span></span>` +
+      `<span>${count} match${count === 1 ? '' : 'es'}</span></span>` +
       `<span class="hit-line">${snippetHtml(line.text, line.lower.indexOf(needle), needle.length)}</span>` +
     '</a></li>',
   ).join('');
@@ -1010,18 +997,36 @@ async function fetchReport(date, report) {
   return res.text();
 }
 
-/** A report's square; a retired report has no color in the manifest and gets the neutral one. */
-function tileHtml(id) {
-  const color = COLORS[id];
-  return color ? `<span class="tile" style="--tile:${escapeHtml(color)}"></span>` : '<span class="tile"></span>';
+// The phone's page list uses short names; any other report keeps its label without a leading "AI ".
+const SHORT_LABELS = { 'ai-agents': 'Agents', 'ai-models': 'Models', 'ai-policy': 'Policy', 'ai-data': 'Data' };
+const shortLabel = (id) => SHORT_LABELS[id] ?? (LABELS[id] || id).replace(/^AI /, '');
+
+// A day's JSON file (highlights.json, talked-about.json, coming-up.json), fetched once. A missing
+// one (404) is null for good: older days have none of them. A failed fetch is null for this
+// render only, so the next visit to the day asks again.
+const dayFiles = new Map();
+function dayFile(date, name) {
+  const key = `${date}/${name}`;
+  if (!dayFiles.has(key)) {
+    dayFiles.set(key, fetch(`./digests/${key}`)
+      .then((res) => {
+        if (res.ok) return res.json();
+        if (res.status !== 404) throw new Error(`HTTP ${res.status}`);
+        return null;
+      })
+      .catch(() => {
+        dayFiles.delete(key);
+        return null;
+      }));
+  }
+  return dayFiles.get(key);
 }
 
 /**
- * The latest report of each weekly kind, pinned at the end of the tabs until the
- * next weekly run replaces it. Counted from today, not from the newest day in
- * the manifest, so a report stops passing for this week's when runs stop too.
- * 8 days, not 7: a date parses as 00:00 UTC, and the next Monday's run (01:07
- * Amsterdam, started hours late) lands a few hours into the 8th day.
+ * The latest report of each weekly kind, offered in the page list until the next weekly run
+ * replaces it. Counted from today, not from the newest day in the manifest, so a report stops
+ * passing for this week's when runs stop too. 8 days, not 7: a date parses as 00:00 UTC, and the
+ * next Monday's run (01:07 Amsterdam, started hours late) lands a few hours into the 8th day.
  */
 function latestWeekly() {
   const now = Date.now();
@@ -1047,43 +1052,23 @@ function neighbours(date, report) {
   };
 }
 
-/** Marks the tab row's edges that have more tabs beyond them, for the fade there. */
-function fadeTabs() {
-  const tabList = document.getElementById('tabList');
-  tabList.classList.toggle('more-left', tabList.scrollLeft > 4);
-  tabList.classList.toggle('more-right', tabList.scrollWidth - tabList.clientWidth - tabList.scrollLeft > 4);
+/**
+ * The live daily reports in one fixed order, so a page keeps its place from day to day: those
+ * with a feed (manifest `feeds` lists the live reports only) that are not weekly, in `labels` order.
+ */
+function livePages() {
+  return Object.keys(LABELS).filter((id) => FEEDS[id] && !WEEKLY.includes(id));
 }
-/** Brings the current tab into the row. Only the row scrolls, sideways: scrollIntoView would move the page too. */
-function showCurrentTab() {
-  const tabList = document.getElementById('tabList');
-  const current = tabList.querySelector('[aria-current]');
-  if (current) tabList.scrollLeft += current.getBoundingClientRect().left - tabList.getBoundingClientRect().left - 32;
-  fadeTabs();
-}
-document.getElementById('tabList').addEventListener('scroll', fadeTabs, { passive: true });
-// The row has no scrollbar, and a mouse wheel scrolls only up and down: over the row it moves
-// the tabs sideways while there are more that way, then the page again.
-document.getElementById('tabList').addEventListener('wheel', (e) => {
-  const row = e.currentTarget;
-  if (e.deltaX || !e.deltaY || e.ctrlKey || e.shiftKey) return;
-  const room = e.deltaY > 0 ? row.scrollWidth - row.clientWidth - row.scrollLeft : row.scrollLeft;
-  // Under 2 px is the end: scrollLeft is fractional, the two widths are whole numbers.
-  if (room < 2) return;
-  e.preventDefault();
-  row.scrollLeft += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
-});
-// A new width can leave the current tab outside the row. A new height alone (a phone's address
-// bar) must not move a row the reader scrolled.
-let tabsWidth = window.innerWidth;
-window.addEventListener('resize', () => {
-  if (window.innerWidth === tabsWidth) return fadeTabs();
-  tabsWidth = window.innerWidth;
-  showCurrentTab();
-});
-// The tabs are narrower once IBM Plex replaces the fallback font, so the first position is off.
-document.fonts.ready.then(showCurrentTab);
 
-/** The bar's day, its arrows, the day's tabs and the calendar's selected day, for the page shown. */
+/** The week's pages: the day shown's own weekly pages, else the latest ones while they are this week's. */
+function weekPages(date) {
+  const entry = DATES.find((d) => d.date === date);
+  const own = entry ? WEEKLY.filter((id) => entry.reports.includes(id)) : [];
+  if (own.length) return own.map((id) => ({ id, date }));
+  return latestWeekly().map((x) => ({ id: x.id, date: x.entry.date }));
+}
+
+/** The bar's day, its arrows, the page list and the calendar's selected day, for the page shown. */
 function syncShell(date, report) {
   const { index, older, newer } = neighbours(date, report);
   const step = (id, to, name, key) => {
@@ -1096,33 +1081,66 @@ function syncShell(date, report) {
   };
   step('prevDay', older, 'Previous', '←');
   step('nextDay', newer, 'Next', '→');
-  document.getElementById('dayLabel').textContent = ISO_DATE.test(date) ? dayLabel(date, false) : date;
-  // The newest run is "today" on the viewer's own date ('sv' formats as YYYY-MM-DD), else "latest".
-  const tag = document.getElementById('runTag');
-  tag.hidden = index !== 0;
-  tag.textContent = date === new Date().toLocaleDateString('sv') ? 'today' : 'latest';
+  const isDay = ISO_DATE.test(date);
+  // The year is hidden on a phone; the archive and the page title carry it.
+  document.getElementById('dayLabel').innerHTML = isDay
+    ? `${escapeHtml(dayLabel(date, false))}<span class="yr"> ${escapeHtml(date.slice(0, 4))}</span>`
+    : escapeHtml(date);
+  document.getElementById('dayBtn').setAttribute('aria-label', `${isDay ? dayLabel(date, true) : date}: open the archive`);
+  const latest = document.getElementById('latestLink');
+  latest.hidden = index === 0 || !DATES.length;
+  if (DATES.length) {
+    latest.href = `#${DATES[0].date}`;
+    latest.title = `Go to the latest day, ${dayLabel(DATES[0].date, true)}`;
+  }
 
   const entry = DATES[index];
-  const tab = (d, id, when) =>
-    `<a class="tab" href="#${pageKey(d, id)}"${COLORS[id] ? ` style="--tile:${escapeHtml(COLORS[id])}"` : ''}` +
-    `${d === date && id === report ? ' aria-current="page"' : ''}>` +
-    `${id ? tileHtml(id) : ''}${escapeHtml(id ? LABELS[id] || id : OVERVIEW_LABEL)}${when ? timeHtml(d, date) : ''}</a>`;
-  const own = entry ? [tab(date, null), ...entry.reports.map((id) => tab(date, id))] : [];
-  const pinned = latestWeekly().filter((x) => x.entry.date !== date).map((x) => tab(x.entry.date, x.id, true));
-  const tabList = document.getElementById('tabList');
-  tabList.innerHTML = own.join('') + (pinned.length ? `<div class="tabs-pin"><span>This week</span>${pinned.join('')}</div>` : '');
-  showCurrentTab();
+  const tab = (d, id, has) => {
+    const name = id ? LABELS[id] || id : OVERVIEW_LABEL;
+    const short = id ? shortLabel(id) : name;
+    const labels = short === name
+      ? `<span class="long">${escapeHtml(name)}</span>`
+      : `<span class="long has-short">${escapeHtml(name)}</span><span class="short">${escapeHtml(short)}</span>`;
+    if (!has) return `<span class="tab off" title="No ${escapeHtml(name)} page on ${escapeHtml(dayLabel(d, true))}">${labels}<span class="sr">, no page this day</span></span>`;
+    // A weekly page of another day says which, off screen and on hover: its group's name has no date.
+    const from = d === date ? '' : escapeHtml(dayLabel(d, d.slice(0, 4) !== date.slice(0, 4)));
+    return `<a class="tab" href="#${pageKey(d, id)}" data-id="${escapeHtml(id ?? '')}"${d === date && id === report ? ' aria-current="page"' : ''}${from ? ` title="${escapeHtml(name)} of ${from}"` : ''}>` +
+      `${labels}${from ? `<span class="sr">, ${from}</span>` : ''}<span class="gone" title="A highlight of this page is going away" hidden><span aria-hidden="true">−</span><span class="sr">, something is going away</span></span></a>`;
+  };
+  const live = livePages();
+  const own = entry ? entry.reports.filter((id) => !WEEKLY.includes(id) && !live.includes(id)) : [];
+  const day = entry ? [tab(date, null, true), ...[...live, ...own].map((id) => tab(date, id, entry.reports.includes(id)))] : [];
+  const week = weekPages(date);
+  document.getElementById('tabList').innerHTML =
+    `<div class="grp">${day.join('')}</div>` +
+    // The group's name has no date, which read as stale by the end of the week: "Weekly" for
+    // the day's own pages, "Latest weekly" for another day's.
+    (week.length ? `<div class="grp"><p class="grp-name">${week.every((w) => w.date === date) ? 'Weekly' : 'Latest weekly'}</p>${week.map((w) => tab(w.date, w.id, true)).join('')}</div>` : '');
+  markGoing();
 
   calDlg.querySelectorAll('a.cal-day').forEach((a) => {
     if (a.dataset.date === date) a.setAttribute('aria-current', 'date'); else a.removeAttribute('aria-current');
   });
   const name = report ? LABELS[report] || report : OVERVIEW_LABEL;
-  document.title = ISO_DATE.test(date) ? `${name}, ${dayLabel(date, true)} | Daily Diff` : 'Daily Diff';
+  document.title = isDay ? `${name}, ${dayLabel(date, true)} | Daily Diff` : 'Daily Diff';
+}
+
+/**
+ * Marks each page in the list whose highlights hold one going away (− in the page list), from
+ * the highlights of the page's own day: the week group's pages are another day's.
+ */
+async function markGoing() {
+  for (const a of document.querySelectorAll('#tabList a.tab')) {
+    const [day, id] = a.getAttribute('href').slice(1).split('/');
+    if (!id || day < SIGNED_SINCE) continue;
+    const items = (await dayFile(day, 'highlights.json'))?.[id];
+    a.querySelector('.gone').hidden = !(Array.isArray(items) && items.some((h) => typeof h === 'string' && h.startsWith(`${GOING_AWAY} `)));
+  }
 }
 
 /**
  * The archive: a month grid per month from the reader's today back to the first digest, newest
- * first; a day with a digest links its overview.
+ * first; a day with a digest links its overview. The legend sits in the dialog's header.
  */
 function buildCalendar(dates) {
   const byDate = new Map(dates.map((d) => [d.date, d]));
@@ -1157,72 +1175,123 @@ function buildCalendar(dates) {
     }
     return `<section class="cal-month"><h3>${MONTH_NAMES[m - 1]} ${y}</h3><div class="cal-grid">${heads}${cells.join('')}</div></section>`;
   });
-  document.getElementById('calBody').innerHTML =
-    `${html.join('')}<p class="cal-foot">A dot marks a day with the weekly pages. <a href="#${dates[0].date}">Go to the latest day</a></p>`;
+  document.getElementById('calBody').innerHTML = html.join('');
+  document.getElementById('calNote').innerHTML = `A dot marks a day with the weekly pages. <a href="#${dates[0].date}">Go to the latest day</a>`;
 }
 
+// The page a highlight on the overview opens, with the highlight's text: the report opens at the
+// section it is about (jumpTarget). Kept in memory: the hash holds the route only.
+let pendingJump = null;
+const STORY_SOURCES = { hn: 'Hacker News', lobsters: 'Lobste.rs', devto: 'Dev.to' };
+
 /**
- * The day's page: its highlights (highlights.json, also sent to Telegram) in one diff pane, each
- * report's under a link to it, then Policy talk and Also talked about (talked-about.json, split
- * by `topic`). Coming up (coming-up.json) goes beside them, in the rail.
+ * The day's page: its highlights (highlights.json, also sent to Telegram) under a link to each
+ * report, then the stories talked about elsewhere (talked-about.json). Coming up (coming-up.json)
+ * goes beside the highlights on a wide screen, else after them, with its nearest date under the day.
  */
 async function renderOverview(date) {
   const entry = DATES.find((d) => d.date === date);
   if (!entry) throw new Error('unknown date');
-  // The day's three files at once. A missing or unreadable one is null: older days have no
-  // highlights.json (the overview is then a list of links), talked-about.json or coming-up.json.
-  const dayFile = async (name) => {
-    try {
-      const res = await fetch(`./digests/${date}/${name}`);
-      return res.ok ? await res.json() : null;
-    } catch {
-      return null;
-    }
-  };
   const [highlights, talkedFile, comingUp] = await Promise.all(
-    ['highlights.json', 'talked-about.json', 'coming-up.json'].map(dayFile),
+    ['highlights.json', 'talked-about.json', 'coming-up.json'].map((name) => dayFile(date, name)),
   );
-  const { older } = neighbours(date, null);
-  const parts = [
-    '<header class="hero">' +
-      (older ? `<a class="hero-old" href="${older.href}" aria-label="Previous day, ${dayLabel(older.date, true)}"><span class="sign" aria-hidden="true">---</span>${dayLabel(older.date, older.date.slice(0, 4) !== date.slice(0, 4))}</a>` : '') +
-      `<h1><span class="sign" aria-hidden="true">+++</span>${dayLabel(date, true)}</h1>` +
-    '</header>',
-  ];
-  const files = entry.reports.map((id) => {
-    const items = highlights && Array.isArray(highlights[id]) ? highlights[id] : [];
-    const lines = items.length
-      ? `<ul class="highlights">${items.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul>`
-      : highlights ? '<p class="none">No highlights picked.</p>' : '';
-    return `<section class="file"><h2 class="file-hdr"><a href="#${pageKey(date, id)}">${tileHtml(id)}<span>${escapeHtml(LABELS[id] || id)}</span></a></h2>${lines}</section>`;
-  });
-  parts.push(`<div class="diff">${files.join('')}</div>`);
-  const talked = Array.isArray(talkedFile) ? talkedFile : [];
-  // Story links reach this HTML without DOMPurify: only http(s) becomes a link.
+  // Links from the JSON files reach this HTML without DOMPurify: only http(s) becomes a link.
   const link = (url, text) => /^https?:\/\//i.test(url) ? `<a href="${escapeHtml(url)}">${escapeHtml(text)}</a>` : escapeHtml(text);
-  // Policy stories have their own list; every row carries `topic`, so older days split the same way.
-  for (const [heading, rows] of [
-    [POLICY_TALK_HEADING, talked.filter((t) => t.topic === 'policy')],
-    [TALKED_ABOUT_HEADING, talked.filter((t) => t.topic !== 'policy')],
-  ]) {
-    if (!rows.length) continue;
-    parts.push(`<h2 class="sec">${escapeHtml(heading)}</h2>`);
-    parts.push(`<ul class="stories">${rows.map((t) =>
-      `<li>${link(t.url, t.title)} <span class="counts">${link(t.discussionUrl, t.counts ?? `${t.points} points, ${t.comments} comments`)}</span></li>`,
-    ).join('')}</ul>`);
+  const signed = date >= SIGNED_SINCE;
+  const groups = entry.reports.map((id) => {
+    const href = `#${pageKey(date, id)}`;
+    const items = highlights && Array.isArray(highlights[id]) ? highlights[id].filter((h) => typeof h === 'string') : [];
+    // From SIGNED_SINCE a highlight that opens with the going-away sign is −, the rest +.
+    const line = (h) => {
+      const gone = signed && h.startsWith(`${GOING_AWAY} `);
+      const text = gone ? h.slice(GOING_AWAY.length + 1) : h;
+      return `<li${gone ? ' class="gone"' : ''}><a href="${href}" data-jump>${escapeHtml(text)}</a></li>`;
+    };
+    const lines = items.length
+      ? `<ul class="hl${signed ? ' gutter' : ''}">${items.map(line).join('')}</ul>`
+      : highlights ? '<p class="none">No highlights picked.</p>' : '';
+    return `<section class="group"><h2><a href="${href}">${escapeHtml(LABELS[id] || id)}</a></h2>${lines}</section>`;
+  });
+
+  const ups = Array.isArray(comingUp) ? comingUp : [];
+  const when = (c) => typeof c.date === 'string' && ISO_DATE.test(c.date) ? timeHtml(c.date, date) : `<span>${escapeHtml(c.date)}</span>`;
+  let aside = '';
+  let next = '';
+  if (ups.length) {
+    aside = `<aside class="ov-aside" aria-labelledby="comingUp"><h2 id="comingUp">${escapeHtml(COMING_UP_HEADING)}</h2>` +
+      '<p class="hint">Dates in the next 30 days, from every page.</p><ol class="items">' +
+      ups.map((c) => `<li><span class="meta">${when(c)}<span>${escapeHtml(LABELS[c.page] || c.page)}</span></span>` +
+        `<span class="item-title">${link(c.link, c.title)}</span></li>`).join('') +
+      '</ol></aside>';
+    const more = ups.length > 1 ? ` <button type="button" class="nd-more">All ${ups.length} dates</button>` : '';
+    next = `<p class="next-date">${escapeHtml(COMING_UP_HEADING)}: ${when(ups[0])}${link(ups[0].link, ups[0].title)}${more}</p>`;
   }
-  let rail = '';
-  if (Array.isArray(comingUp) && comingUp.length) {
-    // Feed links reach this HTML without DOMPurify: only http(s) becomes a link.
-    const linked = (c) => /^https?:\/\//i.test(c.link)
-      ? `<a href="${escapeHtml(c.link)}">${escapeHtml(c.title)}</a>`
-      : escapeHtml(c.title);
-    rail = `<h2>${escapeHtml(COMING_UP_HEADING)}</h2><ol class="upcoming">${comingUp.map((c) =>
-      `<li>${typeof c.date === 'string' && ISO_DATE.test(c.date) ? timeHtml(c.date, date) : `<span class="when">${escapeHtml(c.date)}</span>`}` +
-      `<span>${linked(c)}<span class="src">${escapeHtml(LABELS[c.page] || c.page)}</span></span></li>`,
-    ).join('')}</ol>`;
+
+  // Policy stories first; each keeps "Policy" in its meta line, for the AI Policy reader.
+  const talked = Array.isArray(talkedFile) ? talkedFile : [];
+  const rows = [...talked.filter((t) => t.topic === 'policy'), ...talked.filter((t) => t.topic !== 'policy')];
+  const talk = rows.length
+    ? `<section class="talk"><h2>${escapeHtml(TALKED_ABOUT_HEADING)}</h2>` +
+      '<p class="hint">Popular stories on Hacker News, Lobste.rs and Dev.to that no page of this day shows.</p><ol class="items">' +
+      rows.map((t) => `<li><span class="meta">${t.topic === 'policy' ? '<span class="tag">Policy</span>' : ''}` +
+        // As a report's Spotted rows: the source is text, the counts link the discussion.
+        `<span>${escapeHtml(STORY_SOURCES[t.source] ?? t.source ?? '')}</span>` +
+        `<span>${link(t.discussionUrl, t.counts ?? `${t.points} points, ${t.comments} comments`)}</span></span>` +
+        `<span class="item-title">${link(t.url, t.title)}</span></li>`).join('') +
+      '</ol></section>'
+    : '';
+
+  const html = `<header class="ov-head"><h1>${escapeHtml(dayLabel(date, true))}</h1>${next}</header>` +
+    `<div class="ov"><div class="ov-main">${groups.join('')}</div>${aside}${talk}</div>`;
+  return { html };
+}
+
+/**
+ * The section of a report a highlight is about: the `###` heading (a project) whose name appears
+ * whole in the highlight first, the longer name first at one place ("Oh My Pi" before "Pi"); null
+ * when none does. On the 14 days to 2026-12-06, 31 of 87 highlights matched a heading, none wrongly.
+ */
+function jumpTarget(root, text) {
+  let best = null;
+  let at = Infinity;
+  let length = 0;
+  for (const h of root.querySelectorAll('h3')) {
+    if (h.closest('details')) continue;
+    const name = h.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim();
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const m = name && new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=$|[^\\p{L}\\p{N}])`, 'u').exec(text);
+    if (!m) continue;
+    const pos = m.index + m[1].length;
+    if (pos < at || (pos === at && name.length > length)) [best, at, length] = [h, pos, name.length];
   }
-  return { html: parts.join(''), rail };
+  return best;
+}
+
+// A highlight remembers its text for the report it opens; the overview's "All N dates" goes to
+// Coming up; a report's "Back to the top" goes to its title.
+document.getElementById('content').addEventListener('click', (e) => {
+  const jump = e.target.closest('a[data-jump]');
+  // Not a click that opens another tab or window: this page stays, and a later visit must not jump.
+  if (jump && !e.ctrlKey && !e.metaKey && !e.shiftKey) pendingJump = { key: jump.getAttribute('href').slice(1), text: jump.textContent };
+  if (e.target.closest('.nd-more')) {
+    const h = document.getElementById('comingUp');
+    h.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    focusHeading(h);
+  }
+  if (e.target.closest('.pager-top')) {
+    window.scrollTo(0, 0);
+    focusHeading(document.querySelector('#content h1'));
+  }
+});
+
+/** The end of a report: the day's overview and its next page, for a reader whose page list has scrolled away. */
+function pagerHtml(date, report) {
+  const reports = DATES.find((d) => d.date === date)?.reports ?? [];
+  const next = reports[reports.indexOf(report) + 1];
+  return '<nav class="pager" aria-label="More on this day"><button type="button" class="pager-top">Back to the top</button>' +
+    `<a href="#${date}">${escapeHtml(OVERVIEW_LABEL)} of ${escapeHtml(dayLabel(date, false))}</a>` +
+    (next ? `<a href="#${pageKey(date, next)}">Next page: ${escapeHtml(LABELS[next] || next)}</a>` : '') +
+    '</nav>';
 }
 
 // Weekly Diff: the one report that is an article (REPORTS in src/core/strings.ts), set as one.
@@ -1235,7 +1304,7 @@ const GOING_AWAY = '−';
 
 /** A Highlights list as a diff hunk; the sign moves from the text to the gutter. */
 function gutterList(ul) {
-  ul.classList.add('gutter');
+  ul.classList.add('hl', 'gutter');
   for (const li of ul.children) {
     // A loose list (blank lines between items) wraps each item's text in a <p>.
     const first = li.firstElementChild?.tagName === 'P' ? li.firstElementChild.firstChild : li.firstChild;
@@ -1271,11 +1340,16 @@ function splitMeta(meta) {
   return p;
 }
 
+// A stacked table's cell shows its column's name unless its value says what it is.
+const SELF_EVIDENT_COLUMNS = ['Date', 'Source', 'Platform', 'Lab', 'Discussion', 'Listed'];
+// The column that names the item: it becomes the item's title line.
+const TITLE_COLUMNS = ['Item', 'Story', 'Post', 'Paper', 'Model', 'Tool', 'Project', 'Title'];
+
 /**
- * A report's header and tables for the web UI. Its square goes on the H1, which loses the date
- * (the bar shows the day). The report bar is removed: it stays one Markdown line for GitHub
- * Issues, and the tabs are its form here. The meta line under it gets the report's feed and,
- * for a report that skips days, its previous edition.
+ * A report for the web UI. The H1 loses the date (the bar shows the day). The report bar is
+ * removed: it stays one Markdown line for GitHub Issues, and the page list is its form here. The
+ * meta line keeps what the reader needs and gets the report's feed and, for a report that skips
+ * days, its previous edition; its pipeline counts move to the report's end.
  */
 function decorateReport(root, date, report) {
   root.classList.add('report');
@@ -1285,7 +1359,6 @@ function decorateReport(root, date, report) {
     const list = highlights?.nextElementSibling;
     if (list?.tagName === 'UL') gutterList(list);
   }
-  if (COLORS[report]) root.style.setProperty('--tile', COLORS[report]);
   for (const td of root.querySelectorAll('td')) {
     const iso = td.textContent.trim();
     if (!ISO_DATE.test(iso)) continue;
@@ -1293,33 +1366,39 @@ function decorateReport(root, date, report) {
     // Only a bare date: one the model linked or emphasized keeps its markup.
     if (!td.children.length) td.innerHTML = timeHtml(iso, date);
   }
-  // On a phone a row of 3+ columns stacks: its cells on one line, a prose column (Summary,
-  // What to do) under them at full width. Columns no longer align, so the header is hidden.
-  // On a wider screen a table too wide for the column scrolls inside its wrapper.
+  // One rule decides a table's form, from the table itself: one that compares numbers down a
+  // column (a column the Markdown right-aligns, `---:`) keeps its columns, at the wide width; a
+  // list of items of 3+ columns, or with a prose column, is shown as items (meta, title, prose).
+  // Only CSS and data-label change: the table stays a table for search and screen readers.
   for (const table of root.querySelectorAll('table')) {
     const wrap = document.createElement('div');
     wrap.className = 'table-wrap';
     table.replaceWith(wrap);
     wrap.appendChild(table);
-    const headers = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
-    // Two columns stack too when one is prose (Paper, Summary): side by side it gets half a phone.
-    if (headers.length < 3 && !headers.some((h) => PROSE_COLUMNS.includes(h))) continue;
-    table.classList.add('stack');
-    // A cell that holds only the "nothing" dash says nothing once the columns are gone.
-    for (const td of table.querySelectorAll('tbody td')) {
-      if (td.textContent.trim() === '—') td.classList.add('blank');
+    const ths = [...table.querySelectorAll('thead th')];
+    const headers = ths.map((th) => th.textContent.trim());
+    const prose = headers.map((h) => PROSE_COLUMNS.includes(h));
+    const compares = ths.some((th) => th.getAttribute('align') === 'right');
+    if (!compares && headers.length < 3 && !prose.some(Boolean)) continue;
+    table.classList.add(compares ? 'cmp' : 'stack');
+    // The CSS lays the rows out as blocks, and a browser may then drop the table's implicit
+    // roles: stated here, a screen reader still reads rows, cells and their column headers.
+    table.setAttribute('role', 'table');
+    for (const [selector, role] of [['thead, tbody', 'rowgroup'], ['tr', 'row'], ['th', 'columnheader'], ['td', 'cell']]) {
+      table.querySelectorAll(selector).forEach((el) => el.setAttribute('role', role));
     }
-    // The white space the Markdown renderer leaves between cells would let a stacked row break
-    // before a separator (the stacked rule in the stylesheet).
+    if (compares) wrap.classList.add('wide');
+    let title = headers.findIndex((h) => TITLE_COLUMNS.includes(h));
+    if (title === -1) title = headers.findIndex((h, i) => !prose[i] && h !== 'Date' && h !== '#');
     for (const tr of table.querySelectorAll('tbody tr')) {
-      for (const node of [...tr.childNodes]) {
-        if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) node.remove();
-      }
+      [...tr.children].forEach((td, i) => {
+        // A cell that holds only the "nothing" dash says nothing once the columns are gone.
+        if (td.textContent.trim() === '—') td.classList.add('blank');
+        if (prose[i]) td.classList.add('prose');
+        else if (i === title) td.classList.add('title');
+        else if (compares || !SELF_EVIDENT_COLUMNS.includes(headers[i])) td.dataset.label = headers[i] === '#' ? 'Rank' : headers[i];
+      });
     }
-    headers.forEach((h, i) => {
-      if (!PROSE_COLUMNS.includes(h)) return;
-      for (const td of table.querySelectorAll(`tbody td:nth-child(${i + 1})`)) td.classList.add('prose');
-    });
   }
   const h1 = root.querySelector(':scope > h1:first-child');
   if (!h1) return;
@@ -1337,6 +1416,18 @@ function decorateReport(root, date, report) {
   next.classList.add('report-meta');
   const items = splitMeta(next);
   if (!items) return;
+  // "Vendor items: 12" and the like describe the run, not the news: they close the report.
+  const counts = [...items.children].filter((item) => /^[^:]{1,40}: [\d,]+$/.test(item.textContent.trim()));
+  if (counts.length) {
+    const end = document.createElement('blockquote');
+    end.className = 'report-meta report-end';
+    const p = document.createElement('p');
+    const label = document.createElement('span');
+    label.textContent = 'Counts of this run';
+    p.append(label, ...counts);
+    end.appendChild(p);
+    root.appendChild(end);
+  }
   const { prevReport } = neighbours(date, report);
   const extra = (href, text) => {
     const item = document.createElement('span');
@@ -1350,24 +1441,26 @@ function decorateReport(root, date, report) {
   if (FEEDS[report]) extra(`./${FEEDS[report]}`, 'RSS feed of this report');
 }
 
-// The rail's list of sections marks the one being read.
+// The contents list in the page column marks the section being read.
 let tocSpy = null;
 
 /**
  * The contents of a long report: its `##` sections and the `###` under them (a repo section's
- * projects are what a reader looks for), when there are 4 or more. A heading inside a collapsed
- * block is not a section of the page and is left out. Twice: a list in the rail and, for the
- * widths without the rail, a collapsible one before the first section.
+ * projects are what a reader looks for), when there are 4 or more; past 12, the `##` sections
+ * only. A heading inside a collapsed block is not a section of the page and is left out. Twice:
+ * a list under the page list and, for the widths without that column, a collapsible one before
+ * the first section. An entry drops its heading's leading emoji (the heading keeps it).
  */
 function addToc(root) {
   const all = [...root.querySelectorAll('h2, h3')].filter((h) => !h.closest('details'));
   if (all.length < 4) return;
+  const listed = all.length > 12 ? all.filter((h) => h.tagName === 'H2') : all;
   // The hash holds the route, so scroll instead of linking to an anchor. The focus goes with
   // the reader: Tab then continues in the section, not in the list.
   const entry = (h) => {
     const a = document.createElement('a');
     a.href = '#';
-    a.textContent = h.textContent;
+    a.textContent = h.textContent.replace(/^[^\p{L}\p{N}]+/u, '');
     a.onclick = (e) => {
       e.preventDefault();
       h.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
@@ -1382,9 +1475,9 @@ function addToc(root) {
   const toc = document.createElement('details');
   toc.className = 'toc';
   const summary = document.createElement('summary');
-  summary.textContent = `Contents (${all.length})`;
+  summary.textContent = `Contents (${listed.length})`;
   const list = document.createElement('ol');
-  all.forEach((h) => list.appendChild(entry(h).li));
+  listed.forEach((h) => list.appendChild(entry(h).li));
   toc.append(summary, list);
   all[0].before(toc);
 
@@ -1395,7 +1488,7 @@ function addToc(root) {
   title.textContent = 'On this page';
   const railList = document.createElement('ol');
   const links = new Map();
-  all.forEach((h) => {
+  listed.forEach((h) => {
     const { li, a } = entry(h);
     links.set(h, a);
     railList.appendChild(li);
@@ -1403,15 +1496,15 @@ function addToc(root) {
   nav.append(title, railList);
   document.getElementById('rail').replaceChildren(nav);
 
-  // The section being read: the last heading above a line a little under the sticky top. At
+  // The section being read: the last heading above a line a little under the window's top. At
   // the page's end it is the last one, which may never scroll up to that line.
   const spy = () => {
-    let here = all[0];
-    for (const h of all) {
-      if (h.getBoundingClientRect().top > 160) break;
+    let here = listed[0];
+    for (const h of listed) {
+      if (h.getBoundingClientRect().top > 120) break;
       here = h;
     }
-    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) here = all.at(-1);
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) here = listed.at(-1);
     links.forEach((a, h) => a.classList.toggle('here', h === here));
   };
   tocSpy = spy;
@@ -1455,27 +1548,32 @@ async function loadReport(date, report, push = true) {
   }, 300);
 
   try {
-    const page = report
-      ? { html: renderMarkdown(await fetchReport(date, report)), rail: '' }
-      : await renderOverview(date);
+    const page = report ? { html: renderMarkdown(await fetchReport(date, report)) } : await renderOverview(date);
     clearTimeout(slow);
     // Drop the response if the user has navigated to another page while
     // this fetch was in flight, so a slow stale reply can't overwrite it.
     if (load !== loadCount) return;
     tocSpy = null;
-    setContent(`<div class="${report ? 'md' : 'overview'} fade">${page.html}</div>`);
+    setContent(`<div class="${report ? 'md' : 'overview'} fade">${page.html}</div>${report ? pagerHtml(date, report) : ''}`);
     shownKey = key;
-    document.getElementById('rail').innerHTML = page.rail;
+    document.getElementById('rail').innerHTML = '';
     if (report) {
       const md = document.querySelector('#content .md');
       decorateReport(md, date, report);
       addToc(md);
-    } else if (date >= SIGNED_SINCE) {
-      document.querySelectorAll('#content ul.highlights').forEach(gutterList);
     }
     if (moveFocus) focusHeading(document.querySelector('#content h1'));
+    // Read before findOnPage clears it: a search match on this page keeps the focus.
+    const finding = pendingFind?.key === key;
     if (report) findOnPage();
+    // A highlight opened this report: go to the section it is about, if one is named in it.
+    const jump = pendingJump?.key === key && !finding && jumpTarget(document.querySelector('#content .md'), pendingJump.text);
+    if (jump) {
+      jump.scrollIntoView();
+      focusHeading(jump);
+    }
     pendingFind = null;
+    pendingJump = null;
   } catch (e) {
     clearTimeout(slow);
     // The user has already switched to another report — don't overwrite its
@@ -1488,11 +1586,12 @@ async function loadReport(date, report, push = true) {
     shownKey = null;
     tocSpy = null;
     pendingFind = null;
+    pendingJump = null;
     document.getElementById('rail').innerHTML = '';
     setContent(
       `<div class="note"><p>This page did not load (${escapeHtml(e.message)}).</p>` +
       '<p><button type="button" id="retryBtn">Try again</button></p>' +
-      '<p>Or pick another day: the date in the bar opens the archive.</p></div>',
+      '<p>Or pick another day: the date opens the archive.</p></div>',
     );
     document.getElementById('retryBtn').onclick = () => loadReport(date, report);
   }
@@ -1550,17 +1649,15 @@ document.addEventListener('keydown', (e) => {
   try {
     const res = await fetch('./manifest.json');
     if (!res.ok) throw new Error('manifest.json not found');
-    const { dates, labels, weekly, colors, feeds, overview, comingUp, talkedAbout, policyTalk, highlights, proseColumns } = await res.json();
+    const { dates, labels, weekly, feeds, overview, comingUp, talkedAbout, highlights, proseColumns } = await res.json();
     if (!dates?.length) throw new Error('manifest is empty');
     LABELS = labels ?? {};
     DATES = dates;
     WEEKLY = weekly ?? [];
-    COLORS = colors ?? {};
     FEEDS = feeds ?? {};
     OVERVIEW_LABEL = overview ?? 'Overview';
     COMING_UP_HEADING = comingUp ?? 'Coming up';
     TALKED_ABOUT_HEADING = talkedAbout ?? 'Also talked about';
-    POLICY_TALK_HEADING = policyTalk ?? 'Policy talk';
     HIGHLIGHTS_HEADING = highlights ?? 'Highlights';
     PROSE_COLUMNS = proseColumns ?? PROSE_COLUMNS;
 
@@ -1569,6 +1666,7 @@ document.addEventListener('keydown', (e) => {
     if (searchDlg.open) ensureSearchIndex();
     buildCalendar(dates);
     document.getElementById('brand').href = `#${dates[0].date}`;
+    document.getElementById('latestLink').href = `#${dates[0].date}`;
 
     // A known report or day from the hash, else that day's or the latest day's overview.
     const page = knownPage(getHash());
