@@ -31,8 +31,8 @@ export const NO_HIGHLIGHT_NOTE = "No item stands out today.";
  * cadence-neutral: the archive holds daily and weekly issues of a report.
  */
 // In reading order: the report bar and the web UI's page list show them this way. A report's mark is a
-// square: `emoji` where only text goes (issue titles, the report bar, Telegram, Teams), `color` in
-// the web UI (manifest.json `colors`), so every channel shows the same one. Green and red squares
+// square: `emoji` where only text goes (issue titles, the report bar, Telegram, Teams), `color` its
+// hex value (manifest.json `colors`; the web UI shows no report colors). Green and red squares
 // are left out: those colors mean added and going away (the diff gutter), and the black square is
 // the Overview's.
 export const REPORTS = {
