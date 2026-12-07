@@ -32,7 +32,7 @@ const MCP_URL = "https://daily-diff-mcp.dboeter.workers.dev";
 // so a crawler that looks only at the root does not find it.
 const LLMS_TXT_PATH = "llms.txt";
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-// Live reports in REPORTS (reading) order, then the archive: the web UI's tabs list them this way.
+// Live reports in REPORTS (reading) order, then the archive: the web UI's page list shows them this way.
 const REPORT_FILES = Object.keys(REPORT_LABELS);
 const MAX_FEED_ITEMS = 30;
 
@@ -45,23 +45,23 @@ interface Manifest {
   generated: string;
   /** Report id → label, so the web UI and the MCP server need no copy of REPORT_LABELS. */
   labels: Record<string, string>;
-  /** The weekly report ids, for the web UI's "This week" tabs. */
+  /** The weekly report ids, for the web UI's week group. */
   weekly: string[];
   /** Report id → its own feed's path, for the web UI's per-page feed link. */
   feeds: Record<string, string>;
-  /** Live report id → its square's color in the web UI; a retired report has none. */
+  /** Live report id → its color; a retired report has none. The web UI no longer reads it. */
   colors: Record<string, string>;
-  /** The tab label of a day's overview (the report bar's first link). */
+  /** The page-list label of a day's overview (the report bar's first link). */
   overview: string;
   /** The heading of the overview's Coming up list (coming-up.json). */
   comingUp: string;
   /** The heading of the overview's Also talked about list (talked-about.json). */
   talkedAbout: string;
-  /** The heading of the overview's list of policy stories (talked-about.json rows with `topic: "policy"`). */
+  /** The heading for policy stories (talked-about.json rows with `topic: "policy"`). The web UI no longer reads it: it tags them "Policy" in one list. */
   policyTalk: string;
   /** The Highlights heading (SECTIONS), whose list the web UI renders as a diff hunk. */
   highlights: string;
-  /** The table headers of prose columns (PROSE_COLUMNS), stacked full width on a phone. */
+  /** The table headers of prose columns (PROSE_COLUMNS): the web UI shows such a table as items. */
   proseColumns: string[];
   dates: DateEntry[];
 }

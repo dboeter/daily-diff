@@ -4,7 +4,7 @@ The reports are Markdown files in [`digests/`](../digests/). The same files are 
 
 ## Web UI
 
-**[dboeter.github.io/daily-diff](https://dboeter.github.io/daily-diff)** renders the Markdown files through GitHub Pages, in dark or light. Each day opens on an overview of every report's highlights and what is coming up; the latest Weekly Diff and Trends pages stay pinned under **This week**.
+**[dboeter.github.io/daily-diff](https://dboeter.github.io/daily-diff)** renders the Markdown files through GitHub Pages, in dark or light. Each day opens on an overview: the day's highlights, each linking its report, and the dates coming up in the next 30 days. The pages of the day keep one fixed place in the page list (beside the page on a wide screen, under the day's bar on a phone), and the latest Weekly Diff and Trends pages are listed as their own group, **Week of** their day.
 
 ## RSS feed
 
