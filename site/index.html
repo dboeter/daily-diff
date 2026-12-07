@@ -55,7 +55,11 @@
       --dim:        #3A423D;
       --added:      #4CC38A;
       --removed:    #F0716A;
-      --removed-bg: rgba(240,113,106,0.10);
+      /* A highlight row's faint fill, and the stronger one of its sign's gutter cell. */
+      --added-bg:       rgba(76,195,138,0.07);
+      --added-gutter:   rgba(76,195,138,0.20);
+      --removed-bg:     rgba(240,113,106,0.08);
+      --removed-gutter: rgba(240,113,106,0.22);
       --link:       #8DBBFF;
       --found:      rgba(141,187,255,0.28);
       --backdrop:   rgba(0,0,0,0.6);
@@ -87,10 +91,13 @@
       --text:       #151917;
       --muted:      #59625C;
       --dim:        #C4C8C0;
-      /* Darker than the mark's green and red: 4.5:1 on the page and on the going-away tint. */
+      /* Darker than the mark's green and red: 4.5:1 on the page, on a row's fill and on its gutter cell. */
       --added:      #146C42;
       --removed:    #A83028;
-      --removed-bg: #FBEBE8;
+      --added-bg:       #EEF6F0;
+      --added-gutter:   #D5EBDC;
+      --removed-bg:     #FCEFEC;
+      --removed-gutter: #F7D8D2;
       --link:       #1F5FBF;
       --found:      rgba(31,95,191,0.16);
       --backdrop:   rgba(21,25,23,0.35);
@@ -223,16 +230,18 @@
     .item-title { display: block; font-size: 15px; }
     .hint { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
 
-    /* ── Highlights: a diff hunk, + for what arrived, − (tinted) for what is going away ── */
+    /* ── Highlights: a diff hunk, + for what arrived, − for what is going away. Each row has a
+       faint fill in its sign's color; the sign stands in a stronger gutter cell. ── */
     ul.hl { list-style: none; max-width: var(--measure); }
     ul.hl > li { position: relative; padding: 5px 10px 5px var(--gutter); border-radius: 4px; }
     ul.hl > li + li { margin-top: 2px; }
+    ul.hl.gutter > li { padding-left: calc(var(--gutter) + 10px); background: var(--added-bg); }
     ul.hl.gutter > li::before {
-      content: '+'; position: absolute; left: 0; top: 5px; width: var(--gutter); text-align: center;
-      font-family: var(--mono); font-weight: 600; color: var(--added);
+      content: '+'; position: absolute; left: 0; top: 0; bottom: 0; width: var(--gutter); padding-top: 5px; text-align: center;
+      font-family: var(--mono); font-weight: 600; color: var(--added); background: var(--added-gutter); border-radius: 4px 0 0 4px;
     }
     ul.hl.gutter > li.gone { background: var(--removed-bg); }
-    ul.hl.gutter > li.gone::before { content: '−'; color: var(--removed); }
+    ul.hl.gutter > li.gone::before { content: '−'; color: var(--removed); background: var(--removed-gutter); }
     /* On the overview a highlight is a link to its report as a whole row: underlined only on
        hover or focus, so a column of highlights does not read as a wall of underlines. */
     ul.hl > li > a[data-jump] { text-decoration: none; }
