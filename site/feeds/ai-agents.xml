@@ -13,7 +13,94 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-agents.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 06 Dec 2026 07:18:19 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 10:53:19 +0000</lastBuildDate>
+    <item>
+      <title>AI Agents 2026-12-08</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-08/ai-agents</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-08/ai-agents</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Agents 2026-12-08 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Projects: 15 | Active today: 6 | Stable releases: 5 | Prereleases skipped: 9 | Spotted: 3 | Generated: 2026-12-08 10:48 UTC Highlights Hermes Agent canary release canary.20261208T064730Z-v0.23.6 failed with 10 red jobs across Linux desktop core E2E tests and Windows install/update E2E tests. OpenCode v2.4.6 adds audio and video file reading on Gemini native APIs with rolling media budget...</description>
+      <content:encoded><![CDATA[<h1>AI Agents 2026-12-08</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-08">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-08/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-08/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-08/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Projects: 15 | Active today: 6 | Stable releases: 5 | Prereleases skipped: 9 | Spotted: 3 | Generated: 2026-12-08 10:48 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>Hermes Agent canary release canary.20261208T064730Z-v0.23.6 failed with 10 red jobs across Linux desktop core E2E tests and Windows install/update E2E tests.</li>
+<li>OpenCode v2.4.6 adds audio and video file reading on Gemini native APIs with rolling media budgets and automatic payload recovery when providers reject oversized requests.</li>
+<li>Conductor v0.1.51 adds <code>on_failure</code> routing for sequential agents to handle terminal failures via a handler and gate timeouts with fallback choices for <code>human_gate</code> and <code>questions</code> steps.</li>
+</ul>
+<hr>
+<h2>Coding agents &amp; assistants</h2>
+<h3>Claude Code</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">v2.1.339</a> adds a prompt before a conversation continues on a different account with a &quot;don&#39;t ask again&quot; option and <code>CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1</code> to disable it; fixes worktrees being incorrectly removed, Edit rewriting mixed line endings, first message after pause sent twice, <code>/btw</code> incorrectly recharging full conversation, and recurring tasks skipping runs.</li>
+<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50788769">Claude now burns your own tokens preparing bug reports for Anthropic</a> reports that Claude Code now uses the user&#39;s tokens to prepare unprompted feedback drafts for Anthropic.</li>
+</ul>
+<h3>OpenCode</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.6">v2.4.6</a> adds audio and video file reading on Gemini native APIs with rolling media budgets, automatic media and payload recovery when providers reject oversized requests, inline attachment mentions in the Desktop composer, and a managed policy <code>experimental.server.pair</code> to disable remote access for enterprise.</li>
+</ul>
+<h3>Oh My Pi</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.4.9">v19.4.9</a> removes the <code>encourageEdits</code> setting and changes <code>TempDir.create()</code> to use relative prefixes under the OS temp directory; fixes background job completions being lost, V2 remote compaction for GPT-6.2 Sol and Azure OpenAI, and adds <code>onProviderRetry</code> and <code>stallSignal</code> to <code>StreamOptions</code> for provider retry callbacks.</li>
+</ul>
+<h3>jcode</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/1jehuang/jcode/releases/tag/v1.5.0">v1.5.0</a> introduces serverless sessions using your own provider accounts with a choice of serverless or local execution during onboarding, a serverless dashboard showing session status and idle time, and separates estimated EC2 compute costs from AWS billing totals in the dashboard.</li>
+</ul>
+<h3>Hermes Agent</h3>
+<ul>
+<li><strong>Hot issue:</strong> <a href="https://github.com/NousResearch/hermes-agent/issues/163973">#163973</a>: an issue reports that canary release canary.20261208T064730Z-v0.23.6 failed with 10 red jobs across Linux desktop core E2E tests and Windows install/update E2E tests.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></p>
+<hr>
+<h2>Agent tooling</h2>
+<h3>Conductor</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/microsoft/conductor/releases/tag/v0.1.51">v0.1.51</a> adds <code>on_failure</code> routing for sequential agents to handle terminal failures via a handler, and gate timeouts with fallback choices for <code>human_gate</code> and <code>questions</code> steps.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a></p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://getfrostbyte.dev/?via=hn">Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50802246">42 points, 26 comments</a></td>
+<td align="left">Frostbyte is a project tracker designed for agent-built software that converts ideas, bugs, and user requests into planned releases for tools like Claude Code, Codex, or Cursor.</td>
+</tr>
+<tr>
+<td align="left">2026-12-06</td>
+<td align="left"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Mid-conversation system instructions in the Gemini API</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50785466">99 points, 36 comments</a></td>
+<td align="left">The Gemini API now supports updating system instructions and tools mid-conversation while preserving the prompt cache.</td>
+</tr>
+<tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://dev.to/amananandrai/from-self-sustaining-agents-to-binge-building-are-we-entering-softwares-avatar-era-16ci">From Self-Sustaining Agents to &quot;Binge Building&quot;: Are We Entering Software’s Avatar Era?</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/amananandrai/from-self-sustaining-agents-to-binge-building-are-we-entering-softwares-avatar-era-16ci">26 reactions, 13 comments</a></td>
+<td align="left">A Dev.to article discusses perspectives from Microsoft AI and Google DeepMind researchers on self-sustaining agents and &quot;binge building&quot; in software development.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Agents 2026-12-06</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-06/ai-agents</link>
@@ -2571,92 +2658,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/gramli/webmcp-attack-lab-can-an-e-shop-hijack-your-ai-agent-4oe5">48 reactions, 34 comments</a></td>
 <td align="left">The author tests WebMCP, a proposed web standard, by building an attack lab to see if an e-commerce site can hijack an AI agent.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-11-05</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-05/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-05/ai-agents</guid>
-      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-11-05 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Projects: 16 | Active today: 4 | Stable releases: 5 | Prereleases (not covered): 8 | Generated: 2026-11-05 06:28 UTC Highlights context-mode v2.0.0 rewrites the runtime: agents now send scripts that execute in a local sandbox, only printed answers enter the context window, and full output is persisted in a per-project SQLite index; adds nine tools and hooks for ten agents. DeepSeek Harne...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-11-05</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-05">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-05/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-05/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-05/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Projects: 16 | Active today: 4 | Stable releases: 5 | Prereleases (not covered): 8 | Generated: 2026-11-05 06:28 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>context-mode v2.0.0 rewrites the runtime: agents now send scripts that execute in a local sandbox, only printed answers enter the context window, and full output is persisted in a per-project SQLite index; adds nine tools and hooks for ten agents.</li>
-<li>DeepSeek Harness dsh-v0.2.2-rc.1 introduces experimental plugins including <code>subagent_oar</code> to delegate tasks to local Codex or Claude CLI, and a change-requests feature that runs sessions in isolated Git worktrees with diff navigation.</li>
-<li>Hermes Agent issue #24770 confirms the architecture intentionally rejects a second external memory provider registration; maintainers mark the limitation <code>wontfix</code> and direct multi-provider routing to a catalog plugin or call hooks.</li>
-</ul>
-<hr>
-<h2>Coding Agents &amp; Assistants</h2>
-<h3>Gemini CLI</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.67.0">v0.67.0</a> fixes atomic writes to respect read-only files and hard links, prevents duplicate agent loading when the workspace is the home directory, and handles termination signals to stop tool execution after cancellation in non-interactive mode. Adds a <code>models</code> command and <code>--list-models</code> flag for model discovery, bridges the IDE companion into container sandboxes over exec stdio, and classifies project spending cap errors as terminal quota errors.</li>
-</ul>
-<h3>DeepSeek Harness</h3>
-<ul>
-<li><strong>Prerelease:</strong> <a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.1">dsh-v0.2.2-rc.1</a> adds experimental plugins including a <code>subagent_oar</code> tool to delegate tasks to local Codex or Claude CLI, a &quot;Change Requests &amp; Work Trees&quot; feature for running sessions in isolated Git worktrees with diff navigation, and a developer statistics plugin showing per-turn context, cache, and timing metrics. Improves mobile/tablet layouts, adds chat text references with compact previews, and supports copying full session history as Markdown.</li>
-</ul>
-<h3>Hermes Agent</h3>
-<ul>
-<li><strong>Hot issue:</strong> <a href="https://github.com/NousResearch/hermes-agent/issues/24770">#24770</a>: users report the architecture enforces a single external memory provider at a time, rejecting second registrations, and the maintainers have marked the limitation as intentional and <code>wontfix</code>, directing multi-provider routing to a standalone catalog plugin or the documented <code>pre_llm_call</code>/<code>post_llm_call</code> hooks. (302 comments, 2 👍; +100 in the last 24h)</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/anthropics/claude-code">Claude Code</a>, <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/can1357/oh-my-pi">Oh My Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a></p>
-<hr>
-<h2>Agent Tooling</h2>
-<h3>context-mode</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/mksglu/context-mode/releases/tag/v2.0.0">v2.0.0</a>–<a href="https://github.com/mksglu/context-mode/releases/tag/v2.1.0">v2.1.0</a> — Context Mode 2.0 is a full rewrite: the agent sends a script that runs in a local sandbox, only the printed answer enters the context window, and full output is stored in a per-project SQLite index for later search. It adds 9 tools, hooks for all 10 supported agents, and a runnable bench. v2.1.0 adds a release plan showing which agents receive each update, a <code>dry_run</code> input, and fixes for Kiro CLI 3.0 tool IDs, OpenCode 2.x plugin discovery, and Codex 0.166 hook trust preservation.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/asheshgoplani/agent-deck">Agent Deck</a></p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50366117">Ask HN: What&#39;s your current AI agentic setup?</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50366117">251 points, 239 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://arstechnica.com/ai/2026/10/doordash-says-outside-ai-agents-have-only-led-to-hundreds-of-orders-so-far/">Basically no one is using AI agents for their DoorDash orders</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50338474">111 points, 206 comments</a></td>
-<td align="left">An Ars Technica article reports that AI agents are barely being used for food delivery orders like DoorDash, noting the e-commerce agent use case is still in early days.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://techcrunch.com/2026/11/02/y-combinators-garry-tan-uses-ai-agents-so-much-he-spends-up-to-200k-a-year-on-tokens/">YC&#39;s Garry Tan uses AI agents so much, he spends up to $200K a year on tokens</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50366971">78 points, 97 comments</a></td>
-<td align="left">Y Combinator&#39;s Garry Tan reportedly spends up to $200,000 annually on AI tokens due to heavy agent usage, as discussed on a podcast with Walter Isaacson.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://orchidfiles.com/youll-need-nerves-of-steel-to-work-with-ai-agents/">You&#39;ll need nerves of steel to work with AI agents</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50373149">46 points, 62 comments</a></td>
-<td align="left">The author details reliability issues encountered when using AI coding agents like Cursor&#39;s Composer 2.5, noting problems persist across models such as gpt-6.1-luna.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/wst2002rk/your-ais-code-is-almost-right-here-are-7-ways-it-fools-you-and-the-30-second-check-for-each-4i93">Your AI&#39;s code is &quot;almost right&quot;. Here are 7 ways it fools you, and the 30-second check for each</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/wst2002rk/your-ais-code-is-almost-right-here-are-7-ways-it-fools-you-and-the-30-second-check-for-each-4i93">43 reactions, 6 comments</a></td>
-<td align="left">The author outlines seven ways AI-generated code appears correct but contains subtle flaws, providing a 30-second verification check for each pitfall.</td>
 </tr>
 </tbody></table>
 <hr>
