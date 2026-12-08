@@ -299,11 +299,10 @@
     .md ul.hl > li { margin-bottom: 0; }
     .md blockquote { border-left: 2px solid var(--rule); padding: 4px 16px; margin: 12px 0; color: var(--muted); }
     /* The meta line under the H1 (the report bar between them is removed: the page list is the
-       web UI's bar), split at its " | " into items; its counts are moved to the report's end. */
+       web UI's bar), split at its " | " into items; its run counts are left out. */
     .md blockquote.report-meta { border: none; padding: 0; margin: 8px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; }
     .md blockquote.report-meta p { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; }
     .md blockquote.report-meta a { color: inherit; }
-    .md blockquote.report-end { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
     .md code {
       font-family: var(--mono); font-size: 0.875em;
       background: var(--code-bg); padding: 1px 4px; border-radius: 4px;
@@ -1404,7 +1403,7 @@ const TITLE_COLUMNS = ['Item', 'Story', 'Post', 'Paper', 'Model', 'Tool', 'Proje
  * A report for the web UI. The H1 loses the date (the bar shows the day). The report bar is
  * removed: it stays one Markdown line for GitHub Issues, and the page list is its form here. The
  * meta line keeps what the reader needs and gets the report's feed and, for a report that skips
- * days, its previous edition; its pipeline counts move to the report's end.
+ * days, its previous edition; its pipeline counts are left out.
  */
 function decorateReport(root, date, report) {
   root.classList.add('report');
@@ -1470,17 +1469,9 @@ function decorateReport(root, date, report) {
   next.classList.add('report-meta');
   const items = splitMeta(next);
   if (!items) return;
-  // "Vendor items: 12" and the like describe the run, not the news: they close the report.
-  const counts = [...items.children].filter((item) => /^[^:]{1,40}: [\d,]+$/.test(item.textContent.trim()));
-  if (counts.length) {
-    const end = document.createElement('blockquote');
-    end.className = 'report-meta report-end';
-    const p = document.createElement('p');
-    const label = document.createElement('span');
-    label.textContent = 'Counts of this run';
-    p.append(label, ...counts);
-    end.appendChild(p);
-    root.appendChild(end);
+  // "Vendor items: 12" and the like describe the run, not the news: the page leaves them out.
+  for (const item of [...items.children]) {
+    if (/^[^:]{1,40}: [\d,]+$/.test(item.textContent.trim())) item.remove();
   }
   const { prevReport } = neighbours(date, report);
   const extra = (href, text) => {
