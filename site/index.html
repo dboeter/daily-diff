@@ -1499,14 +1499,14 @@ let tocSpy = null;
 
 /**
  * The contents of a long report: its `##` sections and the `###` under them (a repo section's
- * projects are what a reader looks for), when there are 4 or more; past 12, the `##` sections
+ * projects are what a reader looks for), when there are 2 or more; past 12, the `##` sections
  * only. A heading inside a collapsed block is not a section of the page and is left out. Twice:
  * a list under the page list and, for the widths without that column, a collapsible one before
  * the first section. An entry drops its heading's leading emoji (the heading keeps it).
  */
 function addToc(root) {
   const all = [...root.querySelectorAll('h2, h3')].filter((h) => !h.closest('details'));
-  if (all.length < 4) return;
+  if (all.length < 2) return;
   const listed = all.length > 12 ? all.filter((h) => h.tagName === 'H2') : all;
   // The hash holds the route, so scroll instead of linking to an anchor. The focus goes with
   // the reader: Tab then continues in the section, not in the list.
