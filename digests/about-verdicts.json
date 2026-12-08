@@ -1,5 +1,10 @@
 {
   "items": {
-    "hn:50776426#polars": {"title":"Show HN: Ibex a C++ engine for Polars and standalone DSL","answers":{"about":{"type":"noul","noul":0.5}},"decided":"2026-12-06","model":"jev-1.14.0","lastSeen":"2026-12-06"}
+    "hn:50776426#polars": {"title":"Show HN: Ibex a C++ engine for Polars and standalone DSL","answers":{"about":{"type":"noul","noul":0.5}},"decided":"2026-12-06","model":"jev-1.14.0","lastSeen":"2026-12-06"},
+    "hn:50802246#claude-code": {"title":"Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code","answers":{"about":{"type":"noul","noul":0.08}},"decided":"2026-12-08","model":"jev-1.14.0","lastSeen":"2026-12-08"},
+    "hn:50802246#codex": {"title":"Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code","answers":{"about":{"type":"noul","noul":0.06}},"decided":"2026-12-08","model":"jev-1.14.0","lastSeen":"2026-12-08"},
+    "hn:50788769#claude-code": {"title":"Claude now burns your own tokens preparing bug reports for Anthropic","answers":{"about":{"type":"noul","noul":0.96}},"decided":"2026-12-08","model":"jev-1.14.0","lastSeen":"2026-12-08"},
+    "post:dlthub.com/blog/dbt-core-on-dlthub#dbt-core": {"title":"dbt Core on dltHub: run dlt and dbt together in one place","answers":{"about":{"type":"noul","noul":0.65}},"decided":"2026-12-08","model":"jev-1.14.0","lastSeen":"2026-12-08"},
+    "post:dlthub.com/blog/dbt-core-on-dlthub#dlt": {"title":"dbt Core on dltHub: run dlt and dbt together in one place","answers":{"about":{"type":"noul","noul":0.8}},"decided":"2026-12-08","model":"jev-1.14.0","lastSeen":"2026-12-08"}
   }
 }

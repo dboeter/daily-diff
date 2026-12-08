@@ -1,0 +1,13 @@
+{
+"models": ["jev-1.14.0"],
+"rankedBy": "jev",
+"about_min": 0.65,
+"not_about": 2,
+"items": [
+{"id":"hn:50802246#claude-code","title":"Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code","project":"Claude Code","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.08},"decided":null},
+{"id":"hn:50802246#codex","title":"Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code","project":"OpenAI Codex","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.06},"decided":null},
+{"id":"hn:50788769#claude-code","title":"Claude now burns your own tokens preparing bug reports for Anthropic","project":"Claude Code","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.96},"decided":null},
+{"id":"post:dlthub.com/blog/dbt-core-on-dlthub#dbt-core","title":"dbt Core on dltHub: run dlt and dbt together in one place","project":"dbt Core","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.65},"decided":null},
+{"id":"post:dlthub.com/blog/dbt-core-on-dlthub#dlt","title":"dbt Core on dltHub: run dlt and dbt together in one place","project":"dlt","is_about":true,"rendered":false,"rank":null,"dropped_reason":"cap","about":{"type":"noul","noul":0.8},"decided":null}
+]
+}
