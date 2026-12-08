@@ -1530,6 +1530,8 @@ function reportFooter(parts) {
       for (let t = walker.nextNode(), first = true; t; t = walker.nextNode(), first = false) {
         let v = t.textContent;
         if (first) v = v.replace(/^\s*(Sources?: |Written by )?/, '');
+        // "40 papers ranked by Jev relevance": the order stays, the run's count goes.
+        if (first && label === 'Note') v = v.replace(/^[\d,]+ [^:]*?ranked by /, 'ranked by ');
         // A model's name keeps its case; "the pages of …" starts a row.
         if (first && label !== 'Written by') v = v.replace(/^\p{Ll}/u, (c) => c.toUpperCase());
         if (label === 'Sources') v = v.replaceAll(' + ', ', ');
@@ -1563,11 +1565,32 @@ let tocSpy = null;
 // The place the page itself scrolled to (a contents entry, a highlight's section, a search match):
 // its section stays marked until the reader scrolls. Read from the scroll position, a heading
 // near the page's end or one right above a subheading is never the one marked.
+// Any scroll after the page's own has ended unpins it (a scrollbar drag, Tab, the browser's find);
+// the reader's wheel, touch, click or scroll key does at once, a smooth scroll still under way too.
 let tocPin = null;
+let pinSettled = true;
+let settleTimer = 0;
+const settlePin = () => (pinSettled = true);
 const pinToc = (el) => {
   tocPin = el;
+  pinSettled = false;
+  // Settled at once when the place was already in view and nothing scrolls.
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(settlePin, 150);
   tocSpy?.();
 };
+// Before the spy's scroll listener (added below addToc), so a scroll that unpins is read unpinned.
+window.addEventListener('scroll', () => {
+  if (!tocPin) return;
+  if (pinSettled) {
+    tocPin = null;
+    return;
+  }
+  clearTimeout(settleTimer);
+  // Still the page's own scroll: settled when it ends; without scrollend (Safari), after a pause.
+  if (!('onscrollend' in window)) settleTimer = setTimeout(settlePin, 150);
+}, { passive: true });
+window.addEventListener('scrollend', settlePin);
 for (const type of ['wheel', 'touchstart', 'pointerdown']) window.addEventListener(type, () => (tocPin = null), { passive: true });
 window.addEventListener('keydown', (e) => {
   if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) tocPin = null;
