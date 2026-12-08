@@ -298,10 +298,13 @@
     .md ul.hl { margin-bottom: 12px; }
     .md ul.hl > li { margin-bottom: 0; }
     .md blockquote { border-left: 2px solid var(--rule); padding: 4px 16px; margin: 12px 0; color: var(--muted); }
-    /* The meta line under the H1, split at its " | " into items and moved to the page's end; its
-       run counts are left out. */
+    /* The meta line under the H1, split at its " | " into items; only a note on how to read the
+       page stays in it, the rest is the page's footer (reportFooter). */
     .md blockquote.report-meta { border: none; padding: 0; margin: 8px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; }
-    .md blockquote.report-end { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+    /* The page's footer: a label column and its values. */
+    .md dl.report-end { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 48px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    .md dl.report-end dd { margin: 0; color: var(--text); }
+    .md dl.report-end a { color: inherit; }
     .md blockquote.report-meta p { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; }
     .md blockquote.report-meta a { color: inherit; }
     .md code {
@@ -358,7 +361,7 @@
        interpretation (the meta line says so). */
     .md.article { font-family: var(--serif); font-size: 18px; line-height: 1.7; }
     .md.article p { margin-bottom: 18px; }
-    .md.article h1, .md.article h2, .md.article h3, .md.article blockquote.report-meta { font-family: var(--sans); }
+    .md.article h1, .md.article h2, .md.article h3, .md.article blockquote.report-meta, .md.article dl.report-end { font-family: var(--sans); }
     .md.article h2 { margin-top: 40px; }
 
     /* The end of a report: the way on, for a reader whose page list has scrolled away. */
@@ -1464,15 +1467,83 @@ function decorateReport(root, date, report) {
     bar.remove();
   }
   if (next?.tagName !== 'BLOCKQUOTE') return;
-  next.classList.add('report-meta', 'report-end');
+  next.classList.add('report-meta');
   const items = splitMeta(next);
-  // "Vendor items: 12" and the like describe the run, not the news: the page leaves them out.
-  for (const item of items ? [...items.children] : []) {
-    if (/^[^:]{1,40}: [\d,]+$/.test(item.textContent.trim())) item.remove();
+  const footer = reportFooter(items ? [...items.children] : [...next.children]);
+  if (footer) root.appendChild(footer);
+  // Only a note on how to read the page stays under its title.
+  for (const part of items ? [...items.children] : []) if (!part.textContent.trim()) part.remove();
+  if (!next.textContent.trim()) next.remove();
+}
+
+/** "17 Nov 2026": a date in running text, without the weekday. */
+const shortDate = (iso) => dayLabel(iso, true).replace(/^\S+ /, '');
+/** "17–23 Nov 2026", or "28 Nov – 4 Dec 2026" across months, else two whole dates. */
+function dayRange(a, b) {
+  const [ya, ma] = a.split('-'), [yb, mb] = b.split('-');
+  if (ya !== yb) return `${shortDate(a)} – ${shortDate(b)}`;
+  if (ma !== mb) return `${shortDate(a).replace(/ \d{4}$/, '')} – ${shortDate(b)}`;
+  return `${Number(a.slice(8))}–${shortDate(b)}`;
+}
+
+// The meta line's note on how to read Weekly Diff (`WEEKLY_REPORT.italics`, src/core/strings.ts): it is
+// read before the article, so it stays under the title.
+const ITALICS_NOTE = 'Text in italics is interpretation';
+const FOOTER_ROWS = ['Sources', 'Written by', 'Note', 'Generated'];
+
+/**
+ * The page's footer from its meta line's parts, one row per kind in FOOTER_ROWS order, the same
+ * on every report and day: archive pages wrote "Source:" or "Sources:", joined sources with " + "
+ * and dated in ISO. A run count ("Vendor items: 12", "30 stories") describes the run, not the
+ * news, and is left out; the parts used are emptied. Null when no row is left.
+ */
+function reportFooter(parts) {
+  const rows = new Map();
+  for (const part of parts) {
+    const text = part.textContent.trim();
+    if (text === ITALICS_NOTE) continue;
+    if (/^[^:]{1,40}: [\d,]+( \w+)?$/.test(text) || /^[\d,]+ \w+$/.test(text)) {
+      part.replaceChildren();
+      continue;
+    }
+    // An early weekly page has the time alone.
+    const generated = text.match(/^Generated: (?:(\d{4}-\d\d-\d\d) )?(\d\d:\d\d) UTC$/);
+    const label = generated ? 'Generated' : /^Sources?: /.test(text) ? 'Sources' : /^Written by /.test(text) ? 'Written by' : 'Note';
+    let nodes;
+    if (generated) {
+      nodes = [document.createTextNode(`${generated[1] ? `${dayLabel(generated[1], true)}, ` : ''}${generated[2]} UTC`)];
+    } else {
+      nodes = [...part.childNodes];
+      const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+      for (let t = walker.nextNode(), first = true; t; t = walker.nextNode(), first = false) {
+        let v = t.textContent;
+        if (first) v = v.replace(/^\s*(Sources?: |Written by )?/, '');
+        // A model's name keeps its case; "the pages of …" starts a row.
+        if (first && label !== 'Written by') v = v.replace(/^\p{Ll}/u, (c) => c.toUpperCase());
+        if (label === 'Sources') v = v.replaceAll(' + ', ', ');
+        t.textContent = v.replace(/(\d{4}-\d\d-\d\d) to (\d{4}-\d\d-\d\d)/g, (_, a, b) => dayRange(a, b))
+          .replace(/\d{4}-\d\d-\d\d/g, (iso) => shortDate(iso));
+      }
+    }
+    const value = rows.get(label);
+    if (value) value.append(' · ', ...nodes);
+    else {
+      const dd = document.createElement('dd');
+      dd.append(...nodes);
+      rows.set(label, dd);
+    }
+    part.replaceChildren();
   }
-  // What is left (sources, the run's time, a reading note) is about the page: it closes the page.
-  if (next.textContent.trim()) root.appendChild(next);
-  else next.remove();
+  if (!rows.size) return null;
+  const dl = document.createElement('dl');
+  dl.className = 'report-meta report-end';
+  for (const label of FOOTER_ROWS) {
+    if (!rows.has(label)) continue;
+    const dt = document.createElement('dt');
+    dt.textContent = label;
+    dl.append(dt, rows.get(label));
+  }
+  return dl;
 }
 
 // The contents list in the page column marks the section being read.
