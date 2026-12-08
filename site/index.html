@@ -298,12 +298,10 @@
     .md ul.hl { margin-bottom: 12px; }
     .md ul.hl > li { margin-bottom: 0; }
     .md blockquote { border-left: 2px solid var(--rule); padding: 4px 16px; margin: 12px 0; color: var(--muted); }
-    /* The meta line under the H1 (the report bar between them is removed: the page list is the
-       web UI's bar), split at its " | " into items; its run counts are left out. */
+    /* The meta line under the H1, split at its " | " into items and moved to the page's end; its
+       run counts are left out. */
     .md blockquote.report-meta { border: none; padding: 0; margin: 8px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; }
-    /* The title with the run's time at its right; under it when the line is too narrow. */
-    .md .report-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
-    .md .report-stamp { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .md blockquote.report-end { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
     .md blockquote.report-meta p { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; }
     .md blockquote.report-meta a { color: inherit; }
     .md code {
@@ -360,9 +358,8 @@
        interpretation (the meta line says so). */
     .md.article { font-family: var(--serif); font-size: 18px; line-height: 1.7; }
     .md.article p { margin-bottom: 18px; }
-    .md.article h1, .md.article h2, .md.article h3, .md.article blockquote.report-meta, .md.article .report-stamp { font-family: var(--sans); }
+    .md.article h1, .md.article h2, .md.article h3, .md.article blockquote.report-meta { font-family: var(--sans); }
     .md.article h2 { margin-top: 40px; }
-    .md.article blockquote.report-meta { margin-bottom: 28px; }
 
     /* The end of a report: the way on, for a reader whose page list has scrolled away. */
     .pager { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 32px; font-size: 15px; }
@@ -1061,7 +1058,7 @@ function latestWeekly() {
     .filter((x) => x.entry && now - Date.parse(x.entry.date) < 8 * 86400000);
 }
 
-/** The previous and next day, and the day of this report's previous edition (weekly reports skip days). */
+/** The previous and next day. */
 function neighbours(date, report) {
   const i = DATES.findIndex((d) => d.date === date);
   if (i === -1) return {};
@@ -1069,12 +1066,10 @@ function neighbours(date, report) {
   const newer = DATES[i - 1];
   // The same report on that day when it has one, else that day's overview.
   const href = (d) => `#${pageKey(d.date, report && d.reports.includes(report) ? report : null)}`;
-  const prevReportDay = report ? DATES.slice(i + 1).find((d) => d.reports.includes(report)) : null;
   return {
     index: i,
     older: older && { date: older.date, href: href(older) },
     newer: newer && { date: newer.date, href: href(newer) },
-    prevReport: prevReportDay && prevReportDay !== older ? prevReportDay.date : null,
   };
 }
 
@@ -1405,8 +1400,8 @@ const TITLE_COLUMNS = ['Item', 'Story', 'Post', 'Paper', 'Model', 'Tool', 'Proje
 /**
  * A report for the web UI. The H1 loses the date (the bar shows the day). The report bar is
  * removed: it stays one Markdown line for GitHub Issues, and the page list is its form here. The
- * meta line keeps what the reader needs and gets, for a report that skips days, its previous
- * edition; its pipeline counts are left out and its time moves to the title's line.
+ * meta line (sources, the run's time, a reading note) moves to the page's end, without its
+ * pipeline counts.
  */
 function decorateReport(root, date, report) {
   root.classList.add('report');
@@ -1469,33 +1464,15 @@ function decorateReport(root, date, report) {
     bar.remove();
   }
   if (next?.tagName !== 'BLOCKQUOTE') return;
-  next.classList.add('report-meta');
+  next.classList.add('report-meta', 'report-end');
   const items = splitMeta(next);
-  if (!items) return;
   // "Vendor items: 12" and the like describe the run, not the news: the page leaves them out.
-  for (const item of [...items.children]) {
+  for (const item of items ? [...items.children] : []) {
     if (/^[^:]{1,40}: [\d,]+$/.test(item.textContent.trim())) item.remove();
   }
-  // The time of the run stands at the right of the title, on its line.
-  const stamp = [...items.children].find((item) => item.textContent.trim().startsWith('Generated: '));
-  if (stamp) {
-    const head = document.createElement('div');
-    head.className = 'report-head';
-    h1.before(head);
-    stamp.className = 'report-stamp';
-    head.append(h1, stamp);
-  }
-  const { prevReport } = neighbours(date, report);
-  if (prevReport) {
-    const item = document.createElement('span');
-    const a = document.createElement('a');
-    a.href = `#${pageKey(prevReport, report)}`;
-    a.textContent = `Previous ${LABELS[report] || report}: ${dayLabel(prevReport, prevReport.slice(0, 4) !== date.slice(0, 4))}`;
-    item.appendChild(a);
-    items.appendChild(item);
-  }
-  // Nothing left (a daily report with only its time and counts): no empty line under the title.
-  if (!items.children.length) next.remove();
+  // What is left (sources, the run's time, a reading note) is about the page: it closes the page.
+  if (next.textContent.trim()) root.appendChild(next);
+  else next.remove();
 }
 
 // The contents list in the page column marks the section being read.
