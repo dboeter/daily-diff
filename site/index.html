@@ -1160,26 +1160,38 @@ async function markSigns() {
   for (const a of document.querySelectorAll('#tabList a.tab')) {
     const [day, id] = a.getAttribute('href').slice(1).split('/');
     if (!id || day < SIGNED_SINCE) continue;
-    let list = null;
-    try {
-      // A template's content is inert: no image of the report loads for this count.
-      const tpl = document.createElement('template');
-      tpl.innerHTML = `<div>${renderMarkdown(await reportText(day, id))}</div>`;
-      list = highlightsList(tpl.content.firstElementChild);
-    } catch {
-      // No count for a report that did not load; its page says why when opened.
-    }
-    if (list) gutterList(list);
-    const items = list ? [...list.children] : [];
-    const going = items.filter((li) => li.classList.contains('gone')).length;
+    const { added, going } = await highlightCounts(day, id);
     const count = (el, n, sign, what) => {
       el.hidden = n === 0;
       el.title = `${n} ${what}`;
       el.innerHTML = `<span aria-hidden="true">${sign}${n}</span><span class="sr">, ${n} ${what}</span>`;
     };
-    count(a.querySelector('.add'), items.length - going, '+', 'new');
+    count(a.querySelector('.add'), added, '+', 'new');
     count(a.querySelector('.gone'), going, '−', 'going away');
   }
+}
+
+// A report's highlight counts, worked out once: the page list is rebuilt on every page change.
+const highlightCountCache = new Map();
+async function highlightCounts(day, id) {
+  const key = `${day}/${id}`;
+  if (highlightCountCache.has(key)) return highlightCountCache.get(key);
+  let list;
+  try {
+    // A template's content is inert: no image of the report loads for this count.
+    const tpl = document.createElement('template');
+    tpl.innerHTML = `<div>${renderMarkdown(await reportText(day, id))}</div>`;
+    list = highlightsList(tpl.content.firstElementChild);
+  } catch {
+    // No count for a report that did not load, and none kept: the next page change asks again.
+    return { added: 0, going: 0 };
+  }
+  if (list) gutterList(list);
+  const items = list ? [...list.children] : [];
+  const going = items.filter((li) => li.classList.contains('gone')).length;
+  const counts = { added: items.length - going, going };
+  highlightCountCache.set(key, counts);
+  return counts;
 }
 
 /**
