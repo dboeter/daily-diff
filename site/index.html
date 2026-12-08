@@ -40,9 +40,10 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
   <style>
-    /* Green and red mean added and going away (a Highlight's sign, a page's going-away mark);
+    /* Green and red mean added and going away (a Highlight's sign, a page's + and − marks);
        nothing else uses them: the day shown, the current page and a search match are ink or the
-       link color. --dim is for rules and scrollbars only: it fails contrast as text. */
+       link color. --dim is for rules and scrollbars only: it fails contrast as text. --off is
+       for text that is not there to read (a page the day lacks): under 4.5:1 on purpose. */
     :root {
       /* Native controls (the search field's clear button, scrollbars) follow the theme. */
       color-scheme: dark;
@@ -53,6 +54,7 @@
       --text:       #DCE3DE;
       --muted:      #8C968F;
       --dim:        #3A423D;
+      --off:        #5A635D;
       --added:      #4CC38A;
       --removed:    #F0716A;
       /* A highlight row's faint fill, and the stronger one of its sign's gutter cell. */
@@ -91,6 +93,7 @@
       --text:       #151917;
       --muted:      #59625C;
       --dim:        #C4C8C0;
+      --off:        #9DA59F;
       /* Darker than the mark's green and red: 4.5:1 on the page, on a row's fill and on its gutter cell. */
       --added:      #146C42;
       --removed:    #A83028;
@@ -189,9 +192,13 @@
     a.tab:hover { background: var(--raised); }
     .tab[aria-current] { background: var(--raised); font-weight: 600; box-shadow: inset 2px 0 0 var(--text); }
     /* A live page this day has not got: in its place, not a link. */
-    .tab.off { color: var(--muted); }
+    .tab.off { color: var(--off); }
     .tab .short { display: none; }
-    .tab .gone { font-family: var(--mono); font-weight: 600; color: var(--removed); }
+    .tab .signs { display: flex; gap: 6px; font-family: var(--mono); font-size: 13px; font-weight: 600; }
+    /* No count shown: no empty flex item, which would still take the tab's gap. */
+    .tab .signs:not(:has(> :not([hidden]))) { display: none; }
+    .tab .add { color: var(--added); }
+    .tab .gone { color: var(--removed); }
 
     /* ── The contents of a long report, under the page list ── */
     #rail:empty { display: none; }
@@ -429,7 +436,7 @@
       .tab { padding: 4px 0; margin: 0; border-radius: 0; font-size: 15px; }
       a.tab:hover { background: none; text-decoration: underline; text-decoration-color: var(--link); }
       .tab[aria-current] { background: none; box-shadow: inset 0 -2px 0 var(--text); }
-      .tab .gone { margin-left: -4px; }
+      .tab .signs { margin-left: -4px; }
       #rail { display: none; }
       .md details.toc { display: block; }
     }
@@ -697,7 +704,7 @@ document.getElementById('dayBtn').onclick = () => {
   const day = calDlg.querySelector('[aria-current]');
   if (!day) return;
   body.scrollTop += day.getBoundingClientRect().top - body.getBoundingClientRect().top - body.clientHeight / 2;
-  // Tab and the arrow keys start from the day shown, not from the first day of the newest month.
+  // Tab and the arrow keys start from the day shown, not from the first day of the oldest month.
   day.focus({ preventScroll: true });
 };
 
@@ -1105,7 +1112,8 @@ function syncShell(date, report) {
     // A weekly page of another day says which, off screen and on hover: its group's name has no date.
     const from = d === date ? '' : escapeHtml(dayLabel(d, d.slice(0, 4) !== date.slice(0, 4)));
     return `<a class="tab" href="#${pageKey(d, id)}" data-id="${escapeHtml(id ?? '')}"${d === date && id === report ? ' aria-current="page"' : ''}${from ? ` title="${escapeHtml(name)} of ${from}"` : ''}>` +
-      `${labels}${from ? `<span class="sr">, ${from}</span>` : ''}<span class="gone" title="A highlight of this page is going away" hidden><span aria-hidden="true">−</span><span class="sr">, something is going away</span></span></a>`;
+      `${labels}${from ? `<span class="sr">, ${from}</span>` : ''}<span class="signs">` +
+      '<span class="add" hidden></span><span class="gone" hidden></span></span></a>';
   };
   const live = livePages();
   const own = entry ? entry.reports.filter((id) => !WEEKLY.includes(id) && !live.includes(id)) : [];
@@ -1116,7 +1124,7 @@ function syncShell(date, report) {
     // The group's name has no date, which read as stale by the end of the week: "Weekly" for
     // the day's own pages, "Latest weekly" for another day's.
     (week.length ? `<div class="grp"><p class="grp-name">${week.every((w) => w.date === date) ? 'Weekly' : 'Latest weekly'}</p>${week.map((w) => tab(w.date, w.id, true)).join('')}</div>` : '');
-  markGoing();
+  markSigns();
 
   calDlg.querySelectorAll('a.cal-day').forEach((a) => {
     if (a.dataset.date === date) a.setAttribute('aria-current', 'date'); else a.removeAttribute('aria-current');
@@ -1126,21 +1134,30 @@ function syncShell(date, report) {
 }
 
 /**
- * Marks each page in the list whose highlights hold one going away (− in the page list), from
- * the highlights of the page's own day: the week group's pages are another day's.
+ * Marks each page in the list with the count of its highlights by sign, like a pull request's
+ * +x −y (a zero is left out), from the highlights of the page's own day: the week group's pages
+ * are another day's.
  */
-async function markGoing() {
+async function markSigns() {
   for (const a of document.querySelectorAll('#tabList a.tab')) {
     const [day, id] = a.getAttribute('href').slice(1).split('/');
     if (!id || day < SIGNED_SINCE) continue;
     const items = (await dayFile(day, 'highlights.json'))?.[id];
-    a.querySelector('.gone').hidden = !(Array.isArray(items) && items.some((h) => typeof h === 'string' && h.startsWith(`${GOING_AWAY} `)));
+    const lines = Array.isArray(items) ? items.filter((h) => typeof h === 'string') : [];
+    const going = lines.filter((h) => h.startsWith(`${GOING_AWAY} `)).length;
+    const count = (el, n, sign, what) => {
+      el.hidden = n === 0;
+      el.title = `${n} ${what}`;
+      el.innerHTML = `<span aria-hidden="true">${sign}${n}</span><span class="sr">, ${n} ${what}</span>`;
+    };
+    count(a.querySelector('.add'), lines.length - going, '+', 'new');
+    count(a.querySelector('.gone'), going, '−', 'going away');
   }
 }
 
 /**
- * The archive: a month grid per month from the reader's today back to the first digest, newest
- * first; a day with a digest links its overview. The legend sits in the dialog's header.
+ * The archive: a month grid per month from the first digest to the reader's today, oldest first
+ * (so it reads top to bottom like the days in a month); a day with a digest links its overview. The legend sits in the dialog's header.
  */
 function buildCalendar(dates) {
   const byDate = new Map(dates.map((d) => [d.date, d]));
@@ -1154,7 +1171,7 @@ function buildCalendar(dates) {
   for (let [y, m] = lastDay.split('-').map(Number); ; m--) {
     if (m === 0) [y, m] = [y - 1, 12];
     const month = `${y}-${String(m).padStart(2, '0')}`;
-    months.push(month);
+    months.unshift(month);
     if (month <= firstMonth) break;
   }
   const html = months.map((month) => {
