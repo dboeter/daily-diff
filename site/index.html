@@ -939,6 +939,7 @@ function findOnPage() {
   const show = (el) => {
     for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
     el.scrollIntoView({ block: 'center' });
+    pinToc(el);
     // The keyboard goes on from the match, not from the page title.
     el.tabIndex = -1;
     el.focus({ preventScroll: true });
@@ -1496,6 +1497,18 @@ function decorateReport(root, date, report) {
 
 // The contents list in the page column marks the section being read.
 let tocSpy = null;
+// The place the page itself scrolled to (a contents entry, a highlight's section, a search match):
+// its section stays marked until the reader scrolls. Read from the scroll position, a heading
+// near the page's end or one right above a subheading is never the one marked.
+let tocPin = null;
+const pinToc = (el) => {
+  tocPin = el;
+  tocSpy?.();
+};
+for (const type of ['wheel', 'touchstart', 'pointerdown']) window.addEventListener(type, () => (tocPin = null), { passive: true });
+window.addEventListener('keydown', (e) => {
+  if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) tocPin = null;
+});
 
 /**
  * The contents of a long report: its `##` sections and the `###` under them (a repo section's
@@ -1518,6 +1531,7 @@ function addToc(root) {
       e.preventDefault();
       h.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       focusHeading(h);
+      pinToc(h);
     };
     const li = document.createElement('li');
     if (h.tagName === 'H3') li.className = 'sub';
@@ -1553,11 +1567,19 @@ function addToc(root) {
   // the page's end it is the last one, which may never scroll up to that line.
   const spy = () => {
     let here = listed[0];
-    for (const h of listed) {
-      if (h.getBoundingClientRect().top > 120) break;
-      here = h;
+    if (tocPin?.isConnected) {
+      // The pinned place's section: the last listed heading at or before it.
+      for (const h of listed) {
+        if (h !== tocPin && !(h.compareDocumentPosition(tocPin) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+        here = h;
+      }
+    } else {
+      for (const h of listed) {
+        if (h.getBoundingClientRect().top > 120) break;
+        here = h;
+      }
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) here = listed.at(-1);
     }
-    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) here = listed.at(-1);
     links.forEach((a, h) => a.classList.toggle('here', h === here));
   };
   tocSpy = spy;
@@ -1624,6 +1646,7 @@ async function loadReport(date, report, push = true) {
     if (jump) {
       jump.scrollIntoView();
       focusHeading(jump);
+      pinToc(jump);
     }
     pendingFind = null;
     pendingJump = null;
