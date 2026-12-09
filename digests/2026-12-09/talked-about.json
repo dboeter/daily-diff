@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hn:50812001",
+    "source": "hn",
+    "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
+    "url": "https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50812001",
+    "points": 565,
+    "comments": 299,
+    "topic": "policy",
+    "counts": "565 points, 299 comments"
+  },
+  {
+    "id": "hn:50811208",
+    "source": "hn",
+    "title": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+    "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50811208",
+    "points": 181,
+    "comments": 173,
+    "topic": "policy",
+    "counts": "181 points, 173 comments"
+  },
+  {
+    "id": "hn:50809071",
+    "source": "hn",
+    "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+    "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50809071",
+    "points": 896,
+    "comments": 582,
+    "topic": "other",
+    "counts": "896 points, 582 comments"
+  },
+  {
+    "id": "hn:50796504",
+    "source": "hn",
+    "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
+    "url": "https://news.ycombinator.com/item?id=50796504",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50796504",
+    "points": 486,
+    "comments": 438,
+    "topic": "other",
+    "counts": "486 points, 438 comments"
+  },
+  {
+    "id": "hn:50810899",
+    "source": "hn",
+    "title": "State of AI, 2026",
+    "url": "https://openrouter.ai/state-of-ai/2026",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50810899",
+    "points": 477,
+    "comments": 164,
+    "topic": "models",
+    "counts": "477 points, 164 comments"
+  },
+  {
+    "id": "devto:5213376",
+    "source": "devto",
+    "title": "The Third Cup: 30 Seconds to Write, 3 Hours to Debug",
+    "url": "https://dev.to/thethirdcup/the-third-cup-30-seconds-to-write-3-hours-to-debug-32om",
+    "discussionUrl": "https://dev.to/thethirdcup/the-third-cup-30-seconds-to-write-3-hours-to-debug-32om",
+    "points": 62,
+    "comments": 54,
+    "topic": "other",
+    "counts": "62 reactions, 54 comments"
+  }
+]

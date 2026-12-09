@@ -41,7 +41,9 @@
     "minimax/minimax-m4": "2026-12-04",
     "~recursive/flint-latest:free": "2026-12-04",
     "recursive/flint-v1.1:free": "2026-12-04",
-    "qwen/qwen4-35b-a3b": "2026-12-05"
+    "qwen/qwen4-35b-a3b": "2026-12-05",
+    "google/gemini-nano-banana-3": "2026-12-09",
+    "meta/muse-ember-1.1:free": "2026-12-09"
   },
   "stages": {}
 }

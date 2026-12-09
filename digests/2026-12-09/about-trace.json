@@ -1,0 +1,12 @@
+{
+"models": ["jev-1.14.0"],
+"rankedBy": "jev",
+"about_min": 0.65,
+"not_about": 2,
+"items": [
+{"id":"post:duckdb.org/2026/12/08/create-extension-repository.html#duckdb","title":"Third-Party Extension Repositories for DuckDB","project":"DuckDB","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.97},"decided":null},
+{"id":"post:pola.rs/posts/fast-object-store-reads#polars","title":"Filling the pipe: up to 4× faster cloud reads in Polars","project":"Polars","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.98},"decided":null},
+{"id":"post:dagster.io/blog/airflow-3-assets-vs-dagster#dbt-core","title":"Airflow 3 has assets now. What’s still different about Dagster?","project":"dbt Core","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.3},"decided":null},
+{"id":"post:dagster.io/blog/airflow-3-assets-vs-dagster#dagster","title":"Airflow 3 has assets now. What’s still different about Dagster?","project":"Dagster","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.57},"decided":null}
+]
+}

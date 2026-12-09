@@ -1,0 +1,17 @@
+{
+  "ai-agents": [
+    "OpenAI Codex rust-v0.175.0 removes the legacy codex cloud and codex apply commands and deprecates the -c/--config flag, replacing them with codex exec --cloud for scripted Cloud runs.",
+    "OpenShell v0.1.12 requires gateways and supervisors to be upgraded together because older supervisors cannot serve routes with the new gateway, and it changes firewall_rule.name to reference the allowing/denying policy instead of the connection policy, breaking existing log queries."
+  ],
+  "ai-models": [
+    "Google's Nano Banana 3 image generation model is now on OpenRouter with 131K context, offering transparent backgrounds, consistent characters, and durable multi-turn edits according to the Google blog.",
+    "Meta's Muse Ember 1.1 lightweight execution model is available free on OpenRouter with 1M context, targeting high-volume coding and agent subtasks per Meta AI research."
+  ],
+  "ai-policy": [
+    "The EU is drafting carve-outs in the upcoming Quality Jobs Act that would permit employers to use brain-scanning devices to monitor worker fatigue but not productivity. The NSA has reportedly asked Google, OpenAI, and Anthropic to pause AI research into cryptography, raising concerns about European dependence on US technology. The New York Department of Financial Services has issued a request for information on consumer-facing agentic AI systems."
+  ],
+  "ai-data": [
+    "Azure Databricks users on Databricks Runtime 19+ and serverless: rebuild source structs so field names, order, and values match the intended target schema before December 10, 2026, when INSERT...BY NAME matches nested struct fields by name, positional inserts match by position, and MERGE/UPDATE match struct fields by name inside maps and nested arrays, rejecting writes that rely on legacy matching.",
+    "− Azure Databricks users of GPT-5, GPT-5 mini, and GPT-5 nano: migrate to GPT-6.1 Sol, GPT-6.1 Terra, and GPT-6 Luna respectively by December 11, 2026, when all three models are retired."
+  ]
+}

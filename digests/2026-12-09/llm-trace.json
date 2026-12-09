@@ -1,0 +1,22 @@
+{
+"attempted": 12,
+"failed": 0,
+"cost_usd": 0,
+"usage": {
+"nvidia/nemotron-3-ultra-550b-a55b:free": {"calls":12,"input_tokens":24371,"output_tokens":20197,"reasoning_tokens":17081,"cost_usd":0}
+},
+"calls": [
+{"label":"infra","outcome":"ok","chars":793,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":2149,"output_tokens":1182,"reasoning_tokens":978,"cost_usd":0},
+{"label":"spotted-summaries","outcome":"ok","chars":1782,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1351,"output_tokens":2157,"reasoning_tokens":1743,"cost_usd":0},
+{"label":"agents","outcome":"ok","chars":1710,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":3426,"output_tokens":1764,"reasoning_tokens":1293,"cost_usd":0},
+{"label":"models-summaries","outcome":"ok","chars":483,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":916,"output_tokens":871,"reasoning_tokens":767,"cost_usd":0},
+{"label":"data-databricks","outcome":"ok","chars":770,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":2466,"output_tokens":825,"reasoning_tokens":590,"cost_usd":0},
+{"label":"agents-highlights","outcome":"ok","chars":724,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":2153,"output_tokens":892,"reasoning_tokens":720,"cost_usd":0},
+{"label":"policy-summaries","outcome":"ok","chars":787,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":715,"output_tokens":1306,"reasoning_tokens":1153,"cost_usd":0},
+{"label":"policy","outcome":"ok","chars":464,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1153,"output_tokens":1181,"reasoning_tokens":1092,"cost_usd":0},
+{"label":"models-highlights","outcome":"ok","chars":569,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1887,"output_tokens":837,"reasoning_tokens":704,"cost_usd":0},
+{"label":"data-data_stack","outcome":"ok","chars":865,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1718,"output_tokens":2677,"reasoning_tokens":2451,"cost_usd":0},
+{"label":"data-vendor-summaries","outcome":"ok","chars":3090,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":2399,"output_tokens":4414,"reasoning_tokens":3722,"cost_usd":0},
+{"label":"data-highlights","outcome":"ok","chars":814,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":4038,"output_tokens":2091,"reasoning_tokens":1868,"cost_usd":0}
+]
+}
