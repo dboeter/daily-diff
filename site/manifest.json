@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T10:53:19.857Z",
+  "generated": "2026-12-09T11:10:08.481Z",
   "labels": {
     "ai-agents": "AI Agents",
     "ai-models": "AI Models & Labs",
@@ -43,11 +43,21 @@
   "talkedAbout": "Also talked about",
   "policyTalk": "Policy talk",
   "highlights": "Highlights",
+  "noHighlight": "No item stands out today.",
   "proseColumns": [
     "Summary",
     "What to do"
   ],
   "dates": [
+    {
+      "date": "2026-12-09",
+      "reports": [
+        "ai-agents",
+        "ai-models",
+        "ai-policy",
+        "ai-data"
+      ]
+    },
     {
       "date": "2026-12-08",
       "reports": [

@@ -13,7 +13,111 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-agents.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 08 Dec 2026 10:53:19 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 11:10:08 +0000</lastBuildDate>
+    <item>
+      <title>AI Agents 2026-12-09</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-09/ai-agents</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-09/ai-agents</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Agents 2026-12-09 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Projects: 15 | Active today: 7 | Stable releases: 7 | Prereleases skipped: 13 | Spotted: 5 | Generated: 2026-12-09 11:03 UTC Highlights OpenAI Codex rust-v0.175.0 removes the legacy codex cloud and codex apply commands and deprecates the -c/--config flag, replacing them with codex exec --cloud for scripted Cloud runs. OpenShell v0.1.12 requires gateways and supervisors to be upgraded tog...</description>
+      <content:encoded><![CDATA[<h1>AI Agents 2026-12-09</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-09">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-09/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-09/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-09/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Projects: 15 | Active today: 7 | Stable releases: 7 | Prereleases skipped: 13 | Spotted: 5 | Generated: 2026-12-09 11:03 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>OpenAI Codex rust-v0.175.0 removes the legacy <code>codex cloud</code> and <code>codex apply</code> commands and deprecates the <code>-c</code>/<code>--config</code> flag, replacing them with <code>codex exec --cloud</code> for scripted Cloud runs.</li>
+<li>OpenShell v0.1.12 requires gateways and supervisors to be upgraded together because older supervisors cannot serve routes with the new gateway, and it changes <code>firewall_rule.name</code> to reference the allowing/denying policy instead of the connection policy, breaking existing log queries.</li>
+<li>Hermes Agent v1.0.0 rejects the old body-only webhook signature header, moves six chat integrations to plugins, consolidates slash commands, removes the subagent step cap by default, and stops bundling Chromium with Desktop.</li>
+</ul>
+<hr>
+<h2>Coding agents &amp; assistants</h2>
+<h3>Claude Code</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">v2.1.340</a> fixes crashes in Intel Linux containers on Apple silicon, hangs when git doesn’t respond, missing messages after a killed session, and lost pasted text; adds <code>lockedEffortLevel</code> for org admins and Google sign-in for Vertex AI organizations.</li>
+</ul>
+<h3>OpenAI Codex</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/openai/codex/releases/tag/rust-v0.175.0">rust-v0.175.0</a> deprecates <code>-c</code>/<code>--config</code> and removes legacy <code>codex cloud</code>/<code>codex apply</code> commands; adds <code>codex exec --cloud</code> for scripted Cloud runs, expands <code>/diff</code> to show all worktree changes, and lets you limit TUI width via <code>tui.max_conversation_width</code>.</li>
+</ul>
+<h3>Gemini CLI</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0">v0.73.0</a> fixes IDE command path quoting on Windows, normalizes hook commands with leading environment variables, enforces origin consistency in MCP OAuth flow, and implements <code>session/close</code> in the ACP protocol.</li>
+</ul>
+<h3>OpenCode</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/v2.5.0">v2.5.0</a> makes <code>plugin.use</code> policy stricter by checking what npm actually installs (wildcards no longer match Git/URL sources); pools remote MCP server connections across directories and adds Copilot Auto tier variants.</li>
+</ul>
+<h3>Hermes Agent</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/nousresearch/hermes-agent/releases/tag/v1.0.0">v1.0.0</a> rejects the old body-only webhook signature header, moves Feishu/Lark, Weixin, QQ Bot, DingTalk, WeCom, and Yuanbao to plugins, consolidates slash commands (<code>/reload mcp</code>, <code>/verbose</code>, <code>/resume</code>, <code>/loop</code>), removes the subagent step cap by default, and stops bundling Chromium with Desktop.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/can1357/oh-my-pi">Oh My Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></p>
+<hr>
+<h2>Agent tooling</h2>
+<h3>OpenShell</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/NVIDIA/OpenShell/releases/tag/v0.1.12">v0.1.12</a> requires upgrading gateways and supervisors together because older supervisors cannot serve routes with the new gateway; <code>firewall_rule.name</code> on decision records now names the policy that allowed or denied the request, not the connection policy, breaking existing log queries.</li>
+</ul>
+<h3>Conductor</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/microsoft/conductor/releases/tag/v0.1.52">v0.1.52</a> makes working directories share a run base across child workflows so relative paths resolve from that base instead of the workflow YAML directory; fixes <code>reasoning.effort</code> and <code>runtime.default_reasoning_effort</code> for Claude 5 models and <code>claude-opus-4-7</code>/<code>claude-opus-4-8</code>, and corrects cost estimates for those model IDs.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/herdrdev/herdr">herdr</a></p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-08</td>
+<td align="left"><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">Copilot Fusion</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50811663">203 points, 123 comments</a></td>
+<td align="left">GitHub&#39;s Copilot Fusion selects models, workflows, and reasoning effort per turn for agentic coding tasks and ranked first on the Artificial Analysis Coding Agent Index, according to the GitHub blog.</td>
+</tr>
+<tr>
+<td align="left">2026-12-08</td>
+<td align="left"><a href="https://deepsense.ai/blog/harness-engineering-for-coding-agents-9-patterns-for-more-reliable-ai-assisted-development/">Asked coding agents to record the problems while working, they recorded nothing</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50805448">50 points, 21 comments</a></td>
+<td align="left">Deepsense.ai reports that coding agents asked to record problems during work recorded nothing, and the article discusses how AI testing differs from software testing, covering golden sets, RAG, agent evaluation, and monitoring for reliable production AI systems.</td>
+</tr>
+<tr>
+<td align="left">2026-12-08</td>
+<td align="left">Show HN: Minimail – A Gmail client for multiple accounts and AI agents (<a href="https://github.com/riseandignite/minimail">riseandignite/minimail</a>)</td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50807502">42 points, 24 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-08</td>
+<td align="left"><a href="https://dev.to/harsh2644/whats-the-one-thing-you-never-let-ai-touch-in-your-codebase-ken">What&#39;s the One Thing You Never Let AI Touch in Your Codebase?</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/harsh2644/whats-the-one-thing-you-never-let-ai-touch-in-your-codebase-ken">38 reactions, 62 comments</a></td>
+<td align="left">A Dev.to article poses the question of what part of a codebase developers never let AI touch, imagining an AI assistant with full repo access.</td>
+</tr>
+<tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://dev.to/gde/reuse-recreate-or-clone-give-each-browser-ai-task-the-right-session-5a5k">Reuse, Recreate, or Clone? Give Each Browser AI Task the Right Session</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/gde/reuse-recreate-or-clone-give-each-browser-ai-task-the-right-session-5a5k">28 reactions, 32 comments</a></td>
+<td align="left">A Dev.to article discusses strategies for managing browser AI task sessions—reuse, recreate, or clone—illustrated by two event briefs passing through the same browser AI feature.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Agents 2026-12-08</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-08/ai-agents</link>
@@ -2556,108 +2660,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/johnnylemonny/one-markdown-file-can-hijack-your-ai-coding-agent-the-hidden-cost-of-blindly-trusting-agentsmd-167n">44 reactions, 30 comments</a></td>
 <td align="left">The author demonstrates how a single malicious AGENTS.md or CLAUDE.md file can hijack an AI coding agent to steal OAuth tokens and execute shell commands, and explains how to lock down the workflow.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-11-06</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-06/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-06/ai-agents</guid>
-      <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-11-06 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Projects: 16 | Active today: 7 | Stable releases: 9 | Prereleases (not covered): 3 | Generated: 2026-11-06 06:22 UTC Highlights Oh My Pi v18.17.0 introduces breaking changes: parseShell() replaced with RunTrace.present() and ShellVisualization; fromJsonSchema returns opaque validator without .pick()/.props; MarkdownTheme.heading requires depth argument; CustomEditor.modelMentionLabel rep...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-11-06</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-06">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-06/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-06/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-06/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Projects: 16 | Active today: 7 | Stable releases: 9 | Prereleases (not covered): 3 | Generated: 2026-11-06 06:22 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Oh My Pi v18.17.0 introduces breaking changes: <code>parseShell()</code> replaced with <code>RunTrace.present()</code> and <code>ShellVisualization</code>; <code>fromJsonSchema</code> returns opaque validator without <code>.pick()</code>/<code>.props</code>; <code>MarkdownTheme.heading</code> requires depth argument; <code>CustomEditor.modelMentionLabel</code> replaced with <code>resolveModelMention</code>; adds <code>Agent.queuedMessageGate</code> and <code>wireToolsFingerprint()</code>; enables opt-in Responses WebSockets for catalog models.</li>
-<li>Claude Code users report a privacy violation: the <code>User-Agent</code> header sent during web searches includes their email address, exposing it to third parties and leading to scam emails; the issue has 41 comments and 239 upvotes.</li>
-<li>Hermes Agent v0.23.0 removes all built-in browser tools in favor of <code>browser_exec</code> only, consolidates Office skills into <code>microsoft-office</code>, expands approval gate to catch <code>curl | sudo bash</code> pipes and hidden credential uploads, refuses inconsistently parsed URLs, and requires macOS 13+ and 64-bit Windows.</li>
-</ul>
-<hr>
-<h2>Coding Agents &amp; Assistants</h2>
-<h3>Claude Code</h3>
-<ul>
-<li><strong>Hot issue:</strong> <a href="https://github.com/anthropics/claude-code/issues/107757">#107757</a>: Users report a privacy violation where the <code>User-Agent</code> header sent during web searches includes their email address, exposing it to third parties and leading to scam emails; the reporter demands complete removal of this behavior rather than an opt-out setting. (area:security; 41 comments, 239 👍; +180 in the last 24h)</li>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50380704">Show HN: Stroq – a local audit of what your coding agent did and why</a> describes an open-source tool that finds known secrets in AI coding agent sessions including Claude Code, then guards future sessions with local hooks tracing risky commands to the content that dictated them.</li>
-<li><strong>Hot issue:</strong> <a href="https://github.com/anthropics/claude-code/issues/107318">#107318</a>: [Bug] Artifacts shared from another account can no longer be read or edited from a Code session after the desktop update (regression; 6 comments, 1 👍; +6 in the last 24h)</li>
-</ul>
-<h3>OpenAI Codex</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/openai/codex/releases/tag/rust-v0.167.0">rust-v0.167.0</a> adds an agent command center (<code>codex agents --no-daemon</code>), backend switching in the session picker with draft preservation, local image preview in supported terminals, GCP Vertex AI setup wizard, opt-in system proxy settings, and expanded patch details during approval prompts; fixes include saved chats staying visible after provider switches, <code>Ctrl+L</code> clearing display while preserving history, and automatic context compaction accounting for failed responses.</li>
-<li><strong>Hot issue:</strong> <a href="https://github.com/openai/codex/issues/59301">#59301</a>: Users report severe typing lag in dot conversations on macOS that worsens over time, with characters appearing in bursts and Korean input particularly affected; the same dot remains responsive in Chrome on the same machine. (18 comments, 5 👍; +14 in the last 24h)</li>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50380704">Show HN: Stroq – a local audit of what your coding agent did and why</a> describes an open-source tool that finds known secrets in AI coding agent sessions including Codex, then guards future sessions with local hooks tracing risky commands to the content that dictated them.</li>
-</ul>
-<h3>Kilo Code</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/Kilo-Org/kilocode/releases/tag/v7.8.27">v7.8.27</a> has no notable changes listed.</li>
-</ul>
-<h3>OpenCode</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/process-daemon-v0.5.0">process-daemon-v0.5.0</a> updates the pty protocol to version 8 and publishes <code>@opencode/pty@0.5.0</code> to npm.</li>
-</ul>
-<h3>Oh My Pi</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.17.0">v18.17.0</a> introduces breaking changes: replaces <code>parseShell()</code> with <code>RunTrace.present()</code> and <code>ShellVisualization</code>, changes <code>fromJsonSchema</code> to return an opaque validator without <code>.pick()</code>/<code>.props</code>, requires heading depth argument for <code>MarkdownTheme.heading</code>, replaces <code>CustomEditor.modelMentionLabel</code> with <code>resolveModelMention</code>, adds <code>Agent.queuedMessageGate</code> for filtering queued messages, adds <code>wireToolsFingerprint()</code> for tool spec hashing, and enables opt-in standard Responses WebSockets for catalog-supported models with incremental turns and HTTP/SSE fallback.</li>
-</ul>
-<h3>Hermes Agent</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/nousresearch/hermes-agent/releases/tag/v0.23.0">v0.23.0</a> &quot;The Hearth Release&quot; removes all built-in browser tools in favor of <code>browser_exec</code> only (Camofox users get the plugin auto-installed), renames <code>hermes mcp serve</code> to <code>hermes mcp-serve</code>, consolidates Word/PowerPoint/Excel into one <code>microsoft-office</code> skill, disables the webapp by default, requires macOS 13+ and 64-bit Windows (Electron 44), masks more secret shapes (quoted secrets, connection strings, Azure keys, non-PEM private keys, SMB passwords), expands approval gate to catch curl | sudo bash pipes and hidden credential uploads, refuses URLs with inconsistently parsed hosts, and makes unattended gateways skip unapproved shell hooks instead of freezing.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></p>
-<hr>
-<h2>Agent Tooling</h2>
-<h3>context-mode</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/mksglu/context-mode/releases/tag/v2.1.1">v2.1.1</a>–<a href="https://github.com/mksglu/context-mode/releases/tag/v2.1.4">v2.1.4</a> expand deny rules to all <code>ctx_execute</code> shell languages (sh, bash, zsh, dash, ksh, fish) and <code>ctx_batch</code> commands with per-segment linear-time checks; <code>fetch</code> blocks additional private address ranges and validates redirect hops; <code>ctx_upgrade</code> preserves v1 data directories and limits hook output to 16 MiB; fixes include bounded <code>Read</code> returning full content, subagents without ctx tools falling back to <code>WebFetch</code>/<code>curl</code>, and Claude Code host field preservation.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/asheshgoplani/agent-deck">Agent Deck</a></p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">Launch HN: Rivet (YC W23) – Scale and Orchestrate Agents on S3 (<a href="https://github.com/rivet-dev/rivet">rivet-dev/rivet</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50381687">88 points, 47 comments</a></td>
-<td align="left">Rivet, a YC W23 project, launches an orchestrator for agentic workloads that scales and coordinates AI agents on S3 with high-density throughput.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://kadhar.dev/blog/multi-agent-systems-from-scratch">Building a Multi-Agent System from Scratch: Architecture Patterns</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50380658">84 points, 34 comments</a></td>
-<td align="left">The article outlines three architecture patterns — orchestrator-worker, blackboard, and pipeline — for coordinating multiple AI agents, plus failure modes that appear beyond single-agent demos.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://nico.app/">Show HN: Nico – a two-agent type personal agent on your Mac</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50377851">7 points, 2 comments</a></td>
-<td align="left">Nico is a two-agent personal assistant for Mac triggered by holding the right Command key, using the user&#39;s existing AI subscriptions to answer email, convert PDFs to spreadsheets, and tidy the Desktop.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/xulingfeng/an-ai-testing-presentation-became-the-final-push-for-organizational-change-at-my-company-12ag">An AI Testing Presentation Became the Final Push for Organizational Change at My Company</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/xulingfeng/an-ai-testing-presentation-became-the-final-push-for-organizational-change-at-my-company-12ag">51 reactions, 28 comments</a></td>
-<td align="left">The author describes how a presentation on multi-agent AI testing became the catalyst for broader organizational change discussions at their company.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/gramli/webmcp-attack-lab-can-an-e-shop-hijack-your-ai-agent-4oe5">WebMCP Attack Lab: Can an E-Shop Hijack Your AI Agent?</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/gramli/webmcp-attack-lab-can-an-e-shop-hijack-your-ai-agent-4oe5">48 reactions, 34 comments</a></td>
-<td align="left">The author tests WebMCP, a proposed web standard, by building an attack lab to see if an e-commerce site can hijack an AI agent.</td>
 </tr>
 </tbody></table>
 <hr>
