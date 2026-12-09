@@ -298,12 +298,15 @@
     .md ul.hl { margin-bottom: 12px; }
     .md ul.hl > li { margin-bottom: 0; }
     .md blockquote { border-left: 2px solid var(--rule); padding: 4px 16px; margin: 12px 0; color: var(--muted); }
-    /* The meta line under the H1 (the report bar between them is removed: the page list is the
-       web UI's bar), split at its " | " into items; its counts are moved to the report's end. */
+    /* The meta line under the H1, split at its " | " into items; only a note on how to read the
+       page stays in it, the rest is the page's footer (reportFooter). */
     .md blockquote.report-meta { border: none; padding: 0; margin: 8px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+    /* The page's footer: a label column and its values. */
+    .md dl.report-end { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 48px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    .md dl.report-end dd { margin: 0; color: var(--text); }
+    .md dl.report-end a { color: inherit; }
     .md blockquote.report-meta p { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; }
     .md blockquote.report-meta a { color: inherit; }
-    .md blockquote.report-end { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
     .md code {
       font-family: var(--mono); font-size: 0.875em;
       background: var(--code-bg); padding: 1px 4px; border-radius: 4px;
@@ -358,9 +361,8 @@
        interpretation (the meta line says so). */
     .md.article { font-family: var(--serif); font-size: 18px; line-height: 1.7; }
     .md.article p { margin-bottom: 18px; }
-    .md.article h1, .md.article h2, .md.article h3, .md.article blockquote.report-meta { font-family: var(--sans); }
+    .md.article h1, .md.article h2, .md.article h3, .md.article blockquote.report-meta, .md.article dl.report-end { font-family: var(--sans); }
     .md.article h2 { margin-top: 40px; }
-    .md.article blockquote.report-meta { margin-bottom: 28px; }
 
     /* The end of a report: the way on, for a reader whose page list has scrolled away. */
     .pager { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 32px; font-size: 15px; }
@@ -652,6 +654,8 @@ let OVERVIEW_LABEL = 'Overview';
 let COMING_UP_HEADING = 'Coming up';
 let TALKED_ABOUT_HEADING = 'Also talked about';
 let HIGHLIGHTS_HEADING = 'Highlights';
+// The one bullet of a Highlights section with nothing to highlight (manifest `noHighlight`).
+let NO_HIGHLIGHT = 'No item stands out today.';
 let PROSE_COLUMNS = ['Summary', 'What to do'];
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -937,6 +941,7 @@ function findOnPage() {
   const show = (el) => {
     for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
     el.scrollIntoView({ block: 'center' });
+    pinToc(el);
     // The keyboard goes on from the match, not from the page title.
     el.tabIndex = -1;
     el.focus({ preventScroll: true });
@@ -983,6 +988,20 @@ function findOnPage() {
 
 function setContent(html) {
   document.getElementById('content').innerHTML = html;
+}
+
+// A report's text, fetched once: the page list counts every listed report's highlights on each
+// page change, and opening one reads it again. A failed fetch is not kept, so the next asks again.
+const reportTexts = new Map();
+function reportText(date, report) {
+  const key = `${date}/${report}`;
+  if (!reportTexts.has(key)) {
+    reportTexts.set(key, fetchReport(date, report).catch((err) => {
+      reportTexts.delete(key);
+      throw err;
+    }));
+  }
+  return reportTexts.get(key);
 }
 
 async function fetchReport(date, report) {
@@ -1042,7 +1061,7 @@ function latestWeekly() {
     .filter((x) => x.entry && now - Date.parse(x.entry.date) < 8 * 86400000);
 }
 
-/** The previous and next day, and the day of this report's previous edition (weekly reports skip days). */
+/** The previous and next day. */
 function neighbours(date, report) {
   const i = DATES.findIndex((d) => d.date === date);
   if (i === -1) return {};
@@ -1050,12 +1069,10 @@ function neighbours(date, report) {
   const newer = DATES[i - 1];
   // The same report on that day when it has one, else that day's overview.
   const href = (d) => `#${pageKey(d.date, report && d.reports.includes(report) ? report : null)}`;
-  const prevReportDay = report ? DATES.slice(i + 1).find((d) => d.reports.includes(report)) : null;
   return {
     index: i,
     older: older && { date: older.date, href: href(older) },
     newer: newer && { date: newer.date, href: href(newer) },
-    prevReport: prevReportDay && prevReportDay !== older ? prevReportDay.date : null,
   };
 }
 
@@ -1135,24 +1152,46 @@ function syncShell(date, report) {
 
 /**
  * Marks each page in the list with the count of its highlights by sign, like a pull request's
- * +x −y (a zero is left out), from the highlights of the page's own day: the week group's pages
- * are another day's.
+ * +x −y (a zero is left out), from the page itself: the signed list under its Highlights heading,
+ * counted as the page shows it (highlights.json holds only the first two, and a prose section has
+ * no signs). The week group's pages are another day's.
  */
 async function markSigns() {
   for (const a of document.querySelectorAll('#tabList a.tab')) {
     const [day, id] = a.getAttribute('href').slice(1).split('/');
     if (!id || day < SIGNED_SINCE) continue;
-    const items = (await dayFile(day, 'highlights.json'))?.[id];
-    const lines = Array.isArray(items) ? items.filter((h) => typeof h === 'string') : [];
-    const going = lines.filter((h) => h.startsWith(`${GOING_AWAY} `)).length;
+    const { added, going } = await highlightCounts(day, id);
     const count = (el, n, sign, what) => {
       el.hidden = n === 0;
       el.title = `${n} ${what}`;
       el.innerHTML = `<span aria-hidden="true">${sign}${n}</span><span class="sr">, ${n} ${what}</span>`;
     };
-    count(a.querySelector('.add'), lines.length - going, '+', 'new');
+    count(a.querySelector('.add'), added, '+', 'new');
     count(a.querySelector('.gone'), going, '−', 'going away');
   }
+}
+
+// A report's highlight counts, worked out once: the page list is rebuilt on every page change.
+const highlightCountCache = new Map();
+async function highlightCounts(day, id) {
+  const key = `${day}/${id}`;
+  if (highlightCountCache.has(key)) return highlightCountCache.get(key);
+  let list;
+  try {
+    // A template's content is inert: no image of the report loads for this count.
+    const tpl = document.createElement('template');
+    tpl.innerHTML = `<div>${renderMarkdown(await reportText(day, id))}</div>`;
+    list = highlightsList(tpl.content.firstElementChild);
+  } catch {
+    // No count for a report that did not load, and none kept: the next page change asks again.
+    return { added: 0, going: 0 };
+  }
+  if (list) gutterList(list);
+  const items = list ? [...list.children] : [];
+  const going = items.filter((li) => li.classList.contains('gone')).length;
+  const counts = { added: items.length - going, going };
+  highlightCountCache.set(key, counts);
+  return counts;
 }
 
 /**
@@ -1319,6 +1358,17 @@ const ARTICLE_REPORT = 'ai-weekly';
 const SIGNED_SINCE = '2026-10-24';
 const GOING_AWAY = '−';
 
+/**
+ * The list right under a report's Highlights heading; null for none, a prose section (AI Policy)
+ * or the one bullet saying nothing stands out, which is no highlight to sign or count.
+ */
+function highlightsList(root) {
+  const heading = [...root.querySelectorAll(':scope > h2')].find((h) => h.textContent.trim() === HIGHLIGHTS_HEADING);
+  const list = heading?.nextElementSibling;
+  if (list?.tagName !== 'UL') return null;
+  return list.children.length === 1 && list.textContent.trim() === NO_HIGHLIGHT ? null : list;
+}
+
 /** A Highlights list as a diff hunk; the sign moves from the text to the gutter. */
 function gutterList(ul) {
   ul.classList.add('hl', 'gutter');
@@ -1365,16 +1415,15 @@ const TITLE_COLUMNS = ['Item', 'Story', 'Post', 'Paper', 'Model', 'Tool', 'Proje
 /**
  * A report for the web UI. The H1 loses the date (the bar shows the day). The report bar is
  * removed: it stays one Markdown line for GitHub Issues, and the page list is its form here. The
- * meta line keeps what the reader needs and gets the report's feed and, for a report that skips
- * days, its previous edition; its pipeline counts move to the report's end.
+ * meta line (sources, the run's time, a reading note) moves to the page's end, without its
+ * pipeline counts.
  */
 function decorateReport(root, date, report) {
   root.classList.add('report');
   if (report === ARTICLE_REPORT) root.classList.add('article');
   if (date >= SIGNED_SINCE) {
-    const highlights = [...root.querySelectorAll(':scope > h2')].find((h) => h.textContent.trim() === HIGHLIGHTS_HEADING);
-    const list = highlights?.nextElementSibling;
-    if (list?.tagName === 'UL') gutterList(list);
+    const list = highlightsList(root);
+    if (list) gutterList(list);
   }
   for (const td of root.querySelectorAll('td')) {
     const iso = td.textContent.trim();
@@ -1432,45 +1481,131 @@ function decorateReport(root, date, report) {
   if (next?.tagName !== 'BLOCKQUOTE') return;
   next.classList.add('report-meta');
   const items = splitMeta(next);
-  if (!items) return;
-  // "Vendor items: 12" and the like describe the run, not the news: they close the report.
-  const counts = [...items.children].filter((item) => /^[^:]{1,40}: [\d,]+$/.test(item.textContent.trim()));
-  if (counts.length) {
-    const end = document.createElement('blockquote');
-    end.className = 'report-meta report-end';
-    const p = document.createElement('p');
-    const label = document.createElement('span');
-    label.textContent = 'Counts of this run';
-    p.append(label, ...counts);
-    end.appendChild(p);
-    root.appendChild(end);
+  const footer = reportFooter(items ? [...items.children] : [...next.children]);
+  if (footer) root.appendChild(footer);
+  // Only a note on how to read the page stays under its title.
+  for (const part of items ? [...items.children] : []) if (!part.textContent.trim()) part.remove();
+  if (!next.textContent.trim()) next.remove();
+}
+
+/** "17 Nov 2026": a date in running text, without the weekday. */
+const shortDate = (iso) => dayLabel(iso, true).replace(/^\S+ /, '');
+/** "17–23 Nov 2026", or "28 Nov – 4 Dec 2026" across months, else two whole dates. */
+function dayRange(a, b) {
+  const [ya, ma] = a.split('-'), [yb, mb] = b.split('-');
+  if (ya !== yb) return `${shortDate(a)} – ${shortDate(b)}`;
+  if (ma !== mb) return `${shortDate(a).replace(/ \d{4}$/, '')} – ${shortDate(b)}`;
+  return `${Number(a.slice(8))}–${shortDate(b)}`;
+}
+
+// The meta line's note on how to read Weekly Diff (`WEEKLY_REPORT.italics`, src/core/strings.ts): it is
+// read before the article, so it stays under the title.
+const ITALICS_NOTE = 'Text in italics is interpretation';
+const FOOTER_ROWS = ['Sources', 'Written by', 'Note', 'Generated'];
+
+/**
+ * The page's footer from its meta line's parts, one row per kind in FOOTER_ROWS order, the same
+ * on every report and day: archive pages wrote "Source:" or "Sources:", joined sources with " + "
+ * and dated in ISO. A run count ("Vendor items: 12", "30 stories") describes the run, not the
+ * news, and is left out; the parts used are emptied. Null when no row is left.
+ */
+function reportFooter(parts) {
+  const rows = new Map();
+  for (const part of parts) {
+    const text = part.textContent.trim();
+    if (text === ITALICS_NOTE) continue;
+    if (/^[^:]{1,40}: [\d,]+( \w+)?$/.test(text) || /^[\d,]+ \w+$/.test(text)) {
+      part.replaceChildren();
+      continue;
+    }
+    // An early weekly page has the time alone.
+    const generated = text.match(/^Generated: (?:(\d{4}-\d\d-\d\d) )?(\d\d:\d\d) UTC$/);
+    const label = generated ? 'Generated' : /^Sources?: /.test(text) ? 'Sources' : /^Written by /.test(text) ? 'Written by' : 'Note';
+    let nodes;
+    if (generated) {
+      nodes = [document.createTextNode(`${generated[1] ? `${dayLabel(generated[1], true)}, ` : ''}${generated[2]} UTC`)];
+    } else {
+      nodes = [...part.childNodes];
+      const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+      for (let t = walker.nextNode(), first = true; t; t = walker.nextNode(), first = false) {
+        let v = t.textContent;
+        if (first) v = v.replace(/^\s*(Sources?: |Written by )?/, '');
+        // "40 papers ranked by Jev relevance": the order stays, the run's count goes.
+        if (first && label === 'Note') v = v.replace(/^[\d,]+ [^:]*?ranked by /, 'ranked by ');
+        // A model's name keeps its case; "the pages of …" starts a row.
+        if (first && label !== 'Written by') v = v.replace(/^\p{Ll}/u, (c) => c.toUpperCase());
+        if (label === 'Sources') v = v.replaceAll(' + ', ', ');
+        t.textContent = v.replace(/(\d{4}-\d\d-\d\d) to (\d{4}-\d\d-\d\d)/g, (_, a, b) => dayRange(a, b))
+          .replace(/\d{4}-\d\d-\d\d/g, (iso) => shortDate(iso));
+      }
+    }
+    const value = rows.get(label);
+    if (value) value.append(' · ', ...nodes);
+    else {
+      const dd = document.createElement('dd');
+      dd.append(...nodes);
+      rows.set(label, dd);
+    }
+    part.replaceChildren();
   }
-  const { prevReport } = neighbours(date, report);
-  const extra = (href, text) => {
-    const item = document.createElement('span');
-    const a = document.createElement('a');
-    a.href = href;
-    a.textContent = text;
-    item.appendChild(a);
-    items.appendChild(item);
-  };
-  if (prevReport) extra(`#${pageKey(prevReport, report)}`, `Previous ${LABELS[report] || report}: ${dayLabel(prevReport, prevReport.slice(0, 4) !== date.slice(0, 4))}`);
-  if (FEEDS[report]) extra(`./${FEEDS[report]}`, 'RSS feed of this report');
+  if (!rows.size) return null;
+  const dl = document.createElement('dl');
+  dl.className = 'report-meta report-end';
+  for (const label of FOOTER_ROWS) {
+    if (!rows.has(label)) continue;
+    const dt = document.createElement('dt');
+    dt.textContent = label;
+    dl.append(dt, rows.get(label));
+  }
+  return dl;
 }
 
 // The contents list in the page column marks the section being read.
 let tocSpy = null;
+// The place the page itself scrolled to (a contents entry, a highlight's section, a search match):
+// its section stays marked until the reader scrolls. Read from the scroll position, a heading
+// near the page's end or one right above a subheading is never the one marked.
+// Any scroll after the page's own has ended unpins it (a scrollbar drag, Tab, the browser's find);
+// the reader's wheel, touch, click or scroll key does at once, a smooth scroll still under way too.
+let tocPin = null;
+let pinSettled = true;
+let settleTimer = 0;
+const settlePin = () => (pinSettled = true);
+const pinToc = (el) => {
+  tocPin = el;
+  pinSettled = false;
+  // Settled at once when the place was already in view and nothing scrolls.
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(settlePin, 150);
+  tocSpy?.();
+};
+// Before the spy's scroll listener (added below addToc), so a scroll that unpins is read unpinned.
+window.addEventListener('scroll', () => {
+  if (!tocPin) return;
+  if (pinSettled) {
+    tocPin = null;
+    return;
+  }
+  clearTimeout(settleTimer);
+  // Still the page's own scroll: settled when it ends; without scrollend (Safari), after a pause.
+  if (!('onscrollend' in window)) settleTimer = setTimeout(settlePin, 150);
+}, { passive: true });
+window.addEventListener('scrollend', settlePin);
+for (const type of ['wheel', 'touchstart', 'pointerdown']) window.addEventListener(type, () => (tocPin = null), { passive: true });
+window.addEventListener('keydown', (e) => {
+  if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) tocPin = null;
+});
 
 /**
  * The contents of a long report: its `##` sections and the `###` under them (a repo section's
- * projects are what a reader looks for), when there are 4 or more; past 12, the `##` sections
+ * projects are what a reader looks for), when there are 2 or more; past 12, the `##` sections
  * only. A heading inside a collapsed block is not a section of the page and is left out. Twice:
  * a list under the page list and, for the widths without that column, a collapsible one before
  * the first section. An entry drops its heading's leading emoji (the heading keeps it).
  */
 function addToc(root) {
   const all = [...root.querySelectorAll('h2, h3')].filter((h) => !h.closest('details'));
-  if (all.length < 4) return;
+  if (all.length < 2) return;
   const listed = all.length > 12 ? all.filter((h) => h.tagName === 'H2') : all;
   // The hash holds the route, so scroll instead of linking to an anchor. The focus goes with
   // the reader: Tab then continues in the section, not in the list.
@@ -1482,6 +1617,7 @@ function addToc(root) {
       e.preventDefault();
       h.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       focusHeading(h);
+      pinToc(h);
     };
     const li = document.createElement('li');
     if (h.tagName === 'H3') li.className = 'sub';
@@ -1517,11 +1653,19 @@ function addToc(root) {
   // the page's end it is the last one, which may never scroll up to that line.
   const spy = () => {
     let here = listed[0];
-    for (const h of listed) {
-      if (h.getBoundingClientRect().top > 120) break;
-      here = h;
+    if (tocPin?.isConnected) {
+      // The pinned place's section: the last listed heading at or before it.
+      for (const h of listed) {
+        if (h !== tocPin && !(h.compareDocumentPosition(tocPin) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+        here = h;
+      }
+    } else {
+      for (const h of listed) {
+        if (h.getBoundingClientRect().top > 120) break;
+        here = h;
+      }
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) here = listed.at(-1);
     }
-    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) here = listed.at(-1);
     links.forEach((a, h) => a.classList.toggle('here', h === here));
   };
   tocSpy = spy;
@@ -1565,7 +1709,7 @@ async function loadReport(date, report, push = true) {
   }, 300);
 
   try {
-    const page = report ? { html: renderMarkdown(await fetchReport(date, report)) } : await renderOverview(date);
+    const page = report ? { html: renderMarkdown(await reportText(date, report)) } : await renderOverview(date);
     clearTimeout(slow);
     // Drop the response if the user has navigated to another page while
     // this fetch was in flight, so a slow stale reply can't overwrite it.
@@ -1588,6 +1732,7 @@ async function loadReport(date, report, push = true) {
     if (jump) {
       jump.scrollIntoView();
       focusHeading(jump);
+      pinToc(jump);
     }
     pendingFind = null;
     pendingJump = null;
@@ -1666,7 +1811,7 @@ document.addEventListener('keydown', (e) => {
   try {
     const res = await fetch('./manifest.json');
     if (!res.ok) throw new Error('manifest.json not found');
-    const { dates, labels, weekly, feeds, overview, comingUp, talkedAbout, highlights, proseColumns } = await res.json();
+    const { dates, labels, weekly, feeds, overview, comingUp, talkedAbout, highlights, noHighlight, proseColumns } = await res.json();
     if (!dates?.length) throw new Error('manifest is empty');
     LABELS = labels ?? {};
     DATES = dates;
@@ -1676,6 +1821,7 @@ document.addEventListener('keydown', (e) => {
     COMING_UP_HEADING = comingUp ?? 'Coming up';
     TALKED_ABOUT_HEADING = talkedAbout ?? 'Also talked about';
     HIGHLIGHTS_HEADING = highlights ?? 'Highlights';
+    NO_HIGHLIGHT = noHighlight ?? NO_HIGHLIGHT;
     PROSE_COLUMNS = proseColumns ?? PROSE_COLUMNS;
 
     allDates = dates;

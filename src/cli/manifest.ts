@@ -6,6 +6,7 @@ import {
   COMING_UP,
   TALKED_ABOUT,
   LIVE_REPORT_IDS,
+  NO_HIGHLIGHT_NOTE,
   OVERVIEW,
   PROSE_COLUMNS,
   REPORT_ABOUT,
@@ -61,6 +62,8 @@ interface Manifest {
   policyTalk: string;
   /** The Highlights heading (SECTIONS), whose list the web UI renders as a diff hunk. */
   highlights: string;
+  /** The one bullet of a Highlights section with nothing to highlight (NO_HIGHLIGHT_NOTE): the web UI neither signs nor counts it. */
+  noHighlight: string;
   /** The table headers of prose columns (PROSE_COLUMNS): the web UI shows such a table as items. */
   proseColumns: string[];
   dates: DateEntry[];
@@ -250,6 +253,7 @@ async function main(): Promise<void> {
     talkedAbout: TALKED_ABOUT.heading,
     policyTalk: TALKED_ABOUT.policyHeading,
     highlights: SECTIONS.highlights,
+    noHighlight: NO_HIGHLIGHT_NOTE,
     proseColumns: PROSE_COLUMNS,
     dates: entries,
   };
