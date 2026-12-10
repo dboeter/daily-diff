@@ -335,6 +335,9 @@ function neutralizeGitHubRefs(text: string): string {
       .replace(/https:\/\/github\.com\//g, "https://github\u200B.com/")
       // Prevent @mention notifications — insert zero-width space after @
       .replace(/@([a-zA-Z\d](?:[a-zA-Z\d]|-(?=[a-zA-Z\d])){0,38})/g, "@\u200B$1")
+      // A rank ("at #11", "month #3") would link this repo's issue of that number. Not a URL
+      // anchor or an HTML entity (a word character, "/" or "&" before the "#").
+      .replace(/(^|[^\w/&#])#(\d+)\b/gm, "$1#\u200B$2")
   );
 }
 
