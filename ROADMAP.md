@@ -42,7 +42,7 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 
 Tickets that are part of no milestone.
 
-- [ ] T-201 PR review uses the OAuth token, not the new API key (in progress)
+- [x] T-201 PR review uses the OAuth token, not the new API key (done on 2026-12-10)
 - [x] T-199 Issue bodies: a bare #N rank does not link an old issue (done on 2026-12-10)
 - [x] T-198 Weekly Diff meta line like the other pages; replay childEnv test (done on 2026-12-10)
 - [x] T-195 Replayed pages keep the auto-generated footer (done on 2026-12-10)
