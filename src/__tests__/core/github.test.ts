@@ -531,10 +531,10 @@ describe("editGitHubIssue", () => {
   it("breaks a bare #N, which GitHub would link to that issue of the repo, and leaves link text and anchors", async () => {
     const patches = stubIssues([{ number: 5, title: "Trends 2026-12-10" }]);
     const body =
-      "entered at #11 on 2026-12-09; week #9 / month #11. (#3) [#115029](https://example.com/a#12) &#35;2 ## Models";
+      "entered at #11 on 2026-12-09; week #9 / month #11. (#3) [#115029](https://example.com/a#12) &#35;2 ## Models [top](#4) see openai/codex#7";
     await editGitHubIssue("Trends 2026-12-10", body, "trends");
     expect((JSON.parse(patches[0]!.body) as { body: string }).body).toBe(
-      "entered at #\u200B11 on 2026-12-09; week #\u200B9 / month #\u200B11. (#\u200B3) [#\u200B115029](https://example.com/a#12) &#35;2 ## Models",
+      "entered at #\u200B11 on 2026-12-09; week #\u200B9 / month #\u200B11. (#\u200B3) [#\u200B115029](https://example.com/a#12) &#35;2 ## Models [top](#4) see openai/codex#\u200B7",
     );
   });
 

@@ -324,9 +324,10 @@ const LABEL_COLORS: Record<string, string> = {
 };
 
 /**
- * Break GitHub URLs in issue body to prevent cross-repository references.
- * Inserts a zero-width space in "github.com" so GitHub's auto-linker
- * won't create "mentioned this issue" notifications on external repos.
+ * Break what GitHub's auto-linker would turn into a reference in an issue body: github.com URLs
+ * and `owner/repo#N` ("mentioned this issue" on other repos), @mentions (notifications) and a
+ * bare #N (a link to this repo's issue N). A zero-width space goes inside each, also in code
+ * spans, where it is invisible but copied with the text.
  */
 function neutralizeGitHubRefs(text: string): string {
   return (
@@ -336,8 +337,10 @@ function neutralizeGitHubRefs(text: string): string {
       // Prevent @mention notifications — insert zero-width space after @
       .replace(/@([a-zA-Z\d](?:[a-zA-Z\d]|-(?=[a-zA-Z\d])){0,38})/g, "@\u200B$1")
       // A rank ("at #11", "month #3") would link this repo's issue of that number. Not a URL
-      // anchor or an HTML entity (a word character, "/" or "&" before the "#").
-      .replace(/(^|[^\w/&#])#(\d+)\b/gm, "$1#\u200B$2")
+      // anchor, an in-page link target ("](#12)") or an HTML entity ("&#35;").
+      .replace(/(^|[^\w/&#])(?<!\]\()#(\d+)\b/gm, "$1#\u200B$2")
+      // owner/repo#N outside a URL (after a space, a bracket or the line's start).
+      .replace(/(^|[\s([])([\w.-]+\/[\w.-]+)#(\d+)\b/gm, "$1$2#\u200B$3")
   );
 }
 
