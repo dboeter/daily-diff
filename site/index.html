@@ -298,8 +298,7 @@
     .md ul.hl { margin-bottom: 12px; }
     .md ul.hl > li { margin-bottom: 0; }
     .md blockquote { border-left: 2px solid var(--rule); padding: 4px 16px; margin: 12px 0; color: var(--muted); }
-    /* The meta line under the H1 becomes the page's footer (reportFooter). */
-    /* The page's footer: a label column and its values. */
+    /* The page's footer, from the meta line under the H1 (reportFooter): a label column and its values. */
     .md dl.report-end { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 48px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; }
     .md dl.report-end dd { margin: 0; color: var(--text); }
     .md dl.report-end a { color: inherit; }
@@ -953,7 +952,7 @@ function findOnPage() {
   };
   // No h1: the search index leaves the report's title out, so a match there is never the one listed.
   for (const block of root.querySelectorAll('h2, h3, h4, p, li, td, summary, pre')) {
-    if (block.closest('.toc, .report-meta')) continue;
+    if (block.closest('.toc, .report-end')) continue;
     // Not shown at this width (a stacked table's empty cell), unless a collapsed block holds it.
     if (!block.getClientRects().length && !block.closest('details:not([open])')) continue;
     // A date cell shows "16 Nov", and the index has its ISO form, which is in the <time>
@@ -1542,7 +1541,7 @@ function reportFooter(parts) {
   }
   if (!rows.size) return null;
   const dl = document.createElement('dl');
-  dl.className = 'report-meta report-end';
+  dl.className = 'report-end';
   for (const label of FOOTER_ROWS) {
     if (!rows.has(label)) continue;
     const dt = document.createElement('dt');
