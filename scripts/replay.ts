@@ -26,6 +26,7 @@ import { execFileSync, spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { type Recording, readRecording, SOURCE_KEYS } from "../src/core/recording.ts";
 import { editGitHubIssue } from "../src/core/github.ts";
 import { LIVE_REPORT_IDS, REPORTS, reportIssueTitle } from "../src/core/strings.ts";
@@ -142,7 +143,7 @@ function latestDay(root: string): string | undefined {
  * The pipeline's environment: the recorded run's source keys, as placeholders (never sent: the
  * recording answers), so the replay asks the sources that run asked and no other.
  */
-function childEnv(file: string, rec: Recording, liveJev: boolean): NodeJS.ProcessEnv {
+export function childEnv(file: string, rec: Recording, liveJev: boolean): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = { ...process.env, DIGEST_REPLAY: file };
   // The pages still link the repo in their footer (`autoGenFooter`), as the recorded run's did.
   // Offline, or without gh, a local --recording replay goes on without it.
@@ -306,7 +307,10 @@ async function main(): Promise<void> {
   if (args.notify) execFileSync("pnpm", ["notify"], { cwd: root, stdio: "inherit" });
 }
 
-main().catch((err: unknown) => {
-  console.error(`[replay] ${err instanceof Error ? err.message : String(err)}`);
-  process.exit(1);
-});
+// Imported by its test: run only as the script.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err: unknown) => {
+    console.error(`[replay] ${err instanceof Error ? err.message : String(err)}`);
+    process.exit(1);
+  });
+}

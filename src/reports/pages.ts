@@ -52,7 +52,7 @@ import type { LlmProvider } from "../providers/index.ts";
 import type { Candidate } from "./candidates.ts";
 import { buildWeekSource, type GitHubFetch, type WeekDay, type WeekSource } from "../weekly/source.ts";
 import { fetchGitHubObject } from "../weekly/week.ts";
-import { LLM_TOKENS_WRITER, WEEKLY_CALL_LABEL, WEEKLY_WRITER, weeklyWriter } from "../weekly/writer.ts";
+import { LLM_TOKENS_WRITER, WEEKLY_CALL_LABEL, weeklyWriter } from "../weekly/writer.ts";
 import { saveLabsState, type LabsFetchResult, type LabPost, type LabsState } from "../sources/labs.ts";
 import { loadReportedState, newItems, nextReportedState, saveReportedState } from "../core/report-state.ts";
 import type { TrendingData } from "../trending/compose.ts";
@@ -480,13 +480,9 @@ export async function buildWeeklyReport(
   const outside = linksOutside(article, source.text);
   if (outside.length) warnStep(`[weekly] ${outside.length} link(s) not in the source: ${outside.join(", ")}`);
   const W = WEEKLY_REPORT;
+  // Counts, sources and the time, as on every other page: no writer, no reading note.
   const meta = REPORT_META.line(
-    [
-      W.items(source.items),
-      REPORT_META.sources(W.sources(from, dateStr)),
-      W.writtenBy(WEEKLY_WRITER.model),
-      W.italics,
-    ],
+    [W.items(source.items), REPORT_META.sources(W.sources(from, dateStr))],
     utcStr,
   );
   return { id: "ai-weekly", content: assembleReport("ai-weekly", dateStr, meta, article.trim()) };

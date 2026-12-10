@@ -13,17 +13,17 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-weekly.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 16:26:41 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 16:58:41 +0000</lastBuildDate>
     <item>
       <title>Weekly Diff 2026-12-10</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-weekly</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-10/ai-weekly</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Weekly Diff 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends Items: 353 | Sources: the pages of 2026-12-01 to 2026-12-10 | Written by claude-opus-5-5 | Text in italics is interpretation | Generated: 2026-12-10 08:12 UTC Azure Databricks has two near dates: behavior changes for Delta table writes apply starting on or after 2026-12-10, and GPT-5 and GPT-5 mini will be retired on 2026-12-11. Anthropic and OpenAI said in ...</description>
+      <description>Weekly Diff 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends Items: 353 | Sources: the pages of 2026-12-01 to 2026-12-10 | Generated: 2026-12-10 08:12 UTC Azure Databricks has two near dates: behavior changes for Delta table writes apply starting on or after 2026-12-10, and GPT-5 and GPT-5 mini will be retired on 2026-12-11. Anthropic and OpenAI said in a joint statement that their researchers separately found weaknes...</description>
       <content:encoded><![CDATA[<h1>Weekly Diff 2026-12-10</h1>
 <p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-data">🟨 Data Engineering</a> · <strong>⬜ Weekly Diff</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends">🟫 Trends</a></p>
 <blockquote>
-<p>Items: 353 | Sources: the pages of 2026-12-01 to 2026-12-10 | Written by claude-opus-5-5 | Text in italics is interpretation | Generated: 2026-12-10 08:12 UTC</p>
+<p>Items: 353 | Sources: the pages of 2026-12-01 to 2026-12-10 | Generated: 2026-12-10 08:12 UTC</p>
 </blockquote>
 <hr>
 <p>Azure Databricks has two near dates: <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-behavior-changes-for-delta-table-writes">behavior changes for Delta table writes</a> apply starting on or after 2026-12-10, and <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gpt-5-and-gpt-5-mini-will-be-retired-on-december-11-2026">GPT-5 and GPT-5 mini</a> will be retired on 2026-12-11. Anthropic and OpenAI said in a <a href="https://www.anthropic.com/news/joint-statement-cryptography">joint statement</a> that their researchers separately found weaknesses in some of the cryptography that protects the internet. In the EU, the AI Act <a href="https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply">ban on AI &#39;nudification&#39; apps</a> started to apply, and two Dutch regulators opened the <a href="https://autoriteitpersoonsgegevens.nl/actueel/toezichthouders-bieden-begeleiding-bij-innovatieve-ai-ontwikkeling">Dutch AI Regulatory Sandbox</a>.</p>

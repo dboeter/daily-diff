@@ -2,7 +2,7 @@
 
 [⬛ Overview](https://dboeter.github.io/daily-diff/#2026-12-10) · [🟪 AI Agents](https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents) · [🟦 AI Models & Labs](https://dboeter.github.io/daily-diff/#2026-12-10/ai-models) · [🟧 AI Policy](https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy) · [🟨 Data Engineering](https://dboeter.github.io/daily-diff/#2026-12-10/ai-data) · **⬜ Weekly Diff** · [🟫 Trends](https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends)
 
-> Items: 353 | Sources: the pages of 2026-12-01 to 2026-12-10 | Written by claude-opus-5-5 | Text in italics is interpretation | Generated: 2026-12-10 08:12 UTC
+> Items: 353 | Sources: the pages of 2026-12-01 to 2026-12-10 | Generated: 2026-12-10 08:12 UTC
 
 ---
 

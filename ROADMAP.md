@@ -42,6 +42,7 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 
 Tickets that are part of no milestone.
 
+- [ ] T-198 Weekly Diff meta line like the other pages; replay childEnv test (in progress)
 - [x] T-195 Replayed pages keep the auto-generated footer (done on 2026-12-10)
 - [x] T-194 Trends and Weekly Diff look back to the last Trends page after a missed Monday (done on 2026-12-10)
 - [x] T-169 Remove the Skills section from Trends (done on 2026-12-07)
