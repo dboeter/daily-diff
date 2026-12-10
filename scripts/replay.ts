@@ -143,8 +143,14 @@ function latestDay(root: string): string | undefined {
  * recording answers), so the replay asks the sources that run asked and no other.
  */
 function childEnv(file: string, rec: Recording, liveJev: boolean): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { ...process.env, DIGEST_REPLAY: file };
   // The pages still link the repo in their footer (`autoGenFooter`), as the recorded run's did.
-  const env: NodeJS.ProcessEnv = { ...process.env, DIGEST_REPLAY: file, DIGEST_FOOTER_REPO: repoName() };
+  // Offline, or without gh, a local --recording replay goes on without it.
+  try {
+    env["DIGEST_FOOTER_REPO"] = repoName();
+  } catch {
+    console.log("[replay] Repository unknown: the pages have no footer");
+  }
   // No issue, no new recording, no capture into the worktree.
   for (const k of [
     "DIGEST_REPO",

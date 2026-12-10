@@ -51,6 +51,7 @@ Not doing:
 
 - Older .scratch specs and issue notes still say 'CST date' (from T-166). Reason: They record past designs; docs describe the current state, and the history stays as written
 - closeSupersededIssues groups issues by UTC creation date; a run straddling 00:00 UTC could split its issues across two days (from T-166). Reason: Runs start hours after 00:07 UTC, so a run crossing midnight is rarer than under CST; the code comment says so
+- The edited GitHub issues #372-#376 also lack the footer (from T-195). Reason: Outward-facing edit; needs the user's approval, done outside the ticket
 
 ## Backlog
 

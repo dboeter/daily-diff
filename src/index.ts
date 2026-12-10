@@ -5,6 +5,7 @@
  *   LLM_PROVIDER        - "anthropic" | "openai" | "github-copilot" | "openrouter" (default: anthropic)
  *   GITHUB_TOKEN        - GitHub token for API access and issue creation
  *   DIGEST_REPO         - owner/repo where digest issues are posted (optional)
+ *   DIGEST_FOOTER_REPO  - owner/repo the page footer links, before DIGEST_REPO (set by scripts/replay.ts)
  *
  * Provider-specific env vars — see src/providers/ for full list.
  */
