@@ -1,0 +1,21 @@
+{
+  "ai-agents": [
+    "Claude Code v2.1.341 fixes a memory leak that could grow by a gigabyte or more when editing large files repeatedly.",
+    "An issue reports that AskUserQuestion calls with preview options are rejected with an InputValidationError in the terminal since v2.1.339, with no dialog shown and no fallback."
+  ],
+  "ai-models": [
+    "AISI reports Kimi K3.1 Pro matches Claude Mythos 5 on new cyber ranges, the first open-weight model to reach this capability level.",
+    "OpenAI publishes research estimating energy, water, and emissions per ChatGPT and Codex query, detailing methodology and limits."
+  ],
+  "ai-policy": [
+    "Dutch supervisors including the AP and RDI have launched a regulatory sandbox offering expert guidance to AI developers on innovative systems starting today. Transformer reports the U.S. Congress is poised to reauthorize FISA Section 702, which the outlet warns would enable AI-powered mass surveillance."
+  ],
+  "ai-data": [
+    "Azure Databricks workspaces on Runtime 19+ and serverless must rebuild source structs to match target schema field names, order, and values before December 10, 2026, when INSERT BY NAME matches nested struct fields by name and MERGE/UPDATE match struct fields by name inside maps and nested arrays.",
+    "− Azure Databricks users of GPT-5 and GPT-5 mini should migrate to OpenAI GPT-6.1 Sol and GPT-6.1 Terra by December 11, 2026, when both models are retired."
+  ],
+  "ai-trends": [
+    "microsoft/FreeHand gained 8,927 stars this week (+1,700%), the largest relative star gain across all GitHub tables tracked, reflecting interest in its minimal single-bash-tool agent harness design.",
+    "On OpenRouter's 2026-12-09 snapshot, deepseek/deepseek-v4.1-flash-20261017 led with 71.72T tokens, 5.0× the second-ranked model z-ai/glm-5.3-flash-20260826 at 14.36T."
+  ]
+}

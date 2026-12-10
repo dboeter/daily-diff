@@ -1,6 +1,5 @@
 {
   "reported": {
-    "https://www.politico.eu/?post_type=pro&p=9264438": "2026-11-09",
     "https://digital-strategy.ec.europa.eu/news-redirect/964582": "2026-11-10",
     "https://www.insideprivacy.com/?p=16498": "2026-11-10",
     "https://digital-strategy.ec.europa.eu/news-redirect/964768": "2026-11-11",
@@ -58,7 +57,10 @@
     "https://www.politico.eu/?post_type=pro&p=9457746": "2026-12-09",
     "https://www.insideprivacy.com/?p=16517": "2026-12-09",
     "https://www.binnenlandsbestuur.nl/digitaal/europa-vreest-afhankelijkheid-van-vs-bij-encryptiedreiging": "2026-12-09",
-    "https://cset.georgetown.edu/?p=25909": "2026-12-09"
+    "https://cset.georgetown.edu/?p=25909": "2026-12-09",
+    "81d5846f-782b-4126-b69b-88680d5c0bd7": "2026-12-10",
+    "doc-6b1940eee402bf40c5e6aba4": "2026-12-10",
+    "https://www.transformernews.ai/p/congress-is-on-the-verge-of-enabling-fisa-702": "2026-12-10"
   },
   "stages": {
     "celex:32026D2274": "2026-10-12 Decision adopted",

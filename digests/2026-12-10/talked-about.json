@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hn:50822944",
+    "source": "hn",
+    "title": "Why are we taking AI executives seriously?",
+    "url": "https://news.ycombinator.com/item?id=50822944",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50822944",
+    "points": 784,
+    "comments": 731,
+    "topic": "policy",
+    "counts": "784 points, 731 comments"
+  },
+  {
+    "id": "hn:50833479",
+    "source": "hn",
+    "title": "US draft law that could restrict publication of open weights AI models [pdf]",
+    "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50833479",
+    "points": 273,
+    "comments": 176,
+    "topic": "policy",
+    "counts": "273 points, 176 comments"
+  },
+  {
+    "id": "hn:50812260",
+    "source": "hn",
+    "title": "I am curious about the anti-AI motivations",
+    "url": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50812260",
+    "points": 501,
+    "comments": 1286,
+    "topic": "other",
+    "counts": "501 points, 1286 comments"
+  },
+  {
+    "id": "hn:50805459",
+    "source": "hn",
+    "title": "Jeveration: A frozen vision-language model –> 512 px image as one decision",
+    "url": "https://carol-lyh.github.io/Jeveration/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50805459",
+    "points": 176,
+    "comments": 27,
+    "topic": "models",
+    "counts": "176 points, 27 comments"
+  },
+  {
+    "id": "hn:50795092",
+    "source": "hn",
+    "title": "The Flattening of Culture Enters the A.I. Era",
+    "url": "https://www.newyorker.com/culture/infinite-scroll/the-flattening-of-culture-enters-the-ai-era",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50795092",
+    "points": 172,
+    "comments": 150,
+    "topic": "other",
+    "counts": "172 points, 150 comments"
+  },
+  {
+    "id": "devto:5227504",
+    "source": "devto",
+    "title": "BYOB (Bring Your Own Bot) - Join Thread Rippers on Discord!",
+    "url": "https://dev.to/devengers/byob-bring-your-own-bot-join-thread-rippers-on-discord-12p2",
+    "discussionUrl": "https://dev.to/devengers/byob-bring-your-own-bot-join-thread-rippers-on-discord-12p2",
+    "points": 32,
+    "comments": 2,
+    "topic": "other",
+    "counts": "32 reactions, 2 comments"
+  }
+]

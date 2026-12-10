@@ -2,62 +2,67 @@
   "apps": {
     "189563": {
       "title": "OpenHands",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "190604": {
       "title": "Cline",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "2237546": {
       "title": "Cursor",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "2262242": {
       "title": "Kilo Code",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "2267189": {
       "title": "Zed Editor",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "2368812": {
@@ -65,59 +70,59 @@
       "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@moonshot-ai/kimi-code"
       ]
     },
     "2627404": {
       "title": "Claude Code",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "2637375": {
       "title": "Lemonade",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "2668297": {
       "title": "Codex",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "2725608": {
       "title": "OpenClaw",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "2735766": {
@@ -129,22 +134,35 @@
     },
     "2823243": {
       "title": "ZCode",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
+      ]
+    },
+    "2823465": {
+      "title": "RunAI Coder",
+      "lastSeen": "2026-12-10",
+      "rejected": [
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli",
+        "npm:@earendil-works/pi-coding-agent",
+        "npm:@moonshot-ai/kimi-code"
       ]
     },
     "2853275": {
       "title": "pi",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
-        "npm:@earendil-works/pi-coding-agent",
-        "github:w01fb0ss/PiBot"
+        "npm:@earendil-works/pi-coding-agent"
       ],
       "npm": "@rivet-dev/pi",
       "decided": "2026-11-09",
@@ -152,26 +170,28 @@
     },
     "3003505": {
       "title": "Strix",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "3067167": {
       "title": "Hermes Agent",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "3118063": {
@@ -179,43 +199,53 @@
       "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@moonshot-ai/kimi-code"
       ]
     },
     "3248223": {
       "title": "goose",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "3296290": {
       "title": "Mira is the leading AI agent inside Telegram",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
+      ]
+    },
+    "3660852": {
+      "title": "Sekai Agent",
+      "lastSeen": "2026-12-10",
+      "rejected": [
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli",
+        "npm:@earendil-works/pi-coding-agent",
+        "npm:@moonshot-ai/kimi-code"
       ]
     },
     "3682314": {
       "title": "omp",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
-        "npm:@earendil-works/pi-coding-agent",
-        "github:w01fb0ss/PiBot"
+        "npm:@earendil-works/pi-coding-agent"
       ]
     },
     "3909382": {
@@ -234,22 +264,28 @@
     },
     "4130613": {
       "title": "Perisclaw",
-      "lastSeen": "2026-11-23",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:@moonshot-ai/kimi-code"
+        "npm:@moonshot-ai/kimi-code",
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "4132065": {
       "title": "Hello Minds, powered by Ethoswarm",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "4706207": {
@@ -257,11 +293,7 @@
       "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:@moonshot-ai/kimi-code",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@moonshot-ai/kimi-code"
       ]
     },
     "4725308": {
@@ -274,26 +306,28 @@
     },
     "4749832": {
       "title": "Aura",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "4780809": {
       "title": "CodeGPT",
-      "lastSeen": "2026-11-30",
+      "lastSeen": "2026-12-10",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@bastani/atomic",
+        "npm:@sma1lboy/rove",
+        "npm:@maiaos/agent",
+        "npm:@100xprompt/sdk",
+        "npm:@tiens.nguyen/gu-cli"
       ]
     },
     "4832946": {
@@ -301,11 +335,7 @@
       "lastSeen": "2026-11-30",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
-        "npm:@moonshot-ai/kimi-code",
-        "npm:@blade-ai/orca",
-        "npm:@nanobpm/nano-coder",
-        "npm:agentic-flow",
-        "github:w01fb0ss/PiBot"
+        "npm:@moonshot-ai/kimi-code"
       ]
     },
     "4885443": {

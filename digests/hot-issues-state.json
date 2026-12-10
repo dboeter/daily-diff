@@ -67,7 +67,8 @@
     "issue:anthropics/claude-code#111275": "2026-11-24",
     "issue:anthropics/claude-code#114233": "2026-12-06",
     "issue:anthropics/claude-code#114273": "2026-12-06",
-    "issue:nousresearch/hermes-agent#163973": "2026-12-08"
+    "issue:nousresearch/hermes-agent#163973": "2026-12-08",
+    "issue:anthropics/claude-code#115029": "2026-12-10"
   },
   "stages": {}
 }

@@ -1,0 +1,13 @@
+{
+"models": ["jev-1.14.0"],
+"rankedBy": "jev",
+"about_min": 0.65,
+"not_about": 3,
+"items": [
+{"id":"hn:50828791#codex","title":"How much water and electricity does AI use?","project":"OpenAI Codex","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.22},"decided":null},
+{"id":"hn:50830140#opencode","title":"Google AI Ultra plan in eligible coding agents","project":"OpenCode","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.12},"decided":null},
+{"id":"hn:50830140#hermes-agent","title":"Google AI Ultra plan in eligible coding agents","project":"Hermes Agent","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.12},"decided":null},
+{"id":"devto:5178639#mlflow","title":"Write Human Feedback to an MLflow Trace from TypeScript and Read It Back","project":"MLflow","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.94},"decided":null},
+{"id":"post:docs.getdbt.com/blog/dbt-lint#dbt-core","title":"dbt lint is here: up to 100x faster linting in dbt v2","project":"dbt Core","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.97},"decided":null}
+]
+}

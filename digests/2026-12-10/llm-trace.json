@@ -1,0 +1,26 @@
+{
+"attempted": 16,
+"failed": 0,
+"cost_usd": 0,
+"usage": {
+"nvidia/nemotron-3-ultra-550b-a55b:free": {"calls":16,"input_tokens":39556,"output_tokens":26878,"reasoning_tokens":20072,"cost_usd":0}
+},
+"calls": [
+{"label":"agents","outcome":"ok","chars":1509,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":3942,"output_tokens":1234,"reasoning_tokens":795,"cost_usd":0},
+{"label":"spotted-summaries","outcome":"ok","chars":1941,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1890,"output_tokens":3028,"reasoning_tokens":2572,"cost_usd":0},
+{"label":"models-summaries","outcome":"ok","chars":830,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1546,"output_tokens":385,"reasoning_tokens":201,"cost_usd":0},
+{"label":"data-databricks","outcome":"ok","chars":942,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1655,"output_tokens":503,"reasoning_tokens":240,"cost_usd":0},
+{"label":"agents-highlights","outcome":"ok","chars":446,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1603,"output_tokens":744,"reasoning_tokens":626,"cost_usd":0},
+{"label":"policy","outcome":"ok","chars":318,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1082,"output_tokens":693,"reasoning_tokens":627,"cost_usd":0},
+{"label":"data-snowflake","outcome":"ok","chars":357,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1645,"output_tokens":551,"reasoning_tokens":451,"cost_usd":0},
+{"label":"data-data_stack","outcome":"ok","chars":355,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1275,"output_tokens":1131,"reasoning_tokens":1026,"cost_usd":0},
+{"label":"policy-summaries","outcome":"ok","chars":658,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":593,"output_tokens":1373,"reasoning_tokens":1235,"cost_usd":0},
+{"label":"trends-hf-summaries","outcome":"ok","chars":490,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":605,"output_tokens":1140,"reasoning_tokens":979,"cost_usd":0},
+{"label":"data-vendor-summaries","outcome":"ok","chars":2747,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":2089,"output_tokens":1104,"reasoning_tokens":517,"cost_usd":0},
+{"label":"trends-summaries","outcome":"ok","chars":2174,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1587,"output_tokens":2999,"reasoning_tokens":2569,"cost_usd":0},
+{"label":"models-highlights","outcome":"ok","chars":421,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":1810,"output_tokens":666,"reasoning_tokens":571,"cost_usd":0},
+{"label":"trending-summaries","outcome":"ok","chars":11445,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":2518,"output_tokens":5565,"reasoning_tokens":3076,"cost_usd":0},
+{"label":"trends","outcome":"ok","chars":2675,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":11726,"output_tokens":1751,"reasoning_tokens":757,"cost_usd":0},
+{"label":"data-highlights","outcome":"ok","chars":625,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","input_tokens":3990,"output_tokens":4011,"reasoning_tokens":3830,"cost_usd":0}
+]
+}

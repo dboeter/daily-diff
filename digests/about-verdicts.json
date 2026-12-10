@@ -9,6 +9,11 @@
     "post:duckdb.org/2026/12/08/create-extension-repository.html#duckdb": {"title":"Third-Party Extension Repositories for DuckDB","answers":{"about":{"type":"noul","noul":0.97}},"decided":"2026-12-09","model":"jev-1.14.0","lastSeen":"2026-12-09"},
     "post:pola.rs/posts/fast-object-store-reads#polars": {"title":"Filling the pipe: up to 4× faster cloud reads in Polars","answers":{"about":{"type":"noul","noul":0.98}},"decided":"2026-12-09","model":"jev-1.14.0","lastSeen":"2026-12-09"},
     "post:dagster.io/blog/airflow-3-assets-vs-dagster#dbt-core": {"title":"Airflow 3 has assets now. What’s still different about Dagster?","answers":{"about":{"type":"noul","noul":0.3}},"decided":"2026-12-09","model":"jev-1.14.0","lastSeen":"2026-12-09"},
-    "post:dagster.io/blog/airflow-3-assets-vs-dagster#dagster": {"title":"Airflow 3 has assets now. What’s still different about Dagster?","answers":{"about":{"type":"noul","noul":0.57}},"decided":"2026-12-09","model":"jev-1.14.0","lastSeen":"2026-12-09"}
+    "post:dagster.io/blog/airflow-3-assets-vs-dagster#dagster": {"title":"Airflow 3 has assets now. What’s still different about Dagster?","answers":{"about":{"type":"noul","noul":0.57}},"decided":"2026-12-09","model":"jev-1.14.0","lastSeen":"2026-12-09"},
+    "hn:50828791#codex": {"title":"How much water and electricity does AI use?","answers":{"about":{"type":"noul","noul":0.22}},"decided":"2026-12-10","model":"jev-1.14.0","lastSeen":"2026-12-10"},
+    "hn:50830140#opencode": {"title":"Google AI Ultra plan in eligible coding agents","answers":{"about":{"type":"noul","noul":0.12}},"decided":"2026-12-10","model":"jev-1.14.0","lastSeen":"2026-12-10"},
+    "hn:50830140#hermes-agent": {"title":"Google AI Ultra plan in eligible coding agents","answers":{"about":{"type":"noul","noul":0.12}},"decided":"2026-12-10","model":"jev-1.14.0","lastSeen":"2026-12-10"},
+    "devto:5178639#mlflow": {"title":"Write Human Feedback to an MLflow Trace from TypeScript and Read It Back","answers":{"about":{"type":"noul","noul":0.94}},"decided":"2026-12-10","model":"jev-1.14.0","lastSeen":"2026-12-10"},
+    "post:docs.getdbt.com/blog/dbt-lint#dbt-core": {"title":"dbt lint is here: up to 100x faster linting in dbt v2","answers":{"about":{"type":"noul","noul":0.97}},"decided":"2026-12-10","model":"jev-1.14.0","lastSeen":"2026-12-10"}
   }
 }
