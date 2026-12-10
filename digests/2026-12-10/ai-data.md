@@ -1,6 +1,6 @@
 # Data Engineering 2026-12-10
 
-[⬛ Overview](https://dboeter.github.io/daily-diff/#2026-12-10) · [🟪 AI Agents](https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents) · [🟦 AI Models & Labs](https://dboeter.github.io/daily-diff/#2026-12-10/ai-models) · [🟧 AI Policy](https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy) · **🟨 Data Engineering** · [🟫 Trends](https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends)
+[⬛ Overview](https://dboeter.github.io/daily-diff/#2026-12-10) · [🟪 AI Agents](https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents) · [🟦 AI Models & Labs](https://dboeter.github.io/daily-diff/#2026-12-10/ai-models) · [🟧 AI Policy](https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy) · **🟨 Data Engineering** · [⬜ Weekly Diff](https://dboeter.github.io/daily-diff/#2026-12-10/ai-weekly) · [🟫 Trends](https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends)
 
 > Vendor items: 12 | Also new: 5 | Projects: 26 | Active today: 4 | Stable releases: 3 | Prereleases skipped: 1 | Spotted: 1 | Generated: 2026-12-10 08:12 UTC
 
@@ -8,9 +8,9 @@
 
 ## Highlights
 
-- Azure Databricks workspaces on Runtime 19+ and serverless must rebuild source structs to match target schema field names, order, and values before December 10, 2026, when INSERT BY NAME matches nested struct fields by name and MERGE/UPDATE match struct fields by name inside maps and nested arrays.
-- − Azure Databricks users of GPT-5 and GPT-5 mini should migrate to OpenAI GPT-6.1 Sol and GPT-6.1 Terra by December 11, 2026, when both models are retired.
-- − Azure Databricks users of GPT-5 nano should migrate to GPT-6 Luna by December 11, 2026, when GPT-5 nano is retired and API calls are not redirected.
+- Azure Databricks workspaces on Runtime 19+ and serverless: rebuild source structs to match target schema field names, order, and values for `INSERT…BY NAME`, `MERGE`, and `UPDATE` by December 10, 2026, or writes relying on legacy matching may be rejected  
+- − Azure Databricks users of GPT-5 and GPT-5 mini: migrate to OpenAI GPT-6.1 Sol and GPT-6.1 Terra by December 11, 2026, when both models are retired  
+- − Azure Databricks users of GPT-5 nano: migrate to GPT-6 Luna by December 11, 2026, when GPT-5 nano is retired and API calls are not redirected
 
 ---
 
@@ -35,18 +35,18 @@
 
 | Date | Item | Summary |
 | :--- | :--- | :--- |
-| 2026-12-09 | 🤖 [General availability and billing for CustomerLake Campaign Agents](https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#general-availability-and-billing-for-customerlake-campaign-agents) | CustomerLake Campaign Agents becomes generally available on January 11, 2027, enabling audience building from Unity Catalog-governed data for marketing platforms, with billing starting February 1, 2027. |
-| 2026-12-09 | [Account-level URLs for your Azure Databricks account (Public Preview)](https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#account-level-urls-for-your-azure-databricks-account-public-preview) | Azure Databricks now provisions system-generated account-level URLs in Public Preview; new custom URLs are no longer provisioned, though existing custom URLs continue to function. |
-| 2026-12-07 | [Scoped OAuth secrets for service principals are generally available](https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#scoped-oauth-secrets-for-service-principals-are-generally-available) | Scoped OAuth secrets for service principals are generally available, allowing restriction of secrets to specific API scopes (e.g., `sql`, `jobs`) so tokens cannot exceed those scopes. |
+| 2026-12-09 | 🤖 [General availability and billing for CustomerLake Campaign Agents](https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#general-availability-and-billing-for-customerlake-campaign-agents) | CustomerLake Campaign Agents becomes generally available on January 11, 2027, enabling audience delivery from Unity Catalog-governed data to marketing platforms, with billing starting February 1, 2027. |
+| 2026-12-09 | [Account-level URLs for your Azure Databricks account (Public Preview)](https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#account-level-urls-for-your-azure-databricks-account-public-preview) | Azure Databricks now provisions system-generated account-level URLs for each account while stopping provisioning of new custom URLs, though existing custom URLs remain functional. |
+| 2026-12-07 | [Scoped OAuth secrets for service principals are generally available](https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#scoped-oauth-secrets-for-service-principals-are-generally-available) | Scoped OAuth secrets for service principals are generally available, allowing restriction of secrets to specific API scopes like `sql` or `jobs` so tokens cannot exceed those scopes. |
 
 ### MLflow
 
-- **Release:** [v3.8.2](https://github.com/mlflow/mlflow/releases/tag/v3.8.2) fixes `mlflow.pyfunc.spark_udf` raising `InvalidVersion` on Databricks Serverless `{major}.x` runtime image strings and converts absolute symlinks to relative symlinks in `spark_udf` environment archives.
-- **News:** [Write Human Feedback to an MLflow Trace from TypeScript and Read It Back](https://dev.to/gde/write-human-feedback-to-an-mlflow-trace-from-typescript-and-read-it-back-4696) demonstrates using the TypeScript SDK to add human feedback to MLflow traces and retrieve it.
+- **Release:** [v3.8.2](https://github.com/mlflow/mlflow/releases/tag/v3.8.2) fixes `spark_udf` environment packaging and Databricks runtime version parsing.
+- **News:** [Write Human Feedback to an MLflow Trace from TypeScript and Read It Back](https://dev.to/gde/write-human-feedback-to-an-mlflow-trace-from-typescript-and-read-it-back-4696) demonstrates writing human feedback to an MLflow trace from TypeScript and reading it back.
 
 ### Terraform provider for Databricks
 
-- **Release:** [v1.147.1](https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.147.1) stops `databricks_model_serving` from showing drift in `min_replicas`, `max_replicas`, `min_provisioned_concurrency`, `max_provisioned_concurrency`, and `workload_size` for unset sizing units or entities without a `name`.
+- **Release:** [v1.147.1](https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.147.1) fixes drift detection in `databricks_model_serving` for `min_replicas`, `max_replicas`, `min_provisioned_concurrency`, `max_provisioned_concurrency`, and `workload_size`.
 
 **Quiet today:** [Delta Lake](https://github.com/delta-io/delta), [delta-rs](https://github.com/delta-io/delta-rs), [Unity Catalog](https://github.com/unitycatalog/unitycatalog), [Databricks CLI](https://github.com/databricks/cli), [dbt-databricks](https://github.com/databricks/dbt-databricks)
 
@@ -56,18 +56,18 @@
 
 | Date | Item | Summary |
 | :--- | :--- | :--- |
-| 2026-12-09 | [Horizontal scaling for Snowflake App Runtime serverless apps (Preview)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-snowflake-app-runtime-serverless-horizontal-scaling-preview) | Snowflake App Runtime serverless apps gain horizontal scaling in Preview, automatically scaling out for traffic, scaling in when demand drops, and scaling to zero when requests stop. |
-| 2026-12-09 | [INTEGRATIONS view in ORGANIZATION_USAGE (Preview)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-organization-usage-integrations-view-preview) | The `ORGANIZATION_USAGE` schema adds an `INTEGRATIONS` view in Preview, returning a row per integration across all organization accounts with metadata for API, catalog, external access, notification, security, and storage integrations. |
-| 2026-12-09 | [Join policies (General availability)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-join-policies-ga) | Join policies are generally available for Enterprise Edition and higher accounts, providing a schema-level object that controls whether queries must join tables/views and restricts usable joining columns. |
-| 2026-12-09 | [Snowflake App Runtime restrict users to apps only (Preview)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-snowflake-app-runtime-restrict-users-to-apps-preview) | Snowflake App Runtime in Preview allows administrators to restrict users to apps only by setting `ALLOWEDINTERFACES` to `APPS`, permitting access to app endpoints and Streamlit apps. |
-| 2026-12-08 | 🤖 [Cortex Agents for Slack (Preview)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-08-cortex-agents-slack-preview) | Cortex Agents for Slack in Preview lets users install the Snowflake app in Slack and query data via Cortex Agents in direct messages and channels, with CoCo running multi-step analysis. |
-| 2026-12-03 | 🤖 [Semantic View Autopilot import of Looker explores from Horizon Catalog connectors (Preview)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-semantic-view-autopilot-looker-import-preview) | Semantic View Autopilot in Preview can now create semantic views from Looker explores ingested via Horizon Catalog connectors, converting supported views, dimensions, joins, and measures. |
+| 2026-12-09 | [Horizontal scaling for Snowflake App Runtime serverless apps (Preview)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-snowflake-app-runtime-serverless-horizontal-scaling-preview) | Snowflake App Runtime serverless apps gain horizontal scaling in preview, automatically scaling out for traffic, scaling in when demand drops, and scaling to zero when requests stop. |
+| 2026-12-09 | [INTEGRATIONS view in ORGANIZATION_USAGE (Preview)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-organization-usage-integrations-view-preview) | A new `INTEGRATIONS` view in the `ORGANIZATION_USAGE` schema returns a row for each integration across all organization accounts, including metadata for API, catalog, external access, notification, security, and storage integrations. |
+| 2026-12-09 | [Join policies (General availability)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-join-policies-ga) | Join policies are generally available for Enterprise Edition or higher accounts, acting as schema-level objects that control whether queries must join tables or views and can restrict joining columns. |
+| 2026-12-09 | [Snowflake App Runtime restrict users to apps only (Preview)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-snowflake-app-runtime-restrict-users-to-apps-preview) | Snowflake App Runtime in preview allows restricting users to apps only by setting `ALLOWEDINTERFACES` to `APPS`, permitting access to app endpoints and Streamlit apps. |
+| 2026-12-08 | 🤖 [Cortex Agents for Slack (Preview)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-08-cortex-agents-slack-preview) | Cortex Agents for Slack in preview lets users install the Snowflake app in Slack and query data via `CoWork` for tables, charts, and narratives, and `CoCo` for multi-step analysis. |
+| 2026-12-03 | 🤖 [Semantic View Autopilot import of Looker explores from Horizon Catalog connectors (Preview)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-semantic-view-autopilot-looker-import-preview) | Semantic View Autopilot in preview can now create semantic views from Looker explores ingested via Horizon Catalog connectors, converting supported views, dimensions, joins, and measures. |
 
 *Also new:* [Tools for Cortex AI Gateway (General availability)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-08-cortex-ai-gateway-tools-ga) · [Stable egress IP addresses for Horizon Catalog connectors (Preview)](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-horizon-catalog-connectors-stable-egress-ips)
 
 ### Snowpark Python
 
-- **Release:** [v1.60.0](https://github.com/snowflakedb/snowpark-python/releases/tag/v1.60.0) removes the experimental `Session.debug` API and fixes `DataFrameReader.documents()` failing to read files on external stages such as Amazon S3; it also adds `.heic` and `.heif` image support to `DataFrameReader.documents()` (Private Preview).
+- **Release:** [v1.60.0](https://github.com/snowflakedb/snowpark-python/releases/tag/v1.60.0) removes the experimental `Session.debug` API, fixes `DataFrameReader.jdbc` credential handling and schema inference, fixes `DataFrameReader.documents()` reading from external stages, and adds `.heic` and `.heif` support to `DataFrameReader.documents()`.
 
 **Quiet today:** [Snowflake Connector for Python](https://github.com/snowflakedb/snowflake-connector-python), [Apache Polaris](https://github.com/apache/polaris), [Terraform provider for Snowflake](https://github.com/snowflakedb/terraform-provider-snowflake)
 
@@ -77,9 +77,9 @@
 
 | Date | Item | Summary |
 | :--- | :--- | :--- |
-| 2026-12-09 | [Format-preserving encryption (FPE) functions are now available in BigQuery](https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026) | BigQuery adds generally available format-preserving encryption (FPE) functions for encrypting and decrypting data while preserving original format, useful for structured data like credit card numbers and SSNs. |
-| 2026-12-09 | [You can now use stream-to-table joins in continuous queries to analyze data from live event streams against slowly changing dimension tables without building lookup caches or restarting queries when d…](https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026) | BigQuery continuous queries in Preview support stream-to-table joins against slowly changing dimension tables without lookup caches or query restarts, and `UNION ALL` to combine multiple `TUMBLE` aggregation outputs with different grouping keys or aggregates. |
-| 2026-12-09 | [You can pass BYTES values to the BIT_AND, BIT_OR, and BIT_XOR bitwise aggregate functions (GA)](https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026) | BigQuery bitwise aggregate functions `BIT_AND`, `BIT_OR`, and `BIT_XOR` now accept `BYTES` values, generally available. |
+| 2026-12-09 | [Format-preserving encryption (FPE) functions are now available in BigQuery](https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026) | BigQuery adds generally available format-preserving encryption (FPE) functions that encrypt and decrypt data while preserving original format for structured data like credit card numbers, SSNs, and customer IDs. |
+| 2026-12-09 | [You can now use stream-to-table joins in continuous queries to analyze data from live event streams against slowly changing dimension tables without building lookup caches or restarting queries when d…](https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026) | BigQuery continuous queries in preview support stream-to-table joins against slowly changing dimension tables without lookup caches or query restarts, and `UNION ALL` to combine multiple `TUMBLE` aggregation outputs with different grouping keys or aggregates. |
+| 2026-12-09 | [You can pass BYTES values to the BIT_AND, BIT_OR, and BIT_XOR bitwise aggregate functions (GA)](https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026) | BigQuery's `BIT_AND`, `BIT_OR`, and `BIT_XOR` bitwise aggregate functions now accept `BYTES` values, generally available. |
 
 *Also new:* [[In preview] Public Preview: PostgreSQL 19 support for the AI extension stack on Azure Database for PostgreSQL](https://azure.microsoft.com/updates?id=582477) · [Conditional reservation assignments and assignment precedence (Preview)](https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026) · [Query templates in Fabric data agents: Faster, more consistent answers for SQL and semantic models (Preview)](https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Query-templates-in-Fabric-data-agents-Faster-more-consistent/ba-p/5462763)
 
@@ -89,7 +89,7 @@
 
 ### dbt Core
 
-- **News:** [dbt lint is here: up to 100x faster linting in dbt v2](https://docs.getdbt.com/blog/dbt-lint): dbt Core now includes a built-in SQL linter that reads existing .sqlfluff configurations and uses the same rule codes, so users don't have to reconfigure linting conventions; dbt claims up to 100x faster linting performance in dbt v2.
+- **News:** [dbt lint is here: up to 100x faster linting in dbt v2](https://docs.getdbt.com/blog/dbt-lint): The blog post announces a built-in SQL linter in dbt v2 that reads existing .sqlfluff configurations and uses the same rule codes, so teams don't have to rethink their conventions. It claims up to 100x faster linting.
 
 **Quiet today:** [SQLMesh](https://github.com/SQLMesh/sqlmesh), [Apache Airflow](https://github.com/apache/airflow), [Dagster](https://github.com/dagster-io/dagster), [Prefect](https://github.com/PrefectHQ/prefect), [dlt](https://github.com/dlt-hub/dlt), [Apache Iceberg](https://github.com/apache/iceberg), [PyIceberg](https://github.com/apache/iceberg-python), [DuckDB](https://github.com/duckdb/duckdb), [Polars](https://github.com/pola-rs/polars), [Trino](https://github.com/trinodb/trino), [Great Expectations](https://github.com/great-expectations/great_expectations), [Soda Core](https://github.com/sodadata/soda-core), [OpenLineage](https://github.com/OpenLineage/OpenLineage), [OpenMetadata](https://github.com/open-metadata/OpenMetadata)
 
@@ -99,7 +99,7 @@
 
 | Date | Post | Source | Summary |
 | :--- | :--- | :--- | :--- |
-| 2026-12-09 | [One Semantic View, Three Front Doors: Trusted Conversational Analytics on Snowflake](https://medium.com/snowflake/one-semantic-view-three-front-doors-trusted-conversational-analytics-on-snowflake-3dea563c22d0) | Snowflake on Medium | The author tested an AI analyst against two semantic views and found the naive view returned revenue of 246,763.12 (including tax, cancelled and returned orders) versus the governed view's 164,753.30 matching finance, and active customers of 173 versus sales' 106, demonstrating that missing business logic in semantic definitions leads to confidently wrong answers. |
+| 2026-12-09 | [One Semantic View, Three Front Doors: Trusted Conversational Analytics on Snowflake](https://medium.com/snowflake/one-semantic-view-three-front-doors-trusted-conversational-analytics-on-snowflake-3dea563c22d0) | Snowflake on Medium | The author discovered that an AI analyst returned revenue of 246,763.12 versus finance's 164,753.30 for Q3 2026 because the semantic view included tax, cancelled, and returned orders in the total amount, and active customers showed 173 versus sales' 106, demonstrating that governed semantic views are needed to encode business logic. |
 
 ---
 
@@ -107,7 +107,4 @@
 
 | Date | Story | Source | Discussion | Summary |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-09 | [SQLite 3.55.0](https://www.sqlite.org/changes.html) | Hacker News | [78 points, 6 comments](https://news.ycombinator.com/item?id=50818487) | SQLite 3.55.0 adds SQLITE_LIMIT_CTES to harden against DoS, new CLI dot-commands for conditional scripting, a capable(X) function, and a .safe mode for recovery scripts. |
-
----
-*This digest is auto-generated by [Daily Diff](https://github.com/dboeter/daily-diff).*
+| 2026-12-09 | [SQLite 3.55.0](https://www.sqlite.org/changes.html) | Hacker News | [78 points, 6 comments](https://news.ycombinator.com/item?id=50818487) | SQLite 3.55.0 adds SQLITE_LIMIT_CTES to mitigate DoS from hostile SQL, new CLI dot-commands for conditional scripting, a capable(X) function for feature detection, and a .safe mode for recovery scripts. |
