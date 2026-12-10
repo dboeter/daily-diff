@@ -64,4 +64,4 @@ A local run writes that day's reports and changes the state files under `digests
 
 The workflow's cron is `7 0 * * *` (00:07 UTC). GitHub starts scheduled runs hours late (4.5–8 hours since 2026-10-26), and an earlier cron does not start them earlier. Report dates, the digest folders and the Monday Trends run use the UTC date.
 
-**Actions → Daily Diff → Run workflow** starts a run by hand, e.g. to regenerate a day; tick **force_weekly** to build Trends and Weekly Diff too. A scheduled run skips a day whose `digests/YYYY-MM-DD` folder is already committed, so a late cron after a manual catch-up opens no duplicate issues.
+**Actions → Daily Diff → Run workflow** starts a run by hand, e.g. to regenerate a day; tick **force_weekly** to build Trends and Weekly Diff too. After a missed Monday their week reaches back to the previous Trends page (at most 14 days), not just 7 days. A scheduled run skips a day whose `digests/YYYY-MM-DD` folder is already committed, so a late cron after a manual catch-up opens no duplicate issues.

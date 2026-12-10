@@ -5,14 +5,14 @@
 
 ## Milestones
 
-### M-20 One event, one line (1 of 2 tickets done)
+### M-20 One event, one line (active, 1 of 2 tickets done)
 
 Request: Duplicate events check should apply to ALL content. I often notice duplicates, so we should do that.
 
 - [x] T-167 Count same-event duplicates across all content (done)
 - [ ] T-168 One same-event check over all content (to do)
 
-### M-17 Highlights and selection: 2026-11-10 review leftovers (0 of 4 tickets done)
+### M-17 Highlights and selection: 2026-11-10 review leftovers (active, 0 of 4 tickets done)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/digest-review-2026-11-10/issues 05, 10 and 11, all needs-triage.)
 
@@ -21,14 +21,14 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 - [ ] T-158 AI Policy items near the keep bar (to do)
 - [ ] T-159 Check the urgent-deadline Highlight on a recorded day (to do)
 
-### M-16 Replay goes live (0 of 2 tickets done)
+### M-16 Replay goes live (active, 0 of 2 tickets done)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/replay/spec.md, status ready-for-human: the first CI recording and a dispatch of the replay workflow are left.)
 
 - [ ] T-154 Verify the first CI recording with a local replay (to do)
 - [ ] T-155 Dispatch the replay workflow once (to do)
 
-### M-15 Security banner (3 of 5 tickets done)
+### M-15 Security banner (active, 3 of 5 tickets done)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/security-section/spec.md, Order of work steps 5 and 6.)
 
@@ -42,6 +42,7 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 
 Tickets that are part of no milestone.
 
+- [x] T-194 Trends and Weekly Diff look back to the last Trends page after a missed Monday (done on 2026-12-10)
 - [x] T-169 Remove the Skills section from Trends (done on 2026-12-07)
 - [x] T-166 Run the digest on UTC: cron 00:07 UTC, UTC folder dates (done on 2026-12-06)
 

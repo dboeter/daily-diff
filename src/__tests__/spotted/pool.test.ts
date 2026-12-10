@@ -227,12 +227,12 @@ describe("nextLog", () => {
     expect(nextLog({ items: {} }, [story("e")], [], DATE).items["hn:e"]).not.toHaveProperty("description");
   });
 
-  it("prunes entries last seen more than 8 days ago", () => {
+  it("prunes entries last seen more than 15 days ago", () => {
     const [kept, pruned] = [story("k"), story("p")];
     const log: SpottedLog = {
       items: {
-        [kept.id]: logged(kept, { lastSeen: "2026-10-14" }),
-        [pruned.id]: logged(pruned, { lastSeen: "2026-10-13" }),
+        [kept.id]: logged(kept, { lastSeen: "2026-10-07" }),
+        [pruned.id]: logged(pruned, { lastSeen: "2026-10-06" }),
       },
     };
     expect(Object.keys(nextLog(log, [], [], DATE).items)).toEqual([kept.id]);
@@ -267,6 +267,13 @@ describe("mostDiscussed", () => {
       "devto:d1",
     ]);
     expect(rows.at(-1)).toMatchObject({ comments: 50, description: "Desc." });
+  });
+
+  it("reads back to `since`, the previous weekly run, after a missed Monday", () => {
+    const s = story("early");
+    const items: SpottedLog["items"] = { [s.id]: logged(s, { comments: 100, firstSeen: "2026-10-09" }) };
+    expect(mostDiscussed({ items }, DATE, [], onTopic)).toEqual([]);
+    expect(mostDiscussed({ items }, DATE, [], onTopic, "2026-10-09").map((r) => r.id)).toEqual([s.id]);
   });
 
   it("needs MOST_DISCUSSED_MIN_COMMENTS and leaves out the `other` topic", () => {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { toUtcDateStr, toUtcStr, weekdayOf, isWeeklyRun, inDayWindow } from "../../core/date.ts";
+import { toUtcDateStr, toUtcStr, weekdayOf, isWeeklyRun, inDayWindow, weekSince } from "../../core/date.ts";
 
 describe("toUtcDateStr", () => {
   it("names the UTC day, however late in it the run starts", () => {
@@ -56,5 +56,24 @@ describe("inDayWindow", () => {
     expect(inDayWindow("2026-12-02", "2026-12-04")).toBe(false);
     expect(inDayWindow("2026-12-10", "2026-12-04")).toBe(true);
     expect(inDayWindow("", "2026-12-04")).toBe(false);
+  });
+});
+
+describe("weekSince", () => {
+  it("is 7 days back after last Monday's page, or without any earlier page", () => {
+    expect(weekSince("2026-12-14", "2026-12-07")).toBe("2026-12-07");
+    expect(weekSince("2026-12-14")).toBe("2026-12-07");
+  });
+
+  it("is the previous page's date after a missed Monday", () => {
+    expect(weekSince("2026-12-10", "2026-11-30")).toBe("2026-11-30");
+  });
+
+  it("never reads back more than 14 days", () => {
+    expect(weekSince("2026-12-21", "2026-11-30")).toBe("2026-12-07");
+  });
+
+  it("keeps 7 days after a forced mid-week page", () => {
+    expect(weekSince("2026-12-14", "2026-12-10")).toBe("2026-12-07");
   });
 });

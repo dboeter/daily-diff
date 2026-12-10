@@ -5,7 +5,7 @@
  */
 
 import path from "node:path";
-import { daysBefore } from "../core/date.ts";
+import { daysBefore, MAX_WEEK_DAYS } from "../core/date.ts";
 import { loadItemsFile, saveItemsFile, type ItemsFile } from "../core/jev.ts";
 import type { ArxivData } from "../sources/arxiv.ts";
 
@@ -29,8 +29,8 @@ const DAILY_PAPERS = 15;
 /** Papers on the weekly page. */
 export const WEEKLY_PAPERS = 10;
 const ABSTRACT_CHARS = 600;
-/** The weekly page reads the 7 days before Monday's run. */
-const KEEP_DAYS = 8;
+/** The weekly page reads up to MAX_WEEK_DAYS before its run (`weekSince`). */
+const KEEP_DAYS = MAX_WEEK_DAYS + 1;
 
 /** Missing or malformed → empty: the file holds no hand edits, so a malformed one is overwritten. */
 export function loadResearchState(file = RESEARCH_STATE_FILE): ResearchState {
@@ -73,11 +73,14 @@ export function nextResearchState(state: ResearchState, arxiv: ArxivData, dateSt
   return { items };
 }
 
-/** The week's papers: saved in the 7 days before the run, the WEEKLY_PAPERS most relevant. */
-export function weekPapers(state: ResearchState, dateStr: string): ResearchPaper[] {
-  const from = daysBefore(dateStr, 7);
+/** The week's papers: saved from `since` (`weekSince`) to the day before the run, the WEEKLY_PAPERS most relevant. */
+export function weekPapers(
+  state: ResearchState,
+  dateStr: string,
+  since = daysBefore(dateStr, 7),
+): ResearchPaper[] {
   return Object.entries(state.items)
-    .filter(([, e]) => e.date >= from && e.date < dateStr)
+    .filter(([, e]) => e.date >= since && e.date < dateStr)
     .map(([id, e]) => ({ id, ...e }))
     .sort((a, b) => b.relevance - a.relevance)
     .slice(0, WEEKLY_PAPERS);

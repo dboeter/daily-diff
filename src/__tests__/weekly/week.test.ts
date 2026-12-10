@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { Candidate } from "../../reports/candidates.ts";
-import { loadWeek } from "../../weekly/week.ts";
+import { lastTrendsDate, loadWeek } from "../../weekly/week.ts";
 
 const note = (title: string): Candidate => ({
   page: "ai-data",
@@ -68,6 +68,23 @@ describe("loadWeek", () => {
     expect(days[6]).toBe(today);
   });
 
+  it("starts the day after `since`, the previous weekly run, after a missed Monday", () => {
+    const today = { date: "2026-12-10", candidates: [], pages: {} };
+    const { days } = loadWeek(today, dir, "2026-11-30");
+    expect(days.map((d) => d.date)).toEqual([
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+    ]);
+  });
+
   it("collects the vendor notes of every saved day, oldest first, then today's", () => {
     save("2026-10-02", "candidates.json", JSON.stringify([note("october"), story]));
     save("2026-11-12", "candidates.json", JSON.stringify([note("this-week")]));
@@ -98,5 +115,22 @@ describe("loadWeek", () => {
     expect(lines[0]).toContain("[weekly] 2026-11-12/candidates.json");
     expect(lines[1]).toContain("[weekly] 2026-11-13/candidates.json: not a list");
     expect(lines[2]).toContain("[weekly] 2026-11-14/candidates.json: 2 entries of another shape left out");
+  });
+});
+
+describe("lastTrendsDate", () => {
+  it("is the newest day before the run with a Trends page", () => {
+    save("2026-11-23", "ai-trends.md", "x");
+    save("2026-11-30", "ai-trends.md", "x");
+    save("2026-12-08", "ai-agents.md", "no trends");
+    // A same-day re-run's earlier page is not the previous run.
+    save("2026-12-10", "ai-trends.md", "x");
+    expect(lastTrendsDate("2026-12-10", dir)).toBe("2026-11-30");
+  });
+
+  it("is undefined without one", () => {
+    save("2026-12-08", "ai-agents.md", "x");
+    expect(lastTrendsDate("2026-12-10", dir)).toBeUndefined();
+    expect(lastTrendsDate("2026-12-10", path.join(dir, "missing"))).toBeUndefined();
   });
 });

@@ -16,7 +16,7 @@ import type { Numbered } from "../reports/summarized-table.ts";
 import type { SearchRepo, TrendingRepo } from "./compose.ts";
 import { formatTokens, type OpenRouterApp } from "../sources/openrouter.ts";
 import type { NpmData, NpmPackage } from "./npm.ts";
-import { toUtcDateStr } from "../core/date.ts";
+import { DAY_MS, daysBetween, toUtcDateStr } from "../core/date.ts";
 import { STAR_GAIN_DAYS } from "../core/github.ts";
 import { inScope, onRadar, type Classification, type TrendingVerdicts } from "./classify.ts";
 import { type MatchState } from "./match.ts";
@@ -183,17 +183,12 @@ const STAR_HISTORY_DAYS = STAR_GAIN_DAYS;
 
 export const STAR_HISTORY_FILE = path.join("digests", "trending-state.json");
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
 const fmt = (n: number) => n.toLocaleString("en-US");
 const rankStr = (r: number | null) => (r === null ? "—" : `#${r}`);
 
 export const githubKey = (fullName: string) => `github:${fullName}`;
 export const openrouterKey = (app: OpenRouterApp) => `openrouter:${app.appId}`;
 export const npmKey = (pkg: NpmPackage) => `npm:${pkg.name}`;
-
-/** Whole days between two UTC dates (`YYYY-MM-DD`). */
-const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
 
 /** Whole days from the UTC date of `iso` to `dateStr`; null when `iso` is missing or unparseable. */
 function ageDays(iso: string | undefined, dateStr: string): number | null {

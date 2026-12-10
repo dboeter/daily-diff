@@ -106,7 +106,7 @@ import {
 } from "./data/community.ts";
 import { buildComingUp } from "./reports/coming-up.ts";
 import { buildCandidates, candidatesFile } from "./reports/candidates.ts";
-import { loadWeek } from "./weekly/week.ts";
+import { lastTrendsDate, loadWeek } from "./weekly/week.ts";
 import { fetchHfData, type HfData } from "./sources/huggingface.ts";
 import { fetchDevtoData, type DevtoData } from "./sources/devto.ts";
 import { fetchLobstersData, type LobstersData } from "./sources/lobsters.ts";
@@ -144,7 +144,7 @@ import {
 } from "./security/stories.ts";
 import { DATA_SECTION_KEYS, loadConfig, type SectionKey } from "./core/config.ts";
 import { resolvePagesUrl } from "./cli/notify.ts";
-import { toUtcDateStr, toUtcStr, isWeeklyRun } from "./core/date.ts";
+import { toUtcDateStr, toUtcStr, isWeeklyRun, weekSince } from "./core/date.ts";
 import { pinClock } from "./core/clock.ts";
 import { installFetchLog } from "./core/recording.ts";
 import {
@@ -382,8 +382,10 @@ async function main(): Promise<void> {
 
   const providerName = process.env["LLM_PROVIDER"] ?? "anthropic";
   const weekly = isWeeklyRun(dateStr, process.env["DIGEST_FORCE_WEEKLY"] === "1");
+  // The weekly reports read back to the previous Trends page when a Monday was missed.
+  const since = weekSince(dateStr, lastTrendsDate(dateStr));
   console.log(
-    `[${now.toISOString()}] Starting digest | provider: ${providerName} | weekly reports: ${weekly ? "yes" : "no"}`,
+    `[${now.toISOString()}] Starting digest | provider: ${providerName} | weekly reports: ${weekly ? `yes, since ${since}` : "no"}`,
   );
 
   // 1. Fetch all data in parallel
@@ -597,6 +599,7 @@ async function main(): Promise<void> {
             : spottedRows.filter((r) => r.page !== "data")),
         ],
         (id) => spottedVerdicts?.items[id]?.answers.topic.choice,
+        since,
       )
     : [];
 
@@ -671,7 +674,7 @@ async function main(): Promise<void> {
               trending: trendingData,
               hf: hfData,
               // Both read the days before today: today's papers and stories are saved after the gate.
-              papers: weekPapers(researchState, dateStr),
+              papers: weekPapers(researchState, dateStr, since),
               stories: { rows: discussedRows, summaries: spottedSummaryMap },
               tracked: [...AGENTS, ...INFRA_REPOS, ...DATA_SECTIONS.flatMap((s) => s.repos)],
             },
@@ -829,17 +832,21 @@ async function main(): Promise<void> {
   });
   console.log(`  Saved ${saveFile(candidatesFile(candidates), dateStr, "candidates.json")}`);
 
-  // Weekly Diff: the week's article, from the six saved days and today's pages and candidates,
+  // Weekly Diff: the week's article, from the saved days since `since` and today's pages and candidates,
   // which are in memory only. After the health gate and by another provider: no outcome of it
   // fails the run or holds back the other pages.
   const weeklyDiff = weekly
     ? await buildWeeklyReport(
         () =>
-          loadWeek({
-            date: dateStr,
-            candidates,
-            pages: Object.fromEntries(saved.map((r) => [r.id, r.content])),
-          }),
+          loadWeek(
+            {
+              date: dateStr,
+              candidates,
+              pages: Object.fromEntries(saved.map((r) => [r.id, r.content])),
+            },
+            undefined,
+            since,
+          ),
         utcStr,
         dateStr,
       )
