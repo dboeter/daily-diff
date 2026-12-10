@@ -31,11 +31,9 @@ jobs:
 
       - uses: anthropics/claude-code-action@v1
         with:
-          # Set ONE of these two repo secrets:
-          #   CLAUDE_CODE_OAUTH_TOKEN - from `claude setup-token` (uses your Claude subscription)
-          #   ANTHROPIC_API_KEY       - from console.anthropic.com (billed per use)
+          # CLAUDE_CODE_OAUTH_TOKEN, from `claude setup-token` (the Claude subscription). Not the
+          # repo's ANTHROPIC_API_KEY: it is Weekly Diff's, needs ANTHROPIC_BASE_URL, and would win.
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           # Post comments as github-actions[bot], so the Claude GitHub App is not required.
           github_token: ${{ secrets.GITHUB_TOKEN }}
           # Also review PRs opened by these bots. Dependabot runs only get Dependabot secrets,
