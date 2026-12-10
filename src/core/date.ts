@@ -18,6 +18,11 @@ export function daysBefore(dateStr: string, days: number): string {
   return new Date(Date.parse(dateStr) - days * DAY_MS).toISOString().slice(0, 10);
 }
 
+/** The whole days from one "YYYY-MM-DD" date to a later one. */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
+}
+
 /** The day's window (`inDayWindow`) opens at 00:00 UTC on the day before the run's date. */
 const DAY_WINDOW_DAYS = 1;
 const DAY_WINDOW_START_UTC = "00:00:00";
@@ -66,6 +71,23 @@ export const WEEKLY_REPORT_WEEKDAY = 1;
 
 /** The days a weekly report covers, the run's own day included. */
 export const WEEK_DAYS = 7;
+
+/** The most days a weekly report reads back after missed Mondays (`weekSince`). */
+export const MAX_WEEK_DAYS = 14;
+
+/**
+ * The previous weekly run's date, from which the weekly reports read their week: the run's own day's
+ * papers and stories are saved after its page is built, so each day counts in one week. It is
+ * `lastWeekly`, the newest earlier Trends page, when a missed Monday left it more than WEEK_DAYS back
+ * (GitHub never created the 2026-12-07 run), else WEEK_DAYS back: a forced mid-week page does not
+ * shorten the next week. Never more than MAX_WEEK_DAYS back.
+ */
+export function weekSince(dateStr: string, lastWeekly?: string): string {
+  const usual = daysBefore(dateStr, WEEK_DAYS);
+  if (!lastWeekly || lastWeekly >= usual) return usual;
+  const cap = daysBefore(dateStr, MAX_WEEK_DAYS);
+  return lastWeekly > cap ? lastWeekly : cap;
+}
 
 /**
  * Set DIGEST_FORCE_WEEKLY=1 to run the weekly reports on any day — for testing

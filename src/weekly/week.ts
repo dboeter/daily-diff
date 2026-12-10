@@ -6,7 +6,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { daysBefore, WEEK_DAYS } from "../core/date.ts";
+import { daysBefore, daysBetween, WEEK_DAYS } from "../core/date.ts";
 import { githubGet } from "../core/github.ts";
 import { type Candidate, isCandidate } from "../reports/candidates.ts";
 import { WEEK_PAGE_IDS, type GitHubFetch, type WeekDay } from "./source.ts";
@@ -50,11 +50,29 @@ function readPages(dir: string, date: string): Record<string, string> {
   return pages;
 }
 
+/** The newest day before `dateStr` with a Trends page (`weekSince`); undefined without one. */
+export function lastTrendsDate(dateStr: string, dir = DIGESTS_DIR): string | undefined {
+  if (!fs.existsSync(dir)) return undefined;
+  return fs
+    .readdirSync(dir)
+    .filter(
+      (name) =>
+        DAY_FOLDER.test(name) && name < dateStr && fs.existsSync(path.join(dir, name, "ai-trends.md")),
+    )
+    .sort()
+    .at(-1);
+}
+
 /**
- * The week that ends on `today.date`, oldest day first, and the vendor notes of every saved day,
- * oldest first: an Action required row an earlier week opened takes its text from its note.
+ * The week that ends on `today.date`, from the day after `since` (`weekSince`), oldest day first,
+ * and the vendor notes of every saved day, oldest first: an Action required row an earlier week
+ * opened takes its text from its note.
  */
-export function loadWeek(today: WeekDay, dir = DIGESTS_DIR): { days: WeekDay[]; vendorNotes: Candidate[] } {
+export function loadWeek(
+  today: WeekDay,
+  dir = DIGESTS_DIR,
+  since = daysBefore(today.date, WEEK_DAYS),
+): { days: WeekDay[]; vendorNotes: Candidate[] } {
   const saved = fs.existsSync(dir)
     ? fs
         .readdirSync(dir)
@@ -63,8 +81,9 @@ export function loadWeek(today: WeekDay, dir = DIGESTS_DIR): { days: WeekDay[]; 
     : [];
   // Each saved day is read once: the week's days are among them.
   const candidates = new Map(saved.map((date) => [date, readCandidates(dir, date)]));
-  const earlier = Array.from({ length: WEEK_DAYS - 1 }, (_, i): WeekDay => {
-    const date = daysBefore(today.date, WEEK_DAYS - 1 - i);
+  const count = daysBetween(since, today.date) - 1;
+  const earlier = Array.from({ length: count }, (_, i): WeekDay => {
+    const date = daysBefore(today.date, count - i);
     return { date, candidates: candidates.get(date) ?? [], pages: readPages(dir, date) };
   });
   const isNote = (c: Candidate) => c.kind === "vendor-note";

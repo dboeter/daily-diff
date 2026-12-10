@@ -6,7 +6,7 @@
  */
 
 import path from "node:path";
-import { daysBefore, inDayWindow } from "../core/date.ts";
+import { daysBefore, inDayWindow, MAX_WEEK_DAYS } from "../core/date.ts";
 import { loadItemsFile, saveItemsFile, type DroppedReason, type ItemsFile } from "../core/jev.ts";
 import { numberRows, type Numbered } from "../reports/summarized-table.ts";
 import type { HnData } from "../sources/hn.ts";
@@ -177,10 +177,10 @@ export type SpottedLog = ItemsFile<LoggedStory>;
 export const SPOTTED_LOG_FILE = path.join("digests", "spotted-log.json");
 
 /**
- * The weekly page reads the 7 days before Monday's run, and a story unseen
- * this long does not return to any source's window.
+ * The weekly page reads up to MAX_WEEK_DAYS before its run (`weekSince`), and a
+ * story unseen this long does not return to any source's window.
  */
-const LOG_UNSEEN_DAYS = 8;
+const LOG_UNSEEN_DAYS = MAX_WEEK_DAYS + 1;
 
 /** A logged description's length: enough for a summary, without growing the committed log much. */
 const LOGGED_DESCRIPTION_CHARS = 300;
@@ -590,9 +590,9 @@ export const MOST_DISCUSSED_PER_SOURCE: Record<StorySource, number> = { hn: 5, l
 export const MOST_DISCUSSED_MIN_COMMENTS: Record<StorySource, number> = { hn: 20, lobsters: 3, devto: 5 };
 
 /**
- * Trends' Most discussed: the logged stories first seen in the 7 days before
- * the run (the run's own stories enter the log after the page is built, so
- * each day counts in one week), per source the top MOST_DISCUSSED_PER_SOURCE
+ * Trends' Most discussed: the logged stories first seen from `since`
+ * (`weekSince`) to the day before the run (the run's own stories enter the log
+ * after the page is built, so each day counts in one week), per source the top MOST_DISCUSSED_PER_SOURCE
  * by comments, each with at least MOST_DISCUSSED_MIN_COMMENTS, routed to a topic other than `other`
  * (`topicOf`: its saved Spotted verdict; a story without one is left out) and no same-event repeat
  * (`repeat` in the log). A story a page showed on an earlier day (`shown`: a same-day
@@ -606,8 +606,8 @@ export function mostDiscussed(
   dateStr: string,
   showing: Pick<Story, "id" | "url">[],
   topicOf: (id: string) => string | undefined,
+  since = daysBefore(dateStr, 7),
 ): Omit<StoryRow, "n">[] {
-  const from = daysBefore(dateStr, 7);
   const showingIds = new Set(showing.map((s) => s.id));
   const taken = new Set([
     ...showing.map((s) => linkKey(s.url)),
@@ -618,7 +618,7 @@ export function mostDiscussed(
   const week = Object.entries(log.items)
     .filter(
       ([id, e]) =>
-        e.firstSeen >= from &&
+        e.firstSeen >= since &&
         e.firstSeen < dateStr &&
         !shownEarlier(e.shown, dateStr) &&
         !showingIds.has(id) &&

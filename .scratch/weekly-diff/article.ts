@@ -27,7 +27,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
-import { toUtcDateStr } from "../../src/core/date.ts";
+import { daysBefore, toUtcDateStr, WEEK_DAYS } from "../../src/core/date.ts";
 import type { Candidate } from "../../src/reports/candidates.ts";
 import { buildWeeklyArticlePrompt, WEEK_SOURCE_NOTE } from "../../src/reports/prompts-pages.ts";
 import { buildWeekSource, WEEK_PAGE_IDS, type GitHubFetch } from "../../src/weekly/source.ts";
@@ -394,7 +394,7 @@ async function main(): Promise<void> {
   let articleFile = ARTICLE;
   let rewritten = false;
   if (!ARTICLE) {
-    const prompt = buildWeeklyArticlePrompt(reference, DATE);
+    const prompt = buildWeeklyArticlePrompt(reference, daysBefore(DATE, WEEK_DAYS - 1), DATE);
     const tag = "raw2";
     fs.writeFileSync(path.join(OUT, `prompt-${PROMPT_VERSION}-${tag}.txt`), prompt);
     if (args.includes("--source-only")) return;

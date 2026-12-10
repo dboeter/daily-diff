@@ -50,7 +50,6 @@ import type { KeptVendorItem } from "../data/relevance.ts";
 import { signHighlight, URGENT_ACTION_DAYS } from "./markdown.ts";
 import type { VendorAction } from "../data/vendors.ts";
 import { escapeRegex } from "../core/regex.ts";
-import { daysBefore, WEEK_DAYS } from "../core/date.ts";
 import { siteOf, type StoryRow } from "../spotted/pool.ts";
 
 /** Which sources Trends' Models section covers: no call when neither has data. */
@@ -719,10 +718,11 @@ const articleFidelityRules = SOURCE_FIDELITY_RULES.filter((rule) => rule !== NO_
  */
 export const buildWeeklyArticlePrompt = (
   source: string,
+  from: string,
   dateStr: string,
 ): string => `You write "Weekly Diff", the weekly article of Daily Diff, a digest for AI practitioners and data engineers at a Dutch data consultancy. The reader works with coding agents, LLM APIs, Databricks, Snowflake and the open-source data stack, has clients in the EU and the Netherlands, and did not read every daily page.
 
-Below are the items the digest showed from ${daysBefore(dateStr, WEEK_DAYS - 1)} to ${dateStr}, by day and page. ${WEEK_SOURCE_NOTE} After the items come the weekly Trends tables and the open AI Policy dates. They are your only source. A "row" in the rules below is one such item or one table row. State nothing about the part of a text that was cut. An issue's body is its reporter's account, and a story's text is its page's own description.
+Below are the items the digest showed from ${from} to ${dateStr}, by day and page. ${WEEK_SOURCE_NOTE} After the items come the weekly Trends tables and the open AI Policy dates. They are your only source. A "row" in the rules below is one such item or one table row. State nothing about the part of a text that was cut. An issue's body is its reporter's account, and a story's text is its page's own description.
 
 Write one article of 700–1000 words on what changed this week and what it means for this reader.
 

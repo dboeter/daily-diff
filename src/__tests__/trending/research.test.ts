@@ -48,8 +48,8 @@ describe("nextResearchState", () => {
     expect(next.items["p19"]!.abstract).toHaveLength(600);
   });
 
-  it("prunes entries older than 8 days", () => {
-    const state: ResearchState = { items: { kept: entry("2026-10-18"), pruned: entry("2026-10-17") } };
+  it("prunes entries older than 15 days, so a page after missed Mondays still finds them", () => {
+    const state: ResearchState = { items: { kept: entry("2026-10-11"), pruned: entry("2026-10-10") } };
     expect(Object.keys(nextResearchState(state, arxiv([]), DATE).items)).toEqual(["kept"]);
   });
 
@@ -78,6 +78,12 @@ describe("weekPapers", () => {
     expect(papers[0]).toMatchObject({ id: "first", relevance: 0.99 });
     expect(papers.map((p) => p.id)).not.toContain("old");
     expect(papers.map((p) => p.id)).not.toContain("today");
+  });
+
+  it("reads back to `since`, the previous weekly run, after a missed Monday", () => {
+    const items = { early: entry("2026-10-12", 0.9), before: entry("2026-10-11", 1) };
+    expect(weekPapers({ items }, DATE).map((p) => p.id)).toEqual([]);
+    expect(weekPapers({ items }, DATE, "2026-10-12").map((p) => p.id)).toEqual(["early"]);
   });
 
   it("shows what is there when the state holds fewer than 7 days", () => {
