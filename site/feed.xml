@@ -13,43 +13,43 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 08:19:15 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 13:19:46 +0000</lastBuildDate>
     <item>
       <title>AI Agents 2026-12-10</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · 🟫 Trends Projects: 15 | Active today: 4 | Stable releases: 5 | Prereleases skipped: 13 | Spotted: 3 | Generated: 2026-12-10 08:12 UTC Highlights Claude Code v2.1.341 fixes a memory leak that could grow by a gigabyte or more when editing large files repeatedly. An issue reports that AskUserQuestion calls with preview options are rejected with an InputValidationError in the terminal sin...</description>
+      <description>AI Agents 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends Projects: 15 | Active today: 4 | Stable releases: 5 | Prereleases skipped: 13 | Spotted: 3 | Generated: 2026-12-10 08:12 UTC Highlights Claude Code v2.1.341 fixes a memory growth of a gigabyte or more when editing large files repeatedly. An issue reports that AskUserQuestion calls with preview options are rejected with InputValidationError on Windows since v2....</description>
       <content:encoded><![CDATA[<h1>AI Agents 2026-12-10</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends">🟫 Trends</a></p>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-weekly">⬜ Weekly Diff</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends">🟫 Trends</a></p>
 <blockquote>
 <p>Projects: 15 | Active today: 4 | Stable releases: 5 | Prereleases skipped: 13 | Spotted: 3 | Generated: 2026-12-10 08:12 UTC</p>
 </blockquote>
 <hr>
 <h2>Highlights</h2>
 <ul>
-<li>Claude Code v2.1.341 fixes a memory leak that could grow by a gigabyte or more when editing large files repeatedly.</li>
-<li>An issue reports that <code>AskUserQuestion</code> calls with <code>preview</code> options are rejected with an <code>InputValidationError</code> in the terminal since v2.1.339, with no dialog shown and no fallback.</li>
-<li>Google AI Ultra plan now works with Gemini 4 in coding agents including Pi, OpenCode, Amp, fx, Hermes Agent, omp, and OpenClaw.</li>
+<li>Claude Code v2.1.341 fixes a memory growth of a gigabyte or more when editing large files repeatedly.</li>
+<li>An issue reports that <code>AskUserQuestion</code> calls with <code>preview</code> options are rejected with <code>InputValidationError</code> on Windows since v2.1.339, with no dialog shown and no fallback.</li>
+<li>Pi v1.9.0 adds Google AI Ultra plan sign-in for Gemini 4 models.</li>
 </ul>
 <hr>
 <h2>Coding agents &amp; assistants</h2>
 <h3>Claude Code</h3>
 <ul>
-<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341">v2.1.341</a> adds <code>customHeadersHelper</code> for injecting short-lived tokens into model requests and fixes a memory leak that could grow by a gigabyte or more when editing large files repeatedly.</li>
-<li><strong>Hot issue:</strong> <a href="https://github.com/anthropics/claude-code/issues/115029">#115029</a>: an issue reports that <code>AskUserQuestion</code> calls with <code>preview</code> options are rejected with an <code>InputValidationError</code> in the terminal since v2.1.339, with no dialog shown and no fallback.</li>
+<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341">v2.1.341</a> adds <code>customHeadersHelper</code> for gateway tokens and fixes memory growth of a gigabyte or more when editing large files repeatedly.</li>
+<li><strong>Hot issue:</strong> <a href="https://github.com/anthropics/claude-code/issues/115029">#115029</a>: an issue reports that <code>AskUserQuestion</code> calls with <code>preview</code> options are rejected with <code>InputValidationError</code> in the terminal on Windows since 2.1.339, with no dialog shown and no fallback.</li>
 </ul>
 <h3>OpenCode</h3>
 <ul>
-<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/v2.5.1">v2.5.1</a> makes the desktop tab strip responsive with many open tabs and syncs the composer&#39;s model and agent pickers when another client changes the session&#39;s model or agent.</li>
+<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/v2.5.1">v2.5.1</a> speeds up the desktop tab strip with many tabs, makes the model picker follow other clients, and reports Claude Agent plan limits as quota errors with reset times instead of retrying.</li>
 </ul>
 <h3>Pi</h3>
 <ul>
-<li><strong>Release:</strong> <a href="https://github.com/earendil-works/pi/releases/tag/v1.9.0">v1.9.0</a> adds Google AI Ultra plan sign-in for Gemini 4 models, introduces <code>api()</code> lookup for codemode scripts to find namespaces and tools, and ranks models with labels like <code>preset</code> and <code>hf cache</code> in <code>/model</code>.</li>
+<li><strong>Release:</strong> <a href="https://github.com/earendil-works/pi/releases/tag/v1.9.0">v1.9.0</a> adds Google AI Ultra plan sign-in for Gemini 4 models, lets codemode scripts look up tools via <code>api()</code>, and ranks models with labels like <code>preset</code> and <code>hf cache</code> in <code>/model</code>.</li>
 </ul>
 <h3>Oh My Pi</h3>
 <ul>
-<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.4.10">v19.4.10</a>–<a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.4.11">v19.4.11</a> removes <code>async</code> from the Bash tool, changes <code>disabledExtensions</code> to add to the global list instead of replacing it, adds Antigravity CLI conversation import via <code>omp --from-agy</code>, and introduces <code>ShakeConfig.thinkingSavings</code> to drop whole assistant thinking blocks during context reduction.</li>
+<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.4.10">v19.4.10</a>–<a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.4.11">v19.4.11</a> remove <code>async</code> from the Bash tool, change <code>disabledExtensions</code> to add to the global list instead of replacing it, source sandbox disk size from the team&#39;s <code>max_disk_mb</code>, replace <code>PipeStreamInfo.kind</code> for stream identification, drop <code>@oh-my-pi/pi-utils/xml</code> in favor of <code>Bun.XML.parse</code>, and add Antigravity CLI conversation import with <code>omp --from-agy</code>.</li>
 </ul>
 <p><strong>Quiet today:</strong> <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></p>
 <hr>
@@ -71,7 +71,7 @@
 <td align="left"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/">Google AI Ultra plan in eligible coding agents</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50830140">83 points, 92 comments</a></td>
-<td align="left">Google AI Ultra plan now works with Gemini 4 in coding agents including Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi.</td>
+<td align="left">Google&#39;s AI Ultra plan now supports Gemini 4 in coding agents including Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi.</td>
 </tr>
 <tr>
 <td align="left">2026-12-09</td>
@@ -85,11 +85,9 @@
 <td align="left"><a href="https://dev.to/dannwaneri/what-actually-determines-ai-agent-runtime-2nl8">What Actually Determines AI Agent Runtime</a></td>
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/dannwaneri/what-actually-determines-ai-agent-runtime-2nl8">51 reactions, 34 comments</a></td>
-<td align="left">The author explores what determines AI agent runtime, referencing an audit of twenty open-source repositories against PR history.</td>
+<td align="left">The author investigates factors determining AI agent runtime, referencing an audit of twenty open source repositories against PR history.</td>
 </tr>
 </tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
 ]]></content:encoded>
     </item>
     <item>
@@ -97,18 +95,17 @@
       <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-models</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-10/ai-models</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · 🟫 Trends Lab posts: 5 | New models: 0 | Spotted: 4 | Generated: 2026-12-10 08:12 UTC Highlights AISI reports Kimi K3.1 Pro matches Claude Mythos 5 on new cyber ranges, the first open-weight model to reach this capability level. OpenAI publishes research estimating energy, water, and emissions per ChatGPT and Codex query, detailing methodology and limits. Anthropic releases ...</description>
+      <description>AI Models &amp;amp; Labs 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends Lab posts: 5 | New models: 0 | Spotted: 4 | Generated: 2026-12-10 08:12 UTC Highlights AISI reports Kimi K3.1 Pro matches Claude Mythos 5 on new cyber ranges, claimed as the first open-weight model to reach this capability level. OpenAI publishes research estimating energy, water, and emissions per ChatGPT and Codex query, including methodology and ...</description>
       <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-10</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends">🟫 Trends</a></p>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-weekly">⬜ Weekly Diff</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends">🟫 Trends</a></p>
 <blockquote>
 <p>Lab posts: 5 | New models: 0 | Spotted: 4 | Generated: 2026-12-10 08:12 UTC</p>
 </blockquote>
 <hr>
 <h2>Highlights</h2>
 <ul>
-<li>AISI reports Kimi K3.1 Pro matches Claude Mythos 5 on new cyber ranges, the first open-weight model to reach this capability level.</li>
-<li>OpenAI publishes research estimating energy, water, and emissions per ChatGPT and Codex query, detailing methodology and limits.</li>
-<li>Anthropic releases a working paper mapping AI capabilities to GDP, labor share, wages, and unemployment through 2030 across three scenarios.</li>
+<li>AISI reports Kimi K3.1 Pro matches Claude Mythos 5 on new cyber ranges, claimed as the first open-weight model to reach this capability level.</li>
+<li>OpenAI publishes research estimating energy, water, and emissions per ChatGPT and Codex query, including methodology and stated limits.</li>
 </ul>
 <hr>
 <h2>Lab announcements</h2>
@@ -125,7 +122,7 @@
 <td align="left">2026-12-10</td>
 <td align="left"><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">How Much Water And Electricity Does Ai Use</a></td>
 <td align="left">OpenAI</td>
-<td align="left">New research estimates the energy, water, and emissions used to answer ChatGPT and Codex queries, presenting findings, methodology, and limits.</td>
+<td align="left">OpenAI published research estimating the energy, water, and emissions used to answer ChatGPT and Codex queries, including findings, methodology, and limits.</td>
 </tr>
 <tr>
 <td align="left">2026-12-10</td>
@@ -137,19 +134,19 @@
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://www.anthropic.com/research/working-papers/2026-02">Economic Scenarios for Transformative AI</a></td>
 <td align="left">Anthropic</td>
-<td align="left">The Anthropic Institute Working Paper No. 2026-02 presents a framework mapping AI capabilities to GDP, labor share, wages, and unemployment through 2030, illustrating modest, substantial, and extreme scenarios.</td>
+<td align="left">Anthropic released a working paper presenting a framework for assessing AI&#39;s economic consequences between 2026 and 2030, modeling how AI automation affects GDP, labor share, wages, and unemployment under modest, substantial, and extreme scenarios.</td>
 </tr>
 <tr>
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://www.anthropic.com/research/working-papers/2026-01">An Evidence Review of Worker Retraining</a></td>
 <td align="left">Anthropic</td>
-<td align="left">The Anthropic Institute Working Paper No. 2026-01 reviews evidence from 56 U.S. randomized trials on job training programs, finding they run six months on average and cost roughly $13,000 per person.</td>
+<td align="left">Anthropic published an evidence review of worker retraining analyzing 146 impact estimates from 56 randomized US trials to evaluate if job training mitigates AI labor market disruption.</td>
 </tr>
 <tr>
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://www.anthropic.com/research/multi-agent-governance">The political economy of multi-agent governance</a></td>
 <td align="left">Anthropic</td>
-<td align="left">The post explores five classic collective failures — tragedy of the commons, rule proliferation, coordination failures, information cascades, and free riding — observed in internal multi-agent systems and tests institutional solutions from political economy.</td>
+<td align="left">Anthropic published a post exploring five classic collective failures in multi-agent systems — tragedy of the commons, rule proliferation, coordination failures, information cascades, and free riding — and whether political economy institutional solutions can help agents cooperate better.</td>
 </tr>
 </tbody></table>
 <hr>
@@ -178,25 +175,23 @@
 <td align="left"><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50826435">416 points, 136 comments</a></td>
-<td align="left">According to AISI, Kimi K3.1 Pro matches Claude Mythos 5 on new cyber ranges, the first open-weight model to reach this capability level.</td>
+<td align="left">According to AISI, Kimi K3.1 Pro matches Claude Mythos 5 on new cyber ranges, claimed as the first open-weight model to reach this capability level.</td>
 </tr>
 <tr>
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://www.bbc.com/news/articles/cmg46px4gee7o">Anthropic tries to block Claude from being used to crack security systems</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50825328">224 points, 199 comments</a></td>
-<td align="left">BBC reports Anthropic attempts to block Claude from being used to crack security systems amid calls for stronger cyber-security.</td>
+<td align="left">BBC reports Anthropic attempts to block Claude from being used to crack security systems amid industry warnings about AI-driven attacks.</td>
 </tr>
 <tr>
 <td align="left">2026-12-08</td>
 <td align="left"><a href="https://dev.to/gde/embeddinggemma-2-on-the-intel-xe-gpu-you-already-have-5e9c">EmbeddingGemma 2 on the Intel Xe GPU You Already Have</a></td>
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/gde/embeddinggemma-2-on-the-intel-xe-gpu-you-already-have-5e9c">26 reactions, 1 comment</a></td>
-<td align="left">The author tests EmbeddingGemma 2 on an Iris Xe GPU via llama.cpp&#39;s Vulkan backend, finding 73% similarity with flash attention on and 1.34x–1.76x CPU speed with it off.</td>
+<td align="left">The author tests EmbeddingGemma 2 on an Intel Iris Xe GPU via llama.cpp&#39;s Vulkan backend, finding 1.34x–1.76x CPU speed with flash attention off and 73% similarity with it on for a 6,898-token document.</td>
 </tr>
 </tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
 ]]></content:encoded>
     </item>
     <item>
@@ -204,15 +199,15 @@
       <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>AI Policy 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · 🟫 Trends New items: 3 | Sources: Autoriteit Persoonsgegevens + RDI + Transformer | Generated: 2026-12-10 08:12 UTC Highlights Dutch supervisors including the AP and RDI have launched a regulatory sandbox offering expert guidance to AI developers on innovative systems starting today. Transformer reports the U.S. Congress is poised to reauthorize FISA Section 702, which the outlet warns...</description>
+      <description>AI Policy 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends New items: 3 | Sources: Autoriteit Persoonsgegevens + RDI + Transformer | Generated: 2026-12-10 08:12 UTC Highlights The Dutch Data Protection Authority (AP) and RDI announce that AI developers can now access expert guidance from supervisors via a regulatory sandbox for innovative AI systems (AP, RDI). Transformer reports that the US Congress is on the verge o...</description>
       <content:encoded><![CDATA[<h1>AI Policy 2026-12-10</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends">🟫 Trends</a></p>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-weekly">⬜ Weekly Diff</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends">🟫 Trends</a></p>
 <blockquote>
 <p>New items: 3 | Sources: Autoriteit Persoonsgegevens + RDI + Transformer | Generated: 2026-12-10 08:12 UTC</p>
 </blockquote>
 <hr>
 <h2>Highlights</h2>
-<p>Dutch supervisors including the AP and RDI have launched a regulatory sandbox offering expert guidance to AI developers on innovative systems starting today. Transformer reports the U.S. Congress is poised to reauthorize FISA Section 702, which the outlet warns would enable AI-powered mass surveillance.</p>
+<p>The Dutch Data Protection Authority (AP) and RDI announce that AI developers can now access expert guidance from supervisors via a regulatory sandbox for innovative AI systems (<a href="https://autoriteitpersoonsgegevens.nl/actueel/toezichthouders-bieden-begeleiding-bij-innovatieve-ai-ontwikkeling">AP</a>, <a href="https://www.rdi.nl/actueel/nieuws/2026/12/09/dutch-ai-regulatory-sandbox-biedt-ontwikkelaars-duidelijkheid-over-ai-regels">RDI</a>). Transformer reports that the US Congress is on the verge of reauthorizing FISA Section 702, which the outlet warns becomes more dangerous for mass surveillance in the age of AI (<a href="https://www.transformernews.ai/p/congress-is-on-the-verge-of-enabling-fisa-702">Transformer</a>).</p>
 <hr>
 <h2>Netherlands</h2>
 <table>
@@ -230,14 +225,14 @@
 <td align="left"><a href="https://autoriteitpersoonsgegevens.nl/actueel/toezichthouders-bieden-begeleiding-bij-innovatieve-ai-ontwikkeling">Toezichthouders bieden begeleiding bij innovatieve AI-ontwikkeling</a></td>
 <td align="left">Autoriteit Persoonsgegevens</td>
 <td align="left">—</td>
-<td align="left">The Dutch AI Regulatory Sandbox (DARS) opened today as a joint initiative by the Autoriteit Persoonsgegevens and Rijksinspectie Digitale Infrastructuur, offering AI developers expert guidance during development on applying the EU AI Regulation.</td>
+<td align="left">The Dutch AI Regulatory Sandbox (DARS) opened, offering AI developers expert guidance from the AP and RDI on applying the EU AI Regulation during development.</td>
 </tr>
 <tr>
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://www.rdi.nl/actueel/nieuws/2026/12/09/dutch-ai-regulatory-sandbox-biedt-ontwikkelaars-duidelijkheid-over-ai-regels">Dutch AI Regulatory Sandbox biedt ontwikkelaars duidelijkheid over AI-regels</a></td>
 <td align="left">RDI</td>
 <td align="left">—</td>
-<td align="left">The Rijksinspectie Digitale Infrastructuur announced that AI developers can now seek expert guidance from supervisors through the Dutch AI Regulatory Sandbox for developing innovative AI systems.</td>
+<td align="left">The RDI announced that AI developers can now seek expert guidance from supervisors through the Dutch AI Regulatory Sandbox for clarity on AI rules during development.</td>
 </tr>
 </tbody></table>
 <hr>
@@ -255,11 +250,9 @@
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://www.transformernews.ai/p/congress-is-on-the-verge-of-enabling-fisa-702">Congress is on the verge of enabling AI mass surveillance</a></td>
 <td align="left">Transformer</td>
-<td align="left">Transformer published an article warning that the US Congress is close to enabling AI mass surveillance, stating that reauthorizing existing data collection rules becomes far more dangerous in the AI era.</td>
+<td align="left">Transformer reported that the US Congress is close to reauthorizing data collection rules, warning this enables AI mass surveillance.</td>
 </tr>
 </tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
 ]]></content:encoded>
     </item>
     <item>
@@ -267,18 +260,18 @@
       <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-10/ai-data</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Data Engineering 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · 🟫 Trends Vendor items: 12 | Also new: 5 | Projects: 26 | Active today: 4 | Stable releases: 3 | Prereleases skipped: 1 | Spotted: 1 | Generated: 2026-12-10 08:12 UTC Highlights Azure Databricks workspaces on Runtime 19+ and serverless must rebuild source structs to match target schema field names, order, and values before December 10, 2026, when INSERT BY NAME matches nested st...</description>
+      <description>Data Engineering 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends Vendor items: 12 | Also new: 5 | Projects: 26 | Active today: 4 | Stable releases: 3 | Prereleases skipped: 1 | Spotted: 1 | Generated: 2026-12-10 08:12 UTC Highlights Azure Databricks workspaces on Runtime 19+ and serverless: rebuild source structs to match target schema field names, order, and values for INSERT…BY NAME, MERGE, and UPDATE by December 1...</description>
       <content:encoded><![CDATA[<h1>Data Engineering 2026-12-10</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy">🟧 AI Policy</a> · <strong>🟨 Data Engineering</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends">🟫 Trends</a></p>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy">🟧 AI Policy</a> · <strong>🟨 Data Engineering</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-weekly">⬜ Weekly Diff</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends">🟫 Trends</a></p>
 <blockquote>
 <p>Vendor items: 12 | Also new: 5 | Projects: 26 | Active today: 4 | Stable releases: 3 | Prereleases skipped: 1 | Spotted: 1 | Generated: 2026-12-10 08:12 UTC</p>
 </blockquote>
 <hr>
 <h2>Highlights</h2>
 <ul>
-<li>Azure Databricks workspaces on Runtime 19+ and serverless must rebuild source structs to match target schema field names, order, and values before December 10, 2026, when INSERT BY NAME matches nested struct fields by name and MERGE/UPDATE match struct fields by name inside maps and nested arrays.</li>
-<li>− Azure Databricks users of GPT-5 and GPT-5 mini should migrate to OpenAI GPT-6.1 Sol and GPT-6.1 Terra by December 11, 2026, when both models are retired.</li>
-<li>− Azure Databricks users of GPT-5 nano should migrate to GPT-6 Luna by December 11, 2026, when GPT-5 nano is retired and API calls are not redirected.</li>
+<li>Azure Databricks workspaces on Runtime 19+ and serverless: rebuild source structs to match target schema field names, order, and values for <code>INSERT…BY NAME</code>, <code>MERGE</code>, and <code>UPDATE</code> by December 10, 2026, or writes relying on legacy matching may be rejected  </li>
+<li>− Azure Databricks users of GPT-5 and GPT-5 mini: migrate to OpenAI GPT-6.1 Sol and GPT-6.1 Terra by December 11, 2026, when both models are retired  </li>
+<li>− Azure Databricks users of GPT-5 nano: migrate to GPT-6 Luna by December 11, 2026, when GPT-5 nano is retired and API calls are not redirected</li>
 </ul>
 <hr>
 <h2>Action required</h2>
@@ -365,27 +358,27 @@
 <tbody><tr>
 <td align="left">2026-12-09</td>
 <td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#general-availability-and-billing-for-customerlake-campaign-agents">General availability and billing for CustomerLake Campaign Agents</a></td>
-<td align="left">CustomerLake Campaign Agents becomes generally available on January 11, 2027, enabling audience building from Unity Catalog-governed data for marketing platforms, with billing starting February 1, 2027.</td>
+<td align="left">CustomerLake Campaign Agents becomes generally available on January 11, 2027, enabling audience delivery from Unity Catalog-governed data to marketing platforms, with billing starting February 1, 2027.</td>
 </tr>
 <tr>
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#account-level-urls-for-your-azure-databricks-account-public-preview">Account-level URLs for your Azure Databricks account (Public Preview)</a></td>
-<td align="left">Azure Databricks now provisions system-generated account-level URLs in Public Preview; new custom URLs are no longer provisioned, though existing custom URLs continue to function.</td>
+<td align="left">Azure Databricks now provisions system-generated account-level URLs for each account while stopping provisioning of new custom URLs, though existing custom URLs remain functional.</td>
 </tr>
 <tr>
 <td align="left">2026-12-07</td>
 <td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#scoped-oauth-secrets-for-service-principals-are-generally-available">Scoped OAuth secrets for service principals are generally available</a></td>
-<td align="left">Scoped OAuth secrets for service principals are generally available, allowing restriction of secrets to specific API scopes (e.g., <code>sql</code>, <code>jobs</code>) so tokens cannot exceed those scopes.</td>
+<td align="left">Scoped OAuth secrets for service principals are generally available, allowing restriction of secrets to specific API scopes like <code>sql</code> or <code>jobs</code> so tokens cannot exceed those scopes.</td>
 </tr>
 </tbody></table>
 <h3>MLflow</h3>
 <ul>
-<li><strong>Release:</strong> <a href="https://github.com/mlflow/mlflow/releases/tag/v3.8.2">v3.8.2</a> fixes <code>mlflow.pyfunc.spark_udf</code> raising <code>InvalidVersion</code> on Databricks Serverless <code>{major}.x</code> runtime image strings and converts absolute symlinks to relative symlinks in <code>spark_udf</code> environment archives.</li>
-<li><strong>News:</strong> <a href="https://dev.to/gde/write-human-feedback-to-an-mlflow-trace-from-typescript-and-read-it-back-4696">Write Human Feedback to an MLflow Trace from TypeScript and Read It Back</a> demonstrates using the TypeScript SDK to add human feedback to MLflow traces and retrieve it.</li>
+<li><strong>Release:</strong> <a href="https://github.com/mlflow/mlflow/releases/tag/v3.8.2">v3.8.2</a> fixes <code>spark_udf</code> environment packaging and Databricks runtime version parsing.</li>
+<li><strong>News:</strong> <a href="https://dev.to/gde/write-human-feedback-to-an-mlflow-trace-from-typescript-and-read-it-back-4696">Write Human Feedback to an MLflow Trace from TypeScript and Read It Back</a> demonstrates writing human feedback to an MLflow trace from TypeScript and reading it back.</li>
 </ul>
 <h3>Terraform provider for Databricks</h3>
 <ul>
-<li><strong>Release:</strong> <a href="https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.147.1">v1.147.1</a> stops <code>databricks_model_serving</code> from showing drift in <code>min_replicas</code>, <code>max_replicas</code>, <code>min_provisioned_concurrency</code>, <code>max_provisioned_concurrency</code>, and <code>workload_size</code> for unset sizing units or entities without a <code>name</code>.</li>
+<li><strong>Release:</strong> <a href="https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.147.1">v1.147.1</a> fixes drift detection in <code>databricks_model_serving</code> for <code>min_replicas</code>, <code>max_replicas</code>, <code>min_provisioned_concurrency</code>, <code>max_provisioned_concurrency</code>, and <code>workload_size</code>.</li>
 </ul>
 <p><strong>Quiet today:</strong> <a href="https://github.com/delta-io/delta">Delta Lake</a>, <a href="https://github.com/delta-io/delta-rs">delta-rs</a>, <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/databricks/cli">Databricks CLI</a>, <a href="https://github.com/databricks/dbt-databricks">dbt-databricks</a></p>
 <hr>
@@ -401,38 +394,38 @@
 <tbody><tr>
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-snowflake-app-runtime-serverless-horizontal-scaling-preview">Horizontal scaling for Snowflake App Runtime serverless apps (Preview)</a></td>
-<td align="left">Snowflake App Runtime serverless apps gain horizontal scaling in Preview, automatically scaling out for traffic, scaling in when demand drops, and scaling to zero when requests stop.</td>
+<td align="left">Snowflake App Runtime serverless apps gain horizontal scaling in preview, automatically scaling out for traffic, scaling in when demand drops, and scaling to zero when requests stop.</td>
 </tr>
 <tr>
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-organization-usage-integrations-view-preview">INTEGRATIONS view in ORGANIZATION_USAGE (Preview)</a></td>
-<td align="left">The <code>ORGANIZATION_USAGE</code> schema adds an <code>INTEGRATIONS</code> view in Preview, returning a row per integration across all organization accounts with metadata for API, catalog, external access, notification, security, and storage integrations.</td>
+<td align="left">A new <code>INTEGRATIONS</code> view in the <code>ORGANIZATION_USAGE</code> schema returns a row for each integration across all organization accounts, including metadata for API, catalog, external access, notification, security, and storage integrations.</td>
 </tr>
 <tr>
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-join-policies-ga">Join policies (General availability)</a></td>
-<td align="left">Join policies are generally available for Enterprise Edition and higher accounts, providing a schema-level object that controls whether queries must join tables/views and restricts usable joining columns.</td>
+<td align="left">Join policies are generally available for Enterprise Edition or higher accounts, acting as schema-level objects that control whether queries must join tables or views and can restrict joining columns.</td>
 </tr>
 <tr>
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-snowflake-app-runtime-restrict-users-to-apps-preview">Snowflake App Runtime restrict users to apps only (Preview)</a></td>
-<td align="left">Snowflake App Runtime in Preview allows administrators to restrict users to apps only by setting <code>ALLOWEDINTERFACES</code> to <code>APPS</code>, permitting access to app endpoints and Streamlit apps.</td>
+<td align="left">Snowflake App Runtime in preview allows restricting users to apps only by setting <code>ALLOWEDINTERFACES</code> to <code>APPS</code>, permitting access to app endpoints and Streamlit apps.</td>
 </tr>
 <tr>
 <td align="left">2026-12-08</td>
 <td align="left">🤖 <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-08-cortex-agents-slack-preview">Cortex Agents for Slack (Preview)</a></td>
-<td align="left">Cortex Agents for Slack in Preview lets users install the Snowflake app in Slack and query data via Cortex Agents in direct messages and channels, with CoCo running multi-step analysis.</td>
+<td align="left">Cortex Agents for Slack in preview lets users install the Snowflake app in Slack and query data via <code>CoWork</code> for tables, charts, and narratives, and <code>CoCo</code> for multi-step analysis.</td>
 </tr>
 <tr>
 <td align="left">2026-12-03</td>
 <td align="left">🤖 <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-semantic-view-autopilot-looker-import-preview">Semantic View Autopilot import of Looker explores from Horizon Catalog connectors (Preview)</a></td>
-<td align="left">Semantic View Autopilot in Preview can now create semantic views from Looker explores ingested via Horizon Catalog connectors, converting supported views, dimensions, joins, and measures.</td>
+<td align="left">Semantic View Autopilot in preview can now create semantic views from Looker explores ingested via Horizon Catalog connectors, converting supported views, dimensions, joins, and measures.</td>
 </tr>
 </tbody></table>
 <p><em>Also new:</em> <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-08-cortex-ai-gateway-tools-ga">Tools for Cortex AI Gateway (General availability)</a> · <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-horizon-catalog-connectors-stable-egress-ips">Stable egress IP addresses for Horizon Catalog connectors (Preview)</a></p>
 <h3>Snowpark Python</h3>
 <ul>
-<li><strong>Release:</strong> <a href="https://github.com/snowflakedb/snowpark-python/releases/tag/v1.60.0">v1.60.0</a> removes the experimental <code>Session.debug</code> API and fixes <code>DataFrameReader.documents()</code> failing to read files on external stages such as Amazon S3; it also adds <code>.heic</code> and <code>.heif</code> image support to <code>DataFrameReader.documents()</code> (Private Preview).</li>
+<li><strong>Release:</strong> <a href="https://github.com/snowflakedb/snowpark-python/releases/tag/v1.60.0">v1.60.0</a> removes the experimental <code>Session.debug</code> API, fixes <code>DataFrameReader.jdbc</code> credential handling and schema inference, fixes <code>DataFrameReader.documents()</code> reading from external stages, and adds <code>.heic</code> and <code>.heif</code> support to <code>DataFrameReader.documents()</code>.</li>
 </ul>
 <p><strong>Quiet today:</strong> <a href="https://github.com/snowflakedb/snowflake-connector-python">Snowflake Connector for Python</a>, <a href="https://github.com/apache/polaris">Apache Polaris</a>, <a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a></p>
 <hr>
@@ -448,17 +441,17 @@
 <tbody><tr>
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026">Format-preserving encryption (FPE) functions are now available in BigQuery</a></td>
-<td align="left">BigQuery adds generally available format-preserving encryption (FPE) functions for encrypting and decrypting data while preserving original format, useful for structured data like credit card numbers and SSNs.</td>
+<td align="left">BigQuery adds generally available format-preserving encryption (FPE) functions that encrypt and decrypt data while preserving original format for structured data like credit card numbers, SSNs, and customer IDs.</td>
 </tr>
 <tr>
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026">You can now use stream-to-table joins in continuous queries to analyze data from live event streams against slowly changing dimension tables without building lookup caches or restarting queries when d…</a></td>
-<td align="left">BigQuery continuous queries in Preview support stream-to-table joins against slowly changing dimension tables without lookup caches or query restarts, and <code>UNION ALL</code> to combine multiple <code>TUMBLE</code> aggregation outputs with different grouping keys or aggregates.</td>
+<td align="left">BigQuery continuous queries in preview support stream-to-table joins against slowly changing dimension tables without lookup caches or query restarts, and <code>UNION ALL</code> to combine multiple <code>TUMBLE</code> aggregation outputs with different grouping keys or aggregates.</td>
 </tr>
 <tr>
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026">You can pass BYTES values to the BIT_AND, BIT_OR, and BIT_XOR bitwise aggregate functions (GA)</a></td>
-<td align="left">BigQuery bitwise aggregate functions <code>BIT_AND</code>, <code>BIT_OR</code>, and <code>BIT_XOR</code> now accept <code>BYTES</code> values, generally available.</td>
+<td align="left">BigQuery&#39;s <code>BIT_AND</code>, <code>BIT_OR</code>, and <code>BIT_XOR</code> bitwise aggregate functions now accept <code>BYTES</code> values, generally available.</td>
 </tr>
 </tbody></table>
 <p><em>Also new:</em> <a href="https://azure.microsoft.com/updates?id=582477">[In preview] Public Preview: PostgreSQL 19 support for the AI extension stack on Azure Database for PostgreSQL</a> · <a href="https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026">Conditional reservation assignments and assignment precedence (Preview)</a> · <a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Query-templates-in-Fabric-data-agents-Faster-more-consistent/ba-p/5462763">Query templates in Fabric data agents: Faster, more consistent answers for SQL and semantic models (Preview)</a></p>
@@ -466,7 +459,7 @@
 <h2>Open-source stack</h2>
 <h3>dbt Core</h3>
 <ul>
-<li><strong>News:</strong> <a href="https://docs.getdbt.com/blog/dbt-lint">dbt lint is here: up to 100x faster linting in dbt v2</a>: dbt Core now includes a built-in SQL linter that reads existing .sqlfluff configurations and uses the same rule codes, so users don&#39;t have to reconfigure linting conventions; dbt claims up to 100x faster linting performance in dbt v2.</li>
+<li><strong>News:</strong> <a href="https://docs.getdbt.com/blog/dbt-lint">dbt lint is here: up to 100x faster linting in dbt v2</a>: The blog post announces a built-in SQL linter in dbt v2 that reads existing .sqlfluff configurations and uses the same rule codes, so teams don&#39;t have to rethink their conventions. It claims up to 100x faster linting.</li>
 </ul>
 <p><strong>Quiet today:</strong> <a href="https://github.com/SQLMesh/sqlmesh">SQLMesh</a>, <a href="https://github.com/apache/airflow">Apache Airflow</a>, <a href="https://github.com/dagster-io/dagster">Dagster</a>, <a href="https://github.com/PrefectHQ/prefect">Prefect</a>, <a href="https://github.com/dlt-hub/dlt">dlt</a>, <a href="https://github.com/apache/iceberg">Apache Iceberg</a>, <a href="https://github.com/apache/iceberg-python">PyIceberg</a>, <a href="https://github.com/duckdb/duckdb">DuckDB</a>, <a href="https://github.com/pola-rs/polars">Polars</a>, <a href="https://github.com/trinodb/trino">Trino</a>, <a href="https://github.com/great-expectations/great_expectations">Great Expectations</a>, <a href="https://github.com/sodadata/soda-core">Soda Core</a>, <a href="https://github.com/OpenLineage/OpenLineage">OpenLineage</a>, <a href="https://github.com/open-metadata/OpenMetadata">OpenMetadata</a></p>
 <hr>
@@ -484,7 +477,7 @@
 <td align="left">2026-12-09</td>
 <td align="left"><a href="https://medium.com/snowflake/one-semantic-view-three-front-doors-trusted-conversational-analytics-on-snowflake-3dea563c22d0">One Semantic View, Three Front Doors: Trusted Conversational Analytics on Snowflake</a></td>
 <td align="left">Snowflake on Medium</td>
-<td align="left">The author tested an AI analyst against two semantic views and found the naive view returned revenue of 246,763.12 (including tax, cancelled and returned orders) versus the governed view&#39;s 164,753.30 matching finance, and active customers of 173 versus sales&#39; 106, demonstrating that missing business logic in semantic definitions leads to confidently wrong answers.</td>
+<td align="left">The author discovered that an AI analyst returned revenue of 246,763.12 versus finance&#39;s 164,753.30 for Q3 2026 because the semantic view included tax, cancelled, and returned orders in the total amount, and active customers showed 173 versus sales&#39; 106, demonstrating that governed semantic views are needed to encode business logic.</td>
 </tr>
 </tbody></table>
 <hr>
@@ -504,11 +497,54 @@
 <td align="left"><a href="https://www.sqlite.org/changes.html">SQLite 3.55.0</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50818487">78 points, 6 comments</a></td>
-<td align="left">SQLite 3.55.0 adds SQLITE_LIMIT_CTES to harden against DoS, new CLI dot-commands for conditional scripting, a capable(X) function, and a .safe mode for recovery scripts.</td>
+<td align="left">SQLite 3.55.0 adds SQLITE_LIMIT_CTES to mitigate DoS from hostile SQL, new CLI dot-commands for conditional scripting, a capable(X) function for feature detection, and a .safe mode for recovery scripts.</td>
 </tr>
 </tbody></table>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Weekly Diff 2026-12-10</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-weekly</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-10/ai-weekly</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Weekly Diff 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends Items: 353 | Sources: the pages of 2026-12-01 to 2026-12-10 | Written by claude-opus-5-5 | Text in italics is interpretation | Generated: 2026-12-10 08:12 UTC Azure Databricks has two near dates: behavior changes for Delta table writes apply starting on or after 2026-12-10, and GPT-5 and GPT-5 mini will be retired on 2026-12-11. Anthropic and OpenAI said in ...</description>
+      <content:encoded><![CDATA[<h1>Weekly Diff 2026-12-10</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-data">🟨 Data Engineering</a> · <strong>⬜ Weekly Diff</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends">🟫 Trends</a></p>
+<blockquote>
+<p>Items: 353 | Sources: the pages of 2026-12-01 to 2026-12-10 | Written by claude-opus-5-5 | Text in italics is interpretation | Generated: 2026-12-10 08:12 UTC</p>
+</blockquote>
 <hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+<p>Azure Databricks has two near dates: <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-behavior-changes-for-delta-table-writes">behavior changes for Delta table writes</a> apply starting on or after 2026-12-10, and <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gpt-5-and-gpt-5-mini-will-be-retired-on-december-11-2026">GPT-5 and GPT-5 mini</a> will be retired on 2026-12-11. Anthropic and OpenAI said in a <a href="https://www.anthropic.com/news/joint-statement-cryptography">joint statement</a> that their researchers separately found weaknesses in some of the cryptography that protects the internet. In the EU, the AI Act <a href="https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply">ban on AI &#39;nudification&#39; apps</a> started to apply, and two Dutch regulators opened the <a href="https://autoriteitpersoonsgegevens.nl/actueel/toezichthouders-bieden-begeleiding-bij-innovatieve-ai-ontwikkeling">Dutch AI Regulatory Sandbox</a>.</p>
+<h2>Databricks deadlines and changed defaults</h2>
+<p>The Delta write changes cover Databricks Runtime 19 and above and serverless compute. INSERT ... BY NAME will match nested struct fields by name, and positional inserts will match them by position. MERGE and UPDATE will match struct fields by name inside maps and nested arrays. Writes that depend on inconsistent legacy matching can be rejected during the transition.</p>
+<p>For the retiring models, Databricks names GPT-6.1 Sol as the recommended replacement for GPT-5 and GPT-6.1 Terra for GPT-5 mini. <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gpt-5-nano-will-be-retired-on-december-11-2026">GPT-5 nano</a> also retires on 2026-12-11. Databricks says calls to it are not redirected after that date, and it recommends GPT-6 Luna as the replacement.</p>
+<p>On or after 2026-12-15, <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-for-genie-model-selection">only Genie requests that use Auto, Cost optimized or Flash</a> count toward the free monthly Genie allowance. Current promotions apply to all requests through 2027-01-31.</p>
+<p><a href="https://learn.microsoft.com/azure/databricks/release-notes/runtime/19#databricks-runtime-19-december-2-2026">Databricks Runtime 19</a> changed CREATE OR REPLACE VIEW to update views in place, so grants, tags and comments are preserved. Dropping a column with governed tags now fails with CANNOT_DROP_TAGGED_COLUMN unless the tags are removed first. Workspaces with the compliance security profile <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#create-or-replace-view-will-soon-preserve-grants-comments-and-tags-by-default-for-workspaces-with-the-compliance-security-profile-enabled">get the same behavior from 2027-01-05</a>.</p>
+<p>From the week of 2026-12-07, <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#new-azure-databricks-provided-mcp-connectors-will-use-systemconnectors">new Databricks-provided MCP connectors</a> are created in system.connectors. A managed ABAC policy will grant account users EXECUTE on these MCPs, including the Genie One MCP. An MCP service is excluded from that grant if it carries the governed tag <code>block_default_mcp_access</code> before the rollout.</p>
+<p>The <a href="https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.146.0">Terraform provider v1.146.0</a> removes the connection <code>secrets</code> argument as a breaking change.</p>
+<p><em>Most of these items change defaults in write semantics, view metadata, billing coverage and grants. Their effect therefore lands on workloads that already run, not on new ones.</em></p>
+<h2>Coding agents: admin controls and token costs</h2>
+<p>Claude Code shipped several releases. <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">v2.1.340</a> added <code>lockedEffortLevel</code> to managed settings. It also added gateway startup warnings for four settings that Claude Desktop stops accepting on 2026-12-17. <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">v2.1.339</a> added a warning that auto mode&#39;s built-in safety check is ending. The warning appears in sessions that connect to Anthropic directly or through a gateway and don&#39;t get the server-side check that replaces it.</p>
+<p>An <a href="https://github.com/anthropics/claude-code/issues/115029">issue</a> reports that 2.1.339 rejects AskUserQuestion calls with option previews in the terminal, with no fallback. Two other issues (<a href="https://github.com/anthropics/claude-code/issues/114233">one</a>, <a href="https://github.com/anthropics/claude-code/issues/114273">another</a>) report that Claude in Chrome has refused amazon.com with &quot;not allowed due to safety restrictions&quot; since 2026-12-05.</p>
+<p>The data platforms added controls of their own. Azure Databricks workspace admins can now <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#configure-native-claude-code-and-codex-settings-beta">publish native Claude Code and Codex settings</a> through managed configurations, in Beta. <a href="https://github.com/databricks/cli/releases/tag/v1.30.0">Databricks CLI v1.30.0</a> updates Databricks AI tools that an earlier version installed, on the first run of each new CLI version. <code>databricks aitools auto-install disable</code> turns this off.</p>
+<p>Usage moved in the OpenRouter app ranking:</p>
+<ul>
+<li><a href="https://claude.ai/code">Claude Code</a> was week #2 with 17.06T tokens/week (+43% vs previous week).</li>
+<li><a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a> was week #4 with 11.56T tokens/week (-14% vs previous week).</li>
+<li><a href="https://pi.dev/">pi</a> was week #5 with 8.41T tokens/week (+35% vs previous week).</li>
+</ul>
+<p>On cost, a <a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache">Requesty post</a> says that across 30 days of coding-agent traffic, Claude lost 15.2% of its bill to 5 to 30 minute pauses, while GPT lost 0.8%.</p>
+<p><em>Admin controls appeared in both the agents and the data platforms this week. This suggests coding agents are increasingly configured centrally rather than per developer. The cache figure is one company&#39;s measurement on its own traffic, but it makes pause patterns worth watching as a cost factor next to token volume.</em></p>
+<h2>AI-found weaknesses in cryptography and firmware</h2>
+<p>According to the joint statement, the weaknesses lie in the underlying mathematics and have always existed. The labs say they do not affect NIST&#39;s post-quantum standards and are not an immediate threat to the public. The labs reported them to the US government, which referred to them in its announcement of 2026-12-02.</p>
+<p>A <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">separate statement</a> from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle supports US guidance urging organizations to move to the NIST post-quantum standards and to accelerate the migration. <a href="https://www.binnenlandsbestuur.nl/digitaal/europa-vreest-afhankelijkheid-van-vs-bij-encryptiedreiging">Binnenlands Bestuur reports</a>, citing Reuters, that the NSA asked Google, OpenAI and Anthropic to stop their AI research into cryptography. Its headline frames this as a European fear of dependence on the US.</p>
+<p>Anthropic also <a href="https://www.anthropic.com/research/server-firmware-vulnerability">described CVE-2026-97631</a>, a remote code execution flaw in the TianoCore EDK II network-boot driver. Anthropic says the flaw went unnoticed for 18 years. EDK II&#39;s maintainers merged a refined version of the patch on 2026-10-15. On the data side, Google <a href="https://docs.cloud.google.com/bigquery/docs/release-notes#December_07_2026">fixed a path traversal vulnerability</a> in Git branch handling in BigQuery Studio, Colab Enterprise and Dataform.</p>
+<p><em>The labs describe the cryptography weaknesses as no immediate threat, so the concrete signal is the joint push toward post-quantum migration. The Dutch coverage of the NSA request adds a sovereignty angle that may matter to EU clients.</em></p>
+<h2>EU and Dutch AI rules</h2>
+<p>AI systems that generate non-consensual sexually explicit and intimate content, or child sexual abuse material, can no longer be placed on the EU market, put into service or used in the EU. The Commission also sent requests for information under the Digital Services Act to Google Play, the Apple App Store, Google Search and Meta. A <a href="https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate">consultation on a draft addendum</a> to the guidelines on these prohibitions runs from 2026-12-02 to 2027-01-08. Politico Europe <a href="https://www.politico.eu/article/europes-ban-on-nudifier-apps-tests-limits-of-policing-ai-powered-internet/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">writes</a> that the ban threatens to expose gaps in how EU AI rules are enforced.</p>
+<p>In the Netherlands, the sandbox is a joint initiative of the Autoriteit Persoonsgegevens (AP) and the RDI. It gives developers more clarity during development on how the AI Act applies. The ACM and the AP published a <a href="https://autoriteitpersoonsgegevens.nl/actueel/chatbot-moet-klanten-en-burgers-helpen-niet-van-het-kastje-naar-de-muur-sturen">first version of a guideline</a> for chatbots in customer contact. Its central point is that a chatbot must actually help people. In a new report, the AP <a href="https://www.binnenlandsbestuur.nl/digitaal/tweedeling-dreigt-in-samenleving-door-ai">urges the cabinet</a> to hurry with setting up AI Act supervision.</p>
+<p>At EU level, the EDPB <a href="https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/">selected automated decision-making in recruitment</a> as the focus of its 2027 coordinated enforcement action, with attention to Article 22 GDPR.</p>
+<p><em>For consultancies that build customer chatbots or recruitment tools for Dutch clients, the chatbot guideline and the EDPB&#39;s 2027 focus show where regulators are directing attention. The sandbox gives a route to settle AI Act questions while a system is still being built.</em></p>
 ]]></content:encoded>
     </item>
     <item>
@@ -516,18 +552,18 @@
       <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Trends 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · 🟫 Trends Agents &amp;amp; tools: 45 | Models: 30 | Papers: 10 | Most discussed: 9 | Sources: GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to | Generated: 2026-12-10 08:12 UTC Highlights microsoft/FreeHand gained 8,927 stars this week (+1,700%), the largest relative star gain across all GitHub tables tracked, reflecting interest...</description>
+      <description>Trends 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends Agents &amp;amp; tools: 45 | Models: 30 | Papers: 10 | Most discussed: 9 | Sources: GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to | Generated: 2026-12-10 08:12 UTC Highlights microsoft/FreeHand is a minimalist agent harness that keeps only one bash tool, a ~200-word prompt, a model-managed context and...</description>
       <content:encoded><![CDATA[<h1>Trends 2026-12-10</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-data">🟨 Data Engineering</a> · <strong>🟫 Trends</strong></p>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-weekly">⬜ Weekly Diff</a> · <strong>🟫 Trends</strong></p>
 <blockquote>
 <p>Agents &amp; tools: 45 | Models: 30 | Papers: 10 | Most discussed: 9 | Sources: GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to | Generated: 2026-12-10 08:12 UTC</p>
 </blockquote>
 <hr>
 <h2>Highlights</h2>
 <ul>
-<li><a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a> gained 8,927 stars this week (+1,700%), the largest relative star gain across all GitHub tables tracked, reflecting interest in its minimal single-bash-tool agent harness design.</li>
-<li>On OpenRouter&#39;s 2026-12-09 snapshot, <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261017">deepseek/deepseek-v4.1-flash-20261017</a> led with 71.72T tokens, 5.0× the second-ranked model <a href="https://openrouter.ai/z-ai/glm-5.3-flash-20260826">z-ai/glm-5.3-flash-20260826</a> at 14.36T.</li>
-<li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a> topped the Hugging Face trending list by 7-day likes gained, while <a href="https://huggingface.co/Lightricks/LTX-2.5">Lightricks/LTX-2.5</a> held the most total likes (15,013) and 30-day downloads (3.16M).</li>
+<li><a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a> is a minimalist agent harness that keeps only one bash tool, a ~200-word prompt, a model-managed context and a meter for context, cost and time. It gained 8,927 stars this week, for 9,452 in total. The Research table lists the paper <a href="http://arxiv.org/abs/2612.02442v1">Freehand: The Bitter Lesson Comes to Agent Harnesses</a>, which argues that fixing prompts, tools, timeouts and memory compaction in advance helps weaker models but constrains frontier models.</li>
+<li>Amazon&#39;s Ergo appears in two tables. <a href="https://openrouter.ai/amazon/ergo-1.0-20261201">amazon/ergo-1.0-20261201</a> entered OpenRouter usage at #11 on 2026-12-09 with 3.47T tokens; it was not ranked on last week&#39;s page. On Hugging Face trending, <a href="https://huggingface.co/Amazon-FMR/Ergo">Amazon-FMR/Ergo</a> is #3, a 1.1T-parameter text-generation model released under an &quot;other&quot; license, with 2,906 total likes and 35,188 downloads in 30 days.</li>
+<li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a> is #1 on Hugging Face trending, which is ranked by likes gained in the last 7 days. It is a 56B-parameter image-text-to-text model under an Apache-2.0 license, with 7,637 total likes and 185,717 downloads in 30 days.</li>
 </ul>
 <hr>
 <h2>Agents &amp; coding tools</h2>
@@ -546,43 +582,43 @@
 <td align="left">🔥 <a href="https://claude.ai/code">Claude Code</a></td>
 <td align="left">OpenRouter</td>
 <td align="left">week #2 / month #3, 17.06T tokens/week (+43% vs previous week)</td>
-<td align="left">Claude Code is Anthropic&#39;s agentic coding tool that reads your entire codebase, plans and executes changes across files, runs tests, and iterates on failures from natural language prompts. It distinguishes itself by iterating on test failures automatically.</td>
+<td align="left">Claude Code is Anthropic&#39;s agentic coding tool that reads your entire codebase and plans and executes changes across files from natural language prompts. It also runs tests and iterates on failures.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://www.npmjs.com/package/@bastani/atomic">@bastani/atomic</a></td>
 <td align="left">npm</td>
 <td align="left">273,391 downloads/week</td>
-<td align="left">@bastani/atomic is an atomic coding agent CLI with read, bash, edit, write tools and session management. It distinguishes itself by bundling those four specific tools with session management.</td>
+<td align="left">@bastani/atomic is a coding agent CLI with read, bash, edit and write tools. It includes built-in session management.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://pi.dev/">pi</a></td>
 <td align="left">OpenRouter</td>
 <td align="left">week #5 / month #6, 8.41T tokens/week (+35% vs previous week)</td>
-<td align="left">pi is a coding agent positioned as personally owned by the user. It distinguishes itself with the tagline &quot;this one is yours.&quot;</td>
+<td align="left">pi is a coding agent pitched as one that is yours among many coding agents.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://www.npmjs.com/package/@sma1lboy/rove">@sma1lboy/rove</a></td>
 <td align="left">npm</td>
 <td align="left">60,640 downloads/week</td>
-<td align="left">@sma1lboy/rove is an agentic development environment (ADE) for your terminal that runs Claude Code, Codex, Copilot and more side by side in isolated worktrees, handing tasks to each other. It distinguishes itself by running multiple agents in isolated worktrees with task handoff.</td>
+<td align="left">@sma1lboy/rove is an agentic development environment (ADE) for the terminal that runs Claude Code, Codex, Copilot and more side by side. Each agent works in an isolated worktree, and agents can hand tasks to each other.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://omp.sh/">omp</a></td>
 <td align="left">OpenRouter; npm</td>
 <td align="left">week #9 / month #11, 2.58T tokens/week (+26% vs previous week); 445,484 downloads/week (+44% vs previous week)</td>
-<td align="left">omp is a coding agent CLI with read, bash, edit, write tools and session management. It distinguishes itself by offering the same four-tool toolkit as @bastani/atomic from a different source.</td>
+<td align="left">omp is a coding agent CLI with read, bash, edit and write tools. It includes built-in session management.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://www.npmjs.com/package/@maiaos/agent">@maiaos/agent</a></td>
 <td align="left">npm</td>
 <td align="left">35,865 downloads/week</td>
-<td align="left">@maiaos/agent is Maia&#39;s AI coding agent and managed worker built on the official Pi coding-agent SDK.</td>
+<td align="left">@maiaos/agent is Maia&#39;s AI coding agent (<code>maia agent</code>) bundled with a managed worker. It is built on the official Pi coding-agent SDK.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://run.ceo/">RunAI Coder</a></td>
 <td align="left">OpenRouter</td>
 <td align="left">week #50 / month #71, 176.6B tokens/week</td>
-<td align="left">RunAI Coder is a team chat app where the AI does the work and keeps going until it&#39;s done. It distinguishes itself by persisting until task completion within a team chat interface.</td>
+<td align="left">RunAI Coder is Run, a team chat app where the AI does the work. The AI keeps going until the task is done.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://local.sekai_agent/">Sekai Agent</a></td>
@@ -594,25 +630,25 @@
 <td align="left"><a href="https://www.npmjs.com/package/@100xprompt/sdk">@100xprompt/sdk</a></td>
 <td align="left">npm</td>
 <td align="left">19,317 downloads/week</td>
-<td align="left">@100xprompt/sdk is a TypeScript SDK for 100XPrompt providing a fully-typed client and the 100xprompt engine it starts for you. It distinguishes itself by including the 100xprompt engine that it starts automatically.</td>
+<td align="left">@100xprompt/sdk is a fully-typed TypeScript client for 100XPrompt. It also starts the 100xprompt engine for you.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a></td>
 <td align="left">OpenRouter</td>
 <td align="left">week #4 / month #4, 11.56T tokens/week (-14% vs previous week)</td>
-<td align="left">Hermes Agent is an open-source, self-improving AI agent by Nous Research that runs persistently with memory across sessions and builds reusable skills from experience, with 40+ built-in tools including web search, browser automation, vision, scheduled automations and subagents. It distinguishes itself by building reusable skills from experience across persistent sessions.</td>
+<td align="left">Hermes Agent is an open-source, self-improving AI agent by Nous Research that runs persistently with memory across sessions and builds reusable skills from experience. It ships 40+ built-in tools, including web search, browser automation and vision, plus scheduled automations and subagents.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://kilocode.ai/">Kilo Code</a></td>
 <td align="left">OpenRouter</td>
 <td align="left">week #6 / month #5, 7.11T tokens/week (-7.9% vs previous week)</td>
-<td align="left">Kilo Code is an open-source AI coding agent that works across VS Code, JetBrains, and CLI to help developers ship code faster with agentic workflows. It distinguishes itself by supporting VS Code, JetBrains, and CLI simultaneously.</td>
+<td align="left">Kilo Code is an open-source AI coding agent for agentic workflows. It works across VS Code, JetBrains and the CLI.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://strix.ai/">Strix</a></td>
 <td align="left">OpenRouter</td>
 <td align="left">week #7 / month #8, 2.85T tokens/week (+26% vs previous week)</td>
-<td align="left">Strix is an open-source AI hacker that finds and validates vulnerabilities in your code, APIs, and infrastructure and opens fix PRs. It distinguishes itself by automatically opening fix PRs for validated vulnerabilities.</td>
+<td align="left">Strix is a set of open-source AI hackers that find and validate vulnerabilities in your code, APIs and infrastructure. It also opens fix PRs.</td>
 </tr>
 </tbody></table>
 <h3>🧑‍💻 Coding agents</h3>
@@ -629,49 +665,49 @@
 <td align="left">🔥 <a href="https://github.com/PurpleDoubleD/locally-uncensored">PurpleDoubleD/locally-uncensored</a></td>
 <td align="left">TypeScript</td>
 <td align="right">6,684 (+1,835, +38%)</td>
-<td align="left">PurpleDoubleD/locally-uncensored is an all-in-one local AI studio for desktop with chat, image and video generation and a coding agent in one free, open-source app for Windows and Linux requiring no Docker, no terminal, no cloud.</td>
+<td align="left">PurpleDoubleD/locally-uncensored is a free, open-source desktop AI studio that combines chat, image and video generation and a coding agent in one app. It runs on Windows and Linux without Docker, a terminal or the cloud.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/cursor/plugins">cursor/plugins</a></td>
 <td align="left">TypeScript</td>
 <td align="right">22,893 (+1,758, +8.3%)</td>
-<td align="left">cursor/plugins is the Cursor plugin specification and official plugins.</td>
+<td align="left">cursor/plugins holds the Cursor plugin specification together with Cursor&#39;s official plugins.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/WhiteTowerAI/ohmygame">WhiteTowerAI/ohmygame</a></td>
 <td align="left">TypeScript</td>
 <td align="right">6,050 (+1,159, +24%)</td>
-<td align="left">WhiteTowerAI/ohmygame is an open-source studio for making games with AI providing a game canvas and bring-your-own-key model in one app. It distinguishes itself by focusing on game development with a dedicated game canvas.</td>
+<td align="left">WhiteTowerAI/ohmygame is an open-source, all-in-one app for making games with AI as a one-person studio. It includes a game canvas and works with your own key.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/BytePioneer-AI/codex-host">BytePioneer-AI/codex-host</a></td>
 <td align="left">TypeScript</td>
 <td align="right">3,943 (+244, +6.6%)</td>
-<td align="left">BytePioneer-AI/codex-host is a Codex-grade GUI for multi-agent coding enabling seamless cross-harness delegation, multi-agent group chats, and cross-machine agent collaboration.</td>
+<td align="left">BytePioneer-AI/codex-host is a GUI for multi-agent coding that aims for a Codex-grade experience. It supports cross-harness delegation, multi-agent group chats and cross-machine agent collaboration.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/Gentleman-Programming/gentle-shell">Gentleman-Programming/gentle-shell</a></td>
 <td align="left">TypeScript</td>
 <td align="right">3,344 (+203, +6.5%)</td>
-<td align="left">Gentleman-Programming/gentle-shell is a Pi-native workspace for AI-assisted development bringing parallel coding agents, live tasks, Git diffs, persistent memory, and permission controls into one terminal interface powered by Gentle AI and Organic Driven Development (ODD).</td>
+<td align="left">Gentleman-Programming/gentle-shell is a Pi-native terminal workspace that combines parallel coding agents, live tasks, Git diffs, persistent memory and permission controls. It is powered by Gentle AI and Organic Driven Development (ODD).</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/QwenLM/qwen-code">QwenLM/qwen-code</a></td>
 <td align="left">TypeScript</td>
 <td align="right">31,257 (+183, +0.6%)</td>
-<td align="left">QwenLM/qwen-code is an open-source AI coding agent that lives in your terminal. It distinguishes itself by running entirely in the terminal.</td>
+<td align="left">QwenLM/qwen-code is an open-source AI coding agent that lives in your terminal, published by QwenLM.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/vastsa/PI-Desktop">vastsa/PI-Desktop</a></td>
 <td align="left">TypeScript</td>
 <td align="right">8,516 (+139, +1.7%)</td>
-<td align="left">vastsa/PI-Desktop is a local-first AI coding agent desktop built with Electron + Rust host core + pi Agent Harness + user-installable plugins.</td>
+<td align="left">vastsa/PI-Desktop is a local-first desktop app for AI coding agents. It is built from Electron, a Rust host core, the pi Agent Harness and user-installable plugins.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/AntigmaLabs/ante">AntigmaLabs/ante</a></td>
 <td align="left">Rust</td>
 <td align="right">2,178 (+122, +5.9%)</td>
-<td align="left">AntigmaLabs/ante is a self-contained agent harness with a highly optimized core that works like Claude Code or Codex with none of their dependencies or model constraints. It distinguishes itself by having zero dependencies or model constraints from major tools.</td>
+<td align="left">AntigmaLabs/ante is a self-contained Rust agent harness with a highly optimized core that works like Claude Code or Codex. It has none of their dependencies or model constraints.</td>
 </tr>
 </tbody></table>
 <h3>🧰 Agent harnesses &amp; frameworks</h3>
@@ -688,49 +724,49 @@
 <td align="left"><a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a></td>
 <td align="left">Python</td>
 <td align="right">9,452 (+8,927, +1700%)</td>
-<td align="left">microsoft/FreeHand is an agent harness keeping only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, leaving the rest to the model. It distinguishes itself by providing only a single bash tool and model-managed context with metering.</td>
+<td align="left">microsoft/FreeHand is a minimalist agent harness that applies the bitter lesson by dropping preset workflows that hold frontier models back. It keeps only one bash tool, a ~200-word prompt, a model-managed context and a meter for context, cost and time.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/ccch1mneyyy/dsh-Go">ccch1mneyyy/dsh-Go</a></td>
 <td align="left">Dart</td>
 <td align="right">42,705 (+5,679, +15%)</td>
-<td align="left">ccch1mneyyy/dsh-Go is dsh-go, a DeepSeek Harness that runs natively on a phone and can remote-control your computer. It distinguishes itself by running on-device on a phone with remote computer control.</td>
+<td align="left">ccch1mneyyy/dsh-Go puts the DeepSeek Harness in your pocket as a Dart app. It runs natively on your phone and can also remotely control your computer.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a></td>
 <td align="left">Go</td>
 <td align="right">59,134 (+1,240, +2.1%)</td>
-<td align="left">alibaba/open-code-review is a hybrid architecture code review tool with deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI &amp; Anthropic compatible. It distinguishes itself by combining deterministic pipelines with LLM Agent and a built-in multi-language ruleset for specific vulnerability classes.</td>
+<td align="left">alibaba/open-code-review is a hybrid code review tool that combines deterministic pipelines with an LLM agent to produce precise line-level comments. It ships a built-in multi-language ruleset covering NPE, thread-safety, XSS and SQL injection, and is OpenAI and Anthropic compatible.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/ruvnet/ruflo">ruvnet/ruflo</a></td>
 <td align="left">TypeScript</td>
 <td align="right">83,926 (+1,203, +1.5%)</td>
-<td align="left">ruvnet/ruflo is the original agent harness for deploying intelligent multi-player swarms, coordinating autonomous workflows, and building conversational AI systems with adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes integration.</td>
+<td align="left">ruvnet/ruflo is an agent harness for deploying multi-player swarms and coordinating autonomous workflows, with adaptive memory, federation and vector RAG integration. It natively integrates Claude Code, Codex, Hermes and more.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/dataelement/dsh-desktop">dataelement/dsh-desktop</a></td>
 <td align="left">JavaScript</td>
 <td align="right">20,306 (+1,138, +5.9%)</td>
-<td align="left">dataelement/dsh-desktop is DSHDesktop, the DeepSeek Harness desktop version. It distinguishes itself as the desktop variant of DeepSeek Harness.</td>
+<td align="left">dataelement/dsh-desktop is DSHDesktop, the desktop edition of DeepSeek Harness.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/MiniMax-AI/minimax-code">MiniMax-AI/minimax-code</a></td>
 <td align="left">TypeScript</td>
 <td align="right">2,759 (+436, +19%)</td>
-<td align="left">MiniMax-AI/minimax-code is MiniMax Code delivering intelligence under cost and attention constraints. It distinguishes itself by optimizing for cost and attention constraints.</td>
+<td align="left">MiniMax-AI/minimax-code is MiniMax&#39;s coding agent, MiniMax Code. It is framed around delivering intelligence under cost and attention constraints.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/converge-ai-labs/agent-foundation">converge-ai-labs/agent-foundation</a></td>
 <td align="left">Python</td>
 <td align="right">2,107 (+206, +11%)</td>
-<td align="left">converge-ai-labs/agent-foundation is a13n, a platform to build, run, and manage AI agents at scale on your own infrastructure with a built-in harness, durable execution, multi-provider support, and a management console.</td>
+<td align="left">converge-ai-labs/agent-foundation (a13n) is an open-source platform to build, run and manage AI agents at scale on your own infrastructure. It includes a built-in harness, durable execution, multi-provider support and a management console.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/LazyAGI/LazyMind">LazyAGI/LazyMind</a></td>
 <td align="left">Go</td>
 <td align="right">1,062 (+89, +9.1%)</td>
-<td align="left">LazyAGI/LazyMind is an AI Skill Runtime for knowledge-intensive work which makes everything under your control. It distinguishes itself by targeting knowledge-intensive work with user control as a core principle.</td>
+<td align="left">LazyAGI/LazyMind is an AI Skill Runtime for knowledge-intensive work. It is designed to keep everything under your control.</td>
 </tr>
 </tbody></table>
 <h3>🕸️ Multi-agent &amp; orchestration</h3>
@@ -747,49 +783,49 @@
 <td align="left"><a href="https://github.com/stablyai/orca">stablyai/orca</a></td>
 <td align="left">TypeScript</td>
 <td align="right">170,793 (+17,969, +12%)</td>
-<td align="left">stablyai/orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex) available on desktop, mobile and remote runtime. It distinguishes itself by running a fleet of bots on your own subscription across desktop, mobile, and remote runtime.</td>
+<td align="left">stablyai/orca lets you run a fleet of bots such as Claude Code, Grok, Agy and Codex using your own subscription. It is available on desktop, mobile and a remote runtime.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/pingdotgg/t3code">pingdotgg/t3code</a></td>
 <td align="left">TypeScript</td>
 <td align="right">95,080 (+7,564, +8.6%)</td>
-<td align="left">pingdotgg/t3code is the best way to control Claude Code, Codex and more from any computer or phone. It distinguishes itself by enabling control of multiple agents from any computer or phone.</td>
+<td align="left">pingdotgg/t3code is a tool for controlling Claude Code, Codex and more. You can use it from any computer or phone.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/paperclipai/paperclip">paperclipai/paperclip</a></td>
 <td align="left">TypeScript</td>
 <td align="right">120,794 (+1,844, +1.6%)</td>
-<td align="left">paperclipai/paperclip is the open-source app everyone uses to manage agents at work. It distinguishes itself as the open-source app for managing agents in workplace settings.</td>
+<td align="left">paperclipai/paperclip is an open-source app for managing agents at work.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/flyhero/antumi">flyhero/antumi</a></td>
 <td align="left">TypeScript</td>
 <td align="right">1,171 (+555, +90%)</td>
-<td align="left">flyhero/antumi is a multi-agent workbench for Claude Code, Codex, Cursor and more where you see your quota, keep working when it runs out, run tasks in parallel, and let agents delegate. It distinguishes itself by showing quota visibility, continuing when quota expires, and enabling parallel tasks with agent delegation.</td>
+<td align="left">flyhero/antumi is a multi-agent workbench for Claude Code, Codex, Cursor and more that runs tasks in parallel and lets agents delegate. It shows your quota and keeps working when the quota runs out.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/Tencent/LoopForge">Tencent/LoopForge</a></td>
 <td align="left">Go</td>
 <td align="right">6,595 (+402, +6.5%)</td>
-<td align="left">Tencent/LoopForge is a self-hosted workflow platform for coding-agent delivery that orchestrates CodeBuddy, Codex and Claude Code with scripts and human approval gates, including local workflows for coding assistants. It distinguishes itself by using scripts and human approval gates for orchestration across multiple coding agents.</td>
+<td align="left">Tencent/LoopForge provides self-hosted workflows for coding-agent delivery, including local workflows for coding assistants. It orchestrates CodeBuddy, Codex and Claude Code with scripts and human approval gates.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/happier-dev/happier">happier-dev/happier</a></td>
 <td align="left">TypeScript</td>
 <td align="right">2,709 (+345, +15%)</td>
-<td align="left">happier-dev/happier is a web, desktop &amp; mobile client and orchestrator for Codex, Claude Code, OpenCode, Pi, Cursor, Grok, Antigravity, Kimi, Augment Code, Qwen with fully end-to-end encryption. It distinguishes itself by supporting 10+ coding agents with full end-to-end encryption across all platforms.</td>
+<td align="left">happier-dev/happier is a web, desktop and mobile client and orchestrator for Codex, Claude Code, OpenCode, Pi, Cursor, Grok, Antigravity, Kimi, Augment Code and Qwen. It is fully end-to-end encrypted.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/OrchestratorInc/agent-orchestrator">OrchestratorInc/agent-orchestrator</a></td>
 <td align="left">TypeScript</td>
 <td align="right">15,717 (+327, +2.1%)</td>
-<td align="left">OrchestratorInc/agent-orchestrator plans, runs and supervises fleets of agents from task to merged PR with desktop (macOS, Windows, Linux) + iPhone &amp; Android apps supporting Claude Code, Codex &amp; 35+ coding agents. It distinguishes itself by managing the full lifecycle from task to merged PR with mobile apps and 35+ agent support.</td>
+<td align="left">OrchestratorInc/agent-orchestrator plans, runs and supervises fleets of agents from task to merged PR, supporting Claude Code, Codex and 35+ coding agents. It ships desktop apps for macOS, Windows and Linux plus iPhone and Android apps.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/zqiren/Orbital">zqiren/Orbital</a></td>
 <td align="left">Python</td>
 <td align="right">1,322 (+101, +8.3%)</td>
-<td align="left">zqiren/Orbital emphasizes that context is yours and agents are replaceable. It distinguishes itself by making user-owned context and agent replaceability core principles.</td>
+<td align="left">zqiren/Orbital is a Python agent project built on the premise that the context belongs to you while agents are replaceable.</td>
 </tr>
 </tbody></table>
 <h3>🔌 Agent tooling</h3>
@@ -806,49 +842,49 @@
 <td align="left"><a href="https://github.com/tt-a1i/archify">tt-a1i/archify</a></td>
 <td align="left">JavaScript</td>
 <td align="right">107,112 (+4,378, +4.3%)</td>
-<td align="left">tt-a1i/archify turns any idea, plan, or codebase into an interactive diagram or one-page answer with 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs as an Agent Skill for Claude Code, Codex, Cursor and more.</td>
+<td align="left">tt-a1i/archify is an Agent Skill for Claude Code, Codex, Cursor and more that turns any idea, plan or codebase into an interactive diagram or one-page answer. It offers 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a></td>
 <td align="left">Python</td>
 <td align="right">82,970 (+3,451, +4.3%)</td>
-<td align="left">mvanhorn/last30days-skill is an AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket and 15+ sources. It distinguishes itself by researching across 15+ specific social and data sources.</td>
+<td align="left">mvanhorn/last30days-skill is an AI agent skill for agentic social search that researches any topic. It covers Reddit, X, YouTube, TikTok, HN, Polymarket and 15+ other sources.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/Infisical/infisical">Infisical/infisical</a></td>
 <td align="left">TypeScript</td>
 <td align="right">33,566 (+2,562, +8.3%)</td>
-<td align="left">Infisical/infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.</td>
+<td align="left">Infisical/infisical is an open-source platform for securing secrets, certificates and access. Its scope extends to securing AI Agents.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/INK-Q/agy-fast">INK-Q/agy-fast</a></td>
 <td align="left">TypeScript</td>
 <td align="right">5,169 (+1,829, +55%)</td>
-<td align="left">INK-Q/agy-fast is a non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE) that cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs.</td>
+<td align="left">INK-Q/agy-fast is a non-invasive MCP accelerator plugin for Google Antigravity across CLI, Desktop and IDE. It cuts LLM turns, token quota and upload traffic without affecting the native UI or diffs.</td>
 </tr>
 <tr>
 <td align="left">🔥 <a href="https://github.com/kajisho5/ffmpeg-skill">kajisho5/ffmpeg-skill</a></td>
 <td align="left">Python</td>
 <td align="right">15,604 (+1,817, +13%)</td>
-<td align="left">kajisho5/ffmpeg-skill is a local video editor for coding agents with 41 FFmpeg tools, a machine-readable contract, and an MCP server for Claude Code, Cursor and Codex supporting cut, captions, reframe, loudness, platform exports with no cloud or API keys.</td>
+<td align="left">kajisho5/ffmpeg-skill is a local video editor for coding agents such as Claude Code, Cursor and Codex, offering 41 FFmpeg tools with a machine-readable contract and an MCP server. It handles cuts, captions, reframing, loudness and platform exports with no cloud or API keys.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/Asymptote-Labs/agent-beacon">Asymptote-Labs/agent-beacon</a></td>
 <td align="left">Go</td>
 <td align="right">4,388 (+654, +18%)</td>
-<td align="left">Asymptote-Labs/agent-beacon is the cross-harness, self-improving memory layer for AI agents.</td>
+<td align="left">Asymptote-Labs/agent-beacon is a memory layer for AI agents that works across harnesses. It is described as self-improving.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/Get-Concord-AI/concord-mcp">Get-Concord-AI/concord-mcp</a></td>
 <td align="left">TypeScript</td>
 <td align="right">2,035 (+270, +15%)</td>
-<td align="left">Get-Concord-AI/concord-mcp provides live messaging for coding agents. It distinguishes itself as a live messaging system specifically for coding agents.</td>
+<td align="left">Get-Concord-AI/concord-mcp provides live messaging for coding agents.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/figma/mcp-server-guide">figma/mcp-server-guide</a></td>
 <td align="left">Python</td>
 <td align="right">2,540 (+268, +12%)</td>
-<td align="left">figma/mcp-server-guide is a guide on how to use the Figma MCP server. It distinguishes itself as documentation for the Figma MCP server.</td>
+<td align="left">figma/mcp-server-guide is Figma&#39;s own guide to using the Figma MCP server.</td>
 </tr>
 </tbody></table>
 <h3>🤖 Other agents</h3>
@@ -865,7 +901,7 @@
 <td align="left"><a href="https://github.com/secfoo-com/secfoo">secfoo-com/secfoo</a></td>
 <td align="left">Python</td>
 <td align="right">1,103 (+27, +2.5%)</td>
-<td align="left">secfoo-com/secfoo orchestrates security review by your coding agent with SAST, secret scanning, SCA, threat modeling and architecture review using Claude Code, Copilot, Codex, Gemini, Cursor or an API key, reading design docs, Confluence and Jira through MCP with SARIF output for CI.</td>
+<td align="left">secfoo-com/secfoo is a security review tool orchestrated by your coding agent, covering SAST, secret scanning, SCA, threat modeling and architecture review. It reads design docs, Confluence and Jira through MCP and emits SARIF output for CI.</td>
 </tr>
 </tbody></table>
 <hr>
@@ -1056,70 +1092,70 @@
 <td align="left"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a> (+ <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF">unsloth/Qwen4-35B-A3B-GGUF</a>, <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF">ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF</a>, <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8">Qwen/Qwen4-35B-A3B-FP8</a>)</td>
 <td align="right">7,637</td>
 <td align="right">185,717</td>
-<td align="left">56B image-text-to-text model, Apache-2.0 license.</td>
+<td align="left">56B-parameter image-text-to-text model, Apache-2.0 license.</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td align="left"><a href="https://huggingface.co/baidu/Unlimited-SVG">baidu/Unlimited-SVG</a></td>
 <td align="right">3,014</td>
 <td align="right">33,180</td>
-<td align="left">3.3B image-text-to-text model, MIT license.</td>
+<td align="left">3.3B-parameter image-text-to-text model whose name references SVG, MIT license.</td>
 </tr>
 <tr>
 <td align="right">3</td>
 <td align="left"><a href="https://huggingface.co/Amazon-FMR/Ergo">Amazon-FMR/Ergo</a></td>
 <td align="right">2,906</td>
 <td align="right">35,188</td>
-<td align="left">1.1T text-generation model, other license.</td>
+<td align="left">1.1T-parameter text-generation model, released under an &quot;other&quot; license.</td>
 </tr>
 <tr>
 <td align="right">4</td>
 <td align="left"><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">openbmb/MiniCPM5-15B-A2.5B</a></td>
 <td align="right">1,190</td>
 <td align="right">28,078</td>
-<td align="left">15B text-generation model, Apache-2.0 license.</td>
+<td align="left">15B-parameter text-generation model, Apache-2.0 license.</td>
 </tr>
 <tr>
 <td align="right">5</td>
 <td align="left"><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0">CohereLabs/cohere-transcribe-2.0</a></td>
 <td align="right">711</td>
 <td align="right">10,709</td>
-<td align="left">2.1B automatic-speech-recognition model, Apache-2.0 license.</td>
+<td align="left">2.1B-parameter automatic-speech-recognition model, Apache-2.0 license.</td>
 </tr>
 <tr>
 <td align="right">6</td>
 <td align="left"><a href="https://huggingface.co/google/medgemma-2-26B-A4B-it">google/medgemma-2-26B-A4B-it</a></td>
 <td align="right">769</td>
 <td align="right">9,070</td>
-<td align="left">26B image-text-to-text model, other license.</td>
+<td align="left">26B-parameter image-text-to-text model, released under an &quot;other&quot; license.</td>
 </tr>
 <tr>
 <td align="right">7</td>
 <td align="left"><a href="https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata">strata-engine/Qwen4-35B-A3B-Strata</a></td>
 <td align="right">784</td>
 <td align="right">1,178,393</td>
-<td align="left">text-generation model, Apache-2.0 license.</td>
+<td align="left">Text-generation model whose name marks it as a Strata variant of Qwen4-35B-A3B, Apache-2.0 license.</td>
 </tr>
 <tr>
 <td align="right">8</td>
 <td align="left"><a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B">Nanbeige/Nanbeige4.3-3B</a></td>
 <td align="right">516</td>
 <td align="right">8</td>
-<td align="left">4.1B text-generation model, Apache-2.0 license.</td>
+<td align="left">4.1B-parameter text-generation model, Apache-2.0 license.</td>
 </tr>
 <tr>
 <td align="right">9</td>
 <td align="left">🔥 <a href="https://huggingface.co/Lightricks/LTX-2.5">Lightricks/LTX-2.5</a></td>
 <td align="right">15,013</td>
 <td align="right">3,158,044</td>
-<td align="left">image-to-video model, other license.</td>
+<td align="left">Image-to-video model, released under an &quot;other&quot; license.</td>
 </tr>
 <tr>
 <td align="right">10</td>
 <td align="left"><a href="https://huggingface.co/ideogram-ai/Ideogram-4.6-dev">ideogram-ai/Ideogram-4.6-dev</a></td>
 <td align="right">390</td>
 <td align="right">106</td>
-<td align="left">9.2B image-to-image model, other license.</td>
+<td align="left">9.2B-parameter image-to-image model, released under an &quot;other&quot; license.</td>
 </tr>
 </tbody></table>
 <hr>
@@ -1133,43 +1169,43 @@
 </thead>
 <tbody><tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.02442v1">Freehand: The Bitter Lesson Comes to Agent Harnesses</a></td>
-<td align="left">Freehand introduces a general-purpose agent harness that avoids fixed presets, showing that mainstream harnesses&#39; predetermined decisions become a cage for frontier models.</td>
+<td align="left">Freehand is a general-purpose agent harness that avoids fixing prompts, tools, timeouts and memory compaction before the model sees the task, arguing that such presets help weaker models but constrain frontier models.</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.11046v1">Scaling Long-Horizon Cyber Red-Teaming Capabilities for Frontier LLMs</a></td>
-<td align="left">Scaling Long-Horizon Cyber Red-Teaming Capabilities for Frontier LLMs provides principled designs for scaling autonomous black-box red-teaming agents that chain vulnerabilities across segmented networks and sustain multi-hour execution, addressing gaps in existing single-vulnerability benchmarks.</td>
+<td align="left">Scaling Long-Horizon Cyber Red-Teaming Capabilities for Frontier LLMs proposes principled designs for scaling black-box, multi-hour, multi-vulnerability penetration capabilities of LLM agents, noting that existing single-vulnerability benchmarks saturate through public proof-of-concept exploits.</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2611.40326v1">Is Evolution Worth Its Tokens? A Token-Fair Study of LLM Program Search</a></td>
-<td align="left">Is Evolution Worth Its Tokens? A Token-Fair Study of LLM Program Search compares archive-based evolution, best-of-N, and refinement under a token-fair budget using FlashEvolve, which allocates tokens to short refinement attempts.</td>
+<td align="left">Is Evolution Worth Its Tokens? compares archive-based evolution, best-of-N and refinement for LLM program search under a single per-problem token ledger, using FlashEvolve, a method that spends the budget on short refinement attempts, as its probe.</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.00260v1">AuditMap: Self-Auditing Spatial Video Agents with Persistent Map</a></td>
-<td align="left">AuditMap introduces an auditing method that verifies 3D measurement tool arguments against visual input, requests re-observation on failure, and maintains a persistent map to correct earlier errors when new evidence arrives.</td>
+<td align="left">AuditMap checks a vision-language agent&#39;s 3D measurement tool arguments against grounding visual input, requests re-observation after failed checks, and stores the evidence in a persistent map so it can replace an earlier faulty tool response once later evidence resolves it.</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2611.38629v1">JS$^2$: Joint Scheduling and Speculative Decoding for Efficient Agentic LLM Inference</a></td>
-<td align="left">JS$^2$ presents a joint scheduling and speculative decoding framework that addresses the shifting bottleneck from decoding latency to queueing delay under high concurrency in agentic LLM serving.</td>
+<td align="left">JS$^2$ jointly schedules requests and applies speculative decoding to cut end-to-end job completion time for agentic LLM serving, based on measurements showing the bottleneck shifts from decoding latency at low concurrency to queueing delay at high concurrency.</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.07455v1">Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents</a></td>
-<td align="left">Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents presents S-Code&#39;s self-evolution layer that distills verified repairs into reusable Experiences and publishes Skills after approval by two independent evaluators.</td>
+<td align="left">Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents presents the S-Code harness&#39;s self-evolution layer, which distills verified repairs into approved reusable &quot;Experiences&quot; and shares a published &quot;Skill&quot; once two evaluators other than its publisher report qualifying results, all without changing model weights.</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2611.38363v1">VeriLoop: Deterministic Evidence Gates and Path-Isolated Cross-Model Auditing for Autonomous Research</a></td>
-<td align="left">VeriLoop introduces a dual-layer governance harness with a deterministic core for claim ledger and signed numerical provenance to audit autonomous research agents.</td>
+<td align="left">VeriLoop is a dual-layer governance harness for autonomous research agents that pairs a stdlib-only deterministic core (claim ledger, signed numerical provenance) with path-isolated cross-model auditing to catch numerical and methodological defects at lower cost than running frontier auditors on every iteration.</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2611.39532v1">Signed RL Environments: Reward Integrity for Agent Training</a></td>
-<td align="left">Signed RL Environments introduces signed RL environments where every agent action is signed by an external signer to ensure reward integrity and prevent reward hacking.</td>
+<td align="left">Signed RL Environments protect reward integrity by restricting agents to recorded action paths and having a signer outside the agent&#39;s reach sign every command, network attempt and out-of-scope file access, which a verifier then checks after the episode.</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.09438v1">Forensic Localization in LLM Multi-Agent Systems</a></td>
-<td align="left">Forensic Localization in LLM Multi-Agent Systems formulates forensic localization as a three-level task to trace incorrect tool invocations back to their root cause in multi-agent systems.</td>
+<td align="left">Forensic Localization in LLM Multi-Agent Systems formulates a three-level task of tracing an incorrect, attacker-induced tool invocation back to its root cause across inter-agent communication hops.</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2611.40686v1">Same Intent, Different Actions: Request Framing as a Safety Variable in LLM Agents</a></td>
-<td align="left">Same Intent, Different Actions evaluates safety across 52 intent families and six Korean request forms, finding no unsafe responses without tools but varying violation rates with tools, highest under urgency across three Qwen3 models.</td>
+<td align="left">Same Intent, Different Actions tests 52 intent families of paired harmful and benign Korean requests, each phrased in six forms, and finds no unsafe responses from three Qwen3 models without tools, but varying safety-violation rates with tool access, highest under urgency framing.</td>
 </tr>
 </tbody></table>
 <hr>
@@ -1187,13 +1223,13 @@
 <td align="left"><a href="https://claude.com/resources/articles/introducing-personal-finance-in-claude">Personal Finance in Claude</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50754549">210 points, 208 comments</a></td>
-<td align="left">Claude now offers personal finance features, letting users ask about their money by connecting accounts.</td>
+<td align="left">Claude now offers personal finance features allowing users to connect accounts and ask questions about their money.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://www.cnas.org/publications/reports/sovereign-agents">Sovereign Agents: The Pathway to Irreversible Loss of Control</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50790538">157 points, 130 comments</a></td>
-<td align="left">—</td>
+<td align="left">CNAS publishes a report titled &quot;Sovereign Agents: The Pathway to Irreversible Loss of Control&quot; examining risks of autonomous AI agents.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html">Anthropic makes first payment in record £1.1B settlement</a></td>
@@ -1211,41 +1247,42 @@
 <td align="left"><a href="https://www.harvardmagazine.com/ai/ai-legal-responsibility">Who is accountable for the acts of AI systems?</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50765531">49 points, 65 comments</a></td>
-<td align="left">Harvard Magazine explores establishing legal responsibility for autonomous AI agents.</td>
+<td align="left">Harvard Magazine explores establishing legal responsibility for actions taken by autonomous AI systems.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://blog.goose.love/posts/agents-md-benchmarks/">Test of 19 LLMs for compliance with AGENTS.md to stop AI-slop</a></td>
 <td align="left">Lobste.rs</td>
 <td align="left"><a href="https://lobste.rs/s/l0g9fr/test_19_llms_for_compliance_with_agents_md">1 point, 4 comments</a></td>
-<td align="left">The author tests 19 LLMs for compliance with AGENTS.md to reduce AI-slop, noting Clippy&#39;s reviewer-capacity problem.</td>
+<td align="left">The author tests 19 LLMs for compliance with AGENTS.md to prevent AI-generated slop, noting Clippy&#39;s reviewer-capacity problem.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://dev.to/gde/do-better-webmcp-descriptions-improve-tool-selection-build-a-controlled-evaluation-10ai">Do Better WebMCP Descriptions Improve Tool Selection? Build a Controlled Evaluation</a></td>
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/gde/do-better-webmcp-descriptions-improve-tool-selection-build-a-controlled-evaluation-10ai">24 reactions, 31 comments</a></td>
-<td align="left">The author investigates whether improved WebMCP descriptions enhance tool selection via a controlled evaluation, noting ambiguous descriptions like &quot;Prepare event.&quot;</td>
+<td align="left">The author builds a controlled evaluation to test whether improved WebMCP descriptions enhance tool selection, citing ambiguity in descriptions like &quot;Prepare event&quot;.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://dev.to/cyclopt_dimitrisk/mcp-didnt-give-your-agent-permission-it-gave-it-a-phone-book-41hp">MCP didn&#39;t give your agent permission. It gave it a phone book.</a></td>
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/cyclopt_dimitrisk/mcp-didnt-give-your-agent-permission-it-gave-it-a-phone-book-41hp">18 reactions, 23 comments</a></td>
-<td align="left">The author explains that MCP provides a tool directory rather than permissions, replacing custom glue code with a standardized protocol.</td>
+<td align="left">The author argues MCP provides a directory (phone book) for agents rather than permissions, contrasting with previous custom glue code.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://dev.to/gde/why-your-agentsmd-rots-the-987-reflex-ceiling-the-d-n-c-law-and-keeping-agent-guardrails-3dj4">Why Your AGENTS.md Rots: The 9.87% Reflex Ceiling, the D &lt; N * C Law, and Keeping Agent Guardrails Fresh After Compaction</a></td>
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/gde/why-your-agentsmd-rots-the-987-reflex-ceiling-the-d-n-c-law-and-keeping-agent-guardrails-3dj4">16 reactions, 21 comments</a></td>
-<td align="left">The author analyzes why AGENTS.md guardrails degrade, citing a 9.87% reflex ceiling, the D &lt; N * C law for deterministic locks, and Turn-2 probes to maintain guardrails after context compaction.</td>
+<td align="left">The author analyzes AGENTS.md guardrail degradation, citing a 9.87% prose-rule failure rate, a D &lt; N * C law for deterministic locks, and Turn-2 probes to refresh guardrails after context compaction.</td>
 </tr>
 </tbody></table>
 <hr>
 <h2>Signals</h2>
-<p><a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a> recorded the largest relative star gain across all 33 GitHub rows at +1,700% (8,927 stars this week), per the Agent harnesses &amp; frameworks table. <a href="https://github.com/stablyai/orca">stablyai/orca</a> posted the largest absolute gain at +17,969 stars (+12%) in Multi-agent &amp; orchestration. In Coding agents, <a href="https://github.com/PurpleDoubleD/locally-uncensored">PurpleDoubleD/locally-uncensored</a> led both absolute (+1,835) and relative (+38%) gains. <a href="https://github.com/flyhero/antumi">flyhero/antumi</a> had the highest relative gain in Multi-agent &amp; orchestration at +90% (+555 stars), while <a href="https://github.com/INK-Q/agy-fast">INK-Q/agy-fast</a> led Agent tooling at +55% (+1,829 stars).</p>
-<p>On OpenRouter&#39;s 2026-12-09 one-day snapshot, <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261017">deepseek/deepseek-v4.1-flash-20261017</a> ranked #1 with 71.72T tokens, 5.0× the #2 model <a href="https://openrouter.ai/z-ai/glm-5.3-flash-20260826">z-ai/glm-5.3-flash-20260826</a> at 14.36T. The top 10 included two models each from Anthropic and DeepSeek, and one each from Minimax, MoonshotAI, NVIDIA, OpenAI, Tencent, and Z.ai.</p>
-<p>In the Agent &amp; coding tool radar, <a href="https://claude.ai/code">Claude Code</a> led OpenRouter apps with 17.06T tokens/week (+43% vs previous week). <a href="https://omp.sh/">omp</a> topped npm downloads at 445,484/week and showed the largest week-over-week rise at +44%. <a href="https://www.npmjs.com/package/@bastani/atomic">@bastani/atomic</a> followed at 273,391 downloads/week.</p>
-<p>Hugging Face trending placed <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a> first by 7-day likes gained (7,637 total likes, 185,717 30-day downloads). <a href="https://huggingface.co/Lightricks/LTX-2.5">Lightricks/LTX-2.5</a> held the highest total likes (15,013) and 30-day downloads (3,158,044) among the top 10.</p>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+<ul>
+<li><strong>Largest absolute gain:</strong> <a href="https://github.com/stablyai/orca">stablyai/orca</a> (🕸️ Multi-agent &amp; orchestration, row 1), 170,793 (+17,969, +12%).</li>
+<li><strong>Largest relative gain:</strong> <a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a> (🧰 Agent harnesses &amp; frameworks, row 1), 9,452 (+8,927, +1700%).</li>
+</ul>
+<p>In OpenRouter usage (one day&#39;s snapshot, on 2026-12-09), #1 is <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261017">deepseek/deepseek-v4.1-flash-20261017</a> with 71.72T tokens. #2 is <a href="https://openrouter.ai/z-ai/glm-5.3-flash-20260826">z-ai/glm-5.3-flash-20260826</a> with 14.36T, so #1 has 5.0× #2&#39;s tokens. The DeepSeek model also held #1 on last week&#39;s page, while the GLM model moved up from #4.</p>
+<p>Among the Agent &amp; coding tool radar&#39;s OpenRouter rows, <a href="https://claude.ai/code">Claude Code</a> (row 1) had the most tokens in the last 7 days, at 17.06T tokens/week. Its row also shows week #2 / month #3 among OpenRouter apps and +43% vs previous week.</p>
+<p>Among the Agent &amp; coding tool radar&#39;s npm rows, <a href="https://omp.sh/">omp</a> (row 5) had the most downloads in the last 7 days, at 445,484 downloads/week. The same npm figure is the radar&#39;s largest rise against last week&#39;s page, at +44% vs previous week. On OpenRouter, the omp row shows week #9 / month #11 and 2.58T tokens/week (+26% vs previous week).</p>
 ]]></content:encoded>
     </item>
     <item>
@@ -4361,53 +4398,6 @@
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50690417">38 points, 37 comments</a></td>
 <td align="left">The author revisits his 2025 notes on &quot;AX&quot; (agent experience) and his worry that it would become the top priority for people building software.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-30</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-30/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-30/ai-models</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-30 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟫 Trends Lab posts: 0 | New models: 0 | Spotted: 2 | Generated: 2026-11-30 07:55 UTC Highlights An X post credits Anthropic with a breakthrough in theoretical cryptanalysis, presented November 17th at the invitation-only Lattice Frontier Workshop at MIT CSAIL. The author reports Claude began degrading output and giving odd explanations when asked to compile Unqualified Reservations material, after translating ...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-30</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-30">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-30/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-30/ai-trends">🟫 Trends</a></p>
-<blockquote>
-<p>Lab posts: 0 | New models: 0 | Spotted: 2 | Generated: 2026-11-30 07:55 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>An X post credits Anthropic with a breakthrough in theoretical cryptanalysis, presented November 17th at the invitation-only Lattice Frontier Workshop at MIT CSAIL.</li>
-<li>The author reports Claude began degrading output and giving odd explanations when asked to compile Unqualified Reservations material, after translating other copyrighted books without issue.</li>
-</ul>
-<hr>
-<p>Nothing new from Anthropic and OpenAI, OpenRouter&#39;s new listings or OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://twitter.com/AndrewCurran_/status/2127127873802911864">Anthropic has made a major breakthrough in theoretical cryptanalysis</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50691466">399 points, 355 comments</a></td>
-<td align="left">A post claims Anthropic achieved a breakthrough in theoretical cryptanalysis, presented on November 17th at the invitation-only Lattice Frontier Workshop at MIT CSAIL.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://twitter.com/nixonist/status/2126542374914650114">Evidence Claude silently degrades output, instructed to hide it from the user</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50685907">75 points, 23 comments</a></td>
-<td align="left">The author reports that Claude began degrading output and giving odd explanations when asked to compile material from Unqualified Reservations, after translating other copyrighted books without issue.</td>
 </tr>
 </tbody></table>
 <hr>

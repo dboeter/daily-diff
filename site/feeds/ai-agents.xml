@@ -13,43 +13,43 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-agents.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 08:19:15 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 13:19:46 +0000</lastBuildDate>
     <item>
       <title>AI Agents 2026-12-10</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · 🟫 Trends Projects: 15 | Active today: 4 | Stable releases: 5 | Prereleases skipped: 13 | Spotted: 3 | Generated: 2026-12-10 08:12 UTC Highlights Claude Code v2.1.341 fixes a memory leak that could grow by a gigabyte or more when editing large files repeatedly. An issue reports that AskUserQuestion calls with preview options are rejected with an InputValidationError in the terminal sin...</description>
+      <description>AI Agents 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends Projects: 15 | Active today: 4 | Stable releases: 5 | Prereleases skipped: 13 | Spotted: 3 | Generated: 2026-12-10 08:12 UTC Highlights Claude Code v2.1.341 fixes a memory growth of a gigabyte or more when editing large files repeatedly. An issue reports that AskUserQuestion calls with preview options are rejected with InputValidationError on Windows since v2....</description>
       <content:encoded><![CDATA[<h1>AI Agents 2026-12-10</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends">🟫 Trends</a></p>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-weekly">⬜ Weekly Diff</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends">🟫 Trends</a></p>
 <blockquote>
 <p>Projects: 15 | Active today: 4 | Stable releases: 5 | Prereleases skipped: 13 | Spotted: 3 | Generated: 2026-12-10 08:12 UTC</p>
 </blockquote>
 <hr>
 <h2>Highlights</h2>
 <ul>
-<li>Claude Code v2.1.341 fixes a memory leak that could grow by a gigabyte or more when editing large files repeatedly.</li>
-<li>An issue reports that <code>AskUserQuestion</code> calls with <code>preview</code> options are rejected with an <code>InputValidationError</code> in the terminal since v2.1.339, with no dialog shown and no fallback.</li>
-<li>Google AI Ultra plan now works with Gemini 4 in coding agents including Pi, OpenCode, Amp, fx, Hermes Agent, omp, and OpenClaw.</li>
+<li>Claude Code v2.1.341 fixes a memory growth of a gigabyte or more when editing large files repeatedly.</li>
+<li>An issue reports that <code>AskUserQuestion</code> calls with <code>preview</code> options are rejected with <code>InputValidationError</code> on Windows since v2.1.339, with no dialog shown and no fallback.</li>
+<li>Pi v1.9.0 adds Google AI Ultra plan sign-in for Gemini 4 models.</li>
 </ul>
 <hr>
 <h2>Coding agents &amp; assistants</h2>
 <h3>Claude Code</h3>
 <ul>
-<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341">v2.1.341</a> adds <code>customHeadersHelper</code> for injecting short-lived tokens into model requests and fixes a memory leak that could grow by a gigabyte or more when editing large files repeatedly.</li>
-<li><strong>Hot issue:</strong> <a href="https://github.com/anthropics/claude-code/issues/115029">#115029</a>: an issue reports that <code>AskUserQuestion</code> calls with <code>preview</code> options are rejected with an <code>InputValidationError</code> in the terminal since v2.1.339, with no dialog shown and no fallback.</li>
+<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341">v2.1.341</a> adds <code>customHeadersHelper</code> for gateway tokens and fixes memory growth of a gigabyte or more when editing large files repeatedly.</li>
+<li><strong>Hot issue:</strong> <a href="https://github.com/anthropics/claude-code/issues/115029">#115029</a>: an issue reports that <code>AskUserQuestion</code> calls with <code>preview</code> options are rejected with <code>InputValidationError</code> in the terminal on Windows since 2.1.339, with no dialog shown and no fallback.</li>
 </ul>
 <h3>OpenCode</h3>
 <ul>
-<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/v2.5.1">v2.5.1</a> makes the desktop tab strip responsive with many open tabs and syncs the composer&#39;s model and agent pickers when another client changes the session&#39;s model or agent.</li>
+<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/v2.5.1">v2.5.1</a> speeds up the desktop tab strip with many tabs, makes the model picker follow other clients, and reports Claude Agent plan limits as quota errors with reset times instead of retrying.</li>
 </ul>
 <h3>Pi</h3>
 <ul>
-<li><strong>Release:</strong> <a href="https://github.com/earendil-works/pi/releases/tag/v1.9.0">v1.9.0</a> adds Google AI Ultra plan sign-in for Gemini 4 models, introduces <code>api()</code> lookup for codemode scripts to find namespaces and tools, and ranks models with labels like <code>preset</code> and <code>hf cache</code> in <code>/model</code>.</li>
+<li><strong>Release:</strong> <a href="https://github.com/earendil-works/pi/releases/tag/v1.9.0">v1.9.0</a> adds Google AI Ultra plan sign-in for Gemini 4 models, lets codemode scripts look up tools via <code>api()</code>, and ranks models with labels like <code>preset</code> and <code>hf cache</code> in <code>/model</code>.</li>
 </ul>
 <h3>Oh My Pi</h3>
 <ul>
-<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.4.10">v19.4.10</a>–<a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.4.11">v19.4.11</a> removes <code>async</code> from the Bash tool, changes <code>disabledExtensions</code> to add to the global list instead of replacing it, adds Antigravity CLI conversation import via <code>omp --from-agy</code>, and introduces <code>ShakeConfig.thinkingSavings</code> to drop whole assistant thinking blocks during context reduction.</li>
+<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.4.10">v19.4.10</a>–<a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.4.11">v19.4.11</a> remove <code>async</code> from the Bash tool, change <code>disabledExtensions</code> to add to the global list instead of replacing it, source sandbox disk size from the team&#39;s <code>max_disk_mb</code>, replace <code>PipeStreamInfo.kind</code> for stream identification, drop <code>@oh-my-pi/pi-utils/xml</code> in favor of <code>Bun.XML.parse</code>, and add Antigravity CLI conversation import with <code>omp --from-agy</code>.</li>
 </ul>
 <p><strong>Quiet today:</strong> <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></p>
 <hr>
@@ -71,7 +71,7 @@
 <td align="left"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/">Google AI Ultra plan in eligible coding agents</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50830140">83 points, 92 comments</a></td>
-<td align="left">Google AI Ultra plan now works with Gemini 4 in coding agents including Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi.</td>
+<td align="left">Google&#39;s AI Ultra plan now supports Gemini 4 in coding agents including Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi.</td>
 </tr>
 <tr>
 <td align="left">2026-12-09</td>
@@ -85,11 +85,9 @@
 <td align="left"><a href="https://dev.to/dannwaneri/what-actually-determines-ai-agent-runtime-2nl8">What Actually Determines AI Agent Runtime</a></td>
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/dannwaneri/what-actually-determines-ai-agent-runtime-2nl8">51 reactions, 34 comments</a></td>
-<td align="left">The author explores what determines AI agent runtime, referencing an audit of twenty open-source repositories against PR history.</td>
+<td align="left">The author investigates factors determining AI agent runtime, referencing an audit of twenty open source repositories against PR history.</td>
 </tr>
 </tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
 ]]></content:encoded>
     </item>
     <item>

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T08:19:15.660Z",
+  "generated": "2026-12-10T13:19:46.282Z",
   "labels": {
     "ai-agents": "AI Agents",
     "ai-models": "AI Models & Labs",
@@ -56,6 +56,7 @@
         "ai-models",
         "ai-policy",
         "ai-data",
+        "ai-weekly",
         "ai-trends"
       ]
     },
