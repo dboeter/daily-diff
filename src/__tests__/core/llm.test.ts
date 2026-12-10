@@ -122,6 +122,11 @@ describe("saveFile", () => {
 
 describe("autoGenFooter", () => {
   const originalEnv = process.env["DIGEST_REPO"];
+  const originalFooterEnv = process.env["DIGEST_FOOTER_REPO"];
+
+  beforeEach(() => {
+    delete process.env["DIGEST_FOOTER_REPO"];
+  });
 
   afterEach(() => {
     if (originalEnv !== undefined) {
@@ -129,6 +134,17 @@ describe("autoGenFooter", () => {
     } else {
       delete process.env["DIGEST_REPO"];
     }
+    if (originalFooterEnv !== undefined) {
+      process.env["DIGEST_FOOTER_REPO"] = originalFooterEnv;
+    } else {
+      delete process.env["DIGEST_FOOTER_REPO"];
+    }
+  });
+
+  it("links DIGEST_FOOTER_REPO when DIGEST_REPO is unset (a replay)", () => {
+    delete process.env["DIGEST_REPO"];
+    process.env["DIGEST_FOOTER_REPO"] = "owner/replayed";
+    expect(autoGenFooter()).toContain("github.com/owner/replayed");
   });
 
   it("returns empty string when DIGEST_REPO is not set", () => {
