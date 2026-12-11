@@ -123,14 +123,6 @@ Request: Duplicate events check should apply to ALL content. I often notice dupl
 - [x] T-167 Count same-event duplicates across all content (done)
 - [ ] T-168 One same-event check over all content (to do)
 
-### M-17 Highlights and selection: 2026-11-10 review leftovers (in review, 3 of 3 tickets done)
-
-Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/digest-review-2026-11-10/issues 05, 10 and 11, all needs-triage.)
-
-- [x] T-156 Measure overstated Highlights since the prompt changes (done)
-- [x] T-157 Hacker News row cap on a launch day (done)
-- [x] T-159 Check the urgent-deadline Highlight on a recorded day (done)
-
 ### M-16 Replay goes live (active, 0 of 2 tickets done)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/replay/spec.md, status ready-for-human: the first CI recording and a dispatch of the replay workflow are left.)
@@ -147,6 +139,14 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 - [ ] T-152 Show the banner on the pages and the Overview (to do)
 - [ ] T-153 Carry the banner in Telegram and Teams (to do)
 - [x] T-172 Keep saved security verdicts that predate the about question (done)
+
+### M-17 Highlights and selection: 2026-11-10 review leftovers (done on 2026-12-12)
+
+Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/digest-review-2026-11-10/issues 05, 10 and 11, all needs-triage.)
+
+- [x] T-156 Measure overstated Highlights since the prompt changes (done)
+- [x] T-157 Hacker News row cap on a launch day (done)
+- [x] T-159 Check the urgent-deadline Highlight on a recorded day (done)
 
 ## Other work
 

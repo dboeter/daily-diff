@@ -45,3 +45,4 @@ Related: issue 08 covers news no source fetches, and its last item asks the same
   - The 4 never shown: SubQSavant (4M context), Gemini 4 Live, Neural Amp Modeler A2 (all cut 12-03 … 12-06, four days each) and the MiniMax M4 benchmarks (12-05, 12-06). A carried story never counts as in the day's window, so it ranks below every fresh story and can be cut for days in a row until it ages out.
   - The 11-10 launch day itself: 11 HN models stories cut (8 at 0.66 or more), under the old 5-point floor. The trace keeps no points, so how many would pass the 30-point floor cannot be counted.
   - Decision (maintainer, 2026-12-11): keep the cap of 6. The points floor already keeps the models page to stories with real discussion, and most stories the cap cuts show the next day.
+- 2026-12-11: the AI Policy replay, the one open box, moved to roadbook T-158 (milestone M-24, Data & AI Policy).
