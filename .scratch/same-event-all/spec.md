@@ -56,7 +56,7 @@ Two layers: code for the same item, Jev for the same event.
 - **No refill of a Tracked section**, except the lab posts (every new post is checked, so the next one takes a dropped one's row): the others list everything new, with no cap to fill.
 - **Same link**: a line of another kind on the same link is the same item, dropped without a call (a story on a release; the review of round 1 found these passed unchecked).
 - **Not compared**: Trends (rankings, pair 6), a project's own repo on GitHub Trending as News, and the security banner until it is built (T-152).
-- **Cost**: about 2.2 times the estimate (below): about 65,000 Jev tokens on a night with nothing saved.
+- **Cost**: about 2.2 times the estimate (below): about 67,000 Jev tokens on a night with nothing saved.
 
 ## Lab run (T-168, 2026-12-12)
 
@@ -77,9 +77,9 @@ Two layers: code for the same item, Jev for the same event.
 | 19 two OpenAI money stories | 12-05 | kept: Jev, different events, as the old check judged it |
 | 17 "Introducing Polars CLI" post and the polars-cli 0.10.0 release | 12-03 | kept: Jev, new event (0.56); the release has no notes, so its line is a bare tag |
 
-So every high-confidence pair is dropped except 20, which the design keeps, and both pairs of 12-06 are. The run also dropped the 12-04 Spotted copy of Anthropic's post-quantum statement (the lab post stays). Pair 6 (OpenRouter usage and Hugging Face trending on Trends) is out of scope: Trends' tables rank, and a model on two of them is two measures. The skills pairs (3) went with Trends' Skills section (T-169).
+So every high-confidence pair is dropped except 20, which the design keeps, and both pairs of 12-06 are. The run also dropped the 12-04 Spotted copy of Anthropic's post-quantum statement (the lab post stays). Pair 6 (OpenRouter usage and Hugging Face trending on Trends) is out of scope: Trends' tables rank, and a model on two of them is two measures. The skills pairs (3) went with Trends' Skills section (T-169). The table is from the run on the code after review round 1 (same link, posts, fingerprint); the run before it dropped the same pairs.
 
-**Cost, measured.** The first, uncached run asked 244 Jev calls over the four days (86, 67, 52, 39), 126 of them for the Tracked lines; the API reported 1,006 input and 53 output tokens a call on average, 258,449 tokens in all: about 65,000 a night, 33,000 of them the Tracked step. Above the estimate of 640 tokens a call: an earlier line costs more than 15 tokens, and lists ran 7 to 10 long. A re-run of the same days asked 39 (the changed lists only).
+**Cost, measured.** The run asked 252 Jev calls over the four days (90, 69, 54, 39), 126 of them for the Tracked lines, nothing saved beforehand; the API reported 1,008 input and 53 output tokens a call on average, 267,482 tokens in all: about 67,000 a night, about half of them the Tracked step. Above the estimate of 640 tokens a call: an earlier line costs more than 15 tokens, and lists ran 7 to 10 long. A re-run of unchanged days asks only the changed lists (39 calls for the four days).
 
 ## Open for the maintainer
 

@@ -26,7 +26,7 @@
     "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-06",
+  "decided": null,
   "repeat": false
  },
  {
@@ -72,14 +72,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.66,
+   "confidence": 0.72,
    "probabilities": {
-    "new_event": 0.77,
-    "same_event_no_development": 0.06,
-    "same_event_new_development": 0.17
+    "new_event": 0.81,
+    "same_event_no_development": 0.05,
+    "same_event_new_development": 0.14
    }
   },
-  "decided": "2026-12-06",
+  "decided": null,
   "repeat": false
  },
  {
@@ -110,14 +110,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.97,
+   "confidence": 0.98,
    "probabilities": {
-    "new_event": 0.98,
+    "new_event": 0.99,
     "same_event_no_development": 0,
-    "same_event_new_development": 0.02
+    "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-06",
+  "decided": null,
   "repeat": false
  },
  {
@@ -140,14 +140,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 1,
+   "confidence": 0.98,
    "probabilities": {
-    "new_event": 1,
+    "new_event": 0.99,
     "same_event_no_development": 0,
-    "same_event_new_development": 0
+    "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-06",
+  "decided": null,
   "repeat": false
  },
  {
@@ -170,14 +170,14 @@
   "same_event": {
    "type": "choice",
    "choice": "same_event_no_development",
-   "confidence": 0.53,
+   "confidence": 0.55,
    "probabilities": {
     "new_event": 0,
-    "same_event_no_development": 0.69,
-    "same_event_new_development": 0.31
+    "same_event_no_development": 0.7,
+    "same_event_new_development": 0.3
    }
   },
-  "decided": "2026-12-06",
+  "decided": null,
   "repeat": true,
   "of": {
    "id": "hot-issue:https://github.com/anthropics/claude-code/issues/114233",

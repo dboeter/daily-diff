@@ -26,7 +26,7 @@
     "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -79,14 +79,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.97,
+   "confidence": 0.94,
    "probabilities": {
-    "new_event": 0.98,
+    "new_event": 0.96,
     "same_event_no_development": 0,
-    "same_event_new_development": 0.02
+    "same_event_new_development": 0.04
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -109,11 +109,11 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.97,
+   "confidence": 0.98,
    "probabilities": {
-    "new_event": 0.98,
+    "new_event": 0.99,
     "same_event_no_development": 0,
-    "same_event_new_development": 0.02
+    "same_event_new_development": 0.01
    }
   },
   "decided": null,
@@ -139,14 +139,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.98,
+   "confidence": 0.96,
    "probabilities": {
-    "new_event": 0.99,
+    "new_event": 0.97,
     "same_event_no_development": 0,
-    "same_event_new_development": 0.01
+    "same_event_new_development": 0.03
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -176,7 +176,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -199,14 +199,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.97,
+   "confidence": 0.98,
    "probabilities": {
-    "new_event": 0.98,
+    "new_event": 0.99,
     "same_event_no_development": 0.01,
-    "same_event_new_development": 0.01
+    "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -236,7 +236,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -261,14 +261,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.58,
+   "confidence": 0.67,
    "probabilities": {
-    "new_event": 0.72,
-    "same_event_no_development": 0.06,
-    "same_event_new_development": 0.22
+    "new_event": 0.78,
+    "same_event_no_development": 0.04,
+    "same_event_new_development": 0.18
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -328,7 +328,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -351,14 +351,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.98,
+   "confidence": 1,
    "probabilities": {
-    "new_event": 0.99,
-    "same_event_no_development": 0.01,
+    "new_event": 1,
+    "same_event_no_development": 0,
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -418,7 +418,7 @@
     "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -441,14 +441,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.94,
+   "confidence": 0.96,
    "probabilities": {
-    "new_event": 0.96,
+    "new_event": 0.97,
     "same_event_no_development": 0,
-    "same_event_new_development": 0.04
+    "same_event_new_development": 0.03
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -508,7 +508,7 @@
     "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -531,14 +531,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.98,
+   "confidence": 0.97,
    "probabilities": {
-    "new_event": 0.99,
-    "same_event_no_development": 0,
+    "new_event": 0.98,
+    "same_event_no_development": 0.01,
     "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -568,7 +568,7 @@
     "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -621,11 +621,11 @@
   "same_event": {
    "type": "choice",
    "choice": "same_event_new_development",
-   "confidence": 0.92,
+   "confidence": 0.94,
    "probabilities": {
-    "new_event": 0.04,
+    "new_event": 0.03,
     "same_event_no_development": 0.01,
-    "same_event_new_development": 0.95
+    "same_event_new_development": 0.96
    }
   },
   "decided": null,
@@ -651,14 +651,14 @@
   "same_event": {
    "type": "choice",
    "choice": "same_event_new_development",
-   "confidence": 0.91,
+   "confidence": 0.94,
    "probabilities": {
-    "new_event": 0.05,
+    "new_event": 0.03,
     "same_event_no_development": 0.01,
-    "same_event_new_development": 0.94
+    "same_event_new_development": 0.96
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -681,14 +681,14 @@
   "same_event": {
    "type": "choice",
    "choice": "same_event_new_development",
-   "confidence": 0.77,
+   "confidence": 0.74,
    "probabilities": {
-    "new_event": 0.14,
+    "new_event": 0.16,
     "same_event_no_development": 0.01,
-    "same_event_new_development": 0.85
+    "same_event_new_development": 0.83
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -718,7 +718,7 @@
     "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -748,7 +748,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  },
  {
@@ -808,7 +808,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-05",
+  "decided": null,
   "repeat": false
  }
 ]

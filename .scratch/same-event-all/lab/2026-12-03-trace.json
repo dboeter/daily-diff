@@ -21,7 +21,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -43,7 +43,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -69,7 +69,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -92,14 +92,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.94,
+   "confidence": 0.96,
    "probabilities": {
-    "new_event": 0.96,
+    "new_event": 0.97,
     "same_event_no_development": 0,
-    "same_event_new_development": 0.04
+    "same_event_new_development": 0.03
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -129,7 +129,7 @@
     "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -154,7 +154,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -183,7 +183,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -209,7 +209,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -235,7 +235,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -265,7 +265,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -295,7 +295,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -318,7 +318,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -348,7 +348,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -378,7 +378,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -403,7 +403,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -430,7 +430,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -456,7 +456,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -478,14 +478,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.77,
+   "confidence": 0.68,
    "probabilities": {
-    "new_event": 0.85,
-    "same_event_no_development": 0.1,
-    "same_event_new_development": 0.05
+    "new_event": 0.79,
+    "same_event_no_development": 0.15,
+    "same_event_new_development": 0.06
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -508,7 +508,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -530,7 +530,7 @@
     "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -554,7 +554,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -584,7 +584,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -608,7 +608,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -626,14 +626,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.97,
+   "confidence": 1,
    "probabilities": {
-    "new_event": 0.98,
-    "same_event_no_development": 0.01,
-    "same_event_new_development": 0.01
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -652,14 +652,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.92,
+   "confidence": 0.94,
    "probabilities": {
-    "new_event": 0.95,
+    "new_event": 0.96,
     "same_event_no_development": 0.02,
-    "same_event_new_development": 0.03
+    "same_event_new_development": 0.02
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -686,7 +686,7 @@
     "same_event_new_development": 0.02
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -711,7 +711,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -731,14 +731,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.6,
+   "confidence": 0.53,
    "probabilities": {
-    "new_event": 0.73,
+    "new_event": 0.69,
     "same_event_no_development": 0.01,
-    "same_event_new_development": 0.26
+    "same_event_new_development": 0.3
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -759,7 +759,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -781,7 +781,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -802,7 +802,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -824,7 +824,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -848,7 +848,7 @@
     "same_event_new_development": 0.06
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -863,14 +863,14 @@
   "same_event": {
    "type": "choice",
    "choice": "same_event_no_development",
-   "confidence": 0.19,
+   "confidence": 0.18,
    "probabilities": {
-    "new_event": 0.39,
-    "same_event_no_development": 0.46,
-    "same_event_new_development": 0.15
+    "new_event": 0.38,
+    "same_event_no_development": 0.45,
+    "same_event_new_development": 0.17
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": true,
   "of": {
    "id": "policy-item:https://autoriteitpersoonsgegevens.nl/actueel/chatbot-moet-klanten-en-burgers-helpen-niet-van-het-kastje-naar-de-muur-sturen",
@@ -898,7 +898,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -923,7 +923,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -948,7 +948,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -972,7 +972,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1001,7 +1001,7 @@
     "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1026,7 +1026,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1056,7 +1056,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1086,7 +1086,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1145,7 +1145,7 @@
     "same_event_new_development": 0.18
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1172,7 +1172,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1195,14 +1195,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.97,
+   "confidence": 0.98,
    "probabilities": {
-    "new_event": 0.98,
+    "new_event": 0.99,
     "same_event_no_development": 0,
-    "same_event_new_development": 0.02
+    "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1232,7 +1232,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1261,7 +1261,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1291,7 +1291,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1321,7 +1321,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1351,7 +1351,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1374,14 +1374,14 @@
   "same_event": {
    "type": "choice",
    "choice": "same_event_new_development",
-   "confidence": 0.38,
+   "confidence": 0.3,
    "probabilities": {
-    "new_event": 0.18,
-    "same_event_no_development": 0.23,
-    "same_event_new_development": 0.59
+    "new_event": 0.28,
+    "same_event_no_development": 0.19,
+    "same_event_new_development": 0.53
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1404,14 +1404,14 @@
   "same_event": {
    "type": "choice",
    "choice": "new_event",
-   "confidence": 0.97,
+   "confidence": 0.98,
    "probabilities": {
-    "new_event": 0.98,
+    "new_event": 0.99,
     "same_event_no_development": 0,
-    "same_event_new_development": 0.02
+    "same_event_new_development": 0.01
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1441,7 +1441,7 @@
     "same_event_new_development": 0.02
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1471,7 +1471,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1501,7 +1501,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1531,7 +1531,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  },
  {
@@ -1561,7 +1561,7 @@
     "same_event_new_development": 0
    }
   },
-  "decided": "2026-12-03",
+  "decided": null,
   "repeat": false
  }
 ]
