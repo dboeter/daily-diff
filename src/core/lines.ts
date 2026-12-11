@@ -19,7 +19,8 @@ export type LineKind =
   | "hot_issue"
   | "project_news"
   | "spotted_story"
-  | "talked_about";
+  | "talked_about"
+  | "feed_post";
 
 /**
  * Which line of a same-event pair stays: the primary source (0) over a hot issue (1), and a hot
@@ -35,6 +36,7 @@ export const KIND_RANK: Record<LineKind, number> = {
   project_news: 2,
   spotted_story: 2,
   talked_about: 2,
+  feed_post: 2,
 };
 
 /** The kind as Jev reads it in the question's state. */
@@ -48,6 +50,7 @@ export const KIND_LABEL: Record<LineKind, string> = {
   project_news: "community story",
   spotted_story: "community story",
   talked_about: "community story",
+  feed_post: "blog or newsletter post",
 };
 
 /** The link a kept line carries to the line dropped as its repeat: "also on [Hacker News](…)". */
@@ -217,8 +220,12 @@ export function nextShownLines(log: ShownLinesLog | null, lines: Line[], dateStr
   const items: Record<string, ShownLine> = Object.fromEntries(
     Object.entries(log?.items ?? {}).filter(([, l]) => l.shown >= from && l.shown < dateStr),
   );
+  const today = new Set<string>();
   for (const l of lines) {
-    items[l.id] ??= {
+    // Today's record replaces an earlier day's (an AI Policy item reported again at a new stage).
+    if (today.has(l.id)) continue;
+    today.add(l.id);
+    items[l.id] = {
       kind: l.kind,
       page: l.page,
       title: l.title,

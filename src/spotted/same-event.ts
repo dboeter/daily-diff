@@ -33,6 +33,7 @@ import {
   KIND_RANK,
   mostSimilar,
   prefilterText,
+  SAME_EVENT_MAX_EARLIER,
   type Line,
   type LineKind,
   type SameItem,
@@ -144,14 +145,34 @@ export const storyLine = (s: Story, kind: LineKind = "spotted_story"): Earlier =
 /** What Jev reads of an earlier line. */
 const sent = (e: Earlier) => ({ title: e.title, site: siteOf(e.url), kind: KIND_LABEL[e.kind] });
 
+const STORY_KINDS: ReadonlySet<LineKind> = new Set([
+  "project_news",
+  "spotted_story",
+  "talked_about",
+  "feed_post",
+]);
+
+/**
+ * A line of another kind linking what `item` links: the same item, whatever its title (an HN story
+ * on a release or a lab post). Two stories sharing a link are copies the selection shows once, and
+ * notes of one kind may share a link (every BigQuery note of a day has one), so neither counts.
+ */
+const isSameLink = (item: Pick<Earlier, "kind" | "url">, e: Pick<Earlier, "kind" | "url">): boolean =>
+  e.kind !== item.kind &&
+  !(STORY_KINDS.has(e.kind) && STORY_KINDS.has(item.kind)) &&
+  linkKey(e.url) === linkKey(item.url);
+
 /**
  * `item`'s `earlier` list: the candidates that are no copy of it (its id or its link), trimmed to
- * the SAME_EVENT_MAX_EARLIER most similar (`mostSimilar`, rarity over `corpus`), most similar first.
+ * the SAME_EVENT_MAX_EARLIER most similar (`mostSimilar`, rarity over `corpus`), most similar first;
+ * a line of another kind with its link (`isSameLink`) heads it, and makes it a repeat unasked.
  */
 function earlierFor(item: Judged, candidates: Earlier[], corpus: string[]): Earlier[] {
   const own = linkKey(item.url);
+  const linked = candidates.find((e) => e.id !== item.id && isSameLink(item, e));
   const others = candidates.filter((e) => e.id !== item.id && linkKey(e.url) !== own);
-  return mostSimilar(prefilterText(item), others, prefilterText, corpus).map((c) => c.item);
+  const similar = mostSimilar(prefilterText(item), others, prefilterText, corpus).map((c) => c.item);
+  return linked ? [linked, ...similar].slice(0, SAME_EVENT_MAX_EARLIER) : similar;
 }
 
 /** The prefilter's corpus: every line of the step, once. */
@@ -163,12 +184,16 @@ const corpusOf = (lines: Pick<Earlier, "id" | "title" | "description">[]): strin
 const FINGERPRINT_HASH_CHARS = 8;
 
 /**
- * A hash of the `earlier` list as Jev reads it, without the date: a verdict is reused on a later
- * day while its list is unchanged, and a re-run whose ranking or shown lines changed asks again.
+ * A hash of what Jev reads, the line and its `earlier` list, without the date: a verdict is reused
+ * on a later day while both are unchanged, and asked again when the line's text changes (an AI
+ * Policy item keeps its id across stages) or a re-run's ranking or shown lines changed its list.
  */
-export function sameEventFingerprint(earlier: Earlier[]): string {
+export function sameEventFingerprint(
+  line: Pick<Judged, "title" | "description" | "kind">,
+  earlier: Earlier[],
+): string {
   return createHash("sha1")
-    .update(JSON.stringify(earlier.map(sent)))
+    .update(JSON.stringify([line.title, line.description ?? "", KIND_LABEL[line.kind], earlier.map(sent)]))
     .digest("hex")
     .slice(0, FINGERPRINT_HASH_CHARS);
 }
@@ -213,7 +238,13 @@ const todayMatch = (earlier: Earlier[]): Earlier | undefined =>
  * (`judgeItems` keeps them in `verdicts`); a line without a verdict is no repeat.
  */
 async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts: JudgeOpts, key = "") {
-  const keyed = asked.map(({ line, earlier }) => ({ ...line, id: `${line.id}${key}`, earlier }));
+  // A line whose list opens with a line of another kind on its link (`earlierFor`) is the same item.
+  const linked = new Set(
+    asked.filter((a) => a.earlier[0] && isSameLink(a.line, a.earlier[0])).map((a) => a.line.id),
+  );
+  const keyed = asked
+    .filter((a) => !linked.has(a.line.id))
+    .map(({ line, earlier }) => ({ ...line, id: `${line.id}${key}`, earlier }));
   const judgment = await judgeItems(keyed, {
     ...opts,
     tag: "same-event",
@@ -228,7 +259,7 @@ async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts:
       questions: SAME_EVENT_QUESTIONS,
     }),
     decide: (a: SameEventAnswers) => ({ repeat: isRepeatEvent(a) }),
-    fingerprint: (line) => sameEventFingerprint(line.earlier),
+    fingerprint: (line) => sameEventFingerprint(line, line.earlier),
     unseenDays: SAME_EVENT_UNSEEN_DAYS,
   });
   if (judgment.rankedBy !== "jev") {
@@ -237,8 +268,12 @@ async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts:
     );
   }
   return {
-    isRepeat: (l: { id: string }) => judgment.verdicts.get(`${l.id}${key}`)?.repeat === true,
-    traceFields: (l: Judged) => judgment.traceFields({ ...l, id: `${l.id}${key}`, earlier: [] }),
+    isRepeat: (l: { id: string }) =>
+      linked.has(l.id) || judgment.verdicts.get(`${l.id}${key}`)?.repeat === true,
+    traceFields: (l: Judged) =>
+      linked.has(l.id)
+        ? { same_link: true, decided: null }
+        : judgment.traceFields({ ...l, id: `${l.id}${key}`, earlier: [] }),
     nextCache: judgment.nextCache,
   };
 }
@@ -317,7 +352,8 @@ export type NewsPost = Pick<Earlier, "id" | "title" | "url"> & { description?: s
 export async function dropSameDayNewsRepeats(
   news: Story[],
   pool: string,
-  opts: JudgeOpts & { above?: Earlier[]; posts?: NewsPost[] },
+  /** `earlierLines`: the last two published days' lines, for the posts (the stories met them in `dropShownRepeats`). */
+  opts: JudgeOpts & { above?: Earlier[]; posts?: NewsPost[]; earlierLines?: Earlier[] },
 ): Promise<{
   repeats: Story[];
   /** The ids of the `posts` removed. */
@@ -330,9 +366,17 @@ export async function dropSameDayNewsRepeats(
     ...rankFresh(news).map((s) => storyLine(s, "project_news")),
     ...(opts.posts ?? []).map((p): Earlier => ({ ...p, kind: "project_news" })),
   ];
-  const corpus = corpusOf([...above, ...order]);
+  const earlierLines = opts.earlierLines ?? [];
+  const postIds = new Set((opts.posts ?? []).map((p) => p.id));
+  const corpus = corpusOf([...above, ...order, ...(postIds.size ? earlierLines : [])]);
   const asked = order
-    .map((line, i) => ({ line, earlier: earlierFor(line, [...above, ...order.slice(0, i)], corpus) }))
+    .map((line, i) => {
+      const today = [...above, ...order.slice(0, i)];
+      return {
+        line,
+        earlier: earlierFor(line, postIds.has(line.id) ? [...today, ...earlierLines] : today, corpus),
+      };
+    })
     .filter((a) => a.earlier.length > 0);
   if (!asked.length) return { repeats: [], postRepeats: [], of: new Map(), nextCache: opts.cache };
   const judged = await judgeAgainst(asked, opts, `#news-${pool}`);
@@ -415,6 +459,43 @@ export async function dropSameDayRepeats<T>(
       };
     }
   }
+}
+
+/**
+ * The data report's News & discussion candidates (the feed posts no project took as news), after
+ * Spotted selection: each against `above`, what shows today (the Tracked lines, project news, the
+ * Spotted and talked-about rows), the candidates before it, and `earlierLines`. A repeat is no
+ * candidate (main() adds its link to `taken`); the selection's caps take the next post.
+ */
+export async function dropPostRepeats(
+  posts: NewsPost[],
+  opts: JudgeOpts & { above: Earlier[]; earlierLines: Earlier[] },
+): Promise<{
+  repeats: string[];
+  of: Map<string, Earlier>;
+  trace: Map<string, Record<string, unknown>>;
+  nextCache: SameEventVerdicts | null;
+}> {
+  const order = posts.map((p): Earlier => ({ ...p, kind: "feed_post" }));
+  const corpus = corpusOf([...opts.above, ...order, ...opts.earlierLines]);
+  const asked = order
+    .map((line, i) => ({
+      line,
+      earlier: earlierFor(line, [...opts.above, ...order.slice(0, i), ...opts.earlierLines], corpus),
+    }))
+    .filter((a) => a.earlier.length > 0);
+  if (!asked.length) return { repeats: [], of: new Map(), trace: new Map(), nextCache: opts.cache };
+  const judged = await judgeAgainst(asked, opts, "#post");
+  const repeated = asked.filter((a) => judged.isRepeat(a.line));
+  console.log(
+    `  [same-event] Removed ${repeated.length} of ${posts.length} News & discussion candidates as repeats`,
+  );
+  return {
+    repeats: repeated.map((a) => a.line.id),
+    of: matchesOf(repeated),
+    trace: new Map(repeated.map((a) => [a.line.id, judged.traceFields(a.line)])),
+    nextCache: opts.cache ? judged.nextCache : null,
+  };
 }
 
 /** A Tracked line's outcome in `same-event-trace.json`. */
@@ -501,7 +582,7 @@ export async function dropLineRepeats(
 
 /** A story a step dropped, with the line it repeats when that line shows today. */
 export interface StoryDrop {
-  step: "earlier_days" | "news" | "same_day";
+  step: "earlier_days" | "news" | "same_day" | "discussion";
   /** A story, or a feed post the news step dropped. */
   story: Pick<Story, "id" | "title">;
   of?: Earlier;
@@ -527,7 +608,7 @@ export function sameEventTraceFile(parts: {
     ...parts.stories.map((d) => ({
       step: d.step,
       id: d.story.id,
-      kind: d.step === "news" ? "project_news" : "spotted_story",
+      kind: d.step === "news" ? "project_news" : d.step === "discussion" ? "feed_post" : "spotted_story",
       title: d.story.title,
       repeat: true,
       ...(d.fields ?? {}),

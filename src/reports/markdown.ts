@@ -959,7 +959,7 @@ export function renderCommunityTable(rows: CommunityRow[], summaries: Map<number
   if (!rows.length) return "";
   const lines = rows.map(
     (r) =>
-      `| ${r.date} | [${cell(r.title)}](${cell(r.url)}) | ${cell(r.source)} | ` +
+      `| ${r.date} | [${cell(r.title)}](${cell(r.url)})${alsoText(r.also)} | ${cell(r.source)} | ` +
       `${cell(summaryText(summaries, { n: r.n, description: r.description }))} |`,
   );
   return `## ${DATA_REPORT.communityHeading}\n\n${DATA_REPORT.communityTableHeader}\n${lines.join("\n")}`;

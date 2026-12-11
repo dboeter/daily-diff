@@ -54,6 +54,8 @@ import {
   dropSameDayRepeats,
   dropShownRepeats,
   lineEarlier,
+  dropPostRepeats,
+  storyLine,
   loadSameEventVerdicts,
   sameEventTraceFile,
   saveSameEventVerdicts,
@@ -500,7 +502,7 @@ async function main(): Promise<void> {
     catalog: modelCatalog,
     policy: policyData,
     vendor: vendorData,
-  } = applyLineCheck(fetchedTracked, new Set(lineCheck.repeats.map((l) => l.id)));
+  } = applyLineCheck(fetchedTracked, new Set(lineCheck.repeats.map((l) => l.id)), dateStr);
   // Today's kept Tracked lines: a story repeating one of them goes, they stay.
   const trackedAbove = lineCheck.kept.map(lineEarlier);
   // The kept line's links to the lines dropped as its repeats, by its id; set before the builders.
@@ -603,9 +605,23 @@ async function main(): Promise<void> {
   const dataNewsRepeats = await dropSameDayNewsRepeats(
     fresh.filter((s) => newsIds(matchedDataNews).has(s.id)),
     "data",
-    { ...sameEventOpts, cache: agentsNewsRepeats.nextCache, posts: newsPostsMatched },
+    {
+      ...sameEventOpts,
+      cache: agentsNewsRepeats.nextCache,
+      posts: newsPostsMatched,
+      earlierLines: earlierDays,
+    },
   );
   const postById = new Map(newsPostsMatched.map((p) => [p.id, p]));
+  const keptNewsPosts = newsPostsMatched
+    .filter((p) => !dataNewsRepeats.postRepeats.includes(p.id))
+    .map((p): Earlier => ({
+      id: p.id,
+      kind: "project_news",
+      title: p.title,
+      url: p.url,
+      description: p.description,
+    }));
   addAlso(dataNewsRepeats.of, (id) => {
     const p = postById.get(id);
     return p ? { label: p.source, url: p.url } : storyLink(id);
@@ -681,9 +697,38 @@ async function main(): Promise<void> {
         shown: [...rows, ...candidates.filter((s) => talkedIds.has(s.id))],
       };
     },
-    { ...sameEventOpts, cache: dataNewsRepeats.nextCache },
+    {
+      ...sameEventOpts,
+      // The news posts kept show too: a row repeating one goes.
+      above: [...trackedAbove, ...keptNewsPosts],
+      cache: dataNewsRepeats.nextCache,
+    },
   );
   addAlso(sameDay.of, storyLink);
+  // News & discussion's candidates (the feed posts no project took), against everything that shows.
+  const discussionPosts = posts.filter((p) => !matchedIds.has(p.id));
+  const postCheck = await dropPostRepeats(discussionPosts, {
+    ...sameEventOpts,
+    cache: sameDay.nextCache,
+    above: [
+      ...trackedAbove,
+      ...keptNewsPosts,
+      ...shownNews.map((s) => storyLine(s, "project_news")),
+      ...sameDay.selection.rows.map((s) => storyLine(s)),
+      ...sameDay.selection.talked.map((t): Earlier => ({
+        id: t.id,
+        kind: "talked_about",
+        title: t.title,
+        url: t.url,
+      })),
+    ],
+    earlierLines: earlierDays,
+  });
+  const discussionById = new Map(discussionPosts.map((p) => [p.id, p]));
+  addAlso(postCheck.of, (id) => {
+    const p = discussionById.get(id);
+    return p && { label: p.source, url: p.url };
+  });
   const { rows: spottedRows, talked: talkedAbout, dropped: spottedDropped } = sameDay.selection;
   for (const s of sameDay.repeats) spottedDropped.set(s.id, "repeat");
   const spottedOf = (page: SpottedPage) => spottedRows.filter((r) => r.page === page);
@@ -732,7 +777,7 @@ async function main(): Promise<void> {
     catalog: modelCatalog,
     policy: policyData,
     vendor: vendorData,
-    stories: [...spottedRows, ...talkedAbout],
+    stories: [...spottedRows, ...talkedAbout, ...discussionPosts],
   });
 
   // 3. Build every report
@@ -778,8 +823,8 @@ async function main(): Promise<void> {
         // news post the same-event check dropped: left out of its section, it is no candidate either.
         taken: new Set([
           ...spottedRows.map((r) => linkKey(r.url)),
-          ...dataNewsRepeats.postRepeats.flatMap((id) => {
-            const p = postById.get(id);
+          ...[...dataNewsRepeats.postRepeats, ...postCheck.repeats].flatMap((id) => {
+            const p = postById.get(id) ?? discussionById.get(id);
             return p ? [linkKey(p.url)] : [];
           }),
         ]),
@@ -861,7 +906,13 @@ async function main(): Promise<void> {
     ),
     RELEASES_STATE_FILE,
   );
-  // The lines today's published pages show, for the next runs' same-event checks.
+  // The lines today's published pages show, for the next runs' same-event checks: of the lab posts,
+  // the LAB_POSTS_MAX the models page lists.
+  const listedLabUrls = new Set(
+    labPosts(labsResults)
+      .slice(0, LAB_POSTS_MAX)
+      .map((p) => p.url),
+  );
   const pageOfReport: Record<SpottedPage, string> = {
     agents: "ai-agents",
     models: "ai-models",
@@ -872,7 +923,9 @@ async function main(): Promise<void> {
       nextShownLines(
         shownLines,
         [
-          ...lineCheck.kept.filter((l) => savedIds.has(l.page as ReportId)),
+          ...lineCheck.kept.filter(
+            (l) => savedIds.has(l.page as ReportId) && (l.kind !== "lab_post" || listedLabUrls.has(l.url)),
+          ),
           ...pageActivities.flatMap((a) =>
             a.news.flatMap((n): Line[] => {
               const page = dataProjects.some((p) => p.id === a.config.id) ? "ai-data" : "ai-agents";
@@ -913,7 +966,7 @@ async function main(): Promise<void> {
     HOT_ISSUES_SNAPSHOT_FILE,
   );
   if (routing.judgment.nextCache) saveSpottedVerdicts(routing.judgment.nextCache);
-  if (sameDay.nextCache) saveSameEventVerdicts(sameDay.nextCache);
+  if (postCheck.nextCache) saveSameEventVerdicts(postCheck.nextCache);
   console.log(
     `  Saved ${saveFile(
       sameEventTraceFile({
@@ -941,6 +994,19 @@ async function main(): Promise<void> {
             of: sameDay.of.get(s.id),
             fields: sameDay.traceFields(s),
           })),
+          ...postCheck.repeats.flatMap((id) => {
+            const p = discussionById.get(id);
+            return p
+              ? [
+                  {
+                    step: "discussion" as const,
+                    story: p,
+                    of: postCheck.of.get(id),
+                    fields: postCheck.trace.get(id),
+                  },
+                ]
+              : [];
+          }),
         ],
       }),
       dateStr,

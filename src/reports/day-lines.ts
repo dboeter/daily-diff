@@ -8,14 +8,14 @@
 
 import { linkKey } from "../spotted/pool.ts";
 import { issueBody, releaseNotes, type ProjectActivity } from "./prompts.ts";
-import { LAB_POSTS_MAX, labPosts, newReleases } from "./pages.ts";
+import { labPosts, newReleases } from "./pages.ts";
 import { newModelRows, type ModelCatalog } from "../sources/openrouter.ts";
 import type { LabsFetchResult, LabPost } from "../sources/labs.ts";
 import type { PolicyData } from "../policy/items.ts";
-import type { VendorData } from "../data/vendors.ts";
+import { asStateItem, type VendorData } from "../data/vendors.ts";
 import type { GitHubRelease } from "../core/github.ts";
 import type { HotIssue } from "../core/hot-issues.ts";
-import type { ReportedState } from "../core/report-state.ts";
+import { nextReportedState, type ReportedState, type StateItem } from "../core/report-state.ts";
 import { numberRows } from "./summarized-table.ts";
 import type { AlsoLink, Line } from "../core/lines.ts";
 import { MODELS_PAGE, SPOTTED } from "../core/strings.ts";
@@ -91,17 +91,16 @@ const weekRows = (t: Tracked, dateStr: string) =>
 export function trackedLines(t: Tracked, modelsState: ReportedState | null, dateStr: string): Line[] {
   const lines: Line[] = [
     ...projectLines([...t.agents, ...t.infra], "ai-agents"),
-    ...labPosts(t.labs)
-      .slice(0, LAB_POSTS_MAX)
-      .map((p): Line => ({
-        id: labId(p),
-        kind: "lab_post",
-        page: "ai-models",
-        title: p.title || p.url,
-        url: p.url,
-        ...(p.content.trim() ? { description: p.content.slice(0, DESCRIPTION_CHARS) } : {}),
-        label: MODELS_PAGE.labs[p.site],
-      })),
+    // Every new post, not only the LAB_POSTS_MAX the page lists: a dropped one frees a row for the next.
+    ...labPosts(t.labs).map((p): Line => ({
+      id: labId(p),
+      kind: "lab_post",
+      page: "ai-models",
+      title: p.title || p.url,
+      url: p.url,
+      ...(p.content.trim() ? { description: p.content.slice(0, DESCRIPTION_CHARS) } : {}),
+      label: MODELS_PAGE.labs[p.site],
+    })),
     ...newModelRows(t.catalog?.newModels ?? [], modelsState, dateStr).map((m): Line => ({
       id: modelId(m.id),
       kind: "openrouter_model",
@@ -135,8 +134,12 @@ export function trackedLines(t: Tracked, modelsState: ReportedState | null, date
   return [...new Map(lines.map((l) => [l.id, l])).values()];
 }
 
+/** `state` with `items` marked reported on `dateStr`, its other fields kept. */
+const withReported = <S extends ReportedState>(state: S, items: StateItem[], dateStr: string): S =>
+  items.length ? { ...state, ...nextReportedState(state, items, dateStr) } : state;
+
 /** The day's data without the lines of `drop` (ids). */
-export function applyLineCheck(t: Tracked, drop: ReadonlySet<string>): Tracked {
+export function applyLineCheck(t: Tracked, drop: ReadonlySet<string>, dateStr: string): Tracked {
   const project = (p: ProjectFetch): ProjectFetch => {
     const keepRelease = (r: GitHubRelease) => !drop.has(`release:${p.config.repo}@${r.tag_name}`);
     return {
@@ -162,9 +165,26 @@ export function applyLineCheck(t: Tracked, drop: ReadonlySet<string>): Tracked {
         }
       : null,
     // Renumbered: the summaries prompt and the tables read each row's number, and the rows after
-    // them are numbered from the count. A dropped item stays reported in the state: it showed before.
-    policy: { ...t.policy, items: numberRows(t.policy.items.filter((i) => !drop.has(policyId(i.id)))) },
-    vendor: { ...t.vendor, items: numberRows(t.vendor.items.filter((i) => !drop.has(vendorId(i.id)))) },
+    // them are numbered from the count. A dropped item is reported in the state (`nextState` holds
+    // it already) and in the observed one too, which a skipped page saves: its event showed before.
+    policy: {
+      ...t.policy,
+      items: numberRows(t.policy.items.filter((i) => !drop.has(policyId(i.id)))),
+      observedState: withReported(
+        t.policy.observedState,
+        t.policy.items.filter((i) => drop.has(policyId(i.id))),
+        dateStr,
+      ),
+    },
+    vendor: {
+      ...t.vendor,
+      items: numberRows(t.vendor.items.filter((i) => !drop.has(vendorId(i.id)))),
+      observedState: withReported(
+        t.vendor.observedState,
+        t.vendor.items.filter((i) => drop.has(vendorId(i.id))).map(asStateItem),
+        dateStr,
+      ),
+    },
   };
 }
 
@@ -175,7 +195,7 @@ export interface AlsoTargets {
   catalog: ModelCatalog | null;
   policy: PolicyData;
   vendor: VendorData;
-  /** The Spotted and talked-about rows. */
+  /** The Spotted and talked-about rows, and the News & discussion candidates (feed posts). */
   stories: { id: string; also?: AlsoLink[] }[];
 }
 

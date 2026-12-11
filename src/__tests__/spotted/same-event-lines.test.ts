@@ -10,6 +10,7 @@ import {
 } from "../../core/lines.ts";
 import {
   dropLineRepeats,
+  dropPostRepeats,
   dropSameDayNewsRepeats,
   dropSameDayRepeats,
   dropShownRepeats,
@@ -390,5 +391,117 @@ describe("sameEventTraceFile", () => {
       ["same_day", "hn:9"],
     ]);
     expect(trace.items[3]).toMatchObject({ of: { id: a.id, day: DATE } });
+  });
+});
+
+describe("review fixes", () => {
+  it("a story linking today's release is the same item: dropped unasked, the release links it", async () => {
+    const release = lineEarlier(
+      line("release:x/y@v2.0", "release", "Y v2.0", { url: "https://github.com/x/y/releases/tag/v2.0" }),
+    );
+    const s = story("hn:20", "Y 2.0 is out", { url: "https://github.com/x/y/releases/tag/v2.0" });
+    const ask = vi.fn(truth([]));
+    const check = await dropSameDayRepeats(
+      [],
+      (removed) => {
+        const shown = [s].filter((x) => !removed.has(x.id));
+        return { selection: shown, shown };
+      },
+      { ...opts(ask), above: [release] },
+    );
+    expect(ask).not.toHaveBeenCalled();
+    expect(check.repeats.map((x) => x.id)).toEqual([s.id]);
+    expect(check.of.get(s.id)?.id).toBe(release.id);
+    expect(check.traceFields(s)).toEqual({ same_link: true, decided: null });
+  });
+
+  it("two notes of one kind sharing a link (BigQuery's) are no same item", async () => {
+    const link = "https://cloud.google.com/bigquery/docs/release-notes";
+    const a = line("vendor:a", "vendor_note", "Feature: TabFM in AI.PREDICT", { url: link });
+    const b = line("vendor:b", "vendor_note", "Feature: Gemini in AI.GENERATE", { url: link });
+    const check = await dropLineRepeats([a, b], { ...opts(truth([])), earlierDays: [] });
+    expect(check.repeats).toEqual([]);
+  });
+
+  it("a news post is checked against the last two published days too", async () => {
+    const yesterday: Earlier = {
+      ...lineEarlier(
+        line("release:pola-rs/polars@polars-cli-0.10.0", "release", "Polars polars-cli 0.10.0 SQL CLI"),
+      ),
+      day: "2026-12-05",
+    };
+    const post = {
+      id: "post:pola.rs/posts/cli",
+      title: "Introducing Polars CLI: Polars SQL as a CLI",
+      url: "https://pola.rs/posts/cli/",
+    };
+    const check = await dropSameDayNewsRepeats([], "data", {
+      ...opts(truth([{ titles: [yesterday.title, post.title], development: "no" }])),
+      posts: [post],
+      earlierLines: [yesterday],
+    });
+    expect(check.postRepeats).toEqual([post.id]);
+    // An earlier day's line keeps nothing on today's page.
+    expect(check.of.size).toBe(0);
+  });
+
+  it("a News & discussion candidate repeating a Spotted row is no candidate", async () => {
+    const row = lineEarlier(line("hn:30", "spotted_story", "DuckDB 2.0 released with a new storage format"));
+    const post = {
+      id: "post:blog/duckdb-2",
+      title: "DuckDB 2.0: the new storage format",
+      url: "https://blog.example/duckdb-2",
+    };
+    const other = {
+      id: "post:blog/iceberg",
+      title: "Iceberg v3 deletion vectors",
+      url: "https://blog.example/iceberg",
+    };
+    const check = await dropPostRepeats([post, other], {
+      ...opts(truth([{ titles: [row.title, post.title], development: "no" }])),
+      above: [row],
+      earlierLines: [],
+    });
+    expect(check.repeats).toEqual([post.id]);
+    expect(check.of.get(post.id)?.id).toBe(row.id);
+  });
+
+  it("asks again when the line's own text changes, even with the same list", async () => {
+    const earlier = line("policy:a", "policy_item", "AI Act omnibus: Council position", {
+      page: "ai-policy",
+    });
+    const item = line("policy:b", "policy_item", "AI Act omnibus: Parliament vote", {
+      page: "ai-policy",
+      description: "First reading",
+    });
+    const first = await dropLineRepeats([earlier, item], {
+      ...opts(truth([{ titles: [earlier.title, item.title], development: "no" }])),
+      earlierDays: [],
+    });
+    expect(first.repeats.map((l) => l.id)).toEqual([item.id]);
+    const ask = vi.fn(truth([]));
+    const moved = await dropLineRepeats([earlier, { ...item, description: "Trilogue agreement reached" }], {
+      ...opts(ask),
+      cache: first.nextCache,
+      earlierDays: [],
+    });
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(moved.repeats).toEqual([]);
+  });
+
+  it("the log keeps today's record of a line an earlier day showed too", () => {
+    const log: ShownLinesLog = {
+      items: {
+        p: {
+          kind: "policy_item",
+          page: "ai-policy",
+          title: "Old stage",
+          url: "https://p",
+          shown: "2026-12-01",
+        },
+      },
+    };
+    const next = nextShownLines(log, [line("p", "policy_item", "New stage")], DATE);
+    expect(next.items["p"]).toMatchObject({ title: "New stage", shown: DATE });
   });
 });

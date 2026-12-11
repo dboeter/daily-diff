@@ -50,6 +50,14 @@ Two layers: code for the same item, Jev for the same event.
    - Saved verdicts, keyed by the line's id and a fingerprint of what it was compared with, as the current cache does.
 3. **Prefilter and cost** (`recall.py 10`, with `extract.py`). Without a limit, the `earlier` list holds every line of the window (the current check's `earlierOf` does not trim it): about 45 content lines a day outside Highlights and the standing tables, so about 110 earlier lines a call. Trimmed to the 10 most similar lines, the partner of 26 of the 28 pairs that could be matched to page lines is still in the list (a script over the pages, not Jev); the 2 lost (one medium, one low) both carry a new development, which the check keeps anyway. The script prints 25: the EU consultation's two rows of 12-03 have the same text, so it finds one row for both lines and misses a pair the code layer's title match catches (its second row is the mailed copy, under `news-redirect/968846`). Estimate, not measured: a call with a small state costs about 490 tokens (the security flag, 2026-11-14) and each earlier line about 15 more, so about 640 tokens a call and about 29,000 tokens a night for 45 lines. Saved verdicts make a re-run free. T-168 measures it with a lab run on two recorded days before it goes into the nightly run.
 
+## As built (T-168), where it differs from the design
+
+- **Five steps, not one pass.** Stories are dropped and refilled at three points of the pipeline already (before news matching, in the news pools, after Spotted selection), so the check runs where each kind is decided: the Tracked lines after the fetch, then those steps with the Tracked lines as context, then the News & discussion candidates. The order is the design's "which line stays".
+- **No refill of a Tracked section**, except the lab posts (every new post is checked, so the next one takes a dropped one's row): the others list everything new, with no cap to fill.
+- **Same link**: a line of another kind on the same link is the same item, dropped without a call (a story on a release; the review of round 1 found these passed unchecked).
+- **Not compared**: Trends (rankings, pair 6), a project's own repo on GitHub Trending as News, and the security banner until it is built (T-152).
+- **Cost**: about 2.2 times the estimate (below): about 65,000 Jev tokens on a night with nothing saved.
+
 ## Lab run (T-168, 2026-12-12)
 
 `scripts/same-event-lab.ts 2026-12-03 2026-12-06` (warm-up 11-29 and 11-30) ran the built check, live Jev, over the four days as their pages showed them (`candidates.json` items a page links, `talked-about.json`). The 16 pairs of the count in those days:

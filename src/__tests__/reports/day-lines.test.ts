@@ -187,6 +187,7 @@ describe("applyLineCheck", () => {
         "vendor:v1",
         "release:pola-rs/polars@polars-cli-0.10.0",
       ]),
+      DATE,
     );
     expect(t.agents[0]!.hotIssues.map((i) => i.number)).toEqual([114233]);
     expect(t.infra[0]!.releases).toEqual([]);
@@ -196,6 +197,28 @@ describe("applyLineCheck", () => {
     expect(t.catalog!.newModels[0]!.repeat).toBe(true);
     expect(t.policy.items.map((i) => [i.id, i.n])).toEqual([["b", 1]]);
     expect(t.vendor.items).toEqual([]);
+  });
+});
+
+describe("applyLineCheck: review fixes", () => {
+  it("records a dropped policy item and vendor note in the observed state, which a skipped page saves", () => {
+    const t = applyLineCheck(day(), new Set(["policy:a", "policy:b", "vendor:v1"]), DATE);
+    expect(t.policy.items).toEqual([]);
+    expect(Object.keys(t.policy.observedState.reported).sort()).toEqual(["a", "b"]);
+    expect(Object.values(t.vendor.observedState.reported)).toEqual([DATE]);
+  });
+
+  it("checks every new lab post, so one past the page's 15 that moves up was checked too", () => {
+    const t = day();
+    const post = (i: number) => ({
+      url: `https://www.anthropic.com/news/p${i}`,
+      title: `Post ${i}`,
+      lastmod: `${DATE}T${String(i).padStart(2, "0")}:00:00Z`,
+      content: "",
+      site: "anthropic" as const,
+    });
+    t.labs[0]!.newItems = Array.from({ length: 16 }, (_, i) => post(i));
+    expect(trackedLines(t, null, DATE).filter((l) => l.kind === "lab_post")).toHaveLength(16);
   });
 });
 
@@ -224,7 +247,7 @@ describe("the kept line links the dropped one", () => {
     });
     expect(check.repeats.map((l) => l.id)).toEqual([dup.id]);
     const also = new Map([[check.of.get(dup.id)!.id, [lineAlso(dup)]]]);
-    const shown = applyLineCheck(t, new Set([dup.id]));
+    const shown = applyLineCheck(t, new Set([dup.id]), DATE);
     const activities: ProjectActivity[] = shown.agents.map((p) => ({ ...p, news: [] }));
     attachAlso(also, { ...shown, activities, stories: [] });
     expect(activities[0]!.also).toEqual([
