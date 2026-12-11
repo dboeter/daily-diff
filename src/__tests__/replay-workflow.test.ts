@@ -25,3 +25,14 @@ describe("the replay workflow", () => {
     for (const k of llmKeys) expect([k, replay[k]]).toEqual([k, daily[k]]);
   });
 });
+
+// The secret net deletes a recording that holds any listed value. An endpoint URL is public text that
+// issues and docs quote (https://api.anthropic.com was in 2026-12-11's issue bodies, so that
+// recording was deleted), and the recorder never records the LLM hosts anyway.
+describe("the daily workflow's secret check", () => {
+  it("checks credentials only, no endpoint URL", () => {
+    const env = stepEnv("daily-digest.yml", "Check the network recording for secrets");
+    const urls = Object.entries(env).filter(([, v]) => /_BASE_URL\b/.test(String(v)));
+    expect(urls).toEqual([]);
+  });
+});
