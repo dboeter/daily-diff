@@ -97,18 +97,26 @@ const STOP_WORDS = new Set(
 /** A line's prefilter text is cut here: a long description would outweigh the title. */
 const PREFILTER_TEXT_CHARS = 300;
 
-/** Words of 4+ characters (dots and hyphens kept: "v1.1.7", "ai.predict"), no stop word, no date. */
+const DATE_WORD = /^20\d\d-\d\d-\d\d$/;
+/** A word worth comparing: 4+ characters, or a short one mixing letters and digits ("m4", "35b"). */
+const isDistinctive = (w: string) =>
+  !STOP_WORDS.has(w) && (w.length >= 4 || (w.length >= 2 && /\d/.test(w) && /[a-z]/.test(w)));
+
+/**
+ * The prefilter's words: dots kept ("v1.1.7", "ai.predict"), a hyphenated name also split into its
+ * parts ("qwen4-35b-a3b" matches "Qwen4 35B A3B"), no stop word, no date.
+ */
 export function distinctiveWords(text: string): Set<string> {
-  const words =
+  const tokens =
     text
       .slice(0, PREFILTER_TEXT_CHARS)
       .toLowerCase()
-      .match(/[a-z0-9][a-z0-9.-]{3,}/g) ?? [];
-  return new Set(
-    words
-      .map((w) => w.replace(/[.-]+$/, ""))
-      .filter((w) => w.length >= 4 && !STOP_WORDS.has(w) && !/^20\d\d-\d\d-\d\d$/.test(w)),
-  );
+      .match(/[a-z0-9][a-z0-9.-]*/g) ?? [];
+  const words = tokens
+    .map((t) => t.replace(/[.-]+$/, ""))
+    .filter((t) => !DATE_WORD.test(t))
+    .flatMap((t) => (t.includes("-") ? [t, ...t.split("-")] : [t]));
+  return new Set(words.filter(isDistinctive));
 }
 
 export const prefilterText = (l: { title: string; description?: string }): string =>
