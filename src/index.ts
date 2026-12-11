@@ -874,10 +874,25 @@ async function main(): Promise<void> {
         [
           ...lineCheck.kept.filter((l) => savedIds.has(l.page as ReportId)),
           ...pageActivities.flatMap((a) =>
-            a.news.flatMap((n) => {
-              const s = n.id ? storyById.get(n.id) : undefined;
+            a.news.flatMap((n): Line[] => {
               const page = dataProjects.some((p) => p.id === a.config.id) ? "ai-data" : "ai-agents";
-              return s ? [storyLineOf(s, "project_news", page)] : [];
+              const s = n.id ? storyById.get(n.id) : undefined;
+              if (s) return [storyLineOf(s, "project_news", page)];
+              // A feed post (`post:` id); a trending repo has no id and is never compared.
+              const p = n.id ? postById.get(n.id) : undefined;
+              return p
+                ? [
+                    {
+                      id: p.id,
+                      kind: "project_news",
+                      page,
+                      title: p.title,
+                      url: p.url,
+                      description: p.description,
+                      label: p.source,
+                    },
+                  ]
+                : [];
             }),
           ),
           ...spottedRows
