@@ -303,31 +303,49 @@ export async function dropShownRepeats(
   };
 }
 
+/** A community feed post matched as project news (`CommunityPost`): its id is `post:<linkKey>`. */
+export type NewsPost = Pick<Earlier, "id" | "title" | "url"> & { description?: string };
+
 /**
  * Today's project news of one pool (`pool`: the agents or the data projects, which claim links
- * apart on purpose): a story repeating the event of one of `above` (today's Tracked lines, which
- * stay) or of a higher-ranked news story (`rankFresh`) is removed, so two outlets on one event are
- * one news bullet. Nothing refills a news slot.
+ * apart on purpose): a story, or a feed post (`posts`, ranked after the stories, as the News lists
+ * them), repeating the event of one of `above` (today's Tracked lines, which stay) or of a
+ * higher-ranked news item (`rankFresh`) is removed, so two outlets on one event are one news
+ * bullet. Nothing refills a news slot. On 2026-12-03 Polars' "Introducing Polars CLI" post was
+ * News next to the polars-cli 0.10.0 release.
  */
 export async function dropSameDayNewsRepeats(
   news: Story[],
   pool: string,
-  opts: JudgeOpts & { above?: Earlier[] },
-): Promise<{ repeats: Story[]; of: Map<string, Earlier>; nextCache: SameEventVerdicts | null }> {
+  opts: JudgeOpts & { above?: Earlier[]; posts?: NewsPost[] },
+): Promise<{
+  repeats: Story[];
+  /** The ids of the `posts` removed. */
+  postRepeats: string[];
+  of: Map<string, Earlier>;
+  nextCache: SameEventVerdicts | null;
+}> {
   const above = opts.above ?? [];
-  const order = rankFresh(news).map((s) => storyLine(s, "project_news"));
+  const order = [
+    ...rankFresh(news).map((s) => storyLine(s, "project_news")),
+    ...(opts.posts ?? []).map((p): Earlier => ({ ...p, kind: "project_news" })),
+  ];
   const corpus = corpusOf([...above, ...order]);
   const asked = order
     .map((line, i) => ({ line, earlier: earlierFor(line, [...above, ...order.slice(0, i)], corpus) }))
     .filter((a) => a.earlier.length > 0);
-  if (!asked.length) return { repeats: [], of: new Map(), nextCache: opts.cache };
+  if (!asked.length) return { repeats: [], postRepeats: [], of: new Map(), nextCache: opts.cache };
   const judged = await judgeAgainst(asked, opts, `#news-${pool}`);
   const repeated = asked.filter((a) => judged.isRepeat(a.line));
   const ids = new Set(repeated.map((a) => a.line.id));
   const repeats = news.filter((s) => ids.has(s.id));
-  console.log(`  [same-event] Removed ${repeats.length} of ${news.length} ${pool} news stories as repeats`);
+  const postRepeats = (opts.posts ?? []).filter((p) => ids.has(p.id)).map((p) => p.id);
+  console.log(
+    `  [same-event] Removed ${repeats.length + postRepeats.length} of ${order.length} ${pool} news items as repeats`,
+  );
   return {
     repeats,
+    postRepeats,
     of: matchesOf(repeated),
     nextCache: opts.cache ? judged.nextCache : null,
   };
@@ -484,7 +502,8 @@ export async function dropLineRepeats(
 /** A story a step dropped, with the line it repeats when that line shows today. */
 export interface StoryDrop {
   step: "earlier_days" | "news" | "same_day";
-  story: Story;
+  /** A story, or a feed post the news step dropped. */
+  story: Pick<Story, "id" | "title">;
   of?: Earlier;
   /** Its `same_event` answers and `decided`, where the step keeps them. */
   fields?: Record<string, unknown>;
@@ -508,7 +527,7 @@ export function sameEventTraceFile(parts: {
     ...parts.stories.map((d) => ({
       step: d.step,
       id: d.story.id,
-      kind: "spotted_story",
+      kind: d.step === "news" ? "project_news" : "spotted_story",
       title: d.story.title,
       repeat: true,
       ...(d.fields ?? {}),

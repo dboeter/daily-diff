@@ -1,6 +1,6 @@
 # One event, one line: a duplicate check over all content
 
-Status: counted 2026-12-06 (Roadbook T-167); the build is T-168. Request (maintainer, 2026-12-06): "Duplicate events check should apply to ALL content. I often notice duplicates." Example: the 12-06 agents page showed two hot issues, #114233 and #114273, both on Claude in Chrome blocking amazon.com.
+Status: counted 2026-12-06 (Roadbook T-167); built 2026-12-12 (T-168): AGENTS.md, Same-event repeats, describes the check as built. Request (maintainer, 2026-12-06): "Duplicate events check should apply to ALL content. I often notice duplicates." Example: the 12-06 agents page showed two hot issues, #114233 and #114273, both on Claude in Chrome blocking amazon.com.
 
 ## What exists
 
@@ -50,7 +50,30 @@ Two layers: code for the same item, Jev for the same event.
    - Saved verdicts, keyed by the line's id and a fingerprint of what it was compared with, as the current cache does.
 3. **Prefilter and cost** (`recall.py 10`, with `extract.py`). Without a limit, the `earlier` list holds every line of the window (the current check's `earlierOf` does not trim it): about 45 content lines a day outside Highlights and the standing tables, so about 110 earlier lines a call. Trimmed to the 10 most similar lines, the partner of 26 of the 28 pairs that could be matched to page lines is still in the list (a script over the pages, not Jev); the 2 lost (one medium, one low) both carry a new development, which the check keeps anyway. The script prints 25: the EU consultation's two rows of 12-03 have the same text, so it finds one row for both lines and misses a pair the code layer's title match catches (its second row is the mailed copy, under `news-redirect/968846`). Estimate, not measured: a call with a small state costs about 490 tokens (the security flag, 2026-11-14) and each earlier line about 15 more, so about 640 tokens a call and about 29,000 tokens a night for 45 lines. Saved verdicts make a re-run free. T-168 measures it with a lab run on two recorded days before it goes into the nightly run.
 
+## Lab run (T-168, 2026-12-12)
+
+`scripts/same-event-lab.ts 2026-12-03 2026-12-06` (warm-up 11-29 and 11-30) ran the built check, live Jev, over the four days as their pages showed them (`candidates.json` items a page links, `talked-about.json`). The 16 pairs of the count in those days:
+
+| Pair | Days | Outcome |
+| --- | --- | --- |
+| 12 consultation, feed and mailing | 12-03 | dropped, code layer (same title in one run) |
+| 15 nudification ban, mailed again | 12-03, 12-04 | dropped, code layer (title reported under the node id) |
+| 13 AP chatbot item, Binnenlands Bestuur news | 12-03 | dropped, Jev (the news item; the official one stays) |
+| 16 MiniMax M4, OpenRouter row and Spotted | 12-04 | dropped, Jev (the Spotted row; the OpenRouter row stays and links it) |
+| 18 Qwen4 35B A3B, OpenRouter 12-05 and Spotted 12-06 | 12-05, 12-06 | dropped, Jev (earlier day) |
+| 24 two hot issues on amazon.com in Claude in Chrome | 12-06 | dropped, Jev (#114273; #114233, the larger gain, stays and links it) |
+| 9, 10, 14, 23 (marked new development) | | kept, Jev: new development or new event |
+| 20 CREATE OR REPLACE VIEW, coming soon and GA | 12-05 | kept by design: a GA note after its coming-soon note is a new development |
+| 21, 22 CREATE OR REPLACE VIEW and Databricks Runtime 19 | 12-05 | kept: Jev, new development (0.96, 0.94): the runtime note adds a change of its own |
+| 11 two Anthropic cryptanalysis stories | 12-03 | kept: Jev, new development, as the old check judged it |
+| 19 two OpenAI money stories | 12-05 | kept: Jev, different events, as the old check judged it |
+| 17 "Introducing Polars CLI" post and the polars-cli 0.10.0 release | 12-03 | kept: Jev, new event (0.56); the release has no notes, so its line is a bare tag |
+
+So every high-confidence pair is dropped except 20, which the design keeps, and both pairs of 12-06 are. The run also dropped the 12-04 Spotted copy of Anthropic's post-quantum statement (the lab post stays). Pair 6 (OpenRouter usage and Hugging Face trending on Trends) is out of scope: Trends' tables rank, and a model on two of them is two measures. The skills pairs (3) went with Trends' Skills section (T-169).
+
+**Cost, measured.** The first, uncached run asked 244 Jev calls over the four days (86, 67, 52, 39), 126 of them for the Tracked lines; the API reported 1,006 input and 53 output tokens a call on average, 258,449 tokens in all: about 65,000 a night, 33,000 of them the Tracked step. Above the estimate of 640 tokens a call: an earlier line costs more than 15 tokens, and lists ran 7 to 10 long. A re-run of the same days asked 39 (the changed lists only).
+
 ## Open for the maintainer
 
-1. **Skills issue and PR (Trends)**: a request and the PR that answers it read as one item. Merge them into one line, or keep both since the two sections list different things?
-2. **The kept line**: show the dropped line's link next to the kept one ("also on Hacker News"), or drop it silently?
+1. **Skills issue and PR (Trends)**: moot, the Skills section was removed (T-169).
+2. **The kept line**: decided 2026-12-07: the kept line links the dropped one ("also on Hacker News"), built in T-168.

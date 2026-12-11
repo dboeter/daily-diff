@@ -304,6 +304,32 @@ describe("the story steps against the Tracked lines", () => {
     expect(check.of.get(news.id)?.id).toBe(release.id);
   });
 
+  it("release × a feed post matched as project news: the post leaves the News (Polars CLI, 12-03)", async () => {
+    const release = lineEarlier(
+      line("release:pola-rs/polars@polars-cli-0.10.0", "release", "Polars polars-cli-0.10.0", {
+        page: "ai-data",
+      }),
+    );
+    const post = {
+      id: "post:pola.rs/posts/announcing-agentic-polars-cli",
+      title: "Introducing Polars CLI: Polars SQL as a CLI",
+      url: "https://pola.rs/posts/announcing-agentic-polars-cli/",
+    };
+    const other = {
+      id: "post:pola.rs/posts/polars-nanook-0-14",
+      title: "Announcing Polars Nanook 0.14",
+      url: "https://pola.rs/posts/polars-nanook-0-14/",
+    };
+    const check = await dropSameDayNewsRepeats([], "data", {
+      ...opts(truth([{ titles: [release.title, post.title], development: "no" }])),
+      above: [release],
+      posts: [post, other],
+    });
+    expect(check.postRepeats).toEqual([post.id]);
+    expect(check.repeats).toEqual([]);
+    expect(check.of.get(post.id)?.id).toBe(release.id);
+  });
+
   it("Spotted story × an earlier day's OpenRouter row: the fresh story leaves the pool", async () => {
     const row: Earlier = {
       ...lineEarlier(line("openrouter:qwen/qwen4-35b-a3b", "openrouter_model", "Qwen: Qwen4 35B A3B")),

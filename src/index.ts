@@ -584,7 +584,7 @@ async function main(): Promise<void> {
     "agents",
     { ...sameEventOpts, cache: shownRepeats.nextCache },
   );
-  const withoutRepeats = (news: Map<string, NewsItem[]>, repeats: Story[]) => {
+  const withoutRepeats = (news: Map<string, NewsItem[]>, repeats: { id: string }[]) => {
     const ids = new Set(repeats.map((s) => s.id));
     return new Map([...news].map(([k, items]) => [k, items.filter((n) => !n.id || !ids.has(n.id))]));
   };
@@ -598,13 +598,22 @@ async function main(): Promise<void> {
   // the project it names first. The release and technical community posts join it; the posts no
   // project takes are the data report's News & discussion candidates.
   const matchedDataNews = matchProjectNews(dataProjects, dataSources, FIRST_NAMED, about.notAbout);
+  // The feed posts a data project took as news are compared too, after the stories.
+  const newsPostsMatched = dataSources.posts.filter((p) => newsIds(matchedDataNews).has(p.id));
   const dataNewsRepeats = await dropSameDayNewsRepeats(
     fresh.filter((s) => newsIds(matchedDataNews).has(s.id)),
     "data",
-    { ...sameEventOpts, cache: agentsNewsRepeats.nextCache },
+    { ...sameEventOpts, cache: agentsNewsRepeats.nextCache, posts: newsPostsMatched },
   );
-  addAlso(dataNewsRepeats.of, storyLink);
-  const dataNews = withoutRepeats(matchedDataNews, dataNewsRepeats.repeats);
+  const postById = new Map(newsPostsMatched.map((p) => [p.id, p]));
+  addAlso(dataNewsRepeats.of, (id) => {
+    const p = postById.get(id);
+    return p ? { label: p.source, url: p.url } : storyLink(id);
+  });
+  const dataNews = withoutRepeats(matchedDataNews, [
+    ...dataNewsRepeats.repeats,
+    ...dataNewsRepeats.postRepeats.map((id) => ({ id })),
+  ]);
   const dataSections = DATA_SECTION_KEYS.map((key, i) => ({
     key,
     subject: CONFIG[key].subject,
@@ -765,8 +774,15 @@ async function main(): Promise<void> {
         matchedPosts: posts.filter((p) => matchedIds.has(p.id)),
         counts: communityData.counts,
         judgment: communityJudgment,
-        // Every page's Spotted rows: a post whose link a story on any page shows is a repeat.
-        taken: new Set(spottedRows.map((r) => linkKey(r.url))),
+        // Every page's Spotted rows: a post whose link a story on any page shows is a repeat. And a
+        // news post the same-event check dropped: left out of its section, it is no candidate either.
+        taken: new Set([
+          ...spottedRows.map((r) => linkKey(r.url)),
+          ...dataNewsRepeats.postRepeats.flatMap((id) => {
+            const p = postById.get(id);
+            return p ? [linkKey(p.url)] : [];
+          }),
+        ]),
       },
     ),
     ...(weekly
@@ -895,7 +911,11 @@ async function main(): Promise<void> {
             story: s,
             fields: shownRepeats.traceFields(s),
           })),
-          ...[...agentsNewsRepeats.repeats, ...dataNewsRepeats.repeats].map((s) => ({
+          ...[
+            ...agentsNewsRepeats.repeats,
+            ...dataNewsRepeats.repeats,
+            ...dataNewsRepeats.postRepeats.flatMap((id) => postById.get(id) ?? []),
+          ].map((s) => ({
             step: "news" as const,
             story: s,
             of: agentsNewsRepeats.of.get(s.id) ?? dataNewsRepeats.of.get(s.id),

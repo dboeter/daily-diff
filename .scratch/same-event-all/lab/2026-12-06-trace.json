@@ -1,0 +1,188 @@
+[
+ {
+  "id": "release:https://github.com/can1357/oh-my-pi/releases/tag/v19.4.5",
+  "kind": "release",
+  "page": "ai-agents",
+  "title": "Oh My Pi v19.4.5",
+  "earlier": [
+   "Oh My Pi v19.4.4 (release, 2026-12-05)",
+   "OpenCode v2.4.5 (release, 2026-12-05)",
+   "OpenAI's matrix multiplication paper solved a harder problem in computer science (spotted_story, 2026-12-05)",
+   "Dec 1, 2026: Violation actions for data quality checks (Preview) (vendor_note, 2026-12-04)",
+   "Qwen: Qwen4 35B A3B (openrouter_model, 2026-12-05)",
+   "Conductor Conductor 0.1.49 (release, 2026-12-05)",
+   "Conductor Conductor 0.1.50 (release, 2026-12-05)",
+   "MiniMax: MiniMax M4 (openrouter_model, 2026-12-04)",
+   "Oh My Pi v19.4.2 (release, 2026-12-04)",
+   "Databricks CLI v1.30.0 (release, 2026-12-04)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.98,
+   "probabilities": {
+    "new_event": 0.99,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.01
+   }
+  },
+  "decided": "2026-12-06",
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4",
+  "kind": "release",
+  "page": "ai-agents",
+  "title": "DeepSeek Harness v0.2.3-alpha.4",
+  "earlier": [
+   "We're Building Cometflow IDE — But We Want Developers to Help Shape It. (spotted_story, 2026-12-05)",
+   "dltHub AI Harness for Cortex Code: new sources ready for Cortex Analyst (project_news, 2026-12-04)",
+   "Agent harnesses need their eBPF (spotted_story, 2026-12-04)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "lab-post:https://www.anthropic.com/news/joint-statement-cryptography",
+  "kind": "lab_post",
+  "page": "ai-models",
+  "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+  "earlier": [
+   "Joint statement on transition to post-quantum cryptography (lab_post, 2026-12-04)",
+   "Containing AI agents with honeytokens (lab_post, 2026-12-04)",
+   "Beyond Nvidia, Democrats set their sights on preventing AI’s worst harms (policy_item, 2026-12-05)",
+   "Looking back on the 2026 midterms (lab_post, 2026-12-04)",
+   "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\" (spotted_story, 2026-12-05)",
+   "Anthropic and OpenAI should release their secret internal models (spotted_story, 2026-12-04)",
+   "OpenAI's matrix multiplication paper solved a harder problem in computer science (spotted_story, 2026-12-05)",
+   "Dec 3, 2026: Data Movement Policy Events scanner in the Trust Center (General availability) (vendor_note, 2026-12-05)",
+   "Measuring model capabilities for pacing the frontier (lab_post, 2026-12-05)",
+   "Measuring model capabilities for pacing the frontier (project_news, 2026-12-05)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.66,
+   "probabilities": {
+    "new_event": 0.77,
+    "same_event_no_development": 0.06,
+    "same_event_new_development": 0.17
+   }
+  },
+  "decided": "2026-12-06",
+  "repeat": false
+ },
+ {
+  "id": "model:https://openrouter.ai/stealth/tinsel-alpha",
+  "kind": "openrouter_model",
+  "page": "ai-models",
+  "title": "Tinsel Alpha",
+  "earlier": [],
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://docs.snowflake.com/en/release-notes/2026/other/2026-12-04-hybrid-tables-gcp-ga",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Dec 4, 2026: Hybrid table support for Google Cloud (General availability)",
+  "earlier": [
+   "Claude Code v2.1.336 (release, 2026-12-04)",
+   "Dec 3, 2026: Data Movement Policy Events scanner in the Trust Center (General availability) (vendor_note, 2026-12-05)",
+   "Dec 4, 2026: Optima Clustering automatic clustering key selection (General availability) (vendor_note, 2026-12-04)",
+   "Slack and Microsoft Teams Genie app notification destinations are generally available (vendor_note, 2026-12-05)",
+   "Dec 03, 2026: CREATE OR ALTER and DCM Projects DEFINE for AI functions (General availability) (vendor_note, 2026-12-04)",
+   "Dec 1, 2026: Migrate Tableau and Power BI dashboards from Horizon Catalog connectors on Azure (Preview) (vendor_note, 2026-12-04)",
+   "Dec 3, 2026: Snowflake Data Clean Rooms updates (vendor_note, 2026-12-04)",
+   "The BigQuery Migration Service interactive SQL translator provides query optimization suggestions in the Google Cloud console to help reduce slot consumption and bytes scanned (Preview) (vendor_note, 2026-12-04)",
+   "Genie Migrate can validate migrated data (Beta) (vendor_note, 2026-12-04)",
+   "Dec 4, 2026: Faster SCD Type 2 pipelines with Dynamic Tables (vendor_note, 2026-12-05)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.97,
+   "probabilities": {
+    "new_event": 0.98,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.02
+   }
+  },
+  "decided": "2026-12-06",
+  "repeat": false
+ },
+ {
+  "id": "hot-issue:https://github.com/anthropics/claude-code/issues/114233",
+  "kind": "hot_issue",
+  "page": "ai-agents",
+  "title": "[BUG] Claude in Chrome blocks all of amazon.com (Amazon Ads, KDP reports, product pages) with \"not allowed due to safety restrictions\" since 2026-12-05 — worked through 2026-12-04",
+  "earlier": [
+   "Claude Code v2.1.337 (release, 2026-12-05)",
+   "Claude Code v2.1.336 (release, 2026-12-04)",
+   "Measuring model capabilities for pacing the frontier (lab_post, 2026-12-05)",
+   "Joint statement from Anthropic and OpenAI on recent advances in cryptography (lab_post, 2026-12-06)",
+   "Dec 4, 2026: Hybrid table support for Google Cloud (General availability) (vendor_note, 2026-12-06)",
+   "Looking back on the 2026 midterms (lab_post, 2026-12-04)",
+   "I built a VS Code extension to replace paid AI coding agents by exploiting free chatbots 😈 (spotted_story, 2026-12-05)",
+   "Upgrade existing SQL analytics endpoints with the new metadata sync upgrade APIs (Preview) (vendor_note, 2026-12-04)",
+   "Beyond Nvidia, Democrats set their sights on preventing AI’s worst harms (policy_item, 2026-12-05)",
+   "Did AI rediscover a cryptographic attack NSA had known since 2015? (talked_about, 2026-12-05)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-06",
+  "repeat": false
+ },
+ {
+  "id": "hot-issue:https://github.com/anthropics/claude-code/issues/114273",
+  "kind": "hot_issue",
+  "page": "ai-agents",
+  "title": "[BUG] [Claude in Chrome] amazon.com blocked with \"not allowed due to safety restrictions\" since 2026-12-05 — worked 2026-12-04",
+  "earlier": [
+   "[BUG] Claude in Chrome blocks all of amazon.com (Amazon Ads, KDP reports, product pages) with \"not allowed due to safety restrictions\" since 2026-12-05 — worked through 2026-12-04 (hot_issue, 2026-12-06)",
+   "Joint statement from Anthropic and OpenAI on recent advances in cryptography (lab_post, 2026-12-06)",
+   "Looking back on the 2026 midterms (lab_post, 2026-12-04)",
+   "Did AI rediscover a cryptographic attack NSA had known since 2015? (talked_about, 2026-12-05)",
+   "Fears over OpenAI missing revenue targets prompt tech sell-off (spotted_story, 2026-12-05)",
+   "Claude Code v2.1.337 (release, 2026-12-05)",
+   "Make Claude Code Lean: Spend Less, Move Faster, Get More Done (project_news, 2026-12-05)",
+   "Claude still falls for old jailbreak exploits (spotted_story, 2026-12-05)",
+   "Claude Code v2.1.336 (release, 2026-12-04)",
+   "US public sector cyberdefenders can find vulnerabilities with Mythos in GovCloud (spotted_story, 2026-12-04)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "same_event_no_development",
+   "confidence": 0.53,
+   "probabilities": {
+    "new_event": 0,
+    "same_event_no_development": 0.69,
+    "same_event_new_development": 0.31
+   }
+  },
+  "decided": "2026-12-06",
+  "repeat": true,
+  "of": {
+   "id": "hot-issue:https://github.com/anthropics/claude-code/issues/114233",
+   "title": "[BUG] Claude in Chrome blocks all of amazon.com (Amazon Ads, KDP reports, product pages) with \"not allowed due to safety restrictions\" since 2026-12-05 — worked through 2026-12-04",
+   "day": "2026-12-06"
+  }
+ }
+]

@@ -1,0 +1,1567 @@
+[
+ {
+  "id": "release:https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+  "kind": "release",
+  "page": "ai-agents",
+  "title": "Claude Code v2.1.334",
+  "earlier": [
+   "OpenCode v2.4.3 (release, 2026-11-30)",
+   "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims (spotted_story, 2026-11-29)",
+   "Claude and I found a dwarf planet candidate (talked_about, 2026-11-30)",
+   "Evidence Claude silently degrades output, instructed to hide it from the user (spotted_story, 2026-11-30)",
+   "What If Every AI Model Was a Pokémon? I Built It. (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+  "kind": "release",
+  "page": "ai-agents",
+  "title": "OpenAI Codex 0.173.0",
+  "earlier": [
+   "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token (spotted_story, 2026-11-30)",
+   "OpenCode v2.4.3 (release, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0",
+  "kind": "release",
+  "page": "ai-agents",
+  "title": "Gemini CLI Release v0.72.0",
+  "earlier": [
+   "OpenCode v2.4.3 (release, 2026-11-30)",
+   "Google account banned due to Gemini usage? (talked_about, 2026-11-30)",
+   "Claude Code v2.1.334 (release, 2026-12-03)",
+   "Oh My Pi v19.3.0 (release, 2026-11-29)",
+   "What If Every AI Model Was a Pokémon? I Built It. (spotted_story, 2026-11-29)",
+   "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token (spotted_story, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/1jehuang/jcode/releases/tag/v1.4.0",
+  "kind": "release",
+  "page": "ai-agents",
+  "title": "jcode v1.4.0",
+  "earlier": [
+   "jcode jcode v1.1.7 · Linux + macOS (release, 2026-11-29)",
+   "OpenCode v2.4.3 (release, 2026-11-30)",
+   "jcode jcode v1.1.8 · Linux + macOS (release, 2026-11-30)",
+   "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token (spotted_story, 2026-11-30)",
+   "🔓 Character.ai Bankruptcy Auctions 21M Users' Private Conversations (talked_about, 2026-11-29)",
+   "Apache Polaris Release 1.9.1 (release, 2026-11-29)",
+   "What Changes When You Upgrade from PostgreSQL 18 to 19 (spotted_story, 2026-11-29)",
+   "Oh My Pi v19.3.0 (release, 2026-11-29)",
+   "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19 (spotted_story, 2026-11-29)",
+   "Show HN: Pippin – Message your agents from any device (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.94,
+   "probabilities": {
+    "new_event": 0.96,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.04
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/1jehuang/jcode/releases/tag/v1.2.5",
+  "kind": "release",
+  "page": "ai-agents",
+  "title": "jcode jcode v1.2.5 · Linux",
+  "earlier": [
+   "jcode jcode v1.1.8 · Linux + macOS (release, 2026-11-30)",
+   "jcode jcode v1.1.7 · Linux + macOS (release, 2026-11-29)",
+   "OpenCode v2.4.3 (release, 2026-11-30)",
+   "Google account banned due to Gemini usage? (talked_about, 2026-11-30)",
+   "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token (spotted_story, 2026-11-30)",
+   "jcode v1.4.0 (release, 2026-12-03)",
+   "Apache Polaris Release 1.9.1 (release, 2026-11-29)",
+   "Show HN: Pippin – Message your agents from any device (spotted_story, 2026-11-29)",
+   "Gemini CLI Release v0.72.0 (release, 2026-12-03)",
+   "What Changes When You Upgrade from PostgreSQL 18 to 19 (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.98,
+   "probabilities": {
+    "new_event": 0.99,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.01
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/nousresearch/hermes-agent/releases/tag/v0.23.6",
+  "kind": "release",
+  "page": "ai-agents",
+  "title": "Hermes Agent Hermes Agent v0.23.6",
+  "earlier": [
+   "Apache Polaris Release 1.9.1 (release, 2026-11-29)",
+   "jcode jcode v1.1.8 · Linux + macOS (release, 2026-11-30)",
+   "Have You Tried Using Your Agent? (spotted_story, 2026-11-30)",
+   "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token (spotted_story, 2026-11-30)",
+   "Oh My Pi v19.3.0 (release, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/databricks/cli/releases/tag/v1.29.0",
+  "kind": "release",
+  "page": "ai-data",
+  "title": "Databricks CLI v1.29.0",
+  "earlier": [
+   "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab (spotted_story, 2026-11-29)",
+   "jcode jcode v1.2.5 · Linux (release, 2026-12-03)",
+   "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token (spotted_story, 2026-11-30)",
+   "jcode v1.4.0 (release, 2026-12-03)",
+   "OpenCode v2.4.3 (release, 2026-11-30)",
+   "Show HN: Pippin – Message your agents from any device (spotted_story, 2026-11-29)",
+   "The Comprehensive Guide to Encrypted Inference with Tees (spotted_story, 2026-11-29)",
+   "What Changes When You Upgrade from PostgreSQL 18 to 19 (spotted_story, 2026-11-29)",
+   "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19 (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.146.0",
+  "kind": "release",
+  "page": "ai-data",
+  "title": "Terraform provider for Databricks v1.146.0",
+  "earlier": [
+   "OpenCode v2.4.3 (release, 2026-11-30)",
+   "Gemini CLI Release v0.72.0 (release, 2026-12-03)",
+   "jcode jcode v1.2.5 · Linux (release, 2026-12-03)",
+   "Databricks CLI v1.29.0 (release, 2026-12-03)",
+   "What Changes When You Upgrade from PostgreSQL 18 to 19 (spotted_story, 2026-11-29)",
+   "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19 (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/snowflakedb/snowpark-python/releases/tag/v1.59.0",
+  "kind": "release",
+  "page": "ai-data",
+  "title": "Snowpark Python Release",
+  "earlier": [
+   "OpenAI Codex 0.173.0 (release, 2026-12-03)",
+   "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab (spotted_story, 2026-11-29)",
+   "jcode jcode v1.2.5 · Linux (release, 2026-12-03)",
+   "Databricks CLI v1.29.0 (release, 2026-12-03)",
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "What Changes When You Upgrade from PostgreSQL 18 to 19 (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/dbt-labs/dbt/releases/tag/v1.12.8",
+  "kind": "release",
+  "page": "ai-data",
+  "title": "dbt Core dbt v1.12.8",
+  "earlier": [
+   "Gemini CLI Release v0.72.0 (release, 2026-12-03)",
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token (spotted_story, 2026-11-30)",
+   "AI labs sitting on 'bombshell' revelations, experts warn (spotted_story, 2026-11-29)",
+   "Oh My Pi v19.3.0 (release, 2026-11-29)",
+   "jcode jcode v1.2.5 · Linux (release, 2026-12-03)",
+   "OpenCode v2.4.3 (release, 2026-11-30)",
+   "Databricks CLI v1.29.0 (release, 2026-12-03)",
+   "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19 (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/PrefectHQ/prefect/releases/tag/3.9.6",
+  "kind": "release",
+  "page": "ai-data",
+  "title": "Prefect 3.9.6 - No, please, `Retry-After` you",
+  "earlier": [
+   "jcode v1.4.0 (release, 2026-12-03)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "Claude Code v2.1.334 (release, 2026-12-03)",
+   "Anthropic has made a major breakthrough in theoretical cryptanalysis (spotted_story, 2026-11-30)",
+   "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run (spotted_story, 2026-11-29)",
+   "jcode jcode v1.1.7 · Linux + macOS (release, 2026-11-29)",
+   "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19 (spotted_story, 2026-11-29)",
+   "Show HN: Pippin – Message your agents from any device (spotted_story, 2026-11-29)",
+   "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab (spotted_story, 2026-11-29)",
+   "Gemini CLI Release v0.72.0 (release, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/pola-rs/polars/releases/tag/polars-cli-0.10.0",
+  "kind": "release",
+  "page": "ai-data",
+  "title": "Polars polars-cli 0.10.0",
+  "earlier": [
+   "Show HN: Pippin – Message your agents from any device (spotted_story, 2026-11-29)",
+   "jcode v1.4.0 (release, 2026-12-03)",
+   "Oh My Pi v19.3.0 (release, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/sodadata/soda-core/releases/tag/v4.33.0",
+  "kind": "release",
+  "page": "ai-data",
+  "title": "Soda Core v4.33.0",
+  "earlier": [
+   "Gemini CLI Release v0.72.0 (release, 2026-12-03)",
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "OpenCode v2.4.3 (release, 2026-11-30)",
+   "Claude Code v2.1.334 (release, 2026-12-03)",
+   "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token (spotted_story, 2026-11-30)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "Oh My Pi v19.3.0 (release, 2026-11-29)",
+   "jcode jcode v1.2.5 · Linux (release, 2026-12-03)",
+   "Prefect 3.9.6 - No, please, `Retry-After` you (release, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "lab-post:https://www.anthropic.com/research/wellbeing-ai-use",
+  "kind": "lab_post",
+  "page": "ai-models",
+  "title": "Wellbeing and AI use: a study of 2,000 Claude users",
+  "earlier": [
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "Claude Code v2.1.334 (release, 2026-12-03)",
+   "Claude and I found a dwarf planet candidate (talked_about, 2026-11-30)",
+   "Evidence Claude silently degrades output, instructed to hide it from the user (spotted_story, 2026-11-30)",
+   "What If Every AI Model Was a Pokémon? I Built It. (spotted_story, 2026-11-29)",
+   "jcode jcode v1.2.5 · Linux (release, 2026-12-03)",
+   "Databricks CLI v1.29.0 (release, 2026-12-03)",
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "Snowpark Python Release (release, 2026-12-03)",
+   "What Changes When You Upgrade from PostgreSQL 18 to 19 (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "lab-post:https://www.anthropic.com/research/finding-logic-bugs",
+  "kind": "lab_post",
+  "page": "ai-models",
+  "title": "Finding logic bugs without general-purpose bug oracles",
+  "earlier": [
+   "Anthropic has made a major breakthrough in theoretical cryptanalysis (spotted_story, 2026-11-30)",
+   "Apache Polaris Release 1.9.1 (release, 2026-11-29)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "Prefect 3.9.6 - No, please, `Retry-After` you (release, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "lab-post:https://www.anthropic.com/research/server-firmware-vulnerability",
+  "kind": "lab_post",
+  "page": "ai-models",
+  "title": "Finding and fixing an 18-year-old vulnerability in server firmware",
+  "earlier": [
+   "Finding logic bugs without general-purpose bug oracles (lab_post, 2026-12-03)",
+   "Databricks CLI v1.29.0 (release, 2026-12-03)",
+   "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab (spotted_story, 2026-11-29)",
+   "Apache Polaris Release 1.9.1 (release, 2026-11-29)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "Prefect 3.9.6 - No, please, `Retry-After` you (release, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "lab-post:https://openai.com/index/openai-aws-reinvent-2026/",
+  "kind": "lab_post",
+  "page": "ai-models",
+  "title": "Openai Aws Reinvent 2026",
+  "earlier": [
+   "OpenAI Codex 0.173.0 (release, 2026-12-03)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "Prefect 3.9.6 - No, please, `Retry-After` you (release, 2026-12-03)",
+   "Finding logic bugs without general-purpose bug oracles (lab_post, 2026-12-03)",
+   "Finding and fixing an 18-year-old vulnerability in server firmware (lab_post, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "lab-post:https://openai.com/index/expanding-our-salesforce-partnership/",
+  "kind": "lab_post",
+  "page": "ai-models",
+  "title": "Expanding Our Salesforce Partnership",
+  "earlier": [],
+  "repeat": false
+ },
+ {
+  "id": "lab-post:https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+  "kind": "lab_post",
+  "page": "ai-models",
+  "title": "Bringing Dots To More People In Chatgpt",
+  "earlier": [
+   "Have You Tried Using Your Agent? (spotted_story, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.77,
+   "probabilities": {
+    "new_event": 0.85,
+    "same_event_no_development": 0.1,
+    "same_event_new_development": 0.05
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "lab-post:https://openai.com/index/people-must-remain-in-control-of-the-future/",
+  "kind": "lab_post",
+  "page": "ai-models",
+  "title": "People Must Remain In Control Of The Future",
+  "earlier": [
+   "Oh My Pi v19.3.0 (release, 2026-11-29)",
+   "Bringing Dots To More People In Chatgpt (lab_post, 2026-12-03)",
+   "Have You Tried Using Your Agent? (spotted_story, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "lab-post:https://openai.com/index/guide-parentalite-ia-chatgpt-internet-sans-crainte/",
+  "kind": "lab_post",
+  "page": "ai-models",
+  "title": "Guide Parentalite Ia Chatgpt Internet Sans Crainte",
+  "earlier": [
+   "Bringing Dots To More People In Chatgpt (lab_post, 2026-12-03)",
+   "The Comprehensive Guide to Encrypted Inference with Tees (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.97,
+   "probabilities": {
+    "new_event": 0.98,
+    "same_event_no_development": 0.01,
+    "same_event_new_development": 0.01
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "model:https://openrouter.ai/z-ai/glm-5.4",
+  "kind": "openrouter_model",
+  "page": "ai-models",
+  "title": "Z.ai: GLM 5.4",
+  "earlier": [
+   "Finding logic bugs without general-purpose bug oracles (lab_post, 2026-12-03)",
+   "jcode jcode v1.1.8 · Linux + macOS (release, 2026-11-30)",
+   "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run (spotted_story, 2026-11-29)",
+   "What Changes When You Upgrade from PostgreSQL 18 to 19 (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "model:https://openrouter.ai/amazon/ergo-1.0",
+  "kind": "openrouter_model",
+  "page": "ai-models",
+  "title": "Amazon Ergo",
+  "earlier": [
+   "Z.ai: GLM 5.4 (openrouter_model, 2026-12-03)",
+   "Have You Tried Using Your Agent? (spotted_story, 2026-11-30)",
+   "Prefect 3.9.6 - No, please, `Retry-After` you (release, 2026-12-03)",
+   "AI labs sitting on 'bombshell' revelations, experts warn (spotted_story, 2026-11-29)",
+   "How I built my own OS (talked_about, 2026-11-29)",
+   "What If Every AI Model Was a Pokémon? I Built It. (spotted_story, 2026-11-29)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "jcode jcode v1.1.8 · Linux + macOS (release, 2026-11-30)",
+   "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token (spotted_story, 2026-11-30)",
+   "Oh My Pi v19.3.0 (release, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "model:https://openrouter.ai/scaledown/toolcall:free",
+  "kind": "openrouter_model",
+  "page": "ai-models",
+  "title": "ScaleDown: Toolcall (free)",
+  "earlier": [
+   "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab (spotted_story, 2026-11-29)",
+   "jcode v1.4.0 (release, 2026-12-03)",
+   "Polars polars-cli 0.10.0 (release, 2026-12-03)",
+   "Oh My Pi v19.3.0 (release, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "model:https://openrouter.ai/~google/gemini-hydrogen-latest",
+  "kind": "openrouter_model",
+  "page": "ai-models",
+  "title": "Google: Gemini Hydrogen Latest",
+  "earlier": [
+   "Gemini CLI Release v0.72.0 (release, 2026-12-03)",
+   "Google account banned due to Gemini usage? (talked_about, 2026-11-30)",
+   "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19 (spotted_story, 2026-11-29)",
+   "What If Every AI Model Was a Pokémon? I Built It. (spotted_story, 2026-11-29)",
+   "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token (spotted_story, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.97,
+   "probabilities": {
+    "new_event": 0.98,
+    "same_event_no_development": 0.01,
+    "same_event_new_development": 0.01
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "model:https://openrouter.ai/~google/gemini-carbon-latest",
+  "kind": "openrouter_model",
+  "page": "ai-models",
+  "title": "Google: Gemini Carbon Latest",
+  "earlier": [
+   "Google: Gemini Hydrogen Latest (openrouter_model, 2026-12-03)",
+   "Gemini CLI Release v0.72.0 (release, 2026-12-03)",
+   "Google account banned due to Gemini usage? (talked_about, 2026-11-30)",
+   "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19 (spotted_story, 2026-11-29)",
+   "What If Every AI Model Was a Pokémon? I Built It. (spotted_story, 2026-11-29)",
+   "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token (spotted_story, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.92,
+   "probabilities": {
+    "new_event": 0.95,
+    "same_event_no_development": 0.02,
+    "same_event_new_development": 0.03
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "model:https://openrouter.ai/~google/gemini-neon-latest",
+  "kind": "openrouter_model",
+  "page": "ai-models",
+  "title": "Google: Gemini Neon Latest",
+  "earlier": [
+   "Google: Gemini Hydrogen Latest (openrouter_model, 2026-12-03)",
+   "Google: Gemini Carbon Latest (openrouter_model, 2026-12-03)",
+   "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19 (spotted_story, 2026-11-29)",
+   "Gemini CLI Release v0.72.0 (release, 2026-12-03)",
+   "Google account banned due to Gemini usage? (talked_about, 2026-11-30)",
+   "What If Every AI Model Was a Pokémon? I Built It. (spotted_story, 2026-11-29)",
+   "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token (spotted_story, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.94,
+   "probabilities": {
+    "new_event": 0.96,
+    "same_event_no_development": 0.02,
+    "same_event_new_development": 0.02
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "policy-item:https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+  "kind": "policy_item",
+  "page": "ai-policy",
+  "title": "EU ban on AI ‘nudification' apps starts to apply",
+  "earlier": [
+   "Databricks CLI v1.29.0 (release, 2026-12-03)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "ScaleDown: Toolcall (free) (openrouter_model, 2026-12-03)",
+   "Prefect 3.9.6 - No, please, `Retry-After` you (release, 2026-12-03)",
+   "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "policy-item:https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate",
+  "kind": "policy_item",
+  "page": "ai-policy",
+  "title": "Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material",
+  "earlier": [
+   "EU ban on AI ‘nudification' apps starts to apply (policy_item, 2026-12-03)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "Prefect 3.9.6 - No, please, `Retry-After` you (release, 2026-12-03)",
+   "Finding logic bugs without general-purpose bug oracles (lab_post, 2026-12-03)",
+   "Finding and fixing an 18-year-old vulnerability in server firmware (lab_post, 2026-12-03)",
+   "Openai Aws Reinvent 2026 (lab_post, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.6,
+   "probabilities": {
+    "new_event": 0.73,
+    "same_event_no_development": 0.01,
+    "same_event_new_development": 0.26
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "policy-item:https://autoriteitpersoonsgegevens.nl/actueel/chatbot-moet-klanten-en-burgers-helpen-niet-van-het-kastje-naar-de-muur-sturen",
+  "kind": "policy_item",
+  "page": "ai-policy",
+  "title": "Chatbot moet klanten en burgers helpen, niet van het kastje naar de muur sturen",
+  "earlier": [
+   "New York Ban AI Chatbot Toys for 5 Years (talked_about, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "policy-item:https://www.politico.eu/article/europes-ban-on-nudifier-apps-tests-limits-of-policing-ai-powered-internet/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+  "kind": "policy_item",
+  "page": "ai-policy",
+  "title": "Europe’s ‘nudifier’ ban tests limits of policing AI-powered internet",
+  "earlier": [
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "Guide Parentalite Ia Chatgpt Internet Sans Crainte (lab_post, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "policy-item:https://www.politico.com/news/2026/12/01/wiener-warns-against-sleepwalking-into-a-catastrophe-on-ai-01188112",
+  "kind": "policy_item",
+  "page": "ai-policy",
+  "title": "Wiener warns against ‘sleepwalking into a catastrophe’ on AI",
+  "earlier": [
+   "Have You Tried Using Your Agent? (spotted_story, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "policy-item:https://www.politico.com/news/2026/12/01/california-bonta-new-ai-laws-01187666",
+  "kind": "policy_item",
+  "page": "ai-policy",
+  "title": "California AG Bonta calls for tough new AI laws",
+  "earlier": [
+   "jcode v1.4.0 (release, 2026-12-03)",
+   "OpenCode v2.4.3 (release, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "policy-item:https://www.politico.com/news/2026/12/01/white-house-seeks-to-codify-ai-accords-task-force-vice-chair-says-01186668",
+  "kind": "policy_item",
+  "page": "ai-policy",
+  "title": "White House seeking to codify AI accords, task force vice chair says",
+  "earlier": [
+   "EU ban on AI ‘nudification' apps starts to apply (policy_item, 2026-12-03)",
+   "Wiener warns against ‘sleepwalking into a catastrophe’ on AI (policy_item, 2026-12-03)",
+   "California AG Bonta calls for tough new AI laws (policy_item, 2026-12-03)",
+   "Apache Polaris Release 1.9.1 (release, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.91,
+   "probabilities": {
+    "new_event": 0.94,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.06
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "policy-item:https://www.binnenlandsbestuur.nl/digitaal/acm-en-ap-chatbot-is-geen-vervanging-voor-een-medewerker",
+  "kind": "policy_item",
+  "page": "ai-policy",
+  "title": "Leidraad ACM en AP: Chatbot is geen vervanging voor een medewerker",
+  "earlier": [
+   "Chatbot moet klanten en burgers helpen, niet van het kastje naar de muur sturen (policy_item, 2026-12-03)",
+   "New York Ban AI Chatbot Toys for 5 Years (talked_about, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "same_event_no_development",
+   "confidence": 0.19,
+   "probabilities": {
+    "new_event": 0.39,
+    "same_event_no_development": 0.46,
+    "same_event_new_development": 0.15
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": true,
+  "of": {
+   "id": "policy-item:https://autoriteitpersoonsgegevens.nl/actueel/chatbot-moet-klanten-en-burgers-helpen-niet-van-het-kastje-naar-de-muur-sturen",
+   "title": "Chatbot moet klanten en burgers helpen, niet van het kastje naar de muur sturen",
+   "day": "2026-12-03"
+  }
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#rtx-pro-6000-gpus-are-generally-available-on-ai-runtime",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "RTX PRO 6000 GPUs are generally available on AI Runtime",
+  "earlier": [
+   "What Changes When You Upgrade from PostgreSQL 18 to 19 (spotted_story, 2026-11-29)",
+   "jcode jcode v1.1.8 · Linux + macOS (release, 2026-11-30)",
+   "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19 (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#lakewatch-investigations-experimental",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Lakewatch investigations (Experimental)",
+  "earlier": [
+   "Snowpark Python Release (release, 2026-12-03)",
+   "Amazon Ergo (openrouter_model, 2026-12-03)",
+   "Evidence Claude silently degrades output, instructed to hide it from the user (spotted_story, 2026-11-30)",
+   "Finding and fixing an 18-year-old vulnerability in server firmware (lab_post, 2026-12-03)",
+   "What If Every AI Model Was a Pokémon? I Built It. (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#query-templates-in-the-azure-databricks-excel-add-in",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Query templates in the Azure Databricks Excel Add-in",
+  "earlier": [
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "OpenCode v2.4.3 (release, 2026-11-30)",
+   "Databricks CLI v1.29.0 (release, 2026-12-03)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19 (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#replace-using-flows-are-now-generally-available",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "REPLACE USING flows are now generally available",
+  "earlier": [
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "Databricks CLI v1.29.0 (release, 2026-12-03)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19 (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#large-task-values-will-soon-be-available-by-default-for-workspaces-with-the-compliance-security-profile-enabled",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Large task values will soon be available by default for workspaces with the compliance security profile enabled",
+  "earlier": [
+   "Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material (policy_item, 2026-12-03)",
+   "Lakewatch investigations (Experimental) (vendor_note, 2026-12-03)",
+   "REPLACE USING flows are now generally available (vendor_note, 2026-12-03)",
+   "Snowpark Python Release (release, 2026-12-03)",
+   "White House seeking to codify AI accords, task force vice chair says (policy_item, 2026-12-03)",
+   "Evidence Claude silently degrades output, instructed to hide it from the user (spotted_story, 2026-11-30)",
+   "Finding and fixing an 18-year-old vulnerability in server firmware (lab_post, 2026-12-03)",
+   "EU ban on AI ‘nudification' apps starts to apply (policy_item, 2026-12-03)",
+   "RTX PRO 6000 GPUs are generally available on AI Runtime (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.98,
+   "probabilities": {
+    "new_event": 0.99,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.01
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#publish-metric-views-to-power-bi-beta",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Publish metric views to Power BI (Beta)",
+  "earlier": [
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "Query templates in the Azure Databricks Excel Add-in (vendor_note, 2026-12-03)",
+   "Lakewatch investigations (Experimental) (vendor_note, 2026-12-03)",
+   "jcode jcode v1.2.5 · Linux (release, 2026-12-03)",
+   "OpenCode v2.4.3 (release, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#new-azure-databricks-provided-mcp-connectors-will-use-systemconnectors",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "New Azure Databricks-provided MCP connectors will use system.connectors",
+  "earlier": [
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "Query templates in the Azure Databricks Excel Add-in (vendor_note, 2026-12-03)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material (policy_item, 2026-12-03)",
+   "Snowpark Python Release (release, 2026-12-03)",
+   "What If Every AI Model Was a Pokémon? I Built It. (spotted_story, 2026-11-29)",
+   "People Must Remain In Control Of The Future (lab_post, 2026-12-03)",
+   "EU ban on AI ‘nudification' apps starts to apply (policy_item, 2026-12-03)",
+   "Databricks CLI v1.29.0 (release, 2026-12-03)",
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-behavior-changes-for-delta-table-writes",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Upcoming behavior changes for Delta table writes",
+  "earlier": [
+   "REPLACE USING flows are now generally available (vendor_note, 2026-12-03)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "EU ban on AI ‘nudification' apps starts to apply (policy_item, 2026-12-03)",
+   "RTX PRO 6000 GPUs are generally available on AI Runtime (vendor_note, 2026-12-03)",
+   "Snowpark Python Release (release, 2026-12-03)",
+   "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19 (spotted_story, 2026-11-29)",
+   "Databricks CLI v1.29.0 (release, 2026-12-03)",
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material (policy_item, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#dashboard-enhancements",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Dashboard enhancements",
+  "earlier": [
+   "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims (spotted_story, 2026-11-29)",
+   "jcode v1.4.0 (release, 2026-12-03)",
+   "jcode jcode v1.2.5 · Linux (release, 2026-12-03)",
+   "Prefect 3.9.6 - No, please, `Retry-After` you (release, 2026-12-03)",
+   "Europe’s ‘nudifier’ ban tests limits of policing AI-powered internet (policy_item, 2026-12-03)",
+   "Query templates in the Azure Databricks Excel Add-in (vendor_note, 2026-12-03)",
+   "The Comprehensive Guide to Encrypted Inference with Tees (spotted_story, 2026-11-29)",
+   "Snowpark Python Release (release, 2026-12-03)",
+   "Upcoming behavior changes for Delta table writes (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#power-bi-and-tableau-cloud-connectors-for-bi-imports-public-preview",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Power BI and Tableau Cloud connectors for BI imports (Public Preview)",
+  "earlier": [
+   "New Azure Databricks-provided MCP connectors will use system.connectors (vendor_note, 2026-12-03)",
+   "Query templates in the Azure Databricks Excel Add-in (vendor_note, 2026-12-03)",
+   "Lakewatch investigations (Experimental) (vendor_note, 2026-12-03)",
+   "Publish metric views to Power BI (Beta) (vendor_note, 2026-12-03)",
+   "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run (spotted_story, 2026-11-29)",
+   "Wiener warns against ‘sleepwalking into a catastrophe’ on AI (policy_item, 2026-12-03)",
+   "Have You Tried Using Your Agent? (spotted_story, 2026-11-30)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "Soda Core v4.33.0 (release, 2026-12-03)",
+   "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.72,
+   "probabilities": {
+    "new_event": 0.81,
+    "same_event_no_development": 0.01,
+    "same_event_new_development": 0.18
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/On-Demand-Billing-for-OneLake-Pay-Only-for-What-You-Use/ba-p/5428932",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "On-Demand Billing for OneLake: Pay Only for What You Use",
+  "earlier": [
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "EU ban on AI ‘nudification' apps starts to apply (policy_item, 2026-12-03)",
+   "Have You Tried Using Your Agent? (spotted_story, 2026-11-30)",
+   "OpenAI Codex 0.173.0 (release, 2026-12-03)",
+   "OpenCode v2.4.3 (release, 2026-11-30)",
+   "Evidence Claude silently degrades output, instructed to hide it from the user (spotted_story, 2026-11-30)",
+   "Power BI and Tableau Cloud connectors for BI imports (Public Preview) (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Publish-and-consume-Business-Events-with-Eventstream-Generally/ba-p/5410767",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Publish and consume Business Events with Eventstream (Generally Available)",
+  "earlier": [
+   "REPLACE USING flows are now generally available (vendor_note, 2026-12-03)",
+   "On-Demand Billing for OneLake: Pay Only for What You Use (vendor_note, 2026-12-03)",
+   "What If Every AI Model Was a Pokémon? I Built It. (spotted_story, 2026-11-29)",
+   "RTX PRO 6000 GPUs are generally available on AI Runtime (vendor_note, 2026-12-03)",
+   "jcode jcode v1.2.5 · Linux (release, 2026-12-03)",
+   "Finding logic bugs without general-purpose bug oracles (lab_post, 2026-12-03)",
+   "Lakewatch investigations (Experimental) (vendor_note, 2026-12-03)",
+   "Publish metric views to Power BI (Beta) (vendor_note, 2026-12-03)",
+   "Power BI and Tableau Cloud connectors for BI imports (Public Preview) (vendor_note, 2026-12-03)",
+   "Evidence Claude silently degrades output, instructed to hide it from the user (spotted_story, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.97,
+   "probabilities": {
+    "new_event": 0.98,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.02
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://azure.microsoft.com/updates?id=582185",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "[In preview] Public Preview: PITR Immutability",
+  "earlier": [
+   "New Azure Databricks-provided MCP connectors will use system.connectors (vendor_note, 2026-12-03)",
+   "Power BI and Tableau Cloud connectors for BI imports (Public Preview) (vendor_note, 2026-12-03)",
+   "Snowpark Python Release (release, 2026-12-03)",
+   "jcode v1.4.0 (release, 2026-12-03)",
+   "People Must Remain In Control Of The Future (lab_post, 2026-12-03)",
+   "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19 (spotted_story, 2026-11-29)",
+   "What Changes When You Upgrade from PostgreSQL 18 to 19 (spotted_story, 2026-11-29)",
+   "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims (spotted_story, 2026-11-29)",
+   "Query templates in the Azure Databricks Excel Add-in (vendor_note, 2026-12-03)",
+   "On-Demand Billing for OneLake: Pay Only for What You Use (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://azure.microsoft.com/updates?id=582195",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "[Launched] Generally Available: Support for Up to Four Geo-Replicas with Hyperscale",
+  "earlier": [
+   "[In preview] Public Preview: PITR Immutability (vendor_note, 2026-12-03)",
+   "RTX PRO 6000 GPUs are generally available on AI Runtime (vendor_note, 2026-12-03)",
+   "REPLACE USING flows are now generally available (vendor_note, 2026-12-03)",
+   "Publish and consume Business Events with Eventstream (Generally Available) (vendor_note, 2026-12-03)",
+   "Power BI and Tableau Cloud connectors for BI imports (Public Preview) (vendor_note, 2026-12-03)",
+   "jcode v1.4.0 (release, 2026-12-03)",
+   "Query templates in the Azure Databricks Excel Add-in (vendor_note, 2026-12-03)",
+   "New Azure Databricks-provided MCP connectors will use system.connectors (vendor_note, 2026-12-03)",
+   "Large task values will soon be available by default for workspaces with the compliance security profile enabled (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://azure.microsoft.com/updates?id=582067",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "[Launched] Generally Available: Major Version Upgrade Validation for 8.0 to 8.4 – Azure Database for MySQL",
+  "earlier": [
+   "[Launched] Generally Available: Support for Up to Four Geo-Replicas with Hyperscale (vendor_note, 2026-12-03)",
+   "[In preview] Public Preview: PITR Immutability (vendor_note, 2026-12-03)",
+   "What Changes When You Upgrade from PostgreSQL 18 to 19 (spotted_story, 2026-11-29)",
+   "RTX PRO 6000 GPUs are generally available on AI Runtime (vendor_note, 2026-12-03)",
+   "REPLACE USING flows are now generally available (vendor_note, 2026-12-03)",
+   "Publish and consume Business Events with Eventstream (Generally Available) (vendor_note, 2026-12-03)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "EU ban on AI ‘nudification' apps starts to apply (policy_item, 2026-12-03)",
+   "Power BI and Tableau Cloud connectors for BI imports (Public Preview) (vendor_note, 2026-12-03)",
+   "Anthropic has made a major breakthrough in theoretical cryptanalysis (spotted_story, 2026-11-30)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://azure.microsoft.com/updates?id=582247",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "[In preview] Public Preview: IPv6 support for Azure Storage",
+  "earlier": [
+   "Power BI and Tableau Cloud connectors for BI imports (Public Preview) (vendor_note, 2026-12-03)",
+   "[In preview] Public Preview: PITR Immutability (vendor_note, 2026-12-03)",
+   "Publish and consume Business Events with Eventstream (Generally Available) (vendor_note, 2026-12-03)",
+   "New Azure Databricks-provided MCP connectors will use system.connectors (vendor_note, 2026-12-03)",
+   "Finding logic bugs without general-purpose bug oracles (lab_post, 2026-12-03)",
+   "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run (spotted_story, 2026-11-29)",
+   "Publish metric views to Power BI (Beta) (vendor_note, 2026-12-03)",
+   "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims (spotted_story, 2026-11-29)",
+   "Query templates in the Azure Databricks Excel Add-in (vendor_note, 2026-12-03)",
+   "[Launched] Generally Available: Support for Up to Four Geo-Replicas with Hyperscale (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-dcm-define-integrations-preview",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Dec 01, 2026: CREATE OR ALTER and DCM Projects DEFINE for API, external access, and storage integrations (Preview)",
+  "earlier": [
+   "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims (spotted_story, 2026-11-29)",
+   "[In preview] Public Preview: IPv6 support for Azure Storage (vendor_note, 2026-12-03)",
+   "Prefect 3.9.6 - No, please, `Retry-After` you (release, 2026-12-03)",
+   "New Azure Databricks-provided MCP connectors will use system.connectors (vendor_note, 2026-12-03)",
+   "Power BI and Tableau Cloud connectors for BI imports (Public Preview) (vendor_note, 2026-12-03)",
+   "[In preview] Public Preview: PITR Immutability (vendor_note, 2026-12-03)",
+   "jcode v1.4.0 (release, 2026-12-03)",
+   "Dashboard enhancements (vendor_note, 2026-12-03)",
+   "On-Demand Billing for OneLake: Pay Only for What You Use (vendor_note, 2026-12-03)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-glm-5-4-preview",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Dec 1, 2026: Z.ai GLM 5.4 model (Preview)",
+  "earlier": [
+   "Z.ai: GLM 5.4 (openrouter_model, 2026-12-03)",
+   "[In preview] Public Preview: PITR Immutability (vendor_note, 2026-12-03)",
+   "Dec 01, 2026: CREATE OR ALTER and DCM Projects DEFINE for API, external access, and storage integrations (Preview) (vendor_note, 2026-12-03)",
+   "Power BI and Tableau Cloud connectors for BI imports (Public Preview) (vendor_note, 2026-12-03)",
+   "[In preview] Public Preview: IPv6 support for Azure Storage (vendor_note, 2026-12-03)",
+   "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab (spotted_story, 2026-11-29)",
+   "The Comprehensive Guide to Encrypted Inference with Tees (spotted_story, 2026-11-29)",
+   "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims (spotted_story, 2026-11-29)",
+   "On-Demand Billing for OneLake: Pay Only for What You Use (vendor_note, 2026-12-03)",
+   "RTX PRO 6000 GPUs are generally available on AI Runtime (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "same_event_new_development",
+   "confidence": 0.38,
+   "probabilities": {
+    "new_event": 0.18,
+    "same_event_no_development": 0.23,
+    "same_event_new_development": 0.59
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-semantic-view-autopilot-connected-bi-import-azure-preview",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Dec 1, 2026: Semantic View Autopilot import from Horizon Catalog connectors on Azure (Preview)",
+  "earlier": [
+   "Publish metric views to Power BI (Beta) (vendor_note, 2026-12-03)",
+   "Power BI and Tableau Cloud connectors for BI imports (Public Preview) (vendor_note, 2026-12-03)",
+   "Query templates in the Azure Databricks Excel Add-in (vendor_note, 2026-12-03)",
+   "New Azure Databricks-provided MCP connectors will use system.connectors (vendor_note, 2026-12-03)",
+   "[In preview] Public Preview: PITR Immutability (vendor_note, 2026-12-03)",
+   "Dec 1, 2026: Z.ai GLM 5.4 model (Preview) (vendor_note, 2026-12-03)",
+   "[In preview] Public Preview: IPv6 support for Azure Storage (vendor_note, 2026-12-03)",
+   "[Launched] Generally Available: Support for Up to Four Geo-Replicas with Hyperscale (vendor_note, 2026-12-03)",
+   "[Launched] Generally Available: Major Version Upgrade Validation for 8.0 to 8.4 – Azure Database for MySQL (vendor_note, 2026-12-03)",
+   "Dec 01, 2026: CREATE OR ALTER and DCM Projects DEFINE for API, external access, and storage integrations (Preview) (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.97,
+   "probabilities": {
+    "new_event": 0.98,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.02
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-temporary-role-grants-ga",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Dec 1, 2026: Temporary role grants to users (General availability)",
+  "earlier": [
+   "Finding logic bugs without general-purpose bug oracles (lab_post, 2026-12-03)",
+   "Dec 01, 2026: CREATE OR ALTER and DCM Projects DEFINE for API, external access, and storage integrations (Preview) (vendor_note, 2026-12-03)",
+   "RTX PRO 6000 GPUs are generally available on AI Runtime (vendor_note, 2026-12-03)",
+   "REPLACE USING flows are now generally available (vendor_note, 2026-12-03)",
+   "Publish and consume Business Events with Eventstream (Generally Available) (vendor_note, 2026-12-03)",
+   "[Launched] Generally Available: Support for Up to Four Geo-Replicas with Hyperscale (vendor_note, 2026-12-03)",
+   "[Launched] Generally Available: Major Version Upgrade Validation for 8.0 to 8.4 – Azure Database for MySQL (vendor_note, 2026-12-03)",
+   "Dec 1, 2026: Z.ai GLM 5.4 model (Preview) (vendor_note, 2026-12-03)",
+   "Dec 1, 2026: Semantic View Autopilot import from Horizon Catalog connectors on Azure (Preview) (vendor_note, 2026-12-03)",
+   "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims (spotted_story, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.97,
+   "probabilities": {
+    "new_event": 0.98,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.02
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://docs.snowflake.com/en/release-notes/2026/other/2026-11-30-iceberg-orphan-file-deletion-preview",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Nov 30, 2026: Orphan file deletion for Snowflake-managed Apache Iceberg™ tables (Preview)",
+  "earlier": [
+   "Dec 01, 2026: CREATE OR ALTER and DCM Projects DEFINE for API, external access, and storage integrations (Preview) (vendor_note, 2026-12-03)",
+   "Dashboard enhancements (vendor_note, 2026-12-03)",
+   "New Azure Databricks-provided MCP connectors will use system.connectors (vendor_note, 2026-12-03)",
+   "Upcoming behavior changes for Delta table writes (vendor_note, 2026-12-03)",
+   "Dec 1, 2026: Z.ai GLM 5.4 model (Preview) (vendor_note, 2026-12-03)",
+   "Dec 1, 2026: Semantic View Autopilot import from Horizon Catalog connectors on Azure (Preview) (vendor_note, 2026-12-03)",
+   "Amazon Ergo (openrouter_model, 2026-12-03)",
+   "RTX PRO 6000 GPUs are generally available on AI Runtime (vendor_note, 2026-12-03)",
+   "REPLACE USING flows are now generally available (vendor_note, 2026-12-03)",
+   "Apache Polaris Release 1.9.1 (release, 2026-11-29)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://docs.snowflake.com/en/release-notes/2026/other/2026-11-26-workspaces-map-charts-preview",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "November 26, 2026: Map charts in Workspaces (Preview)",
+  "earlier": [
+   "Upcoming behavior changes for Delta table writes (vendor_note, 2026-12-03)",
+   "Anthropic has made a major breakthrough in theoretical cryptanalysis (spotted_story, 2026-11-30)",
+   "Nov 30, 2026: Orphan file deletion for Snowflake-managed Apache Iceberg™ tables (Preview) (vendor_note, 2026-12-03)",
+   "Dec 1, 2026: Z.ai GLM 5.4 model (Preview) (vendor_note, 2026-12-03)",
+   "Dec 1, 2026: Semantic View Autopilot import from Horizon Catalog connectors on Azure (Preview) (vendor_note, 2026-12-03)",
+   "[In preview] Public Preview: IPv6 support for Azure Storage (vendor_note, 2026-12-03)",
+   "Large task values will soon be available by default for workspaces with the compliance security profile enabled (vendor_note, 2026-12-03)",
+   "RTX PRO 6000 GPUs are generally available on AI Runtime (vendor_note, 2026-12-03)",
+   "REPLACE USING flows are now generally available (vendor_note, 2026-12-03)",
+   "Prefect 3.9.6 - No, please, `Retry-After` you (release, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://docs.cloud.google.com/bigquery/docs/release-notes#December_02_2026",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "You can view the data products that a Delta Sharing connection catalog has published to SAP Business Data Cloud (BDC), and unpublish them, in the Google Cloud console or with the gcloud biglake data-product-sharing unpublish command (GA)",
+  "earlier": [
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "Publish metric views to Power BI (Beta) (vendor_note, 2026-12-03)",
+   "Dec 1, 2026: Semantic View Autopilot import from Horizon Catalog connectors on Azure (Preview) (vendor_note, 2026-12-03)",
+   "Upcoming behavior changes for Delta table writes (vendor_note, 2026-12-03)",
+   "Publish and consume Business Events with Eventstream (Generally Available) (vendor_note, 2026-12-03)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "Soda Core v4.33.0 (release, 2026-12-03)",
+   "Finding logic bugs without general-purpose bug oracles (lab_post, 2026-12-03)",
+   "Finding and fixing an 18-year-old vulnerability in server firmware (lab_post, 2026-12-03)",
+   "Power BI and Tableau Cloud connectors for BI imports (Public Preview) (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "You can now use Google Drive objects with ObjectRef values and the OBJ.LIST, OBJ.MAKE_REF, and OBJ.FETCH_METADATA functions to discover and analyze unstructured data that's stored in Google Drive (Preview)",
+  "earlier": [
+   "Large task values will soon be available by default for workspaces with the compliance security profile enabled (vendor_note, 2026-12-03)",
+   "Gemini CLI Release v0.72.0 (release, 2026-12-03)",
+   "Google: Gemini Hydrogen Latest (openrouter_model, 2026-12-03)",
+   "Google: Gemini Carbon Latest (openrouter_model, 2026-12-03)",
+   "Google: Gemini Neon Latest (openrouter_model, 2026-12-03)",
+   "Google account banned due to Gemini usage? (talked_about, 2026-11-30)",
+   "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token (spotted_story, 2026-11-30)",
+   "Power BI and Tableau Cloud connectors for BI imports (Public Preview) (vendor_note, 2026-12-03)",
+   "On-Demand Billing for OneLake: Pay Only for What You Use (vendor_note, 2026-12-03)",
+   "[In preview] Public Preview: PITR Immutability (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": "2026-12-03",
+  "repeat": false
+ }
+]

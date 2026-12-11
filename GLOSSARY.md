@@ -96,6 +96,14 @@ _Avoid_: Mention
 The link between a News Item and the Tracked Project it names.
 _Avoid_: Match (bare)
 
+**Repeat**:
+A line that reports an event another line shows, today or on the last two published days, with no new development: the Same-event Check drops it. A follow-up with new facts (a fix, a reversal, a feature's general availability after its announcement) is no Repeat.
+_Avoid_: Duplicate (for two lines on one event; a duplicate is one item listed twice)
+
+**Same-event Check**:
+The check that keeps one line per event across every page and kind of content: in code for the same item (a release shown before, a mailed copy of an AI Policy item, a reworded vendor note), by Jev for the same event. A primary source stays over a Hot Issue, and a Hot Issue over a community story; the line that stays links each Repeat it replaced ("also on Hacker News").
+_Avoid_: Dedup
+
 **Vendor Feed**:
 A data platform's release notes (Databricks, Snowflake, Azure / Fabric, BigQuery) read by the data report, one item per note; a Snowflake behavior-change bundle is one item that returns when its status moves.
 _Avoid_: Blog, vendor news
