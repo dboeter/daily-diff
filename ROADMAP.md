@@ -5,6 +5,117 @@
 
 ## Milestones
 
+### M-27 Data & AI 6: migrate the page ids (active, 0 of 3 tickets done)
+
+Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Migrate the ai-* page ids, last, low priority. The id names its half; the shared pages drop the prefix. Milestone 6 of 6, see the spec.
+
+Requirements:
+
+- [ ] R1 Four page ids change: ai-data to data-platforms, ai-policy to policy, ai-trends to trends, ai-weekly to weekly; ai-agents, ai-models and data-stack stay. From the switch day, new days write the new file names (open)
+- [ ] R2 Old links keep working: web UI routes (#<date>/ai-data), latest/<old id>.md, feeds/<old id>.xml and the MCP server's report type argument accept the old ids, by alias or redirect (open)
+- [ ] R3 The archive's days before the switch keep their files as they are and stay readable in the web UI and through the MCP server (open)
+- [ ] R4 State, issue retention, highlights.json, coming-up.json, Telegram and the Teams post carry over the switch day: no item is lost or shown twice because of the rename, checked by a replay of a recorded day under the new ids (open)
+- [ ] R5 A grep for the four old ids finds them only in the alias and archive code, their tests, docs/reports.md's archive section (which names the switch date) and dated history; pnpm test, lint and typecheck pass (open)
+
+- [ ] T-225 Rename the four page ids (to do)
+- [ ] T-226 Old links keep working (to do)
+- [ ] T-227 Check the switch day with a replay (to do)
+
+### M-26 Data & AI 5: the front door says Data & AI (active, 0 of 4 tickets done)
+
+Request: Refocus the whole daily diff on "Data & AI" (2026-12-11), equal halves, for data & AI practitioners. Milestone 5 of 6, after milestones 2 to 4, see the spec.
+
+Requirements:
+
+- [ ] R1 The reading order puts the data half first: Data Platforms, Data Stack, AI Agents, AI Models & Labs, Data & AI Policy, Weekly Diff, Trends, in REPORTS and therefore the report bar, the web UI, the Overview, Telegram and the Teams post (open)
+- [ ] R2 README says Daily Diff covers what changed overnight in data & AI: the opening, Why it exists, How it thinks and What you get present data and AI as equal halves for data & AI practitioners, and What it tracks lists the data sections before the AI sections (open)
+- [ ] R3 site/banner.png and site/og-image.png show the new lineup, and the site description and og:description say data & AI (open)
+- [ ] R4 The prompts that frame the whole digest give data and AI equal standing: Spotted's other criterion and examples, the Overview's lists (Also talked about, Policy talk) and the Weekly Diff writer; none assumes a story is about AI (open)
+- [ ] R5 A grep of README, docs/, site/, GLOSSARY, AGENTS.md and src/ prompts for AI-first phrasing ("AI and the data stack", "AI coding agents, AI policy and the data engineering stack", "loosely about AI") finds none outside the archive and dated history, and pnpm test, lint and typecheck pass (open)
+
+- [ ] T-221 Data first in the reading order (to do)
+- [ ] T-222 README, docs and site copy for Data & AI (to do)
+- [ ] T-223 Banner and social image for Data & AI (to do)
+- [ ] T-224 The digest-wide prompts give data and AI equal standing (to do)
+
+### M-25 Data & AI 4: Trends gets a data half (active, 0 of 4 tickets done)
+
+Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Equal halves: Trends shows what is rising in data as well as in AI. Milestone 4 of 6, see the spec.
+
+Requirements:
+
+- [ ] R1 Trends has a data radar beside the agents radar: a weekly GitHub search over data tool topics, each topic listed in code with the reason it is there, with star thresholds kept or set from a measured week, grouped into categories like the agents radar (open)
+- [ ] R2 Candidates to track suggests data repos too, from the data radar, leaving out repos already in config.yml (open)
+- [ ] R3 Research reads arXiv cs.DB beside cs.AI, cs.CL and cs.LG, and the daily paper ranking judges data papers on equal terms with AI papers; the cs.DB volume per day is measured before it is added and noted in a comment (open)
+- [ ] R4 The Trends Highlights and Signals prompts, trendsFacts and the Weekly Diff's source read the data half as well as the AI half (open)
+- [ ] R5 docs/reports.md, README and AGENTS.md describe the data half, tests cover the new search and section, and pnpm test, lint and typecheck pass (open)
+
+- [ ] T-217 A data radar on Trends (to do)
+- [ ] T-218 Data candidates to track (to do)
+- [ ] T-219 Data papers in Research (to do)
+- [ ] T-220 Trends prose and the Weekly Diff read both halves (to do)
+
+### M-24 Data & AI 3: Data & AI Policy (active, 0 of 4 tickets done)
+
+Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Policy covers data law as a first-class subject, for data & AI practitioners. Milestone 3 of 6, see the spec. T-158 (M-17, AI Policy items near the keep bar) touches the same bar: finish it first or fold it in.
+
+Requirements:
+
+- [ ] R1 Policy's keep judgment covers data & AI policy: AI; data protection and privacy; data sharing and access (Data Act, Data Governance Act, EHDS); cloud and data sovereignty; the cybersecurity rules that bind data platforms (NIS2, CRA). The Jev question, its examples and the keyword fallback all cover this scope (open)
+- [ ] R2 Before it ships, the new judgment runs over at least seven recorded days of policy items (scripts/jev-lab.ts or the replay), and the kept items per day, old against new, are recorded in the spec with a sample of the newly kept items (open)
+- [ ] R3 Verdicts saved under the old question are re-asked or kept by a rule written in the code, and no saved verdict makes a run fail (open)
+- [ ] R4 The watchlist and the calendar add the EU data law files and dates in scope, including the Digital Omnibus that amends the GDPR and the data acquis; each procedure number, act number and date is checked against its official source, which a config.yml comment names (open)
+- [ ] R5 reader_profile describes data & AI practitioners, and the policy prompts say they cover data and AI legislation, regulation and guidance (open)
+- [ ] R6 The page is named Data & AI Policy, and the EU data law links on Data Platforms are fed by the broader page, so a data law item shows there whether or not it names AI (open)
+- [ ] R7 REPORT_ABOUT/llms.txt, docs/reports.md, README and AGENTS.md describe the page, and pnpm test, lint and typecheck pass (open)
+- [ ] R8 T-158 (folded in from M-17 on 2026-12-11) is settled under the new judgment: the four US and Dutch items under the keep bar from the 2026-11-10 review (ticket 10) are replayed in scripts/jev-lab.ts, and whether an empty jurisdiction takes its best item near the bar is decided with the maintainer and built with tests, or recorded (open)
+
+- [ ] T-158 AI Policy items near the keep bar (to do)
+- [ ] T-214 Ask Jev about data & AI policy (to do)
+- [ ] T-215 Data law files on the watchlist and calendar (to do)
+- [ ] T-216 Name the page Data & AI Policy and rewrite the reader profile (to do)
+
+### M-23 Data & AI 2: split the data page into Data Platforms and Data Stack (active, 0 of 4 tickets done)
+
+Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Equal halves: data gets two daily pages like AI does. Data Stack starts daily and moves to weekly if proven too thin. The Teams post carries both data pages. Milestone 2 of 6, see the spec.
+
+Requirements:
+
+- [ ] R1 The daily data page becomes two daily pages. Data Platforms (id ai-data until milestone 6) holds Highlights, Action required, the Databricks, Snowflake and cloud vendor tables with the vendor-owned repos (config keys databricks, snowflake), their releases this week, platform stories in Spotted and the EU data law links. Data Stack (id data-stack) holds Highlights, the data_stack repos, their releases this week, News & discussion and the other data stories in Spotted (open)
+- [ ] R2 Each page has its own skip rule, Highlights, state, trace, GitHub issue and label, RSS feed and web UI entry, and an item shows on one page only, once (open)
+- [ ] R3 Each data.community feed names its page, and its posts go to that page's News & discussion (open)
+- [ ] R4 Spotted's data topic splits in two: a story about a data platform or vendor goes to Data Platforms, other data stories go to Data Stack; the Jev criteria and the keyword fallback both make the split, and topic verdicts saved before the split still route without error (open)
+- [ ] R5 Data Stack's mark is 🟡 and it follows Data Platforms in the reading order (REPORTS), the report bar, the web UI, the Overview, highlights.json and coming-up.json (open)
+- [ ] R6 The Teams post carries the Highlights of both data pages, and Telegram lists both pages (open)
+- [ ] R7 The thin rule and the date of the four-week review are recorded in the spec; at that date Data Stack's four weeks are measured against the rule and the result is put to the maintainer, who decides whether it moves to Mondays (open)
+- [ ] R8 docs/reports.md, docs/reading.md, README, GLOSSARY, AGENTS.md, REPORT_ABOUT/llms.txt and the MCP server's report types describe both pages, and pnpm test, lint and typecheck pass (open)
+
+- [ ] T-210 Two builders for the data pages (to do)
+- [ ] T-211 Route data stories to the two pages (to do)
+- [ ] T-212 Register Data Stack everywhere (to do)
+- [ ] T-213 Review Data Stack after four weeks (to do)
+
+### M-22 Data & AI 1: more data sources (active, 0 of 6 tickets done)
+
+Request: The daily diff currently feels like "data engineering" was an afterthought tacked onto the AI main subject. I'd like to fix that by refocussing the whole daily diff on "Data & AI". (Decided 2026-12-11: equal halves; audience data & AI practitioners; add AWS. Milestone 1 of 6, see the spec.)
+
+Requirements:
+
+- [ ] R1 A baseline of the data half over 2026-11-10..2026-12-10 is recorded in the spec: data Spotted rows per week, data News & discussion rows per week, the share of tracked data projects listed as "Quiet today", and the data page's share of highlights.json entries; the command that computes it is in the repo or the spec, so it can be re-run (open)
+- [ ] R2 Dev.to and Lobste.rs fetch data engineering stories: data tags are added beside the AI tags, each tag's volume measured before it is added and noted in a comment, like the existing tags (open)
+- [ ] R3 Data engineering newsletters and blogs that are not vendor marketing are added to data.community after a live check of each feed (it answers from GitHub Actions or locally, its volume and its share of on-topic posts); a candidate that fails the check is listed in the spec with its reason (open)
+- [ ] R4 Apache Spark is tracked in config.yml, plus the further open-source data projects (including data tools built for AI, such as vector stores) that the maintainer approves from a candidate list; README's tracked tables are regenerated with pnpm readme (open)
+- [ ] R5 AWS analytics release notes feed the data page's cloud vendor section, filtered by category like Azure updates, and the section's title names AWS (open)
+- [ ] R6 Two weeks after the sources ship, the baseline measure is re-run and the result is recorded next to the baseline in the spec (open)
+- [ ] R7 docs/reports.md, config.yml comments and AGENTS.md describe the new sources, and pnpm test, lint and typecheck pass (open)
+
+- [ ] T-204 Measure the data half's baseline (to do)
+- [ ] T-205 Data tags on Dev.to and Lobste.rs (to do)
+- [ ] T-206 Data newsletters and blogs (to do)
+- [ ] T-207 Track Spark and approved data projects (to do)
+- [ ] T-208 AWS analytics release notes (to do)
+- [ ] T-209 Measure the data half two weeks later (to do)
+
 ### M-20 One event, one line (active, 1 of 2 tickets done)
 
 Request: Duplicate events check should apply to ALL content. I often notice duplicates, so we should do that.
@@ -12,20 +123,11 @@ Request: Duplicate events check should apply to ALL content. I often notice dupl
 - [x] T-167 Count same-event duplicates across all content (done)
 - [ ] T-168 One same-event check over all content (to do)
 
-### M-17 Highlights and selection: 2026-11-10 review leftovers (active, 0 of 4 tickets done)
-
-Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/digest-review-2026-11-10/issues 05, 10 and 11, all needs-triage.)
-
-- [ ] T-156 Measure overstated Highlights since the prompt changes (to do)
-- [ ] T-157 Hacker News row cap on a launch day (to do)
-- [ ] T-158 AI Policy items near the keep bar (to do)
-- [ ] T-159 Check the urgent-deadline Highlight on a recorded day (to do)
-
 ### M-16 Replay goes live (active, 0 of 2 tickets done)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/replay/spec.md, status ready-for-human: the first CI recording and a dispatch of the replay workflow are left.)
 
-- [ ] T-154 Verify the first CI recording with a local replay (to do)
+- [ ] T-154 Verify the first CI recording with a local replay (waiting for human)
 - [ ] T-155 Dispatch the replay workflow once (to do)
 
 ### M-15 Security banner (active, 3 of 5 tickets done)
@@ -37,6 +139,14 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 - [ ] T-152 Show the banner on the pages and the Overview (to do)
 - [ ] T-153 Carry the banner in Telegram and Teams (to do)
 - [x] T-172 Keep saved security verdicts that predate the about question (done)
+
+### M-17 Highlights and selection: 2026-11-10 review leftovers (done on 2026-12-12)
+
+Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/digest-review-2026-11-10/issues 05, 10 and 11, all needs-triage.)
+
+- [x] T-156 Measure overstated Highlights since the prompt changes (done)
+- [x] T-157 Hacker News row cap on a launch day (done)
+- [x] T-159 Check the urgent-deadline Highlight on a recorded day (done)
 
 ## Other work
 

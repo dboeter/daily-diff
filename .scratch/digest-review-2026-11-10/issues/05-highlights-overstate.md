@@ -81,3 +81,33 @@ Daan: remove Across platforms, and do recommendations 2–4.
 | 0.4 | 6/11           | 5/18              |
 
   By page at 0.3: agents 1/5 caught, 0/8 dropped; models 0/3, 3/6; data 3/3, 1/4. The data catches are the "must" cases the prompt change above targets. Three of the four drops are models-page rows, two of them for catalog fields a production source would carry. Unmatched in production too: which rows a Highlight rests on (the data prompt forbids links, so only names). Waiting on Daan: build it anyway, or judge the prompt changes on a week of nightly reviews first.
+
+### The prompt changes on a fortnight of nightly reviews (2026-12-11)
+
+Data in `../spike/cases-after.md`: every CONFIRMED overstatement in the nightly reviews of 11-16 … 11-30, in the format of `cases.md` and cut by its rules, with a "Left out" list. 11-16 is the first run after `bbc9c77` and `81125b5` (merged to `main` with PR #249, 2026-11-15 08:57 CET, after that day's run). 11-24 had no digest; from 12-01 the reviews say "no digest" because the runs land after the 09:30 review timer (issue 07), so the window stops at 11-30.
+
+| | Review days | Cases | Per day | Share of CONFIRMED findings |
+| --- | --- | --- | --- | --- |
+| Before (11-04 … 11-14) | 7 | 40 | 5.7 | 28% (36/130, 11-04 has no finding count) |
+| Before, without Across platforms | 7 | 33 | 4.7 | 25% |
+| After (11-16 … 11-30) | 14 | 10 | 0.7 | 5% (10/194) |
+
+| Page | Before a/b/c/d | After a/b/c/d |
+| --- | --- | --- |
+| agents | 4/9/1/0 (14) | 2/2/0/0 (4) |
+| models | 1/5/2/0 (8) | 1/0/0/0 (1) |
+| data | 9/4/1/1 (15), 2/4/1/1 (8) without Across | 1/3/0/1 (5) |
+| policy | 3/0/0/0 (3) | 0 |
+| Total | 17/18/4/1 (40) | 4/5/0/1 (10) |
+
+Layers as in `cases.md`: (a) Highlight over a faithful row, (b) the row or repo bullet, (c) a bare claim repeated, (d) other. By section, before → after: Highlights 15 → 4, Across platforms 7 → 0, repo and release bullets 10 → 2, Spotted rows 5 → 0, table rows 2 → 3, Also new 1 → 1. Seven of the 14 days had none.
+
+- The four Highlights after: Oh My Pi drops "when scaled" (11-16), the Access to Justice benchmark's sponsors' conclusion in the digest's voice (11-16), a data deadline loses "on or after" (11-21), and "regression" added to a Claude Code fix (11-25). Two are dropped qualifiers, one is who is speaking, one an added word. No "must" case is left: the four the data prompt change targeted (dbt, GLM 5.3, the Snowflake connector, Gemini Flash) have no successor.
+- Not counted, UNCLEAR in the reviews: "OpenAI says" over one person's tweet (models, 11-26) and a jcode fix credited to v1.1.3–v1.1.7 where only v1.1.7 has it (11-28). Three close calls were judged not overstatement; counted the other way, the after total is 11 to 13, still about 1 a day at most.
+- Confounders. The reviews found fewer CONFIRMED findings a day after (14 against 22), which is why the share column is there: it falls from 28% to 5%. `highlights.json` stopped being its own LLM call on 11-22 (PR #294: it takes the pages' Highlights), which removes one place an overstatement could enter. The 11-18 points floor cut the Spotted rows. Controls are still "not flagged by a reviewer".
+
+### Recommendation on the Jev check (2026-12-11)
+
+Do not build it now. Overstated Highlights fell from 15 in 7 review days (about 2 a day) to 4 in 14 days (about 2 a week). On the replay, the check at 0.3 caught 4 of 11 flagged bullet Highlights, and 3 of those 4 were the data-page "must" cases, which no longer occur. Of the four Highlights left, one is a who-is-speaking case, which the replay showed the question cannot see. The agents page, where two of the four are, had a 1/5 catch rate. So at today's rate it would catch about one Highlight a fortnight, and drop faithful ones at a rate the 18 weakly labelled controls cannot pin down, for about 15,000 tokens a day.
+
+Look at it again if the nightly reviews show overstated Highlights at 1 a day or more over a week. That needs the reviews to run again (issue 07: the reviews since 12-01 found no digest).
