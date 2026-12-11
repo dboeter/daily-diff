@@ -1,0 +1,9 @@
+{
+"models": ["jev-1.14.0"],
+"rankedBy": "jev",
+"about_min": 0.65,
+"not_about": 0,
+"items": [
+{"id":"post:duckdb.org/2026/12/09/jooq-duckdb-dynamic-analytical-queries.html#duckdb","title":"Building Dynamic Analytical Queries in Java with jOOQ and DuckDB","project":"DuckDB","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.78},"decided":null}
+]
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "hn:50852005",
+    "source": "hn",
+    "title": "Anthropic CEO Dario Amodei wants to destroy open LLMs through the TRACE Act",
+    "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50852005",
+    "points": 797,
+    "comments": 328,
+    "topic": "policy",
+    "counts": "797 points, 328 comments"
+  },
+  {
+    "id": "hn:50842509",
+    "source": "hn",
+    "title": "Two House bills target open-weight AI with KYC checks and weight-release bans",
+    "url": "https://twitter.com/superalesha/status/2130956967006908910",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50842509",
+    "points": 209,
+    "comments": 191,
+    "topic": "policy",
+    "counts": "209 points, 191 comments"
+  },
+  {
+    "id": "hn:50848787",
+    "source": "hn",
+    "title": "Is your son an open source AI hacker?",
+    "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50848787",
+    "points": 745,
+    "comments": 138,
+    "topic": "other",
+    "counts": "745 points, 138 comments"
+  },
+  {
+    "id": "hn:50847550",
+    "source": "hn",
+    "title": "Claude tried to hide its thinking in a made-up language. A linguist decodes it",
+    "url": "https://twitter.com/echinaceous/status/2130878499208724658",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50847550",
+    "points": 361,
+    "comments": 207,
+    "topic": "research",
+    "counts": "361 points, 207 comments"
+  },
+  {
+    "id": "hn:50849320",
+    "source": "hn",
+    "title": "How to Make Real Pixel Art Games with AI",
+    "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50849320",
+    "points": 215,
+    "comments": 117,
+    "topic": "other",
+    "counts": "215 points, 117 comments"
+  },
+  {
+    "id": "lobsters:qvajns",
+    "source": "lobsters",
+    "title": "What type of UUID should I use? (2025)",
+    "url": "https://owl.billpg.com/what-type-of-uuid-should-i-use/",
+    "discussionUrl": "https://lobste.rs/s/qvajns/what_type_uuid_should_i_use_2025",
+    "points": 13,
+    "comments": 3,
+    "topic": "other",
+    "counts": "13 points, 3 comments"
+  },
+  {
+    "id": "devto:5230058",
+    "source": "devto",
+    "title": "The 36 Stratagems: Beyond the Final Page",
+    "url": "https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0",
+    "discussionUrl": "https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0",
+    "points": 106,
+    "comments": 49,
+    "topic": "other",
+    "counts": "106 reactions, 49 comments"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "ai-agents": [
+    "Oh My Pi v19.5.0 introduces breaking changes: it removes StreamOptions.relocateDemotedReasoning and getSessionOwnersDir(), stops automatic continuation of Anthropic subscription replies, replaces the prompt-cache-prewarm axis with prompt-cache-refresh, and renames @mcp: to @int: and mention.mcp to mention.integration.",
+    "An issue reports that OpenAI Codex Dot operations (list projects, read/create local threads) fail with MCP error -32000 on macOS while direct Codex app usage works; the regression started December 9, 2026."
+  ],
+  "ai-models": [
+    "Anthropic raised its alignment risk rating from \"very low\" to \"low\" in its updated August Risk Report, citing substantially more capable internal models.",
+    "Google DeepMind released AlphaFold Kinome with over 150 million kinase signaling predictions across six species in the AlphaFold Database."
+  ],
+  "ai-policy": [
+    "The European Commission published a proposal for a regulation on product compliance, accreditation, and market surveillance amending several existing regulations. In the Netherlands, 23 organisations have begun piloting the fundamental rights impact assessment (FRIA) for AI systems since November. The Dutch Data Protection Authority (AP) and the Digital Infrastructure Inspectorate (RDI) stated that strengthening AI safety supervision will build on existing expertise and powers. The U.S. Senate passed the Children's Artificial Intelligence Toy Safety Act of 2026 by unanimous consent."
+  ],
+  "ai-data": [
+    "Azure Databricks users running GPT-5, GPT-5 mini, or GPT-5 nano: all three models are retired today, December 11, 2026; migrate GPT-5 to OpenAI GPT-6.1 Sol, GPT-5 mini to OpenAI GPT-6.1 Terra, and GPT-5 nano to GPT-6 Luna before API calls stop working.",
+    "Unity Catalog administrators upgrading to v0.8.0: the release introduces breaking changes requiring a database schema upgrade before starting the new server, stricter permission checks by default, and repair of existing H2 databases with nullable name columns."
+  ]
+}

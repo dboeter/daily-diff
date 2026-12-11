@@ -1,7 +1,5 @@
 {
   "reported": {
-    "https://digital-strategy.ec.europa.eu/news-redirect/964582": "2026-11-10",
-    "https://www.insideprivacy.com/?p=16498": "2026-11-10",
     "https://digital-strategy.ec.europa.eu/news-redirect/964768": "2026-11-11",
     "https://digital-strategy.ec.europa.eu/news-redirect/964805": "2026-11-11",
     "https://digital-strategy.ec.europa.eu/news-redirect/964507": "2026-11-11",
@@ -60,7 +58,14 @@
     "https://cset.georgetown.edu/?p=25909": "2026-12-09",
     "81d5846f-782b-4126-b69b-88680d5c0bd7": "2026-12-10",
     "doc-6b1940eee402bf40c5e6aba4": "2026-12-10",
-    "https://www.transformernews.ai/p/congress-is-on-the-verge-of-enabling-fisa-702": "2026-12-10"
+    "https://www.transformernews.ai/p/congress-is-on-the-verge-of-enabling-fisa-702": "2026-12-10",
+    "celex:52026PC1184": "2026-12-11",
+    "2db4ad9a-4baa-4e9c-8830-229844cb88d1": "2026-12-11",
+    "doc-6b1ab2e1e557893b275f8aa2": "2026-12-11",
+    "doc-6b1abd14e557895d535f8bad": "2026-12-11",
+    "congress:s5171-119": "2026-12-11",
+    "000001a2-5da7-d688-adfa-5fb7c70c0000": "2026-12-11",
+    "https://cset.georgetown.edu/?p=25915": "2026-12-11"
   },
   "stages": {
     "celex:32026D2274": "2026-10-12 Decision adopted",
@@ -73,7 +78,9 @@
     "celex:32026R2487": "2026-11-10 Regulation adopted",
     "celex:52026XC06005": "2026-11-12 Preparatory document",
     "celex:52026XC06013": "2026-11-17 Preparatory document",
-    "openstates:ocd-bill/381803b6-432a-4a22-a01a-bcdf8414f485": "2026-11-24 Enacted"
+    "openstates:ocd-bill/381803b6-432a-4a22-a01a-bcdf8414f485": "2026-11-24 Enacted",
+    "celex:52026PC1184": "2026-12-10 Commission proposal",
+    "congress:s5171-119": "2026-12-10 Passed the Senate"
   },
   "deadlines": {
     "us-fr:2026-23529": {
@@ -84,6 +91,7 @@
     }
   },
   "zeroSince": {
-    "EDPB": "2026-12-04"
+    "EDPB": "2026-12-04",
+    "Digitale Overheid": "2026-12-11"
   }
 }

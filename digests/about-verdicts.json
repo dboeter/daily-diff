@@ -14,6 +14,7 @@
     "hn:50830140#opencode": {"title":"Google AI Ultra plan in eligible coding agents","answers":{"about":{"type":"noul","noul":0.12}},"decided":"2026-12-10","model":"jev-1.14.0","lastSeen":"2026-12-10"},
     "hn:50830140#hermes-agent": {"title":"Google AI Ultra plan in eligible coding agents","answers":{"about":{"type":"noul","noul":0.12}},"decided":"2026-12-10","model":"jev-1.14.0","lastSeen":"2026-12-10"},
     "devto:5178639#mlflow": {"title":"Write Human Feedback to an MLflow Trace from TypeScript and Read It Back","answers":{"about":{"type":"noul","noul":0.94}},"decided":"2026-12-10","model":"jev-1.14.0","lastSeen":"2026-12-10"},
-    "post:docs.getdbt.com/blog/dbt-lint#dbt-core": {"title":"dbt lint is here: up to 100x faster linting in dbt v2","answers":{"about":{"type":"noul","noul":0.97}},"decided":"2026-12-10","model":"jev-1.14.0","lastSeen":"2026-12-10"}
+    "post:docs.getdbt.com/blog/dbt-lint#dbt-core": {"title":"dbt lint is here: up to 100x faster linting in dbt v2","answers":{"about":{"type":"noul","noul":0.97}},"decided":"2026-12-10","model":"jev-1.14.0","lastSeen":"2026-12-10"},
+    "post:duckdb.org/2026/12/09/jooq-duckdb-dynamic-analytical-queries.html#duckdb": {"title":"Building Dynamic Analytical Queries in Java with jOOQ and DuckDB","answers":{"about":{"type":"noul","noul":0.78}},"decided":"2026-12-11","model":"jev-1.14.0","lastSeen":"2026-12-11"}
   }
 }
