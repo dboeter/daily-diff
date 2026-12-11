@@ -17,7 +17,7 @@ Related: issue 08 covers news no source fetches, and its last item asks the same
 ## Decide
 
 - [x] Same event, several submissions: rank the event once, by its best or summed points, before the row cap (Jev's same-event check already groups them after selection)
-- [ ] The Hacker News cap of 6 rows a page on a launch day: keep it, or let it grow with the number of stories over the topic bar
+- [x] The Hacker News cap of 6 rows a page on a launch day: keep it, or let it grow with the number of stories over the topic bar (kept, 2026-12-11)
 - [ ] AI Policy: replay the four dropped items in the Jev lab (`scripts/jev-lab.ts`) and decide whether a jurisdiction with no kept item takes its best item near the bar, as a data section does
 - [x] Review repo: a story the Overview lists ("Also talked about", `talked-about.json`) counts as shown. `scripts/collect.sh` and `scripts/candidates.py` do not read that file, so the TPU story reads as `excluded`
 
@@ -29,3 +29,19 @@ Related: issue 08 covers news no source fetches, and its last item asks the same
   - Same event: no change (maintainer, 2026-11-15). Ranking an event by its best submission changes no row: that submission already ranks at its own points, and `dropSameDayRepeats` removes the weaker copies after selection and refills their slots. Only summed points could lift an event, at an estimated 70,000 to 95,000 Jev tokens a night (50 to 68 routed stories a day, 11-04 to 11-15), and the security slot already covers the Fireworks case.
   - Review repo: `scripts/candidates.py` reads `talked-about.json`, so an Overview story is `shown` (`shown_in: overview`); the TPU story of 11-10 now reads as shown (`~/daily-diff-review` `a3006c0`).
   - Still open: the Hacker News cap on a launch day, and the AI Policy replay in the Jev lab (it spends TypeSafe credits: needs the balance first).
+- 2026-12-11, the row cap counted from `spotted-trace.json` (every day with a trace, 10-28 … 12-11; `cap` is set only after the topic bar, the age rule and the points floor pass, so every `cap` story was over the topic bar). A story the cap cuts is carried and comes back the next day, so the drops repeat; the unique stories and the ones no day showed (not a row, not talked about) are the counts that matter.
+
+  | Period | Source, page | Cap drops | Unique stories | Never shown |
+  | --- | --- | --- | --- | --- |
+  | 10-28 … 11-18 (22 days, HN floor 5 points) | HN, models | 154 | 55 | 26 |
+  |  | HN, agents | 4 | 4 | 0 |
+  |  | Dev.to, agents | 61 | 27 | 15 |
+  |  | Dev.to, models | 1 | 1 | 0 |
+  | 11-19 … 12-11 (20 days, HN floor 30 points) | HN, models | 27 | 17 | 4 |
+  |  | Dev.to, agents | 9 | 6 | 1 |
+
+  - The cap cut no story on data or policy, and Lobste.rs never hit its cap. Only the models page fills its 6 HN rows.
+  - The 11-18 points floor (`SPOTTED_MIN_POINTS`, HN 5 → 30) did most of what a bigger cap would have done: HN models cap drops went from about 7 a day to about 1.4, on 10 of 20 days, at most 7 (12-03). Of the 17 stories cut since, 13 showed the next day as carried rows.
+  - The 4 never shown: SubQSavant (4M context), Gemini 4 Live, Neural Amp Modeler A2 (all cut 12-03 … 12-06, four days each) and the MiniMax M4 benchmarks (12-05, 12-06). A carried story never counts as in the day's window, so it ranks below every fresh story and can be cut for days in a row until it ages out.
+  - The 11-10 launch day itself: 11 HN models stories cut (8 at 0.66 or more), under the old 5-point floor. The trace keeps no points, so how many would pass the 30-point floor cannot be counted.
+  - Decision (maintainer, 2026-12-11): keep the cap of 6. The points floor already keeps the models page to stories with real discussion, and most stories the cap cuts show the next day.
