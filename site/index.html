@@ -1288,7 +1288,9 @@ async function renderOverview(date) {
         // As a report's Spotted rows: the source is text, the counts link the discussion.
         `<span>${escapeHtml(STORY_SOURCES[t.source] ?? t.source ?? '')}</span>` +
         `<span>${link(t.discussionUrl, t.counts ?? `${t.points} points, ${t.comments} comments`)}</span></span>` +
-        `<span class="item-title">${link(t.url, t.title)}</span></li>`).join('') +
+        `<span class="item-title">${link(t.url, t.title)}` +
+        // The stories the same-event check dropped as repeats of this one (`also` in talked-about.json).
+        `${(t.also ?? []).length ? ` · also on ${t.also.map((a) => link(a.url, a.label)).join(', ')}` : ''}</span></li>`).join('') +
       '</ol></section>'
     : '';
 

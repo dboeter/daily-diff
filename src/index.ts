@@ -49,12 +49,40 @@ import {
 } from "./reports/project-news.ts";
 import { judgeNewsAbout, loadAboutVerdicts, saveAboutVerdicts } from "./reports/news-about.ts";
 import {
+  dropLineRepeats,
   dropSameDayNewsRepeats,
   dropSameDayRepeats,
   dropShownRepeats,
+  lineEarlier,
   loadSameEventVerdicts,
+  sameEventTraceFile,
   saveSameEventVerdicts,
+  type Earlier,
 } from "./spotted/same-event.ts";
+import {
+  earlierDayLines,
+  loadShownLines,
+  nextShownLines,
+  saveShownLines,
+  type AlsoLink,
+  type Line,
+  type SameItem,
+} from "./core/lines.ts";
+import {
+  applyLineCheck,
+  attachAlso,
+  lineAlso,
+  storyAlso,
+  storyLineOf,
+  trackedLines,
+  type ProjectFetch,
+} from "./reports/day-lines.ts";
+import {
+  nextReleasesState,
+  releaseStateItem,
+  RELEASES_STATE_FILE,
+  withoutShownReleases,
+} from "./core/shown-releases.ts";
 import { buildSpottedSummariesPrompt, pageHighlights } from "./reports/prompts-pages.ts";
 import {
   generateOr,
@@ -154,6 +182,7 @@ import {
   PROJECT_SCOPE,
   REPORTS,
   reportIssueTitle,
+  type ReportId,
   SECURITY,
   SPOTTED,
 } from "./core/strings.ts";
@@ -182,9 +211,6 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 // ---------------------------------------------------------------------------
 // Phase 1: Fetch
 // ---------------------------------------------------------------------------
-
-/** A project's releases and hot issues; agent news is matched after every source is in. */
-type ProjectFetch = Omit<ProjectActivity, "news">;
 
 /**
  * Prereleases sent to the model per project that has never shipped a stable
@@ -409,20 +435,20 @@ async function main(): Promise<void> {
     ),
   };
   const {
-    agentFetches,
-    infraFetches,
-    dataFetches,
-    labsResults,
+    agentFetches: fetchedAgents,
+    infraFetches: fetchedInfra,
+    dataFetches: fetchedData,
+    labsResults: fetchedLabs,
     trendingData,
     hnData,
     arxivData,
-    policyData,
-    vendorData,
+    policyData: fetchedPolicy,
+    vendorData: fetchedVendor,
     communityData,
     hfData,
     devtoData,
     lobstersData,
-    modelCatalog,
+    modelCatalog: fetchedCatalog,
   } = await fetchAllData(
     now,
     dateStr,
@@ -432,14 +458,73 @@ async function main(): Promise<void> {
     hotIssueRun,
   );
   console.log(`  ${hotIssueCallsLine(hotIssueRun.calls)}`);
+
+  // One event, one line (.scratch/same-event-all/spec.md). The same item, in code: a release an
+  // earlier day showed (the AI Policy and vendor copies are left out in their fetch). Then the same
+  // event, by Jev: each Tracked line against the lines above it today and on the last two published
+  // days (`dropLineRepeats`); the stories are checked in the steps below, against these lines too.
+  const releasesState = loadReportedState(RELEASES_STATE_FILE);
+  const sameItems: SameItem[] = [...(fetchedPolicy.sameItems ?? []), ...(fetchedVendor.sameItems ?? [])];
+  const unshown = (f: ProjectFetch): ProjectFetch => {
+    const { project, dropped } = withoutShownReleases(f, releasesState, dateStr);
+    sameItems.push(...dropped);
+    return project;
+  };
+  const fetchedTracked = {
+    agents: fetchedAgents.map(unshown),
+    infra: fetchedInfra.map(unshown),
+    data: fetchedData.map((s) => s.map(unshown)),
+    labs: fetchedLabs,
+    catalog: fetchedCatalog,
+    policy: fetchedPolicy,
+    vendor: fetchedVendor,
+  };
+  const shownLines = loadShownLines();
+  const earlierDays = earlierDayLines(shownLines, dateStr).map((l): Earlier => ({
+    id: l.id,
+    kind: l.kind,
+    title: l.title,
+    url: l.url,
+    ...(l.description ? { description: l.description } : {}),
+    day: l.shown,
+  }));
+  const lineCheck = await dropLineRepeats(
+    trackedLines(fetchedTracked, loadReportedState(MODELS_STATE_FILE), dateStr),
+    { apiKey: process.env["TYPESAFE_API_KEY"], cache: loadSameEventVerdicts(), dateStr, earlierDays },
+  );
+  const {
+    agents: agentFetches,
+    infra: infraFetches,
+    data: dataFetches,
+    labs: labsResults,
+    catalog: modelCatalog,
+    policy: policyData,
+    vendor: vendorData,
+  } = applyLineCheck(fetchedTracked, new Set(lineCheck.repeats.map((l) => l.id)));
+  // Today's kept Tracked lines: a story repeating one of them goes, they stay.
+  const trackedAbove = lineCheck.kept.map(lineEarlier);
+  // The kept line's links to the lines dropped as its repeats, by its id; set before the builders.
+  const also = new Map<string, AlsoLink[]>();
+  const addAlso = (of: Map<string, Earlier>, linkOf: (id: string) => AlsoLink | undefined) => {
+    for (const [id, kept] of of) {
+      const link = linkOf(id);
+      if (link) also.set(kept.id, [...(also.get(kept.id) ?? []), link]);
+    }
+  };
+  const repeatLines = new Map(lineCheck.repeats.map((l) => [l.id, l]));
+  addAlso(lineCheck.of, (id) => {
+    const l = repeatLines.get(id);
+    return l && lineAlso(l);
+  });
   const stories = storiesFrom(hnData, lobstersData, devtoData);
   const carried = carriedStories(spottedLog, stories, dateStr);
   // A story on an event a page showed on an earlier day leaves the pool before news matching, so
   // a repeat is neither project news nor Spotted. Today's repeats are removed after selection.
   const shownRepeats = await dropShownRepeats(freshStories([...stories, ...carried], spottedLog, dateStr), {
     log: spottedLog,
+    earlierLines: earlierDays,
     apiKey: process.env["TYPESAFE_API_KEY"],
-    cache: loadSameEventVerdicts(),
+    cache: lineCheck.nextCache,
     dateStr,
   });
   const fresh = shownRepeats.kept;
@@ -486,7 +571,12 @@ async function main(): Promise<void> {
   );
   // Two outlets on one event are one news bullet: a story repeating a higher-ranked news story's
   // event leaves its pool's news (and stays out of Spotted, its link being matched).
-  const sameEventOpts = { apiKey: process.env["TYPESAFE_API_KEY"], dateStr };
+  const sameEventOpts = { apiKey: process.env["TYPESAFE_API_KEY"], dateStr, above: trackedAbove };
+  const storyById = new Map(fresh.map((s) => [s.id, s]));
+  const storyLink = (id: string) => {
+    const s = storyById.get(id);
+    return s && storyAlso(s);
+  };
   const newsIds = (news: Map<string, NewsItem[]>) =>
     new Set([...news.values()].flat().flatMap((n) => (n.id ? [n.id] : [])));
   const agentsNewsRepeats = await dropSameDayNewsRepeats(
@@ -498,6 +588,7 @@ async function main(): Promise<void> {
     const ids = new Set(repeats.map((s) => s.id));
     return new Map([...news].map(([k, items]) => [k, items.filter((n) => !n.id || !ids.has(n.id))]));
   };
+  addAlso(agentsNewsRepeats.of, storyLink);
   const projectNews = withoutRepeats(matchedProjectNews, agentsNewsRepeats.repeats);
   const withNews = (f: ProjectFetch): ProjectActivity => ({ ...f, news: projectNews.get(f.config.id) ?? [] });
   const agentActivities = agentFetches.map(withNews);
@@ -512,6 +603,7 @@ async function main(): Promise<void> {
     "data",
     { ...sameEventOpts, cache: agentsNewsRepeats.nextCache },
   );
+  addAlso(dataNewsRepeats.of, storyLink);
   const dataNews = withoutRepeats(matchedDataNews, dataNewsRepeats.repeats);
   const dataSections = DATA_SECTION_KEYS.map((key, i) => ({
     key,
@@ -582,6 +674,7 @@ async function main(): Promise<void> {
     },
     { ...sameEventOpts, cache: dataNewsRepeats.nextCache },
   );
+  addAlso(sameDay.of, storyLink);
   const { rows: spottedRows, talked: talkedAbout, dropped: spottedDropped } = sameDay.selection;
   for (const s of sameDay.repeats) spottedDropped.set(s.id, "repeat");
   const spottedOf = (page: SpottedPage) => spottedRows.filter((r) => r.page === page);
@@ -624,6 +717,14 @@ async function main(): Promise<void> {
       : "",
   ]);
   const spottedSummaryMap = dropTitleRestatements(parseRowSummaries(spottedSummaries), storyRows, "spotted");
+  attachAlso(also, {
+    activities: [...agentActivities, ...infraActivities, ...dataSections.flatMap((s) => s.activities)],
+    labs: shownLabs,
+    catalog: modelCatalog,
+    policy: policyData,
+    vendor: vendorData,
+    stories: [...spottedRows, ...talkedAbout],
+  });
 
   // 3. Build every report
   if (!weekly) console.log("  [weekly] Trends page — not scheduled today, skipping.");
@@ -717,14 +818,64 @@ async function main(): Promise<void> {
   const cutIds = [...spottedDropped].flatMap(([id, reason]) => (reason === "cap" ? [id] : []));
   const repeatIds = [...[...shownRepeats.repeats, ...sameDay.repeats].map((s) => s.id), ...newsRepeatIds];
   saveSpottedLog(nextLog(spottedLog, stories, shownIds, dateStr, cutIds, repeatIds));
+  // A release or hot issue dropped as a repeat is recorded too: its event showed, so it never returns.
+  const droppedOf = (kind: Line["kind"]) =>
+    lineCheck.repeats.filter((l) => l.kind === kind).map((l) => ({ id: l.id, published: dateStr }));
   saveReportedState(
     nextHotIssuesState(
       hotIssuesState,
-      pageActivities.flatMap((a) => a.hotIssues.map((i) => hotIssueStateItem(a.config.repo, i))),
+      [
+        ...pageActivities.flatMap((a) => a.hotIssues.map((i) => hotIssueStateItem(a.config.repo, i))),
+        ...droppedOf("hot_issue"),
+      ],
       dateStr,
     ),
     HOT_ISSUES_STATE_FILE,
   );
+  saveReportedState(
+    nextReleasesState(
+      releasesState,
+      [
+        ...pageActivities.flatMap((a) =>
+          [...a.releases, ...a.previews].map((r) => releaseStateItem(a.config.repo, r)),
+        ),
+        ...droppedOf("release"),
+      ],
+      dateStr,
+    ),
+    RELEASES_STATE_FILE,
+  );
+  // The lines today's published pages show, for the next runs' same-event checks.
+  const pageOfReport: Record<SpottedPage, string> = {
+    agents: "ai-agents",
+    models: "ai-models",
+    data: "ai-data",
+  };
+  if (shownLines) {
+    saveShownLines(
+      nextShownLines(
+        shownLines,
+        [
+          ...lineCheck.kept.filter((l) => savedIds.has(l.page as ReportId)),
+          ...pageActivities.flatMap((a) =>
+            a.news.flatMap((n) => {
+              const s = n.id ? storyById.get(n.id) : undefined;
+              const page = dataProjects.some((p) => p.id === a.config.id) ? "ai-data" : "ai-agents";
+              return s ? [storyLineOf(s, "project_news", page)] : [];
+            }),
+          ),
+          ...spottedRows
+            .filter((r) => savedIds.has(pageOfReport[r.page] as ReportId))
+            .map((r) => storyLineOf(r, "spotted_story", pageOfReport[r.page])),
+          ...talkedAbout.flatMap((t) => {
+            const s = storyById.get(t.id);
+            return s ? [storyLineOf(s, "talked_about", "overview")] : [];
+          }),
+        ],
+        dateStr,
+      ),
+    );
+  }
   // Every repo's listed issues, published page or not, so each has a baseline tomorrow.
   saveItemsFile(
     nextHotIssueSnapshot(hotIssueRun.snapshot, hotIssueRun.seen, dateStr),
@@ -732,6 +883,35 @@ async function main(): Promise<void> {
   );
   if (routing.judgment.nextCache) saveSpottedVerdicts(routing.judgment.nextCache);
   if (sameDay.nextCache) saveSameEventVerdicts(sameDay.nextCache);
+  console.log(
+    `  Saved ${saveFile(
+      sameEventTraceFile({
+        dateStr,
+        sameItems,
+        lines: lineCheck.trace,
+        stories: [
+          ...shownRepeats.repeats.map((s) => ({
+            step: "earlier_days" as const,
+            story: s,
+            fields: shownRepeats.traceFields(s),
+          })),
+          ...[...agentsNewsRepeats.repeats, ...dataNewsRepeats.repeats].map((s) => ({
+            step: "news" as const,
+            story: s,
+            of: agentsNewsRepeats.of.get(s.id) ?? dataNewsRepeats.of.get(s.id),
+          })),
+          ...sameDay.repeats.map((s) => ({
+            step: "same_day" as const,
+            story: s,
+            of: sameDay.of.get(s.id),
+            fields: sameDay.traceFields(s),
+          })),
+        ],
+      }),
+      dateStr,
+      "same-event-trace.json",
+    )}`,
+  );
   console.log(
     `  Saved ${saveFile(
       spottedTraceFile(unmatched, routing, dailyShown, {

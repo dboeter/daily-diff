@@ -87,6 +87,15 @@ export const reportIssueTitle = (id: ReportId, dateStr: string) =>
 export const PROJECT_SCOPE = { window: "last 24h", period: "today" } as const;
 
 /**
+ * The link a kept line carries to a line the same-event check dropped as its repeat
+ * (`src/spotted/same-event.ts`): after a table row's title, and under a project's section.
+ */
+export const SAME_EVENT = {
+  alsoOn: "also on",
+  projectAlsoOn: "Also on",
+} as const;
+
+/**
  * A hot issue's row, written by code (`withHotIssueLinks`): `label` is the bullet's bold label, in
  * the prompt's bullet form and matched in the rendered section.
  */

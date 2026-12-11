@@ -615,7 +615,11 @@ export async function buildModelsPage(
     state,
     dateStr,
   );
-  const models = numberRows(newModelRows(listed, state, dateStr), shownPosts.length);
+  // A row the same-event check dropped (`repeat`) is saved as listed with the rest, never shown.
+  const models = numberRows(
+    newModelRows(listed, state, dateStr).filter((m) => !m.repeat),
+    shownPosts.length,
+  );
   const newStealth = (catalog?.stealth ?? []).some((m) => isNewStealthModel(m, now));
   const firstCrawls = labs
     .filter((r) => r.isFirstRun && r.totalDiscovered)
@@ -866,8 +870,8 @@ export const NO_COMMUNITY: CommunityInput = {
  * showed (`reported`: the data state, which keeps them as `release:<repo>@<tag>`;
  * one shown today is shown again on a same-day re-run), newest first.
  */
-function newReleases(
-  sections: DataSection[],
+export function newReleases(
+  sections: { activities: Pick<ProjectActivity, "config" | "releases" | "weekReleases">[] }[],
   reported: Record<string, string>,
   dateStr: string,
 ): (ReleaseRow & { inSection: boolean })[] {

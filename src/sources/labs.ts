@@ -16,6 +16,7 @@ import { nowMs } from "../core/clock.ts";
 import fs from "node:fs";
 import path from "node:path";
 import { sleep } from "../core/date.ts";
+import type { AlsoLink } from "../core/lines.ts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -27,6 +28,8 @@ export interface LabPost {
   lastmod: string;
   content: string;
   site: LabSite;
+  /** Lines the same-event check dropped as repeats of this one, linked after it (`alsoText`). */
+  also?: AlsoLink[];
 }
 
 export type LabSite = "anthropic" | "openai" | "deepmind" | "meta";

@@ -58,8 +58,10 @@ import {
   DATA_REPORT,
   SPOTTED,
   SECURITY,
+  SAME_EVENT,
   type ReportId,
 } from "../core/strings.ts";
+import type { AlsoLink } from "../core/lines.ts";
 
 // ---------------------------------------------------------------------------
 // Project digest (the agents report's agents and infra sections, the data report's repo sections)
@@ -150,6 +152,15 @@ function releaseBullet(a: ProjectActivity): string {
  * The code-written section of a project with a stable release or a hot issue the model left
  * without a bullet: its Release bullet and its Hot issue bullets.
  */
+/**
+ * A project section with a line linking the lines the same-event check dropped as repeats of its
+ * release, hot issue or news (`ProjectActivity.also`): code-written, as the model never sees them.
+ */
+function withAlsoLinks(section: string, g: ProjectGroup): string {
+  const also = projectOf(section, g)?.also;
+  return also?.length ? `${section.trimEnd()}\n\n${SAME_EVENT.projectAlsoOn} ${alsoLinks(also)}.` : section;
+}
+
 const projectFallbackSection = (a: ProjectActivity): string =>
   [
     `## ${a.config.name}`,
@@ -313,18 +324,23 @@ function groupProjects(g: ProjectGroup): { body: string; quiet: ProjectActivity[
             !g.activities.some((a) => sectionHeading(a.config.name).test(chunk) && !covers(chunk, a)),
         )
         .map((chunk) =>
-          markSecurityBullets(
-            withNewsLinks(
-              withHotIssueLinks(
-                withReleaseBullet(boldLabelColonInside(checkProjectTokens(blankAfterHeading(chunk), g)), g),
+          withAlsoLinks(
+            markSecurityBullets(
+              withNewsLinks(
+                withHotIssueLinks(
+                  withReleaseBullet(boldLabelColonInside(checkProjectTokens(blankAfterHeading(chunk), g)), g),
+                  g,
+                ),
                 g,
               ),
-              g,
+              projectOf(chunk, g)?.news ?? [],
             ),
-            projectOf(chunk, g)?.news ?? [],
+            g,
           ),
         );
-  const body = [...kept, ...fallback.map(projectFallbackSection)].filter(Boolean).join("\n\n");
+  const body = [...kept, ...fallback.map((a) => withAlsoLinks(projectFallbackSection(a), g))]
+    .filter(Boolean)
+    .join("\n\n");
   const active = failed ? g.activities.filter(hasActivity) : [...covered, ...fallback];
   return { body, quiet: g.activities.filter((a) => !active.includes(a) && !a.fetchFailed) };
 }
@@ -645,6 +661,13 @@ export function buildStealthSection(models: OpenRouterStealthModel[] | null, now
 /** Table cell text: one line, pipes escaped. */
 export const cell = (s: string) => s.replace(/\r?\n/g, " ").replace(/\|/g, "\\|").trim();
 
+/** The links to the lines dropped as repeats of a row, after its title: " · also on [Hacker News](…)". */
+export const alsoText = (also: AlsoLink[] | undefined): string =>
+  also?.length ? ` · ${SAME_EVENT.alsoOn} ${alsoLinks(also)}` : "";
+
+const alsoLinks = (also: AlsoLink[]): string =>
+  also.map((a) => `[${cell(a.label).replace(/[[\]]/g, "")}](${cell(a.url)})`).join(", ");
+
 /** Policy table link text. EUR-Lex titles run to 500+ characters; the item keeps the full one for Jev and the prompts. */
 const POLICY_TITLE_MAX_CHARS = 200;
 export const policyTitleLabel = (title: string): string =>
@@ -759,7 +782,7 @@ export function renderPolicyTable(
   deadlines = "",
 ): string {
   const lead = (it: PolicyItem) =>
-    `| ${it.published.slice(0, 10)} | [${policyTitleLabel(it.title)}](${cell(it.link)}) | ${cell(it.source)} | `;
+    `| ${it.published.slice(0, 10)} | [${policyTitleLabel(it.title)}](${cell(it.link)})${alsoText(it.also)} | ${cell(it.source)} | `;
   const sections = Object.entries(POLICY_REPORT.headings).map(([jurisdiction, heading]) => {
     const rows = items
       .filter((it) => !it.news && it.jurisdiction === jurisdiction)
@@ -801,7 +824,7 @@ export function renderReleaseTable(rows: Numbered<ReleaseRow>[], summaries: Map<
     });
     return (
       `| ${release.published_at.slice(0, 10)} | [${cell(project.name)}](https://github.com/${project.repo}) | ` +
-      `[${cell(release.tag_name)}](https://github.com/${project.repo}/releases/tag/${encodeURIComponent(release.tag_name)}) | ` +
+      `[${cell(release.tag_name)}](https://github.com/${project.repo}/releases/tag/${encodeURIComponent(release.tag_name)})${alsoText(release.also)} | ` +
       `${cell(summary)} |`
     );
   });
@@ -878,7 +901,7 @@ export function renderVendorTables(
       (it) =>
         `| ${it.date || "—"} | ` +
         `${it.deprecation ? `${DATA_REPORT.deprecationMarker} ` : ""}${it.aiInData ? `${DATA_REPORT.aiMarker} ` : ""}` +
-        `[${vendorTitleLabel(it.title)}](${cell(it.link)}) | ${oneSource ? "" : `${cell(it.source)} | `}` +
+        `[${vendorTitleLabel(it.title)}](${cell(it.link)})${alsoText(it.also)} | ${oneSource ? "" : `${cell(it.source)} | `}` +
         `${cell(summaryText(summaries, it))} |`,
     );
     const header = oneSource ? DATA_REPORT.vendorTableHeaderOneSource : DATA_REPORT.vendorTableHeader;
@@ -921,7 +944,7 @@ export function renderSpottedTable(
   const dated = rows.every((r) => r.published);
   const lines = rows.map(
     (r) =>
-      `| ${dated ? `${(r.published ?? "").slice(0, 10)} | ` : ""}${storyLink(r)} | ${SPOTTED.sources[r.source]} | ` +
+      `| ${dated ? `${(r.published ?? "").slice(0, 10)} | ` : ""}${storyLink(r)}${alsoText(r.also)} | ${SPOTTED.sources[r.source]} | ` +
       `[${SPOTTED.counts(r.source, r.points, r.comments)}](${cell(r.discussionUrl)}) | ` +
       `${claimLabel(r)}${cell(summaryText(summaries, { n: r.n, description: r.description ?? "" }))} |`,
   );
@@ -1072,7 +1095,7 @@ export function renderHfTable(
 export function renderLabPostsTable(posts: Numbered<LabPost>[], summaries: Map<number, string>): string {
   const lines = posts.map(
     (p) =>
-      `| ${p.lastmod.slice(0, 10) || "—"} | [${policyTitleLabel(p.title || p.url)}](${cell(p.url)}) | ${MODELS_PAGE.labs[p.site]} | ` +
+      `| ${p.lastmod.slice(0, 10) || "—"} | [${policyTitleLabel(p.title || p.url)}](${cell(p.url)})${alsoText(p.also)} | ${MODELS_PAGE.labs[p.site]} | ` +
       `${cell(summaryText(summaries, { n: p.n, description: p.content }))} |`,
   );
   return `${MODELS_PAGE.labTableHeader}\n${lines.join("\n")}`;
@@ -1098,7 +1121,7 @@ export function renderNewModelsTable(
 ): string {
   const lines = models.map(
     (m) =>
-      `| ${m.created} | [${cell(m.name)}](https://openrouter.ai/${m.id}) \`${m.id}\`${variantsText(m.variants)} | ` +
+      `| ${m.created} | [${cell(m.name)}](https://openrouter.ai/${m.id}) \`${m.id}\`${variantsText(m.variants)}${alsoText(m.also)} | ` +
       `${contextCell(m.contextLength)} | ` +
       `${cell(summaryText(summaries, m))} |`,
   );

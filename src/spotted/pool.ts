@@ -12,6 +12,7 @@ import { numberRows, type Numbered } from "../reports/summarized-table.ts";
 import type { HnData } from "../sources/hn.ts";
 import type { LobstersData } from "../sources/lobsters.ts";
 import type { DevtoData } from "../sources/devto.ts";
+import type { AlsoLink } from "../core/lines.ts";
 
 export type StorySource = "hn" | "lobsters" | "devto";
 
@@ -32,6 +33,8 @@ export interface Story {
   carried?: true;
   /** Present only when Jev flagged it as a security event (`judgeSecurityStories`); confirmed: the claim is backed. */
   security?: { confirmed: boolean };
+  /** Lines the same-event check dropped as repeats of this one, linked after it (`alsoText`). */
+  also?: AlsoLink[];
 }
 
 /** What a story table row reads (`renderSpottedTable`): a Spotted row, or a Most discussed row from the log. */
@@ -48,6 +51,7 @@ export type StoryRow = Numbered<
     | "description"
     | "opening"
     | "security"
+    | "also"
   > &
     Partial<Pick<Story, "published">>
 >;
@@ -514,7 +518,7 @@ const OTHER_TOPIC = "other";
 /** An Overview "Also talked about" row: a story with the topic Jev routed it to. */
 export type TalkedAboutRow = Pick<
   Story,
-  "id" | "source" | "title" | "url" | "discussionUrl" | "points" | "comments" | "security"
+  "id" | "source" | "title" | "url" | "discussionUrl" | "points" | "comments" | "security" | "also"
 > & {
   topic: string;
 };
