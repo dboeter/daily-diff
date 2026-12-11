@@ -68,6 +68,11 @@ export interface RecordedResponse {
   body: string;
   /** The body failed after `body`'s bytes: a replay delivers them, then fails the same way. */
   bodyError?: string;
+  /**
+   * The request failed before any response (a timeout, a dropped connection); `status` is 0. A
+   * replay throws the same error, so a failure the live run had is no miss.
+   */
+  error?: { name: string; message: string };
 }
 
 export interface Recording {
@@ -165,7 +170,13 @@ export function recordingFetch(
     } catch (err) {
       console.error(`  [recording] request not described, not recorded: ${err}`);
     }
-    const res = await inner(input, init);
+    let res: Response;
+    try {
+      res = await inner(input, init);
+    } catch (err) {
+      if (info?.data) recordFailure(err, info, recording);
+      throw err;
+    }
     if (!info?.data) return res;
     try {
       return tapped(res, info, recording, open);
@@ -174,6 +185,28 @@ export function recordingFetch(
       return res;
     }
   };
+}
+
+function recordFailure(err: unknown, info: RequestInfo, recording: Recording): void {
+  const error =
+    err instanceof Error || err instanceof DOMException
+      ? { name: err.name, message: err.message }
+      : { name: "TypeError", message: String(err) };
+  (recording.entries[info.key] ??= []).push({
+    status: 0,
+    url: redactUrl(info.url),
+    headers: {},
+    body: "",
+    error,
+  });
+}
+
+/** The recorded failure as the fetcher saw it: abort and timeout as DOMException, as fetch throws them. */
+function replayedError({ name, message }: { name: string; message: string }): Error {
+  if (name === "TimeoutError" || name === "AbortError") return new DOMException(message, name);
+  const err = new TypeError(message);
+  if (name !== "TypeError") err.name = name;
+  return err;
 }
 
 function tapped(res: Response, info: RequestInfo, recording: Recording, open: Set<() => void>): Response {
@@ -262,6 +295,7 @@ export function replayingFetch(
       throw new TypeError(`fetch failed (not in the recording: ${info.key})`);
     }
     served.set(info.key, n + 1);
+    if (rec.error) throw replayedError(rec.error);
     const body = NULL_BODY_STATUS.has(rec.status) ? null : replayedBody(rec);
     const res = new Response(body, { status: rec.status, headers: rec.headers });
     Object.defineProperty(res, "url", { value: rec.url });
@@ -298,6 +332,10 @@ function isRecordedResponse(v: unknown): v is RecordedResponse {
     typeof v["url"] === "string" &&
     typeof v["body"] === "string" &&
     (v["bodyError"] === undefined || typeof v["bodyError"] === "string") &&
+    (v["error"] === undefined ||
+      (isRecord(v["error"]) &&
+        typeof v["error"]["name"] === "string" &&
+        typeof v["error"]["message"] === "string")) &&
     isRecord(v["headers"]) &&
     Object.values(v["headers"]).every((h) => typeof h === "string")
   );

@@ -144,6 +144,22 @@ describe("recordingFetch's tap", () => {
     });
   });
 
+  // 2026-12-06: Have your say timed out on CI, and the replay logged the unrecorded request as a miss.
+  it("records a request that failed before any response, and rethrows its error", async () => {
+    const timeout = new DOMException("The operation was aborted due to timeout", "TimeoutError");
+    const { recording, f } = setup((async () => Promise.reject(timeout)) as typeof fetch);
+    await expect(f("https://x.test/slow")).rejects.toBe(timeout);
+    expect(recording.entries["GET https://x.test/slow accept=- body=-"]).toEqual([
+      {
+        status: 0,
+        url: "https://x.test/slow",
+        headers: {},
+        body: "",
+        error: { name: "TimeoutError", message: "The operation was aborted due to timeout" },
+      },
+    ]);
+  });
+
   it("records an unread body as empty at finish, in the order the responses came", async () => {
     let n = 0;
     const { recording, open, f } = setup(
@@ -234,6 +250,25 @@ describe("replayingFetch", () => {
     await expect(reader.read()).rejects.toThrow("terminated");
   });
 
+  it("fails a request that failed before any response the same way, not as a miss", async () => {
+    const rec = emptyRecording();
+    const failed = { status: 0, url: "https://x.test/slow", headers: {}, body: "" };
+    rec.entries["GET https://x.test/slow accept=- body=-"] = [
+      { ...failed, error: { name: "TimeoutError", message: "The operation was aborted due to timeout" } },
+    ];
+    rec.entries["GET https://x.test/gone accept=- body=-"] = [
+      { ...failed, url: "https://x.test/gone", error: { name: "TypeError", message: "fetch failed" } },
+    ];
+    const misses: string[] = [];
+    const f = replayingFetch(stubNetwork({}).fetchStub, rec, { ...opts, liveJev: false }, misses);
+    await expect(f("https://x.test/slow")).rejects.toMatchObject({
+      name: "TimeoutError",
+      message: "The operation was aborted due to timeout",
+    });
+    await expect(f("https://x.test/gone")).rejects.toThrow(TypeError);
+    expect(misses).toEqual([]);
+  });
+
   it("serves a 204 and a 304 without a body", async () => {
     const rec = emptyRecording();
     rec.entries["GET https://x.test/n accept=- body=-"] = [
@@ -297,6 +332,23 @@ describe("readRecording", () => {
     for (const [i, data] of [null, 1, "[]", { ...emptyRecording(), version: 2 }].entries()) {
       expect(() => readRecording(write(`bad-${i}.json.gz`, data))).toThrow("is no recording");
     }
+  });
+
+  it("reads an entry that holds a request's failure", () => {
+    const rec = emptyRecording();
+    rec.entries["k"] = [
+      {
+        status: 0,
+        url: "https://x.test/",
+        headers: {},
+        body: "",
+        error: { name: "TypeError", message: "x" },
+      },
+    ];
+    expect(readRecording(write("failed.json.gz", rec)).entries["k"]![0]!.error).toEqual({
+      name: "TypeError",
+      message: "x",
+    });
   });
 
   it("rejects a recording whose entries are malformed", () => {
