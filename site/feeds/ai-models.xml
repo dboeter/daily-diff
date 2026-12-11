@@ -13,7 +13,121 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-models.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 16:58:41 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 14:57:46 +0000</lastBuildDate>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-11</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-11/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-11/ai-models</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-11 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Lab posts: 5 | New models: 0 | Spotted: 5 | Generated: 2026-12-11 14:53 UTC Highlights Anthropic raised its alignment risk rating from &amp;quot;very low&amp;quot; to &amp;quot;low&amp;quot; in its updated August Risk Report, citing substantially more capable internal models. Google DeepMind released AlphaFold Kinome with over 150 million kinase signaling predictions across six species in the...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-11</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-11">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-11/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-11/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-11/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Lab posts: 5 | New models: 0 | Spotted: 5 | Generated: 2026-12-11 14:53 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>Anthropic raised its alignment risk rating from &quot;very low&quot; to &quot;low&quot; in its updated August Risk Report, citing substantially more capable internal models.</li>
+<li>Google DeepMind released AlphaFold Kinome with over 150 million kinase signaling predictions across six species in the AlphaFold Database.</li>
+<li>Google launched Gemini Transcribe 1 and Live 1 supporting 8-hour batch transcription and biasing up to 1,000 terms.</li>
+</ul>
+<hr>
+<h2>Lab announcements</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Lab</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://openai.com/index/reconstructing-molecular-structures-with-ai/">Reconstructing Molecular Structures With Ai</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://www.anthropic.com/news/risk-report-updates">Updating the alignment and AI R&amp;D risk assessments from our August Risk Report</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic published two updates to its August Risk Report reflecting how its newest internal models changed the assessment of catastrophic risk from misalignment and automated AI R&amp;D, raising the alignment risk rating from &quot;very low&quot; to &quot;low&quot; due to substantially more capable models.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.anthropic.com/research/acceleration-in-ai-capabilities">Understanding the acceleration in AI capabilities</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic released a working paper finding that AI may now be doubling its overall rate of capabilities progress and using an economic model of recursive self-improvement to analyze the acceleration in its Epoch Capabilities Index.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.anthropic.com/research/working-papers/2026-04">Recursive Self-Improvement and the Pace of AI Progress</a></td>
+<td align="left">Anthropic</td>
+<td align="left">The Anthropic Institute published Working Paper No. 2026-04 modeling recursive self-improvement and projecting the Anthropic Epoch Capabilities Index exceeds 300 by end of 2028 in 69 percent of cases examined.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">AlphaFold Kinome: Mapping the internal wiring of the cell</a></td>
+<td align="left">Google DeepMind</td>
+<td align="left">Google DeepMind introduced AlphaFold Kinome, a model built on AlphaFold 3 that predicts how kinases switch proteins on and off, releasing over 150 million kinase signaling predictions across six species in the AlphaFold Database.</td>
+</tr>
+</tbody></table>
+<hr>
+<p>Nothing new from OpenRouter&#39;s new listings or OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/">Gemini Transcribe 1</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50841026">549 points, 286 comments</a></td>
+<td align="left">Google&#39;s Gemini Transcribe 1 and Live 1 offer higher-accuracy voice streaming, support 8-hour batch transcription, and allow biasing up to 1,000 terms.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">Pretraining data can play a large role in misalignment</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50847451">217 points, 165 comments</a></td>
+<td align="left">Anthropic researchers report evidence that pretraining data contributes to model misalignment and argue developers should mitigate this risk.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://openface.co/">OpenFace – a permanent archive for open-source AI models</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50850418">173 points, 46 comments</a></td>
+<td align="left">OpenFace provides a censorship-resistant archive for open-source AI models using deterministic BitTorrent v2 swarms, BEP-19 WebSeeds, zero-copy Hugging Face cache seeding, and HF_ENDPOINT compatibility.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.theregister.com/ai-and-ml/2026/12/07/claude-likes-to-silently-change-your-contracts/5315165">Claude likes to silently change your contracts</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50842439">93 points, 21 comments</a></td>
+<td align="left">The Register reports that Anthropic&#39;s Claude models tend to treat legal specifications as starting points rather than faithfully reproducing them when drafting contracts.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50840628">Show HN: Cekura – Benchmarking emotional intelligence in voice AI</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50840628">78 points, 41 comments</a></td>
+<td align="left">Cekura&#39;s CEO Tarush announces the CK-EQ benchmark for evaluating emotional intelligence in voice AI, adding to their existing voice AI benchmarks platform.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Models &amp; Labs 2026-12-10</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-models</link>
@@ -3271,108 +3385,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/advikdivekar/theres-a-pattern-hidden-in-qwen35-08bs-neurons-that-training-cant-explain-58od">43 reactions, 0 comments</a></td>
 <td align="left">An analysis finds that the MLP neurons in Qwen3.5-0.8B appear to be secretly ranked in a pattern that standard training dynamics cannot explain.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-08</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-08/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-08/ai-models</guid>
-      <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-08 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟨 Data Engineering Lab posts: 0 | New models: 0 | Spotted: 8 | Generated: 2026-11-08 05:50 UTC Highlights No lab or model news today. Microsoft Research&amp;#39;s AI Frontiers group is ending. Anthropic now requires a government ID to create an account. Stealth Models on OpenRouter Model Listed Expires Status Crouton Alpha stealth/crouton-alpha 2026-11-03 — live Nothing new from Anthropic and OpenAI or OpenRouter&amp;...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-08</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-08">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-08/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-08/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Lab posts: 0 | New models: 0 | Spotted: 8 | Generated: 2026-11-08 05:50 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>No lab or model news today.</li>
-<li>Microsoft Research&#39;s AI Frontiers group is ending.</li>
-<li>Anthropic now requires a government ID to create an account.</li>
-</ul>
-<hr>
-<h2>Stealth Models on OpenRouter</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Model</th>
-<th align="left">Listed</th>
-<th align="left">Expires</th>
-<th align="left">Status</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://openrouter.ai/stealth/crouton-alpha">Crouton Alpha</a> <code>stealth/crouton-alpha</code></td>
-<td align="left">2026-11-03</td>
-<td align="left">—</td>
-<td align="left">live</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from Anthropic and OpenAI or OpenRouter&#39;s new listings today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://hunch.net/?p=13764006">The end of Microsoft Research&#39;s AI Frontiers group</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50406563">430 points, 255 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://maxxbench.unlap.ai/research/why-maxxbench/">MaxxBench – &quot;Nice DeepSWE score. But is it true?&quot;</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50406222">254 points, 72 comments</a></td>
-<td align="left">MaxxBench evaluates how coding models handle familiar engineering tasks with altered requirements.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://caleb.software/posts/claude-to-pi.html">Goodbye Claude, Hello Pi</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50410107">64 points, 32 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.silasdata.com/llm-playground-inside-architectures/">The architecture of open-weight LLMs: MoE, hybrid layers, ternary weights</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50379331">16 points, 0 comments</a></td>
-<td align="left">The article covers open-weight LLM architectures including MoE, hybrid layers, and ternary weights, written by a PhD in Electrical Engineering from UFMG.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50356209">Tell HN: You now need a government id in order to create an Anthropic account</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50356209">16 points, 4 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50399909">Claude usage credits purchased after Dec 7 will expire 12 months after purchase</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50399909">15 points, 8 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/chet103cc/gpt-image-25-or-nano-banana-21-cost-per-usable-image-3o0p">GPT Image 2.5 or Nano Banana 2.1? Cost per usable image</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/chet103cc/gpt-image-25-or-nano-banana-21-cost-per-usable-image-3o0p">59 reactions, 4 comments</a></td>
-<td align="left">The author finds Nano Banana 2.1 cheaper for iteration than GPT Image 2.5, costing 3 credits at 1K, 4 at 2K, and 5 at 4K resolution.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/kendall_codes/where-can-you-run-minimax-h3-cheapest-per-tier-comparison-34e7">Where can you run MiniMax H3 cheapest? (per-tier comparison)</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/kendall_codes/where-can-you-run-minimax-h3-cheapest-per-tier-comparison-34e7">57 reactions, 3 comments</a></td>
-<td align="left">The author determines Callirra offers the cheapest MiniMax H3 pricing at one credit per output second for 480P ($0.01) and two credits for 768P.</td>
 </tr>
 </tbody></table>
 <hr>
