@@ -85,3 +85,4 @@ So every high-confidence pair is dropped except 20, which the design keeps, and 
 
 1. **Skills issue and PR (Trends)**: moot, the Skills section was removed (T-169).
 2. **The kept line**: decided 2026-12-07: the kept line links the dropped one ("also on Hacker News"), built in T-168.
+3. **Trends' ranking tables and GitHub Trending news**: decided 2026-12-12 (Daan): left out of the check (the Radar, OpenRouter usage, Hugging Face, Research, Candidates to track, and a project's own repo on GitHub Trending as its News); Trends' Most discussed is checked. The measured cost (about 67,000 Jev tokens a night, 2.2 times the estimate) is accepted.
