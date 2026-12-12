@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { nearPolicyDeadlines, renderDeadlines, upcomingDeadlines } from "../../policy/deadlines.ts";
+import { loadConfig } from "../../core/config.ts";
 
 describe("upcomingDeadlines", () => {
   it("lists open deadlines and calendar dates in the next 30 days, soonest first", () => {
@@ -19,6 +20,30 @@ describe("upcomingDeadlines", () => {
       "B",
       "Last day",
     ]);
+  });
+});
+
+describe("config.yml policy.calendar", () => {
+  const calendar = loadConfig().policy.calendar;
+
+  it("lists the EU data law dates in Coming up once they are within 30 days", () => {
+    const md = renderDeadlines(upcomingDeadlines({}, calendar, "2026-12-13"));
+    expect(md).toContain(
+      "| 2027-01-12 | [Data Act: cloud and data processing providers may no longer charge",
+    );
+    expect(md).toContain("(https://eur-lex.europa.eu/eli/reg/2023/2854/oj)");
+    expect(upcomingDeadlines({}, calendar, "2027-03-01").map((d) => d.date)).toEqual(["2027-03-26"]);
+    expect(upcomingDeadlines({}, calendar, "2027-03-27").map((d) => d.date)).toEqual(["2027-04-02"]);
+    expect(upcomingDeadlines({}, calendar, "2027-11-15").map((d) => d.date)).toEqual([
+      "2027-12-02",
+      "2027-12-11",
+    ]);
+  });
+
+  it("holds no date twice and keeps the dates in order", () => {
+    const dates = calendar.map((c) => `${c.date} ${c.label}`);
+    expect(new Set(dates).size).toBe(dates.length);
+    expect([...calendar.map((c) => c.date)].sort()).toEqual(calendar.map((c) => c.date));
   });
 });
 

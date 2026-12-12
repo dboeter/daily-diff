@@ -79,6 +79,14 @@ const frResults = [
     title: "Agency Information Collection Activities; Extension; Medical Records Privacy Act",
     abstract: "A collection of personal data under the Paperwork Reduction Act.",
   }),
+  frDoc("2026-11", {
+    title: "Privacy Act; Matching Program",
+    abstract: "A computer matching program on personal information of beneficiaries.",
+  }),
+  frDoc("2026-12", {
+    title: "Proposed Agency Information Collection Activities; Comment Request",
+    abstract: "A survey that collects personal information.",
+  }),
   frDoc("2026-10", {
     title: "Privacy Act of 1974; System of Records",
     abstract: "A system of records for the agency's artificial intelligence use case inventory.",

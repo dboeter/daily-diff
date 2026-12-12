@@ -21,7 +21,9 @@ const PAGE_URL = "https://ec.europa.eu/info/law/better-regulation/have-your-say/
  * open, mostly unrelated) and so is kept to titles naming AI. The first alone missed the open "Articles
  * 75c – 75d AI Act Implementing Act" and "Cloud and AI Development Act". The data half of the scope:
  * "data" and "cybersecurity", fuzzy as well, so kept to titles that pass `keywordHit` (a data subject of
- * the scope, such as the Data Act, the GDPR, NIS2 or the CRA).
+ * the scope, such as the Data Act, the GDPR, NIS2 or the CRA). "data" matched 611 initiatives on
+ * 2026-12-12, past the one page of 100 read, but the portal lists the recently moved first: all 11 from
+ * the last six weeks were on that page and none on later ones, so RECENT_DAYS stays covered.
  */
 const SEARCHES: { params: string; titleFilter: ((title: string) => boolean) | null }[] = [
   { params: "text=artificial%20intelligence", titleFilter: null },

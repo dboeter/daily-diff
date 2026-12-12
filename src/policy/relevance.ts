@@ -299,7 +299,7 @@ const AI_KEYWORD_RE =
  * "Privacy Act of 1974; System of Records" notices a day, so that phrase never counts.
  */
 const DATA_KEYWORD_RE =
-  /personal data|personal information|data protection|\bprivacy\b(?! Act of 1974)|\bGDPR\b|e-?Privacy|persoonsgegevens|gegevensbescherming|data (?:sharing|access|broker|space|sovereignty|transfer|retention|localization|localisation)|health data|\bEHDS\b|\bData (?:Governance |Union )?Act\b|Dataverordening|datadeling|gegevensdeling|digital sovereignty|digitale soevereiniteit|sovereign cloud|cloud (?:computing|service|provider|sovereignty|switching)|cloudaanbieder|clouddienst|\bNIS ?2\b|Cyber Resilience Act|Cyberbeveiligingswet|cyberweerbaarheid|Digital Omnibus/i;
+  /personal data|personal information|data protection|\bprivacy\b(?! Act of 1974)|\bGDPR\b|e-?Privacy|persoonsgegevens|gegevensbescherming|\bdata (?:sharing|access|broker|space|sovereignty|transfer|retention|localization|localisation)|health data|gezondheidsgegevens|\bEHDS\b|\bData (?:Governance )?Act\b|Data Union Strategy|Dataverordening|datadeling|gegevensdeling|digital sovereignty|digitale soevereiniteit|sovereign cloud|cloud (?:computing|service|provider|sovereignty|switching)|cloudaanbieder|clouddienst|\bNIS ?2\b|Cyber Resilience Act|Cyberbeveiligingswet|cyberweerbaarheid|Digital Omnibus/i;
 
 /** Names a data subject of the policy scope (DATA_KEYWORD_RE, or the Dutch AVG). */
 export const dataKeywordHit = (i: Pick<PolicyItem, "title" | "description">): boolean => {

@@ -106,7 +106,8 @@ function frItem(d: FrDoc): PolicyItem {
  * records or matching program, and a Paperwork Reduction Act information collection. Several a day; in
  * the Jev lab of 2026-12-12 each one was about data policy yet of no effect outside the US.
  */
-const ROUTINE_NOTICE_RE = /^(?:Privacy Act of 1974|Agency Information Collection Activities)/;
+const ROUTINE_NOTICE_RE =
+  /^(?:Privacy Act(?: of 1974)?;|(?:Proposed )?Agency Information Collection Activities|Information Collection)/;
 const frKeywordHit = (d: FrDoc): boolean => {
   const text = { title: d.title, description: d.abstract ?? "" };
   return ROUTINE_NOTICE_RE.test(d.title) ? aiKeywordHit(text) : keywordHit(text);

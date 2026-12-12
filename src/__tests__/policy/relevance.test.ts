@@ -422,6 +422,8 @@ describe("keywordHit", () => {
     expect(hit("Kamerbrief over de AVG en gegevensdeling")).toBe(true);
     expect(hit("Wetsvoorstel Cyberbeveiligingswet")).toBe(true);
     expect(hit("Digital Omnibus: Parliament vote")).toBe(true);
+    expect(hit("European Data Union Strategy")).toBe(true);
+    expect(hit("Wetsvoorstel over het delen van gezondheidsgegevens")).toBe(true);
     // A US bill named "... Data Act" is data policy too, so it passes the source filter now.
     expect(hit("Protecting Kids' Data Act")).toBe(true);
   });
@@ -431,6 +433,7 @@ describe("keywordHit", () => {
     expect(hit("Cybersecurity call for tenders")).toBe(false);
     expect(hit("Cloud seeding permit for the Colorado River basin")).toBe(false);
     expect(hit("The avg response time of agencies")).toBe(false);
+    expect(hit("New metadata access rules for the archive")).toBe(false);
   });
 
   it("leaves out the Federal Register's daily Privacy Act system-of-records notices", () => {
