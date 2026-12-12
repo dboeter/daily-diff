@@ -366,6 +366,28 @@ data:
     - name: Snowflake on Medium
       url: https://medium.com/feed/snowflake
       cap: 2
+    # Independent and project writing, checked live on 2026-12-12 (candidates
+    # that failed: .scratch/data-and-ai/spec.md). Weekly, Cooperpress, not a
+    # vendor; its 4 issues in the feed all Postgres.
+    - name: Postgres Weekly
+      url: https://postgresweekly.com/rss
+      kind: newsletter
+    # 8 posts in 60 days, all on the engine (releases of DataFusion, Comet and
+    # Ballista, query engineering).
+    - name: Apache DataFusion blog
+      url: https://datafusion.apache.org/blog/feed.xml
+    # 5 posts in 60 days, all table-format engineering (Hudi with Spark,
+    # DuckDB, Iceberg V3).
+    - name: Apache Hudi blog
+      url: https://hudi.apache.org/blog/rss.xml
+    # Logs, Kafka and table-format internals, all on topic; ~1 a month, none
+    # since 2026-08: free when quiet.
+    - name: Jack Vanlightly
+      url: https://jack-vanlightly.com/blog?format=rss
+    # Andy Pavlo's yearly "Databases in <year>" review, early January; all
+    # posts on databases, free the rest of the year.
+    - name: Andy Pavlo
+      url: https://www.cs.cmu.edu/~pavlo/blog/feed.xml
 
 # ── Policy ────────────────────────────────────────────────────────────────────
 # The daily AI Policy report (ai-policy): AI legislation, regulation and

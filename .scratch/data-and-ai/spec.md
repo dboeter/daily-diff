@@ -63,6 +63,31 @@ Measured from the committed archive by `pnpm tsx scripts/data-baseline.ts FROM T
 
 The "4 data rows" under Why counted only rows that open with a date: Spotted tables got their Date column on 2026-12-08. Counting every row, the data page held 36.
 
+## Data newsletters and blogs (milestone 1)
+
+Checked live on 2026-12-12 with the digest's own fetcher and parser (`fetchOk`, `parseFeedItems`), locally. A candidate is added when its feed answers, at least half of its posts of the last 60 days are on data topics (judged by title), it is not vendor marketing, and it is not on Substack (Substack answers 403 to GitHub Actions: `../data-watch/spec.md`). A quiet feed that is wholly on topic is added: it costs nothing when quiet. Added: Postgres Weekly, the Apache DataFusion blog, the Apache Hudi blog, Jack Vanlightly and Andy Pavlo (`data.community` in `config.yml`, each with its measure).
+
+| Candidate                           | Why it is out                                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------------ |
+| Data Engineering Weekly             | Substack (custom domain); 13 posts in 60 days, all on topic                    |
+| Seattle Data Guy                    | Substack; 4 posts in 60 days                                                   |
+| Joe Reis                            | Substack; 11 posts in 60 days, about half on data, the rest events and careers |
+| Materialized View (Chris Riccomini) | Substack; no post since 2025-09                                                |
+| Data News (blef.fr)                 | No feed found: `/rss/`, `/feed`, `/rss.xml` answer 404                         |
+| Start Data Engineering              | No feed found: `/index.xml`, `/rss.xml`, `/feed.xml` answer 404                |
+| Data Engineering Podcast            | Its feed answers 410                                                           |
+| Apache Iceberg, Spark and Kafka     | No blog feed (404); Spark is tracked as a repo instead (milestone 1)           |
+| Apache Arrow blog                   | Release announcements only (10 of 10)                                          |
+| Planet PostgreSQL                   | ~15 posts a day, many vendor posts; Postgres Weekly curates it                 |
+| Phil Eaton                          | 3 of 8 posts in 60 days on databases                                           |
+| Marc Brooker                        | 1 of 5 posts in 60 days on data systems; the rest systems correctness          |
+| Murat Demirbas (Metadata)           | 3 of 10 posts in 60 days on databases; the rest TLA+ and LLMs                  |
+| Robin Moffatt (rmoff.net)           | 2 of 5 posts in 60 days on data (the monthly "Interesting links")              |
+| Netflix Tech Blog                   | 3 of 10 posts in 60 days on data; the rest media, ML and platform              |
+| Airbnb Tech Blog                    | 3 posts in 60 days                                                             |
+| Uber Engineering                    | Its feed answers 406                                                           |
+| Data Elixir                         | 1 item in its feed, none in 60 days                                            |
+
 ## Defaults
 
 The maintainer did not decide these. Each can be overruled at its milestone.
