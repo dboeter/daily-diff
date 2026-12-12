@@ -1,7 +1,7 @@
 /**
- * ArXiv AI papers fetched via the ArXiv API (Atom feed).
+ * ArXiv AI and data papers fetched via the ArXiv API (Atom feed).
  *
- * Strategy: query cs.AI + cs.CL + cs.LG categories for the newest papers,
+ * Strategy: query cs.AI + cs.CL + cs.LG + cs.DB categories for the newest papers,
  * sorted by submission date, keep those submitted after the newest paper the
  * previous run saw (`digests/arxiv-state.json`), then rank by relevance with
  * TypeSafe's Jev decision model when `TYPESAFE_API_KEY` is set (recency
@@ -73,8 +73,13 @@ const ARXIV_MAX_PAGES = 4;
 export const ARXIV_KEPT_PAPERS = 40;
 export const API_URL = "https://export.arxiv.org/api/query";
 
-/** ArXiv categories to search. */
-const CATEGORIES = ["cs.AI", "cs.CL", "cs.LG"];
+/**
+ * ArXiv categories to search. cs.DB (databases) is the data half's: from
+ * 2026-11-10 to 12-09 it had 222 papers, 7.4 a day (8.8 on weekdays, 14 at
+ * most), 5.0 a day of them not cross-listed in the other three, so it adds about
+ * five papers a day to a pool of several hundred, all in its first page.
+ */
+const CATEGORIES = ["cs.AI", "cs.CL", "cs.LG", "cs.DB"];
 
 /** Delay between requests (ArXiv asks for 3s). */
 const REQUEST_DELAY_MS = 3000;
@@ -160,7 +165,10 @@ export function parseArxivEntries(xml: string): ArxivPaper[] {
  * `about_llms` and `about_agents_or_code` sort topic. On their own they leave
  * roughly one paper in six near the top score, more than the 40 the prompt
  * takes, so the others separate papers within that group by what a
- * practitioner can use.
+ * practitioner can use. The data half has its own three, each the counterpart
+ * of an AI one (`about_data_systems`, `about_data_engineering`,
+ * `widely_used_data_systems`), so a data paper is judged on equal terms
+ * (`relevanceOf`).
  */
 const RELEVANCE_QUESTIONS = {
   // A Score, not a noul: a paper can be partly about LLMs, and a noul near 0.5
@@ -200,6 +208,45 @@ const RELEVANCE_QUESTIONS = {
     criteria: {
       true: "The paper studies systems that act in multiple steps, call tools or APIs, or write, repair, or review code",
       false: "The paper studies models that answer in a single step without tools, and not code",
+    },
+  },
+  // The data half's counterparts of about_llms and about_agents_or_code.
+  about_data_systems: {
+    type: "score",
+    instructions:
+      "How central are databases and data management systems to the paper described by `title` and `abstract`?",
+    criteria: [
+      {
+        what: "No database or data management system is involved",
+        examples: ["an LLM reasoning benchmark", "image classification", "optimization theory"],
+      },
+      {
+        what: "A database or data system is one component or tool, not the subject of the paper",
+        examples: [
+          "an agent that stores its memory in a vector database",
+          "a machine learning model trained on a public dataset",
+          "a web application with a database backend",
+        ],
+      },
+      {
+        what: "Databases, data management or data processing systems are the subject of the paper",
+        examples: [
+          "a query optimizer",
+          "a storage engine or table format",
+          "a stream processing system",
+          "data cleaning or integration",
+        ],
+      },
+    ],
+  },
+  about_data_engineering: {
+    type: "noul",
+    instructions:
+      "Is the paper described by `title` and `abstract` about the systems data engineers build and run: query engines, storage, pipelines, streaming or data quality?",
+    criteria: {
+      true: "The paper studies systems that store, move, transform, query or check data in practice",
+      false:
+        "The paper studies theory, data mining or machine learning models, not the systems that run data",
     },
   },
   // Weighed as DOMAIN_APPLICATION_PENALTY: on 2026-10-26 four of ten Research
@@ -251,7 +298,7 @@ const RELEVANCE_QUESTIONS = {
   works_without_training: {
     type: "noul",
     instructions:
-      "If the paper in `abstract` proposes a technique, is that technique applied to existing models without training or fine-tuning them?",
+      "If the paper in `abstract` proposes a technique, is that technique applied to existing models or systems without training or fine-tuning a model?",
     criteria: {
       true: {
         what: "The technique is applied at inference or integration time",
@@ -260,6 +307,7 @@ const RELEVANCE_QUESTIONS = {
           "KV-cache compression",
           "a retrieval pipeline",
           "an agent scaffold or tool",
+          "a query optimization or index",
         ],
       },
       false: {
@@ -282,11 +330,35 @@ const RELEVANCE_QUESTIONS = {
       },
     },
   },
+  widely_used_data_systems: {
+    type: "noul",
+    instructions: "Does `abstract` report results on widely used data systems?",
+    criteria: {
+      true: {
+        what: "Results on, or built into, a widely used database or data engine",
+        examples: [
+          "PostgreSQL",
+          "DuckDB",
+          "Apache Spark",
+          "ClickHouse",
+          "Snowflake",
+          "Apache Kafka",
+          "Apache Iceberg",
+        ],
+      },
+      false: {
+        what: "Results only on a research prototype, a simulator, or no system results",
+        examples: ["a prototype built by the authors", "a cost model evaluated in simulation"],
+      },
+    },
+  },
 };
 
 /**
- * Weights for `relevanceOf`, summing to 1. LLM fit is half, so an off-topic paper
- * (at most 0.5) never outranks a paper about LLMs (at least 0.5).
+ * Weights for `relevanceOf`, summing to 1 per half. Topic fit (LLMs, or data
+ * systems) is half, so an off-topic paper (at most 0.5) never outranks a paper
+ * on either half's topic (at least 0.5). The data half reads `about_data_systems`,
+ * `about_data_engineering` and `widely_used_data_systems` at the same weights.
  */
 const RELEVANCE_WEIGHTS = {
   about_llms: 0.5,
@@ -320,6 +392,10 @@ export interface JevAnswers {
   /** `score` is the probability-weighted level (Σ level × p), between 0 and the top level. */
   about_llms: { score: number };
   about_agents_or_code: { noul: number };
+  /** The data half's (2026-12); absent from traces written before, whose data relevance is then 0. */
+  about_data_systems?: { score: number };
+  about_data_engineering?: { noul: number };
+  widely_used_data_systems?: { noul: number };
   /** Optional: absent from traces written before it was asked, and then no penalty. */
   domain_application?: { noul: number };
   proposes_technique: { noul: number };
@@ -327,18 +403,26 @@ export interface JevAnswers {
   widely_used_models: { noul: number };
 }
 
-/** Weighted relevance in 0–1, less DOMAIN_APPLICATION_PENALTY for a paper serving one outside field. */
+/**
+ * Weighted relevance in 0–1: the higher of the AI half's and the data half's,
+ * each from its own topic questions and the shared ones, less
+ * DOMAIN_APPLICATION_PENALTY for a paper serving one outside field.
+ */
 export function relevanceOf(answers: JevAnswers, codeReleased: boolean): number {
   const domain = answers.domain_application?.noul ?? 0;
-  const weighted =
-    (RELEVANCE_WEIGHTS.about_llms * answers.about_llms.score) / ABOUT_LLMS_MAX_LEVEL +
-    RELEVANCE_WEIGHTS.about_agents_or_code * answers.about_agents_or_code.noul +
-    RELEVANCE_WEIGHTS.training_free_technique *
-      answers.proposes_technique.noul *
-      answers.works_without_training.noul +
-    RELEVANCE_WEIGHTS.widely_used_models * answers.widely_used_models.noul +
-    (codeReleased ? RELEVANCE_WEIGHTS.code_released : 0);
-  const value = weighted * (1 - DOMAIN_APPLICATION_PENALTY * domain);
+  const W = RELEVANCE_WEIGHTS;
+  const shared =
+    W.training_free_technique * answers.proposes_technique.noul * answers.works_without_training.noul +
+    (codeReleased ? W.code_released : 0);
+  const ai =
+    (W.about_llms * answers.about_llms.score) / ABOUT_LLMS_MAX_LEVEL +
+    W.about_agents_or_code * answers.about_agents_or_code.noul +
+    W.widely_used_models * answers.widely_used_models.noul;
+  const data =
+    (W.about_llms * (answers.about_data_systems?.score ?? 0)) / ABOUT_LLMS_MAX_LEVEL +
+    W.about_agents_or_code * (answers.about_data_engineering?.noul ?? 0) +
+    W.widely_used_models * (answers.widely_used_data_systems?.noul ?? 0);
+  const value = (Math.max(ai, data) + shared) * (1 - DOMAIN_APPLICATION_PENALTY * domain);
   // Throw rather than return NaN: a NaN score would sort arbitrarily yet count as a
   // success, so a changed response shape would never trip the recency fallback.
   if (!Number.isFinite(value)) throw new Error(`Unexpected Jev answers: ${JSON.stringify(answers)}`);
@@ -410,10 +494,15 @@ export function buildTraceFile(ranked: RankedPaper[], sources?: SourceCounts): s
         relevance: round(jev.relevance),
         about_llms: round(a.about_llms.score),
         about_agents_or_code: round(a.about_agents_or_code.noul),
+        ...(a.about_data_systems ? { about_data_systems: round(a.about_data_systems.score) } : {}),
+        ...(a.about_data_engineering ? { about_data_engineering: round(a.about_data_engineering.noul) } : {}),
         ...(a.domain_application ? { domain_application: round(a.domain_application.noul) } : {}),
         proposes_technique: round(a.proposes_technique.noul),
         works_without_training: round(a.works_without_training.noul),
         widely_used_models: round(a.widely_used_models.noul),
+        ...(a.widely_used_data_systems
+          ? { widely_used_data_systems: round(a.widely_used_data_systems.noul) }
+          : {}),
         code_released: jev.codeReleased,
         // Rendered = kept for the research state.
         ...(rank <= ARXIV_KEPT_PAPERS ? renderedAt(rank) : droppedFor("cap")),

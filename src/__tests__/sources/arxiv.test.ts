@@ -165,6 +165,24 @@ describe("Jev relevance ranking", () => {
     expect(() => relevanceOf(answers(2, 1, 1, Number.NaN), false)).toThrow(/Unexpected Jev answers/);
   });
 
+  it("judges a data paper on equal terms: the higher of the AI and the data half", () => {
+    const data = (db: number, engineering: number, wide: number) => ({
+      ...answers(0, 0, 0, 0),
+      about_data_systems: { score: db },
+      about_data_engineering: { noul: engineering },
+      widely_used_data_systems: { noul: wide },
+    });
+    // The data counterpart of each AI answer weighs the same.
+    expect(relevanceOf(data(2, 1, 1), true)).toBeCloseTo(relevanceOf(answers(2, 1, 0, 1), true));
+    expect(relevanceOf(data(2, 0, 0), false)).toBeCloseTo(0.5);
+    expect(relevanceOf(data(1, 0.4, 0.3), true)).toBeCloseTo(relevanceOf(answers(1, 0.4, 0, 0.3), true));
+    // Not summed: a paper on both topics scores its better half, plus the shared answers.
+    const both = { ...data(2, 1, 0), about_llms: { score: 2 }, about_agents_or_code: { noul: 0.5 } };
+    expect(relevanceOf(both, false)).toBeCloseTo(0.5 + 0.2);
+    // Answers saved before the data questions: the data half is 0.
+    expect(relevanceOf(answers(2, 1, 1, 1), true)).toBeCloseTo(1);
+  });
+
   it("detects code and model links in an abstract", () => {
     expect(hasCodeLink("Code is available at https://github.com/org/repo.")).toBe(true);
     expect(hasCodeLink("Project page: https://org.github.io/proj/")).toBe(true);
@@ -229,6 +247,21 @@ describe("Jev relevance ranking", () => {
     );
     expect(file.papers[0].domain_application).toBe(0.97);
     expect(file.domain_application_penalty).toBe(DOMAIN_APPLICATION_PENALTY);
+  });
+
+  it("traces the data half's answers when Jev gave them", () => {
+    const withData = {
+      ...answers(0, 0, 1, 0),
+      about_data_systems: { score: 1.98765 },
+      about_data_engineering: { noul: 0.9 },
+      widely_used_data_systems: { noul: 0.4 },
+    };
+    const file = JSON.parse(buildTraceFile([{ paper: paper("a"), jev: { ...jev(0.9), answers: withData } }]));
+    expect(file.papers[0]).toMatchObject({
+      about_data_systems: 1.988,
+      about_data_engineering: 0.9,
+      widely_used_data_systems: 0.4,
+    });
   });
 
   /**
@@ -354,5 +387,25 @@ describe("fetchArxivData", () => {
     const pending = fetchArxivData("2026-10-19", null);
     await vi.runAllTimersAsync();
     expect(await pending).toMatchObject({ papers: [], fetchSuccess: false });
+  });
+
+  it("reads cs.DB beside cs.AI, cs.CL and cs.LG", async () => {
+    vi.stubEnv("TYPESAFE_API_KEY", "");
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const urls: string[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      urls.push(String(input));
+      return { ok: true, text: async () => "<feed></feed>" } as Response;
+    });
+    vi.useFakeTimers();
+    const pending = fetchArxivData("2026-10-19", null);
+    await vi.runAllTimersAsync();
+    await pending;
+    expect(urls.map((u) => new URL(u).searchParams.get("search_query"))).toEqual([
+      "cat:cs.AI",
+      "cat:cs.CL",
+      "cat:cs.LG",
+      "cat:cs.DB",
+    ]);
   });
 });
