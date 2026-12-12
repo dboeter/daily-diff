@@ -157,6 +157,22 @@ describe("buildMessage", () => {
   });
 });
 
+describe("buildTeamsCard on a day before the page-id rename (2026-12-13)", () => {
+  it("finds Data Platforms' highlights under its old id, and links the page by its id now", () => {
+    const card = buildTeamsCard(
+      "2026-12-12",
+      { "ai-data": ["Old key."], "data-stack": ["Stack."] },
+      BASE_URL,
+    );
+    const content = card.attachments[0]!.content;
+    expect(JSON.stringify(content.body)).toContain("+ Old key.");
+    expect(content.actions.map((a) => a.url)).toEqual([
+      `${BASE_URL}/#2026-12-12/data-platforms`,
+      `${BASE_URL}/#2026-12-12/data-stack`,
+    ]);
+  });
+});
+
 describe("buildTeamsCard", () => {
   const card = buildTeamsCard(
     "2026-10-17",

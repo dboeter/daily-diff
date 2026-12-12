@@ -19,6 +19,7 @@ import {
   isReportId,
   REPORT_LABELS,
   REPORTS,
+  reportFileIds,
   WORDMARK,
   type ReportId,
 } from "../core/strings.ts";
@@ -123,7 +124,12 @@ const TEAMS_REPORT_IDS = ["data-platforms", "data-stack"] as const satisfies Rep
  */
 export function buildTeamsCard(date: string, highlights: ReportHighlights, pagesUrl?: string) {
   const PAGES_URL = resolvePagesUrl(pagesUrl);
-  const pages = TEAMS_REPORT_IDS.filter((id) => highlights[id]?.length);
+  // A day before the page-id rename keys a page's highlights by its old id (a notify run by hand).
+  const highlightsOf = (id: ReportId) =>
+    reportFileIds(id)
+      .map((name) => highlights[name])
+      .find((h) => h?.length);
+  const pages = TEAMS_REPORT_IDS.filter((id) => highlightsOf(id));
   return {
     type: "message",
     attachments: [
@@ -149,7 +155,7 @@ export function buildTeamsCard(date: string, highlights: ReportHighlights, pages
               // A TextBlock parses Markdown (`*`, `_`, `[x](y)`, a leading `- `), which
               // LLM-written highlights can contain by accident; a TextRun is plain
               // text, so the highlight needs no escaping.
-              ...highlights[id]!.map((h) => ({
+              ...highlightsOf(id)!.map((h) => ({
                 type: "RichTextBlock",
                 inlines: [{ type: "TextRun", text: gutterLine(h) }],
               })),
