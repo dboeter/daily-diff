@@ -307,14 +307,18 @@ export const dataKeywordHit = (i: Pick<PolicyItem, "title" | "description">): bo
   return AVG_RE.test(text) || DATA_KEYWORD_RE.test(text);
 };
 
+/** Names AI. */
+export const aiKeywordHit = (i: Pick<PolicyItem, "title" | "description">): boolean => {
+  const text = `${i.title} ${i.description}`;
+  return AI_ACRONYM_RE.test(text) || AI_KEYWORD_RE.test(text);
+};
+
 /**
  * Names AI or a data subject of the scope: the source-side filter (`federalregister.ts`, `congress.ts`,
  * `tweedekamer.ts`, `internetconsultatie.ts`) and, without Jev, the fallback's keyword step.
  */
-export const keywordHit = (i: Pick<PolicyItem, "title" | "description">): boolean => {
-  const text = `${i.title} ${i.description}`;
-  return AI_ACRONYM_RE.test(text) || AI_KEYWORD_RE.test(text) || dataKeywordHit(i);
-};
+export const keywordHit = (i: Pick<PolicyItem, "title" | "description">): boolean =>
+  aiKeywordHit(i) || dataKeywordHit(i);
 
 /**
  * Names a watchlist entry as a whole token, case-insensitively: no letter or

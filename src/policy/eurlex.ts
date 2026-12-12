@@ -58,7 +58,9 @@ export function celexStage(celex: string): string | null {
 
 /**
  * The scope's subjects as they appear in EU act titles, matched case-insensitively. Phrases, not "data":
- * hundreds of titles name statistical, fisheries or customs data. Jev judges what the titles let in.
+ * hundreds of titles name statistical, fisheries or customs data. Not "cybersecurity": it brought in ENISA's
+ * annual accounts (lab, 2026-12-12); NIS2 and CRA acts name their act number, which the watchlist adds.
+ * Jev judges what the titles let in.
  */
 const TITLE_TERMS = [
   "artificial intelligence",
@@ -70,8 +72,6 @@ const TITLE_TERMS = [
   "data space",
   "health data",
   "cloud",
-  "cybersecurity",
-  "network and information systems",
   "cyber resilience",
 ];
 

@@ -5,7 +5,8 @@
  *
  * Federal Register: every document published in the window (one request; ~100
  * a day), kept when its title or abstract names AI or a data subject of the
- * policy scope (`keywordHit`; full-text search was noise in the spike), when it is a presidential document (Jev drops
+ * policy scope (`keywordHit`; full-text search was noise in the spike; a
+ * routine notice only when it names AI, ROUTINE_NOTICE_RE), when it is a presidential document (Jev drops
  * proclamations), or when a docket/RIN is on `policy.watchlist.us_federal`.
  * Regulations.gov: an "artificial intelligence" search over Notices, Proposed
  * Rules and Rules posted in the window (one request), AI only: it adds the
@@ -17,7 +18,7 @@
 
 import type { PolicyItem } from "./items.ts";
 import type { PolicySourceContext } from "./sources.ts";
-import { keywordHit, watchlisted } from "./relevance.ts";
+import { aiKeywordHit, keywordHit, watchlisted } from "./relevance.ts";
 import { apiKeyFor, fetchOk } from "../core/http.ts";
 import { daysBefore } from "../core/date.ts";
 
@@ -100,6 +101,17 @@ function frItem(d: FrDoc): PolicyItem {
   };
 }
 
+/**
+ * Routine notices that name personal data by law, kept only when they name AI: a Privacy Act system of
+ * records or matching program, and a Paperwork Reduction Act information collection. Several a day; in
+ * the Jev lab of 2026-12-12 each one was about data policy yet of no effect outside the US.
+ */
+const ROUTINE_NOTICE_RE = /^(?:Privacy Act of 1974|Agency Information Collection Activities)/;
+const frKeywordHit = (d: FrDoc): boolean => {
+  const text = { title: d.title, description: d.abstract ?? "" };
+  return ROUTINE_NOTICE_RE.test(d.title) ? aiKeywordHit(text) : keywordHit(text);
+};
+
 async function fetchFrDocs(since: string): Promise<FrDoc[]> {
   const params = new URLSearchParams({
     per_page: String(FR_PER_PAGE),
@@ -161,10 +173,7 @@ export async function fetchFederalRegister(ctx: PolicySourceContext): Promise<Po
   const frItems = frDocs
     .map((d) => ({ d, item: frItem(d) }))
     .filter(
-      ({ d, item }) =>
-        keywordHit({ title: d.title, description: d.abstract ?? "" }) ||
-        d.type === "Presidential Document" ||
-        watchlisted(item, watchlist),
+      ({ d, item }) => frKeywordHit(d) || d.type === "Presidential Document" || watchlisted(item, watchlist),
     )
     .map(({ item }) => item);
   const frDockets = new Set(frDocs.map(frDocket));

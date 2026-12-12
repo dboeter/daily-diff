@@ -1,6 +1,6 @@
 # 10: Fetched stories that matter lose the selection
 
-Status: needs-triage
+Status: resolved
 Findings: 12 [high], see `../review.md`
 
 ## Problem
@@ -18,7 +18,7 @@ Related: issue 08 covers news no source fetches, and its last item asks the same
 
 - [x] Same event, several submissions: rank the event once, by its best or summed points, before the row cap (Jev's same-event check already groups them after selection)
 - [x] The Hacker News cap of 6 rows a page on a launch day: keep it, or let it grow with the number of stories over the topic bar (kept, 2026-12-11)
-- [ ] AI Policy: replay the four dropped items in the Jev lab (`scripts/jev-lab.ts`) and decide whether a jurisdiction with no kept item takes its best item near the bar, as a data section does
+- [x] AI Policy: replay the four dropped items in the Jev lab (`scripts/jev-lab.ts`) and decide whether a jurisdiction with no kept item takes its best item near the bar, as a data section does
 - [x] Review repo: a story the Overview lists ("Also talked about", `talked-about.json`) counts as shown. `scripts/collect.sh` and `scripts/candidates.py` do not read that file, so the TPU story reads as `excluded`
 
 ## Comments
@@ -46,3 +46,14 @@ Related: issue 08 covers news no source fetches, and its last item asks the same
   - The 11-10 launch day itself: 11 HN models stories cut (8 at 0.66 or more), under the old 5-point floor. The trace keeps no points, so how many would pass the 30-point floor cannot be counted.
   - Decision (maintainer, 2026-12-11): keep the cap of 6. The points floor already keeps the models page to stories with real discussion, and most stories the cap cuts show the next day.
 - 2026-12-11: the AI Policy replay, the one open box, moved to roadbook T-158 (milestone M-24, Data & AI Policy).
+- 2026-12-12, T-158 (M-24): the four policy items replayed in the Jev lab (`scripts/jev-lab.ts add 10-policy-items.json`, the items as `candidates.json` of 11-09 and 11-10 holds them), under the old AI-only question and the new data & AI question:
+
+  | Item | Old: keep, relevance | New: keep, relevance | New: topic, significance, US impact |
+  | --- | --- | --- | --- |
+  | FDA: classification of the digital cervical cytology slide imaging system with AI (Federal Register) | drop, 0.753 | drop, 0.717 | 0.81, 0.73, 0.34 |
+  | "GOP bucks Trump on Nvidia" (Politico US) | drop, 0.344 | drop, 0.379 | 0.40, 0.73, 1.78 |
+  | "Local data center fights are fueling a wider backlash" (Politico US) | drop, 0.144 | drop, 0.283 | 0.34, 0.49, 0.75 |
+  | "Mooi dat onze overheid achterloopt met AI" (Binnenlands Bestuur) | drop, 0.371 | drop, 0.298 | 0.52, 0.30, — |
+
+  The FDA rule fails only the US impact gate; the other three fail the topic or the relevance bar. On the seven lab days (2026-12-05 … 12-11, `../../data-and-ai/spec.md`), a jurisdiction left empty would have taken mostly US notices Jev judged of no effect outside the US, an off-topic EU proposal and a Dutch education paper.
+  - Decision (maintainer, 2026-12-12): no fill rule. A jurisdiction with no kept item stays empty. The last box is closed.
