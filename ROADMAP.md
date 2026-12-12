@@ -21,7 +21,7 @@ Requirements:
 - [ ] T-226 Old links keep working (to do)
 - [ ] T-227 Check the switch day with a replay (to do)
 
-### M-26 Data & AI 5: the front door says Data & AI (active, 1 of 4 tickets done)
+### M-26 Data & AI 5: the front door says Data & AI (active, 2 of 4 tickets done)
 
 Request: Refocus the whole daily diff on "Data & AI" (2026-12-11), equal halves, for data & AI practitioners. Milestone 5 of 6, after milestones 2 to 4, see the spec.
 
@@ -34,8 +34,8 @@ Requirements:
 - [ ] R5 A grep of README, docs/, site/, GLOSSARY, AGENTS.md and src/ prompts for AI-first phrasing ("AI and the data stack", "AI coding agents, AI policy and the data engineering stack", "loosely about AI") finds none outside the archive and dated history, and pnpm test, lint and typecheck pass (open)
 
 - [x] T-221 Data first in the reading order (done)
-- [ ] T-222 README, docs and site copy for Data & AI (in progress)
-- [ ] T-223 Banner and social image for Data & AI (to do)
+- [x] T-222 README, docs and site copy for Data & AI (done)
+- [ ] T-223 Banner and social image for Data & AI (in progress)
 - [ ] T-224 The digest-wide prompts give data and AI equal standing (to do)
 
 ### M-23 Data & AI 2: split the data page into Data Platforms and Data Stack (active, 3 of 4 tickets done)

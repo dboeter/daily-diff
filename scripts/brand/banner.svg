@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="720" viewBox="0 0 2560 720">
+  <!-- README banner, rendered to site/banner.png by scripts/render-brand.sh. The Gutter look (AGENTS.md):
+       green and red mean added and going away; the hunk lists the digest's halves, data first. -->
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=block");
+    .title { font: 600 162px "IBM Plex Sans"; fill: #DCE3DE; letter-spacing: -2px; }
+    .tagline { font: 400 54px "IBM Plex Sans"; fill: #8C968F; }
+    .hunk { font: 400 46px "IBM Plex Mono"; fill: #DCE3DE; white-space: pre; }
+    .head { fill: #8C968F; }
+    .add { fill: #4CC38A; }
+    .del { fill: #F0716A; }
+  </style>
+  <rect x="2" y="2" width="2556" height="716" rx="48" fill="#0E1110" stroke="#232A26" stroke-width="4"/>
+  <g transform="translate(132 210) scale(4.6875)">
+    <rect width="64" height="64" rx="14" fill="#1A1F1C"/>
+    <g stroke-width="7" stroke-linecap="round">
+      <path d="M13.5 25.5h15M21 18v15M39.5 25.5h11" stroke="#4CC38A"/>
+      <path d="M13.5 45.5h15M39.5 45.5h4" stroke="#F0716A"/>
+    </g>
+  </g>
+  <text class="title" x="524" y="333">daily diff</text>
+  <text class="tagline" x="530" y="440">What changed overnight in</text>
+  <text class="tagline" x="530" y="510">data &amp; AI.</text>
+  <g>
+    <rect x="1440" y="112" width="1000" height="496" rx="28" fill="#151917" stroke="#232A26" stroke-width="4"/>
+    <path d="M1442 210h996v296h-996z" fill="#14231C"/>
+    <path d="M1442 506h996v72a28 28 0 0 1 -28 28h-940a28 28 0 0 1 -28 -28z" fill="#241B19"/>
+    <text class="hunk head" x="1486" y="178">@@ every morning @@</text>
+    <text class="hunk" x="1486" y="276"><tspan class="add">+</tspan> Data platforms, data stack</text>
+    <text class="hunk" x="1486" y="374"><tspan class="add">+</tspan> AI agents and models</text>
+    <text class="hunk" x="1486" y="472"><tspan class="add">+</tspan> Data &amp; AI policy: EU, NL, US</text>
+    <text class="hunk" x="1486" y="570"><tspan class="del">−</tspan> the noise</text>
+  </g>
+</svg>

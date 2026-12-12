@@ -1,4 +1,4 @@
-<img src="site/banner.png" width="100%" alt="daily diff: what changed overnight in AI and the data stack. A diff hunk: + AI agents and models, + AI policy: EU, NL, US, + Data engineering, − the noise">
+<img src="site/banner.png" width="100%" alt="daily diff: what changed overnight in data &amp; AI. A diff hunk: + Data platforms, data stack, + AI agents and models, + Data &amp; AI policy: EU, NL, US, − the noise">
 
 # Daily Diff
 
