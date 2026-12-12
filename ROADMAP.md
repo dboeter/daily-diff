@@ -33,7 +33,7 @@ Requirements:
 - [ ] R4 The prompts that frame the whole digest give data and AI equal standing: Spotted's other criterion and examples, the Overview's lists (Also talked about, Policy talk) and the Weekly Diff writer; none assumes a story is about AI (open)
 - [ ] R5 A grep of README, docs/, site/, GLOSSARY, AGENTS.md and src/ prompts for AI-first phrasing ("AI and the data stack", "AI coding agents, AI policy and the data engineering stack", "loosely about AI") finds none outside the archive and dated history, and pnpm test, lint and typecheck pass (open)
 
-- [ ] T-221 Data first in the reading order (to do)
+- [ ] T-221 Data first in the reading order (in progress)
 - [ ] T-222 README, docs and site copy for Data & AI (to do)
 - [ ] T-223 Banner and social image for Data & AI (to do)
 - [ ] T-224 The digest-wide prompts give data and AI equal standing (to do)
