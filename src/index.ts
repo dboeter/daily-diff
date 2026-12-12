@@ -813,6 +813,8 @@ async function main(): Promise<void> {
         ...shownNews.map((s) => storyLine(s, "project_news")),
         ...spottedRows.map((s) => storyLine(s)),
         ...talkedAbout.map((t): Earlier => ({ id: t.id, kind: "talked_about", title: t.title, url: t.url })),
+        // Trends' Most discussed is decided first (on a weekly run), so a post repeating one goes.
+        ...discussed.map((s) => storyLine(s)),
       ],
       earlierLines: earlierDays,
     });
@@ -1012,6 +1014,9 @@ async function main(): Promise<void> {
             const s = storyById.get(t.id);
             return s ? [storyLineOf(s, "talked_about", "overview")] : [];
           }),
+          ...(savedIds.has("ai-trends") ? discussed : []).map((s) =>
+            storyLineOf(s, "spotted_story", "ai-trends"),
+          ),
           ...(savedIds.has("ai-data") ? discussion.rows : []).map((r): Line => ({
             id: r.id,
             kind: "feed_post",

@@ -134,7 +134,10 @@ export interface Earlier {
 /** A line Jev is asked about. */
 type Judged = Pick<Earlier, "id" | "kind" | "title" | "url" | "description">;
 
-export const storyLine = (s: Story, kind: LineKind = "spotted_story"): Earlier => ({
+export const storyLine = (
+  s: Pick<Story, "id" | "title" | "url" | "description">,
+  kind: LineKind = "spotted_story",
+): Earlier => ({
   id: s.id,
   kind,
   title: s.title,

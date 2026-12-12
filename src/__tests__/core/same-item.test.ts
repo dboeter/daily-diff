@@ -154,6 +154,15 @@ describe("withRewordedTitles: a reworded vendor note is the reported note", () =
     expect(sameItems).toEqual([]);
   });
 
+  it("leaves a reworded note that changes a count to the same-event check (Lakebase, 11-23 and 11-26)", () => {
+    const four = "Lakebase is now available in four additional Azure regions";
+    const five = "Lakebase is now available in five additional Azure regions";
+    const s: DataState = { reported: { [asStateItem(note(four, "2026-11-20")).id]: "2026-11-23" } };
+    const { items, sameItems } = withRewordedTitles([note(five, "2026-11-20")], s, "2026-11-26");
+    expect(items[0]!.formerTitles).toBeUndefined();
+    expect(sameItems).toEqual([]);
+  });
+
   it("leaves stage items and stable-id notes to their own keys", () => {
     const { items } = withRewordedTitles([note(NEW, "2026-11-23", { stableId: true })], state, "2026-11-26");
     expect(items[0]!.formerTitles).toBeUndefined();

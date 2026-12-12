@@ -284,12 +284,16 @@ const titleWords = (title: string): Set<string> =>
 const REWORDED_TITLE_SHARE = 0.8;
 /** Shared words a reworded note needs at least: two short titles share a word by chance. */
 const REWORDED_MIN_WORDS = 4;
+/** A count, version or quantifier, in words or digits: two titles that differ in one say different things. */
+const NUMBER_WORD =
+  /\d|^(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|first|second|third|all|no|new)$/;
 
 /**
  * Notes reworded since an earlier day reported them: a note keyed on title + date (no stage, no
  * stable id) that the state does not hold, dated as a reported note whose title it shares most words
- * with (REWORDED_TITLE_SHARE of the shorter), gets that title in `formerTitles`, so its state key's
- * alias is the reported one. A coming-soon note and a note without those words are never one note:
+ * with (REWORDED_TITLE_SHARE of the shorter) and no other count or version (`NUMBER_WORD`), gets
+ * that title in `formerTitles`, so its state key's alias is the reported one; a reworded note that
+ * changes a number is left to the same-event check, which reads both. A coming-soon note and a note without those words are never one note:
  * the GA note that follows is news. The state keys hold no vendor, so the date and the words decide.
  * On 2026-11-26 BigQuery's TabFM note of 11-24 came back as new, "is the default model used by"
  * reworded to "as the default model for".
@@ -311,7 +315,13 @@ export function withRewordedTitles(
       if (r.date !== i.date || COMING_SOON_RE.test(r.title) !== COMING_SOON_RE.test(i.title)) return false;
       const other = titleWords(r.title);
       const shared = [...own].filter((w) => other.has(w)).length;
-      return shared >= REWORDED_MIN_WORDS && shared >= REWORDED_TITLE_SHARE * Math.min(own.size, other.size);
+      // "four additional regions" then "five additional regions" (Lakebase, 11-23 and 11-26) is an update.
+      const changed = [...own, ...other].filter((w) => !(own.has(w) && other.has(w)));
+      return (
+        shared >= REWORDED_MIN_WORDS &&
+        shared >= REWORDED_TITLE_SHARE * Math.min(own.size, other.size) &&
+        !changed.some((w) => NUMBER_WORD.test(w))
+      );
     });
     if (!match) return i;
     sameItems.push({

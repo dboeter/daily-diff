@@ -119,7 +119,8 @@ export function trackedLines(t: Tracked, modelsState: ReportedState | null, date
       ...(i.description ? { description: i.description.slice(0, DESCRIPTION_CHARS) } : {}),
       label: i.source,
     })),
-    ...t.vendor.items.map((i): Line => ({
+    // The over-cap notes too: they show as "Also new" links under their table.
+    ...[...t.vendor.items, ...(t.vendor.alsoNew ?? [])].map((i): Line => ({
       id: vendorId(i.id),
       kind: "vendor_note",
       page: "ai-data",
@@ -179,9 +180,12 @@ export function applyLineCheck(t: Tracked, drop: ReadonlySet<string>, dateStr: s
     vendor: {
       ...t.vendor,
       items: numberRows(t.vendor.items.filter((i) => !drop.has(vendorId(i.id)))),
+      ...(t.vendor.alsoNew ? { alsoNew: t.vendor.alsoNew.filter((i) => !drop.has(vendorId(i.id))) } : {}),
       observedState: withReported(
         t.vendor.observedState,
-        t.vendor.items.filter((i) => drop.has(vendorId(i.id))).map(asStateItem),
+        [...t.vendor.items, ...(t.vendor.alsoNew ?? [])]
+          .filter((i) => drop.has(vendorId(i.id)))
+          .map(asStateItem),
         dateStr,
       ),
     },
@@ -225,12 +229,16 @@ export function attachAlso(also: ReadonlyMap<string, AlsoLink[]>, targets: AlsoT
   for (const r of targets.labs) for (const p of r.newItems) add(p, labId(p));
   for (const m of targets.catalog?.newModels ?? []) add(m, modelId(m.id));
   for (const i of targets.policy.items) add(i, policyId(i.id));
-  for (const i of targets.vendor.items) add(i, vendorId(i.id));
+  for (const i of [...targets.vendor.items, ...(targets.vendor.alsoNew ?? [])]) add(i, vendorId(i.id));
   for (const s of targets.stories) add(s, s.id);
 }
 
 /** A community story as a line, and the link a kept line carries when it is dropped: its discussion. */
-export const storyLineOf = (s: Story, kind: Line["kind"], page: string): Line => ({
+export const storyLineOf = (
+  s: Pick<Story, "id" | "source" | "title" | "url" | "description">,
+  kind: Line["kind"],
+  page: string,
+): Line => ({
   id: s.id,
   kind,
   page,

@@ -116,7 +116,7 @@ Requirements:
 - [ ] T-208 AWS analytics release notes (to do)
 - [ ] T-209 Measure the data half two weeks later (to do)
 
-### M-20 One event, one line (active, 2 of 2 tickets done)
+### M-20 One event, one line (waiting for human, 2 of 2 tickets done)
 
 Request: Duplicate events check should apply to ALL content. I often notice duplicates, so we should do that.
 

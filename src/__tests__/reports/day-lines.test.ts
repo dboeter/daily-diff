@@ -201,6 +201,15 @@ describe("applyLineCheck", () => {
 });
 
 describe("applyLineCheck: review fixes", () => {
+  it("compares the over-cap vendor notes, which show as Also new links, and drops them like the rest", () => {
+    const t = day();
+    t.vendor.alsoNew = [vendorItem("v2", "TabFM is the default model for AI.PREDICT")];
+    expect(trackedLines(t, null, DATE).map((l) => l.id)).toContain("vendor:v2");
+    const shown = applyLineCheck(t, new Set(["vendor:v2"]), DATE);
+    expect(shown.vendor.alsoNew).toEqual([]);
+    expect(Object.keys(shown.vendor.observedState.reported)).toHaveLength(1);
+  });
+
   it("records a dropped policy item and vendor note in the observed state, which a skipped page saves", () => {
     const t = applyLineCheck(day(), new Set(["policy:a", "policy:b", "vendor:v1"]), DATE);
     expect(t.policy.items).toEqual([]);

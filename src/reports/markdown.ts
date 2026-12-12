@@ -888,7 +888,7 @@ export function renderVendorTables(
   for (const section of VENDOR_SECTIONS) {
     const links = alsoNew
       .filter((it) => vendorSection(it.vendor) === section)
-      .map((it) => `[${vendorTitleLabel(it.title)}](${it.link})`);
+      .map((it) => `[${vendorTitleLabel(it.title)}](${it.link})${alsoText(it.also)}`);
     const also = links.length ? `*${DATA_REPORT.alsoNew}* ${links.join(" · ")}` : "";
     // Deprecations first, then newest first (undated last); a row keeps its number, so its summary follows it.
     const sectionItems = items
