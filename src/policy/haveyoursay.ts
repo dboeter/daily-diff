@@ -1,5 +1,5 @@
 /**
- * The Commission's "Have your say" portal (no key): AI-related initiatives,
+ * The Commission's "Have your say" portal (no key): initiatives on data and AI,
  * snapshotted every run. An initiative is a stage item, reported again when
  * its stage changes or a new feedback period opens; an open feedback period's
  * end date is its deadline. `brpapi` is the undocumented backend of the public
@@ -8,6 +8,7 @@
 
 import type { PolicyItem } from "./items.ts";
 import type { PolicySourceContext } from "./sources.ts";
+import { keywordHit } from "./relevance.ts";
 import { fetchOk } from "../core/http.ts";
 import { daysBefore } from "../core/date.ts";
 
@@ -15,15 +16,20 @@ const SEARCH_URL = "https://ec.europa.eu/info/law/better-regulation/brpapi/searc
 const PAGE_URL = "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives";
 
 /**
- * Two searches: "artificial intelligence" (20 initiatives on 2026-10-14, any
- * status; it finds the Digital Omnibus, whose title names no AI) and the open
- * initiatives matching "AI", which is a fuzzy full-text search (39 open, mostly
- * unrelated) and so is kept to titles naming AI. The first alone missed the
- * open "Articles 75c – 75d AI Act Implementing Act" and "Cloud and AI Development Act".
+ * "artificial intelligence" (20 initiatives on 2026-10-14, any status; it finds the Digital Omnibus,
+ * whose title names no AI) and the open initiatives matching "AI", which is a fuzzy full-text search (39
+ * open, mostly unrelated) and so is kept to titles naming AI. The first alone missed the open "Articles
+ * 75c – 75d AI Act Implementing Act" and "Cloud and AI Development Act". The data half of the scope:
+ * "data" and "cybersecurity", fuzzy as well, so kept to titles that pass `keywordHit` (a data subject of
+ * the scope, such as the Data Act, the GDPR, NIS2 or the CRA). "data" matched 611 initiatives on
+ * 2026-12-12, past the one page of 100 read, but the portal lists the recently moved first: all 11 from
+ * the last six weeks were on that page and none on later ones, so RECENT_DAYS stays covered.
  */
-const SEARCHES = [
-  { params: "text=artificial%20intelligence", aiTitleOnly: false },
-  { params: "text=AI&feedbackStatus=OPEN", aiTitleOnly: true },
+const SEARCHES: { params: string; titleFilter: ((title: string) => boolean) | null }[] = [
+  { params: "text=artificial%20intelligence", titleFilter: null },
+  { params: "text=AI&feedbackStatus=OPEN", titleFilter: (t) => AI_TITLE_RE.test(t) },
+  { params: "text=data", titleFilter: (t) => keywordHit({ title: t, description: "" }) },
+  { params: "text=cybersecurity", titleFilter: (t) => keywordHit({ title: t, description: "" }) },
 ];
 const AI_TITLE_RE = /\bAI\b|artificial intelligence/i;
 
@@ -80,7 +86,11 @@ function currentStatus(statuses: Status[]): (Status & { start: string }) | null 
 }
 
 /** The search response's initiatives that are open or recently moved, as stage items. */
-export function parseInitiatives(json: unknown, now: Date, aiTitleOnly = false): PolicyItem[] {
+export function parseInitiatives(
+  json: unknown,
+  now: Date,
+  titleFilter: ((title: string) => boolean) | null = null,
+): PolicyItem[] {
   const content = (json as { initiativeResultDtoPage?: { content?: Initiative[] } }).initiativeResultDtoPage
     ?.content;
   if (!Array.isArray(content)) throw new Error("unexpected response shape");
@@ -89,7 +99,7 @@ export function parseInitiatives(json: unknown, now: Date, aiTitleOnly = false):
   const items: PolicyItem[] = [];
   for (const i of content) {
     const title = (i.shortTitle ?? "").trim();
-    if (!title || (aiTitleOnly && !AI_TITLE_RE.test(title))) continue;
+    if (!title || (titleFilter && !titleFilter(title))) continue;
     const status = currentStatus(i.currentStatuses ?? []);
     if (!status) continue;
     const open = status.receivingFeedbackStatus === "OPEN" && !!status.feedbackEndDate;
@@ -117,9 +127,9 @@ export function parseInitiatives(json: unknown, now: Date, aiTitleOnly = false):
 }
 
 /**
- * Both searches; one failing is logged and skipped, both failing throws. Every
+ * Every search; one failing is logged and skipped, all failing throws. Every
  * initiative with a status the parser reads counts as listed: most days none is
- * AI and recent, and that is a quiet portal, not a broken source (`nextZeroSince`).
+ * in scope and recent, and that is a quiet portal, not a broken source (`nextZeroSince`).
  * One the parser cannot read is not counted, so a changed API still reads as quiet.
  */
 export async function fetchHaveYourSay(ctx: PolicySourceContext): Promise<PolicyItem[]> {
@@ -131,7 +141,7 @@ export async function fetchHaveYourSay(ctx: PolicySourceContext): Promise<Policy
     try {
       const res = await fetchOk(`${SEARCH_URL}?language=EN&size=100&${search.params}`);
       const json: unknown = await res.json();
-      for (const item of parseInitiatives(json, ctx.now, search.aiTitleOnly)) {
+      for (const item of parseInitiatives(json, ctx.now, search.titleFilter)) {
         byId.set(item.id, item);
       }
       // parseInitiatives has checked the shape.

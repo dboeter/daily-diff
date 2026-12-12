@@ -18,7 +18,7 @@ The set of reports of one cadence published for one day; there is a Daily Digest
 _Avoid_: Edition, run output
 
 **Daily Digest**:
-The digest published every day: AI Agents, AI Models & Labs, AI Policy, Data Platforms and Data Stack.
+The digest published every day: AI Agents, AI Models & Labs, Data & AI Policy, Data Platforms and Data Stack.
 
 **Weekly Digest**:
 The digest published once a week, alongside that day's Daily Digest: the Trends page.
@@ -65,7 +65,7 @@ The Overview's list of the day's most-discussed community stories that no page s
 The Overview's list of the day's most-discussed policy-topic community stories, beside Also talked about and not competing with it for slots.
 
 **Coming up**:
-The dated items of the next 30 days: AI Policy's deadlines and calendar dates, Data Platforms' Action required dates, Stealth Model expiries. All pages' items are listed on the Overview and in the Telegram message; AI Policy also ends with its own.
+The dated items of the next 30 days: Data & AI Policy's deadlines and calendar dates, Data Platforms' Action required dates, Stealth Model expiries. All pages' items are listed on the Overview and in the Telegram message; Data & AI Policy also ends with its own.
 
 ### Tracking
 
@@ -101,7 +101,7 @@ A line that reports an event another line shows, today or on the last two publis
 _Avoid_: Duplicate (for two lines on one event; a duplicate is one item listed twice)
 
 **Same-event Check**:
-The check that keeps one line per event across the pages' rows and bullets of every kind (not the prose, the standing tables or Trends' ranking tables): in code for the same item (a release shown before, a mailed copy of an AI Policy item), by Jev for the same event. A primary source stays over a Hot Issue, and a Hot Issue over a community story; the line that stays links each Repeat it replaced ("also on Hacker News").
+The check that keeps one line per event across the pages' rows and bullets of every kind (not the prose, the standing tables or Trends' ranking tables): in code for the same item (a release shown before, a mailed copy of a Data & AI Policy item), by Jev for the same event. A primary source stays over a Hot Issue, and a Hot Issue over a community story; the line that stays links each Repeat it replaced ("also on Hacker News").
 _Avoid_: Dedup
 
 **Vendor Feed**:

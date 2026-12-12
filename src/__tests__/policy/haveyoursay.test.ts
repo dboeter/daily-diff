@@ -91,9 +91,9 @@ describe("fetchHaveYourSay", () => {
     const urls: string[] = [];
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
       urls.push(String(input));
-      // Everything from the open-"AI" search, nothing from the "artificial intelligence" one.
+      // Everything from the open-"AI" search, nothing from the others.
       return new Response(
-        JSON.stringify(urls.length === 1 ? { initiativeResultDtoPage: { content: [] } } : FIXTURE),
+        JSON.stringify(urls.length === 2 ? FIXTURE : { initiativeResultDtoPage: { content: [] } }),
       );
     });
     const items = await fetchHaveYourSay({
@@ -102,10 +102,49 @@ describe("fetchHaveYourSay", () => {
       dateStr: "2026-10-14",
       state: null,
     });
-    expect(urls).toHaveLength(2);
+    expect(urls).toHaveLength(4);
     expect(urls[1]).toContain("feedbackStatus=OPEN");
     // 19293 (data centres) is open but names no AI.
     expect(items.map((i) => i.id).sort()).toEqual(["hys:14628", "hys:19292"]);
+  });
+
+  it("searches 'data' and 'cybersecurity', keeping titles on a data subject of the policy scope", async () => {
+    const open = [
+      {
+        frontEndStage: "ADOPTION_WORKFLOW",
+        receivingFeedbackStatus: "OPEN",
+        feedbackStartDate: "2026/10/01 10:00:00",
+        feedbackEndDate: "2026/11/30 23:59:59",
+      },
+    ];
+    const page = (content: object[]) => ({ initiativeResultDtoPage: { content } });
+    const urls: string[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      urls.push(String(input));
+      const url = String(input);
+      if (url.includes("text=data"))
+        return new Response(
+          JSON.stringify(
+            page([
+              { id: 1, shortTitle: "Data Act – model contractual terms", currentStatuses: open },
+              { id: 2, shortTitle: "Fisheries data collection framework", currentStatuses: open },
+            ]),
+          ),
+        );
+      if (url.includes("text=cybersecurity"))
+        return new Response(
+          JSON.stringify(page([{ id: 3, shortTitle: "NIS2 – implementing rules", currentStatuses: open }])),
+        );
+      return new Response(JSON.stringify(page([])));
+    });
+    const items = await fetchHaveYourSay({
+      config: {} as PolicyConfig,
+      now: NOW,
+      dateStr: "2026-10-14",
+      state: null,
+    });
+    expect(urls.some((u) => u.includes("text=data"))).toBe(true);
+    expect(items.map((i) => i.id).sort()).toEqual(["hys:1", "hys:3"]);
   });
 
   it("lists an initiative both searches return once", async () => {
@@ -158,7 +197,7 @@ describe("fetchHaveYourSay", () => {
     expect(listed).toHaveBeenCalledWith(3);
   });
 
-  it("throws when both searches fail", async () => {
+  it("throws when every search fails", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("", { status: 500 }));
     vi.spyOn(console, "error").mockImplementation(() => {});
     await expect(

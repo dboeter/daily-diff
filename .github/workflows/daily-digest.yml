@@ -107,15 +107,15 @@ jobs:
           # the SDK uses the Anthropic API.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
-          # Jev: arXiv ranking for Trends' Research, Spotted topics, AI Policy and vendor relevance,
-          # trending scope. Unset: no Research papers; Spotted, AI Policy and vendor items fall back to
+          # Jev: arXiv ranking for Trends' Research, Spotted topics, Data & AI Policy and vendor relevance,
+          # trending scope. Unset: no Research papers; Spotted, Data & AI Policy and vendor items fall back to
           # keyword rules, trending scope to search topic labels.
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
-          # Open States (AI Policy, US states); unset skips that source.
+          # Open States (Data & AI Policy, US states); unset skips that source.
           PLURAL_API_KEY: ${{ secrets.PLURAL_API_KEY }}
-          # api.data.gov key: Congress.gov and Regulations.gov (AI Policy, US federal); unset skips those two.
+          # api.data.gov key: Congress.gov and Regulations.gov (Data & AI Policy, US federal); unset skips those two.
           USA_GOV_API_KEY: ${{ secrets.USA_GOV_API_KEY }}
-          # AgentMail inbox subscribed to the Commission's digital-strategy mailing (AI Policy, EU); unset skips it.
+          # AgentMail inbox subscribed to the Commission's digital-strategy mailing (Data & AI Policy, EU); unset skips it.
           AGENTMAIL_API_KEY: ${{ secrets.AGENTMAIL_API_KEY }}
           DIGEST_REPO: ${{ github.repository }}
           DIGEST_FORCE_WEEKLY: ${{ inputs.force_weekly && '1' || '' }}

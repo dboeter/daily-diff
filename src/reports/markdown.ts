@@ -551,7 +551,7 @@ export const MAX_HIGHLIGHTS = 3;
 /**
  * A Highlights section as every page shows it: its bullets on consecutive lines (a model may put a
  * blank line between them, which renders as a loose list) and at most `max` of them, the first
- * ones (each cut is logged). A section without bullets (AI Policy's prose) is returned as it is.
+ * ones (each cut is logged). A section without bullets (Data & AI Policy's prose) is returned as it is.
  * Trends passes its whole prose with no cap: its Signals lists are tightened too.
  */
 export function tidyHighlights(section: string, tag: string, max: number = MAX_HIGHLIGHTS): string {

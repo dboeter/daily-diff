@@ -449,8 +449,10 @@ data:
       page: data-stack
 
 # ── Policy ────────────────────────────────────────────────────────────────────
-# The daily AI Policy report (ai-policy): AI legislation, regulation and
-# official guidance in the EU, the Netherlands and the US.
+# The daily Data & AI Policy report (ai-policy): data and AI legislation, regulation
+# and official guidance in the EU, the Netherlands and the US. In scope: AI; data
+# protection and privacy; data sharing and access; cloud and data sovereignty; the
+# cybersecurity rules that bind data platforms (NIS2, the CRA).
 #   reader_profile  who the report is for; Jev's US impact question reads it
 #   watchlist       files that always appear when they move, per jurisdiction;
 #                   an item naming an entry skips the Jev drop (lists may be empty)
@@ -468,30 +470,47 @@ data:
 #                   Rijksoverheid platform's feeds take their search as JSON)
 
 policy:
-  # The sector examples are illustrations only: clients span many sectors.
+  # Read by the policy prompts and by Jev's US impact question.
   reader_profile: >-
-    An AI practitioner based in the Netherlands, advising commercial companies of
-    roughly 500–1,500 employees across many sectors (e.g. retail, insurance,
-    banking), mostly serving the Dutch market. They deploy and integrate AI built
-    by others, largely from US vendors.
+    A data and AI practitioner in the Netherlands: a data engineer, data scientist
+    or AI engineer who builds data platforms and deploys AI in EU organisations,
+    on US clouds and data platforms (Databricks, Snowflake, Azure, AWS, Google
+    Cloud) and with models largely from US vendors.
   # Watchlisted items are always kept. Text is matched against each item's title,
   # description and link.
   watchlist:
     # Procedures (yyyy/nnnn(TYPE)) are fetched from the European Parliament API
     # and reported when their stage moves; act numbers (yyyy/nnnn) join the
     # EUR-Lex title search.
+    #
+    # The data law entries were checked on 2026-12-12: procedure numbers and their status on the European
+    # Parliament's Legislative Observatory (oeil.europarl.europa.eu/oeil/en/procedure-file?reference=…),
+    # act numbers on the act's text in the Official Journal (publications.europa.eu/resource/celex/3…).
+    # The GDPR (2016/679) is not watchlisted: most EDPB and Autoriteit Persoonsgegevens items cite it, and
+    # a watchlisted item is kept without Jev. Jev judges them; data_law below still links them.
     eu:
-      - 2025/0359(COD) # Digital Omnibus on AI (amends the AI Act)
+      - 2025/0359(COD) # Digital Omnibus on AI (amends the AI Act); completed, Regulation (EU) 2026/1744
       - 2022/0272(COD) # Cyber Resilience Act
       - 2024/1689 # AI Act
       - 2024/2847 # Cyber Resilience Act
       # EU data law, also linked from the data report (data_law below).
+      # Digital Omnibus, COM(2025) 837: amends the GDPR, the ePrivacy Directive, the Data Act and NIS2,
+      # repeals the Data Governance Act. Awaiting committee decision (ITRE and LIBE) on 2026-12-12.
+      - 2025/0360(COD)
+      # Cloud and AI Development Act, COM(2026) 502. Awaiting committee decision (ITRE and IMCO) on 2026-12-12.
+      - 2026/0138(COD)
       - 2023/2854 # Data Act
       - 2022/868 # Data Governance Act
       - 2022/2555 # NIS2 Directive
+      - 2025/327 # European Health Data Space
+      - 2025/2518 # GDPR procedural rules (cross-border enforcement)
     # Tweede Kamer dossier numbers (Kamerstuk): bills, reported from the Tweede
     # Kamer vote on (Eerste Kamer, Staatsblad from KOOP). Dutch implementation
     # acts are named after the EU regulation, so keywords never find them.
+    # The Dutch data law acts are in force, so none is watched (Tweede Kamer and Eerste Kamer dossiers, read
+    # 2026-12-12): Cyberbeveiligingswet (NIS2) 36764, in force 2026-08-15 (Stb. 2026, 189); Uitvoeringswet
+    # dataverordening 36733 (Stb. 2025, 372); Uitvoeringswet datagovernanceverordening 36451 (Stb. 2024, 347).
+    # The EHDS implementation bill has no dossier number yet (announced for 2027 in dossier 36825's papers).
     nl:
       - "36875" # Uitvoeringswet verordening cyberweerbaarheid (CRA)
     # Federal Register / Regulations.gov dockets (NIST-2026-0100) and RINs
@@ -500,15 +519,28 @@ policy:
     # bills (NDAA, appropriations); still reported only from passing a chamber.
     us_federal: []
     us_states: []
-  # Matched like the watchlist (whole token, title, description and link).
+  # The data report's EU data law links: a kept EU or Dutch policy item that names one of these (matched
+  # like the watchlist: whole token, title, description and link) or a data subject of the policy scope
+  # (`isDataLaw`, src/policy/relevance.ts). Act and procedure numbers as checked for the watchlist above.
   data_law:
+    - 2016/679
+    - GDPR
     - 2023/2854
-    - 2022/868
-    - 2022/2555
     - Data Act
+    - 2022/868
     - Data Governance Act
+    - 2022/2555
     - NIS2
     - NIS 2
+    - 2024/2847
+    - Cyber Resilience Act
+    - 2025/327
+    - European Health Data Space
+    - EHDS
+    - 2025/2518
+    - 2025/0360(COD)
+    - 2026/0138(COD)
+    - Cloud and AI Development Act
   feeds:
     # The AI Office's news, on the Commission's digital-strategy site; ~10 items.
     # Answers HTTP 403 to GitHub's runners (every run 2026-10-22..10-26).
@@ -589,16 +621,47 @@ policy:
   # Dated milestones for the "Coming up" section, shown in the 30 days
   # before. AI Act dates as amended by the Digital Omnibus on AI (OJ 2026-07-24),
   # from the Commission's AI Act Service Desk timeline, read 2026-10-14.
+  # Data law dates: each from the act's own text in the Official Journal, read 2026-12-12 on the
+  # Publications Office's copy (publications.europa.eu/resource/celex/3<year>R<number>); the link is the
+  # act's EUR-Lex ELI address. The article that sets the date is in the entry's comment.
   calendar:
     - date: 2026-12-02
       label: "AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends"
       link: https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act
+    # Data Act Art. 29(1)
+    - date: 2027-01-12
+      label: "Data Act: cloud and data processing providers may no longer charge for switching"
+      link: https://eur-lex.europa.eu/eli/reg/2023/2854/oj
+    # EHDS Art. 105
+    - date: 2027-03-26
+      label: "European Health Data Space: the regulation applies"
+      link: https://eur-lex.europa.eu/eli/reg/2025/327/oj
+    # Regulation (EU) 2025/2518 Art. 37
+    - date: 2027-04-02
+      label: "GDPR procedural rules for cross-border enforcement apply"
+      link: https://eur-lex.europa.eu/eli/reg/2025/2518/oj
     - date: 2027-08-02
       label: "AI Act: one AI regulatory sandbox per Member State operational"
       link: https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act
+    # Data Act Art. 50
+    - date: 2027-09-12
+      label: "Data Act: unfair-terms rules (Chapter IV) apply to long-running contracts concluded before 2025-09-12"
+      link: https://eur-lex.europa.eu/eli/reg/2023/2854/oj
     - date: 2027-12-02
       label: "AI Act: high-risk rules (Annex III) apply"
       link: https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act
+    # CRA Art. 71(2)
+    - date: 2027-12-11
+      label: "Cyber Resilience Act applies in full"
+      link: https://eur-lex.europa.eu/eli/reg/2024/2847/oj
     - date: 2028-08-02
       label: "AI Act: high-risk rules for products under Annex I apply"
       link: https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act
+    # EHDS Art. 105
+    - date: 2029-03-26
+      label: "European Health Data Space: patient summaries, ePrescriptions and eDispensations, and the secondary use of health data (Chapter IV), apply"
+      link: https://eur-lex.europa.eu/eli/reg/2025/327/oj
+    # EHDS Art. 105
+    - date: 2031-03-26
+      label: "European Health Data Space: medical images, lab results and discharge reports apply"
+      link: https://eur-lex.europa.eu/eli/reg/2025/327/oj

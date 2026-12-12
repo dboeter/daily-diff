@@ -1,7 +1,7 @@
 /**
  * Page prompts: the row summaries of Trends (its Hugging Face table included),
- * the models page, AI Policy, the data report and Spotted; the prose of Trends,
- * AI Policy and the data report; and highlights.json from the pages. The agents and
+ * the models page, Data & AI Policy, the data report and Spotted; the prose of Trends,
+ * Data & AI Policy and the data report; and highlights.json from the pages. The agents and
  * models pages' Highlights, the repo sections and the shared prompt rules are in
  * prompts.ts.
  */
@@ -144,13 +144,13 @@ export function buildPolicySummariesPrompt(
     (it) =>
       `${it.title} (${it.source}, ${it.published.slice(0, 10)}${it.stage ? `, stage: ${it.stage}` : ""}) — ${it.description || "(no description)"}`,
   );
-  return `You are a policy analyst covering AI legislation, regulation and official guidance. The reader: ${readerProfile}
+  return `You are a policy analyst covering data and AI legislation, regulation and official guidance. The reader: ${readerProfile}
 
 Below are ${items.length} numbered items from official sources and news & commentary outlets, new as of ${dateStr}, each with its source, date and text.
 
 ${list}
 
-${summaryLine("1-2 sentences")} — what was published or decided. Add a second sentence only when the text states what the item means for organisations that deploy AI; otherwise write one sentence.
+${summaryLine("1-2 sentences")} — what was published or decided. Add a second sentence only when the text states what the item means for organisations that work with data or AI; otherwise write one sentence.
 - Never write about the text itself ("the provided text", "the text does not specify"): leave out what it does not say.
 - Ground every sentence only in the given text. Do not invent obligations, dates, stages or legal status.
 - If the text is empty, say only what the title shows.
@@ -177,7 +177,7 @@ export function buildPolicyProsePrompt(
   const deadlineBlock = nearDeadlines.length
     ? `\nOpen deadlines of items reported on earlier days (not new today; you may mention one in a sentence, not as a highlight of its own):\n${nearDeadlines.map((d) => `- ${d.date}: [${d.title}](${d.link}) (${d.source})`).join("\n")}\n`
     : "";
-  return `You are a policy analyst covering AI legislation, regulation and official guidance in the EU, the Netherlands and the US. The reader: ${readerProfile}
+  return `You are a policy analyst covering data and AI legislation, regulation and official guidance in the EU, the Netherlands and the US. The reader: ${readerProfile}
 
 Below is today's table of new items from official sources and news & commentary outlets, ${dateStr}; the Summary column holds summaries of each item.
 
@@ -576,7 +576,7 @@ export function dropNoHighlightRows(
 }
 
 // A period after one of these, or inside a dotted abbreviation (U.S., E.U.), ends no
-// sentence: AI Policy prose cites "Art. 50", "the U.S. Senate" and
+// sentence: Data & AI Policy prose cites "Art. 50", "the U.S. Senate" and
 // deadlines such as "closes Nov. 9". A sentence that really ends on "Dec." runs on.
 const ABBREVIATIONS = new Set([
   ...["jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec"],
@@ -660,7 +660,7 @@ const UNCONFIRMED = plainText(SECURITY.unconfirmed);
 
 /**
  * The items of a report's `## Highlights` as plain text: each bullet, or each paragraph of a prose
- * section (AI Policy), whole and with its going-away sign. NO_HIGHLIGHT_NOTE, a failure notice and
+ * section (Data & AI Policy), whole and with its going-away sign. NO_HIGHLIGHT_NOTE, a failure notice and
  * an unconfirmed security claim are no items.
  */
 function highlightItems(md: string): string[] {
@@ -731,7 +731,7 @@ export const buildWeeklyArticlePrompt = (
   dateStr: string,
 ): string => `You write "Weekly Diff", the weekly article of Daily Diff, a digest for AI practitioners and data engineers at a Dutch data consultancy. The reader works with coding agents, LLM APIs, Databricks, Snowflake and the open-source data stack, has clients in the EU and the Netherlands, and did not read every daily page.
 
-Below are the items the digest showed from ${from} to ${dateStr}, by day and page. ${WEEK_SOURCE_NOTE} After the items come the weekly Trends tables and the open AI Policy dates. They are your only source. A "row" in the rules below is one such item or one table row. State nothing about the part of a text that was cut. An issue's body is its reporter's account, and a story's text is its page's own description.
+Below are the items the digest showed from ${from} to ${dateStr}, by day and page. ${WEEK_SOURCE_NOTE} After the items come the weekly Trends tables and the open Data & AI Policy dates. They are your only source. A "row" in the rules below is one such item or one table row. State nothing about the part of a text that was cut. An issue's body is its reporter's account, and a story's text is its page's own description.
 
 Write one article of 700–1000 words on what changed this week and what it means for this reader.
 

@@ -1,0 +1,45 @@
+[
+ {
+  "id": "us-fr:2026-22593",
+  "title": "Health and Human Services Department: Medical Devices; Hematology and Pathology Devices; Classification of the Digital Cervical Cytology Slide Imaging System With Artificial Intelligence Algorithm",
+  "link": "https://www.federalregister.gov/documents/2026/11/05/2026-22593/medical-devices-hematology-and-pathology-devices-classification-of-the-digital-cervical-cytology",
+  "published": "2026-11-05",
+  "description": "Rule. The Food and Drug Administration (FDA) is classifying the digital cervical cytology slide imaging system with artificial intelligence algorithm into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the digital cervical cytology slide imaging system with artificial intelligence algorithm. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens. (Docket No. FDA-2026-N-12384; FDA-2026-N-12384)",
+  "source": "Federal Register",
+  "jurisdiction": "us_federal",
+  "jevOnly": false
+ },
+ {
+  "id": "000001a1-c358-d0f3-a5f5-dbfc41ed0000",
+  "title": "‘This is a serious national security issue.’ GOP bucks Trump on Nvidia",
+  "link": "https://www.politico.com/news/2026/11/09/republicans-trump-china-nvidia-scandal-01157896",
+  "published": "2026-11-10T03:25:17.000Z",
+  "description": "Republican lawmakers are weighing probes of Nvidia CEO Jensen Huang and looking to capitalize on the scandal engulfing the tech titan to tighten chip restrictions on China.",
+  "source": "Politico US",
+  "jurisdiction": "us_federal",
+  "jevOnly": false,
+  "news": true
+ },
+ {
+  "id": "000001a1-bcd7-dc5e-abb5-bef720ef0000",
+  "title": "Local data center fights are fueling a wider backlash",
+  "link": "https://www.politico.com/news/2026/11/08/local-data-center-fights-are-fueling-a-wider-backlash-01154911",
+  "published": "2026-11-08T20:27:44.000Z",
+  "description": "Victories at the ballot box on Tuesday are emboldening activists to press state lawmakers and put opposition to data center expansion on the agenda for 2028.",
+  "source": "Politico US",
+  "jurisdiction": "us_federal",
+  "jevOnly": false,
+  "news": true
+ },
+ {
+  "id": "https://www.binnenlandsbestuur.nl/digitaal/mooi-dat-onze-overheid-achterloopt-met-ai",
+  "title": "Mooi dat onze overheid achterloopt met AI",
+  "link": "https://www.binnenlandsbestuur.nl/digitaal/mooi-dat-onze-overheid-achterloopt-met-ai",
+  "published": "2026-11-09T05:00:00.000Z",
+  "description": "De lijst met bedrijven die massaal medewerkers ontslaan omdat ze hopen dat ze vervangen kunnen worden door AI, is schier oneindig. Het kabinet wil zelfs 25.000 ambtenaren wegbezuinigen door in te zetten op AI. Maar is AI een bezuiniging-tool? Is het slim om AI daarvoor in te zetten? Is het slim om mensen weg te bezuinigen met AI? En kan het goed nieuws zijn dat onze overheid achterloopt qua AI?",
+  "source": "Binnenlands Bestuur",
+  "jurisdiction": "nl",
+  "jevOnly": false,
+  "news": true
+ }
+]

@@ -39,7 +39,7 @@ export const NO_HIGHLIGHT_NOTE = "No item stands out today.";
 export const REPORTS = {
   "ai-agents": { emoji: "🟪", color: "#9D7BDB", name: "AI Agents", label: "agents" },
   "ai-models": { emoji: "🟦", color: "#55ACEE", name: "AI Models & Labs", label: "models" },
-  "ai-policy": { emoji: "🟧", color: "#F4900C", name: "AI Policy", label: "policy" },
+  "ai-policy": { emoji: "🟧", color: "#F4900C", name: "Data & AI Policy", label: "policy" },
   // Id ai-data until the page ids migrate (spec, milestone 6).
   "ai-data": { emoji: "🟨", color: "#FDCB58", name: "Data Platforms", label: "data" },
   "data-stack": { emoji: "🟡", color: "#FDCB58", name: "Data Stack", label: "data-stack" },
@@ -67,7 +67,7 @@ export const REPORT_ABOUT: Record<ReportId, string> = {
   "ai-models":
     "New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models",
   "ai-policy":
-    "New AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates",
+    "New data and AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates",
   "ai-data":
     "Databricks, Snowflake, Azure / Fabric, AWS and GCP: vendor changes that need action, release notes and the vendors' open-source repos",
   "data-stack":
@@ -322,7 +322,7 @@ export const DATA_REPORT = {
   actionTableHeader: "| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |",
   /** Marks an AI feature in a data platform (`aiInData`) in the Item cell. */
   aiMarker: "🤖",
-  /** The last section, code only: links to today's AI Policy items that are EU data law. */
+  /** The last section, code only: links to today's Data & AI Policy items that are EU data law. */
   dataLawHeading: "EU data law",
   noNewItems: "No vendor items, releases, hot issues or news in the tracked data projects, skipping report.",
   stackNoNewItems: "No releases, hot issues or news in the open-source data stack, skipping report.",

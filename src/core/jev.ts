@@ -1,5 +1,5 @@
 /**
- * TypeSafe Jev client, shared by ArXiv, trending, AI Policy, the data report's
+ * TypeSafe Jev client, shared by ArXiv, trending, Data & AI Policy, the data report's
  * vendor feeds and Spotted routing; `judgeItems` is the cached judgment of the
  * last four (`routeStories`, `src/spotted/topics.ts`, for Spotted).
  *
@@ -149,7 +149,7 @@ export function saveItemsFile(cache: ItemsFile<unknown>, file: string): void {
 }
 
 // ---------------------------------------------------------------------------
-// Cached judgments (AI Policy, the data report's vendor items, trending classification,
+// Cached judgments (Data & AI Policy, the data report's vendor items, trending classification,
 // Spotted routing)
 // ---------------------------------------------------------------------------
 
@@ -178,7 +178,7 @@ export interface VerdictEntry<A> {
 export type VerdictCache<A> = ItemsFile<VerdictEntry<A>>;
 
 /**
- * Under this confidence a score answer is unknown, not low: the bar of AI Policy's US impact gate
+ * Under this confidence a score answer is unknown, not low: the bar of Data & AI Policy's US impact gate
  * and the data report's significance.
  */
 export const LOW_CONFIDENCE = 0.4;

@@ -43,15 +43,15 @@ A diff shows what changed and leaves the rest alone. The digest does the same: a
 
 ## What you get
 
-| Page             | Cadence | In one line                                                                                           |
-| ---------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| AI Agents        | daily   | Releases, hot issues and news of the coding agents and agent tooling it tracks                        |
-| AI Models & Labs | daily   | New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models |
-| AI Policy        | daily   | New AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates         |
-| Data Platforms   | daily   | Databricks, Snowflake, Azure / Fabric, AWS and GCP: vendor changes that need action and release notes |
-| Data Stack       | daily   | Releases, hot issues and news of the open-source data stack it tracks, and posts from its blogs       |
-| Trends           | Mondays | What is rising: tools, models, papers and the week's most discussed stories                           |
-| Weekly Diff      | Mondays | One article on what changed in the week and what it means                                             |
+| Page             | Cadence | In one line                                                                                            |
+| ---------------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| AI Agents        | daily   | Releases, hot issues and news of the coding agents and agent tooling it tracks                         |
+| AI Models & Labs | daily   | New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models  |
+| Data & AI Policy | daily   | New data and AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates |
+| Data Platforms   | daily   | Databricks, Snowflake, Azure / Fabric, AWS and GCP: vendor changes that need action and release notes  |
+| Data Stack       | daily   | Releases, hot issues and news of the open-source data stack it tracks, and posts from its blogs        |
+| Trends           | Mondays | What is rising: tools, models, papers and the week's most discussed stories                            |
+| Weekly Diff      | Mondays | One article on what changed in the week and what it means                                              |
 
 Each day also has an overview with every page's highlights and the dated items of the next 30 days. [Reports and sources](docs/reports.md) describes every page and where its data comes from.
 

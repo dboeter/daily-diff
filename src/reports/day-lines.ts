@@ -1,7 +1,7 @@
 /**
  * The day's Tracked lines for the same-event check (`dropLineRepeats`, `src/spotted/same-event.ts`):
  * the releases and hot issues of every project section, each data page's Releases this week, the
- * lab posts and New on OpenRouter rows of the models page, the AI Policy items and the vendor notes,
+ * lab posts and New on OpenRouter rows of the models page, the Data & AI Policy items and the vendor notes,
  * in page order; then the same data without the dropped lines, and with each kept line's links to
  * the lines dropped as its repeats ("also on …").
  */

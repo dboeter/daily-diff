@@ -1,6 +1,6 @@
 # Data & AI: one digest, two equal halves
 
-Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed in Roadbook, M-22 to M-27, one per milestone below. Milestones 1 (M-22, the sources) and 2 (M-23, the split) were built on 2026-12-12; the rest is not built.
+Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed in Roadbook, M-22 to M-27, one per milestone below. Milestones 1 (M-22, the sources), 2 (M-23, the split) and 3 (M-24, Data & AI Policy) were built on 2026-12-12; the rest is not built.
 
 ## Why
 
@@ -142,3 +142,51 @@ Data Platforms took the platform and vendor stories: "ClickHouse Acquires Xata",
 - **Rule** (Defaults above): over Data Stack's first four weeks, if it was skipped, or held fewer than 3 items besides "Quiet today", on more than half the days, it moves to Mondays. Items count as the rows and bullets a reader sees: repo section releases, hot issues and news, Releases this week rows, News & discussion rows and Spotted rows.
 - **Review date: 2027-01-11**, four weeks after 2026-12-14, the first daily run that can publish Data Stack. If the page first runs later, the review moves by the same days.
 - **At the review**: count each of the 28 days against the rule, put the numbers and a recommendation to the maintainer, and record the maintainer's decision here. Data Stack moves to Mondays only on that decision.
+
+## Milestone 3: the Jev lab, AI only against data & AI (2026-12-12)
+
+Before the new keep question shipped, `scripts/jev-lab.ts` judged the policy items of seven publication days both ways. The old judgment is the AI-only question over the items the old sources fetch (`pool-before.json`, fetched by the code of `main` at `a2a8129`). The new judgment is the data & AI question over the items the widened sources fetch (`pool.json`, this branch). Both pools were fetched on 2026-12-12, as a first run sees them. The old answers came from the saved production verdicts where the item was at the same stage (140 items), and Jev answered the rest (17 old, 174 new). The new answers for the 35 US items were asked again once the new `reader_profile` was written, since Jev's US impact question reads it; the table holds those. The counts are Jev keeps; watchlisted items are kept whatever Jev says and are counted apart.
+
+| Published  | Old: items | Old: kept | New: items | New: kept | Watchlisted | Kept only new | Kept only old |
+| ---------- | ---------- | --------- | ---------- | --------- | ----------- | ------------- | ------------- |
+| 2026-12-11 | 30         | 2         | 31         | 4         | 0           | 2             | 0             |
+| 2026-12-10 | 35         | 3         | 37         | 7         | 1           | 4             | 0             |
+| 2026-12-09 | 26         | 4         | 28         | 7         | 0           | 3             | 0             |
+| 2026-12-08 | 24         | 3         | 27         | 8         | 0           | 5             | 0             |
+| 2026-12-07 | 26         | 3         | 27         | 5         | 0           | 2             | 0             |
+| 2026-12-06 | 3          | 0         | 3          | 0         | 0           | 0             | 0             |
+| 2026-12-05 | 7          | 0         | 7          | 0         | 0           | 0             | 0             |
+| **7 days** | **151**    | **15**    | **160**    | **31**    | **1**       | **16**        | **0**         |
+
+Older stage items in the new pool, still open or recently moved, add 7 more keeps: five Have your say initiatives on the European Health Data Space and NIS2 (2026-11-19 … 12-02) and the internetconsultatie on "Wet verwerking persoonsgegevens COA" (2026-11-30). The old searches did not find them.
+
+So the page keeps about twice as many items: 6 a weekday instead of 3, on these days. No item the old judgment kept is lost. Under the old reader profile one was: a Politico US piece on Nvidia and Microsoft lobbying against open-weight AI rules, which sat at the bar (0.53) both times and is kept under the final profile.
+
+A sample of the items only the new judgment keeps:
+
+| Published  | Item                                                                                                                           | Source                   | Relevance |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------ | --------- |
+| 2026-12-11 | Frequently asked questions on the implementation of the conformity assessment regime under the Cyber Resilience Act            | European Commission      | 0.74      |
+| 2026-12-10 | Burgers krijgen vaak geen antwoord op verzoek inzage, klaagt AP                                                                | Binnenlands Bestuur      | 0.62      |
+| 2026-12-10 | Unanimous Supreme Court Adopts Broad Reading of VPPA "Consumer" in Salazar v. Paramount Global                                 | Covington Inside Privacy | 0.66      |
+| 2026-12-10 | Motie van het lid Dassen over digitale soevereiniteit voor het ICC door volledig gebruik van Europese digitale dienstverleners | Tweede Kamer             | 0.56      |
+| 2026-12-09 | Hawley introduces AI data center moratorium bill                                                                               | Politico US              | 0.59      |
+| 2026-12-09 | European Health Data Space – common specifications for the harmonised software components of EHR systems                       | Have your say            | 0.74      |
+| 2026-12-08 | Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act                                    | European Commission      | 0.87      |
+| 2026-12-08 | Motie van het lid Martens-America over de persoonsgegevens van winkeldieven                                                    | Tweede Kamer             | 0.53      |
+| 2026-12-07 | US encryption push unnerves Europe's cybersecurity apparatus                                                                   | Politico Europe          | 0.61      |
+| 2026-11-24 | Common incident reporting templates under the NIS2 Directive                                                                   | Have your say            | 0.75      |
+
+Limits of the comparison:
+
+- Congress.gov, Regulations.gov and Open States were not fetched: the local run had no `USA_GOV_API_KEY` or `PLURAL_API_KEY`. The US counts are the Federal Register and the US news feeds only.
+- After the lab, two source changes removed noise it showed: the Federal Register's routine Privacy Act and information-collection notices now need an AI term (three entered the new pool; Jev dropped each), and EUR-Lex no longer searches "cybersecurity" (it brought in ENISA's annual accounts, which Jev dropped). Neither changes a keep above.
+- Jev answered once per item; the saved old answers are from the production runs of the days before, sometimes from an earlier Jev model.
+
+### The first production run
+
+Verdicts saved under the old question are kept by a rule in the code (`fromLegacyVerdicts`, `src/policy/relevance.ts`): an old on-topic answer still holds, since AI policy is inside the new scope, and an old off-topic answer is dropped so the item is asked again. On 2026-12-12, 848 of the 972 saved verdicts were off-topic; 117 of those items were still in the sources, so the first run asks about 117 items once on top of its new ones.
+
+### T-158: AI Policy items near the keep bar
+
+The four items of the 2026-11-10 review (`../digest-review-2026-11-10/issues/10-fetched-but-not-shown.md`) stay dropped under the new question, see that ticket. Decision (maintainer, 2026-12-12): no fill rule. A jurisdiction with no kept item stays empty. On the seven lab days, a fill rule would have added mostly US notices Jev judged of no effect outside the US, an off-topic EU proposal and a Dutch education paper.

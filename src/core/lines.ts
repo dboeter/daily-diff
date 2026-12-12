@@ -1,6 +1,6 @@
 /**
  * A page line as the same-event check sees it (`src/spotted/same-event.ts`), whatever its kind:
- * a release, a hot issue, a lab post, a vendor note, an AI Policy item, a New on OpenRouter row or
+ * a release, a hot issue, a lab post, a vendor note, a Data & AI Policy item, a New on OpenRouter row or
  * a community story. Also the prefilter that picks the earlier lines worth asking Jev about, and the
  * log of the lines the pages showed (`digests/shown-lines.json`), which the next runs compare with.
  * Spec: `.scratch/same-event-all/spec.md`.
@@ -233,7 +233,7 @@ export function nextShownLines(log: ShownLinesLog | null, lines: Line[], dateStr
   );
   const today = new Set<string>();
   for (const l of lines) {
-    // Today's record replaces an earlier day's (an AI Policy item reported again at a new stage).
+    // Today's record replaces an earlier day's (a Data & AI Policy item reported again at a new stage).
     if (today.has(l.id)) continue;
     today.add(l.id);
     items[l.id] = {

@@ -78,7 +78,7 @@ describe("parseEurLexResults", () => {
 });
 
 describe("fetchEurLex", () => {
-  it("queries a 30-day look-back for AI titles and watchlisted regulation numbers", async () => {
+  it("queries a 30-day look-back for data & AI titles and watchlisted regulation numbers", async () => {
     expect(eurLexQuery("2026-09-13", ["2024/1689"])).toContain('"2026-09-13"^^xsd:date');
     const spy = vi
       .spyOn(globalThis, "fetch")
@@ -87,7 +87,8 @@ describe("fetchEurLex", () => {
     expect(items).toHaveLength(6);
     const query = new URLSearchParams(String(spy.mock.calls[0]![1]!.body)).get("query")!;
     expect(query).toContain('"2026-09-13"^^xsd:date');
-    expect(query).toContain("artificial intelligence|2024/1689");
+    expect(query).toContain("artificial intelligence|personal data|");
+    expect(query).toContain("|cyber resilience|2024/1689");
     expect(query).not.toContain("0359");
   });
 

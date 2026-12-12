@@ -4,7 +4,7 @@ How to configure the digest, which keys it uses, how to run it locally and when 
 
 ## `config.yml`
 
-`config.yml` (fully commented) holds the tracked repos, the AI Policy sources, watchlists and calendar, and the vendor feeds; the pipeline stops with an error when a section is missing. After editing it, run `pnpm readme` to refresh the tracked-repo tables in the [README](../README.md#what-it-tracks); pre-commit and CI fail while they are stale.
+`config.yml` (fully commented) holds the tracked repos, the Data & AI Policy sources, watchlists and calendar, and the vendor feeds; the pipeline stops with an error when a section is missing. After editing it, run `pnpm readme` to refresh the tracked-repo tables in the [README](../README.md#what-it-tracks); pre-commit and CI fail while they are stale.
 
 ```yaml
 agents:

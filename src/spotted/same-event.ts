@@ -4,7 +4,7 @@
  * the lines that show above it today and on earlier days, at most SAME_EVENT_MAX_EARLIER of them,
  * those sharing the most distinctive words with it (`mostSimilar`); a line sharing none is not asked.
  * Four steps. After the fetch, the Tracked lines (releases, hot issues, lab posts, vendor notes,
- * AI Policy items, New on OpenRouter rows), primary sources first, against each other and the lines
+ * Data & AI Policy items, New on OpenRouter rows), primary sources first, against each other and the lines
  * of the last two published days (`dropLineRepeats`). Before news matching, a fresh story against
  * the stories a page showed within SPOTTED_MAX_AGE_DAYS and the other lines of the last two
  * published days (`dropShownRepeats`). After news matching, per pool, a news story against today's

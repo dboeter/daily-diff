@@ -8,7 +8,7 @@ import {
   watchlisted,
   isDataLaw,
   keywordHit,
-  fallbackKeywordHit,
+  fromLegacyVerdicts,
   loadPolicyVerdicts,
   type PolicyAnswers,
   type PolicyVerdicts,
@@ -24,7 +24,7 @@ const answers = (
   significance: number,
   impact?: number,
 ): PolicyAnswers => ({
-  about_ai_policy: { noul: about },
+  about_data_ai_policy: { noul: about },
   binding: { noul: binding },
   new_stage: { noul: newStage },
   significance: { score: significance },
@@ -94,7 +94,7 @@ describe("policyRelevance", () => {
   it("ticket 13 replay: a low-confidence impact counts as unknown for a notable US item", () => {
     // Saved answers of us-fr:2026-21447 (DHS DeepSeek order) from digests/2026-10-26/policy-trace.json.
     const dhs: PolicyAnswers = {
-      about_ai_policy: { noul: 0.95 },
+      about_data_ai_policy: { noul: 0.95 },
       binding: { noul: 0.93 },
       new_stage: { noul: 0.96 },
       significance: { score: 1.25, confidence: 0.33, probabilities: { 0: 0.1, 1: 0.55, 2: 0.35 } },
@@ -110,7 +110,9 @@ describe("policyRelevance", () => {
   });
 
   it("throws on an unexpected answer shape, so the call counts as failed", () => {
-    expect(() => policyRelevance({ about_ai_policy: {} } as PolicyAnswers, "eu")).toThrow("Unexpected");
+    expect(() => policyRelevance({ about_data_ai_policy: {} } as unknown as PolicyAnswers, "eu")).toThrow(
+      "Unexpected",
+    );
     expect(() => policyRelevance(answers(1, 1, 1, 2), "us_federal")).toThrow("Unexpected");
   });
 });
@@ -175,11 +177,11 @@ describe("selectPolicyItems", () => {
     const calls = ask.mock.calls.map(([state, questions]) => [state, Object.keys(questions)]);
     expect(calls).toContainEqual([
       { title: "Title eu", description: "" },
-      ["about_ai_policy", "binding", "new_stage", "significance"],
+      ["about_data_ai_policy", "binding", "new_stage", "significance"],
     ]);
     expect(calls).toContainEqual([
       { title: "Title us", description: "", reader: "A practitioner." },
-      ["about_ai_policy", "binding", "new_stage", "significance", "impact"],
+      ["about_data_ai_policy", "binding", "new_stage", "significance", "impact"],
     ]);
   });
 
@@ -384,6 +386,19 @@ describe("isDataLaw", () => {
     expect(isDataLaw(item("Data Actions in the cloud"), tokens)).toBe(false);
   });
 
+  it("matches an EU or Dutch item on a data subject of the scope without a data_law entry", () => {
+    expect(isDataLaw(item("EDPB guidelines on pseudonymisation of personal data"), tokens)).toBe(true);
+    expect(
+      isDataLaw(item("AP legt boete op wegens schending van de AVG", "https://ap.nl/", "nl"), tokens),
+    ).toBe(true);
+    expect(isDataLaw(item("Guidelines for general-purpose AI models"), tokens)).toBe(false);
+    // A US news piece on US privacy law is no EU data law, nor an item from elsewhere.
+    expect(
+      isDataLaw(item("New state privacy laws in 2027", "https://cov.com/", "us_federal", true), tokens),
+    ).toBe(false);
+    expect(isDataLaw(item("UK data protection reform", "https://gov.uk/", "other"), tokens)).toBe(false);
+  });
+
   it("skips US government sources but not US news feeds", () => {
     expect(isDataLaw(item("Protecting Kids' Data Act", "https://congress.gov/", "us_federal"), tokens)).toBe(
       false,
@@ -394,12 +409,89 @@ describe("isDataLaw", () => {
   });
 });
 
-describe("data-law keywords", () => {
-  it("count in the fallback, whole-word, but not as a source filter", () => {
-    expect(fallbackKeywordHit({ title: "Data Governance Act review", description: "" })).toBe(true);
-    expect(fallbackKeywordHit({ title: "NIS 2 transposition", description: "" })).toBe(true);
-    expect(fallbackKeywordHit({ title: "Data Actions", description: "" })).toBe(false);
-    expect(keywordHit({ title: "Protecting Kids' Data Act", description: "" })).toBe(false);
+describe("keywordHit", () => {
+  const hit = (title: string) => keywordHit({ title, description: "" });
+
+  it("names AI or a data subject of the data & AI policy scope, in English or Dutch", () => {
+    expect(hit("Commission adopts AI Act guidelines")).toBe(true);
+    expect(hit("Data Governance Act review")).toBe(true);
+    expect(hit("NIS 2 transposition")).toBe(true);
+    expect(hit("EDPB opinion on personal data in LLMs")).toBe(true);
+    expect(hit("Guidance on cloud switching under the Data Act")).toBe(true);
+    expect(hit("European Health Data Space implementing act")).toBe(true);
+    expect(hit("Kamerbrief over de AVG en gegevensdeling")).toBe(true);
+    expect(hit("Wetsvoorstel Cyberbeveiligingswet")).toBe(true);
+    expect(hit("Digital Omnibus: Parliament vote")).toBe(true);
+    expect(hit("European Data Union Strategy")).toBe(true);
+    expect(hit("Wetsvoorstel over het delen van gezondheidsgegevens")).toBe(true);
+    // A US bill named "... Data Act" is data policy too, so it passes the source filter now.
+    expect(hit("Protecting Kids' Data Act")).toBe(true);
+  });
+
+  it("does not match a bare subject word or a longer word", () => {
+    expect(hit("Data Actions")).toBe(false);
+    expect(hit("Cybersecurity call for tenders")).toBe(false);
+    expect(hit("Cloud seeding permit for the Colorado River basin")).toBe(false);
+    expect(hit("The avg response time of agencies")).toBe(false);
+    expect(hit("New metadata access rules for the archive")).toBe(false);
+  });
+
+  it("leaves out the Federal Register's daily Privacy Act system-of-records notices", () => {
+    expect(hit("Privacy Act of 1974; System of Records")).toBe(false);
+    expect(hit("American Privacy Rights Act")).toBe(true);
+  });
+});
+
+describe("fromLegacyVerdicts", () => {
+  const legacy = (about: number, pinned = false) => ({
+    title: "Old",
+    answers: {
+      about_ai_policy: { noul: about },
+      binding: { noul: 1 },
+      new_stage: { noul: 1 },
+      significance: { score: 2 },
+    } as unknown as PolicyAnswers,
+    lastSeen: "2026-12-10",
+    ...(pinned ? { pinned: true as const } : {}),
+  });
+
+  it("keeps an old on-topic answer under the new name, so the item is not asked again", () => {
+    const out = fromLegacyVerdicts({ items: { on: legacy(0.9) } });
+    expect(out.items["on"]!.answers).toEqual(answers(0.9, 1, 1, 2));
+  });
+
+  it("drops an old off-topic answer, so the item is asked under the data & AI question", () => {
+    expect(fromLegacyVerdicts({ items: { off: legacy(0.2) } }).items).toEqual({});
+  });
+
+  it("keeps a pinned hand fix whatever its answer, and leaves new verdicts alone", () => {
+    const now = { title: "New", answers: answers(0.1, 0, 0, 0), lastSeen: "2026-12-12" };
+    const out = fromLegacyVerdicts({ items: { pin: legacy(0.2, true), now } });
+    expect(out.items["pin"]!.answers.about_data_ai_policy).toEqual({ noul: 0.2 });
+    expect(out.items["now"]).toBe(now);
+  });
+
+  it("drops an entry that is no object instead of failing the run", () => {
+    const cache = { items: { bad: null, odd: "x" } } as unknown as PolicyVerdicts;
+    expect(fromLegacyVerdicts(cache).items).toEqual({});
+  });
+
+  it("is applied when the file is loaded, and a run over an old file asks only the off-topic item", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "policy-legacy-"));
+    const file = path.join(dir, "v.json");
+    fs.writeFileSync(file, JSON.stringify({ items: { on: legacy(0.9), off: legacy(0.2) } }));
+    const ask = vi.fn(async () => ({ model: "jev-test", answers: answers(0.8, 1, 1, 2) }));
+    const sel = await selectPolicyItems([item("on"), item("off")], {
+      readerProfile: "A reader",
+      watchlist: { eu: [], nl: [], usFederal: [], usStates: [] },
+      apiKey: "k",
+      cache: loadPolicyVerdicts(file),
+      dateStr: "2026-10-13",
+      ask,
+    });
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(sel.items.map((i) => i.id).sort()).toEqual(["off", "on"]);
+    expect(Object.keys(sel.nextVerdicts!.items).sort()).toEqual(["off", "on"]);
   });
 });
 

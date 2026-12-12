@@ -4,7 +4,7 @@
  *
  * The list has no keyword search and filters on `updateDate`, which also moves
  * on cosponsor, text and metadata changes. So: list the bills updated in the
- * window, keep the AI-titled or watchlisted ones whose `latestAction` is dated
+ * window, keep the ones titled on data or AI (`keywordHit`) or watchlisted whose `latestAction` is dated
  * in the window (a real new action), and only for those fetch `/actions` to
  * find the stage. The latest action alone can't tell: on passage day it is
  * often a procedural one ("Motion to reconsider laid on the table"). The policy
@@ -24,8 +24,11 @@ const API_URL = "https://api.congress.gov/v3/bill";
 const LIMIT = 250;
 /** ~1,200 bills are updated a week (spike, 2026-10-13): 5 pages; 8 leaves room. */
 const MAX_PAGES = 8;
-/** One `/actions` request per candidate bill; ~2 AI bills a week had a new action (spike). */
-const MAX_ACTION_REQUESTS = 10;
+/**
+ * One `/actions` request per candidate bill; ~2 AI bills a week had a new action (spike). Doubled when
+ * data and privacy titles joined the filter (2026-12), still far under api.data.gov's 1,000 requests an hour.
+ */
+const MAX_ACTION_REQUESTS = 20;
 /** Bills updated and stages reached in this window; the policy state drops repeats. */
 const LOOKBACK_DAYS = 7;
 

@@ -110,7 +110,7 @@ describe("fetchOpenStates", () => {
     expect(log).toHaveBeenCalledWith(expect.stringContaining("PLURAL_API_KEY"));
   });
 
-  it("one all-states search: keeps state bills whose stage moved in the window, key in a header", async () => {
+  it("an all-states search: keeps state bills whose stage moved in the window, key in a header", async () => {
     vi.stubEnv("PLURAL_API_KEY", "k");
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
       page(
@@ -148,22 +148,54 @@ describe("fetchOpenStates", () => {
     expect(new Headers(init?.headers).get("x-api-key")).toBe("k");
   });
 
-  it("stops at the page cap, and keeps the pages that arrived when a later one fails", async () => {
+  it("stops at each search's page cap, and keeps the pages that arrived when a later one fails", async () => {
     vi.stubEnv("PLURAL_API_KEY", "k");
     vi.spyOn(console, "error").mockImplementation(() => {});
     const many = vi
       .spyOn(globalThis, "fetch")
       .mockImplementation(async () => page([bill(`b${++order}`, [signed])], 1, 50));
-    expect(await fetchOpenStates(ctx)).toHaveLength(5);
-    expect(many).toHaveBeenCalledTimes(5);
+    // 5 pages of the AI search, 3 of the data search.
+    expect(await fetchOpenStates(ctx)).toHaveLength(8);
+    expect(many).toHaveBeenCalledTimes(8);
 
-    vi.spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(page([bill("first", [signed])], 1, 3))
-      .mockResolvedValueOnce(new Response("", { status: 429 }));
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const p = new URL(String(input)).searchParams;
+      if (p.get("q")!.includes("AI")) {
+        return p.get("page") === "1"
+          ? page([bill("first", [signed])], 1, 3)
+          : new Response("", { status: 429 });
+      }
+      return page([], 1, 1);
+    });
     expect((await fetchOpenStates(ctx)).map((i) => i.id)).toEqual(["openstates:ocd-bill/first"]);
   });
 
-  it("throws when the first page fails, so the run counts the source as failed", async () => {
+  it("searches data privacy in phrases beside AI, and lists a bill both searches return once", async () => {
+    vi.stubEnv("PLURAL_API_KEY", "k");
+    const queries: string[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      queries.push(new URL(String(input)).searchParams.get("q")!);
+      return page([bill("both", [signed])], 1, 1);
+    });
+    expect((await fetchOpenStates(ctx)).map((i) => i.id)).toEqual(["openstates:ocd-bill/both"]);
+    expect(queries).toHaveLength(2);
+    expect(queries[1]).toContain('"data privacy"');
+    expect(queries[1]).not.toMatch(/(^| OR )privacy( OR |$)/);
+  });
+
+  it("keeps one search's bills when the other fails", async () => {
+    vi.stubEnv("PLURAL_API_KEY", "k");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) =>
+      new URL(String(input)).searchParams.get("q")!.includes("AI")
+        ? new Response("", { status: 500 })
+        : page([bill("privacy", [signed])], 1, 1),
+    );
+    expect((await fetchOpenStates(ctx)).map((i) => i.id)).toEqual(["openstates:ocd-bill/privacy"]);
+  });
+
+  it("throws when every search's first page fails, so the run counts the source as failed", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubEnv("PLURAL_API_KEY", "k");
     vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("", { status: 403 }));
     await expect(fetchOpenStates(ctx)).rejects.toThrow("HTTP 403");

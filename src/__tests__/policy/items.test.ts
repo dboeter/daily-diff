@@ -44,7 +44,7 @@ describe("fetchPolicyData", () => {
     return {
       model: "jev-1.0",
       answers: {
-        about_ai_policy: noul(keep ? 1 : 0),
+        about_data_ai_policy: noul(keep ? 1 : 0),
         binding: noul(1),
         new_stage: noul(1),
         significance: { score: 2 },
@@ -240,7 +240,7 @@ describe("fetchPolicyData", () => {
     const keepAll = vi.fn(async () => ({
       model: "jev-1.0",
       answers: {
-        about_ai_policy: noul(1),
+        about_data_ai_policy: noul(1),
         binding: noul(1),
         new_stage: noul(1),
         significance: { score: 2 },

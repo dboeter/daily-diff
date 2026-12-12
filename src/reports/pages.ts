@@ -948,7 +948,7 @@ const DATA_PAGES = {
  * Highlights. Null without news (`hasDataNews`): no kept vendor item, no release
  * of the week to list and no repo activity.
  * EU data law, the last section, is code only: links to `dataLaw` (today's
- * AI Policy items that are EU data law), left out when there are none; it
+ * Data & AI Policy items that are EU data law), left out when there are none; it
  * never makes a report on its own. Spotted (code-rendered, summarized by
  * main()'s Spotted call) goes between News & discussion and EU data law, and
  * never makes a report on its own either; the prose call sees it. News & discussion (code-rendered,

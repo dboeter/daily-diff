@@ -1,5 +1,5 @@
 /**
- * AI Policy relevance: Jev scores each new item, code weighs the answers
+ * Data & AI Policy relevance: Jev scores each new item, code weighs the answers
  * into keep/drop and an order (the ArXiv `relevanceOf` pattern), and the
  * answers are cached per item id in `digests/policy-verdicts.json` so an item
  * is asked once (a stage item once per stage). Without Jev, watchlisted items and keyword hits are kept.
@@ -16,6 +16,7 @@ import {
   type AskJev,
   type SourceCounts,
   type VerdictCache,
+  type VerdictEntry,
 } from "../core/jev.ts";
 import { JURISDICTIONS, type Jurisdiction, type PolicyConfig } from "../core/config.ts";
 import type { PolicyItem } from "./items.ts";
@@ -24,26 +25,33 @@ import type { Selection } from "../core/new-items.ts";
 /**
  * The four questions every item gets; `state` is `{ title, description }`, plus
  * `stage` and `stage_date` for a stage item (an enacted bill is not the bill it was).
+ * The scope is data & AI policy (`.scratch/data-and-ai/spec.md`, milestone 3): AI; data protection
+ * and privacy; data sharing and access; cloud and data sovereignty; the cybersecurity rules that bind
+ * data platforms. Until 2026-12 the topic question was `about_ai_policy`, AI only (`fromLegacyVerdicts`).
  */
 const BASE_QUESTIONS = {
-  about_ai_policy: {
+  about_data_ai_policy: {
     type: "noul",
-    instructions: "Is the item described by `title` and `description` about AI policy?",
+    instructions: "Is the item described by `title` and `description` about data or AI policy?",
     criteria: {
       true: {
-        what: "Legislation, regulation, official guidance, enforcement or government policy on AI, algorithms or automated decision-making",
+        what: "Legislation, regulation, official guidance, enforcement or government policy on AI, algorithms or automated decision-making; on data protection and privacy; on data sharing and access to data; on cloud and data sovereignty; or the cybersecurity rules that bind data platforms (NIS2, the Cyber Resilience Act)",
         examples: [
           "an AI Act implementing act",
-          "guidelines for general-purpose AI models",
           "a data protection fine for automated decision-making",
           "a bill on frontier AI models",
+          "guidance on the Data Act's cloud switching rules",
+          "a GDPR amendment",
+          "a European Health Data Space implementing act",
+          "a national law transposing NIS2",
         ],
       },
       false: {
-        what: "Anything else, including AI news without a policy angle and policy on other subjects",
+        what: "Anything else, including AI or data news without a policy angle, and policy on other subjects",
         examples: [
           "an AI research result",
           "a product launch",
+          "a data breach at a company, without a regulator's decision",
           "a telecoms spectrum auction",
           "a cybersecurity grant",
         ],
@@ -88,23 +96,27 @@ const BASE_QUESTIONS = {
   significance: {
     type: "score",
     instructions:
-      "How significant is the item in `title` and `description` (at `stage`, when given) for organisations that use AI in the jurisdiction it concerns?",
+      "How significant is the item in `title` and `description` (at `stage`, when given) for organisations that work with data and AI in the jurisdiction it concerns?",
     criteria: [
       {
-        what: "Minor: little changes for organisations using AI",
+        what: "Minor: little changes for organisations working with data and AI",
         examples: ["an event announcement", "a call for experts", "a meeting read-out"],
       },
       {
         what: "Notable: practitioners should know about it",
         examples: [
           "new guidance on an existing law",
-          "a consultation on AI rules",
+          "a consultation on AI or data rules",
           "an enforcement decision",
         ],
       },
       {
-        what: "Major: a landmark change to the rules on AI",
-        examples: ["a major AI law adopted", "an obligation taking effect", "a record fine for AI use"],
+        what: "Major: a landmark change to the rules on data or AI",
+        examples: [
+          "a major AI or data law adopted",
+          "an obligation taking effect",
+          "a record fine for AI use or a data breach",
+        ],
       },
     ],
   },
@@ -114,40 +126,47 @@ const BASE_QUESTIONS = {
  * US items only; `reader` (config.yml `policy.reader_profile`) is in `state`
  * only for them, since unused state costs accuracy. A score of magnitude, not
  * kind: a direct or an indirect impact can be either level. Examples name no
- * sector: the reader's clients span many.
+ * sector: the organisations the reader works in span many.
  */
 const IMPACT_CRITERIA = [
   {
     what: "Little or no expected effect outside the US",
-    examples: ["a state rule on AI in its own agencies", "a federal grant program", "a hearing"],
+    examples: [
+      "a state rule on AI in its own agencies",
+      "a state privacy law for its own residents' data",
+      "a federal grant program",
+      "a hearing",
+    ],
   },
   {
     what: "Some effect: obligations or shifts that reach EU users in part or later",
     examples: [
       "disclosure duties for US AI vendors that their EU customers inherit",
       "a state law that national vendors are likely to apply everywhere",
+      "new rules on data that US cloud and data platform vendors process",
     ],
   },
   {
-    what: "Significant effect: obligations that reach EU users of US models, clouds or tools, or a change to the pace or direction of AI development",
+    what: "Significant effect: obligations that reach EU users of US models, clouds, data platforms or tools, or a change to the pace or direction of AI development",
     examples: [
       "export controls on AI chips or model weights",
       "federal rules for frontier models",
       "federal preemption of state AI laws",
+      "a change to the EU–US data transfer framework",
     ],
   },
 ];
 const IMPACT_QUESTION = {
   type: "score",
   instructions:
-    "How much is the US measure in `title` and `description` expected to affect `reader`, their clients and colleagues, directly or indirectly?",
+    "How much is the US measure in `title` and `description` expected to affect `reader` and the organisations they work in, directly or indirectly?",
   criteria: IMPACT_CRITERIA,
 };
 /** A news or commentary piece reports on a development rather than being a measure itself. */
 const NEWS_IMPACT_QUESTION = {
   ...IMPACT_QUESTION,
   instructions:
-    "How much is the US development reported in `title` and `description` expected to affect `reader`, their clients and colleagues, directly or indirectly?",
+    "How much is the US development reported in `title` and `description` expected to affect `reader` and the organisations they work in, directly or indirectly?",
 };
 
 /** The Jev request for one item; also the baseline of `scripts/jev-lab.ts`. */
@@ -169,7 +188,7 @@ export function policyRequest(
 }
 
 export interface PolicyAnswers {
-  about_ai_policy: { noul: number };
+  about_data_ai_policy: { noul: number };
   binding: { noul: number };
   new_stage: { noul: number };
   /** Probability-weighted level, 0–2, and the level probabilities (keys "0"–"2"). */
@@ -182,28 +201,28 @@ export interface PolicyAnswers {
 type ScoreAnswer = { score: number; confidence?: number; probabilities?: Record<string, number> };
 
 /**
- * Weights for the order, summing to 1. Being about AI policy is the largest
+ * Weights for the order, summing to 1. Being about data or AI policy is the largest
  * share and also a gate, so an off-topic item never ranks on significance alone.
  */
-const POLICY_WEIGHTS = { about_ai_policy: 0.4, significance: 0.3, new_stage: 0.2, binding: 0.1 };
+const POLICY_WEIGHTS = { about_data_ai_policy: 0.4, significance: 0.3, new_stage: 0.2, binding: 0.1 };
 /**
  * News items (`kind: news` feeds), summing to 1: topic and significance only.
  * A weekly roundup or an analysis piece is no new stage and binds nothing, yet
- * belongs in the report when it is about AI policy and significant. With
+ * belongs in the report when it is about data or AI policy and significant. With
  * KEEP_MIN_RELEVANCE, an on-topic piece needs some significance: about 1 and
  * significance 0 is 0.4 and drops.
  */
-const NEWS_WEIGHTS = { about_ai_policy: 0.4, significance: 0.6 };
+const NEWS_WEIGHTS = { about_data_ai_policy: 0.4, significance: 0.6 };
 const MAX_LEVEL = 2;
-/** Keep: about AI policy at this noul or more, and a relevance of at least KEEP_MIN_RELEVANCE. */
+/** Keep: about data or AI policy at this noul or more, and a relevance of at least KEEP_MIN_RELEVANCE. */
 const ABOUT_MIN = 0.5;
-/** An AI-policy item (0.4) needs a new stage or some significance on top: a routine event drops. */
+/** An on-topic item (0.4) needs a new stage or some significance on top: a routine event drops. */
 const KEEP_MIN_RELEVANCE = 0.5;
 /**
  * The level gates below read Jev's probabilities, not the expected score: an
  * answer of mostly level 1 has an expected score just under 1. On 2026-10-19
  * a US law enacted (impact {0: 0.17, 1: 0.82, 2: 0.01}, score 0.84) was dropped
- * by a `score >= 1` gate, and AI Policy kept nothing that day.
+ * by a `score >= 1` gate, and the policy page kept nothing that day.
  */
 const GATE_MIN_PROBABILITY = 0.5;
 /** US items: "some effect" or more (spec: a US item with little expected impact stays out). */
@@ -246,9 +265,9 @@ export function policyRelevance(
 ): { relevance: number; keep: boolean } {
   const impact = isUs(jurisdiction) ? a.impact?.score : 0;
   const relevance = news
-    ? NEWS_WEIGHTS.about_ai_policy * a.about_ai_policy?.noul +
+    ? NEWS_WEIGHTS.about_data_ai_policy * a.about_data_ai_policy?.noul +
       (NEWS_WEIGHTS.significance * a.significance?.score) / MAX_LEVEL
-    : POLICY_WEIGHTS.about_ai_policy * a.about_ai_policy?.noul +
+    : POLICY_WEIGHTS.about_data_ai_policy * a.about_data_ai_policy?.noul +
       (POLICY_WEIGHTS.significance * a.significance?.score) / MAX_LEVEL +
       POLICY_WEIGHTS.new_stage * a.new_stage?.noul +
       POLICY_WEIGHTS.binding * a.binding?.noul;
@@ -257,7 +276,7 @@ export function policyRelevance(
     throw new Error(`Unexpected Jev answers: ${JSON.stringify(a)}`);
   }
   const keep =
-    a.about_ai_policy.noul >= ABOUT_MIN &&
+    a.about_data_ai_policy.noul >= ABOUT_MIN &&
     relevance >= KEEP_MIN_RELEVANCE &&
     (!isUs(jurisdiction) || reachesLevel(a.impact!, US_IMPACT_LEVEL) || unknownImpact(a)) &&
     (jurisdiction !== "other" || reachesLevel(a.significance, OTHER_SIGNIFICANCE_LEVEL));
@@ -265,23 +284,41 @@ export function policyRelevance(
 }
 
 /**
- * Keyword step of the fallback: names AI. "AI" is matched case-sensitively so
- * the word "ai" in other languages does not count.
+ * Names AI. "AI" is matched case-sensitively so the word "ai" in other
+ * languages does not count.
  */
 const AI_ACRONYM_RE = /\b(?:GP)?AI\b/;
+/** The Dutch GDPR (Algemene verordening gegevensbescherming), case-sensitive: "avg" is also "average". */
+const AVG_RE = /\bAVG\b/;
 const AI_KEYWORD_RE =
   /artificial intelligence|machine learning|\balgorithm|automated decision|generative|foundation model|kunstmatige intelligentie|\balgoritm/i;
-export const keywordHit = (i: Pick<PolicyItem, "title" | "description">): boolean => {
+/**
+ * Names a data subject of the policy scope, in English or Dutch: data protection and privacy, data sharing
+ * and access, cloud and data sovereignty, NIS2 and the CRA. Phrases, not bare words: "cloud", "data" and
+ * "cybersecurity" alone match weather notices and grant calls, and the Federal Register publishes several
+ * "Privacy Act of 1974; System of Records" notices a day, so that phrase never counts.
+ */
+const DATA_KEYWORD_RE =
+  /personal data|personal information|data protection|\bprivacy\b(?! Act of 1974)|\bGDPR\b|e-?Privacy|persoonsgegevens|gegevensbescherming|\bdata (?:sharing|access|broker|space|sovereignty|transfer|retention|localization|localisation)|health data|gezondheidsgegevens|\bEHDS\b|\bData (?:Governance )?Act\b|Data Union Strategy|Dataverordening|datadeling|gegevensdeling|digital sovereignty|digitale soevereiniteit|sovereign cloud|cloud (?:computing|service|provider|sovereignty|switching)|cloudaanbieder|clouddienst|\bNIS ?2\b|Cyber Resilience Act|Cyberbeveiligingswet|cyberweerbaarheid|Digital Omnibus/i;
+
+/** Names a data subject of the policy scope (DATA_KEYWORD_RE, or the Dutch AVG). */
+export const dataKeywordHit = (i: Pick<PolicyItem, "title" | "description">): boolean => {
+  const text = `${i.title} ${i.description}`;
+  return AVG_RE.test(text) || DATA_KEYWORD_RE.test(text);
+};
+
+/** Names AI. */
+export const aiKeywordHit = (i: Pick<PolicyItem, "title" | "description">): boolean => {
   const text = `${i.title} ${i.description}`;
   return AI_ACRONYM_RE.test(text) || AI_KEYWORD_RE.test(text);
 };
 
-// The data-law names of config.yml policy.data_law (hard-coded here), so the fallback keeps them for the
-// data report. Not in keywordHit: the sources filter on that, and "... Data Act" would let US bills in.
-const DATA_LAW_RE = /\bData (?:Governance )?Act\b|\bNIS ?2\b/i;
-/** The fallback's keyword step: keywordHit or a data-law name. */
-export const fallbackKeywordHit = (i: Pick<PolicyItem, "title" | "description">): boolean =>
-  keywordHit(i) || DATA_LAW_RE.test(`${i.title} ${i.description}`);
+/**
+ * Names AI or a data subject of the scope: the source-side filter (`federalregister.ts`, `congress.ts`,
+ * `tweedekamer.ts`, `internetconsultatie.ts`) and, without Jev, the fallback's keyword step.
+ */
+export const keywordHit = (i: Pick<PolicyItem, "title" | "description">): boolean =>
+  aiKeywordHit(i) || dataKeywordHit(i);
 
 /**
  * Names a watchlist entry as a whole token, case-insensitively: no letter or
@@ -302,13 +339,20 @@ export const watchlisted = (
 };
 
 /**
- * EU data law (config.yml `policy.data_law`): linked from the data report's EU data law section. Not from a US
- * government source: a US bill can be called "... Data Act". US news feeds still count (Covington on the EU Data Act).
+ * EU data law, linked from the data report's EU data law section: a policy page item that names a
+ * config.yml `policy.data_law` entry, or an EU or Dutch item that names a data subject of the policy scope
+ * (`dataKeywordHit`), whether or not it also names AI. Not from a US government source: a US bill can be
+ * called "... Data Act". US news feeds count only by a `data_law` entry (Covington on the EU Data Act), not
+ * by a keyword: their privacy pieces are mostly US state law.
  */
 export const isDataLaw = (
   i: Pick<PolicyItem, "title" | "description" | "link" | "jurisdiction" | "news">,
   tokens: string[],
-): boolean => !(i.jurisdiction.startsWith("us_") && !i.news) && watchlisted(i, tokens);
+): boolean => {
+  const us = i.jurisdiction.startsWith("us_");
+  if (us && !i.news) return false;
+  return watchlisted(i, tokens) || (!us && i.jurisdiction !== "other" && dataKeywordHit(i));
+};
 
 /** The watchlist of an item's own jurisdiction; Elsewhere has none. */
 const WATCHLIST_OF: Record<Jurisdiction, keyof PolicyConfig["watchlist"] | null> = {
@@ -343,7 +387,35 @@ const VERDICT_UNSEEN_DAYS = 30;
 
 /** Missing → empty. Malformed → null: every item is asked and nothing is saved, so a hand edit survives. */
 export function loadPolicyVerdicts(file = POLICY_VERDICTS_FILE): PolicyVerdicts | null {
-  return loadItemsFile(file, "policy");
+  const cache = loadItemsFile<VerdictEntry<PolicyAnswers>>(file, "policy");
+  return cache && fromLegacyVerdicts(cache);
+}
+
+/**
+ * Verdicts saved before 2026-12 answered `about_ai_policy` (AI only) where today's answer is
+ * `about_data_ai_policy`. AI policy is inside the new scope, so an old answer of on-topic (ABOUT_MIN or
+ * more) still holds and is kept under the new name, with the other answers. An old off-topic answer may be
+ * data policy now and is dropped from the cache, so the item is asked again. A pinned verdict is a hand
+ * fix and is always kept. An entry that is no object is dropped; any other shape is left as it is, and
+ * `judgeItems` asks it again.
+ */
+export function fromLegacyVerdicts(cache: PolicyVerdicts): PolicyVerdicts {
+  const items: PolicyVerdicts["items"] = {};
+  for (const [id, e] of Object.entries(cache.items)) {
+    // Not an object: no verdict to reuse, and the cache's pruning reads every entry's `lastSeen`.
+    if (!e || typeof e !== "object") continue;
+    const answers = e.answers as PolicyAnswers & { about_ai_policy?: { noul?: unknown } };
+    const legacy = answers?.about_ai_policy;
+    if (!legacy || answers.about_data_ai_policy) {
+      items[id] = e;
+      continue;
+    }
+    const onTopic = typeof legacy.noul === "number" && legacy.noul >= ABOUT_MIN;
+    if (!onTopic && !e.pinned) continue;
+    const { about_ai_policy, ...rest } = answers;
+    items[id] = { ...e, answers: { ...rest, about_data_ai_policy: about_ai_policy } as PolicyAnswers };
+  }
+  return { ...cache, items };
 }
 
 // ---------------------------------------------------------------------------
@@ -387,7 +459,7 @@ export async function selectPolicyItems(
     if (!i.news && onWatchlist(i)) return true;
     const v = verdicts.get(i.id);
     // A Jev-only feed's items need not name AI, so a keyword match means nothing there.
-    return v ? v.keep : !i.jevOnly && fallbackKeywordHit(i);
+    return v ? v.keep : !i.jevOnly && keywordHit(i);
   };
   const score = (i: PolicyItem): number => verdicts.get(i.id)?.relevance ?? -1;
   // Report order: one section per jurisdiction in JURISDICTIONS order, then News & commentary; within
@@ -412,7 +484,7 @@ export async function selectPolicyItems(
     ...(selected.includes(i) ? renderedAt(selected.indexOf(i) + 1) : droppedFor("threshold")),
     ...judgment.traceFields(i),
     watchlisted: onWatchlist(i),
-    keyword: fallbackKeywordHit(i),
+    keyword: keywordHit(i),
   }));
   const traceFile = judgment.traceFile(rows, {
     ...(sources ? { sources } : {}),

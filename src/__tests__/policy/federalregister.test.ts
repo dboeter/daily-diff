@@ -65,6 +65,32 @@ const frResults = [
     docket_ids: ["Docket No. 260101-0001"],
     regulation_id_numbers: ["0693-AB12"],
   }),
+  frDoc("2026-7", {
+    type: "Rule",
+    title: "Health Data, Technology, and Interoperability: Certification Program Updates",
+    abstract: "Rules for certified health IT.",
+  }),
+  // Routine notices on personal data, several a day: only one that names AI is kept.
+  frDoc("2026-8", {
+    title: "Privacy Act of 1974; System of Records",
+    abstract: "The Department proposes a new system of records holding personal information of applicants.",
+  }),
+  frDoc("2026-9", {
+    title: "Agency Information Collection Activities; Extension; Medical Records Privacy Act",
+    abstract: "A collection of personal data under the Paperwork Reduction Act.",
+  }),
+  frDoc("2026-11", {
+    title: "Privacy Act; Matching Program",
+    abstract: "A computer matching program on personal information of beneficiaries.",
+  }),
+  frDoc("2026-12", {
+    title: "Proposed Agency Information Collection Activities; Comment Request",
+    abstract: "A survey that collects personal information.",
+  }),
+  frDoc("2026-10", {
+    title: "Privacy Act of 1974; System of Records",
+    abstract: "A system of records for the agency's artificial intelligence use case inventory.",
+  }),
   // The FCC row had only a document id: its docket is derived from it.
   frDoc("2026-5", {
     title: "Spectrum Rules",
@@ -108,12 +134,19 @@ afterEach(() => {
 });
 
 describe("fetchFederalRegister", () => {
-  it("keeps Federal Register documents that name AI, presidential documents and watchlisted dockets/RINs", async () => {
+  it("keeps Federal Register documents on data or AI, presidential documents and watchlisted dockets/RINs", async () => {
     vi.stubEnv("USA_GOV_API_KEY", "");
     vi.spyOn(console, "log").mockImplementation(() => {});
     const fetchSpy = route(frOk, regsOk);
     const items = await fetchFederalRegister(ctx);
-    expect(items.map((i) => i.id)).toEqual(["us-fr:2026-1", "us-fr:2026-2", "us-fr:2026-3", "us-fr:2026-4"]);
+    expect(items.map((i) => i.id)).toEqual([
+      "us-fr:2026-1",
+      "us-fr:2026-2",
+      "us-fr:2026-3",
+      "us-fr:2026-4",
+      "us-fr:2026-7",
+      "us-fr:2026-10",
+    ]);
     expect(items[0]).toEqual(
       expect.objectContaining({
         title:

@@ -1,5 +1,5 @@
 /**
- * Daily Diff: daily digest for AI agents, AI policy and the data engineering stack.
+ * Daily Diff: daily digest for AI agents, data & AI policy and the data engineering stack.
  *
  * Env vars:
  *   LLM_PROVIDER        - "anthropic" | "openai" | "github-copilot" | "openrouter" (default: anthropic)
@@ -504,7 +504,7 @@ async function main(): Promise<void> {
   console.log(`  ${hotIssueCallsLine(hotIssueRun.calls)}`);
 
   // One event, one line (.scratch/same-event-all/spec.md). The same item, in code: a release an
-  // earlier day showed (the AI Policy and vendor copies are left out in their fetch). Then the same
+  // earlier day showed (the Data & AI Policy and vendor copies are left out in their fetch). Then the same
   // event, by Jev: each Tracked line against the lines above it today and on the last two published
   // days (`dropLineRepeats`); the stories are checked in the steps below, against these lines too.
   const releasesState = loadReportedState(RELEASES_STATE_FILE);

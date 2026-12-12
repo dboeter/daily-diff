@@ -1,7 +1,8 @@
 /**
  * EUR-Lex via the Publications Office's Cellar SPARQL endpoint (no key): EU
- * acts and preparatory documents whose English title names AI or a watchlisted
- * regulation number. The stage comes from the CELEX number.
+ * acts and preparatory documents whose English title names a subject of the data
+ * & AI policy scope (TITLE_TERMS) or a watchlisted regulation number. The stage
+ * comes from the CELEX number.
  *
  * `work_date_document` is the document's own date, not when it entered
  * EUR-Lex: consolidated texts and late publications arrive back-dated, so each
@@ -55,9 +56,28 @@ export function celexStage(celex: string): string | null {
   return SECTOR_5_STAGES[type!] ?? "Preparatory document";
 }
 
+/**
+ * The scope's subjects as they appear in EU act titles, matched case-insensitively. Phrases, not "data":
+ * hundreds of titles name statistical, fisheries or customs data. Not "cybersecurity": it brought in ENISA's
+ * annual accounts (lab, 2026-12-12); NIS2 and CRA acts name their act number, which the watchlist adds.
+ * Jev judges what the titles let in.
+ */
+const TITLE_TERMS = [
+  "artificial intelligence",
+  "personal data",
+  "data protection",
+  "privacy",
+  "data act",
+  "data governance",
+  "data space",
+  "health data",
+  "cloud",
+  "cyber resilience",
+];
+
 export function eurLexQuery(since: string, actNumbers: string[]): string {
-  // Act numbers are digits and a slash: nothing to escape in the regex.
-  const terms = ["artificial intelligence", ...actNumbers].join("|");
+  // Act numbers are digits and a slash, the terms plain words: nothing to escape in the regex.
+  const terms = [...TITLE_TERMS, ...actNumbers].join("|");
   return `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
 SELECT DISTINCT ?celex ?date ?title WHERE {
   ?work cdm:resource_legal_id_celex ?celex ;

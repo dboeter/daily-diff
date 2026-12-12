@@ -145,7 +145,7 @@ describe("buildMessage", () => {
     expect(msg.indexOf("+ x")).toBeLessThan(msg.indexOf("Coming up"));
     expect(msg.indexOf("Coming up")).toBeLessThan(msg.indexOf(">Web UI</a>"));
     expect(msg).toContain(
-      `• 2026-03-11 · <a href="https://example.com/d?n=1&amp;x=1">AI Act &lt;GPAI&gt; rules</a> (${REPORT_LABELS["ai-policy"]})`,
+      `• 2026-03-11 · <a href="https://example.com/d?n=1&amp;x=1">AI Act &lt;GPAI&gt; rules</a> (Data &amp; AI Policy)`,
     );
     expect(msg).toContain("Deadline 5");
     expect(msg).not.toContain("Deadline 6");
