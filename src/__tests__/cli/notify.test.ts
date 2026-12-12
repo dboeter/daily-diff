@@ -57,11 +57,11 @@ describe("buildMessage", () => {
   });
 
   it("lists both data pages, each with its mark and highlights", () => {
-    const msg = buildMessage("2026-12-14", ["ai-data", "data-stack"], BASE_URL, {
-      "ai-data": ["Snowflake retires a driver."],
+    const msg = buildMessage("2026-12-14", ["data-platforms", "data-stack"], BASE_URL, {
+      "data-platforms": ["Snowflake retires a driver."],
       "data-stack": ["DuckDB 2.0 reads Iceberg."],
     });
-    expect(msg).toContain(`🟨 <a href="${BASE_URL}/#2026-12-14/ai-data">Data Platforms</a>`);
+    expect(msg).toContain(`🟨 <a href="${BASE_URL}/#2026-12-14/data-platforms">Data Platforms</a>`);
     expect(msg).toContain(`🟡 <a href="${BASE_URL}/#2026-12-14/data-stack">Data Stack</a>`);
     expect(msg.indexOf("Data Platforms")).toBeLessThan(msg.indexOf("Data Stack"));
     expect(msg).toContain("+ DuckDB 2.0 reads Iceberg.");
@@ -106,8 +106,8 @@ describe("buildMessage", () => {
   });
 
   it("puts − before a highlight about something going away, + before the rest", () => {
-    const highlights: ReportHighlights = { "ai-data": ["− Snowflake retires X", "DuckDB 2.0 ships"] };
-    const lines = buildMessage("2026-03-09", ["ai-data"], BASE_URL, highlights).split("\n");
+    const highlights: ReportHighlights = { "data-platforms": ["− Snowflake retires X", "DuckDB 2.0 ships"] };
+    const lines = buildMessage("2026-03-09", ["data-platforms"], BASE_URL, highlights).split("\n");
     expect(lines).toContain("  − Snowflake retires X");
     expect(lines).toContain("  + DuckDB 2.0 ships");
   });
@@ -134,7 +134,7 @@ describe("buildMessage", () => {
     title: `Deadline ${n}`,
     link: `https://example.com/d?n=${n}&x=1`,
     source: "Calendar",
-    page: "ai-policy",
+    page: "policy",
   });
 
   it("adds Coming up after the highlights, at most 5 entries", () => {
@@ -162,7 +162,7 @@ describe("buildTeamsCard", () => {
     "2026-10-17",
     {
       "ai-agents": ["Not a data page."],
-      "ai-data": ["Spark *4.1* drops `_legacy_` [API](x)", "- not a list"],
+      "data-platforms": ["Spark *4.1* drops `_legacy_` [API](x)", "- not a list"],
       "data-stack": ["DuckDB 2.0 reads Iceberg."],
     },
     BASE_URL,
@@ -181,8 +181,8 @@ describe("buildTeamsCard", () => {
 
   // The data report is two pages since 2026-12: both names, Data Platforms first, and no other page.
   it("shows the data report's name and the date", () => {
-    expect(texts.indexOf(REPORT_LABELS["ai-data"]!)).toBeGreaterThan(-1);
-    expect(texts.indexOf(REPORT_LABELS["ai-data"]!)).toBeLessThan(
+    expect(texts.indexOf(REPORT_LABELS["data-platforms"]!)).toBeGreaterThan(-1);
+    expect(texts.indexOf(REPORT_LABELS["data-platforms"]!)).toBeLessThan(
       texts.indexOf(REPORT_LABELS["data-stack"]!),
     );
     expect(texts).toContain("2026-10-17");
@@ -204,14 +204,14 @@ describe("buildTeamsCard", () => {
 
   it("links the report on Pages", () => {
     expect(attachment.content.actions).toEqual([
-      { type: "Action.OpenUrl", title: "Open Data Platforms", url: `${BASE_URL}/#2026-10-17/ai-data` },
+      { type: "Action.OpenUrl", title: "Open Data Platforms", url: `${BASE_URL}/#2026-10-17/data-platforms` },
       { type: "Action.OpenUrl", title: "Open Data Stack", url: `${BASE_URL}/#2026-10-17/data-stack` },
     ]);
   });
 
   it("leaves out a data page without highlights (a skipped page)", () => {
     const one = buildTeamsCard("2026-10-17", { "data-stack": ["S."] }, BASE_URL).attachments[0]!.content;
-    expect(JSON.stringify(one.body)).not.toContain(REPORT_LABELS["ai-data"]!);
+    expect(JSON.stringify(one.body)).not.toContain(REPORT_LABELS["data-platforms"]!);
     expect(one.actions.map((a) => a.url)).toEqual([`${BASE_URL}/#2026-10-17/data-stack`]);
   });
 });
@@ -219,7 +219,7 @@ describe("buildTeamsCard", () => {
 describe("sendTeams", () => {
   const origWebhook = process.env["TEAMS_WEBHOOK_URL"];
   const origSummary = process.env["GITHUB_STEP_SUMMARY"];
-  const highlights: ReportHighlights = { "ai-data": ["Snowflake ships a thing."] };
+  const highlights: ReportHighlights = { "data-platforms": ["Snowflake ships a thing."] };
 
   afterEach(() => {
     vi.unstubAllGlobals();

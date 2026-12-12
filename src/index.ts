@@ -224,7 +224,10 @@ import {
 const CONFIG = loadConfig();
 const DATA_SECTIONS = DATA_SECTION_KEYS.map((key) => CONFIG[key]);
 /** Each data page's Spotted rows. */
-const SPOTTED_OF_DATA_PAGE: Record<DataPageId, SpottedPage> = { "ai-data": "data", "data-stack": "stack" };
+const SPOTTED_OF_DATA_PAGE: Record<DataPageId, SpottedPage> = {
+  "data-platforms": "data",
+  "data-stack": "stack",
+};
 const AGENTS = CONFIG.agents.repos;
 const INFRA_REPOS = CONFIG.infra.repos;
 
@@ -718,7 +721,7 @@ async function main(): Promise<void> {
   const stackVendor = stackVendorData(dataStackState);
   // Each data page's skip rule, known before the builders run: Spotted rows on a skipped page do not show.
   const dataPageHasNews: Record<DataPageId, boolean> = {
-    "ai-data": hasDataNews(sectionsOf("ai-data"), vendorData, dateStr),
+    "data-platforms": hasDataNews(sectionsOf("data-platforms"), vendorData, dateStr),
     "data-stack": hasDataNews(sectionsOf("data-stack"), stackVendor, dateStr),
   };
 
@@ -868,7 +871,7 @@ async function main(): Promise<void> {
   // its selection is made. The verdicts carry on from the steps above. Data Platforms comes first in
   // reading order, so Data Stack's check waits for its check (or for its builder, which makes none
   // when the page is skipped) and compares with its rows too: the two builders run at the same time.
-  const discussion: Record<DataPageId, CommunityRow[]> = { "ai-data": [], "data-stack": [] };
+  const discussion: Record<DataPageId, CommunityRow[]> = { "data-platforms": [], "data-stack": [] };
   const discussionChecks: Awaited<ReturnType<typeof dropPostRepeats>>[] = [];
   let platformsChecked = () => {};
   const platformsDone = new Promise<void>((resolve) => (platformsChecked = resolve));
@@ -900,7 +903,7 @@ async function main(): Promise<void> {
             })),
             // Trends' Most discussed is decided first (on a weekly run), so a post repeating one goes.
             ...discussed.map((s) => storyLine(s)),
-            ...discussion["ai-data"].map(postEarlier),
+            ...discussion["data-platforms"].map(postEarlier),
           ],
           earlierLines: earlierDays,
         });
@@ -928,12 +931,12 @@ async function main(): Promise<void> {
           labs: [],
           catalog: null,
           policy: { ...policyData, items: [] },
-          vendor: page === "ai-data" ? vendorData : stackVendor,
+          vendor: page === "data-platforms" ? vendorData : stackVendor,
           stories: [...spottedOf(SPOTTED_OF_DATA_PAGE[page]), ...discussion[page]],
         });
         return new Set(check.repeats);
       } finally {
-        if (page === "ai-data") platformsChecked();
+        if (page === "data-platforms") platformsChecked();
       }
     };
 
@@ -994,7 +997,7 @@ async function main(): Promise<void> {
     ),
     buildPolicyReport(policyData, utcStr, dateStr),
     buildDataReport(
-      sectionsOf("ai-data"),
+      sectionsOf("data-platforms"),
       vendorData,
       policyData.items.filter((i) => isDataLaw(i, CONFIG.policy.dataLaw)),
       { rows: spottedOf("data"), summaries: spottedSummaryMap },
@@ -1002,7 +1005,7 @@ async function main(): Promise<void> {
       dateStr,
       undefined,
       undefined,
-      communityOf("ai-data"),
+      communityOf("data-platforms"),
     ).finally(platformsChecked),
     buildDataStackReport(
       sectionsOf("data-stack"),
@@ -1062,7 +1065,7 @@ async function main(): Promise<void> {
     ),
     ...pageActivities.flatMap((a) => a.news.flatMap((n) => (n.id ? [n.id] : []))),
   ]);
-  const shownIds = [...dailyShown, ...(savedIds.has("ai-trends") ? discussed.map((s) => s.id) : [])];
+  const shownIds = [...dailyShown, ...(savedIds.has("trends") ? discussed.map((s) => s.id) : [])];
   const cutIds = [...spottedDropped].flatMap(([id, reason]) => (reason === "cap" ? [id] : []));
   const repeatIds = [...[...shownRepeats.repeats, ...sameDay.repeats].map((s) => s.id), ...newsRepeatIds];
   saveSpottedLog(nextLog(spottedLog, stories, shownIds, dateStr, cutIds, repeatIds));
@@ -1097,7 +1100,7 @@ async function main(): Promise<void> {
   const pageOfReport: Record<SpottedPage, ReportId> = {
     agents: "ai-agents",
     models: "ai-models",
-    data: "ai-data",
+    data: "data-platforms",
     stack: "data-stack",
   };
   if (shownLines) {
@@ -1135,9 +1138,7 @@ async function main(): Promise<void> {
             const s = storyById.get(t.id);
             return s ? [storyLineOf(s, "talked_about", "overview")] : [];
           }),
-          ...(savedIds.has("ai-trends") ? discussed : []).map((s) =>
-            storyLineOf(s, "spotted_story", "ai-trends"),
-          ),
+          ...(savedIds.has("trends") ? discussed : []).map((s) => storyLineOf(s, "spotted_story", "trends")),
           ...DATA_PAGE_IDS.flatMap((page) =>
             (savedIds.has(page) ? discussion[page] : []).map((r): Line => ({
               id: r.id,

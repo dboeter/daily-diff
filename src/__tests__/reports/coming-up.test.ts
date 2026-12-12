@@ -47,7 +47,7 @@ describe("buildComingUp", () => {
         title: "Runtime retired",
         link: "https://dbx/a",
         source: "Azure Databricks",
-        page: "ai-data",
+        page: "data-platforms",
       },
       {
         date: "2026-10-30",
@@ -61,9 +61,9 @@ describe("buildComingUp", () => {
         title: "Feedback closes",
         link: "https://hys/1",
         source: "Have your say",
-        page: "ai-policy",
+        page: "policy",
       },
-      { date: "2026-11-21", title: "Day 30", link: "https://cal/30", source: "Calendar", page: "ai-policy" },
+      { date: "2026-11-21", title: "Day 30", link: "https://cal/30", source: "Calendar", page: "policy" },
     ]);
   });
 
@@ -80,7 +80,7 @@ describe("buildComingUp", () => {
 
   it("keeps the calendar when the states are missing or the catalog unavailable", () => {
     expect(buildComingUp({ policy: null, calendar, data: null, stealth: null }, TODAY)).toEqual([
-      { date: "2026-11-21", title: "Day 30", link: "https://cal/30", source: "Calendar", page: "ai-policy" },
+      { date: "2026-11-21", title: "Day 30", link: "https://cal/30", source: "Calendar", page: "policy" },
     ]);
   });
 

@@ -120,7 +120,7 @@ describe("buildWeekSource", () => {
   it("tells apart two notes that share a link by the title on their row", async () => {
     const link = "https://docs.cloud.google.com/bigquery/docs/release-notes#November_11_2026";
     const note = (title: string, text: string) =>
-      candidate({ page: "ai-data", kind: "vendor-note", source: "BigQuery", title, url: link, text });
+      candidate({ page: "data-platforms", kind: "vendor-note", source: "BigQuery", title, url: link, text });
     const page = [
       "## Azure / Fabric & GCP",
       "",
@@ -132,7 +132,7 @@ describe("buildWeekSource", () => {
         day(
           "2026-11-11",
           [note("Project caps are generally available", "Caps."), note("Another note of that day", "Other.")],
-          { "ai-data": page },
+          { "data-platforms": page },
         ),
       ],
       [],
@@ -145,17 +145,21 @@ describe("buildWeekSource", () => {
   });
 
   it("puts the row's marker in the digest line: a deprecation and an AI feature", async () => {
-    const note = candidate({ page: "ai-data", kind: "vendor-note", source: "Azure Databricks" });
+    const note = candidate({ page: "data-platforms", kind: "vendor-note", source: "Azure Databricks" });
     const page = "## Databricks\n\n| 2026-11-10 | ⚠️ 🤖 [A story](https://example.com/story) | Summary. |";
 
-    const { text } = await buildWeekSource([day("2026-11-10", [note], { "ai-data": page })], [], noGitHub);
+    const { text } = await buildWeekSource(
+      [day("2026-11-10", [note], { "data-platforms": page })],
+      [],
+      noGitHub,
+    );
 
     expect(text).toContain("digest: shown under Data Platforms › Databricks · ⚠️ · 🤖");
   });
 
   it("lists a note that is also an open Action required row once, as the note, with the end date", async () => {
     const note = candidate({
-      page: "ai-data",
+      page: "data-platforms",
       kind: "vendor-note",
       source: "Azure Databricks",
       title: "Gemini 3.6 Flash will be retired",
@@ -180,7 +184,7 @@ describe("buildWeekSource", () => {
     ].join("\n");
 
     const { text, items } = await buildWeekSource(
-      [day("2026-11-10", [note, action], { "ai-data": page })],
+      [day("2026-11-10", [note, action], { "data-platforms": page })],
       [note],
       noGitHub,
     );
@@ -194,7 +198,7 @@ describe("buildWeekSource", () => {
 
   it("gives a carried Action required row the text of the note an earlier week saved", async () => {
     const note = candidate({
-      page: "ai-data",
+      page: "data-platforms",
       kind: "vendor-note",
       source: "Azure Databricks",
       title: "Genie endpoint end of life",
@@ -210,7 +214,7 @@ describe("buildWeekSource", () => {
     };
     const page =
       "## Action required\n\n| 2026-11-30 | Databricks | [Genie endpoint end of life](https://example.com/genie) | Migrate. |";
-    const week = [day("2026-11-10", [action], { "ai-data": page })];
+    const week = [day("2026-11-10", [action], { "data-platforms": page })];
 
     const withNote = await buildWeekSource(week, [note], noGitHub);
     expect(withNote.text).toContain("text: The vendor's own text.");
@@ -355,10 +359,10 @@ describe("buildWeekSource", () => {
 
     const { text } = await buildWeekSource(
       [
-        day("2026-11-15", [], { "ai-policy": policy("| 2026-12-01 | EU | An older row |") }),
+        day("2026-11-15", [], { policy: policy("| 2026-12-01 | EU | An older row |") }),
         day("2026-11-16", [], {
-          "ai-trends": trends,
-          "ai-policy": policy("| 2026-12-02 | EU | Art. 50(2) transition ends |"),
+          trends: trends,
+          policy: policy("| 2026-12-02 | EU | Art. 50(2) transition ends |"),
         }),
       ],
       [],

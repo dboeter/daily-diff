@@ -70,7 +70,7 @@ describe("buildWeeklyReport", () => {
 
     const report = await buildWeeklyReport(() => ({ ...week([story]), writer: w }), "05:00", "2026-11-16");
 
-    expect(report?.id).toBe("ai-weekly");
+    expect(report?.id).toBe("weekly");
     expect(report?.content.split("\n\n---\n\n")[0]).toBe(
       [
         "# Weekly Diff 2026-11-16",

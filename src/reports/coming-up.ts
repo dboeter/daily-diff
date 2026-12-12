@@ -48,8 +48,8 @@ export function buildComingUp(
     // Field by field: a data action also carries its summary.
     deadlines.map((d) => ({ date: d.date, title: d.title, link: d.link, source: d.source, page }));
   return [
-    ...tag("ai-policy", upcomingDeadlines(sources.policy?.deadlines ?? {}, sources.calendar, dateStr)),
-    ...tag("ai-data", upcomingDeadlines(sources.data?.actions ?? {}, [], dateStr)),
+    ...tag("policy", upcomingDeadlines(sources.policy?.deadlines ?? {}, sources.calendar, dateStr)),
+    ...tag("data-platforms", upcomingDeadlines(sources.data?.actions ?? {}, [], dateStr)),
     ...tag("ai-models", upcomingDeadlines(stealth, [], dateStr)),
   ].sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
 }

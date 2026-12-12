@@ -18,7 +18,7 @@ import type { DataPageId } from "../core/config.ts";
 import { labPosts } from "./pages.ts";
 
 export interface Candidate {
-  page: "ai-agents" | "ai-models" | DataPageId | "ai-policy" | "spotted";
+  page: "ai-agents" | "ai-models" | DataPageId | "policy" | "spotted";
   kind:
     | "release"
     | "hot-issue"
@@ -190,7 +190,7 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
       text: textOf(p.description),
     })),
     ...s.policy.map((i): Candidate => ({
-      page: "ai-policy",
+      page: "policy",
       kind: "policy-item",
       source: i.source,
       title: i.title,
@@ -199,7 +199,7 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
       text: textOf(i.description),
     })),
     ...s.vendor.map((i): Candidate => ({
-      page: "ai-data",
+      page: "data-platforms",
       kind: "vendor-note",
       source: i.source,
       title: i.title,
@@ -210,7 +210,7 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
     ...Object.entries(s.actions)
       .filter(([id]) => !fetchedToday.has(id))
       .map(([, a]): Candidate => ({
-        page: "ai-data",
+        page: "data-platforms",
         kind: "open-action",
         source: a.source,
         title: a.title,

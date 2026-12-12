@@ -383,9 +383,9 @@ describe("Weekly Diff's highlight", () => {
   });
 
   it("comes from its lede, by code", () => {
-    expect(pageHighlights({ "ai-agents": AGENTS, "ai-weekly": ARTICLE })).toEqual({
+    expect(pageHighlights({ "ai-agents": AGENTS, weekly: ARTICLE })).toEqual({
       "ai-agents": ["An agents highlight."],
-      "ai-weekly": ["Anthropic released Claude Fable 5.2, and Claude Code made it the default Fable model."],
+      weekly: ["Anthropic released Claude Fable 5.2, and Claude Code made it the default Fable model."],
     });
   });
 
@@ -426,29 +426,29 @@ describe("pageHighlights", () => {
   it("reads prose paragraphs, wrapped lines, numbered bullets, ⚠️ markers and italics", () => {
     expect(
       pageHighlights({
-        "ai-policy": page(
-          "The Commission published\na [standard](https://x.eu). More.\n\nSecond item.\n\nThird.",
-        ),
-        "ai-data": page("1. ⚠️ **Snowflake** retires X.\n2. *Delta Lake* 4.0 adds `variant` type."),
+        policy: page("The Commission published\na [standard](https://x.eu). More.\n\nSecond item.\n\nThird."),
+        "data-platforms": page("1. ⚠️ **Snowflake** retires X.\n2. *Delta Lake* 4.0 adds `variant` type."),
       }),
     ).toEqual({
-      "ai-policy": ["The Commission published a standard. More.", "Second item."],
-      "ai-data": ["Snowflake retires X.", "Delta Lake 4.0 adds variant type."],
+      policy: ["The Commission published a standard. More.", "Second item."],
+      "data-platforms": ["Snowflake retires X.", "Delta Lake 4.0 adds variant type."],
     });
   });
 
   it("keeps a going-away bullet's minus sign, however the page wrote the dash", () => {
-    expect(pageHighlights({ "ai-data": page("- − Snowflake retires X.\n- – Fabric ends Y.") })).toEqual({
-      "ai-data": ["− Snowflake retires X.", "− Fabric ends Y."],
+    expect(
+      pageHighlights({ "data-platforms": page("- − Snowflake retires X.\n- – Fabric ends Y.") }),
+    ).toEqual({
+      "data-platforms": ["− Snowflake retires X.", "− Fabric ends Y."],
     });
   });
 
   it("gives no entry for a page with nothing to restate", () => {
     expect(
       pageHighlights({
-        "ai-data": page(`- ${NO_HIGHLIGHT_NOTE}`),
-        "ai-policy": page(MSG.summaryFailed),
-        "ai-trends": "# P\n\n## Radar\n\n| a |",
+        "data-platforms": page(`- ${NO_HIGHLIGHT_NOTE}`),
+        policy: page(MSG.summaryFailed),
+        trends: "# P\n\n## Radar\n\n| a |",
       }),
     ).toEqual({});
   });
@@ -538,8 +538,8 @@ describe("highlights.json for Trends", () => {
   it("leads with the page's lead and keeps its figures", () => {
     const trends =
       "## Highlights\n\n- **DeepSeek V4.1 Flash** leads OpenRouter with **35.37T tokens** on 2026-10-27.\n- **owner/repo** gains **+16,593 stars** in 7 days.\n- Third.\n\n## Models";
-    expect(pageHighlights({ "ai-trends": trends })).toEqual({
-      "ai-trends": [
+    expect(pageHighlights({ trends: trends })).toEqual({
+      trends: [
         "DeepSeek V4.1 Flash leads OpenRouter with 35.37T tokens on 2026-10-27.",
         "owner/repo gains +16,593 stars in 7 days.",
       ],
@@ -685,9 +685,9 @@ describe("Highlights pick, they don't restate", () => {
       "# Data\n\n## Highlights\n\n- − **Polars** py-2.1.0 disallows mixed arithmetic.\n\n---\n\n## Snowflake\n\n| 1 | Coding agent MCP tool | minor note |";
     const policy =
       "## Highlights\n\nThe Commission published a standard.\n\n<!-- tables -->\n\n## EU\n\n| Draft guidance row |";
-    expect(pageHighlights({ "ai-data": data, "ai-policy": policy })).toEqual({
-      "ai-data": ["− Polars py-2.1.0 disallows mixed arithmetic."],
-      "ai-policy": ["The Commission published a standard."],
+    expect(pageHighlights({ "data-platforms": data, policy: policy })).toEqual({
+      "data-platforms": ["− Polars py-2.1.0 disallows mixed arithmetic."],
+      policy: ["The Commission published a standard."],
     });
     expect(highlightsSection(data)).toBe(
       "## Highlights\n\n- − **Polars** py-2.1.0 disallows mixed arithmetic.",
@@ -798,7 +798,7 @@ describe("dropNoHighlightRows", () => {
   it("leaves NO_HIGHLIGHT_NOTE when every bullet goes, which highlights.json does not restate", () => {
     const page = dropNoHighlightRows("## Highlights\n\n- Strix is up 40%.", [strix], "test");
     expect(page).toBe(`## Highlights\n\n- ${NO_HIGHLIGHT_NOTE}`);
-    expect(pageHighlights({ "ai-data": page })).toEqual({});
+    expect(pageHighlights({ "data-platforms": page })).toEqual({});
   });
 
   it("on the data page, drops a bullet stating an absence or calling the rows minor (2026-11-01)", () => {

@@ -112,7 +112,7 @@ export function buildMessage(
 }
 
 /** The Teams post's pages: both data pages, Data Platforms first (`.scratch/data-and-ai/spec.md`). */
-const TEAMS_REPORT_IDS = ["ai-data", "data-stack"] as const satisfies ReportId[];
+const TEAMS_REPORT_IDS = ["data-platforms", "data-stack"] as const satisfies ReportId[];
 
 /**
  * The webhook body for a Teams Workflows trigger: a `message` envelope around

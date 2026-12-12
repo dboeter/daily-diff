@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { daysBefore, daysBetween, WEEK_DAYS } from "../core/date.ts";
 import { githubGet } from "../core/github.ts";
+import { currentReportId, reportFileIds } from "../core/strings.ts";
 import { type Candidate, isCandidate } from "../reports/candidates.ts";
 import { WEEK_PAGE_IDS, type GitHubFetch, type WeekDay } from "./source.ts";
 
@@ -37,28 +38,31 @@ function readCandidates(dir: string, date: string): Candidate[] {
   const candidates = entries.filter(isCandidate);
   const other = entries.length - candidates.length;
   if (other) console.error(`  [weekly] ${name}: ${other} entries of another shape left out`);
-  return candidates;
+  // A day before the page-id rename names its pages by their old ids.
+  return candidates.map((c) => ({ ...c, page: currentReportId(c.page) as Candidate["page"] }));
 }
 
-/** A day's saved pages, by report id. */
+/** A day's saved pages, by report id; a day before the page-id rename has them under the old file names. */
 function readPages(dir: string, date: string): Record<string, string> {
   const pages: Record<string, string> = {};
   for (const id of WEEK_PAGE_IDS) {
-    const file = path.join(dir, date, `${id}.md`);
-    if (fs.existsSync(file)) pages[id] = fs.readFileSync(file, "utf-8");
+    const file = reportFileIds(id)
+      .map((name) => path.join(dir, date, `${name}.md`))
+      .find((f) => fs.existsSync(f));
+    if (file) pages[id] = fs.readFileSync(file, "utf-8");
   }
   return pages;
 }
+
+const hasTrends = (dir: string, date: string) =>
+  reportFileIds("trends").some((name) => fs.existsSync(path.join(dir, date, `${name}.md`)));
 
 /** The newest day before `dateStr` with a Trends page (`weekSince`); undefined without one. */
 export function lastTrendsDate(dateStr: string, dir = DIGESTS_DIR): string | undefined {
   if (!fs.existsSync(dir)) return undefined;
   return fs
     .readdirSync(dir)
-    .filter(
-      (name) =>
-        DAY_FOLDER.test(name) && name < dateStr && fs.existsSync(path.join(dir, name, "ai-trends.md")),
-    )
+    .filter((name) => DAY_FOLDER.test(name) && name < dateStr && hasTrends(dir, name))
     .sort()
     .at(-1);
 }

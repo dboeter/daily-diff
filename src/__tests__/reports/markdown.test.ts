@@ -1075,22 +1075,22 @@ describe("report bar", () => {
   const url = "https://example.com/dd";
 
   it("links the day's other reports and the overview; the current one is bold, unlinked", () => {
-    const bar = renderReportBar("ai-models", ["ai-agents", "ai-models", "ai-trends"], "2026-10-12", url);
+    const bar = renderReportBar("ai-models", ["ai-agents", "ai-models", "trends"], "2026-10-12", url);
     expect(bar).toBe(
       `[⬛ Overview](${url}/#2026-10-12) · [🟪 AI Agents](${url}/#2026-10-12/ai-agents) · ` +
-        `**🟦 AI Models & Labs** · [🟫 Trends](${url}/#2026-10-12/ai-trends)`,
+        `**🟦 AI Models & Labs** · [🟫 Trends](${url}/#2026-10-12/trends)`,
     );
   });
 
   it("orders the links like REPORTS, whatever order the reports were saved in", () => {
-    const bar = renderReportBar("ai-agents", ["ai-trends", "ai-agents"], "2026-10-12", url);
+    const bar = renderReportBar("ai-agents", ["trends", "ai-agents"], "2026-10-12", url);
     expect(bar.indexOf("AI Agents")).toBeLessThan(bar.indexOf("Trends"));
   });
 
   it("puts the data pages before the AI pages", () => {
     const bar = renderReportBar(
       "ai-agents",
-      ["ai-agents", "ai-models", "ai-data", "data-stack"],
+      ["ai-agents", "ai-models", "data-platforms", "data-stack"],
       "2026-12-14",
       url,
     );

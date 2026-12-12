@@ -9,6 +9,7 @@
 import path from "node:path";
 import { daysBefore } from "./date.ts";
 import { loadItemsFile, saveItemsFile, type ItemsFile } from "./jev.ts";
+import { currentReportId } from "./strings.ts";
 
 export type LineKind =
   | "release"
@@ -182,9 +183,15 @@ export const SAME_EVENT_EARLIER_DAYS = 2;
 /** Days a log entry is kept: enough to span two published days across a gap of missed runs. */
 const SHOWN_LINES_KEEP_DAYS = 14;
 
-/** Missing → empty. Unreadable → null: no earlier line is compared, and the log is not saved. */
+/**
+ * Missing → empty. Unreadable → null: no earlier line is compared, and the log is not saved. A line
+ * saved before the page-id rename gets its page's id now, so the next save writes only new ids.
+ */
 export function loadShownLines(file = SHOWN_LINES_FILE): ShownLinesLog | null {
-  return loadItemsFile(file, "same-event", "no earlier line is compared");
+  const log = loadItemsFile<ShownLine>(file, "same-event", "no earlier line is compared");
+  if (!log) return null;
+  const items = Object.entries(log.items).map(([id, l]) => [id, { ...l, page: currentReportId(l.page) }]);
+  return { items: Object.fromEntries(items) as Record<string, ShownLine> };
 }
 
 export function saveShownLines(log: ShownLinesLog, file = SHOWN_LINES_FILE): void {

@@ -974,7 +974,7 @@ describe("buildPolicyReport", () => {
     );
     const file = path.join(dir, "state.json");
     const report = await buildPolicyReport(data([item]), "00:00", "2026-10-14", file);
-    expect(report?.id).toBe("ai-policy");
+    expect(report?.id).toBe("policy");
     expect(report?.content).toContain("# Data & AI Policy 2026-10-14");
     expect(report?.content).toContain(
       "H.\n\n---\n\n## EU\n\n| Date | Item | Source | Stage | Summary |\n| :--- | :--- | :--- | :--- | :--- |\n" +
@@ -1126,7 +1126,7 @@ describe("buildDataReport", () => {
     generateBody.mockImplementation(async (prompt: string) => reply(prompt));
     const report = await build(sections(false));
     const content = report!.content;
-    expect(report!.id).toBe("ai-data");
+    expect(report!.id).toBe("data-platforms");
     expect(content).toMatch(/^# Data Platforms 2026-10-17\n/);
     expect(content.indexOf("## Highlights")).toBeLessThan(content.indexOf("## Databricks"));
     // The open-source stack is Data Stack's: its section is not built here.
@@ -1784,7 +1784,7 @@ describe("buildDataReport", () => {
       expect(await stack(quiet)).toBeNull();
       expect(generateBody).not.toHaveBeenCalled();
       const platforms = await build(quiet, await vendorData());
-      expect(platforms!.id).toBe("ai-data");
+      expect(platforms!.id).toBe("data-platforms");
       // The skipped page still saves its (pruned) state, as a quiet data page always did.
       expect(JSON.parse(fs.readFileSync(stackState, "utf-8"))).toEqual({ reported: {} });
     });

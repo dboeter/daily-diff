@@ -19,6 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { linkKey, type SpottedLog, type Story, type StorySource } from "../src/spotted/pool.ts";
+import { reportFileIds, type ReportId } from "../src/core/strings.ts";
 import { pageRows } from "../src/weekly/source.ts";
 import {
   earlierDayLines,
@@ -49,7 +50,7 @@ import { newItems } from "../src/core/report-state.ts";
 const LAB_DIR = path.join(".scratch", "same-event-all", "lab");
 const VERDICTS_FILE = path.join(LAB_DIR, "verdicts.json");
 const REPORT_FILE = path.join(LAB_DIR, "report.md");
-const PAGES = ["ai-agents", "ai-models", "ai-policy", "ai-data", "data-stack", "ai-trends"];
+const PAGES: ReportId[] = ["ai-agents", "ai-models", "policy", "data-platforms", "data-stack", "trends"];
 
 interface Candidate {
   page: string;
@@ -77,8 +78,11 @@ const read = <T>(file: string): T | null =>
 function pageLines(day: string): { page: string; h2: string; line: string }[] {
   const out: { page: string; h2: string; line: string }[] = [];
   for (const page of PAGES) {
-    const file = path.join("digests", day, `${page}.md`);
-    if (!fs.existsSync(file)) continue;
+    // A day before the page-id rename has its files under the old ids.
+    const file = reportFileIds(page)
+      .map((name) => path.join("digests", day, `${name}.md`))
+      .find((f) => fs.existsSync(f));
+    if (!file) continue;
     let h2 = "";
     for (const line of pageRows(fs.readFileSync(file, "utf-8")).split("\n")) {
       const heading = /^## (.+)$/.exec(line)?.[1];
@@ -324,7 +328,7 @@ async function main(): Promise<void> {
     // The data news pool spans both data pages (one pool, split onto two pages in 2026-12).
     const poolPages: Record<string, string[]> = {
       "ai-agents": ["ai-agents"],
-      "ai-data": ["ai-data", "data-stack"],
+      "data-platforms": ["data-platforms", "data-stack"],
     };
     const keptOf = (kind: LineKind, page?: string) =>
       stories
@@ -337,7 +341,7 @@ async function main(): Promise<void> {
         .map((s) => s.story);
     const newsDrops: { story: Story; of?: Earlier }[] = [];
     const news: Story[] = [];
-    for (const pool of ["ai-agents", "ai-data"]) {
+    for (const pool of ["ai-agents", "data-platforms"]) {
       const poolNews = keptOf("project_news", pool).filter((s) => !s.id.startsWith("post:"));
       const posts = keptOf("project_news", pool).filter((s) => s.id.startsWith("post:"));
       const r = await dropSameDayNewsRepeats(poolNews, pool, {

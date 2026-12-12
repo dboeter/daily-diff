@@ -883,7 +883,7 @@ describe("showingRows", () => {
       { ...story("s"), page: "stack" as const },
     ];
     // Data Stack is skipped (no news), Data Platforms publishes.
-    const shown = showingRows(rows, { "ai-data": true, "data-stack": false });
+    const shown = showingRows(rows, { "data-platforms": true, "data-stack": false });
     expect(shown.map((r) => r.id)).toEqual(["hn:a", "hn:p"]);
   });
 });

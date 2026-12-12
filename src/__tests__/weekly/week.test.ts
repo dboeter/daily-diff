@@ -6,7 +6,7 @@ import type { Candidate } from "../../reports/candidates.ts";
 import { lastTrendsDate, loadWeek } from "../../weekly/week.ts";
 
 const note = (title: string): Candidate => ({
-  page: "ai-data",
+  page: "data-platforms",
   kind: "vendor-note",
   source: "Azure Databricks",
   title,
@@ -34,12 +34,12 @@ describe("loadWeek", () => {
   it("reads the six days before the run from disk and takes today from the caller", () => {
     save("2026-11-10", "ai-agents.md", "agents of the 10th");
     save("2026-11-10", "candidates.json", JSON.stringify([story]));
-    save("2026-11-15", "ai-data.md", "data of the 15th");
+    save("2026-11-15", "data-platforms.md", "data of the 15th");
     // A same-day re-run: yesterday's run of today's folder is on disk, and is not today's input.
     save("2026-11-16", "ai-agents.md", "an earlier run of today");
     save("2026-11-16", "candidates.json", JSON.stringify([note("stale")]));
     // Last week's article is no source of this week's.
-    save("2026-11-10", "ai-weekly.md", "last week's article");
+    save("2026-11-10", "weekly.md", "last week's article");
     const today = {
       date: "2026-11-16",
       candidates: [note("today")],
@@ -64,7 +64,7 @@ describe("loadWeek", () => {
     });
     // A day without a run: nothing, not an error.
     expect(days[1]).toEqual({ date: "2026-11-11", candidates: [], pages: {} });
-    expect(days[5]?.pages).toEqual({ "ai-data": "data of the 15th" });
+    expect(days[5]?.pages).toEqual({ "data-platforms": "data of the 15th" });
     expect(days[6]).toBe(today);
   });
 
@@ -118,13 +118,36 @@ describe("loadWeek", () => {
   });
 });
 
+describe("loadWeek across the page-id rename (2026-12-13)", () => {
+  it("reads a day before the rename under the pages' ids now", () => {
+    save("2026-12-08", "ai-policy.md", "policy of the 8th");
+    save("2026-12-08", "ai-data.md", "data of the 8th");
+    save("2026-12-08", "candidates.json", JSON.stringify([{ ...note("old"), page: "ai-data" }]));
+    save("2026-12-14", "policy.md", "policy of the 14th");
+    const today = { date: "2026-12-15", candidates: [], pages: {} };
+
+    const { days, vendorNotes } = loadWeek(today, dir, "2026-12-07");
+
+    expect(days[0]?.pages).toEqual({ policy: "policy of the 8th", "data-platforms": "data of the 8th" });
+    expect(days[0]?.candidates.map((c) => c.page)).toEqual(["data-platforms"]);
+    expect(days[6]?.pages).toEqual({ policy: "policy of the 14th" });
+    expect(vendorNotes.map((c) => c.page)).toEqual(["data-platforms"]);
+  });
+});
+
 describe("lastTrendsDate", () => {
+  it("finds the last Trends page of before the rename, as ai-trends.md", () => {
+    save("2026-12-07", "ai-trends.md", "x");
+    save("2026-12-10", "ai-agents.md", "no trends");
+    expect(lastTrendsDate("2026-12-14", dir)).toBe("2026-12-07");
+  });
+
   it("is the newest day before the run with a Trends page", () => {
-    save("2026-11-23", "ai-trends.md", "x");
-    save("2026-11-30", "ai-trends.md", "x");
+    save("2026-11-23", "trends.md", "x");
+    save("2026-11-30", "trends.md", "x");
     save("2026-12-08", "ai-agents.md", "no trends");
     // A same-day re-run's earlier page is not the previous run.
-    save("2026-12-10", "ai-trends.md", "x");
+    save("2026-12-10", "trends.md", "x");
     expect(lastTrendsDate("2026-12-10", dir)).toBe("2026-11-30");
   });
 

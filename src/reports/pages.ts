@@ -401,7 +401,7 @@ export async function buildTrendsReport(
     `---\n\n${page}\n\n---`,
   );
   const content = assembleReport(
-    "ai-trends",
+    "trends",
     dateStr,
     REPORT_META.line(
       [
@@ -431,7 +431,7 @@ export async function buildTrendsReport(
     saveStarHistory({ ...history, reported: { ...history.reported, [dateStr]: shown } });
   }
 
-  return { id: "ai-trends", content };
+  return { id: "trends", content };
 }
 
 // ---------------------------------------------------------------------------
@@ -505,7 +505,7 @@ export async function buildWeeklyReport(
     [W.items(source.items), REPORT_META.sources(W.sources(from, dateStr))],
     utcStr,
   );
-  return { id: "ai-weekly", content: assembleReport("ai-weekly", dateStr, meta, article.trim()) };
+  return { id: "weekly", content: assembleReport("weekly", dateStr, meta, article.trim()) };
 }
 
 // ---------------------------------------------------------------------------
@@ -829,7 +829,7 @@ export async function buildPolicyReport(
   );
   // Only once the report exists.
   commitWrites(writes.onReported, files, dateStr);
-  return { id: "ai-policy", content: assembleReport("ai-policy", dateStr, meta, body) };
+  return { id: "policy", content: assembleReport("policy", dateStr, meta, body) };
 }
 
 // ---------------------------------------------------------------------------
@@ -930,7 +930,7 @@ export function hasDataNews(sections: DataSection[], vendor: VendorData, dateStr
 
 /** How the two data pages differ; everything else is one page body (`buildDataPage`). */
 const DATA_PAGES = {
-  "ai-data": {
+  "data-platforms": {
     tag: "data",
     summariesLabel: "data-vendor-summaries",
     highlightsLabel: "data-highlights",
@@ -947,7 +947,7 @@ const DATA_PAGES = {
 } as const satisfies Record<DataPageId, object>;
 
 /**
- * Data Platforms (id ai-data): Highlights, then Databricks, Snowflake and Azure / Fabric &
+ * Data Platforms (id data-platforms): Highlights, then Databricks, Snowflake and Azure / Fabric &
  * GCP (each its code-rendered vendor table, then the vendor's repo section),
  * with Action required (code-rendered: the open end dates of reported
  * deprecations, in the state until they pass) between Highlights and them,
@@ -984,7 +984,7 @@ export async function buildDataReport(
   community: CommunityInput = NO_COMMUNITY,
 ): Promise<SavedReport | null> {
   return buildDataPage(
-    "ai-data",
+    "data-platforms",
     sections,
     vendor,
     dataLaw,
@@ -1146,7 +1146,7 @@ async function buildDataPage(
   };
   // Report order; Azure and GCP have no repo section, Data Stack no vendor table.
   const groupsWith = (tables: ReturnType<typeof renderVendorTables>): ProjectGroup[] => [
-    ...(page === "ai-data"
+    ...(page === "data-platforms"
       ? [
           { title: H.databricks, ...repo("databricks"), preamble: tables.databricks },
           { title: H.snowflake, ...repo("snowflake"), preamble: tables.snowflake },
@@ -1202,7 +1202,7 @@ async function buildDataPage(
   const lawLinks = dataLaw
     .map(
       (i) =>
-        `- [${policyTitleLabel(i.title)}](${i.link}) — ${REPORTS["ai-policy"].name}${i.stage ? `, ${i.stage}` : ""}`,
+        `- [${policyTitleLabel(i.title)}](${i.link}) — ${REPORTS["policy"].name}${i.stage ? `, ${i.stage}` : ""}`,
     )
     .join("\n");
   const epilogue = [communityMd, spottedMd, lawLinks ? `## ${DATA_REPORT.dataLawHeading}\n\n${lawLinks}` : ""]
@@ -1219,7 +1219,7 @@ async function buildDataPage(
       .map((s) => `${s}\n\n---\n\n`)
       .join(""),
     // On 2026-10-19 "Projects: 17 | Active today: 0" was all the header said above 16 vendor rows.
-    ...(page === "ai-data"
+    ...(page === "data-platforms"
       ? { leadingCounts: DATA_REPORT.vendorCount(items.length, vendor.alsoNew?.length) }
       : {}),
     trailingCounts: REPORT_META.spotted(spotted.rows.length),

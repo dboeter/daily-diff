@@ -330,7 +330,7 @@ export function nextLog(
 // Selection
 // ---------------------------------------------------------------------------
 
-/** The pages with a Spotted section, in row-numbering order: `data` is Data Platforms (ai-data), `stack` Data Stack. */
+/** The pages with a Spotted section, in row-numbering order: `data` is Data Platforms (data-platforms), `stack` Data Stack. */
 export const SPOTTED_PAGES = ["agents", "models", "data", "stack"] as const;
 export type SpottedPage = (typeof SPOTTED_PAGES)[number];
 
@@ -344,7 +344,7 @@ export function showingRows<T extends { page: SpottedPage }>(
 ): T[] {
   return rows.filter(
     (r) =>
-      (r.page !== "data" || dataPageHasNews["ai-data"]) &&
+      (r.page !== "data" || dataPageHasNews["data-platforms"]) &&
       (r.page !== "stack" || dataPageHasNews["data-stack"]),
   );
 }
