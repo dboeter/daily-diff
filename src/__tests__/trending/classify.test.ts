@@ -66,7 +66,7 @@ describe("fallbackClassification", () => {
     ["stream-processing", "data_streaming"],
     ["apache-iceberg", "data_lakehouse"],
     ["duckdb", "data_engines"],
-    ["data-catalog", "data_governance"],
+    ["data-quality", "data_governance"],
     ["big-data", "other_data"],
   ])("maps topic %s to %s with standalone unknown", (topic, category) => {
     expect(classify(topic)).toEqual({ category, standalone: null });

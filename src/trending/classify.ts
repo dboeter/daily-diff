@@ -110,8 +110,6 @@ const TOPIC_CATEGORIES: Record<string, Category> = {
   "apache-spark": "data_engines",
   duckdb: "data_engines",
   "data-quality": "data_governance",
-  "data-catalog": "data_governance",
-  "data-lineage": "data_governance",
   "data-engineering": "other_data",
   "big-data": "other_data",
 } satisfies Record<SearchTopic, Category>;
@@ -221,6 +219,8 @@ const CLASSIFY_QUESTIONS = {
           "a RAG pipeline",
           "a chat frontend",
           "an app that uses a database",
+          "an application for one field, such as a trading or IoT platform",
+          "a dataset or a data set collection",
           "a project unrelated to AI or data",
           "an awesome-list, course or tutorial",
         ],

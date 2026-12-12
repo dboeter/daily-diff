@@ -129,10 +129,10 @@ export const SEARCH_TOPICS = [
 /**
  * Data topics searched for the data radar, after the agent topics and most
  * specific first, like them. Chosen from the week measured on 2026-12-12
- * (`.scratch/data-and-ai/spec.md`, Milestone 4): each topic below added repos
- * no topic before it found. Left out for adding fewer than five: `elt`,
- * `data-orchestration`, `data-lake`, `data-warehouse`, `data-integration`,
- * `data-governance`. Pushed query only: no new data repo reached
+ * (`.scratch/data-and-ai/spec.md`, Milestone 4): each topic below added at
+ * least three repos with MIN_STARS no topic before it found. Left out for adding
+ * fewer: `elt`, `data-orchestration`, `data-lake`, `data-warehouse`,
+ * `data-integration`, `data-governance`, `data-catalog` (1), `data-lineage` (2). Pushed query only: no new data repo reached
  * NEW_REPO_MIN_STARS that week (one reached 100), and one created this week
  * with MIN_STARS is found by the pushed query anyway.
  */
@@ -159,10 +159,8 @@ export const DATA_SEARCH_TOPICS = [
   "apache-spark",
   // DuckDB and its extensions; Jev drops the apps that only embed it.
   "duckdb",
-  // Data quality, catalogs and lineage (Great Expectations, OpenMetadata, Marquez).
+  // Data quality and the catalogs around it (Great Expectations, OpenMetadata).
   "data-quality",
-  "data-catalog",
-  "data-lineage",
   // The broad ones last, so the specific topics above keep their repos: courses
   // and awesome-lists come with them, which Jev puts out of scope.
   "data-engineering",
