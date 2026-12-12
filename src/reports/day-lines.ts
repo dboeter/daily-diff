@@ -1,6 +1,6 @@
 /**
  * The day's Tracked lines for the same-event check (`dropLineRepeats`, `src/spotted/same-event.ts`):
- * the releases and hot issues of every project section, the data report's Releases this week, the
+ * the releases and hot issues of every project section, each data page's Releases this week, the
  * lab posts and New on OpenRouter rows of the models page, the AI Policy items and the vendor notes,
  * in page order; then the same data without the dropped lines, and with each kept line's links to
  * the lines dropped as its repeats ("also on …").
@@ -19,6 +19,7 @@ import { nextReportedState, type ReportedState, type StateItem } from "../core/r
 import { numberRows } from "./summarized-table.ts";
 import type { AlsoLink, Line } from "../core/lines.ts";
 import { MODELS_PAGE, SPOTTED } from "../core/strings.ts";
+import { DATA_PAGE_IDS, DATA_PAGE_OF_SECTION, DATA_SECTION_KEYS, type DataPageId } from "../core/config.ts";
 import type { Story } from "../spotted/pool.ts";
 
 /** A project section's fetch: everything but its news, matched later. */
@@ -27,13 +28,17 @@ export type ProjectFetch = Omit<ProjectActivity, "news">;
 export interface Tracked {
   agents: ProjectFetch[];
   infra: ProjectFetch[];
-  /** One list per data report section. */
+  /** One list per data section, in DATA_SECTION_KEYS order. */
   data: ProjectFetch[][];
   labs: LabsFetchResult[];
   catalog: ModelCatalog | null;
   policy: PolicyData;
   vendor: VendorData;
+  /** Data Stack's state (`loadDataStackState`): the releases its Releases this week showed. Absent: none. */
+  dataStack?: ReportedState;
 }
+
+const dataPageAt = (i: number): DataPageId => DATA_PAGE_OF_SECTION[DATA_SECTION_KEYS[i]!];
 
 /** A line's description: its opening is enough to tell the event. */
 const DESCRIPTION_CHARS = 300;
@@ -79,13 +84,19 @@ const vendorId = (id: string) => `vendor:${id}`;
 const policyId = (id: string) => `policy:${id}`;
 const modelId = (id: string) => `openrouter:${id}`;
 
-/** The Releases this week rows (`newReleases`): the data repos' releases of the week no repo section lists. */
-const weekRows = (t: Tracked, dateStr: string) =>
+/** A data page's Releases this week rows (`newReleases`): its repos' releases of the week no repo section lists. */
+const weekRows = (t: Tracked, page: DataPageId, dateStr: string) =>
   newReleases(
-    t.data.map((activities) => ({ activities })),
-    t.vendor.nextState.reported,
+    t.data.filter((_, i) => dataPageAt(i) === page).map((activities) => ({ activities })),
+    page === "ai-data" ? t.vendor.nextState.reported : (t.dataStack?.reported ?? {}),
     dateStr,
   ).filter((r) => !r.inSection);
+
+/** A data page's project lines, then its Releases this week rows. */
+const dataPageLines = (t: Tracked, page: DataPageId, dateStr: string): Line[] => [
+  ...projectLines(t.data.filter((_, i) => dataPageAt(i) === page).flat(), page),
+  ...weekRows(t, page, dateStr).map((r) => releaseLine({ config: r.project }, r.release, page)),
+];
 
 /** Every Tracked line of the day, in page order, each id once. */
 export function trackedLines(t: Tracked, modelsState: ReportedState | null, dateStr: string): Line[] {
@@ -129,8 +140,7 @@ export function trackedLines(t: Tracked, modelsState: ReportedState | null, date
       ...(i.description ? { description: i.description.slice(0, DESCRIPTION_CHARS) } : {}),
       label: i.source,
     })),
-    ...projectLines(t.data.flat(), "ai-data"),
-    ...weekRows(t, dateStr).map((r) => releaseLine({ config: r.project }, r.release, "ai-data")),
+    ...DATA_PAGE_IDS.flatMap((page) => dataPageLines(t, page, dateStr)),
   ];
   return [...new Map(lines.map((l) => [l.id, l])).values()];
 }
@@ -155,6 +165,7 @@ export function applyLineCheck(t: Tracked, drop: ReadonlySet<string>, dateStr: s
     agents: t.agents.map(project),
     infra: t.infra.map(project),
     data: t.data.map((s) => s.map(project)),
+    ...(t.dataStack ? { dataStack: t.dataStack } : {}),
     labs: t.labs.map((r) => ({ ...r, newItems: r.newItems.filter((p) => !drop.has(labId(p))) })),
     // A dropped row is saved as listed with the rest (`buildModelsPage`): it showed before.
     catalog: t.catalog

@@ -29,9 +29,23 @@ interface RawSection {
 /** The agents report's sections (ai-agents). */
 export const AGENT_SECTION_KEYS = ["agents", "infra"] as const;
 export type AgentSectionKey = (typeof AGENT_SECTION_KEYS)[number];
-/** The data report's repo sections (ai-data), in report order. */
+/** The data pages' repo sections, in report order. */
 export const DATA_SECTION_KEYS = ["databricks", "snowflake", "data_stack"] as const;
 export type DataSectionKey = (typeof DATA_SECTION_KEYS)[number];
+
+/**
+ * The two data pages (`.scratch/data-and-ai/spec.md`): Data Platforms (id `ai-data` until the
+ * page ids migrate) and Data Stack. Each config.yml data section and community feed names one.
+ */
+export const DATA_PAGE_IDS = ["ai-data", "data-stack"] as const;
+export type DataPageId = (typeof DATA_PAGE_IDS)[number];
+
+/** The page each repo section is on: the vendor-owned repos on Data Platforms, the open-source stack on Data Stack. */
+export const DATA_PAGE_OF_SECTION: Record<DataSectionKey, DataPageId> = {
+  databricks: "ai-data",
+  snowflake: "ai-data",
+  data_stack: "data-stack",
+};
 
 /**
  * The config.yml sections that are reports over a list of repos. Adding one here
@@ -138,6 +152,8 @@ export interface CommunityFeed {
   kind: CommunityKind;
   /** Rows the feed may take in one report (config `cap`, default COMMUNITY_DEFAULT_CAP). */
   cap: number;
+  /** The data page whose News & discussion its posts go to (config `page`, required). */
+  page: DataPageId;
 }
 
 /** The data report's non-repo sources (config.yml `data`). */
@@ -254,7 +270,8 @@ function toData(raw: unknown, file: string): DataConfig {
   const { feeds, community } = raw as Record<string, unknown>;
   if (!Array.isArray(feeds)) throw new Error(`${file}: data.feeds must be a list`);
   if (!Array.isArray(community)) throw new Error(`${file}: data.community must be a list`);
-  const rawCommunity: { name?: unknown; url?: unknown; kind?: unknown; cap?: unknown }[] = community;
+  const rawCommunity: { name?: unknown; url?: unknown; kind?: unknown; cap?: unknown; page?: unknown }[] =
+    community;
   const communityFeeds = rawCommunity.map((f, i): CommunityFeed => {
     if (!nonEmptyString(f?.name) || !nonEmptyString(f.url)) {
       throw new Error(`${file}: data.community[${i}] needs name and url`);
@@ -266,11 +283,15 @@ function toData(raw: unknown, file: string): DataConfig {
     if (f.cap !== undefined && (!Number.isInteger(f.cap) || (f.cap as number) < 1)) {
       throw new Error(`${file}: data.community[${i}].cap must be a positive integer`);
     }
+    if (!(DATA_PAGE_IDS as readonly unknown[]).includes(f.page)) {
+      throw new Error(`${file}: data.community[${i}].page must be one of ${DATA_PAGE_IDS.join(", ")}`);
+    }
     return {
       name: f.name.trim(),
       url: f.url.trim(),
       kind: kind as CommunityKind,
       cap: (f.cap as number | undefined) ?? COMMUNITY_DEFAULT_CAP,
+      page: f.page as DataPageId,
     };
   });
   const rawFeeds: {

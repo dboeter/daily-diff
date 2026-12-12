@@ -329,8 +329,8 @@ export function nextLog(
 // Selection
 // ---------------------------------------------------------------------------
 
-/** The pages with a Spotted section, in row-numbering order. */
-export const SPOTTED_PAGES = ["agents", "models", "data"] as const;
+/** The pages with a Spotted section, in row-numbering order: `data` is Data Platforms (ai-data), `stack` Data Stack. */
+export const SPOTTED_PAGES = ["agents", "models", "data", "stack"] as const;
 export type SpottedPage = (typeof SPOTTED_PAGES)[number];
 
 /**

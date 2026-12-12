@@ -104,8 +104,10 @@ data:
   community:
     - name: DuckDB blog
       url: https://example.com/duckdb/feed.xml
+      page: data-stack
     - name: Snowflake on Medium
       url: https://example.com/medium/snowflake
+      page: ai-data
       kind: blog
       cap: 2
 `;
@@ -177,8 +179,20 @@ data:
           { name: "BigQuery", vendor: "gcp", url: "https://example.com/bq.xml", parser: "bigquery" },
         ],
         community: [
-          { name: "DuckDB blog", url: "https://example.com/duckdb/feed.xml", kind: "blog", cap: 1 },
-          { name: "Snowflake on Medium", url: "https://example.com/medium/snowflake", kind: "blog", cap: 2 },
+          {
+            name: "DuckDB blog",
+            url: "https://example.com/duckdb/feed.xml",
+            kind: "blog",
+            cap: 1,
+            page: "data-stack",
+          },
+          {
+            name: "Snowflake on Medium",
+            url: "https://example.com/medium/snowflake",
+            kind: "blog",
+            cap: 2,
+            page: "ai-data",
+          },
         ],
       },
     });
@@ -196,6 +210,13 @@ data:
     );
     expect(() => load(VALID.replace("      url: https://example.com/duckdb/feed.xml\n", ""))).toThrow(
       "data.community[0] needs name and url",
+    );
+    // Each feed names its data page.
+    expect(() => load(VALID.replace("      page: ai-data\n", ""))).toThrow(
+      "data.community[1].page must be one of ai-data, data-stack",
+    );
+    expect(() => load(VALID.replace("      page: data-stack\n", "      page: ai-agents\n"))).toThrow(
+      "data.community[0].page must be one of ai-data, data-stack",
     );
   });
 

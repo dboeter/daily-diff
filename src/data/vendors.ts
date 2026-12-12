@@ -11,6 +11,7 @@ import { fetchBigQueryNotes, STAGE_MARKER } from "./bigquery.ts";
 import path from "node:path";
 import {
   loadReportedState,
+  nextReportedState,
   markStaleOnFirstSight,
   nextDeadlines,
   type Deadline,
@@ -175,6 +176,43 @@ const VENDOR_MAX_AGE_DAYS = 7;
 
 /** Missing or malformed → null, a first run. */
 export const loadDataState = (file = DATA_STATE_FILE): DataState | null => loadReportedState(file);
+
+/**
+ * Data Stack's state: the releases (`release:<repo>@<tag>`) and community posts (`post:<linkKey>`)
+ * it showed. It has no vendor items, so it holds no `actions`.
+ */
+export const DATA_STACK_STATE_FILE = path.join("digests", "data-stack-state.json");
+
+/**
+ * Data Stack's state, pruned like every reported state. Until the page's first save, the shared data
+ * state's `release:` and `post:` keys stand in: the data page showed them before the split
+ * (2026-12), so a release of the week or a post shown the day before is not shown again.
+ */
+export function loadDataStackState(
+  dateStr: string,
+  file = DATA_STACK_STATE_FILE,
+  sharedFile = DATA_STATE_FILE,
+): DataState {
+  const own = loadReportedState<DataState>(file);
+  const seed = Object.fromEntries(
+    Object.entries(loadDataState(sharedFile)?.reported ?? {}).filter(
+      ([k]) => k.startsWith("release:") || k.startsWith("post:"),
+    ),
+  );
+  const { reported } = nextReportedState(own ?? { reported: seed }, [], dateStr);
+  return { reported };
+}
+
+/**
+ * Data Stack's `VendorData`: no vendor feed, so no item, trace or verdicts, only its state. The
+ * data page builder reads the shown releases and posts from `nextState` and saves it.
+ */
+export const stackVendorData = (state: DataState): VendorData => ({
+  items: [],
+  fetchSuccess: true,
+  nextState: state,
+  observedState: state,
+});
 
 /**
  * The state's StateItem: it dates an item by `published`. A note is keyed

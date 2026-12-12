@@ -62,6 +62,7 @@ const PAGES: Record<string, string> = {
   "ai-models": REPORTS["ai-models"].name,
   "ai-policy": REPORTS["ai-policy"].name,
   "ai-data": REPORTS["ai-data"].name,
+  "data-stack": REPORTS["data-stack"].name,
   "ai-trends": TRENDS_TABLES,
 };
 /** The reports the source is read from. */

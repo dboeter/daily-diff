@@ -41,6 +41,7 @@ import {
 } from "./prompts.ts";
 import type { ReleaseRow } from "./pages.ts";
 import type { CommunityRow } from "../data/community.ts";
+import type { DataPageId } from "../core/config.ts";
 import { postDetail } from "./project-news.ts";
 import type { Deadline } from "../core/report-state.ts";
 import { formatParameters, type HfData, type HfRow } from "../sources/huggingface.ts";
@@ -331,9 +332,13 @@ export function storiesNoHighlightNote(titles: string[], unconfirmed: string[] =
   return notes.length ? notes.join("\n") : undefined;
 }
 
-/** The data report's reader, shared by its two vendor calls. */
-const DATA_READER =
-  "a data engineer at a consultancy whose clients run Databricks, Snowflake, Azure / Microsoft Fabric and GCP / BigQuery";
+/** Each data page's reader, shared by its summaries and Highlights calls. */
+const DATA_READERS: Record<DataPageId, string> = {
+  "ai-data":
+    "a data engineer at a consultancy whose clients run Databricks, Snowflake, Azure / Microsoft Fabric and GCP / BigQuery",
+  "data-stack":
+    "a data engineer who runs the open-source data stack: transformation, orchestration, ingestion, table formats, query engines, data quality and metadata tools",
+};
 
 /**
  * Data report, vendor call 1 of 2: one summary per numbered vendor table row.
@@ -348,6 +353,7 @@ export function buildDataSummariesPrompt(
   releases: Numbered<ReleaseRow>[] = [],
   /** News & discussion rows: community feed posts, numbered after the releases. */
   posts: CommunityRow[] = [],
+  page: DataPageId = "ai-data",
 ): string {
   const list = [
     rowList(
@@ -376,13 +382,14 @@ export function buildDataSummariesPrompt(
       ? "the ones marked (blog post) or (newsletter issue) are community posts, with the feed's text, which may be cut"
       : "",
   ].filter(Boolean);
-  return `You summarize data platform release notes for ${DATA_READER}.
+  const platforms = page === "ai-data";
+  return `You summarize ${platforms ? "data platform release notes" : "open-source data stack releases and posts"} for ${DATA_READERS[page]}.
 
 Below are ${count} numbered release notes and updates, new as of ${dateStr}, each with its source and text${kinds.length ? `; ${kinds.join("; ")}` : ""}.
 
 ${list}
 
-${summaryLine("1-2 sentences")} — what the change enables, breaks or requires for client data platforms: a setting that must be on, a migration, a cloud, region or edition limit (for a deprecation or breaking change: what stops working, and by when).
+${summaryLine("1-2 sentences")} — what the change enables, breaks or requires for ${platforms ? "client data platforms" : "the reader's pipelines"}: a setting that must be on, a migration, a cloud, region or edition limit (for a deprecation or breaking change: what stops working, and by when).
 - A deprecation or breaking change whose text states an action (migrate, update, switch, turn a setting on): open its summary with that action, verb first ("Migrate to X by <date>: …"). Keep the text's strength: when it only recommends, write "Recommended: migrate to X …". When the text states no action, open with what stops working and when, and never invent an action. Every other row is described, never instructed: no summary of a feature note opens with an action.
 - Do not repeat the title or its status words (generally available, preview, now available): the title is shown next to the summary.
 - Ground every sentence only in the given text. Do not invent dates, versions, regions or availability.
@@ -411,20 +418,22 @@ export function buildDataProsePrompt(
   unconfirmedTitles: string[] = [],
   /** Action required rows ending soon (`urgentActions`): the table is not in `sectionsMd`, so they are given here. */
   urgent: VendorAction[] = [],
+  page: DataPageId = "ai-data",
 ): string {
   const storiesNote = storiesNoHighlightNote(titleOnlyTitles, unconfirmedTitles);
+  const platforms = page === "ai-data";
   const urgentRule = urgent.length
     ? `\n- The Action required table is not shown here, so these of its rows are given to you: each ends within ${URGENT_ACTION_DAYS} days. Such a near date ranks above a new feature: give the nearest one a bullet, even when an earlier report opened it, with its date as the "by when". Say who is affected and what to do by then; that bullet is not a restated row:\n${urgent.map((a) => `  - ${a.date}, ${a.source}: "${a.title}" (${a.link}): ${a.summary ?? "—"}`).join("\n")}`
     : "";
-  return `You are the editor of a daily data engineering report for ${DATA_READER}.
+  return `You are the editor of a daily ${platforms ? "data platforms" : "open-source data stack"} report for ${DATA_READERS[page]}.
 
-Below are today's report sections, ${dateStr}: vendor release-note tables (⚠️ marks a deprecation, retirement or breaking change; 🤖 an AI feature in a data platform), the releases and hot issues of tracked open-source projects, under ${DATA_REPORT.communityHeading} posts from engineering blogs and newsletters, and, under Spotted, community stories about data engineering.
+Below are today's report sections, ${dateStr}: ${platforms ? "vendor release-note tables (⚠️ marks a deprecation, retirement or breaking change; 🤖 an AI feature in a data platform), the releases and hot issues of the open-source projects the vendors maintain" : "the releases and hot issues of tracked open-source data projects"}, under ${DATA_REPORT.communityHeading} posts from engineering blogs and newsletters, and, under Spotted, community stories about ${platforms ? "data platforms" : "data engineering"}.
 
 ${sectionsMd}
 
 ---
 
-Write only \`## ${SECTIONS.highlights}\`: 1-3 bullets, the most consequential changes today, deprecations, retirements and breaking changes first. Each bullet says who is affected, as far as the row names it (which client setup: e.g. Azure Databricks workspaces with the compliance security profile, Snowflake Native App providers, BigQuery users of AI functions; the platform's users when the row names no narrower group), what to do only when the row states it, as strongly as the row does (a recommended replacement is a recommendation, not a must), and by when, if the row gives a date.
+Write only \`## ${SECTIONS.highlights}\`: 1-3 bullets, the most consequential changes today, deprecations, retirements and breaking changes first. Each bullet says who is affected, as far as the row names it (${platforms ? "which client setup: e.g. Azure Databricks workspaces with the compliance security profile, Snowflake Native App providers, BigQuery users of AI functions; the platform's users when the row names no narrower group" : "which setup: e.g. dbt projects on a given adapter, Airflow deployments still on version 2, DuckDB users who read Iceberg tables; the project's users when the row names no narrower group"}), what to do only when the row states it, as strongly as the row does (a recommended replacement is a recommendation, not a must), and by when, if the row gives a date.
 
 Rules:
 - ${NO_TITLE_RULE}

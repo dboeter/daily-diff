@@ -34,12 +34,15 @@ export const NO_HIGHLIGHT_NOTE = "No item stands out today.";
 // square: `emoji` where only text goes (issue titles, the report bar, Telegram, Teams), `color` its
 // hex value (manifest.json `colors`; the web UI shows no report colors). Green and red squares
 // are left out: those colors mean added and going away (the diff gutter), and the black square is
-// the Overview's.
+// the Overview's. Every other square is taken, so Data Stack's mark is a circle, in its square's
+// neighbour's color (`.scratch/data-and-ai/spec.md`, Defaults).
 export const REPORTS = {
   "ai-agents": { emoji: "🟪", color: "#9D7BDB", name: "AI Agents", label: "agents" },
   "ai-models": { emoji: "🟦", color: "#55ACEE", name: "AI Models & Labs", label: "models" },
   "ai-policy": { emoji: "🟧", color: "#F4900C", name: "AI Policy", label: "policy" },
-  "ai-data": { emoji: "🟨", color: "#FDCB58", name: "Data Engineering", label: "data" },
+  // Id ai-data until the page ids migrate (spec, milestone 6).
+  "ai-data": { emoji: "🟨", color: "#FDCB58", name: "Data Platforms", label: "data" },
+  "data-stack": { emoji: "🟡", color: "#FDCB58", name: "Data Stack", label: "data-stack" },
   // Weekly Diff is the article's own name, the maintainer's choice of 2026-11-16: the one name
   // with a cadence word, on a page that has no daily edition.
   "ai-weekly": { emoji: "⬜", color: "#B0B7BF", name: "Weekly Diff", label: "weekly" },
@@ -65,7 +68,10 @@ export const REPORT_ABOUT: Record<ReportId, string> = {
     "New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models",
   "ai-policy":
     "New AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates",
-  "ai-data": "Vendor changes that need action, release notes and the open-source data stack",
+  "ai-data":
+    "Databricks, Snowflake, Azure / Fabric and GCP: vendor changes that need action, release notes and the vendors' open-source repos",
+  "data-stack":
+    "Releases, hot issues and news of the open-source data stack it tracks, and posts from its blogs",
   "ai-weekly": "One article on what changed in the week and what it means",
   "ai-trends": "What is rising: tools, models, papers and the week's most discussed stories",
 };
@@ -286,8 +292,8 @@ export const POLICY_REPORT = {
   noData: "No data available, skipping report.",
 } as const;
 
-// Daily: the data platforms and open-source data stack of Digital Power's data engineers.
-// Fixed section headings, in report order; config.yml's section titles are README's.
+// Daily, two pages: Data Platforms (the vendors and their repos) and Data Stack (the open-source
+// data stack). Fixed section headings, in report order; config.yml's section titles are README's.
 export const DATA_REPORT = {
   headings: {
     databricks: "Databricks",
@@ -319,6 +325,7 @@ export const DATA_REPORT = {
   /** The last section, code only: links to today's AI Policy items that are EU data law. */
   dataLawHeading: "EU data law",
   noNewItems: "No vendor items, releases, hot issues or news in the tracked data projects, skipping report.",
+  stackNoNewItems: "No releases, hot issues or news in the open-source data stack, skipping report.",
 } as const;
 
 // Daily: Anthropic, OpenAI, Google DeepMind and Meta AI posts, models newly listed on OpenRouter, stealth models, Spotted.
