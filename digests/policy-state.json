@@ -1,15 +1,5 @@
 {
   "reported": {
-    "https://digital-strategy.ec.europa.eu/news-redirect/964768": "2026-11-11",
-    "https://digital-strategy.ec.europa.eu/news-redirect/964805": "2026-11-11",
-    "https://digital-strategy.ec.europa.eu/news-redirect/964507": "2026-11-11",
-    "https://www.digitaleoverheid.nl/?p=143248": "2026-11-11",
-    "tk:2026Z24543": "2026-11-11",
-    "tk:2026Z24563": "2026-11-11",
-    "tk:2026Z24559": "2026-11-11",
-    "https://www.binnenlandsbestuur.nl/digitaal/gezichtsscanner-rukt-op-omvang-fraude-onbekend": "2026-11-11",
-    "000001a1-c6a2-def8-a5f7-f6ba68dc0000": "2026-11-11",
-    "000001a1-c89d-dc5e-abb5-faff09f50000": "2026-11-11",
     "celex:32026R2487": "2026-11-12",
     "tk:2026Z24707": "2026-11-12",
     "https://www.politico.eu/?post_type=pro&p=9309240": "2026-11-12",
@@ -65,7 +55,27 @@
     "doc-6b1abd14e557895d535f8bad": "2026-12-11",
     "congress:s5171-119": "2026-12-11",
     "000001a2-5da7-d688-adfa-5fb7c70c0000": "2026-12-11",
-    "https://cset.georgetown.edu/?p=25915": "2026-12-11"
+    "https://cset.georgetown.edu/?p=25915": "2026-12-11",
+    "17872 at https://digital-strategy.ec.europa.eu": "2026-12-12",
+    "17848 at https://digital-strategy.ec.europa.eu": "2026-12-12",
+    "hys:18853": "2026-12-12",
+    "hys:17512": "2026-12-12",
+    "hys:17192": "2026-12-12",
+    "hys:19595": "2026-12-12",
+    "hys:18579": "2026-12-12",
+    "hys:17513": "2026-12-12",
+    "internetconsultatie:verwerkingpersoonsgegevenscoa": "2026-12-12",
+    "tk:2026Z28216": "2026-12-12",
+    "tk:2026Z28193": "2026-12-12",
+    "tk:2026Z27880": "2026-12-12",
+    "https://www.transformernews.ai/p/california-state-ai-bills-have-federal-sb-27-antrhopic-risk-update-lutnick-bessent-bonta": "2026-12-12",
+    "000001a2-66db-d745-aba7-76dbad840007": "2026-12-12",
+    "https://www.politico.eu/?post_type=pro&p=9454512": "2026-12-12",
+    "https://www.insideprivacy.com/?p=16520": "2026-12-12",
+    "https://www.politico.eu/?post_type=pro&p=9452124": "2026-12-12",
+    "https://www.binnenlandsbestuur.nl/digitaal/burgers-krijgen-vaak-geen-antwoord-op-verzoek-inzage": "2026-12-12",
+    "https://www.politico.eu/?post_type=pro&p=9457524": "2026-12-12",
+    "https://www.politico.eu/?post_type=article&p=9442329": "2026-12-12"
   },
   "stages": {
     "celex:32026D2274": "2026-10-12 Decision adopted",
@@ -80,7 +90,16 @@
     "celex:52026XC06013": "2026-11-17 Preparatory document",
     "openstates:ocd-bill/381803b6-432a-4a22-a01a-bcdf8414f485": "2026-11-24 Enacted",
     "celex:52026PC1184": "2026-12-10 Commission proposal",
-    "congress:s5171-119": "2026-12-10 Passed the Senate"
+    "congress:s5171-119": "2026-12-10 Passed the Senate",
+    "hys:18853": "2026-12-02 Draft act",
+    "hys:17512": "2026-11-23 Draft act",
+    "hys:17192": "2026-11-23 Draft act",
+    "hys:19595": "2026-11-24 Draft act",
+    "hys:18579": "2026-12-09 Draft act",
+    "hys:17513": "2026-11-19 Draft act",
+    "internetconsultatie:verwerkingpersoonsgegevenscoa": "2026-11-30 Open for consultation",
+    "ep:2025/0360(COD)": "2026-01-19 Referred to committee",
+    "ep:2026/0138(COD)": "2026-09-17 Referred to committee"
   },
   "deadlines": {
     "us-fr:2026-23529": {
@@ -88,10 +107,55 @@
       "title": "Commerce Department: Addressing Remote Access to Advanced Semiconductors",
       "link": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
       "source": "Federal Register"
+    },
+    "hys:18853": {
+      "date": "2027-01-04",
+      "title": "European Health Data Space – Data Quality and Utility Label",
+      "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en",
+      "source": "Have your say"
+    },
+    "hys:17512": {
+      "date": "2026-12-21",
+      "title": "European Health Data Space – European Electronic Health Exchange Format specifications",
+      "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en",
+      "source": "Have your say"
+    },
+    "hys:17192": {
+      "date": "2026-12-21",
+      "title": "European Health Data Space - Requirements for Secure Processing Environments",
+      "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en",
+      "source": "Have your say"
+    },
+    "hys:19595": {
+      "date": "2026-12-22",
+      "title": "Common incident reporting templates under the NIS2 Directive",
+      "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en",
+      "source": "Have your say"
+    },
+    "hys:18579": {
+      "date": "2027-01-20",
+      "title": "European Health Data Space – common specifications for the harmonised software components of EHR systems",
+      "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18579_en",
+      "source": "Have your say"
+    },
+    "hys:17513": {
+      "date": "2026-12-17",
+      "title": "European Health Data Space – common specifications for the European digital testing environment",
+      "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en",
+      "source": "Have your say"
+    },
+    "internetconsultatie:verwerkingpersoonsgegevenscoa": {
+      "date": "2027-01-10",
+      "title": "Wet verwerking persoonsgegevens COA",
+      "link": "https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1",
+      "source": "Internetconsultatie"
     }
   },
   "zeroSince": {
-    "EDPB": "2026-12-04",
-    "Digitale Overheid": "2026-12-11"
+    "EDPB": "2026-12-04"
+  },
+  "titles": {
+    "frequently asked questions on the implementation of the conformity assessment regime under the cyber resilience act": "17872 at https://digital-strategy.ec.europa.eu",
+    "commission designates amazon s and microsoft s cloud services under the digital markets act": "17848 at https://digital-strategy.ec.europa.eu"
   }
 }

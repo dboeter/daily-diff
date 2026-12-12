@@ -1,0 +1,20 @@
+{
+  "ai-agents": [
+    "Pi v1.10.0 breaks the codemode tool's reachesTools to return no tools, requiring extensions to declare late-registered tools via pi.registerPendingNamespace().",
+    "OpenAI Codex makes GPT-6.3 Astra the default model in its bundled catalog and adds availability on Amazon Bedrock and Google Vertex AI."
+  ],
+  "ai-models": [
+    "OpenAI released GPT‑6.3 Astra, its new flagship model for the hardest tasks",
+    "Artificial Analysis reports GPT‑6.3 Astra ranks #2 on its Intelligence Index, one point behind Claude Fable 5.2 at roughly four times lower cost per task"
+  ],
+  "ai-policy": [
+    "The European Commission designated Amazon's and Microsoft's cloud services under the Digital Markets Act, bringing them under gatekeeper obligations. The Commission also published FAQs on implementing the Cyber Resilience Act's conformity assessment regime to facilitate compliance. A Dutch parliamentary motion calls for digital sovereignty for the ICC through full use of European digital services. Rights groups filed a request for a privacy probe alleging Microsoft's Dutch data center enables large-scale surveillance of Palestinians."
+  ],
+  "ai-data": [
+    "− Azure Databricks workspaces using Genie with a specific model: from 15 December 2026, those requests stop being covered by the free monthly Genie allowance; only requests using Auto, Cost optimized, or Flash remain covered. Current promotions continue through 31 January 2027.",
+    "− Delta Lake users on Apache Spark 4.0: version 4.5.0 removes support for Spark 4.0; the release adds support for Spark 4.3.0."
+  ],
+  "data-stack": [
+    "SQLMesh v0.237.0 introduces breaking changes: fix! now passes macros to the last audit in load_multiple_audits, altering metadata hashes for standalone audits using macros, and fix(audits)! makes at_least_one fail when no row has a non-NULL value, including on empty tables. Affects SQLMesh projects using macros in standalone audits or at_least_one audits."
+  ]
+}

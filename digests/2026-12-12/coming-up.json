@@ -1,0 +1,51 @@
+[
+  {
+    "date": "2026-12-15",
+    "title": "Upcoming change for Genie model selection",
+    "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-for-genie-model-selection",
+    "source": "Azure Databricks",
+    "page": "ai-data"
+  },
+  {
+    "date": "2026-12-17",
+    "title": "European Health Data Space – common specifications for the European digital testing environment",
+    "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en",
+    "source": "Have your say",
+    "page": "ai-policy"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "European Health Data Space - Requirements for Secure Processing Environments",
+    "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en",
+    "source": "Have your say",
+    "page": "ai-policy"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "European Health Data Space – European Electronic Health Exchange Format specifications",
+    "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en",
+    "source": "Have your say",
+    "page": "ai-policy"
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Common incident reporting templates under the NIS2 Directive",
+    "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en",
+    "source": "Have your say",
+    "page": "ai-policy"
+  },
+  {
+    "date": "2027-01-04",
+    "title": "European Health Data Space – Data Quality and Utility Label",
+    "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en",
+    "source": "Have your say",
+    "page": "ai-policy"
+  },
+  {
+    "date": "2027-01-10",
+    "title": "Wet verwerking persoonsgegevens COA",
+    "link": "https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1",
+    "source": "Internetconsultatie",
+    "page": "ai-policy"
+  }
+]

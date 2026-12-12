@@ -1,0 +1,57 @@
+[
+  {
+    "id": "hn:50847856",
+    "source": "hn",
+    "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?",
+    "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50847856",
+    "points": 956,
+    "comments": 493,
+    "topic": "models",
+    "counts": "956 points, 493 comments"
+  },
+  {
+    "id": "hn:50855390",
+    "source": "hn",
+    "title": "🔓 Claude suspected I was removing DRM from Kindle books I own and shut itself down (not confirmed)",
+    "url": "https://twitter.com/jcenters/status/2131159012800626885",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50855390",
+    "points": 475,
+    "comments": 326,
+    "topic": "agents",
+    "counts": "475 points, 326 comments"
+  },
+  {
+    "id": "hn:50863065",
+    "source": "hn",
+    "title": "Search smuggling: AI rigs its research to prove its point",
+    "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50863065",
+    "points": 364,
+    "comments": 110,
+    "topic": "other",
+    "counts": "364 points, 110 comments"
+  },
+  {
+    "id": "hn:50854831",
+    "source": "hn",
+    "title": "Ask HN: Technical books for learning AI?",
+    "url": "https://news.ycombinator.com/item?id=50854831",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50854831",
+    "points": 270,
+    "comments": 117,
+    "topic": "other",
+    "counts": "270 points, 117 comments"
+  },
+  {
+    "id": "devto:5233223",
+    "source": "devto",
+    "title": "Congrats to the Presage SmartSpectra SDK Challenge Winners!",
+    "url": "https://dev.to/devteam/congrats-to-the-presage-smartspectra-sdk-challenge-winners-563b",
+    "discussionUrl": "https://dev.to/devteam/congrats-to-the-presage-smartspectra-sdk-challenge-winners-563b",
+    "points": 59,
+    "comments": 12,
+    "topic": "other",
+    "counts": "59 reactions, 12 comments"
+  }
+]

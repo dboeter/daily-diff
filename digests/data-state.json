@@ -71,15 +71,6 @@
     "582195": "2026-12-03",
     "582247": "2026-12-03",
     "582477": "2026-12-10",
-    "all unity catalog managed tables will be upgraded to catalog commits|2026-11-06": "2026-11-11",
-    "nov 10, 2026: ai_extract and ai_parse_document now support page filtering with fl_filter_pages|2026-11-10": "2026-11-11",
-    "nov 10, 2026: temporary role grants to users (preview)|2026-11-10": "2026-11-11",
-    "you can use graph measures to lock an aggregation to a key in order to perform complex aggregations without overcounting (ga)|2026-11-10": "2026-11-11",
-    "bigquery generative ai functions now support the gemini-4-carbon model|2026-11-10": "2026-11-11",
-    "post:duckdb.org/2026/11/10/ducks-in-a-column.html": "2026-11-11",
-    "post:dlthub.com/blog/introducing-performance-optimization": "2026-11-11",
-    "post:medium.com/snowflake/is-your-iceberg-catalog-healthy-939dc7817154": "2026-11-11",
-    "post:medium.com/snowflake/native-asyncio-comes-to-the-snowflake-python-connector-5941385ac80e": "2026-11-11",
     "external access to unity catalog managed delta tables will soon be available by default for workspaces with the compliance security profile enabled|2026-11-10": "2026-11-12",
     "pages are generally available|2026-11-11": "2026-11-12",
     "azure databricks genie plugin for microsoft copilot cowork (public preview)|2026-11-11": "2026-11-12",
@@ -490,7 +481,23 @@
     "release:dagster-io/dagster@1.13.33": "2026-12-11",
     "release:snowflakedb/terraform-provider-snowflake@v2.25.0": "2026-12-11",
     "release:databricks/cli@v1.31.0": "2026-12-11",
-    "post:duckdb.org/2026/12/09/jooq-duckdb-dynamic-analytical-queries.html": "2026-12-11"
+    "post:duckdb.org/2026/12/09/jooq-duckdb-dynamic-analytical-queries.html": "2026-12-11",
+    "set parameters for lakewatch content library rules|2026-12-11": "2026-12-12",
+    "delivered spark event logs will soon record fewer job and stage properties|2026-12-09": "2026-12-12",
+    "flash in genie agents is generally available|2026-12-11": "2026-12-12",
+    "shared serverless will soon be available by default for workspaces with the compliance security profile enabled|2026-12-09": "2026-12-12",
+    "serverless private git is now generally available|2026-12-11": "2026-12-12",
+    "genie one enhancements|2026-12-11": "2026-12-12",
+    "send lakewatch alerts to slack|2026-12-11": "2026-12-12",
+    "genie agents enhancements|2026-12-11": "2026-12-12",
+    "dec 11, 2026: hybrid tables in china (general availability)|2026-12-11": "2026-12-12",
+    "amazon opensearch service supports intelligent ingestion of structured data from amazon s3|2026-12-10": "2026-12-12",
+    "amazon redshift simplifies federated permissions setup across multiple warehouses|2026-12-09": "2026-12-12",
+    "amazon msk express brokers now support apache kafka deleterecords api|2026-12-07": "2026-12-12",
+    "a managed abac policy will grant default access to azure databricks-provided mcps|2026-12-10": "2026-12-12",
+    "limit genie search to specific users and groups|2026-12-09": "2026-12-12",
+    "release:delta-io/delta@v4.5.0": "2026-12-12",
+    "post:medium.com/snowflake/faster-fetches-and-cold-starts-universal-core-driver-benchmarks-ed7618004424": "2026-12-12"
   },
   "stages": {
     "snowflake-bcr:2026_08": "2026-10-16 Introduced in the 10.37 release (October 8-16, 2026) as Disabled by Default; account admins can enable for testing."
@@ -517,27 +524,12 @@
       "source": "Azure Databricks",
       "summary": "After Databricks Runtime 15.4 LTS end of support on August 19, 2027, all Unity Catalog managed tables will be automatically upgraded to `catalog commits`, making Unity Catalog the system of coordination and enabling multi-statement transactions, external engine writes, and consistent governance; clients must plan for this breaking change before the 2027 deadline."
     },
-    "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gpt-5-and-gpt-5-mini-will-be-retired-on-december-11-2026": {
-      "date": "2026-12-11",
-      "title": "GPT-5 and GPT-5 mini will be retired on December 11, 2026",
-      "link": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gpt-5-and-gpt-5-mini-will-be-retired-on-december-11-2026",
-      "source": "Azure Databricks",
-      "summary": "Recommended: migrate GPT-5 to OpenAI GPT-6.1 Sol and GPT-5 mini to OpenAI GPT-6.1 Terra by December 11, 2026, when both models are retired.",
-      "urgentNamed": "2026-12-11"
-    },
     "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-breaking-change-array_contains-with-a-constant-empty-array-will-return-null-for-a-null-value": {
       "date": "2027-01-15",
       "title": "Upcoming breaking change: array_contains with a constant empty array will return NULL for a NULL value",
       "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-breaking-change-array_contains-with-a-constant-empty-array-will-return-null-for-a-null-value",
       "source": "Azure Databricks",
       "summary": "Use `size(arr) > 0 AND array_contains(arr, value)` to keep prior results: starting on or after January 15, 2027, with ANSI mode enabled in Databricks Runtime 19 and above, `array_contains(arr, value)` returns NULL instead of false when arr is a constant empty array and value is NULL. `map_contains_key(map, key)` with a constant empty map changes the same way, so `NOT array_contains(arr, value)` no longer matches rows where value is NULL."
-    },
-    "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gpt-5-nano-will-be-retired-on-december-11-2026": {
-      "date": "2026-12-11",
-      "title": "GPT-5 nano will be retired on December 11, 2026",
-      "link": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gpt-5-nano-will-be-retired-on-december-11-2026",
-      "source": "Azure Databricks",
-      "summary": "Migrate to GPT-6 Luna (the recommended replacement) before December 11, 2026: GPT-5 nano is retired on that date and API calls to it are not redirected afterward."
     },
     "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#latest-automatic-expiration-date-for-legacy-opensharing-open-recipient-tokens-moved-to-february-25-2027": {
       "date": "2027-02-25",
@@ -558,7 +550,15 @@
       "title": "Upcoming change for Genie model selection",
       "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-for-genie-model-selection",
       "source": "Azure Databricks",
-      "summary": "From December 15, 2026, requests that use a specific model stop being covered by the free monthly Genie allowance; only requests using `Auto`, `Cost optimized`, or `Flash` remain covered. Current Genie promotions continue to apply to all requests through January 31, 2027."
+      "summary": "From December 15, 2026, requests that use a specific model stop being covered by the free monthly Genie allowance; only requests using `Auto`, `Cost optimized`, or `Flash` remain covered. Current Genie promotions continue to apply to all requests through January 31, 2027.",
+      "urgentNamed": "2026-12-12"
+    },
+    "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#delivered-spark-event-logs-will-soon-record-fewer-job-and-stage-properties": {
+      "date": "2027-03-15",
+      "title": "Delivered Spark event logs will soon record fewer job and stage properties",
+      "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#delivered-spark-event-logs-will-soon-record-fewer-job-and-stage-properties",
+      "source": "Azure Databricks",
+      "summary": "Recommended: add Spark configuration to test log-analysis tools: Starting March 15, 2027, Spark event logs from classic compute on Databricks Runtime 14.3 LTS+ will no longer record SQL configuration properties and custom local properties set via setLocalProperty in SparkListenerJobStart and SparkListenerStageSubmitted events."
     }
   }
 }

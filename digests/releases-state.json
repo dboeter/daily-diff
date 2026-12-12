@@ -1,0 +1,15 @@
+{
+  "reported": {
+    "release:anthropics/claude-code@v2.1.346": "2026-12-12",
+    "release:openai/codex@rust-v0.177.3": "2026-12-12",
+    "release:anomalyco/opencode@process-daemon-v0.6.1": "2026-12-12",
+    "release:earendil-works/pi@v1.10.0": "2026-12-12",
+    "release:can1357/oh-my-pi@v19.5.1": "2026-12-12",
+    "release:1jehuang/jcode@v1.6.1": "2026-12-12",
+    "release:deepseek-ai/deepseek-harness@dsh-v0.3.0-rc.1": "2026-12-12",
+    "release:microsoft/conductor@v0.1.54": "2026-12-12",
+    "release:delta-io/delta@v4.5.0": "2026-12-12",
+    "release:SQLMesh/sqlmesh@v0.237.0": "2026-12-12"
+  },
+  "stages": {}
+}

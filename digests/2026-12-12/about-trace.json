@@ -1,0 +1,10 @@
+{
+"models": ["jev-1.14.0"],
+"rankedBy": "jev",
+"about_min": 0.65,
+"not_about": 1,
+"items": [
+{"id":"hn:50859956#claude-code","title":"Ask HN: Why doesn't Anthropic ship a software factory?","project":"Claude Code","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.31},"decided":null},
+{"id":"post:medium.com/snowflake/faster-fetches-and-cold-starts-universal-core-driver-benchmarks-ed7618004424#snowflake-connector-python","title":"Faster Fetches and Cold Starts: Universal Core Driver Benchmarks","project":"Snowflake Connector for Python","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.85},"decided":null}
+]
+}
