@@ -155,6 +155,7 @@ Tickets that are part of no milestone.
 - [ ] T-235 Skipped data pages' Spotted rows suppress nothing (in review)
 - [ ] T-236 candidates.json keeps the lines the same-event check dropped (in review)
 - [ ] T-237 Weekly Diff source reads an 'also on' link as a reference, not an item (in review)
+- [ ] T-238 A skipped data page claims no Spotted link (in progress)
 - [x] T-201 PR review uses the OAuth token, not the new API key (done on 2026-12-10)
 - [x] T-199 Issue bodies: a bare #N rank does not link an old issue (done on 2026-12-10)
 - [x] T-198 Weekly Diff meta line like the other pages; replay childEnv test (done on 2026-12-10)

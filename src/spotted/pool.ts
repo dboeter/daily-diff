@@ -462,15 +462,28 @@ export function selectSpotted(
   stories: Story[],
   pageOf: (story: Story) => SpottedPage | null,
   dropped?: Map<string, DroppedReason>,
-  opts: { dateStr?: string; probabilityOf?: (story: Story) => number | undefined } = {},
+  opts: {
+    dateStr?: string;
+    probabilityOf?: (story: Story) => number | undefined;
+    /**
+     * False for a page that will not publish (a skipped data page): its stories are `unpublished`
+     * before links are claimed, so a copy on a published page can take the link.
+     */
+    publishes?: (page: SpottedPage) => boolean;
+  } = {},
 ): SpottedRow[] {
   const sources = Object.keys(SPOTTED_PER_SOURCE) as StorySource[];
   const probability = (s: Story) => opts.probabilityOf?.(s);
   const oldest = opts.dateStr ? daysBefore(opts.dateStr, SPOTTED_MAX_AGE_DAYS) : "";
   const isRecent = recentIn(opts.dateStr);
   const eligible = stories.filter((s) => {
-    if (pageOf(s) === null) {
+    const page = pageOf(s);
+    if (page === null) {
       dropped?.set(s.id, "routing");
+      return false;
+    }
+    if (opts.publishes && !opts.publishes(page)) {
+      dropped?.set(s.id, "unpublished");
       return false;
     }
     const p = probability(s);

@@ -859,6 +859,22 @@ describe("flagged stories take their own slot", () => {
   });
 });
 
+describe("selectSpotted on a day a data page is skipped", () => {
+  it("lets a skipped page claim no link: the copy routed to the published page is the row", () => {
+    const url = "https://example.com/same";
+    // The skipped page's copy has more points, so without the rule it would claim the link.
+    const onPlatforms = described("p", "hn", 300, { url });
+    const onStack = described("s", "lobsters", 40, { url });
+    const pageOf = (s: Story): SpottedPage => (s.id === "hn:p" ? "data" : "stack");
+    const dropped = new Map<string, DroppedReason>();
+    const rows = selectSpotted([onPlatforms, onStack], pageOf, dropped, {
+      publishes: (page) => page !== "data",
+    });
+    expect(rows.map((r) => [r.page, r.id])).toEqual([["stack", "lobsters:s"]]);
+    expect(dropped.get("hn:p")).toBe("unpublished");
+  });
+});
+
 describe("showingRows", () => {
   it("leaves out the rows of a skipped data page, so they suppress nothing elsewhere", () => {
     const rows = [
