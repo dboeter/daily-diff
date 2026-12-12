@@ -74,6 +74,7 @@ import {
 } from "./core/lines.ts";
 import {
   applyLineCheck,
+  candidateProjects,
   attachAlso,
   lineAlso,
   storyAlso,
@@ -1303,16 +1304,13 @@ async function main(): Promise<void> {
     counts: SPOTTED.counts(t.source, t.points, t.comments),
   }));
   console.log(`  Saved ${saveFile(JSON.stringify(talkedFile, null, 2), dateStr, "talked-about.json")}`);
-  // Every fetched item, shown or not: the releases, hot issues and lab posts as fetched, before the
-  // same-event check dropped its repeats.
+  // Every fetched item, shown or not: the releases, hot issues and lab posts before the same-event
+  // check dropped its repeats (releases an earlier day showed stay out, as they are no new item).
   const candidates = buildCandidates({
-    agents: [...fetchedAgents, ...fetchedInfra],
-    data: DATA_SECTION_KEYS.flatMap((key, i) =>
-      fetchedData[i]!.map((p) => ({ ...p, page: DATA_PAGE_OF_SECTION[key] })),
-    ),
+    ...candidateProjects(fetchedTracked),
     // Yesterday's stories the cap alone cut are in today's Spotted pool too.
     stories: [...stories, ...carried],
-    labs: labPostsWithStoryText(fetchedLabs, [...stories, ...carried]),
+    labs: labPostsWithStoryText(fetchedTracked.labs, [...stories, ...carried]),
     catalog: modelCatalog,
     // Read after buildModelsPage saved it, so today's rows count as new.
     modelsState: loadReportedState(MODELS_STATE_FILE),
