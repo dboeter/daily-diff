@@ -5,7 +5,7 @@
 
 ## Milestones
 
-### M-27 Data & AI 6: migrate the page ids (active, 0 of 3 tickets done)
+### M-27 Data & AI 6: migrate the page ids (in review, 3 of 3 tickets done)
 
 Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Migrate the ai-* page ids, last, low priority. The id names its half; the shared pages drop the prefix. Milestone 6 of 6, see the spec.
 
@@ -17,9 +17,9 @@ Requirements:
 - [ ] R4 State, issue retention, highlights.json, coming-up.json, Telegram and the Teams post carry over the switch day: no item is lost or shown twice because of the rename, checked by a replay of a recorded day under the new ids (open)
 - [ ] R5 A grep for the four old ids finds them only in the alias and archive code, their tests, docs/reports.md's archive section (which names the switch date) and dated history; pnpm test, lint and typecheck pass (open)
 
-- [ ] T-225 Rename the four page ids (to do)
-- [ ] T-226 Old links keep working (to do)
-- [ ] T-227 Check the switch day with a replay (to do)
+- [x] T-225 Rename the four page ids (done)
+- [x] T-226 Old links keep working (done)
+- [x] T-227 Check the switch day with a replay (done)
 
 ### M-23 Data & AI 2: split the data page into Data Platforms and Data Stack (active, 3 of 4 tickets done)
 
