@@ -394,7 +394,7 @@ function spearman(a: number[], b: number[]): number {
   return da && db ? num / Math.sqrt(da * db) : NaN;
 }
 
-const FIELDS = ["about_ai_policy", "binding", "new_stage", "significance", "impact"] as const;
+const FIELDS = ["about_data_ai_policy", "binding", "new_stage", "significance", "impact"] as const;
 /** One answer on a 0–1 scale (scores are 0–2). */
 function field(answers: PolicyAnswers, f: (typeof FIELDS)[number]): number | undefined {
   const a = answers[f] as { noul?: number; score?: number } | undefined;

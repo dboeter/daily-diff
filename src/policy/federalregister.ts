@@ -4,11 +4,13 @@
  * deduplicated against the Federal Register by docket id.
  *
  * Federal Register: every document published in the window (one request; ~100
- * a day), kept when its title or abstract names AI (`keywordHit`; full-text
- * search was noise in the spike), when it is a presidential document (Jev drops
+ * a day), kept when its title or abstract names AI or a data subject of the
+ * policy scope (`keywordHit`; full-text search was noise in the spike), when it is a presidential document (Jev drops
  * proclamations), or when a docket/RIN is on `policy.watchlist.us_federal`.
  * Regulations.gov: an "artificial intelligence" search over Notices, Proposed
- * Rules and Rules posted in the window (one request); a document whose docket
+ * Rules and Rules posted in the window (one request), AI only: it adds the
+ * documents the Federal Register list lacks, and the data half of the scope is
+ * read from the Federal Register list, which holds every published document; a document whose docket
  * the Federal Register returned in the same window is dropped, kept or not
  * there: the Federal Register already judged it. Both give `deadline`.
  */

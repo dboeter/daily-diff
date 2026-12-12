@@ -3,8 +3,9 @@
  * It has no API or RSS, but its homepage lists every open consultation
  * server-side (42 on 2026-10-14), so each run parses that list: only open
  * consultations, so a first run reports no closed history. Kept: those whose
- * title or summary passes `keywordHit` (0 of 42 on 2026-10-14; the
- * Uitvoeringswet AI-verordening, spring 2026, was one). The closing date is
+ * title or summary passes `keywordHit`, AI or a data subject of the policy
+ * scope (0 of 42 named AI on 2026-10-14; the Uitvoeringswet AI-verordening,
+ * spring 2026, was one). The closing date is
  * the item's deadline. Breaks when the markup changes: zero parsed throws.
  */
 

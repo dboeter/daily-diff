@@ -3,11 +3,12 @@
  * search of the official publications.
  *
  * - Motions, government letters and written questions started in the last
- *   NEWS_MAX_AGE_DAYS whose subject names AI (`keywordHit`), then Jev.
+ *   NEWS_MAX_AGE_DAYS whose subject names AI or a data subject of the policy
+ *   scope (`keywordHit`: the AVG, gegevensdeling, the Cyberbeveiligingswet…), then Jev.
  *   Filtered on `GestartOp`, not `ApiGewijzigdOp`: metadata edits would bring
  *   a Zaak back after the state has forgotten it (REPORTED_KEEP_DAYS).
  * - Bills only by dossier number (config.yml `policy.watchlist.nl`): their
- *   titles name the EU regulation they implement, not AI. One stage item per
+ *   titles name the EU regulation they implement, not its subject. One stage item per
  *   dossier, from the Tweede Kamer vote on.
  */
 
@@ -93,7 +94,7 @@ export function billStage(besluiten: Besluit[], koopXml: string): Stage | null {
   return best;
 }
 
-/** The OData Zaken whose subject or dossier title names AI. */
+/** The OData Zaken whose subject or dossier title names AI or a data subject of the scope. */
 export function parseZaken(json: unknown): PolicyItem[] {
   return (json as { value: Zaak[] }).value.flatMap((z) => {
     const title = z.Onderwerp ?? z.Titel ?? z.Nummer;
