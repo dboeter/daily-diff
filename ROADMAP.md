@@ -38,7 +38,7 @@ Requirements:
 - [ ] T-223 Banner and social image for Data & AI (to do)
 - [ ] T-224 The digest-wide prompts give data and AI equal standing (to do)
 
-### M-25 Data & AI 4: Trends gets a data half (active, 0 of 4 tickets done)
+### M-25 Data & AI 4: Trends gets a data half (active, 2 of 4 tickets done)
 
 Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Equal halves: Trends shows what is rising in data as well as in AI. Milestone 4 of 6, see the spec.
 
@@ -50,9 +50,9 @@ Requirements:
 - [ ] R4 The Trends Highlights and Signals prompts, trendsFacts and the Weekly Diff's source read the data half as well as the AI half (open)
 - [ ] R5 docs/reports.md, README and AGENTS.md describe the data half, tests cover the new search and section, and pnpm test, lint and typecheck pass (open)
 
-- [ ] T-217 A data radar on Trends (in progress)
-- [ ] T-218 Data candidates to track (to do)
-- [ ] T-219 Data papers in Research (to do)
+- [x] T-217 A data radar on Trends (done)
+- [ ] T-218 Data candidates to track (in progress)
+- [x] T-219 Data papers in Research (done)
 - [ ] T-220 Trends prose and the Weekly Diff read both halves (to do)
 
 ### M-23 Data & AI 2: split the data page into Data Platforms and Data Stack (active, 3 of 4 tickets done)

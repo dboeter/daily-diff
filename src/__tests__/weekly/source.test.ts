@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import type { Candidate } from "../../reports/candidates.ts";
 import { MAX_TEXT_CHARS } from "../../reports/candidates.ts";
 import { buildWeekSource, CUT_MARK, pageRows, type WeekDay } from "../../weekly/source.ts";
+import { TRENDS_REPORT } from "../../core/strings.ts";
 
 const candidate = (over: Partial<Candidate>): Candidate => ({
   page: "ai-agents",
@@ -379,5 +380,38 @@ describe("pageRows", () => {
     ].join("\n");
 
     expect(pageRows(page)).toBe("## Skills: PRs and requests this week\n\n### Open\n\n- A pull request.");
+  });
+
+  it("keeps both halves of the Trends tables, the data tools too, and cuts the prose and candidates", () => {
+    const page = [
+      "## Highlights",
+      "",
+      "- A highlight.",
+      "",
+      `## ${TRENDS_REPORT.agentsHeading}`,
+      "",
+      "| [o/agent](https://github.com/o/agent) | Rust | 1,000 (+50) | An agent. |",
+      "",
+      `## ${TRENDS_REPORT.dataHeading}`,
+      "",
+      `### ${TRENDS_REPORT.categoryTitles.data_engines}`,
+      "",
+      "| [d/engine](https://github.com/d/engine) | C++ | 40,000 (+300) | An engine. |",
+      "",
+      `## ${TRENDS_REPORT.candidatesHeading}`,
+      "",
+      "- `data_stack.repos`: [d/engine](https://github.com/d/engine)",
+      "",
+      "## Signals",
+      "",
+      "A signal.",
+    ].join("\n");
+    const rows = pageRows(page);
+    expect(rows).toContain(`## ${TRENDS_REPORT.dataHeading}`);
+    expect(rows).toContain("| [d/engine](https://github.com/d/engine) | C++ | 40,000 (+300) | An engine. |");
+    expect(rows).toContain("| [o/agent]");
+    expect(rows).not.toContain("A highlight.");
+    expect(rows).not.toContain("data_stack.repos");
+    expect(rows).not.toContain("A signal.");
   });
 });

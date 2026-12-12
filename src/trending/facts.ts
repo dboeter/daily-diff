@@ -4,7 +4,7 @@
  * likes total "likes gained", gave a +45% row "the largest relative gain on the page"
  * beside a +98% one, and counted a provider over 19 rows after "3 of the top 10" (2026-10-27
  * check). Each fact names its table, row and window; nothing compares across tables
- * with different units.
+ * with different units, or across the agents' and the data tables.
  */
 
 import { TRENDS_FACTS as F, TRENDS_REPORT } from "../core/strings.ts";
@@ -29,7 +29,8 @@ export interface FactsRadarRow {
 
 export interface TrendsFactsInput {
   radar: FactsRadarRow[];
-  tables: { title: string; rows: FactsGithubRow[] }[];
+  /** The category tables; `data` marks the data radar's (Data tools), absent for the agents'. */
+  tables: { title: string; rows: FactsGithubRow[]; data?: boolean }[];
   openrouter: { models: { slug: string; tokens: number }[]; date: string };
   hf: { id: string; url: string; likes: number; downloads: number }[];
 }
@@ -128,11 +129,16 @@ function gainFacts(tables: TrendsFactsInput["tables"]): string[] {
     .filter((t) => t.rows.length)
     .map((t) => ({
       title: t.title,
+      data: t.data === true,
       rows: t.rows.map((r, i) => ({ ...r, at: `${t.title}, row ${i + 1}` })),
     }));
   for (const t of located) pair(t.title, t.rows);
-  const all = located.flatMap((t) => t.rows);
-  if (located.length > 1) pair(F.gainAcross(located.length, all.length), all);
+  // Across one half's tables only: an agent repo and a data repo are no rivals.
+  for (const data of [false, true]) {
+    const half = located.filter((t) => t.data === data);
+    const all = half.flatMap((t) => t.rows);
+    if (half.length > 1) pair(F.gainAcross(half.length, all.length, data), all);
+  }
   return out;
 }
 

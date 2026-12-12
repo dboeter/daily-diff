@@ -436,7 +436,8 @@ export const TRENDS_FACTS = {
     `${where} (${window}): largest absolute and largest relative gain: ${row}.`,
   gainSplit: (where: string, window: string, abs: string, rel: string | null) =>
     `${where} (${window}): largest absolute gain: ${abs}; largest relative gain: ${rel ?? "none (no row shows a %)"}.`,
-  gainAcross: (tables: number, rows: number) => `Across the ${tables} GitHub category tables (${rows} rows)`,
+  gainAcross: (tables: number, rows: number, data = false) =>
+    `Across the ${tables} ${data ? "data tool" : "agent"} category tables (${rows} rows)`,
   openRouterTitle: (t: string, date: string) => `${t} (one day's snapshot, on ${date})`,
   openRouterRows: (t: string, rows: number) => `${t}: the table has ${rows} rows.`,
   openRouterFirst: (t: string, at: string, tokens: string) => `${t}: #1 is ${at} with ${tokens} tokens`,

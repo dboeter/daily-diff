@@ -377,6 +377,7 @@ export async function buildTrendsReport(
         tables: (report?.categories ?? []).map((c) => ({
           title: T.categoryTitles[c.category],
           rows: c.rows,
+          ...(isDataCategory(c.category) && { data: true }),
         })),
         openrouter: { models: trending.openrouter.topModels, date: trending.openrouter.topModelsDate },
         hf: hfTableRows,

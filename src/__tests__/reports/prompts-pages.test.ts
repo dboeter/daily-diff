@@ -111,6 +111,20 @@ describe("buildTrendsProsePrompt", () => {
     expect(result).not.toContain("Worth a Look");
     expect(result).toContain("Do not reproduce or alter the tables");
   });
+
+  it("frames the page for data and AI practitioners and weighs the data tools as the AI sections", () => {
+    const result = buildTrendsProsePrompt("## Data tools", "2026-12-14");
+    expect(result).toContain("weekly trends report for data and AI practitioners");
+    expect(result).toContain("open-source data tools");
+    expect(result).toContain(`The ${TRENDS_REPORT.dataHeading} section weighs the same as the AI sections`);
+    expect(result).toContain(
+      `When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the Signals cover both.`,
+    );
+    expect(buildTrendingSummariesPrompt([], "2026-12-14")).toContain(
+      "and open-source data engineering tools",
+    );
+    expect(buildTrendsSummariesPrompt([], "2026-12-14")).toContain("for data and AI practitioners");
+  });
 });
 
 describe("buildTrendsSummariesPrompt", () => {

@@ -228,6 +228,12 @@ describe("buildTrendsReport", () => {
       `## ${TRENDS_REPORT.dataHeading}\n\n${TRENDS_REPORT.dataLegend}\n\n### ${TRENDS_REPORT.categoryTitles.data_engines}`,
     );
     expect(content).toContain(`> ${TRENDS_REPORT.counts(2, 1, 2, 1, 1)} |`);
+    // The prose call reads the data tables and their facts.
+    const prose = generateBody.mock.calls.map((c) => c[0] as string).find(isProse)!;
+    expect(prose).toContain(`### ${TRENDS_REPORT.categoryTitles.data_engines}`);
+    expect(prose).toMatch(
+      /- 🗄️ Query engines & databases \(stars gained in the last 7 days\): .*\[d\/engine\]/,
+    );
   });
 
   it("opens its meta line with the row counts of its table sections, then the sources", async () => {

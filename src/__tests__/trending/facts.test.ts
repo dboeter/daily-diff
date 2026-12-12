@@ -51,7 +51,7 @@ describe("trendsFacts", () => {
       "- 🕸️ Multi-Agent & Orchestration (stars gained in the last 7 days): largest absolute gain: [s/orca](https://github.com/s/orca) (🕸️ Multi-Agent & Orchestration, row 1), 106,907 (+9,622, +9.9%); largest relative gain: [q/switch](https://github.com/q/switch) (🕸️ Multi-Agent & Orchestration, row 2), 1,703 (+844, +98%).",
     );
     expect(facts).toMatch(
-      /Across the 2 GitHub category tables \(4 rows\) \(stars gained in the last 7 days\): largest absolute gain: \[c\/audit\].*largest relative gain: \[q\/switch\]/,
+      /Across the 2 agent category tables \(4 rows\) \(stars gained in the last 7 days\): largest absolute gain: \[c\/audit\].*largest relative gain: \[q\/switch\]/,
     );
   });
 
@@ -172,7 +172,30 @@ describe("trendsFacts", () => {
         ],
       }),
     );
-    expect(facts).toContain("Across the 2 GitHub category tables (2 rows)");
+    expect(facts).toContain("Across the 2 agent category tables (2 rows)");
+  });
+
+  it("compares across each half's tables apart: the agents' and the data tools'", () => {
+    const facts = trendsFacts(
+      input({
+        tables: [
+          { title: "A1", rows: [repo("a/big", 900, 0.1, "a")] },
+          { title: "A2", rows: [repo("a/two", 10, 0.2, "b")] },
+          { title: "D1", rows: [repo("d/one", 300, 0.05, "c")], data: true },
+          { title: "D2", rows: [repo("d/two", 40, 0.3, "d")], data: true },
+        ],
+      }),
+    );
+    expect(facts).toMatch(/Across the 2 agent category tables \(2 rows\).*largest absolute gain: \[a\/big\]/);
+    expect(facts).toMatch(
+      /Across the 2 data tool category tables \(2 rows\).*largest absolute gain: \[d\/one\]/,
+    );
+    expect(facts).toContain(
+      "- D2 (stars gained in the last 7 days): largest absolute and largest relative gain: [d/two]",
+    );
+    // No fact names rows of both halves.
+    for (const line of facts.split("\n"))
+      expect(/a\/(big|two)/.test(line) && /d\/(one|two)/.test(line)).toBe(false);
   });
 
   it("gives no ratio against a #2 with 0 tokens and buckets slugs by their real provider", () => {
