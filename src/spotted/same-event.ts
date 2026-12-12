@@ -367,7 +367,8 @@ export async function dropSameDayNewsRepeats(
   const above = opts.above ?? [];
   const order = [
     ...rankFresh(news).map((s) => storyLine(s, "project_news")),
-    ...(opts.posts ?? []).map((p): Earlier => ({ ...p, kind: "project_news" })),
+    // A post keeps its own kind: a story on its link is the same item, not a copy of another story.
+    ...(opts.posts ?? []).map((p): Earlier => ({ ...p, kind: "feed_post" })),
   ];
   const earlierLines = opts.earlierLines ?? [];
   const postIds = new Set((opts.posts ?? []).map((p) => p.id));
@@ -648,7 +649,12 @@ export function sameEventTraceFile(parts: {
     ...parts.stories.map((d) => ({
       step: d.step,
       id: d.story.id,
-      kind: d.step === "news" ? "project_news" : d.step === "discussion" ? "feed_post" : "spotted_story",
+      kind:
+        d.step === "discussion" || d.story.id.startsWith("post:")
+          ? "feed_post"
+          : d.step === "news"
+            ? "project_news"
+            : "spotted_story",
       title: d.story.title,
       repeat: true,
       ...(d.fields ?? {}),

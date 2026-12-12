@@ -469,7 +469,7 @@ async function main(): Promise<void> {
   // event, by Jev: each Tracked line against the lines above it today and on the last two published
   // days (`dropLineRepeats`); the stories are checked in the steps below, against these lines too.
   const releasesState = loadReportedState(RELEASES_STATE_FILE);
-  const sameItems: SameItem[] = [...(fetchedPolicy.sameItems ?? []), ...(fetchedVendor.sameItems ?? [])];
+  const sameItems: SameItem[] = [...(fetchedPolicy.sameItems ?? [])];
   const unshown = (f: ProjectFetch): ProjectFetch => {
     const { project, dropped } = withoutShownReleases(f, releasesState, dateStr);
     sameItems.push(...dropped);
@@ -635,7 +635,7 @@ async function main(): Promise<void> {
     .filter((p) => !dataNewsRepeats.postRepeats.includes(p.id))
     .map((p): Earlier => ({
       id: p.id,
-      kind: "project_news",
+      kind: "feed_post",
       title: p.title,
       url: p.url,
       description: p.description,
@@ -996,7 +996,7 @@ async function main(): Promise<void> {
                 ? [
                     {
                       id: p.id,
-                      kind: "project_news",
+                      kind: "feed_post",
                       page,
                       title: p.title,
                       url: p.url,

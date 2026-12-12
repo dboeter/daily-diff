@@ -74,7 +74,7 @@ export interface Line {
 
 /**
  * An item the code layer dropped as the same item as one shown before, before any Jev call: a
- * release an earlier day showed, a mailed Commission item under another id, a reworded vendor note.
+ * release an earlier day showed, or a mailed Commission item under another id.
  */
 export interface SameItem {
   id: string;

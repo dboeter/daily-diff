@@ -16,6 +16,7 @@ import {
   dropShownRepeats,
   lineEarlier,
   sameEventTraceFile,
+  storyLine,
   type Earlier,
 } from "../../spotted/same-event.ts";
 import type { SpottedLog, Story } from "../../spotted/pool.ts";
@@ -569,5 +570,65 @@ describe("review round 2", () => {
     expect(check.repeats).toEqual(["hn:1", "hn:3"]);
     expect(check.of.get("hn:3")?.id).toBe("hn:2");
     expect(Object.keys(check.nextCache!.items).every((k) => k.endsWith("#discussed"))).toBe(true);
+  });
+});
+
+describe("review round 4", () => {
+  const POST_URL = "https://duckdb.org/2026/12/04/duckdb-2.html";
+  const post = {
+    id: "post:duckdb.org/2026/12/04/duckdb-2.html",
+    title: "Announcing DuckDB 2.0",
+    url: POST_URL,
+  };
+  const postLine: Earlier = { ...post, kind: "feed_post" };
+  const hn = story("hn:40", "DuckDB 2.0", { url: POST_URL });
+
+  it("a story on a news post's link is the same item: dropped unasked from Spotted", async () => {
+    const ask = vi.fn(truth([]));
+    const check = await dropSameDayRepeats(
+      [],
+      (removed) => {
+        const shown = [hn].filter((s) => !removed.has(s.id));
+        return { selection: shown, shown };
+      },
+      { ...opts(ask), above: [postLine] },
+    );
+    expect(ask).not.toHaveBeenCalled();
+    expect(check.repeats.map((s) => s.id)).toEqual([hn.id]);
+    expect(check.of.get(hn.id)?.id).toBe(post.id);
+  });
+
+  it("yesterday's news post makes today's story on its link a repeat, and yesterday's story today's post", async () => {
+    const shown = await dropShownRepeats([hn], {
+      ...opts(truth([])),
+      log: { items: {} },
+      earlierLines: [{ ...postLine, day: "2026-12-05" }],
+    });
+    expect(shown.repeats.map((s) => s.id)).toEqual([hn.id]);
+    const news = await dropSameDayNewsRepeats([], "data", {
+      ...opts(truth([])),
+      posts: [post],
+      earlierLines: [{ ...storyLine(hn), day: "2026-12-05" }],
+    });
+    expect(news.postRepeats).toEqual([post.id]);
+  });
+
+  it("a vendor note reworded since an earlier day reaches Jev, which reads both", async () => {
+    const earlier: Earlier = {
+      ...lineEarlier(
+        line("vendor:old", "vendor_note", "TabFM 1.1 is now the default model used by AI.PREDICT"),
+      ),
+      day: "2026-11-24",
+    };
+    const now = line(
+      "vendor:new",
+      "vendor_note",
+      "TabFM 1.1 is now available as the default model for AI.PREDICT",
+    );
+    const check = await dropLineRepeats([now], {
+      ...opts(truth([{ titles: [earlier.title, now.title], development: "no" }])),
+      earlierDays: [earlier],
+    });
+    expect(check.repeats.map((l) => l.id)).toEqual([now.id]);
   });
 });

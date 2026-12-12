@@ -7,7 +7,6 @@ import {
   type PolicyItem,
   type PolicyState,
 } from "../../policy/items.ts";
-import { asStateItem, withRewordedTitles, type DataState, type VendorItem } from "../../data/vendors.ts";
 import { newItems } from "../../core/report-state.ts";
 
 // The code layer of the same-event check (.scratch/same-event-all/spec.md): the same item, no Jev.
@@ -112,59 +111,5 @@ describe("withoutCommissionCopies: a mailed Commission item is the feed's item b
     );
     expect(items).toHaveLength(3);
     expect(sameItems).toEqual([]);
-  });
-});
-
-describe("withRewordedTitles: a reworded vendor note is the reported note", () => {
-  const note = (title: string, date = "2026-11-23", extra: Partial<VendorItem> = {}): VendorItem => ({
-    id: title,
-    vendor: "gcp",
-    source: "BigQuery",
-    title,
-    link: "https://cloud.google.com/bigquery/docs/release-notes#November_23_2026",
-    date,
-    description: "",
-    ...extra,
-  });
-  const OLD =
-    "Feature: Version 1.1 of the TabFM model is now available and is the default model used by AI.PREDICT/AI.EVALUATE";
-  const NEW =
-    "Feature: Version 1.1 of the TabFM model is now available as the default model for AI.PREDICT and AI.EVALUATE";
-  const state: DataState = { reported: { [asStateItem(note(OLD)).id]: "2026-11-24" } };
-
-  it("aliases the TabFM note reworded on 11-26 to the key reported on 11-24", () => {
-    const { items, sameItems } = withRewordedTitles([note(NEW)], state, "2026-11-26");
-    expect(items[0]!.formerTitles).toEqual([OLD.toLowerCase()]);
-    expect(newItems(items.map(asStateItem), state, "2026-11-26")).toEqual([]);
-    expect(sameItems).toMatchObject([{ kind: "vendor_note", reason: expect.stringContaining("2026-11-24") }]);
-  });
-
-  it("keeps a note of another date, a GA note after its coming-soon note, and a note on another feature", () => {
-    const soon = "Feature: TabFM version 1.1 will soon be available as the default model for AI.PREDICT";
-    const ga = "Feature: TabFM version 1.1 is now available as the default model for AI.PREDICT";
-    // Only the coming-soon note reported: the GA note that follows it is news.
-    const s: DataState = { reported: { [asStateItem(note(soon)).id]: "2026-11-24" } };
-    expect(withRewordedTitles([note(ga)], s, "2026-11-26").sameItems).toEqual([]);
-    const { items, sameItems } = withRewordedTitles(
-      [note(NEW, "2026-11-25"), note("Feature: Gemini 3 in AI.GENERATE_TEXT")],
-      state,
-      "2026-11-26",
-    );
-    expect(items.map((i) => i.formerTitles)).toEqual([undefined, undefined]);
-    expect(sameItems).toEqual([]);
-  });
-
-  it("leaves a reworded note that changes a count to the same-event check (Lakebase, 11-23 and 11-26)", () => {
-    const four = "Lakebase is now available in four additional Azure regions";
-    const five = "Lakebase is now available in five additional Azure regions";
-    const s: DataState = { reported: { [asStateItem(note(four, "2026-11-20")).id]: "2026-11-23" } };
-    const { items, sameItems } = withRewordedTitles([note(five, "2026-11-20")], s, "2026-11-26");
-    expect(items[0]!.formerTitles).toBeUndefined();
-    expect(sameItems).toEqual([]);
-  });
-
-  it("leaves stage items and stable-id notes to their own keys", () => {
-    const { items } = withRewordedTitles([note(NEW, "2026-11-23", { stableId: true })], state, "2026-11-26");
-    expect(items[0]!.formerTitles).toBeUndefined();
   });
 });

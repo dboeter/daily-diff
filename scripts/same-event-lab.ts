@@ -10,7 +10,7 @@
  * carries (a story under `## Spotted` is a Spotted row, else project News), and its
  * `talked-about.json` rows. The `--warmup` published days before <from> (default 2) only fill the
  * shown-lines log. Per day, in the pipeline's order: the code layer (a release shown on an earlier
- * day, a Commission copy by title, a reworded vendor note), `dropLineRepeats` over the Tracked lines,
+ * day, a Commission copy by title), `dropLineRepeats` over the Tracked lines,
  * `dropShownRepeats` over the stories, `dropSameDayNewsRepeats` per pool and `dropSameDayRepeats`
  * over the Spotted and talked-about rows (as shown: no refill). The kept lines go into the log.
  * Verdicts are cached in `lab/verdicts.json`, so a re-run asks only what changed.
@@ -43,7 +43,7 @@ import {
   type PolicyItem,
   type PolicyState,
 } from "../src/policy/items.ts";
-import { asStateItem, withRewordedTitles, type DataState, type VendorItem } from "../src/data/vendors.ts";
+import { asStateItem, type DataState, type VendorItem } from "../src/data/vendors.ts";
 import { newItems } from "../src/core/report-state.ts";
 
 const LAB_DIR = path.join(".scratch", "same-event-all", "lab");
@@ -289,9 +289,13 @@ async function main(): Promise<void> {
       description: "",
     });
     const vendors = releaseKept.filter((l) => l.kind === "vendor_note");
-    const reworded = withRewordedTitles(vendors.map(asVendor), dataState, day);
-    const vendorIds = new Set(newItems(reworded.items.map(asStateItem), dataState, day).map((i) => i.id));
-    sameItem.push(...reworded.sameItems.map((s) => `vendor ${s.title}: ${s.reason}`));
+    const vendorIds = new Set(
+      newItems(
+        vendors.map((v) => asStateItem(asVendor(v))),
+        dataState,
+        day,
+      ).map((i) => i.id),
+    );
     const tracked = releaseKept.filter(
       (l) =>
         (l.kind !== "policy_item" || policyIds.has(l.id)) &&

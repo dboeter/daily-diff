@@ -25,7 +25,7 @@ import type { AskJev } from "../core/jev.ts";
 import type { RepoConfig } from "../core/github.ts";
 import { agentMatcher } from "../reports/project-news.ts";
 import { daysBefore, toUtcDateStr } from "../core/date.ts";
-import type { AlsoLink, SameItem } from "../core/lines.ts";
+import type { AlsoLink } from "../core/lines.ts";
 
 export interface VendorItem {
   /** Stable per note: the guid, or the parser's own key. */
@@ -256,85 +256,6 @@ export function recentVendorItems(items: VendorItem[], dateStr: string): VendorI
   return items.filter((i) => i.stage !== undefined || i.date >= cutoff);
 }
 
-/** Words a title share is counted on: lowercased, letters, digits and dots, no filler word. */
-const TITLE_FILLER = new Set([
-  "a",
-  "an",
-  "the",
-  "of",
-  "is",
-  "are",
-  "and",
-  "as",
-  "for",
-  "by",
-  "to",
-  "in",
-  "on",
-  "with",
-]);
-const titleWords = (title: string): Set<string> =>
-  new Set(
-    (title.toLowerCase().match(/[a-z0-9][a-z0-9.]*/g) ?? [])
-      .map((w) => w.replace(/\.+$/, ""))
-      .filter((w) => w && !TITLE_FILLER.has(w)),
-  );
-
-/** Share of the shorter title's words the other has, at or above which two notes of one date are one note. */
-const REWORDED_TITLE_SHARE = 0.8;
-/** Shared words a reworded note needs at least: two short titles share a word by chance. */
-const REWORDED_MIN_WORDS = 4;
-/** A count, version or quantifier, in words or digits: two titles that differ in one say different things. */
-const NUMBER_WORD =
-  /\d|^(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|first|second|third|all|no|new)$/;
-
-/**
- * Notes reworded since an earlier day reported them: a note keyed on title + date (no stage, no
- * stable id) that the state does not hold, dated as a reported note whose title it shares most words
- * with (REWORDED_TITLE_SHARE of the shorter) and no other count or version (`NUMBER_WORD`), gets
- * that title in `formerTitles`, so its state key's alias is the reported one; a reworded note that
- * changes a number is left to the same-event check, which reads both. A coming-soon note and a note without those words are never one note:
- * the GA note that follows is news. The state keys hold no vendor, so the date and the words decide.
- * On 2026-11-26 BigQuery's TabFM note of 11-24 came back as new, "is the default model used by"
- * reworded to "as the default model for".
- */
-export function withRewordedTitles(
-  items: VendorItem[],
-  state: DataState | null,
-  dateStr: string,
-): { items: VendorItem[]; sameItems: SameItem[] } {
-  const reported = Object.entries(state?.reported ?? {}).flatMap(([key, day]) => {
-    const cut = key.lastIndexOf("|");
-    return day !== dateStr && cut > 0 ? [{ title: key.slice(0, cut), date: key.slice(cut + 1), day }] : [];
-  });
-  const sameItems: SameItem[] = [];
-  const out = items.map((i) => {
-    if (i.stage !== undefined || i.stableId || !newItems([asStateItem(i)], state, dateStr).length) return i;
-    const own = titleWords(i.title);
-    const match = reported.find((r) => {
-      if (r.date !== i.date || COMING_SOON_RE.test(r.title) !== COMING_SOON_RE.test(i.title)) return false;
-      const other = titleWords(r.title);
-      const shared = [...own].filter((w) => other.has(w)).length;
-      // "four additional regions" then "five additional regions" (Lakebase, 11-23 and 11-26) is an update.
-      const changed = [...own, ...other].filter((w) => !(own.has(w) && other.has(w)));
-      return (
-        shared >= REWORDED_MIN_WORDS &&
-        shared >= REWORDED_TITLE_SHARE * Math.min(own.size, other.size) &&
-        !changed.some((w) => NUMBER_WORD.test(w))
-      );
-    });
-    if (!match) return i;
-    sameItems.push({
-      id: i.id,
-      kind: "vendor_note",
-      title: i.title,
-      reason: `reworded note "${match.title}", reported on ${match.day}`,
-    });
-    return { ...i, formerTitles: [...(i.formerTitles ?? []), match.title] };
-  });
-  return { items: out, sameItems };
-}
-
 /** The kept items in report order, and the over-cap ones by relevance (selectVendorItems). */
 export type VendorData = NewItems<
   Numbered<KeptVendorItem>,
@@ -342,10 +263,7 @@ export type VendorData = NewItems<
   DataVerdicts,
   KeptVendorItem,
   VendorItem
-> & {
-  /** The notes left out as rewordings of a reported note (`withRewordedTitles`). */
-  sameItems?: SameItem[];
-};
+>;
 
 /** Fetch every feed, keep the new items, and let Jev (or the keyword rules) select them. Never throws. */
 export async function fetchVendorData(
@@ -369,7 +287,6 @@ export async function fetchVendorData(
   const matchers = trackedProjects.map(agentMatcher);
   const tracked = (i: VendorItem) => matchers.some((re) => re.test(`${i.title} ${i.description}`));
   let counts: Record<string, number | null> = {};
-  let sameItems: SameItem[] = [];
   const data: VendorData = await collectNewItems({
     tag: "data",
     state,
@@ -386,22 +303,13 @@ export async function fetchVendorData(
         dateStr,
       ).length;
       if (skipped) console.log(`  [data] ${skipped} notes ship a reported coming-soon note, skipped`);
-      const reworded = withRewordedTitles(
-        recentVendorItems(
-          items.filter((i) => !shipped.has(i)),
-          dateStr,
-        ),
-        state,
-        dateStr,
-      );
-      sameItems = reworded.sameItems;
-      for (const s of sameItems) console.log(`  [data] ${s.title}: ${s.reason}, left out`);
       return {
         // A bundle first seen at a stage over 30 days old (or with no full date) is recorded without
         // reporting, as AI Policy does: a first run must not open with months-old bundles.
-        items: reworded.items.map((i) =>
-          i.stage !== undefined ? markStaleOnFirstSight({ state, dateStr }, i, i.date) : i,
-        ),
+        items: recentVendorItems(
+          items.filter((i) => !shipped.has(i)),
+          dateStr,
+        ).map((i) => (i.stage !== undefined ? markStaleOnFirstSight({ state, dateStr }, i, i.date) : i)),
         fetchSuccess,
       };
     },
@@ -433,5 +341,5 @@ export async function fetchVendorData(
       return { ...selection, alsoNew: selection.alsoNew?.filter((i) => !COMING_SOON_RE.test(i.title)) };
     },
   });
-  return { ...data, sameItems };
+  return data;
 }
