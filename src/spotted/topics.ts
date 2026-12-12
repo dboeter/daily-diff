@@ -56,14 +56,24 @@ const TOPIC_QUESTIONS = {
           "a technical explanation of how models work",
         ],
       },
-      data: {
-        what: "Data engineering and databases, with or without AI",
+      // The data topic is two since 2026-12 (M-23): one per data page. A verdict saved before
+      // chose `data`, and `topicOf` splits it by keywords.
+      data_platforms: {
+        what: "A data platform or its vendor, with or without AI",
+        examples: [
+          "Databricks or Snowflake",
+          "BigQuery, Redshift or Microsoft Fabric",
+          "a cloud data warehouse or lakehouse service",
+          "a data vendor's product, pricing or business news",
+        ],
+      },
+      data_stack: {
+        what: "Open-source data engineering and databases, with or without AI",
         examples: [
           "a database or query engine",
-          "a warehouse or lakehouse",
+          "a table format or open lakehouse",
           "pipelines and orchestration",
           "a dataframe library",
-          "Databricks or Snowflake",
         ],
       },
       policy: {
@@ -100,18 +110,33 @@ export const PAGE_OF_TOPIC: Record<Topic, SpottedPage | null> = {
   agents: "agents",
   models: "models",
   research: "models",
-  data: "data",
+  data_platforms: "data",
+  data_stack: "stack",
   policy: null,
   other: null,
 };
 
-/** The topic chosen; throws on a key outside the list, so the call counts as failed. */
-export function topicOf(answers: TopicAnswers): Topic {
+/** The one data topic of the verdicts saved before the split: `topicOf` reads it as one of the two. */
+const FORMER_DATA_TOPIC = "data";
+
+/**
+ * The topic chosen; throws on a key outside the list, so the call counts as failed. A saved
+ * verdict's former `data` goes to Data Platforms or Data Stack by the keyword split
+ * (`dataTopicOf`), so it routes without being asked again.
+ */
+export function topicOf(answers: TopicAnswers, story?: Pick<Story, "title" | "description">): Topic {
   const choice = answers?.topic?.choice;
+  if (choice === FORMER_DATA_TOPIC && story) return dataTopicOf(story);
   if (typeof choice !== "string" || !Object.hasOwn(TOPIC_QUESTIONS.topic.criteria, choice)) {
     throw new Error(`Unexpected Jev answers: ${JSON.stringify(answers)}`);
   }
   return choice as Topic;
+}
+
+/** The probability Jev gave a story's topic; a former `data` verdict's is its `data` probability. */
+export function topicProbability(answers: TopicAnswers, topic: Topic): number | undefined {
+  const p = answers.topic.probabilities;
+  return p?.[topic] ?? (answers.topic.choice === FORMER_DATA_TOPIC ? p?.[FORMER_DATA_TOPIC] : undefined);
 }
 
 function topicState(story: Story): object {
@@ -125,6 +150,22 @@ function topicState(story: Story): object {
 // ---------------------------------------------------------------------------
 // Keyword fallback
 // ---------------------------------------------------------------------------
+
+/**
+ * Names a data platform or its vendor: such a data story is Data Platforms', the rest Data Stack's.
+ * "Fabric" and "Glue" alone are ordinary words, so they need their vendor's name.
+ */
+const PLATFORM_KEYWORD_PATTERNS = [
+  /\bdatabricks\b/i,
+  /\bsnowflake\b/i,
+  /\bbigquery\b/i,
+  /\bredshift\b/i,
+  /\bmicrosoft fabric\b/i,
+  /\bazure (synapse|data factory|data lake|databricks)\b/i,
+  /\baws (glue|athena|lake formation)\b/i,
+  /\bamazon (redshift|athena|emr|s3 tables)\b/i,
+  /\bgoogle cloud (dataproc|dataflow|spanner|alloydb)\b/i,
+];
 
 /**
  * Tried in this order. Policy goes first: "DeepSeek banned from U.S. federal
@@ -150,7 +191,7 @@ const FALLBACK_KEYWORDS: [Topic, RegExp[]][] = [
       /\bEU\b/,
     ],
   ],
-  ["data", DATA_KEYWORD_PATTERNS],
+  ["data_stack", [...DATA_KEYWORD_PATTERNS, ...PLATFORM_KEYWORD_PATTERNS]],
   [
     "agents",
     [
@@ -197,10 +238,17 @@ const FALLBACK_KEYWORDS: [Topic, RegExp[]][] = [
   ],
 ];
 
-/** Keyword lists over the title and description, in FALLBACK_KEYWORDS order, else `other`. */
+/** Keyword lists over the title and description, in FALLBACK_KEYWORDS order, else `other`; a data story is split by `dataTopicOf`. */
 export function fallbackTopic(story: Pick<Story, "title" | "description">): Topic {
   const text = `${story.title} ${story.description ?? ""}`;
-  return FALLBACK_KEYWORDS.find(([, patterns]) => patterns.some((p) => p.test(text)))?.[0] ?? "other";
+  const topic = FALLBACK_KEYWORDS.find(([, patterns]) => patterns.some((p) => p.test(text)))?.[0] ?? "other";
+  return topic === "data_stack" ? dataTopicOf(story) : topic;
+}
+
+/** A data story's page topic, by keywords: one naming a data platform or vendor is Data Platforms'. */
+export function dataTopicOf(story: Pick<Story, "title" | "description">): Topic {
+  const text = `${story.title} ${story.description ?? ""}`;
+  return PLATFORM_KEYWORD_PATTERNS.some((p) => p.test(text)) ? "data_platforms" : "data_stack";
 }
 
 // ---------------------------------------------------------------------------
@@ -239,7 +287,7 @@ export async function routeStories(
     ...opts,
     tag: "spotted",
     request: (story) => ({ state: topicState(story), questions: TOPIC_QUESTIONS }),
-    decide: (a: TopicAnswers) => ({ topic: topicOf(a) }),
+    decide: (a: TopicAnswers, story) => ({ topic: topicOf(a, story) }),
     unseenDays: TOPICS_UNSEEN_DAYS,
   });
   const topics = new Map(
