@@ -1,0 +1,814 @@
+[
+ {
+  "id": "release:https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+  "kind": "release",
+  "page": "ai-agents",
+  "title": "Claude Code v2.1.337",
+  "earlier": [
+   "OpenAI Codex 0.173.0 (release, 2026-12-03)",
+   "RTX PRO 6000 GPUs are generally available on AI Runtime (vendor_note, 2026-12-03)",
+   "Claude Code v2.1.336 (release, 2026-12-04)",
+   "Claude Code v2.1.334 (release, 2026-12-03)",
+   "jcode v1.4.0 (release, 2026-12-03)",
+   "Polars polars-cli 0.10.0 (release, 2026-12-03)",
+   "Databricks CLI v1.30.0 (release, 2026-12-04)",
+   "Nov 30, 2026: Orphan file deletion for Snowflake-managed Apache Iceberg™ tables (Preview) (vendor_note, 2026-12-03)",
+   "A Practical Guide to Engineering with AI Agents (spotted_story, 2026-12-04)",
+   "Gemini CLI Release v0.72.0 (release, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.98,
+   "probabilities": {
+    "new_event": 0.99,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.01
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+  "kind": "release",
+  "page": "ai-agents",
+  "title": "OpenCode v2.4.5",
+  "earlier": [
+   "External knowledge sources are now generally available (vendor_note, 2026-12-04)",
+   "Oh My Pi v19.4.2 (release, 2026-12-04)",
+   "Pi v1.8.0 (release, 2026-12-04)",
+   "Soda Core v4.33.0 (release, 2026-12-03)",
+   "jcode v1.4.0 (release, 2026-12-03)",
+   "jcode jcode v1.2.5 · Linux (release, 2026-12-03)",
+   "ScaleDown: Toolcall (free) (openrouter_model, 2026-12-03)",
+   "Genie Migrate can validate migrated data (Beta) (vendor_note, 2026-12-04)",
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "Publish and consume Business Events with Eventstream (Generally Available) (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/can1357/oh-my-pi/releases/tag/v19.4.4",
+  "kind": "release",
+  "page": "ai-agents",
+  "title": "Oh My Pi v19.4.4",
+  "earlier": [
+   "Oh My Pi v19.4.2 (release, 2026-12-04)",
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "OpenCode v2.4.5 (release, 2026-12-05)",
+   "Gemini CLI Release v0.72.0 (release, 2026-12-03)",
+   "Soda Core v4.33.0 (release, 2026-12-03)",
+   "Databricks CLI v1.30.0 (release, 2026-12-04)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "My read-only AI agent found 3 AWS root causes in seconds. Then I learned why it was never wrong. (spotted_story, 2026-12-04)",
+   "Agent harnesses need their eBPF (spotted_story, 2026-12-04)",
+   "Pi v1.8.0 (release, 2026-12-04)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.94,
+   "probabilities": {
+    "new_event": 0.96,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.04
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/microsoft/conductor/releases/tag/v0.1.50",
+  "kind": "release",
+  "page": "ai-agents",
+  "title": "Conductor Conductor 0.1.50",
+  "earlier": [
+   "New metadata sync on SQL analytics endpoint (Generally Available) (vendor_note, 2026-12-04)",
+   "Claude Code v2.1.337 (release, 2026-12-05)",
+   "Databricks CLI v1.30.0 (release, 2026-12-04)",
+   "Conductor Conductor 0.1.48 (release, 2026-12-04)",
+   "California AG Bonta calls for tough new AI laws (policy_item, 2026-12-03)",
+   "White House seeking to codify AI accords, task force vice chair says (policy_item, 2026-12-03)",
+   "Large task values will soon be available by default for workspaces with the compliance security profile enabled (vendor_note, 2026-12-03)",
+   "The BigQuery Migration Service interactive SQL translator provides query optimization suggestions in the Google Cloud console to help reduce slot consumption and bytes scanned (Preview) (vendor_note, 2026-12-04)",
+   "Partner-powered AI features can now use models hosted by Databricks, Inc. (vendor_note, 2026-12-04)",
+   "A refreshed look for the Azure Databricks UI is coming soon (vendor_note, 2026-12-04)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.98,
+   "probabilities": {
+    "new_event": 0.99,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.01
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/microsoft/conductor/releases/tag/v0.1.49",
+  "kind": "release",
+  "page": "ai-agents",
+  "title": "Conductor Conductor 0.1.49",
+  "earlier": [
+   "Conductor Conductor 0.1.48 (release, 2026-12-04)",
+   "Conductor Conductor 0.1.50 (release, 2026-12-05)",
+   "Genie Migrate can validate migrated data (Beta) (vendor_note, 2026-12-04)",
+   "[Launched] Generally Available: Major Version Upgrade Validation for 8.0 to 8.4 – Azure Database for MySQL (vendor_note, 2026-12-03)",
+   "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative (spotted_story, 2026-12-03)",
+   "EDPB Makes Automated Decision-Making in Recruitment a 2027 Enforcement Priority (policy_item, 2026-12-04)",
+   "dbt Core v2.0.15 (release, 2026-12-04)",
+   "Publish and consume Business Events with Eventstream (Generally Available) (vendor_note, 2026-12-03)",
+   "Dec 1, 2026: Violation actions for data quality checks (Preview) (vendor_note, 2026-12-04)",
+   "A refreshed look for the Azure Databricks UI is coming soon (vendor_note, 2026-12-04)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.96,
+   "probabilities": {
+    "new_event": 0.97,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.03
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "release:https://github.com/dagster-io/dagster/releases/tag/1.13.32",
+  "kind": "release",
+  "page": "ai-data",
+  "title": "Dagster 1.13.32 (core) / 0.29.32 (libraries)",
+  "earlier": [
+   "Oh My Pi v19.4.2 (release, 2026-12-04)",
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "Databricks CLI v1.30.0 (release, 2026-12-04)",
+   "Snowpark Python Release (release, 2026-12-03)",
+   "Conductor Conductor 0.1.48 (release, 2026-12-04)",
+   "Configure native Claude Code and Codex settings (Beta) (vendor_note, 2026-12-04)",
+   "Claude Code v2.1.334 (release, 2026-12-03)",
+   "People Must Remain In Control Of The Future (lab_post, 2026-12-03)",
+   "Claude Code v2.1.337 (release, 2026-12-05)",
+   "Nov 30, 2026: Orphan file deletion for Snowflake-managed Apache Iceberg™ tables (Preview) (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "lab-post:https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+  "kind": "lab_post",
+  "page": "ai-models",
+  "title": "Measuring model capabilities for pacing the frontier",
+  "earlier": [
+   "Containing AI agents with honeytokens (lab_post, 2026-12-04)",
+   "Finding logic bugs without general-purpose bug oracles (lab_post, 2026-12-03)",
+   "Joint statement on transition to post-quantum cryptography (lab_post, 2026-12-04)",
+   "Looking back on the 2026 midterms (lab_post, 2026-12-04)",
+   "Finding and fixing an 18-year-old vulnerability in server firmware (lab_post, 2026-12-03)",
+   "Anthropic and OpenAI should release their secret internal models (spotted_story, 2026-12-04)",
+   "More Ways To Measure (lab_post, 2026-12-04)",
+   "How We Measure Alignment (lab_post, 2026-12-04)",
+   "New metadata sync on SQL analytics endpoint (Generally Available) (vendor_note, 2026-12-04)",
+   "Z.ai: GLM 5.4 (openrouter_model, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.98,
+   "probabilities": {
+    "new_event": 0.99,
+    "same_event_no_development": 0.01,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "model:https://openrouter.ai/qwen/qwen4-35b-a3b",
+  "kind": "openrouter_model",
+  "page": "ai-models",
+  "title": "Qwen: Qwen4 35B A3B",
+  "earlier": [
+   "MiniMax: MiniMax M4 (openrouter_model, 2026-12-04)",
+   "Recursive: Flint 1.1 (free) (openrouter_model, 2026-12-04)",
+   "Amazon Ergo (openrouter_model, 2026-12-03)",
+   "Z.ai: GLM 5.4 (openrouter_model, 2026-12-03)",
+   "Oh My Pi v19.4.2 (release, 2026-12-04)",
+   "Finding logic bugs without general-purpose bug oracles (lab_post, 2026-12-03)",
+   "Containing AI agents with honeytokens (lab_post, 2026-12-04)",
+   "The Exponential Rise of Agent Instruction Files (spotted_story, 2026-12-03)",
+   "External knowledge sources are now generally available (vendor_note, 2026-12-04)",
+   "Code-driven AI illustrations are more useful than images from image models (talked_about, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "model:https://openrouter.ai/stealth/tinsel-alpha",
+  "kind": "openrouter_model",
+  "page": "ai-models",
+  "title": "Tinsel Alpha",
+  "earlier": [],
+  "repeat": false
+ },
+ {
+  "id": "policy-item:https://www.transformernews.ai/p/the-strongest-ai-bills-yet-safe-frontier-monitor-congress",
+  "kind": "policy_item",
+  "page": "ai-policy",
+  "title": "The strongest AI bills yet",
+  "earlier": [
+   "White House seeking to codify AI accords, task force vice chair says (policy_item, 2026-12-03)",
+   "jcode jcode v1.2.5 · Linux (release, 2026-12-03)",
+   "Amazon Ergo (openrouter_model, 2026-12-03)",
+   "Z.ai: GLM 5.4 (openrouter_model, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.67,
+   "probabilities": {
+    "new_event": 0.78,
+    "same_event_no_development": 0.04,
+    "same_event_new_development": 0.18
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "policy-item:https://cset.georgetown.edu/article/beyond-nvidia-democrats-set-their-sights-on-preventing-ais-worst-harms/",
+  "kind": "policy_item",
+  "page": "ai-policy",
+  "title": "Beyond Nvidia, Democrats set their sights on preventing AI’s worst harms",
+  "earlier": [
+   "Joint statement on transition to post-quantum cryptography (lab_post, 2026-12-04)",
+   "[In preview] Public Preview: PITR Immutability (vendor_note, 2026-12-03)",
+   "Looking back on the 2026 midterms (lab_post, 2026-12-04)",
+   "Containing AI agents with honeytokens (lab_post, 2026-12-04)",
+   "Claude Code v2.1.337 (release, 2026-12-05)",
+   "Wellbeing and AI use: a study of 2,000 Claude users (lab_post, 2026-12-03)",
+   "DuckDB Scales and DuckDB in Amazon Athena (project_news, 2026-12-03)",
+   "Claude Code v2.1.334 (release, 2026-12-03)",
+   "RTX PRO 6000 GPUs are generally available on AI Runtime (vendor_note, 2026-12-03)",
+   "Measuring model capabilities for pacing the frontier (lab_post, 2026-12-05)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#choose-models-and-reasoning-effort-across-genie",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Choose models and reasoning effort across Genie",
+  "earlier": [
+   "Analyze files in volumes with Genie Agents is generally available (vendor_note, 2026-12-04)",
+   "A refreshed look for the Azure Databricks UI is coming soon (vendor_note, 2026-12-04)",
+   "Power BI and Tableau Cloud connectors for BI imports (Public Preview) (vendor_note, 2026-12-03)",
+   "Publish and consume Business Events with Eventstream (Generally Available) (vendor_note, 2026-12-03)",
+   "Oh My Pi v19.4.4 (release, 2026-12-05)",
+   "Dec 1, 2026: Violation actions for data quality checks (Preview) (vendor_note, 2026-12-04)",
+   "November 26, 2026: Map charts in Workspaces (Preview) (vendor_note, 2026-12-03)",
+   "MiniMax: MiniMax M4 (openrouter_model, 2026-12-04)",
+   "Amber Eye: a Slay the Spire engine approaching top-level play (spotted_story, 2026-12-04)",
+   "Amazon Ergo (openrouter_model, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#custom-tooltips-for-dashboard-charts",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Custom tooltips for dashboard charts",
+  "earlier": [
+   "Dec 1, 2026: Migrate Tableau and Power BI dashboards from Horizon Catalog connectors on Azure (Preview) (vendor_note, 2026-12-04)",
+   "ScaleDown: Toolcall (free) (openrouter_model, 2026-12-03)",
+   "Large task values will soon be available by default for workspaces with the compliance security profile enabled (vendor_note, 2026-12-03)",
+   "Agent harnesses need their eBPF (spotted_story, 2026-12-04)",
+   "OpenAI Codex 0.173.0 (release, 2026-12-03)",
+   "November 26, 2026: Map charts in Workspaces (Preview) (vendor_note, 2026-12-03)",
+   "Claude Code v2.1.336 (release, 2026-12-04)",
+   "dbt Core v2.0.15 (release, 2026-12-04)",
+   "How we made an AI workflow 100x cheaper and 27% faster: we stopped asking an LLM to decide (spotted_story, 2026-12-03)",
+   "Conductor Conductor 0.1.49 (release, 2026-12-05)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#dashboard-enhancements",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Dashboard enhancements",
+  "earlier": [
+   "Dec 1, 2026: Migrate Tableau and Power BI dashboards from Horizon Catalog connectors on Azure (Preview) (vendor_note, 2026-12-04)",
+   "Prefect 3.9.6 - No, please, `Retry-After` you (release, 2026-12-03)",
+   "OpenAI Codex 0.173.0 (release, 2026-12-03)",
+   "REPLACE USING flows are now generally available (vendor_note, 2026-12-03)",
+   "jcode jcode v1.2.5 · Linux (release, 2026-12-03)",
+   "[In preview] Public Preview: IPv6 support for Azure Storage (vendor_note, 2026-12-03)",
+   "November 26, 2026: Map charts in Workspaces (Preview) (vendor_note, 2026-12-03)",
+   "New Azure Databricks-provided MCP connectors will use system.connectors (vendor_note, 2026-12-03)",
+   "EU ban on AI ‘nudification' apps starts to apply (policy_item, 2026-12-03)",
+   "Upcoming behavior changes for Delta table writes (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#genie-one-enhancements",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Genie One enhancements",
+  "earlier": [
+   "dbt Core v2.0.15 (release, 2026-12-04)",
+   "Genie Agents can now use other Genie Agents as subagents (Beta) (vendor_note, 2026-12-04)",
+   "Genie Migrate can validate migrated data (Beta) (vendor_note, 2026-12-04)",
+   "Polars polars-cli 0.10.0 (release, 2026-12-03)",
+   "Prefect 3.9.6 - No, please, `Retry-After` you (release, 2026-12-03)",
+   "Configure native Claude Code and Codex settings (Beta) (vendor_note, 2026-12-04)",
+   "Data Storage in Governance Hub (Beta) (vendor_note, 2026-12-04)",
+   "Log in with the Databricks CLI from a machine without a browser (Beta) (vendor_note, 2026-12-04)",
+   "Publish metric views to Power BI (Beta) (vendor_note, 2026-12-03)",
+   "Choose models and reasoning effort across Genie (vendor_note, 2026-12-05)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.98,
+   "probabilities": {
+    "new_event": 0.99,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.01
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#slack-and-microsoft-teams-genie-app-notification-destinations-are-generally-available",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Slack and Microsoft Teams Genie app notification destinations are generally available",
+  "earlier": [
+   "Power BI and Tableau Cloud connectors for BI imports (Public Preview) (vendor_note, 2026-12-03)",
+   "Publish and consume Business Events with Eventstream (Generally Available) (vendor_note, 2026-12-03)",
+   "Analyze files in volumes with Genie Agents is generally available (vendor_note, 2026-12-04)",
+   "US public sector cyberdefenders can find vulnerabilities with Mythos in GovCloud (spotted_story, 2026-12-04)",
+   "Genie Migrate can validate migrated data (Beta) (vendor_note, 2026-12-04)",
+   "November 26, 2026: Map charts in Workspaces (Preview) (vendor_note, 2026-12-03)",
+   "OpenCode v2.4.5 (release, 2026-12-05)",
+   "New metadata sync on SQL analytics endpoint (Generally Available) (vendor_note, 2026-12-04)",
+   "Dec 4, 2026: Optima Clustering automatic clustering key selection (General availability) (vendor_note, 2026-12-04)",
+   "[Launched] Generally Available: Major Version Upgrade Validation for 8.0 to 8.4 – Azure Database for MySQL (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.96,
+   "probabilities": {
+    "new_event": 0.97,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.03
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#store-your-own-unity-gateway-skills-in-my-skills-beta",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Store your own Unity Gateway Skills in My Skills (Beta)",
+  "earlier": [
+   "Genie Migrate can validate migrated data (Beta) (vendor_note, 2026-12-04)",
+   "Publish metric views to Power BI (Beta) (vendor_note, 2026-12-03)",
+   "Analyze files in volumes with Genie Agents is generally available (vendor_note, 2026-12-04)",
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "dbt Core v2.0.15 (release, 2026-12-04)",
+   "Gemini CLI Release v0.72.0 (release, 2026-12-03)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "dltHub AI Harness for Cortex Code: new sources ready for Cortex Analyst (project_news, 2026-12-04)",
+   "Dec 3, 2026: Snowflake Data Clean Rooms updates (vendor_note, 2026-12-04)",
+   "Z.ai: GLM 5.4 (openrouter_model, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#undrop-catalog-and-undrop-schema-are-generally-available",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "UNDROP CATALOG and UNDROP SCHEMA are generally available",
+  "earlier": [
+   "Analyze files in volumes with Genie Agents is generally available (vendor_note, 2026-12-04)",
+   "Upcoming behavior changes for Delta table writes (vendor_note, 2026-12-03)",
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "OpenCode v2.4.5 (release, 2026-12-05)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "New Azure Databricks-provided MCP connectors will use system.connectors (vendor_note, 2026-12-03)",
+   "Genie Migrate can validate migrated data (Beta) (vendor_note, 2026-12-04)",
+   "Publish metric views to Power BI (Beta) (vendor_note, 2026-12-03)",
+   "US public sector cyberdefenders can find vulnerabilities with Mythos in GovCloud (spotted_story, 2026-12-04)",
+   "November 26, 2026: Map charts in Workspaces (Preview) (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.98,
+   "probabilities": {
+    "new_event": 0.99,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.01
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#use-github-copilot-subscriptions-and-the-copilot-app-with-unity-gateway",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Use GitHub Copilot subscriptions and the Copilot app with Unity Gateway",
+  "earlier": [
+   "What If Developers Could Bring Their Own AI Models to a Cursor-Like IDE? (spotted_story, 2026-12-03)",
+   "OpenCode v2.4.5 (release, 2026-12-05)",
+   "Genie Migrate can validate migrated data (Beta) (vendor_note, 2026-12-04)",
+   "Databricks CLI v1.30.0 (release, 2026-12-04)",
+   "Pi v1.8.0 (release, 2026-12-04)",
+   "Dashboard enhancements (vendor_note, 2026-12-03)",
+   "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative (spotted_story, 2026-12-03)",
+   "Oh My Pi v19.4.2 (release, 2026-12-04)",
+   "ScaleDown: Toolcall (free) (openrouter_model, 2026-12-03)",
+   "[In preview] Public Preview: IPv6 support for Azure Storage (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.97,
+   "probabilities": {
+    "new_event": 0.98,
+    "same_event_no_development": 0.01,
+    "same_event_new_development": 0.01
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#create-or-replace-view-will-soon-preserve-grants-comments-and-tags-by-default-for-workspaces-with-the-compliance-security-profile-enabled",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "CREATE OR REPLACE VIEW will soon preserve grants, comments, and tags by default for workspaces with the compliance security profile enabled",
+  "earlier": [
+   "Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material (policy_item, 2026-12-03)",
+   "jcode jcode v1.2.5 · Linux (release, 2026-12-03)",
+   "Publish metric views to Power BI (Beta) (vendor_note, 2026-12-03)",
+   "Conductor Conductor 0.1.49 (release, 2026-12-05)",
+   "A fictional, and simplified, account of an AI-enabled attack (talked_about, 2026-12-04)",
+   "Publish and consume Business Events with Eventstream (Generally Available) (vendor_note, 2026-12-03)",
+   "November 26, 2026: Map charts in Workspaces (Preview) (vendor_note, 2026-12-03)",
+   "EDPB Makes Automated Decision-Making in Recruitment a 2027 Enforcement Priority (policy_item, 2026-12-04)",
+   "Dec 1, 2026: Temporary role grants to users (General availability) (vendor_note, 2026-12-03)",
+   "EU ban on AI ‘nudification' apps starts to apply (policy_item, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.98,
+   "probabilities": {
+    "new_event": 0.99,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.01
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-for-genie-model-selection",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Upcoming change for Genie model selection",
+  "earlier": [
+   "Choose models and reasoning effort across Genie (vendor_note, 2026-12-05)",
+   "Dec 4, 2026: Optima Clustering automatic clustering key selection (General availability) (vendor_note, 2026-12-04)",
+   "Dec 4, 2026: Snowflake Postgres read replicas follow authentication changes on the leader (vendor_note, 2026-12-04)",
+   "dbt Core v2.0.15 (release, 2026-12-04)",
+   "Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material (policy_item, 2026-12-03)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "Hermes Agent Hermes Agent v0.23.6 (release, 2026-12-03)",
+   "New metadata sync on SQL analytics endpoint (Generally Available) (vendor_note, 2026-12-04)",
+   "Dashboard enhancements (vendor_note, 2026-12-05)",
+   "We moved 1.7 TB off pgvector to our own Rust search engine (spotted_story, 2026-12-04)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.85,
+   "probabilities": {
+    "new_event": 0.9,
+    "same_event_no_development": 0.01,
+    "same_event_new_development": 0.09
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/runtime/19#databricks-runtime-19-december-2-2026",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Databricks Runtime 19: December 2, 2026",
+  "earlier": [
+   "CREATE OR REPLACE VIEW will soon preserve grants, comments, and tags by default for workspaces with the compliance security profile enabled (vendor_note, 2026-12-05)",
+   "Upcoming behavior changes for Delta table writes (vendor_note, 2026-12-03)",
+   "dlt 1.33.0 (release, 2026-12-04)",
+   "REPLACE USING flows are now generally available (vendor_note, 2026-12-03)",
+   "Terraform provider for Databricks v1.146.0 (release, 2026-12-03)",
+   "dbt Core v2.0.15 (release, 2026-12-04)",
+   "New Azure Databricks-provided MCP connectors will use system.connectors (vendor_note, 2026-12-03)",
+   "dbt Core dbt v1.12.8 (release, 2026-12-03)",
+   "Publish metric views to Power BI (Beta) (vendor_note, 2026-12-03)",
+   "New metadata sync on SQL analytics endpoint (Generally Available) (vendor_note, 2026-12-04)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "same_event_new_development",
+   "confidence": 0.94,
+   "probabilities": {
+    "new_event": 0.03,
+    "same_event_no_development": 0.01,
+    "same_event_new_development": 0.96
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/serverless#create-or-replace-view-now-preserves-grants-comments-and-tags-by-default",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "CREATE OR REPLACE VIEW now preserves grants, comments, and tags by default",
+  "earlier": [
+   "Databricks Runtime 19: December 2, 2026 (vendor_note, 2026-12-05)",
+   "CREATE OR REPLACE VIEW will soon preserve grants, comments, and tags by default for workspaces with the compliance security profile enabled (vendor_note, 2026-12-05)",
+   "Store your own Unity Gateway Skills in My Skills (Beta) (vendor_note, 2026-12-05)",
+   "New metadata sync on SQL analytics endpoint (Generally Available) (vendor_note, 2026-12-04)",
+   "Publish metric views to Power BI (Beta) (vendor_note, 2026-12-03)",
+   "Dagster 1.13.32 (core) / 0.29.32 (libraries) (release, 2026-12-05)",
+   "Use GitHub Copilot subscriptions and the Copilot app with Unity Gateway (vendor_note, 2026-12-05)",
+   "Dashboard enhancements (vendor_note, 2026-12-03)",
+   "People Must Remain In Control Of The Future (lab_post, 2026-12-03)",
+   "Z.ai: GLM 5.4 (openrouter_model, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "same_event_new_development",
+   "confidence": 0.94,
+   "probabilities": {
+    "new_event": 0.03,
+    "same_event_no_development": 0.01,
+    "same_event_new_development": 0.96
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#oauth-device-code-authorization-will-soon-be-generally-available",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "OAuth device code authorization will soon be generally available",
+  "earlier": [
+   "Log in with the Databricks CLI from a machine without a browser (Beta) (vendor_note, 2026-12-04)",
+   "Databricks CLI v1.29.0 (release, 2026-12-03)",
+   "Dec 1, 2026: Temporary role grants to users (General availability) (vendor_note, 2026-12-03)",
+   "Slack and Microsoft Teams Genie app notification destinations are generally available (vendor_note, 2026-12-05)",
+   "Databricks CLI v1.30.0 (release, 2026-12-04)",
+   "Hetzner Inference API (spotted_story, 2026-12-03)",
+   "UNDROP CATALOG and UNDROP SCHEMA are generally available (vendor_note, 2026-12-05)",
+   "New metadata sync on SQL analytics endpoint (Generally Available) (vendor_note, 2026-12-04)",
+   "Dec 4, 2026: Optima Clustering automatic clustering key selection (General availability) (vendor_note, 2026-12-04)",
+   "Analyze files in volumes with Genie Agents is generally available (vendor_note, 2026-12-04)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "same_event_new_development",
+   "confidence": 0.74,
+   "probabilities": {
+    "new_event": 0.16,
+    "same_event_no_development": 0.01,
+    "same_event_new_development": 0.83
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://docs.snowflake.com/en/release-notes/2026/other/2026-12-04-dynamic-tables-scd-type-2-lead-lag",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Dec 4, 2026: Faster SCD Type 2 pipelines with Dynamic Tables",
+  "earlier": [
+   "You can now use Google Drive objects with ObjectRef values and the OBJ.LIST, OBJ.MAKE_REF, and OBJ.FETCH_METADATA functions to discover and analyze unstructured data that's stored in Google Drive (Preview) (vendor_note, 2026-12-03)",
+   "Amber Eye: a Slay the Spire engine approaching top-level play (spotted_story, 2026-12-04)",
+   "REPLACE USING flows are now generally available (vendor_note, 2026-12-03)",
+   "Dec 03, 2026: CREATE OR ALTER and DCM Projects DEFINE for AI functions (General availability) (vendor_note, 2026-12-04)",
+   "Nov 30, 2026: Orphan file deletion for Snowflake-managed Apache Iceberg™ tables (Preview) (vendor_note, 2026-12-03)",
+   "The BigQuery Migration Service interactive SQL translator provides query optimization suggestions in the Google Cloud console to help reduce slot consumption and bytes scanned (Preview) (vendor_note, 2026-12-04)",
+   "Claude Code v2.1.337 (release, 2026-12-05)",
+   "RTX PRO 6000 GPUs are generally available on AI Runtime (vendor_note, 2026-12-03)",
+   "Qwen: Qwen4 35B A3B (openrouter_model, 2026-12-05)",
+   "Choose models and reasoning effort across Genie (vendor_note, 2026-12-05)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 0.98,
+   "probabilities": {
+    "new_event": 0.99,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0.01
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://docs.snowflake.com/en/release-notes/2026/other/2026-12-04-snowflake-app-runtime-in-native-apps-preview",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Dec 4, 2026: Snowflake App Runtime in Snowflake Native Apps (Preview)",
+  "earlier": [
+   "RTX PRO 6000 GPUs are generally available on AI Runtime (vendor_note, 2026-12-03)",
+   "Dec 1, 2026: Migrate Tableau and Power BI dashboards from Horizon Catalog connectors on Azure (Preview) (vendor_note, 2026-12-04)",
+   "Dec 3, 2026: Snowflake Data Clean Rooms updates (vendor_note, 2026-12-04)",
+   "Upcoming behavior changes for Delta table writes (vendor_note, 2026-12-03)",
+   "Dec 1, 2026: Z.ai GLM 5.4 model (Preview) (vendor_note, 2026-12-03)",
+   "Databricks Runtime 19: December 2, 2026 (vendor_note, 2026-12-05)",
+   "Nov 30, 2026: Orphan file deletion for Snowflake-managed Apache Iceberg™ tables (Preview) (vendor_note, 2026-12-03)",
+   "[In preview] Public Preview: PITR Immutability (vendor_note, 2026-12-03)",
+   "Dec 01, 2026: CREATE OR ALTER and DCM Projects DEFINE for API, external access, and storage integrations (Preview) (vendor_note, 2026-12-03)",
+   "November 26, 2026: Map charts in Workspaces (Preview) (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-kimi-k31-pro-preview",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Dec 03, 2026: Moonshot AI Kimi K3.1 Pro model (Preview)",
+  "earlier": [
+   "Dec 1, 2026: Z.ai GLM 5.4 model (Preview) (vendor_note, 2026-12-03)",
+   "Dec 4, 2026: Snowflake App Runtime in Snowflake Native Apps (Preview) (vendor_note, 2026-12-05)",
+   "[In preview] Public Preview: PITR Immutability (vendor_note, 2026-12-03)",
+   "Dec 01, 2026: CREATE OR ALTER and DCM Projects DEFINE for API, external access, and storage integrations (Preview) (vendor_note, 2026-12-03)",
+   "dltHub AI Harness for Cortex Code: new sources ready for Cortex Analyst (project_news, 2026-12-04)",
+   "You can now use Google Drive objects with ObjectRef values and the OBJ.LIST, OBJ.MAKE_REF, and OBJ.FETCH_METADATA functions to discover and analyze unstructured data that's stored in Google Drive (Preview) (vendor_note, 2026-12-03)",
+   "Dec 1, 2026: Migrate Tableau and Power BI dashboards from Horizon Catalog connectors on Azure (Preview) (vendor_note, 2026-12-04)",
+   "Dec 3, 2026: Snowflake Data Clean Rooms updates (vendor_note, 2026-12-04)",
+   "November 26, 2026: Map charts in Workspaces (Preview) (vendor_note, 2026-12-03)",
+   "Dec 1, 2026: Semantic View Autopilot import from Horizon Catalog connectors on Azure (Preview) (vendor_note, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ },
+ {
+  "id": "vendor-note:https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-trust-center-data-movement-policy-events-scanner-ga",
+  "kind": "vendor_note",
+  "page": "ai-data",
+  "title": "Dec 3, 2026: Data Movement Policy Events scanner in the Trust Center (General availability)",
+  "earlier": [
+   "Dec 4, 2026: Optima Clustering automatic clustering key selection (General availability) (vendor_note, 2026-12-04)",
+   "Dec 1, 2026: Temporary role grants to users (General availability) (vendor_note, 2026-12-03)",
+   "Publish and consume Business Events with Eventstream (Generally Available) (vendor_note, 2026-12-03)",
+   "Dec 03, 2026: CREATE OR ALTER and DCM Projects DEFINE for AI functions (General availability) (vendor_note, 2026-12-04)",
+   "Dec 4, 2026: Snowflake App Runtime in Snowflake Native Apps (Preview) (vendor_note, 2026-12-05)",
+   "Dec 3, 2026: Snowflake Data Clean Rooms updates (vendor_note, 2026-12-04)",
+   "Nov 30, 2026: Orphan file deletion for Snowflake-managed Apache Iceberg™ tables (Preview) (vendor_note, 2026-12-03)",
+   "US public sector cyberdefenders can find vulnerabilities with Mythos in GovCloud (spotted_story, 2026-12-04)",
+   "Large task values will soon be available by default for workspaces with the compliance security profile enabled (vendor_note, 2026-12-03)",
+   "Finding logic bugs without general-purpose bug oracles (lab_post, 2026-12-03)"
+  ],
+  "same_event": {
+   "type": "choice",
+   "choice": "new_event",
+   "confidence": 1,
+   "probabilities": {
+    "new_event": 1,
+    "same_event_no_development": 0,
+    "same_event_new_development": 0
+   }
+  },
+  "decided": null,
+  "repeat": false
+ }
+]

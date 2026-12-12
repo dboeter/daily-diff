@@ -6,6 +6,7 @@ import type { RepoConfig, GitHubItem, GitHubRelease } from "../core/github.ts";
 import type { HotIssue } from "../core/hot-issues.ts";
 import type { NewsItem } from "./project-news.ts";
 import { GOING_AWAY, HOT_ISSUE, SECTIONS } from "../core/strings.ts";
+import type { AlsoLink } from "../core/lines.ts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -29,6 +30,8 @@ export interface ProjectActivity {
   fetchFailed?: boolean;
   /** The data report only: stable releases of the last 7 days, newest first, for Releases this week. */
   weekReleases?: GitHubRelease[];
+  /** Lines dropped as repeats of the project's release, hot issue or news, linked under its section (`withAlsoLinks`). */
+  also?: AlsoLink[];
 }
 
 /** Wording that differs between the agents and infra sections. */

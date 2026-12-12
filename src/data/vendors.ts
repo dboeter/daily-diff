@@ -25,6 +25,7 @@ import type { AskJev } from "../core/jev.ts";
 import type { RepoConfig } from "../core/github.ts";
 import { agentMatcher } from "../reports/project-news.ts";
 import { daysBefore, toUtcDateStr } from "../core/date.ts";
+import type { AlsoLink } from "../core/lines.ts";
 
 export interface VendorItem {
   /** Stable per note: the guid, or the parser's own key. */
@@ -52,6 +53,8 @@ export interface VendorItem {
   stableId?: true;
   /** Earlier titles the state may key the note under (title + date): a BigQuery note's before 2026-10-28. */
   formerTitles?: string[];
+  /** Lines the same-event check dropped as repeats of this one, linked after it (`alsoText`). */
+  also?: AlsoLink[];
 }
 
 /** An item as a parser returns it, before the feed's vendor and name are added. */
@@ -284,7 +287,7 @@ export async function fetchVendorData(
   const matchers = trackedProjects.map(agentMatcher);
   const tracked = (i: VendorItem) => matchers.some((re) => re.test(`${i.title} ${i.description}`));
   let counts: Record<string, number | null> = {};
-  return collectNewItems({
+  const data: VendorData = await collectNewItems({
     tag: "data",
     state,
     dateStr,
@@ -338,4 +341,5 @@ export async function fetchVendorData(
       return { ...selection, alsoNew: selection.alsoNew?.filter((i) => !COMING_SOON_RE.test(i.title)) };
     },
   });
+  return data;
 }

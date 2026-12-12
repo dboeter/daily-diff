@@ -116,13 +116,6 @@ Requirements:
 - [ ] T-208 AWS analytics release notes (to do)
 - [ ] T-209 Measure the data half two weeks later (to do)
 
-### M-20 One event, one line (active, 1 of 2 tickets done)
-
-Request: Duplicate events check should apply to ALL content. I often notice duplicates, so we should do that.
-
-- [x] T-167 Count same-event duplicates across all content (done)
-- [ ] T-168 One same-event check over all content (to do)
-
 ### M-16 Replay goes live (active, 0 of 2 tickets done)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/replay/spec.md, status ready-for-human: the first CI recording and a dispatch of the replay workflow are left.)
@@ -139,6 +132,13 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 - [ ] T-152 Show the banner on the pages and the Overview (to do)
 - [ ] T-153 Carry the banner in Telegram and Teams (to do)
 - [x] T-172 Keep saved security verdicts that predate the about question (done)
+
+### M-20 One event, one line (done on 2026-12-12)
+
+Request: Duplicate events check should apply to ALL content. I often notice duplicates, so we should do that.
+
+- [x] T-167 Count same-event duplicates across all content (done)
+- [x] T-168 One same-event check over all content (done)
 
 ### M-17 Highlights and selection: 2026-11-10 review leftovers (done on 2026-12-12)
 
