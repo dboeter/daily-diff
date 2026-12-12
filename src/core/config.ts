@@ -18,6 +18,7 @@ interface RawRepoEntry {
   repo: string;
   name: string;
   keywords?: string[];
+  releases?: unknown;
 }
 
 interface RawSection {
@@ -94,9 +95,9 @@ export interface PolicyConfig {
   calendar: PolicyCalendarEntry[];
 }
 
-export const VENDORS = ["databricks", "snowflake", "azure", "gcp"] as const;
+export const VENDORS = ["databricks", "snowflake", "azure", "aws", "gcp"] as const;
 export type Vendor = (typeof VENDORS)[number];
-/** The data report's vendor sections, in report order: Azure and GCP share one. */
+/** The data report's vendor sections, in report order: Azure, AWS and GCP share one. */
 export const VENDOR_SECTIONS = ["databricks", "snowflake", "cloud"] as const;
 export type VendorSection = (typeof VENDOR_SECTIONS)[number];
 export const vendorSection = (v: Vendor): VendorSection =>
@@ -157,11 +158,17 @@ export interface RadarConfig extends Record<SectionKey, SectionConfig> {
 // ---------------------------------------------------------------------------
 
 export function toRepoConfig(e: RawRepoEntry): RepoConfig {
+  if (e.releases !== undefined && e.releases !== "tags") {
+    throw new Error(
+      `config.yml: ${e.id}.releases must be "tags" or absent, not ${JSON.stringify(e.releases)}`,
+    );
+  }
   return {
     id: e.id,
     repo: e.repo,
     name: e.name,
     ...(e.keywords?.length ? { keywords: e.keywords.map(String) } : {}),
+    ...(e.releases === "tags" ? { releases: "tags" as const } : {}),
   };
 }
 

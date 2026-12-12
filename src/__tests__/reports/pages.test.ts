@@ -1105,10 +1105,10 @@ describe("buildDataReport", () => {
     // 2026-10-19..21: "Active today: 0" and no sign the stack was tracked at all. An empty section
     // goes in one line, its quiet repos named in it.
     expect(content).toContain(
-      "Nothing new from Snowflake ([Polaris](https://github.com/org/polaris)) or Azure / Fabric & GCP today.",
+      "Nothing new from Snowflake ([Polaris](https://github.com/org/polaris)) or Azure / Fabric, AWS & GCP today.",
     );
     expect(content).not.toContain("## Snowflake");
-    expect(content).not.toContain("## Azure / Fabric & GCP");
+    expect(content).not.toContain("## Azure / Fabric, AWS & GCP");
     // After the sections, before Spotted and the footer.
     expect(content.indexOf("## Open-source stack")).toBeLessThan(content.indexOf("Nothing new from"));
     expect(content).not.toContain("<!-- tables -->");
@@ -1187,7 +1187,7 @@ describe("buildDataReport", () => {
     expect(at("bundle)")).toBeLessThan(at("sf)"));
     // Snowflake's repos are quiet: its table, then the quiet line.
     expect(content.slice(at("## Snowflake"), at("## Azure"))).toContain("**Quiet today:** [Polaris]");
-    expect(at("## Azure / Fabric & GCP")).toBeLessThan(at("## Open-source stack"));
+    expect(at("## Azure / Fabric, AWS & GCP")).toBeLessThan(at("## Open-source stack"));
     expect(content).toContain("[Feature: new preview](https://example.com/gcp)");
     // Two repo sections, the summaries and the prose; the state is saved once the report exists.
     expect(generateBody).toHaveBeenCalledTimes(4);
@@ -1433,7 +1433,7 @@ describe("buildDataReport", () => {
       "Action required",
       "Databricks",
       "Snowflake",
-      "Azure / Fabric & GCP",
+      "Azure / Fabric, AWS & GCP",
       "Open-source stack",
       "Releases this week",
       "Spotted",

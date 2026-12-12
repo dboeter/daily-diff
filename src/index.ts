@@ -182,6 +182,12 @@ import { toUtcDateStr, toUtcStr, isWeeklyRun, weekSince } from "./core/date.ts";
 import { pinClock } from "./core/clock.ts";
 import { installFetchLog } from "./core/recording.ts";
 import {
+  fetchTagReleases,
+  loadTagReleasesState,
+  saveTagReleasesState,
+  type TagReleasesState,
+} from "./core/tag-releases.ts";
+import {
   LIVE_REPORT_IDS,
   MSG,
   PROJECT_SCOPE,
@@ -248,11 +254,19 @@ async function fetchProject(
   cfg: RepoConfig,
   since: Date,
   hot: HotIssueRun,
+  tags: { state: TagReleasesState; now: Date },
   weekSince?: Date,
 ): Promise<ProjectFetch> {
   try {
+    const releaseFetch =
+      cfg.releases === "tags"
+        ? fetchTagReleases(cfg.repo, tags.state, tags.now).then((all) => ({
+            recent: all.filter((r) => new Date(r.published_at) >= (weekSince ?? since)),
+            noStableYet: false,
+          }))
+        : fetchRecentReleases(cfg.repo, weekSince ?? since);
     const [{ recent, noStableYet }, hotIssues] = await Promise.all([
-      fetchRecentReleases(cfg.repo, weekSince ?? since).then(async (r) => ({
+      releaseFetch.then(async (r) => ({
         ...r,
         recent: await Promise.all(r.recent.map(withAnnouncement)),
       })),
@@ -292,6 +306,8 @@ async function fetchAllData(
   /** A Hacker News story out of the Spotted pool: a page showed it or a copy of its link (`isFresh`). */
   hnShown: (story: HnStory) => boolean,
   hot: HotIssueRun,
+  /** `releases: tags` repos: the first-sight dates, updated in place (`src/core/tag-releases.ts`). */
+  tagState: TagReleasesState,
 ): Promise<{
   agentFetches: ProjectFetch[];
   infraFetches: ProjectFetch[];
@@ -311,6 +327,7 @@ async function fetchAllData(
   modelCatalog: ModelCatalog | null;
 }> {
   const daySince = new Date(now.getTime() - DAY_MS);
+  const tags = { state: tagState, now };
   // The data report's Releases this week: its repos release about weekly, so a 24h window saw none on most days.
   const weekSince = new Date(now.getTime() - 7 * DAY_MS);
   console.log(
@@ -334,11 +351,11 @@ async function fetchAllData(
     lobstersData,
     modelCatalog,
   ] = await Promise.all([
-    Promise.all(AGENTS.map((cfg) => fetchProject(cfg, daySince, hot))),
-    Promise.all(INFRA_REPOS.map((cfg) => fetchProject(cfg, daySince, hot))),
+    Promise.all(AGENTS.map((cfg) => fetchProject(cfg, daySince, hot, tags))),
+    Promise.all(INFRA_REPOS.map((cfg) => fetchProject(cfg, daySince, hot, tags))),
     Promise.all(
       DATA_SECTIONS.map((s) =>
-        Promise.all(s.repos.map((cfg) => fetchProject(cfg, daySince, hot, weekSince))),
+        Promise.all(s.repos.map((cfg) => fetchProject(cfg, daySince, hot, tags, weekSince))),
       ),
     ),
     // No fetcher here throws: each returns its empty value (fetchSuccess false) on a failure.
@@ -422,6 +439,7 @@ async function main(): Promise<void> {
 
   // 1. Fetch all data in parallel
   const labsState = loadLabsState();
+  const tagState = loadTagReleasesState();
   // Before the fetch: HN's cut counts only the stories no page has shown.
   const spottedLog = loadSpottedLog();
   const inPool = isFresh(spottedLog, dateStr);
@@ -461,7 +479,10 @@ async function main(): Promise<void> {
     weekly,
     (s) => !inPool({ id: `hn:${s.id}`, url: s.url }),
     hotIssueRun,
+    tagState,
   );
+  // Saved whether or not a page is published, as the labs state: a tag is new once, the day it is first seen.
+  saveTagReleasesState(tagState);
   console.log(`  ${hotIssueCallsLine(hotIssueRun.calls)}`);
 
   // One event, one line (.scratch/same-event-all/spec.md). The same item, in code: a release an

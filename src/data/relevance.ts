@@ -84,7 +84,7 @@ const QUESTIONS = {
   significance: {
     type: "score",
     instructions:
-      "How significant is the item in `title` and `description` for a data engineer at a consultancy whose clients use Databricks, Snowflake, Azure and GCP?",
+      "How significant is the item in `title` and `description` for a data engineer at a consultancy whose clients use Databricks, Snowflake, Azure, AWS and GCP?",
     criteria: [
       {
         what: "Minor: niche, or little changes for client projects",
@@ -243,7 +243,8 @@ export function dataRelevance(
  * so "ga" and "ai" inside other words do not count.
  */
 const DEPRECATION_RE = /deprecat|retir|breaking|end of support|end-of-life|sunset|behaviou?r change/i;
-const FEATURE_RE = /generally available|preview|now available|introduc|release/i;
+// "now support(s)": AWS What's New's usual phrasing for a feature.
+const FEATURE_RE = /generally available|preview|now available|now supports?\b|introduc|release/i;
 const GA_RE = /\bGA\b/;
 const AI_ACRONYM_RE = /\bAI\b/;
 const AI_RE = /\bLLM|\bagent|cortex|genie|copilot|\bmodel/i;

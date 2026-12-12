@@ -62,7 +62,44 @@ describe("fetchDevtoData", () => {
     await vi.advanceTimersByTimeAsync(1);
     const data = await pending;
     expect(data).toEqual({ articles: [toDevtoArticle(article)], fetchSuccess: true });
-    expect(fetchMock).toHaveBeenCalledTimes(6);
+    expect(fetchMock).toHaveBeenCalledTimes(9);
     expect(maxInFlight).toBe(1);
+  });
+
+  it("keeps the data tags' articles when the AI tags' fill the cap", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const api = (id: number, reactions: number): DevtoApiArticle => ({
+      id,
+      title: `Article ${id}`,
+      description: "",
+      url: `https://dev.to/a/${id}`,
+      published_at: "2026-11-01T00:00:00Z",
+      positive_reactions_count: reactions,
+      comments_count: 0,
+    });
+    const tags: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        const tag = new URL(url).searchParams.get("tag") ?? "";
+        tags.push(tag);
+        if (tag === "ai") return Response.json(Array.from({ length: 30 }, (_, i) => api(i + 1, 100)));
+        if (tag === "database") return Response.json([api(500, 20)]);
+        return Response.json([]);
+      }),
+    );
+    const { articles } = await fetchDevtoData();
+    expect(tags).toEqual([
+      "ai",
+      "llm",
+      "machinelearning",
+      "openai",
+      "langchain",
+      "dataengineering",
+      "database",
+      "postgres",
+    ]);
+    expect(articles).toHaveLength(31);
+    expect(articles.map((a) => a.id)).toContain(500);
   });
 });

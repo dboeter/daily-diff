@@ -292,7 +292,7 @@ export const DATA_REPORT = {
   headings: {
     databricks: "Databricks",
     snowflake: "Snowflake",
-    cloud: "Azure / Fabric & GCP",
+    cloud: "Azure / Fabric, AWS & GCP",
     data_stack: "Open-source stack",
   },
   /** The table rows, and apart the links of the `alsoNew` lines: on 2026-11-10 "15" stood above 20 linked notes. */

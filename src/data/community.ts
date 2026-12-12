@@ -175,7 +175,7 @@ const QUESTIONS = {
   audience: {
     type: "choice",
     instructions:
-      "Which part of a data consultancy's stack is the post in `title` and `description` about? The consultancy's clients run Databricks, Snowflake, Azure with Microsoft Fabric, Google Cloud with BigQuery, and the open-source data tools (dbt, Airflow, Dagster, Prefect, dlt, Iceberg, Delta Lake, DuckDB, Polars, Trino, Kafka).",
+      "Which part of a data consultancy's stack is the post in `title` and `description` about? The consultancy's clients run Databricks, Snowflake, Azure with Microsoft Fabric, AWS, Google Cloud with BigQuery, and the open-source data tools (dbt, Airflow, Dagster, Prefect, dlt, Iceberg, Delta Lake, DuckDB, Polars, Trino, Kafka).",
     criteria: {
       databricks: {
         what: "Databricks, Delta Lake, Unity Catalog, MLflow",
@@ -189,6 +189,7 @@ const QUESTIONS = {
         what: "Azure data services and Microsoft Fabric",
         examples: ["OneLake", "Fabric pipelines", "Azure Data Factory"],
       },
+      aws: { what: "AWS data and analytics services", examples: ["Redshift", "Glue", "Athena", "EMR"] },
       gcp: { what: "Google Cloud data services", examples: ["BigQuery", "Dataflow", "Dataproc"] },
       open_source_stack: {
         what: "An open-source data tool or format",

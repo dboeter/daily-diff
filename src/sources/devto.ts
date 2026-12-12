@@ -1,5 +1,5 @@
 /**
- * Dev.to AI articles fetched via the Forem API.
+ * Dev.to AI and data engineering articles fetched via the Forem API.
  */
 
 import { sleep } from "../core/date.ts";
@@ -51,9 +51,20 @@ const retryDelayMs = (resp: Response): number => {
 
 /**
  * Tags to query, one at a time, dedup by id: in parallel, Dev.to answered HTTP 429 to three of the
- * five on 2026-11-01.
+ * five AI tags on 2026-11-01. Each half keeps its own `DEVTO_PER_PAGE` most-reacted articles, so the
+ * AI tags' (`ai` alone had 10 over 50 reactions in the week to 2026-12-12) never crowd out the data
+ * tags', which react far less.
  */
-const TAGS = ["ai", "llm", "machinelearning", "openai", "langchain"];
+const AI_TAGS = ["ai", "llm", "machinelearning", "openai", "langchain"];
+/**
+ * Measured 2026-12-12 with `top=7` (the week's 30 most-reacted), articles at `DEVTO_MIN_REACTIONS` or
+ * more: `database` 2 (top 21), `postgres` 2 (top 55), `dataengineering` 0 (top 7, kept: the one tag
+ * named for the field, so a popular post is caught). Left out, none at the floor in that week:
+ * `sql`, `datascience` (1, mostly ML), `bigdata`, `etl`, `dbt`, `kafka`, `duckdb`, `snowflake`,
+ * `databricks`, `apachespark`, `analytics`, `data`.
+ */
+const DATA_TAGS = ["dataengineering", "database", "postgres"];
+const TAGS = [...AI_TAGS, ...DATA_TAGS];
 
 // ---------------------------------------------------------------------------
 // Response type
@@ -87,6 +98,7 @@ export function toDevtoArticle(a: DevtoApiArticle): DevtoArticle {
 
 export async function fetchDevtoData(): Promise<DevtoData> {
   const seen = new Map<number, DevtoArticle>();
+  const dataIds = new Set<number>();
 
   try {
     for (const tag of TAGS) {
@@ -117,19 +129,25 @@ export async function fetchDevtoData(): Promise<DevtoData> {
 
         const raw = (await resp.json()) as DevtoApiArticle[];
         for (const a of raw) {
-          if (!seen.has(a.id)) {
-            seen.set(a.id, toDevtoArticle(a));
-          }
+          if (!seen.has(a.id)) seen.set(a.id, toDevtoArticle(a));
+          // An article under both halves' tags is data's: the AI half has more.
+          if (DATA_TAGS.includes(tag)) dataIds.add(a.id);
         }
       } catch (err) {
         console.error(`  [devto] "${tag}": ${err}`);
       }
     }
 
-    const articles = [...seen.values()]
-      .filter((a) => a.positiveReactionsCount >= DEVTO_MIN_REACTIONS)
-      .sort((a, b) => b.positiveReactionsCount - a.positiveReactionsCount)
-      .slice(0, DEVTO_PER_PAGE);
+    const top = (half: DevtoArticle[]) =>
+      half
+        .filter((a) => a.positiveReactionsCount >= DEVTO_MIN_REACTIONS)
+        .sort((a, b) => b.positiveReactionsCount - a.positiveReactionsCount)
+        .slice(0, DEVTO_PER_PAGE);
+    const all = [...seen.values()];
+    const articles = [
+      ...top(all.filter((a) => !dataIds.has(a.id))),
+      ...top(all.filter((a) => dataIds.has(a.id))),
+    ].sort((a, b) => b.positiveReactionsCount - a.positiveReactionsCount);
 
     console.log(`  [devto] ${articles.length} articles (from ${seen.size} unique)`);
     // A quiet day with every article under the reaction floor is not a failed fetch.
