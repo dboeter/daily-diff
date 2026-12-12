@@ -44,4 +44,14 @@ describe("data baseline", () => {
       ]),
     );
   });
+
+  it("reads a Nothing new line past the renamed cloud heading, which holds a comma", () => {
+    const line = `Nothing new from Snowflake (${gh("Polaris")}), Azure / Fabric, AWS & GCP or Open-source stack (${gh("Spark")}) today.`;
+    expect(quietCounts(`# Data\n\n${line}\n`)).toEqual(
+      new Map([
+        ["Snowflake", [1, 1]],
+        ["Open-source stack", [1, 1]],
+      ]),
+    );
+  });
 });
