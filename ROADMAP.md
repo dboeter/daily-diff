@@ -50,13 +50,12 @@ Requirements:
 - [ ] R4 The Trends Highlights and Signals prompts, trendsFacts and the Weekly Diff's source read the data half as well as the AI half (open)
 - [ ] R5 docs/reports.md, README and AGENTS.md describe the data half, tests cover the new search and section, and pnpm test, lint and typecheck pass (open)
 
-- [ ] T-217 A data radar on Trends (to do)
+- [ ] T-217 A data radar on Trends (in progress)
 - [ ] T-218 Data candidates to track (to do)
 - [ ] T-219 Data papers in Research (to do)
 - [ ] T-220 Trends prose and the Weekly Diff read both halves (to do)
 
-
-### M-23 Data & AI 2: split the data page into Data Platforms and Data Stack (active, 0 of 4 tickets done)
+### M-23 Data & AI 2: split the data page into Data Platforms and Data Stack (active, 3 of 4 tickets done)
 
 Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Equal halves: data gets two daily pages like AI does. Data Stack starts daily and moves to weekly if proven too thin. The Teams post carries both data pages. Milestone 2 of 6, see the spec.
 
@@ -71,12 +70,12 @@ Requirements:
 - [ ] R7 The thin rule and the date of the four-week review are recorded in the spec; at that date Data Stack's four weeks are measured against the rule and the result is put to the maintainer, who decides whether it moves to Mondays (open)
 - [ ] R8 docs/reports.md, docs/reading.md, README, GLOSSARY, AGENTS.md, REPORT_ABOUT/llms.txt and the MCP server's report types describe both pages, and pnpm test, lint and typecheck pass (open)
 
-- [ ] T-210 Two builders for the data pages (to do)
-- [ ] T-211 Route data stories to the two pages (to do)
-- [ ] T-212 Register Data Stack everywhere (to do)
-- [ ] T-213 Review Data Stack after four weeks (to do)
+- [x] T-210 Two builders for the data pages (done)
+- [x] T-211 Route data stories to the two pages (done)
+- [x] T-212 Register Data Stack everywhere (done)
+- [ ] T-213 Review Data Stack after four weeks (waiting for human)
 
-### M-22 Data & AI 1: more data sources (active, 0 of 6 tickets done)
+### M-22 Data & AI 1: more data sources (active, 5 of 6 tickets done)
 
 Request: The daily diff currently feels like "data engineering" was an afterthought tacked onto the AI main subject. I'd like to fix that by refocussing the whole daily diff on "Data & AI". (Decided 2026-12-11: equal halves; audience data & AI practitioners; add AWS. Milestone 1 of 6, see the spec.)
 
@@ -90,11 +89,11 @@ Requirements:
 - [ ] R6 Two weeks after the sources ship, the baseline measure is re-run and the result is recorded next to the baseline in the spec (open)
 - [ ] R7 docs/reports.md, config.yml comments and AGENTS.md describe the new sources, and pnpm test, lint and typecheck pass (open)
 
-- [ ] T-204 Measure the data half's baseline (to do)
-- [ ] T-205 Data tags on Dev.to and Lobste.rs (to do)
-- [ ] T-206 Data newsletters and blogs (to do)
-- [ ] T-207 Track Spark and approved data projects (to do)
-- [ ] T-208 AWS analytics release notes (to do)
+- [x] T-204 Measure the data half's baseline (done)
+- [x] T-205 Data tags on Dev.to and Lobste.rs (done)
+- [x] T-206 Data newsletters and blogs (done)
+- [x] T-207 Track Spark and approved data projects (done)
+- [x] T-208 AWS analytics release notes (done)
 - [ ] T-209 Measure the data half two weeks later (to do)
 
 ### M-16 Replay goes live (active, 0 of 2 tickets done)

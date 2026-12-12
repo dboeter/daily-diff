@@ -187,11 +187,16 @@ export const WEEKLY_REPORT = {
 // Weekly: what is moving. The prose call writes Highlights and Signals around the rest.
 export const TRENDS_REPORT = {
   /** The meta line's counts: the rows of each table section the page shows. */
-  counts: (tools: number, models: number, papers: number, discussed: number) =>
-    `Agents & tools: ${tools} | Models: ${models} | Papers: ${papers} | Most discussed: ${discussed}`,
+  counts: (tools: number, data: number, models: number, papers: number, discussed: number) =>
+    `Agents & tools: ${tools} | Data tools: ${data} | Models: ${models} | Papers: ${papers} | Most discussed: ${discussed}`,
   sources:
     "GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to",
   agentsHeading: "Agents & coding tools",
+  /** The data radar: the data category tables, rendered in code like the agents' (renderTrendingTables). */
+  dataHeading: "Data tools",
+  dataLegend:
+    "*Open-source data projects with 1,000+ stars, by stars gained in the last 7 days and by that gain as a % of a week ago; " +
+    "🔥 also on last week's Trends page.*",
   /** Code only: 🔥 GitHub repos in no config.yml section, with the lines to add. */
   candidatesHeading: "Candidates to track",
   candidatesIntro:
@@ -218,7 +223,7 @@ export const TRENDS_REPORT = {
   researchHeading: "Research",
   researchTableHeader: "| Paper | Summary |\n| :--- | :--- |",
   mostDiscussedHeading: "Most discussed",
-  // Tables rendered in code (renderTrendingTables), one `##` per table, nested under agentsHeading.
+  // Tables rendered in code (renderTrendingTables), one `##` per table, nested under agentsHeading or dataHeading.
   radarHeading: "🚀 Agent & coding tool radar",
   radarHeader: "| Tool | Source | Signal | Summary |\n| :--- | :--- | :--- | :--- |",
   radarLegend:
@@ -235,6 +240,12 @@ export const TRENDS_REPORT = {
     multi_agent: "🕸️ Multi-agent & orchestration",
     agent_tooling: "🔌 Agent tooling",
     other_agent: "🤖 Other agents",
+    data_pipelines: "🔀 Pipelines & orchestration",
+    data_engines: "🗄️ Query engines & databases",
+    data_lakehouse: "🧊 Lakehouse & table formats",
+    data_streaming: "🌊 Streaming",
+    data_governance: "🧭 Quality, catalogs & lineage",
+    other_data: "📊 Other data tools",
   },
 } as const;
 

@@ -17,7 +17,9 @@ import {
   loadTrendingVerdicts,
   onRadar,
   saveTrendingVerdicts,
+  withDataChoices,
 } from "../../trending/classify.ts";
+import { DATA_SEARCH_TOPICS } from "../../trending/compose.ts";
 import type { NpmPackage } from "../../trending/npm.ts";
 import { type GithubRow } from "../../trending/rank.ts";
 import { DATE, MODEL, classifyAnswer, daysBefore } from "./helpers.ts";
@@ -60,8 +62,21 @@ describe("fallbackClassification", () => {
     ["agent-harness", "harness_framework"],
     ["harness", "harness_framework"],
     ["agent-orchestration", "multi_agent"],
+    ["dbt", "data_pipelines"],
+    ["stream-processing", "data_streaming"],
+    ["apache-iceberg", "data_lakehouse"],
+    ["duckdb", "data_engines"],
+    ["data-catalog", "data_governance"],
+    ["big-data", "other_data"],
   ])("maps topic %s to %s with standalone unknown", (topic, category) => {
     expect(classify(topic)).toEqual({ category, standalone: null });
+  });
+
+  it("maps every data topic to a data category, which never reaches the Radar", () => {
+    for (const topic of DATA_SEARCH_TOPICS) {
+      expect(classify(topic).category).toMatch(/^(data_|other_data$)/);
+      expect(onRadar(classify(topic))).toBe(false);
+    }
   });
 
   it("puts an unknown label and trending-page-only repos out of scope", () => {
@@ -100,6 +115,12 @@ describe("inScope / onRadar", () => {
     expect(onRadar({ category: null, standalone: 0.49 })).toBe(false);
     expect(onRadar({ category: null, standalone: null })).toBe(true);
     expect(onRadar({ category: "out_of_scope", standalone: 1 })).toBe(false);
+  });
+
+  it("keeps data tools in scope but off the Radar, whatever their standalone", () => {
+    expect(inScope({ category: "data_engines", standalone: 0.9 })).toBe(true);
+    expect(onRadar({ category: "data_engines", standalone: 0.9 })).toBe(false);
+    expect(onRadar({ category: "other_data", standalone: null })).toBe(false);
   });
 });
 
@@ -213,7 +234,7 @@ describe("trending verdicts", () => {
     const first = await run([npmItem("a", "An agent")], { items: {} });
     expect(first.nextCache!.items["npm:a"]).toEqual({
       title: "a",
-      fingerprint: expect.stringMatching(/^[0-9a-f]{8}$/),
+      fingerprint: expect.stringMatching(/^[0-9a-f]{8}\+data$/),
       answers: {
         category: {
           type: "choice",
@@ -234,6 +255,34 @@ describe("trending verdicts", () => {
     const changed = await run([npmItem("a", "A different project now")], first.nextCache!, ask);
     expect(ask).toHaveBeenCalledOnce();
     expect(changed.classifications.get("npm:a")?.category).toBe("out_of_scope");
+  });
+
+  it("asks a verdict saved before the data choices again only when it was out of scope", async () => {
+    const first = await run([npmItem("a", "An agent"), npmItem("b", "A query engine")], { items: {} });
+    // As saved before the data choices: the fingerprint without its marker.
+    const old = (id: string, choice: string, pinned = false) => ({
+      ...first.nextCache!.items[id]!,
+      fingerprint: first.nextCache!.items[id]!.fingerprint!.replace("+data", ""),
+      answers: { category: { choice }, standalone_tool: { noul: 0.2 } },
+      ...(pinned ? { pinned: true as const } : {}),
+    });
+    const cache: TrendingVerdicts = {
+      items: { "npm:a": old("npm:a", "agent_tooling"), "npm:b": old("npm:b", "out_of_scope") },
+    };
+    const ask = vi.fn(classifyAnswer("data_engines", 0.9));
+    const result = await run([npmItem("a", "An agent"), npmItem("b", "A query engine")], cache, ask);
+    expect(ask).toHaveBeenCalledOnce();
+    expect(result.classifications.get("npm:a")?.category).toBe("agent_tooling");
+    expect(result.classifications.get("npm:b")?.category).toBe("data_engines");
+    expect(result.nextCache!.items["npm:a"]!.fingerprint).toMatch(/\+data$/);
+    // Idempotent, and a pinned out-of-scope verdict is kept as it is.
+    const migrated = withDataChoices(result.nextCache!);
+    expect(withDataChoices(migrated)).toEqual(migrated);
+    const pinned = { items: { "npm:b": old("npm:b", "out_of_scope", true) } };
+    expect(withDataChoices(pinned)).toEqual(pinned);
+    const again = await run([npmItem("b", "A query engine")], pinned, ask);
+    expect(ask).toHaveBeenCalledOnce();
+    expect(again.classifications.get("npm:b")?.category).toBe("out_of_scope");
   });
 
   it("ignores entities, case and whitespace in the description, as the trending scrape and search differ", async () => {

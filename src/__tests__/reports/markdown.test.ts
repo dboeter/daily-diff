@@ -775,6 +775,29 @@ describe("renderTrendingTables", () => {
     expect(noCategories).not.toContain(TRENDS_REPORT.categoryTitles.coding_agent);
     expect(renderTrendingTables(trendingReport({ radar: [], categories: [] }), new Map())).toBe("");
   });
+
+  it("splits the halves: the agents' Radar and tables, and the data tables after their legend", () => {
+    const base = trendingReport();
+    const agentRow = base.categories[0]!.rows[0]!;
+    const report = trendingReport({
+      categories: [
+        ...base.categories,
+        {
+          category: "data_engines",
+          rows: [{ ...agentRow, n: 4, key: "github:d/e", fullName: "d/e", url: "" }],
+        },
+      ],
+    });
+    const agents = renderTrendingTables(report, new Map());
+    const data = renderTrendingTables(report, new Map([[4, "An engine."]]), "data");
+    expect(agents).toContain(TRENDS_REPORT.categoryTitles.coding_agent);
+    expect(agents).not.toContain(TRENDS_REPORT.categoryTitles.data_engines);
+    expect(data).toBe(
+      `${TRENDS_REPORT.dataLegend}\n\n## ${TRENDS_REPORT.categoryTitles.data_engines}\n\n` +
+        `${TRENDS_REPORT.categoryHeader}\n| d/e | Rust | 100 (+7) | An engine. |`,
+    );
+    expect(renderTrendingTables(base, new Map(), "data")).toBe("");
+  });
 });
 
 describe("renderCandidates", () => {

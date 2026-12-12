@@ -901,6 +901,63 @@ describe("selectTrendingReport", () => {
   });
 });
 
+describe("selectTrendingReport: the data radar", () => {
+  it("puts data repos in the data tables, new ones too, never on the Radar, after the agent tables", () => {
+    const github = rankGithubRepos(
+      [],
+      [
+        search("d/engine", { stargazersCount: 40_000, topic: "olap" }),
+        // New, but with MIN_STARS: the data half has no Radar, so its table takes it.
+        search("d/fresh", { stargazersCount: MIN_STARS, createdAt: NEW, topic: "lakehouse" }),
+        // New and under MIN_STARS: no table, and not the Radar either.
+        search("d/small", { stargazersCount: NEW_REPO_MIN_STARS, createdAt: NEW, topic: "dbt" }),
+        search("a/agent", { stargazersCount: 2000 }),
+      ],
+      DATE,
+      hist({}),
+      new Map([
+        ["d/engine", 300],
+        ["a/agent", 50],
+      ]),
+    );
+    const classifications = new Map<string, Classification>([
+      ["github:d/engine", { category: "data_engines", standalone: 0.9 }],
+      ["github:d/fresh", { category: "data_lakehouse", standalone: 0.9 }],
+      ["github:d/small", { category: "data_pipelines", standalone: 0.9 }],
+      ["github:a/agent", { category: "coding_agent", standalone: 0.9 }],
+    ]);
+    const dropped = new Map<string, DroppedReason>();
+    const candidates = buildRadarCandidates([], NO_NPM, github, DATE);
+    const report = selectTrendingReport(github, candidates, classifications, "jev", [], new Set(), dropped);
+    expect(report.radar).toEqual([]);
+    expect(report.categories.map((c) => [c.category, c.rows.map((r) => [r.fullName, r.n])])).toEqual([
+      ["coding_agent", [["a/agent", 1]]],
+      ["data_engines", [["d/engine", 2]]],
+      ["data_lakehouse", [["d/fresh", 3]]],
+    ]);
+    expect(dropped.get("github:d/small")).toBe("threshold");
+    expect(
+      github
+        .filter((r) => reachesReport(r, classifications.get(r.key)))
+        .map((r) => r.key)
+        .sort(),
+    ).toEqual(["github:a/agent", "github:d/engine", "github:d/fresh"]);
+  });
+
+  it("lists a 🔥 data repo among the candidates with its data category", () => {
+    const github = rankGithubRepos([], [search("d/engine", { stargazersCount: 5000, topic: "olap" })], DATE);
+    const report = selectTrendingReport(
+      github,
+      [],
+      new Map([["github:d/engine", { category: "data_engines", standalone: null }]]),
+      "topics",
+      [],
+      new Set(["github:d/engine"]),
+    );
+    expect(report.onFire).toEqual([{ fullName: "d/engine", category: "data_engines" }]);
+  });
+});
+
 describe("selectTrendingReport 🔥", () => {
   it("marks a Radar row 🔥 when any merged member was in last week's report", () => {
     const candidates = buildRadarCandidates(

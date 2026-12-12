@@ -1,6 +1,6 @@
 /**
- * The Trends page's data and composition: GitHub Trending and the AI topic
- * search (daily, for agent news; weekly for the Trends page), plus OpenRouter
+ * The Trends page's data and composition: GitHub Trending (daily, for agent
+ * news; weekly for the Trends page) and the agent and data topic search (weekly), plus OpenRouter
  * app/model popularity and npm coding-agent downloads on the weekly run, and
  * `composeTrendingReport`, which classifies, ranks, matches and selects the page's rows.
  */
@@ -67,7 +67,7 @@ export interface SearchRepo {
   pushedAt: string;
   createdAt: string;
   url: string;
-  /** The search topic that found it, first in `SEARCH_TOPICS` order. */
+  /** The search topic that found it, first in `SEARCH_TOPICS` then `DATA_SEARCH_TOPICS` order. */
   topic: string;
 }
 
@@ -125,7 +125,50 @@ export const SEARCH_TOPICS = [
   "harness",
   "agent-orchestration",
 ] as const;
-export type SearchTopic = (typeof SEARCH_TOPICS)[number];
+
+/**
+ * Data topics searched for the data radar, after the agent topics and most
+ * specific first, like them. Chosen from the week measured on 2026-12-12
+ * (`.scratch/data-and-ai/spec.md`, Milestone 4): each topic below added repos
+ * no topic before it found. Left out for adding fewer than five: `elt`,
+ * `data-orchestration`, `data-lake`, `data-warehouse`, `data-integration`,
+ * `data-governance`. Pushed query only: no new data repo reached
+ * NEW_REPO_MIN_STARS that week (one reached 100), and one created this week
+ * with MIN_STARS is found by the pushed query anyway.
+ */
+export const DATA_SEARCH_TOPICS = [
+  // Debezium and the CDC connectors: data movement the ETL topics miss.
+  "change-data-capture",
+  // dbt itself, its adapters and the tools around it.
+  "dbt",
+  // Extract-load tools and pipeline frameworks (Airbyte, dlt, Meltano).
+  "etl",
+  "data-pipeline",
+  // Orchestrators (Kestra, Dagu) not tagged as data pipelines.
+  "workflow-orchestration",
+  // Kafka-style streaming and stream processors (Flink, RisingWave).
+  "stream-processing",
+  // Table formats and the lakehouse (Iceberg, Delta, Paimon, the catalogs).
+  "apache-iceberg",
+  "lakehouse",
+  // Analytical databases and query engines (ClickHouse, Doris, DataFusion).
+  "olap",
+  // Dataframe libraries (Polars, ArcticDB).
+  "dataframe",
+  // Spark and the projects around it.
+  "apache-spark",
+  // DuckDB and its extensions; Jev drops the apps that only embed it.
+  "duckdb",
+  // Data quality, catalogs and lineage (Great Expectations, OpenMetadata, Marquez).
+  "data-quality",
+  "data-catalog",
+  "data-lineage",
+  // The broad ones last, so the specific topics above keep their repos: courses
+  // and awesome-lists come with them, which Jev puts out of scope.
+  "data-engineering",
+  "big-data",
+] as const;
+export type SearchTopic = (typeof SEARCH_TOPICS)[number] | (typeof DATA_SEARCH_TOPICS)[number];
 
 /**
  * Repos active this week: pushed within this many days. Daily (agent news) and
@@ -136,7 +179,8 @@ const SEARCH_PUSHED_DAYS = 7;
 /**
  * Weekly pages of 100 per established-repo query. On 2026-10-07 the largest,
  * `coding-agent`, had 188 repos with 100+ stars pushed that week; all six topics
- * gave 565 unique repos from 16 requests.
+ * gave 565 unique repos from 16 requests. No data topic fills one page at
+ * MIN_STARS (on 2026-12-12 the largest, `big-data`, had 53).
  */
 const MAX_SEARCH_PAGES = 3;
 
@@ -145,7 +189,8 @@ const MAX_SEARCH_PAGES = 3;
  * requests an hour per repository and the rest of the run makes ~60–80 (releases,
  * skills, issues, labels, close-stale), so 500 never starves issue creation.
  * Only the first run, or one after a missed Monday, comes near it: otherwise the
- * star history covers every repo seen the week before.
+ * star history covers every repo seen the week before. The data topics' first
+ * run adds up to ~210 (their repos with MIN_STARS on 2026-12-12, before Jev's scope).
  */
 const MAX_STAR_HISTORY_CALLS = 500;
 
@@ -262,35 +307,40 @@ interface SearchQuery {
 }
 
 /**
- * Weekly only: per topic, repos created since `createdSince` with
+ * Weekly only: per agent topic, repos created since `createdSince` with
  * NEW_REPO_MIN_STARS (the Radar's new agents) and repos pushed since
  * `pushedSince` with MIN_STARS, every page (the category
- * tables' pool, wide enough that a mid-size repo with a big week is in it).
+ * tables' pool, wide enough that a mid-size repo with a big week is in it); per
+ * data topic the pushed query only (`DATA_SEARCH_TOPICS`).
  * Sorted by total stars, the pushed query alone is an all-time leaderboard: it
  * needs the second query for new repos and the star gain to rank. Not daily:
  * search results stopped counting as agent news on 2026-10-19 (`matchProjectNews`).
  */
-export async function searchAiRepos(
+export async function searchTopicRepos(
   pushedSince: string,
   createdSince: string,
 ): Promise<{ repos: SearchRepo[]; success: boolean }> {
   // Space-separated: githubGet URL-encodes `q`, and an encoded "+" is a literal plus.
-  const queries: SearchQuery[] = SEARCH_TOPICS.flatMap((topic): SearchQuery[] => [
-    {
-      q: `topic:${topic} created:>${createdSince} stars:>=${NEW_REPO_MIN_STARS}`,
-      topic,
-      name: `${topic} (new)`,
-      perPage: 100,
-      maxPages: 1,
-    },
-    {
-      q: `topic:${topic} pushed:>${pushedSince} stars:>=${MIN_STARS}`,
-      topic,
-      name: topic,
-      perPage: 100,
-      maxPages: MAX_SEARCH_PAGES,
-    },
-  ]);
+  const pushed = (topic: SearchTopic): SearchQuery => ({
+    q: `topic:${topic} pushed:>${pushedSince} stars:>=${MIN_STARS}`,
+    topic,
+    name: topic,
+    perPage: 100,
+    maxPages: MAX_SEARCH_PAGES,
+  });
+  const queries: SearchQuery[] = [
+    ...SEARCH_TOPICS.flatMap((topic): SearchQuery[] => [
+      {
+        q: `topic:${topic} created:>${createdSince} stars:>=${NEW_REPO_MIN_STARS}`,
+        topic,
+        name: `${topic} (new)`,
+        perPage: 100,
+        maxPages: 1,
+      },
+      pushed(topic),
+    ]),
+    ...DATA_SEARCH_TOPICS.map(pushed),
+  ];
 
   // A short page is the last one. A failed page keeps the pages before it. Any answered first page
   // counts as success: an empty result is then "nothing found", not a failed search.
@@ -378,7 +428,7 @@ async function fetchTrending(period: TrendingPeriod, dateStr: string): Promise<T
 
   const [{ repos: trendingRepos, success }, search, openrouter, npm] = await Promise.all([
     fetchGitHubTrending(period),
-    weekly ? searchAiRepos(daysAgo(SEARCH_PUSHED_DAYS), daysAgo(NEW_REPO_DAYS)) : undefined,
+    weekly ? searchTopicRepos(daysAgo(SEARCH_PUSHED_DAYS), daysAgo(NEW_REPO_DAYS)) : undefined,
     weekly ? fetchOpenRouterData().catch((): OpenRouterData => EMPTY_OPENROUTER) : EMPTY_OPENROUTER,
     weekly ? fetchNpmData().catch((): NpmData => EMPTY_NPM) : EMPTY_NPM,
   ]);

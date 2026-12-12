@@ -8,7 +8,8 @@ import {
   EMPTY_OPENROUTER,
   fetchTrendingData,
   parseTrendingHtml,
-  searchAiRepos,
+  searchTopicRepos,
+  DATA_SEARCH_TOPICS,
 } from "../../trending/compose.ts";
 import { type MatchState } from "../../trending/match.ts";
 import type { NpmPackage } from "../../trending/npm.ts";
@@ -143,7 +144,7 @@ describe("parseTrendingHtml", () => {
   });
 });
 
-describe("searchAiRepos", () => {
+describe("searchTopicRepos", () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
@@ -175,7 +176,7 @@ describe("searchAiRepos", () => {
   /** searchSlot spaces calls 2.1 s apart: run them on fake timers. */
   async function run(fourteenDaysAgo: string) {
     vi.useFakeTimers();
-    const pending = searchAiRepos("2026-09-30", fourteenDaysAgo);
+    const pending = searchTopicRepos("2026-09-30", fourteenDaysAgo);
     await vi.runAllTimersAsync();
     return pending;
   }
@@ -187,15 +188,23 @@ describe("searchAiRepos", () => {
       [`topic:coding-agent pushed:>2026-09-30 stars:>=${MIN_STARS} page 1`]: full,
       [`topic:coding-agent pushed:>2026-09-30 stars:>=${MIN_STARS} page 2`]: ["p/two", "n/new"],
       [`topic:ai-coding pushed:>2026-09-30 stars:>=${MIN_STARS} page 1`]: ["p/two", "c/three"],
+      // A data repo an agent topic also found keeps the agent topic.
+      [`topic:dbt pushed:>2026-09-30 stars:>=${MIN_STARS} page 1`]: ["c/three", "d/dbt-tool"],
+      [`topic:big-data pushed:>2026-09-30 stars:>=${MIN_STARS} page 1`]: ["d/dbt-tool", "d/spark"],
     });
     const { repos, success } = await run("2026-09-23");
     expect(success).toBe(true);
-    // 6 topics × 2 queries, plus page 2 of the one full page.
-    expect(urls).toHaveLength(13);
+    // 6 agent topics × 2 queries, plus page 2 of the one full page, plus one pushed query per data topic.
+    expect(urls).toHaveLength(13 + DATA_SEARCH_TOPICS.length);
+    expect(urls.filter((u) => decodeURIComponent(u).includes("topic:dbt created:"))).toEqual([]);
     expect(urls.every((u) => u.includes("&per_page=100&"))).toBe(true);
-    expect(repos).toHaveLength(103);
+    expect(repos).toHaveLength(105);
     expect(repos[0]).toMatchObject({ fullName: "n/new", topic: "coding-agent" });
-    expect(repos.at(-1)).toMatchObject({ fullName: "c/three", topic: "ai-coding" });
+    expect(repos.find((r) => r.fullName === "c/three")).toMatchObject({ topic: "ai-coding" });
+    expect(repos.slice(-2)).toMatchObject([
+      { fullName: "d/dbt-tool", topic: "dbt" },
+      { fullName: "d/spark", topic: "big-data" },
+    ]);
   });
 
   it("reports failure when every search fails, so the trace's fetched is null", async () => {

@@ -20,7 +20,7 @@ import {
   type OpenRouterStealthModel,
 } from "../sources/openrouter.ts";
 import type { LabPost } from "../sources/labs.ts";
-import type { TrendingReportData } from "../trending/rank.ts";
+import { isDataCategory, type TrendingReportData } from "../trending/rank.ts";
 import type { NoHighlightRow } from "./prompts-pages.ts";
 import { hfDescription, hfKeys, type HfRow } from "../sources/huggingface.ts";
 import type { PolicyItem } from "../policy/items.ts";
@@ -739,8 +739,13 @@ export function titleOnlyNews(groups: ProjectGroup[]): NoHighlightRow[] {
     .map((n) => ({ name: n.title, url: n.url, story: true }));
 }
 
-/** The Radar and category tables, a `##` heading each; "" when both are empty. */
-export function renderTrendingTables(report: TrendingReportData, summaries: Map<number, string>): string {
+/** One half's tables, a `##` heading each; "" when it has none. */
+export function renderTrendingTables(
+  report: TrendingReportData,
+  summaries: Map<number, string>,
+  /** "agents": the Radar and the agent category tables; "data": the data radar's tables, after its legend. */
+  half: "agents" | "data" = "agents",
+): string {
   const T = TRENDS_REPORT;
   const summary = (row: { n: number; description: string }) => cell(summaryText(summaries, row));
   const link = (name: string, url: string) => (url ? `[${cell(name)}](${cell(url)})` : cell(name));
@@ -748,7 +753,9 @@ export function renderTrendingTables(report: TrendingReportData, summaries: Map<
   const fire = (r: { onFire?: boolean }) => (r.onFire ? "🔥 " : "");
   const blocks: string[] = [];
 
-  if (report.radar.length > 0) {
+  const categories = report.categories.filter((c) => isDataCategory(c.category) === (half === "data"));
+  if (half === "data" && categories.length > 0) blocks.push(T.dataLegend);
+  if (half === "agents" && report.radar.length > 0) {
     const rows = report.radar.map(
       (r) =>
         `| ${fire(r)}${link(r.name, r.url)} | ${cell(r.sources.join("; "))} | ${cell(r.signals.join("; "))} | ` +
@@ -757,7 +764,7 @@ export function renderTrendingTables(report: TrendingReportData, summaries: Map<
     blocks.push(`## ${T.radarHeading}`, T.radarLegend, `${T.radarHeader}\n${rows.join("\n")}`);
   }
 
-  for (const { category, rows } of report.categories) {
+  for (const { category, rows } of categories) {
     const lines = rows.map(
       (r) =>
         `| ${fire(r)}${link(r.fullName, r.url)} | ${cell(r.language || "—")} | ${cell(r.starsCell)} | ${summary(r)} |`,
