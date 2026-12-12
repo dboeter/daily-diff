@@ -259,3 +259,23 @@ Doubtful rows on that run were a finance terminal, an IoT platform, a stock data
 20 stories (1.9%) changed topic. No story left or joined a data topic. Policy gained 5, among them "Character.ai Bankruptcy Auctions 21M Users' Private Conversations" and a court case. The other moves are between the AI topics and `other` both ways, on stories that sit between two topics ("Foundation Models framework", agents to models); Jev's own run-to-run variation on the same question was not measured.
 
 A first draft added "a security incident or engineering post that names a tool in passing" to `other`'s examples, after the seven such stories of the M-23 check. It moved 42 stories, 19 of them off the AI pages, AI-tool security events among them ("Fireworks AI Hacked", "FBI says Artex AI open-source hacking tool used to breach networks"), which belong on their page with the 🔓 mark. It was dropped. Saved verdicts are not asked again: the question applies to new stories.
+
+## Milestone 6: the page-id migration (M-27, built 2026-12-12)
+
+- **The switch.** From 2026-12-13, the first run after the merge, the pages are written as `data-platforms.md`, `policy.md`, `trends.md` and `weekly.md`. `ai-agents`, `ai-models` and `data-stack` keep their ids. The issue labels and the page names do not change, so issue retention, Telegram and Teams see the same pages.
+- **The archive.** The days before 2026-12-13 keep their files, `highlights.json` keys and `candidates.json` pages under the old ids; nothing is rewritten. `OLD_REPORT_IDS` (`src/core/strings.ts`) maps each old id to its new one. A reader of an earlier day looks for both file names (`reportFileIds`), and the shown-lines log gets the new ids when it is loaded, so the first save after the switch writes only new ids.
+- **Old links.** manifest.json carries `aliases`. The web UI reads an old id in `#<date>/<id>` as the new one on any day, `feeds/<old id>.xml` and `latest/<old id>.md` are written beside the new names, and the MCP server takes either id as a report type.
+
+### The switch-day replay, 2026-12-12
+
+The day 2026-12-10 (a weekly run, so all four renamed pages) was replayed twice from its recording, with the daily workflow's LLM settings: once with the code before the rename (`164b4547`) and once after. Both runs started from the recorded run's state, whose shown-lines log, `candidates.json` and pages carry the old ids, so the run after the rename is a switch day.
+
+| Compared                                                                   | Before the rename                                    | After the rename                                            |
+| -------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------- |
+| Page files                                                                 | `ai-data`, `ai-policy`, `ai-trends`, `ai-weekly` + 3 | `data-platforms`, `policy`, `trends`, `weekly` + the same 3 |
+| Item links on AI Agents, AI Models, Data Platforms, Data Stack, Trends     | 203                                                  | the same 203                                                |
+| Links on two daily pages (Data & AI Policy items linked on Data Platforms) | 4                                                    | the same 4                                                  |
+| `coming-up.json`, `candidates.json`, `talked-about.json`                   | 6, 303, 6 entries                                    | equal, under the new ids                                    |
+| Weekly Diff source (six earlier days under the old file names, and today)  | 363 items                                            | 363 items                                                   |
+
+The rest of the difference is model output. Data & AI Policy shows the same items; its Highlights call had the same prompt (2,588 input tokens) in both runs, and in the run before the rename the model's prose was dropped, so that run has no Policy highlight and 2 fewer links (the links in the prose). The Weekly Diff article links 38 and 33 items of the same source. The Telegram message and the Teams card, built from each run's files, differ only in the ids of their links and the model-written Highlights. No item was lost or shown twice because of the rename.
