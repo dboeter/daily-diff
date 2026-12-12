@@ -28,6 +28,7 @@ import os from "node:os";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import { daysBefore, toUtcDateStr, WEEK_DAYS } from "../../src/core/date.ts";
+import { currentReportId, reportFileIds } from "../../src/core/strings.ts";
 import type { Candidate } from "../../src/reports/candidates.ts";
 import { buildWeeklyArticlePrompt, WEEK_SOURCE_NOTE } from "../../src/reports/prompts-pages.ts";
 import { buildWeekSource, WEEK_PAGE_IDS, type GitHubFetch } from "../../src/weekly/source.ts";
@@ -97,10 +98,19 @@ const github: GitHubFetch = (apiPath) => {
 async function buildSource(): Promise<string> {
   const day = (name: string) => path.join("digests", DATE, name);
   const pages: Record<string, string> = {};
+  // A day before the page-id rename has its files and candidate pages under the old ids.
   for (const id of WEEK_PAGE_IDS) {
-    if (fs.existsSync(day(`${id}.md`))) pages[id] = fs.readFileSync(day(`${id}.md`), "utf8");
+    const file = reportFileIds(id)
+      .map((name) => day(`${name}.md`))
+      .find((f) => fs.existsSync(f));
+    if (file) pages[id] = fs.readFileSync(file, "utf8");
   }
-  const candidates = JSON.parse(fs.readFileSync(day("candidates.json"), "utf8")) as Candidate[];
+  const candidates = (JSON.parse(fs.readFileSync(day("candidates.json"), "utf8")) as Candidate[]).map(
+    (c) => ({
+      ...c,
+      page: currentReportId(c.page) as Candidate["page"],
+    }),
+  );
   const week = loadWeek({ date: DATE, candidates, pages });
   const source = await buildWeekSource(week.days, week.vendorNotes, github);
   console.error(`  source: ${source.items} items`);

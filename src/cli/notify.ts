@@ -115,6 +115,12 @@ export function buildMessage(
 /** The Teams post's pages: both data pages, Data Platforms first (`.scratch/data-and-ai/spec.md`). */
 const TEAMS_REPORT_IDS = ["data-platforms", "data-stack"] as const satisfies ReportId[];
 
+/** A page's highlights; a day before the page-id rename keys them by the old id (a notify run by hand). */
+const highlightsOf = (highlights: ReportHighlights | null, id: ReportId) =>
+  reportFileIds(id)
+    .map((name) => highlights?.[name])
+    .find((h) => h?.length);
+
 /**
  * The webhook body for a Teams Workflows trigger: a `message` envelope around
  * one Adaptive Card (connectors/teams, "Microsoft Teams - Webhook": contentUrl
@@ -124,12 +130,7 @@ const TEAMS_REPORT_IDS = ["data-platforms", "data-stack"] as const satisfies Rep
  */
 export function buildTeamsCard(date: string, highlights: ReportHighlights, pagesUrl?: string) {
   const PAGES_URL = resolvePagesUrl(pagesUrl);
-  // A day before the page-id rename keys a page's highlights by its old id (a notify run by hand).
-  const highlightsOf = (id: ReportId) =>
-    reportFileIds(id)
-      .map((name) => highlights[name])
-      .find((h) => h?.length);
-  const pages = TEAMS_REPORT_IDS.filter((id) => highlightsOf(id));
+  const pages = TEAMS_REPORT_IDS.filter((id) => highlightsOf(highlights, id));
   return {
     type: "message",
     attachments: [
@@ -155,7 +156,7 @@ export function buildTeamsCard(date: string, highlights: ReportHighlights, pages
               // A TextBlock parses Markdown (`*`, `_`, `[x](y)`, a leading `- `), which
               // LLM-written highlights can contain by accident; a TextRun is plain
               // text, so the highlight needs no escaping.
-              ...highlightsOf(id)!.map((h) => ({
+              ...highlightsOf(highlights, id)!.map((h) => ({
                 type: "RichTextBlock",
                 inlines: [{ type: "TextRun", text: gutterLine(h) }],
               })),
@@ -179,7 +180,7 @@ export function buildTeamsCard(date: string, highlights: ReportHighlights, pages
 export async function sendTeams(date: string, highlights: ReportHighlights | null): Promise<void> {
   const webhookUrl = process.env["TEAMS_WEBHOOK_URL"] ?? "";
   if (!webhookUrl) return;
-  if (!TEAMS_REPORT_IDS.some((id) => highlights?.[id]?.length)) {
+  if (!TEAMS_REPORT_IDS.some((id) => highlightsOf(highlights, id))) {
     console.log(`[notify] No data page highlights for ${date} — skipping Teams.`);
     return;
   }

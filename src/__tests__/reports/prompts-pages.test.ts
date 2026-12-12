@@ -389,6 +389,12 @@ describe("Weekly Diff's highlight", () => {
     });
   });
 
+  it("comes from its lede on a day before the page-id rename too, under the old key", () => {
+    expect(pageHighlights({ "ai-weekly": ARTICLE })).toEqual({
+      "ai-weekly": ["Anthropic released Claude Fable 5.2, and Claude Code made it the default Fable model."],
+    });
+  });
+
   it("does not end the lede's sentence at an abbreviation, nor cut a long one", () => {
     const at = (lede: string) => ledeHighlight(`# W\n\n---\n\n${lede}`);
     expect(at("The U.S. Senate passed the bill. More.")).toBe("The U.S. Senate passed the bill.");

@@ -263,6 +263,16 @@ describe("sendTeams", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("posts a day before the page-id rename whose only data highlights are under ai-data", async () => {
+    process.env["TEAMS_WEBHOOK_URL"] = "https://teams.example.com/hook";
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 202 }));
+    vi.stubGlobal("fetch", fetchMock);
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    await sendTeams("2026-12-12", { "ai-data": ["Old key."] });
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(String(fetchMock.mock.calls[0]![1].body)).toContain("+ Old key.");
+  });
+
   it("logs a non-2xx answer and writes a step-summary warning without throwing", async () => {
     const summary = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "teams-")), "summary.md");
     process.env["TEAMS_WEBHOOK_URL"] = "https://teams.example.com/hook";

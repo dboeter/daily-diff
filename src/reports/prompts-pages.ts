@@ -18,6 +18,7 @@ import {
   SECURITY,
   SPOTTED,
   TRENDS_REPORT,
+  currentReportId,
 } from "../core/strings.ts";
 import {
   TABLES_MARKER,
@@ -697,7 +698,8 @@ function highlightItems(md: string): string[] {
 export function pageHighlights(reportContents: Record<string, string>): ReportHighlights {
   const out: ReportHighlights = {};
   for (const [id, content] of Object.entries(reportContents)) {
-    const items = LEDE_HIGHLIGHT_REPORTS.has(id)
+    // A day before the page-id rename (scripts/regen-highlights.ts) names Weekly Diff by its old id.
+    const items = LEDE_HIGHLIGHT_REPORTS.has(currentReportId(id))
       ? [ledeHighlight(content)].filter((h): h is string => h !== null)
       : highlightItems(content).slice(0, HIGHLIGHTS_MAX_PER_REPORT);
     if (items.length) out[id] = items;
