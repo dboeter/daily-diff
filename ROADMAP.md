@@ -21,17 +21,17 @@ Requirements:
 - [ ] T-226 Old links keep working (to do)
 - [ ] T-227 Check the switch day with a replay (to do)
 
-### M-26 Data & AI 5: the front door says Data & AI (in review, 4 of 4 tickets done)
+### M-26 Data & AI 5: the front door says Data & AI (active, 4 of 4 tickets done)
 
 Request: Refocus the whole daily diff on "Data & AI" (2026-12-11), equal halves, for data & AI practitioners. Milestone 5 of 6, after milestones 2 to 4, see the spec.
 
 Requirements:
 
-- [ ] R1 The reading order puts the data half first: Data Platforms, Data Stack, AI Agents, AI Models & Labs, Data & AI Policy, Weekly Diff, Trends, in REPORTS and therefore the report bar, the web UI, the Overview, Telegram and the Teams post (open)
-- [ ] R2 README says Daily Diff covers what changed overnight in data & AI: the opening, Why it exists, How it thinks and What you get present data and AI as equal halves for data & AI practitioners, and What it tracks lists the data sections before the AI sections (open)
-- [ ] R3 site/banner.png and site/og-image.png show the new lineup, and the site description and og:description say data & AI (open)
-- [ ] R4 The prompts that frame the whole digest give data and AI equal standing: Spotted's other criterion and examples, the Overview's lists (Also talked about, Policy talk) and the Weekly Diff writer; none assumes a story is about AI (open)
-- [ ] R5 A grep of README, docs/, site/, GLOSSARY, AGENTS.md and src/ prompts for AI-first phrasing ("AI and the data stack", "AI coding agents, AI policy and the data engineering stack", "loosely about AI") finds none outside the archive and dated history, and pnpm test, lint and typecheck pass (open)
+- [x] R1 The reading order puts the data half first: Data Platforms, Data Stack, AI Agents, AI Models & Labs, Data & AI Policy, Weekly Diff, Trends, in REPORTS and therefore the report bar, the web UI, the Overview, Telegram and the Teams post (met)
+- [x] R2 README says Daily Diff covers what changed overnight in data & AI: the opening, Why it exists, How it thinks and What you get present data and AI as equal halves for data & AI practitioners, and What it tracks lists the data sections before the AI sections (met)
+- [x] R3 site/banner.png and site/og-image.png show the new lineup, and the site description and og:description say data & AI (met)
+- [x] R4 The prompts that frame the whole digest give data and AI equal standing: Spotted's other criterion and examples, the Overview's lists (Also talked about, Policy talk) and the Weekly Diff writer; none assumes a story is about AI (met)
+- [x] R5 A grep of README, docs/, site/, GLOSSARY, AGENTS.md and src/ prompts for AI-first phrasing ("AI and the data stack", "AI coding agents, AI policy and the data engineering stack", "loosely about AI") finds none outside the archive and dated history, and pnpm test, lint and typecheck pass (met)
 
 - [x] T-221 Data first in the reading order (done)
 - [x] T-222 README, docs and site copy for Data & AI (done)

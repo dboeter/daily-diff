@@ -36,6 +36,8 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 // Live reports in REPORTS (reading) order, then the archive: the web UI's page list shows them this way.
 const REPORT_FILES = Object.keys(REPORT_LABELS);
 const MAX_FEED_ITEMS = 30;
+/** Every feed's channel description. */
+export const FEED_DESCRIPTION = "What changed overnight in data & AI, every morning";
 
 interface DateEntry {
   date: string;
@@ -85,7 +87,7 @@ export function buildLlmsTxt(): string {
   );
   return `# Daily Diff
 
-> A digest of AI coding agents, AI models and labs, data & AI policy (EU, the Netherlands, the US), the data platforms and the open-source data stack, as plain Markdown. The daily pages appear by about 05:00 Amsterdam time, the weekly ones on Mondays.
+> What changed overnight in data & AI, in two equal halves: the data platforms and the open-source data stack, AI agents and AI models and labs, with data & AI policy (EU, the Netherlands, the US), as plain Markdown. The daily pages appear by about 05:00 Amsterdam time, the weekly ones on Mondays.
 
 Every page is a Markdown file. A day's pages are at \`${SITE_URL}/digests/YYYY-MM-DD/<id>.md\`, with the day in China Standard Time. Some pages skip a day with nothing new; manifest.json lists the pages each day has. Code renders the tables, dates, statuses and counts; a model writes the prose.
 
@@ -212,7 +214,7 @@ async function buildFeedXml(
     `  <channel>\n` +
     `    <title>${escapeXml(title)}</title>\n` +
     `    <link>${SITE_URL}</link>\n` +
-    `    <description>Daily AI ecosystem digest</description>\n` +
+    `    <description>${escapeXml(FEED_DESCRIPTION)}</description>\n` +
     `    <language>en</language>\n` +
     // RSS 2.0 caps a channel image at 144 px wide and takes no SVG: feed-icon.png is favicon.svg rendered at 144.
     `    <image>\n` +

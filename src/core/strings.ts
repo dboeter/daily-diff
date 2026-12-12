@@ -73,7 +73,7 @@ export const REPORT_ABOUT: Record<ReportId, string> = {
   "ai-policy":
     "New data and AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates",
   "ai-weekly": "One article on what changed in the week and what it means",
-  "ai-trends": "What is rising: tools, models, papers and the week's most discussed stories",
+  "ai-trends": "What is rising: data and AI tools, models, papers and the week's most discussed stories",
 };
 
 /** A report file's H1. */

@@ -3,7 +3,7 @@
   <channel>
     <title>Daily Diff</title>
     <link>https://dboeter.github.io/daily-diff</link>
-    <description>Daily AI ecosystem digest</description>
+    <description>What changed overnight in data &amp; AI, every morning</description>
     <language>en</language>
     <image>
       <url>https://dboeter.github.io/daily-diff/feed-icon.png</url>
@@ -13,7 +13,7 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 12 Dec 2026 19:10:36 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 19:30:03 +0000</lastBuildDate>
     <item>
       <title>Data Platforms 2026-12-12</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-data</link>

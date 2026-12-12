@@ -1,6 +1,6 @@
 # Daily Diff
 
-> A digest of AI coding agents, AI models and labs, data & AI policy (EU, the Netherlands, the US), the data platforms and the open-source data stack, as plain Markdown. The daily pages appear by about 05:00 Amsterdam time, the weekly ones on Mondays.
+> What changed overnight in data & AI, in two equal halves: the data platforms and the open-source data stack, AI agents and AI models and labs, with data & AI policy (EU, the Netherlands, the US), as plain Markdown. The daily pages appear by about 05:00 Amsterdam time, the weekly ones on Mondays.
 
 Every page is a Markdown file. A day's pages are at `https://dboeter.github.io/daily-diff/digests/YYYY-MM-DD/<id>.md`, with the day in China Standard Time. Some pages skip a day with nothing new; manifest.json lists the pages each day has. Code renders the tables, dates, statuses and counts; a model writes the prose.
 
@@ -14,7 +14,7 @@ Each link serves the newest edition of that page.
 - [AI Models & Labs](https://dboeter.github.io/daily-diff/latest/ai-models.md): New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models (daily)
 - [Data & AI Policy](https://dboeter.github.io/daily-diff/latest/ai-policy.md): New data and AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates (daily)
 - [Weekly Diff](https://dboeter.github.io/daily-diff/latest/ai-weekly.md): One article on what changed in the week and what it means (Mondays)
-- [Trends](https://dboeter.github.io/daily-diff/latest/ai-trends.md): What is rising: tools, models, papers and the week's most discussed stories (Mondays)
+- [Trends](https://dboeter.github.io/daily-diff/latest/ai-trends.md): What is rising: data and AI tools, models, papers and the week's most discussed stories (Mondays)
 
 ## Data
 

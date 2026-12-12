@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
-import { toRfc822, escapeXml, selectFeedItems, buildLlmsTxt } from "../../cli/manifest.ts";
+import { toRfc822, escapeXml, selectFeedItems, buildLlmsTxt, FEED_DESCRIPTION } from "../../cli/manifest.ts";
 import { LIVE_REPORT_IDS } from "../../core/strings.ts";
 
 // ---------------------------------------------------------------------------
@@ -107,6 +107,14 @@ describe("buildLlmsTxt", () => {
 
   it("opens with the site's name and a one-line summary, as llmstxt.org asks", () => {
     expect(text).toMatch(/^# Daily Diff\n\n> \S/);
+  });
+
+  // The front door says data & AI, data first (M-26).
+  it("sums up the digest as data & AI, the data half first", () => {
+    const summary = text.split("\n")[2]!;
+    expect(summary).toContain("data & AI");
+    expect(summary.indexOf("data platforms")).toBeLessThan(summary.indexOf("AI agents"));
+    expect(FEED_DESCRIPTION).toContain("data & AI");
   });
 
   it("links every live report's latest page and feed", () => {
