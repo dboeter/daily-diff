@@ -7,6 +7,7 @@ import {
   TALKED_ABOUT,
   LIVE_REPORT_IDS,
   NO_HIGHLIGHT_NOTE,
+  OLD_REPORT_IDS,
   OVERVIEW,
   PROSE_COLUMNS,
   REPORT_ABOUT,
@@ -14,6 +15,8 @@ import {
   REPORTS,
   SECTIONS,
   WEEKLY_REPORT_IDS,
+  currentReportId,
+  reportFileIds,
   type ReportId,
 } from "../core/strings.ts";
 
@@ -33,8 +36,9 @@ const MCP_URL = "https://daily-diff-mcp.dboeter.workers.dev";
 // so a crawler that looks only at the root does not find it.
 const LLMS_TXT_PATH = "llms.txt";
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-// Live reports in REPORTS (reading) order, then the archive: the web UI's page list shows them this way.
-const REPORT_FILES = Object.keys(REPORT_LABELS);
+// Live reports in REPORTS (reading) order, each with its id from before the 2026-12-13 rename, then
+// the retired reports: a day's `reports` list in the manifest keeps this order.
+const REPORT_FILES = [...new Set([...LIVE_REPORT_IDS.flatMap(reportFileIds), ...Object.keys(REPORT_LABELS)])];
 const MAX_FEED_ITEMS = 30;
 /** Every feed's channel description. */
 export const FEED_DESCRIPTION = "What changed overnight in data & AI, every morning";
@@ -52,6 +56,12 @@ interface Manifest {
   weekly: string[];
   /** Report id → its own feed's path, for the web UI's per-page feed link. */
   feeds: Record<string, string>;
+  /**
+   * A page id from before the 2026-12-13 rename → its id now (OLD_REPORT_IDS). A day's `reports`
+   * name its files, so a day before the rename lists the old ids; the web UI, the MCP server and
+   * `latest/` (scripts/build-site.sh) read both as the same page.
+   */
+  aliases: Record<string, string>;
   /** Live report id → its color; a retired report has none. The web UI no longer reads it. */
   colors: Record<string, string>;
   /** The page-list label of a day's overview (the report bar's first link). */
@@ -162,7 +172,10 @@ async function getReportContent(date: string, report: string): Promise<ReportCon
   }
 }
 
-/** The newest MAX_FEED_ITEMS reports of the entries (newest first), of one report or, without one, of all. */
+/**
+ * The newest MAX_FEED_ITEMS reports of the entries (newest first), of one report or, without one, of
+ * all. A report's feed also has its days from before the page-id rename, under the old id.
+ */
 export function selectFeedItems(
   entries: DateEntry[],
   report?: string,
@@ -170,7 +183,7 @@ export function selectFeedItems(
   const items: Array<{ date: string; report: string }> = [];
   for (const entry of entries) {
     for (const r of entry.reports) {
-      if (report && r !== report) continue;
+      if (report && currentReportId(r) !== report) continue;
       items.push({ date: entry.date, report: r });
       if (items.length >= MAX_FEED_ITEMS) return items;
     }
@@ -249,6 +262,7 @@ async function main(): Promise<void> {
     labels: REPORT_LABELS,
     weekly: WEEKLY_REPORT_IDS,
     feeds: Object.fromEntries(LIVE_REPORT_IDS.map((id) => [id, `${FEEDS_DIR}/${id}.xml`])),
+    aliases: OLD_REPORT_IDS,
     colors: Object.fromEntries(LIVE_REPORT_IDS.map((id) => [id, REPORTS[id].color])),
     overview: OVERVIEW.name,
     comingUp: COMING_UP.heading,
@@ -272,13 +286,16 @@ async function main(): Promise<void> {
 
   fs.mkdirSync(path.join(SITE_DIR, FEEDS_DIR), { recursive: true });
   for (const id of LIVE_REPORT_IDS) {
-    const feedPath = `${FEEDS_DIR}/${id}.xml`;
     const items = selectFeedItems(entries, id);
-    fs.writeFileSync(
-      path.join(SITE_DIR, feedPath),
-      await buildFeedXml(items, `Daily Diff: ${REPORT_LABELS[id]}`, feedPath),
-    );
-    console.log(`${feedPath} updated: ${items.length} items`);
+    // A page renamed on 2026-12-13 keeps a feed under its old id too: readers subscribed to it.
+    for (const name of reportFileIds(id)) {
+      const feedPath = `${FEEDS_DIR}/${name}.xml`;
+      fs.writeFileSync(
+        path.join(SITE_DIR, feedPath),
+        await buildFeedXml(items, `Daily Diff: ${REPORT_LABELS[id]}`, feedPath),
+      );
+      console.log(`${feedPath} updated: ${items.length} items`);
+    }
   }
 }
 

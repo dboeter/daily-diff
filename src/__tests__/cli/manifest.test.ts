@@ -71,30 +71,44 @@ describe("escapeXml", () => {
 
 describe("selectFeedItems", () => {
   const entries = [
-    { date: "2026-10-22", reports: ["ai-agents", "ai-data"] },
-    { date: "2026-10-21", reports: ["ai-agents", "ai-policy", "ai-data"] },
+    { date: "2026-10-22", reports: ["ai-agents", "data-platforms"] },
+    { date: "2026-10-21", reports: ["ai-agents", "policy", "data-platforms"] },
   ];
 
   it("takes every report, newest day first, for the all-pages feed", () => {
     expect(selectFeedItems(entries)).toEqual([
       { date: "2026-10-22", report: "ai-agents" },
-      { date: "2026-10-22", report: "ai-data" },
+      { date: "2026-10-22", report: "data-platforms" },
       { date: "2026-10-21", report: "ai-agents" },
-      { date: "2026-10-21", report: "ai-policy" },
-      { date: "2026-10-21", report: "ai-data" },
+      { date: "2026-10-21", report: "policy" },
+      { date: "2026-10-21", report: "data-platforms" },
     ]);
   });
 
   it("takes only the given report for its own feed", () => {
-    expect(selectFeedItems(entries, "ai-data")).toEqual([
-      { date: "2026-10-22", report: "ai-data" },
-      { date: "2026-10-21", report: "ai-data" },
+    expect(selectFeedItems(entries, "data-platforms")).toEqual([
+      { date: "2026-10-22", report: "data-platforms" },
+      { date: "2026-10-21", report: "data-platforms" },
+    ]);
+  });
+
+  it("takes a renamed page's days under its old id into its feed", () => {
+    const renamed = [
+      { date: "2026-12-13", reports: ["data-platforms", "policy"] },
+      { date: "2026-12-12", reports: ["ai-data", "ai-policy"] },
+    ];
+    expect(selectFeedItems(renamed, "data-platforms")).toEqual([
+      { date: "2026-12-13", report: "data-platforms" },
+      { date: "2026-12-12", report: "ai-data" },
     ]);
   });
 
   it("caps a feed at 30 items", () => {
-    const days = Array.from({ length: 40 }, (_, i) => ({ date: `2026-09-${i}`, reports: ["ai-data"] }));
-    expect(selectFeedItems(days, "ai-data")).toHaveLength(30);
+    const days = Array.from({ length: 40 }, (_, i) => ({
+      date: `2026-09-${i}`,
+      reports: ["data-platforms"],
+    }));
+    expect(selectFeedItems(days, "data-platforms")).toHaveLength(30);
   });
 });
 

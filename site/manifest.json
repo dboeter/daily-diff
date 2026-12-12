@@ -1,13 +1,17 @@
 {
-  "generated": "2026-12-12T19:30:03.039Z",
+  "generated": "2026-12-12T21:08:23.637Z",
   "labels": {
-    "ai-data": "Data Platforms",
+    "data-platforms": "Data Platforms",
     "data-stack": "Data Stack",
     "ai-agents": "AI Agents",
     "ai-models": "AI Models & Labs",
+    "policy": "Data & AI Policy",
+    "weekly": "Weekly Diff",
+    "trends": "Trends",
+    "ai-data": "Data Platforms",
     "ai-policy": "Data & AI Policy",
-    "ai-weekly": "Weekly Diff",
     "ai-trends": "Trends",
+    "ai-weekly": "Weekly Diff",
     "ai-hn": "AI Discussions",
     "ai-web": "Lab Announcements",
     "ai-trending": "Agent & AI Coding Trends",
@@ -20,26 +24,32 @@
     "ai-monthly": "AI Tools Monthly Digest"
   },
   "weekly": [
-    "ai-weekly",
-    "ai-trends"
+    "weekly",
+    "trends"
   ],
   "feeds": {
-    "ai-data": "feeds/ai-data.xml",
+    "data-platforms": "feeds/data-platforms.xml",
     "data-stack": "feeds/data-stack.xml",
     "ai-agents": "feeds/ai-agents.xml",
     "ai-models": "feeds/ai-models.xml",
-    "ai-policy": "feeds/ai-policy.xml",
-    "ai-weekly": "feeds/ai-weekly.xml",
-    "ai-trends": "feeds/ai-trends.xml"
+    "policy": "feeds/policy.xml",
+    "weekly": "feeds/weekly.xml",
+    "trends": "feeds/trends.xml"
+  },
+  "aliases": {
+    "ai-data": "data-platforms",
+    "ai-policy": "policy",
+    "ai-trends": "trends",
+    "ai-weekly": "weekly"
   },
   "colors": {
-    "ai-data": "#FDCB58",
+    "data-platforms": "#FDCB58",
     "data-stack": "#FDCB58",
     "ai-agents": "#9D7BDB",
     "ai-models": "#55ACEE",
-    "ai-policy": "#F4900C",
-    "ai-weekly": "#B0B7BF",
-    "ai-trends": "#C1694F"
+    "policy": "#F4900C",
+    "weekly": "#B0B7BF",
+    "trends": "#C1694F"
   },
   "overview": "Overview",
   "comingUp": "Coming up",

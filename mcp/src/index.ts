@@ -21,7 +21,19 @@ interface ManifestDate {
 interface Manifest {
   /** Report id → label, written from REPORT_LABELS in src/core/strings.ts. */
   labels?: Record<string, string>;
+  /** A page id from before the 2026-12-13 rename → its id now (OLD_REPORT_IDS in src/core/strings.ts). */
+  aliases?: Record<string, string>;
   dates: ManifestDate[];
+}
+
+/**
+ * The file a day has for a report type: the type itself, or the same page under its other id. A
+ * day before the 2026-12-13 rename names the page by its old id (ai-data), a later day by its new
+ * one (data-platforms), and a client may ask with either. Undefined when the day has neither.
+ */
+export function reportFile(reports: string[], type: string, aliases: Record<string, string> = {}): string | undefined {
+  const current = (id: string) => aliases[id] ?? id;
+  return reports.includes(type) ? type : reports.find((r) => current(r) === current(type));
 }
 
 // ---------------------------------------------------------------------------
@@ -66,16 +78,19 @@ async function toolGetReport(args: Record<string, unknown>): Promise<string> {
   const type = String(args["type"] ?? "").trim();
   if (!date || !type) throw new Error("Both 'date' and 'type' are required");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("'date' must be in YYYY-MM-DD format");
-  return fetchReport(date, type);
+  const { dates, aliases } = await fetchManifest();
+  const day = dates.find((d) => d.date === date);
+  return fetchReport(date, (day && reportFile(day.reports, type, aliases)) ?? type);
 }
 
 async function toolGetLatest(args: Record<string, unknown>): Promise<string> {
   const type = String(args["type"] ?? "ai-agents").trim();
-  const { dates, labels = {} } = await fetchManifest();
+  const { dates, labels = {}, aliases } = await fetchManifest();
   for (const { date, reports } of dates) {
-    if (reports.includes(type)) {
-      const content = await fetchReport(date, type);
-      return `# ${date} — ${labels[type] ?? type}\n\n${content}`;
+    const file = reportFile(reports, type, aliases);
+    if (file) {
+      const content = await fetchReport(date, file);
+      return `# ${date} — ${labels[file] ?? file}\n\n${content}`;
     }
   }
   throw new Error(`No report found for type: ${type}`);
@@ -145,7 +160,7 @@ const TOOLS = [
         type: {
           type: "string",
           description:
-            "Report type: ai-agents, ai-models, ai-policy, ai-data (Data Platforms), data-stack (Data Stack), ai-weekly, ai-trends (archive: ai-trending, ai-hf, ai-arxiv, ai-hn, ai-web, ai-infra, ai-community, ai-cli, ai-ph, ai-monthly)",
+            "Report type: data-platforms (Data Platforms), data-stack (Data Stack), ai-agents, ai-models, policy, weekly, trends. The ids before 2026-12-13 also work: ai-data, ai-policy, ai-weekly, ai-trends (archive: ai-trending, ai-hf, ai-arxiv, ai-hn, ai-web, ai-infra, ai-community, ai-cli, ai-ph, ai-monthly)",
         },
       },
       required: ["date", "type"],

@@ -1,0 +1,2427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Daily Diff: Data &amp; AI Policy</title>
+    <link>https://dboeter.github.io/daily-diff</link>
+    <description>What changed overnight in data &amp; AI, every morning</description>
+    <language>en</language>
+    <image>
+      <url>https://dboeter.github.io/daily-diff/feed-icon.png</url>
+      <title>Daily Diff: Data &amp; AI Policy</title>
+      <link>https://dboeter.github.io/daily-diff</link>
+      <width>144</width>
+      <height>144</height>
+    </image>
+    <atom:link href="https://dboeter.github.io/daily-diff/feeds/policy.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Sat, 12 Dec 2026 21:08:23 +0000</lastBuildDate>
+    <item>
+      <title>Data &amp; AI Policy 2026-12-12</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Data &amp;amp; AI Policy 2026-12-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy · 🟨 Data Platforms · 🟡 Data Stack New items: 19 | Sources: European Commission + Have your say + Internetconsultatie + Tweede Kamer + Transformer + Politico US + Covington Inside Privacy + Politico Europe + Binnenlands Bestuur | Generated: 2026-12-12 14:40 UTC Highlights The European Commission designated Amazon&amp;#39;s and Microsoft&amp;#39;s cloud services under the Digital Markets Act, br...</description>
+      <content:encoded><![CDATA[<h1>Data &amp; AI Policy 2026-12-12</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-12">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 Data &amp; AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-data">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/data-stack">🟡 Data Stack</a></p>
+<blockquote>
+<p>New items: 19 | Sources: European Commission + Have your say + Internetconsultatie + Tweede Kamer + Transformer + Politico US + Covington Inside Privacy + Politico Europe + Binnenlands Bestuur | Generated: 2026-12-12 14:40 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The European Commission designated Amazon&#39;s and Microsoft&#39;s cloud services under the <a href="https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act">Digital Markets Act</a>, bringing them under gatekeeper obligations. The Commission also published <a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act">FAQs on implementing the Cyber Resilience Act&#39;s conformity assessment regime</a> to facilitate compliance. A Dutch parliamentary <a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28193&did=2026D65275">motion calls for digital sovereignty for the ICC through full use of European digital services</a>. Rights groups filed a <a href="https://www.politico.eu/article/microsoft-israel-palestinian-surveillance-data-netherlands/">request for a privacy probe alleging Microsoft&#39;s Dutch data center enables large-scale surveillance of Palestinians</a>.</p>
+<hr>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act">Frequently asked questions on the implementation of the conformity assessment regime under the Cyber Resilience Act</a></td>
+<td align="left">European Commission</td>
+<td align="left">—</td>
+<td align="left">The European Commission published FAQs to facilitate implementation of the Cyber Resilience Act&#39;s conformity assessment regime.</td>
+</tr>
+<tr>
+<td align="left">2026-12-08</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act">Commission designates Amazon&#39;s and Microsoft&#39;s cloud services under the Digital Markets Act</a> · also on <a href="https://www.politico.eu/article/eu-amazon-microsoft-cloud-big-tech-law/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Politico Europe</a></td>
+<td align="left">European Commission</td>
+<td align="left">—</td>
+<td align="left">The European Commission designated AWS and Microsoft Azure as gatekeepers under the Digital Markets Act, giving them six months to comply with DMA obligations.</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en">European Health Data Space – Data Quality and Utility Label</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act establishes the European Health Data Space&#39;s Data Quality and Utility Label to inform health data users about dataset quality and utility characteristics.</td>
+</tr>
+<tr>
+<td align="left">2026-11-23</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en">European Health Data Space – European Electronic Health Exchange Format specifications</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act sets out specifications for the European Electronic Health Record Exchange Format to be used for cross-border exchanges of electronic health data.</td>
+</tr>
+<tr>
+<td align="left">2026-11-23</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en">European Health Data Space - Requirements for Secure Processing Environments</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act defines requirements for Secure Processing Environments that enable health data users to securely access, process, and analyse electronic health data for secondary use via Health Data Access Bodies.</td>
+</tr>
+<tr>
+<td align="left">2026-11-24</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en">Common incident reporting templates under the NIS2 Directive</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act provides common incident reporting templates for entities in 18 critical sectors to report significant cybersecurity incidents under the NIS2 Directive.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18579_en">European Health Data Space – common specifications for the harmonised software components of EHR systems</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act establishes common specifications for harmonised software components of EHR systems to support cross-border health data exchange, individuals&#39; rights, and reduce market fragmentation.</td>
+</tr>
+<tr>
+<td align="left">2026-11-19</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en">European Health Data Space – common specifications for the European digital testing environment</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act sets common specifications for the European digital testing environment under the European Health Data Space.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1">Wet verwerking persoonsgegevens COA</a></td>
+<td align="left">Internetconsultatie</td>
+<td align="left">Open for consultation</td>
+<td align="left">A Dutch legislative proposal open for consultation regulates processing grounds for personal data by the COA, data sharing with other authorities, and designates the Inspectorate of Justice and Security as supervisor.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28216&did=2026D65338">Beantwoording vragen commissie over de basisbescherming van persoonsgegevens in het Koninkrijk n.a.v. Interparlementair Koninkrijksoverleg (IPKO) juni 2026</a></td>
+<td align="left">Tweede Kamer</td>
+<td align="left">—</td>
+<td align="left">The Dutch government answered parliamentary questions on basic personal data protection in the Kingdom following the June 2026 Interparliamentary Kingdom Consultation.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28193&did=2026D65275">Motie van het lid Dassen over digitale soevereiniteit voor het ICC door volledig gebruik van Europese digitale dienstverlening</a></td>
+<td align="left">Tweede Kamer</td>
+<td align="left">—</td>
+<td align="left">MP Dassen submitted a motion on digital sovereignty for the International Criminal Court through full use of European digital services.</td>
+</tr>
+<tr>
+<td align="left">2026-12-08</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27880&did=2026D64633">Motie van het lid Martens-America over de persoonsgegevens van winkeldieven door een onafhankelijke organisatie laten verstrekken aan ondernemers</a></td>
+<td align="left">Tweede Kamer</td>
+<td align="left">—</td>
+<td align="left">MP Martens-America submitted a motion on providing shoplifters&#39; personal data to entrepreneurs via an independent organization.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://www.transformernews.ai/p/california-state-ai-bills-have-federal-sb-27-antrhopic-risk-update-lutnick-bessent-bonta">California’s new AI bills have federal implications</a></td>
+<td align="left">Transformer</td>
+<td align="left">Transformer Weekly reports that California&#39;s new AI bills have federal implications.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://www.politico.com/news/2026/12/11/white-house-weighs-ai-safety-01207240">White House weighs new industry-backed AI safety group</a></td>
+<td align="left">Politico US</td>
+<td align="left">The White House is weighing a new industry-backed AI safety group that would require companies to fund an independent institute to set technical standards and evaluate safety practices.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.insideprivacy.com/data-privacy/unanimous-supreme-court-adopts-broad-reading-of-vppa-consumer-in-salazar-v-paramount-global/">Unanimous Supreme Court Adopts Broad Reading of VPPA “Consumer” in Salazar v. Paramount Global</a></td>
+<td align="left">Covington Inside Privacy</td>
+<td align="left">The US Supreme Court unanimously adopted a broad reading of &quot;consumer&quot; under the Video Privacy Protection Act, covering anyone who rents, purchases, or subscribes to goods or services from a video tape service provider.</td>
+</tr>
+<tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://www.politico.eu/article/us-encryption-push-unnerves-europe-cybersecurity-apparatus/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">US encryption push unnerves Europe’s cybersecurity apparatus</a></td>
+<td align="left">Politico Europe</td>
+<td align="left">Politico Europe reports that a US encryption push unnerves Europe&#39;s cybersecurity apparatus, suggesting digital security may ultimately wind up fully in Washington&#39;s hands.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.binnenlandsbestuur.nl/digitaal/burgers-krijgen-vaak-geen-antwoord-op-verzoek-inzage">Burgers krijgen vaak geen antwoord op verzoek inzage, klaagt AP</a></td>
+<td align="left">Binnenlands Bestuur</td>
+<td align="left">The Dutch Data Protection Authority finds citizens often receive no response to data access requests and will enforce compliance more strictly going forward.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://www.politico.eu/article/un-warns-big-tech-influence-over-ireland-regulators/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">UN expert warns about risks of Big Tech’s ‘undue influence’ on Irish regulators</a></td>
+<td align="left">Politico Europe</td>
+<td align="left">A UN expert warns about Big Tech&#39;s undue influence on Irish regulators following the appointment of a former Meta lobbyist to Ireland&#39;s Data Protection Commission.</td>
+</tr>
+<tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://www.politico.eu/article/microsoft-israel-palestinian-surveillance-data-netherlands/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Microsoft enabling ‘large-scale’ surveillance of Palestinians via Dutch data center, complaint claims</a></td>
+<td align="left">Politico Europe</td>
+<td align="left">Rights groups filed a request for a privacy probe into Microsoft&#39;s alleged large-scale surveillance of Palestinians via a Dutch data center holding biometric data.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en">European Health Data Space – common specifications for the European digital testing environment</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en">European Health Data Space - Requirements for Secure Processing Environments</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en">European Health Data Space – European Electronic Health Exchange Format specifications</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en">Common incident reporting templates under the NIS2 Directive</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2027-01-04</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en">European Health Data Space – Data Quality and Utility Label</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2027-01-10</td>
+<td align="left"><a href="https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1">Wet verwerking persoonsgegevens COA</a></td>
+<td align="left">Internetconsultatie</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-12-11</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-11/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-11/ai-policy</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-12-11 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering New items: 7 | Sources: EUR-Lex + Autoriteit Persoonsgegevens + RDI + Rijksoverheid + Congress.gov + Politico US + CSET | Generated: 2026-12-11 14:53 UTC Highlights The European Commission published a proposal for a regulation on product compliance, accreditation, and market surveillance amending several existing regulations. In the Netherlands, 23 organisations have begun piloting the f...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-12-11</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-11">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-11/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-11/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-11/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>New items: 7 | Sources: EUR-Lex + Autoriteit Persoonsgegevens + RDI + Rijksoverheid + Congress.gov + Politico US + CSET | Generated: 2026-12-11 14:53 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The European Commission published a <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1184">proposal for a regulation on product compliance, accreditation, and market surveillance</a> amending several existing regulations. In the Netherlands, 23 organisations have begun piloting the <a href="https://autoriteitpersoonsgegevens.nl/actueel/grote-belangstelling-voor-eerste-pilot-grondrechtenbeoordeling-ai-fria">fundamental rights impact assessment (FRIA) for AI systems</a> since November. The Dutch Data Protection Authority (AP) and the Digital Infrastructure Inspectorate (RDI) stated that strengthening AI safety supervision will <a href="https://www.rdi.nl/actueel/nieuws/2026/12/10/ap-en-rdi-bouw-bij-versterking-ai-veiligheid-voort-op-bestaande-expertise-en-bevoegdheden">build on existing expertise and powers</a>. The U.S. Senate passed the <a href="https://www.congress.gov/bill/119th-congress/senate-bill/5171">Children&#39;s Artificial Intelligence Toy Safety Act of 2026</a> by unanimous consent.</p>
+<hr>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1184">Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL establishing rules for product compliance, accreditation, and market surveillance, amending Regulations (EU) No 305/2011, (EU) 2…</a></td>
+<td align="left">EUR-Lex</td>
+<td align="left">Commission proposal</td>
+<td align="left">The European Commission published a proposal for a regulation establishing rules for product compliance, accreditation, and market surveillance, amending numerous existing EU regulations.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://autoriteitpersoonsgegevens.nl/actueel/grote-belangstelling-voor-eerste-pilot-grondrechtenbeoordeling-ai-fria">Grote belangstelling voor eerste pilot grondrechtenbeoordeling AI (FRIA)</a></td>
+<td align="left">Autoriteit Persoonsgegevens</td>
+<td align="left">—</td>
+<td align="left">The Dutch Data Protection Authority (AP) published a progress report on the FRIA pilot, in which over 23 organizations are gaining practical experience with the fundamental rights impact assessment for AI systems under the AI Act until March 2027.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.rdi.nl/actueel/nieuws/2026/12/10/ap-en-rdi-bouw-bij-versterking-ai-veiligheid-voort-op-bestaande-expertise-en-bevoegdheden">AP en RDI: bouw bij versterking AI-veiligheid voort op bestaande expertise en bevoegdheden</a></td>
+<td align="left">RDI</td>
+<td align="left">—</td>
+<td align="left">The AP and the Rijksinspectie Digitale Infrastructuur (RDI) are building on existing expertise and powers to strengthen AI safety, citing rapid AI developments and increasing AI incidents, especially in cybersecurity.</td>
+</tr>
+<tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/kabinet-en-onderwijspartijen-maken-afspraken-over-ai-en-technologie-op-school">Kabinet en onderwijspartijen maken afspraken over AI en technologie op school</a></td>
+<td align="left">Rijksoverheid</td>
+<td align="left">—</td>
+<td align="left">The Dutch government and education partners agreed on steps to ensure teachers can use technology effectively, students use AI only when it benefits learning, and schools are protected against cyberattacks.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>US federal</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.congress.gov/bill/119th-congress/senate-bill/5171">S. 5171: Children&#39;s Artificial Intelligence Toy Safety Act of 2026</a></td>
+<td align="left">Congress.gov</td>
+<td align="left">Passed the Senate</td>
+<td align="left">The U.S. Senate passed the Children&#39;s Artificial Intelligence Toy Safety Act of 2026 (S. 5171) by unanimous consent.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.politico.com/news/2026/12/10/nvidia-microsoft-tech-execs-against-new-ai-rules-01203888">‘Too much money on the line’: Inside Nvidia and Microsoft’s fight against open-weight AI rules</a></td>
+<td align="left">Politico US</td>
+<td align="left">Politico reported that Nvidia and Microsoft organized a call with tech executives to oppose open-weight AI rules, highlighting Nvidia&#39;s influence amid congressional scrutiny.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://cset.georgetown.edu/article/ai-chip-export-controls-added-to-defense-bill-with-days-before-possible-shutdown-lawmakers-whack-trump-equity-deals/">AI chip export controls added to defense bill with days before possible shutdown; lawmakers whack Trump equity deals</a></td>
+<td align="left">CSET</td>
+<td align="left">CSET noted that AI chip export controls were added to a U.S. defense bill, reflecting congressional efforts to restrict China&#39;s access to advanced American semiconductor technology.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-12-10</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-12-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends New items: 3 | Sources: Autoriteit Persoonsgegevens + RDI + Transformer | Generated: 2026-12-10 08:12 UTC Highlights The Dutch Data Protection Authority (AP) and RDI announce that AI developers can now access expert guidance from supervisors via a regulatory sandbox for innovative AI systems (AP, RDI). Transformer reports that the US Congress is on the verge o...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-12-10</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-10">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-weekly">⬜ Weekly Diff</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-10/ai-trends">🟫 Trends</a></p>
+<blockquote>
+<p>New items: 3 | Sources: Autoriteit Persoonsgegevens + RDI + Transformer | Generated: 2026-12-10 08:12 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The Dutch Data Protection Authority (AP) and RDI announce that AI developers can now access expert guidance from supervisors via a regulatory sandbox for innovative AI systems (<a href="https://autoriteitpersoonsgegevens.nl/actueel/toezichthouders-bieden-begeleiding-bij-innovatieve-ai-ontwikkeling">AP</a>, <a href="https://www.rdi.nl/actueel/nieuws/2026/12/09/dutch-ai-regulatory-sandbox-biedt-ontwikkelaars-duidelijkheid-over-ai-regels">RDI</a>). Transformer reports that the US Congress is on the verge of reauthorizing FISA Section 702, which the outlet warns becomes more dangerous for mass surveillance in the age of AI (<a href="https://www.transformernews.ai/p/congress-is-on-the-verge-of-enabling-fisa-702">Transformer</a>).</p>
+<hr>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://autoriteitpersoonsgegevens.nl/actueel/toezichthouders-bieden-begeleiding-bij-innovatieve-ai-ontwikkeling">Toezichthouders bieden begeleiding bij innovatieve AI-ontwikkeling</a></td>
+<td align="left">Autoriteit Persoonsgegevens</td>
+<td align="left">—</td>
+<td align="left">The Dutch AI Regulatory Sandbox (DARS) opened, offering AI developers expert guidance from the AP and RDI on applying the EU AI Regulation during development.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://www.rdi.nl/actueel/nieuws/2026/12/09/dutch-ai-regulatory-sandbox-biedt-ontwikkelaars-duidelijkheid-over-ai-regels">Dutch AI Regulatory Sandbox biedt ontwikkelaars duidelijkheid over AI-regels</a></td>
+<td align="left">RDI</td>
+<td align="left">—</td>
+<td align="left">The RDI announced that AI developers can now seek expert guidance from supervisors through the Dutch AI Regulatory Sandbox for clarity on AI rules during development.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://www.transformernews.ai/p/congress-is-on-the-verge-of-enabling-fisa-702">Congress is on the verge of enabling AI mass surveillance</a></td>
+<td align="left">Transformer</td>
+<td align="left">Transformer reported that the US Congress is close to reauthorizing data collection rules, warning this enables AI mass surveillance.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-12-09</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-09/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-09/ai-policy</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-12-09 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering New items: 4 | Sources: Politico Europe + Covington Inside Privacy + Binnenlands Bestuur + CSET | Generated: 2026-12-09 11:03 UTC Highlights The EU is drafting carve-outs in the upcoming Quality Jobs Act that would permit employers to use brain-scanning devices to monitor worker fatigue but not productivity. The NSA has reportedly asked Google, OpenAI, and Anthropic to pause AI research ...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-12-09</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-09">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-09/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-09/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-09/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>New items: 4 | Sources: Politico Europe + Covington Inside Privacy + Binnenlands Bestuur + CSET | Generated: 2026-12-09 11:03 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The EU is drafting carve-outs in the upcoming Quality Jobs Act that would permit employers to use brain-scanning devices to monitor worker fatigue but not productivity. The NSA has reportedly asked Google, OpenAI, and Anthropic to pause AI research into cryptography, raising concerns about European dependence on US technology. The New York Department of Financial Services has issued a request for information on consumer-facing agentic AI systems.</p>
+<hr>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-08</td>
+<td align="left"><a href="https://www.politico.eu/article/eu-plans-carve-outs-on-ai-monitoring-of-workers-brain-data/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">EU plans carve-outs on AI monitoring of workers’ ‘brain data’</a></td>
+<td align="left">Politico Europe</td>
+<td align="left">EU plans carve-outs in the upcoming Quality Jobs Act allowing employers to use brain-scanning devices to monitor worker fatigue but not productivity.</td>
+</tr>
+<tr>
+<td align="left">2026-12-08</td>
+<td align="left"><a href="https://www.insideprivacy.com/artificial-intelligence/new-york-department-of-financial-services-issues-request-for-information-on-consumer-facing-agentic-ai/">New York Department of Financial Services Issues Request for Information on Consumer-Facing Agentic AI</a></td>
+<td align="left">Covington Inside Privacy</td>
+<td align="left">The New York Department of Financial Services issued a Request for Information on consumer-facing agentic AI seeking input from regulated entities on its use, benefits, and risks in financial services.</td>
+</tr>
+<tr>
+<td align="left">2026-12-08</td>
+<td align="left"><a href="https://www.binnenlandsbestuur.nl/digitaal/europa-vreest-afhankelijkheid-van-vs-bij-encryptiedreiging">Europa vreest afhankelijkheid van VS bij nieuwe dreiging voor encryptie</a></td>
+<td align="left">Binnenlands Bestuur</td>
+<td align="left">The NSA asked Google, OpenAI, and Anthropic to halt AI cryptography research, which they complied with, and is considering further restrictions after the companies shared discoveries affecting the security of existing cryptography.</td>
+</tr>
+<tr>
+<td align="left">2026-12-04</td>
+<td align="left"><a href="https://cset.georgetown.edu/article/from-global-regulation-to-kill-switch-five-ways-the-world-could-rein-in-ai/">From global regulation to ‘kill switch’: five ways the world could rein in AI</a></td>
+<td align="left">CSET</td>
+<td align="left">CSET research was featured in a Guardian article examining AI safety concerns and calls for stronger regulation, highlighting CSET&#39;s analysis of AI safety measures for advanced systems.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-12-08</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-08/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-08/ai-policy</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-12-08 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering New items: 3 | Sources: Tweede Kamer + Rijksoverheid + Binnenlands Bestuur | Generated: 2026-12-08 10:48 UTC Highlights The Dutch government submitted a policy plan for digitalization and AI in primary education to the House of Representatives. The cabinet and education parties agreed on AI use in schools, stipulating that teachers should use technology effectively, students should only ...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-12-08</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-08">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-08/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-08/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-08/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>New items: 3 | Sources: Tweede Kamer + Rijksoverheid + Binnenlands Bestuur | Generated: 2026-12-08 10:48 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The Dutch government submitted a <a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27675&did=2026D64146">policy plan for digitalization and AI in primary education</a> to the House of Representatives. The cabinet and education parties agreed on <a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/kabinet-en-onderwijspartijen-maken-afspraken-over-ai-en-technologie-op-school">AI use in schools</a>, stipulating that teachers should use technology effectively, students should only use AI when it benefits learning, and schools should be adequately prepared. The Dutch Data Protection Authority warns that <a href="https://www.binnenlandsbestuur.nl/digitaal/tweedeling-dreigt-in-samenleving-door-ai">AI development is progressing faster than anticipated</a>, risking a new societal divide.</p>
+<hr>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27675&did=2026D64146">Regieplan digitalisering en AI in het funderend onderwijs</a></td>
+<td align="left">Tweede Kamer</td>
+<td align="left">—</td>
+<td align="left">The Dutch government submitted a steering plan for digitalization and AI in primary education to the House of Representatives.</td>
+</tr>
+<tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/kabinet-en-onderwijspartijen-maken-afspraken-over-ai-en-technologie-op-school">Kabinet en onderwijspartijen maken afspraken over AI en technologie op school</a></td>
+<td align="left">Rijksoverheid</td>
+<td align="left">—</td>
+<td align="left">The cabinet and education parties agreed on AI and technology use in schools, targeting teacher competence, beneficial student use, and cyber resilience, to be implemented in steps over the coming years.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://www.binnenlandsbestuur.nl/digitaal/tweedeling-dreigt-in-samenleving-door-ai">‘Tweedeling dreigt in samenleving door AI’</a></td>
+<td align="left">Binnenlands Bestuur</td>
+<td align="left">The Dutch Data Protection Authority warned that faster-than-expected AI development risks a societal divide and urged the cabinet to accelerate establishing national supervision of the AI Regulation.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-12-05</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-05/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-05/ai-policy</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-12-05 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering New items: 2 | Sources: Transformer + CSET | Generated: 2026-12-05 07:27 UTC Highlights Transformer put out a weekly digest touching on Huang&amp;#39;s troubles in Washington, encryption concerns, and pending SI Force deadlines. CSET flagged an Associated Press article featuring its analyst Owen J. Daniels, in which lawmakers are weighing new safeguards against AI&amp;#39;s worst harms. News &amp;am...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-12-05</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-05">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-05/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-05/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-05/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>New items: 2 | Sources: Transformer + CSET | Generated: 2026-12-05 07:27 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p><a href="https://www.transformernews.ai/p/the-strongest-ai-bills-yet-safe-frontier-monitor-congress">Transformer</a> put out a weekly digest touching on Huang&#39;s troubles in Washington, encryption concerns, and pending SI Force deadlines. <a href="https://cset.georgetown.edu/article/beyond-nvidia-democrats-set-their-sights-on-preventing-ais-worst-harms/">CSET</a> flagged an Associated Press article featuring its analyst Owen J. Daniels, in which lawmakers are weighing new safeguards against AI&#39;s worst harms.</p>
+<hr>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-04</td>
+<td align="left"><a href="https://www.transformernews.ai/p/the-strongest-ai-bills-yet-safe-frontier-monitor-congress">The strongest AI bills yet</a></td>
+<td align="left">Transformer</td>
+<td align="left">Transformer Weekly published “The strongest AI bills yet,” covering Huang’s DC nightmare, encryption fears, and speedy SI Force deadlines.</td>
+</tr>
+<tr>
+<td align="left">2026-12-03</td>
+<td align="left"><a href="https://cset.georgetown.edu/article/beyond-nvidia-democrats-set-their-sights-on-preventing-ais-worst-harms/">Beyond Nvidia, Democrats set their sights on preventing AI’s worst harms</a></td>
+<td align="left">CSET</td>
+<td align="left">The Associated Press published an article featuring CSET’s Owen J. Daniels on lawmakers considering new safeguards to address AI-related risks while balancing innovation, public concerns, and differing political priorities.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-12-04</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-04/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-04/ai-policy</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-12-04 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering New items: 3 | Sources: European Commission + Autoriteit Persoonsgegevens + Covington Inside Privacy | Generated: 2026-12-04 00:55 UTC Highlights The EU&amp;#39;s AI Act now applies to AI systems that generate non-consensual sexually explicit and intimate content, the European Commission confirming the ban on &amp;quot;nudification&amp;quot; apps has started to apply from 2 December 2026. According ...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-12-04</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-04">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>New items: 3 | Sources: European Commission + Autoriteit Persoonsgegevens + Covington Inside Privacy | Generated: 2026-12-04 00:55 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p><a href="https://digital-strategy.ec.europa.eu/news-redirect/968671">The EU&#39;s AI Act</a> now applies to AI systems that generate non-consensual sexually explicit and intimate content, the European Commission confirming the ban on &quot;nudification&quot; apps has started to apply from 2 December 2026. According to <a href="https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/">Covington</a>, the EDPB has selected automated decision-making in recruitment as its 2027 enforcement priority. In a <a href="https://autoriteitpersoonsgegevens.nl/actueel/sven-stevenson/blog-van-gluurbril-naar-hulpbril">blog</a>, the Autoriteit Persoonsgegevens says AI is dramatically accelerating mass surveillance, pointing to AI camera glasses.</p>
+<hr>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/news-redirect/968671">EU ban on AI ‘nudification&#39; apps starts to apply</a></td>
+<td align="left">European Commission</td>
+<td align="left">—</td>
+<td align="left">Starting today, the EU’s Artificial Intelligence (AI) Act applies to AI systems that generate non-consensual sexually explicit and intimate content, including ‘nudification’ apps, and child sexual abuse material.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-03</td>
+<td align="left"><a href="https://autoriteitpersoonsgegevens.nl/actueel/sven-stevenson/blog-van-gluurbril-naar-hulpbril">Blog: ‘Van gluurbril naar hulpbril’</a></td>
+<td align="left">Autoriteit Persoonsgegevens</td>
+<td align="left">—</td>
+<td align="left">The Autoriteit Persoonsgegevens published a blog by its AI director stating that AI is accelerating mass surveillance, unsafe products should not be on the market, and strict AI Regulation requirements could enable the AP and other supervisors to intervene.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-03</td>
+<td align="left"><a href="https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/">EDPB Makes Automated Decision-Making in Recruitment a 2027 Enforcement Priority</a></td>
+<td align="left">Covington Inside Privacy</td>
+<td align="left">The EDPB selected automated decision-making in recruitment as the focus of its 2027 Coordinated Enforcement Framework action and will examine compliance with Article 22 of the GDPR.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-12-03</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-03/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-03/ai-policy</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-12-03 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering New items: 9 | Sources: European Commission + Autoriteit Persoonsgegevens + Politico Europe + Binnenlands Bestuur + Politico US | Generated: 2026-12-02 21:34 UTC Highlights In the Netherlands, the Autoriteit Persoonsgegevens and the ACM published guidance stating that chatbots used to help customers and citizens often fall short on quality. The European Commission states that, as of 2 De...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-12-03</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-03">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>New items: 9 | Sources: European Commission + Autoriteit Persoonsgegevens + Politico Europe + Binnenlands Bestuur + Politico US | Generated: 2026-12-02 21:34 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>In the Netherlands, the <a href="https://autoriteitpersoonsgegevens.nl/actueel/chatbot-moet-klanten-en-burgers-helpen-niet-van-het-kastje-naar-de-muur-sturen">Autoriteit Persoonsgegevens and the ACM</a> published guidance stating that chatbots used to help customers and citizens often fall short on quality. The <a href="https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply">European Commission</a> states that, as of 2 December 2026, the EU AI Act applies to AI systems that generate non-consensual sexually explicit and intimate content. <a href="https://www.politico.eu/article/europes-ban-on-nudifier-apps-tests-limits-of-policing-ai-powered-internet/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Politico Europe</a> reports that this move threatens to expose gaps between Brussels and national regulators in how EU AI rules are enforced. Politico also reports that the <a href="https://www.politico.com/news/2026/12/01/white-house-seeks-to-codify-ai-accords-task-force-vice-chair-says-01186668">White House is seeking to codify</a> the voluntary AI commitments signed in September by executives including Dario Amodei, Greg Brockman, Jensen Huang and Elon Musk.</p>
+<hr>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply">EU ban on AI ‘nudification&#39; apps starts to apply</a></td>
+<td align="left">European Commission</td>
+<td align="left">—</td>
+<td align="left">From 2 December 2026 the EU AI Act applies to AI systems that generate non-consensual sexually explicit and intimate content, including &#39;nudification&#39; apps and child sexual abuse material, and the Commission has also sent Digital Services Act requests for information to Google Play, the Apple App Store, Google Search and Meta. Such AI systems cannot be placed on the EU market, put into service, or used in the EU.</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate">Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material</a></td>
+<td align="left">European Commission</td>
+<td align="left">—</td>
+<td align="left">The Commission is collecting feedback, from 2 December 2026 to 8 January 2027, on a draft addendum to its guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material, covering the two prohibitions introduced with the AI Omnibus under Article 5(1)(ba) and Article 5(bb) of the AI Act.</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/news-redirect/968846">Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material</a></td>
+<td align="left">European Commission</td>
+<td align="left">—</td>
+<td align="left">The Commission is collecting feedback on a draft addendum to the guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://autoriteitpersoonsgegevens.nl/actueel/chatbot-moet-klanten-en-burgers-helpen-niet-van-het-kastje-naar-de-muur-sturen">Chatbot moet klanten en burgers helpen, niet van het kastje naar de muur sturen</a></td>
+<td align="left">Autoriteit Persoonsgegevens</td>
+<td align="left">—</td>
+<td align="left">The Autoriteit Consument &amp; Markt and the Autoriteit Persoonsgegevens are publishing a first version of a guideline for the responsible and effective use of chatbots in customer contact. It states that a chatbot must genuinely help people and must not be an obstacle.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://www.politico.eu/article/europes-ban-on-nudifier-apps-tests-limits-of-policing-ai-powered-internet/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Europe’s ‘nudifier’ ban tests limits of policing AI-powered internet</a></td>
+<td align="left">Politico Europe</td>
+<td align="left">Europe&#39;s ban on &#39;nudifier&#39; apps threatens to expose gaps in Brussels and among national regulators over how EU AI rules are enforced.</td>
+</tr>
+<tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://www.binnenlandsbestuur.nl/digitaal/acm-en-ap-chatbot-is-geen-vervanging-voor-een-medewerker">Leidraad ACM en AP: Chatbot is geen vervanging voor een medewerker</a></td>
+<td align="left">Binnenlands Bestuur</td>
+<td align="left">The ACM and AP guideline makes clear that a chatbot is no replacement for an employee, placing a substantial caveat on the government&#39;s view of the chatbot as an always-available, efficient means of easing pressure on the customer contact centre.</td>
+</tr>
+<tr>
+<td align="left">2026-12-01</td>
+<td align="left"><a href="https://www.politico.com/news/2026/12/01/white-house-seeks-to-codify-ai-accords-task-force-vice-chair-says-01186668">White House seeking to codify AI accords, task force vice chair says</a></td>
+<td align="left">Politico US</td>
+<td align="left">A White House task force vice chair says the White House is seeking to codify the voluntary AI commitments signed there in September by technology executives including Dario Amodei, Greg Brockman, Jensen Huang and Elon Musk.</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://www.politico.com/news/2026/12/01/wiener-warns-against-sleepwalking-into-a-catastrophe-on-ai-01188112">Wiener warns against ‘sleepwalking into a catastrophe’ on AI</a></td>
+<td align="left">Politico US</td>
+<td align="left">Incoming House Democrat Wiener, warning against &#39;sleepwalking into a catastrophe&#39;, is planning new federal legislation to slow down some advanced forms of AI.</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://www.politico.com/news/2026/12/01/california-bonta-new-ai-laws-01187666">California AG Bonta calls for tough new AI laws</a></td>
+<td align="left">Politico US</td>
+<td align="left">California Attorney General Bonta is calling for tough new AI laws, taking aim at technology companies in the home of the industry.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-26</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-26/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-26/ai-policy</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-26 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering New items: 1 | Sources: Tweede Kamer | Generated: 2026-11-26 08:01 UTC Highlights A motion by Dassen on conditions for stimulating physical AI appears in the Tweede Kamer. The Tweede Kamer item is a motion. Netherlands Date Item Source Stage Summary 2026-11-25 Motie van het lid Dassen over randvoorwaarden voor stimulering van fysieke AI Tweede Kamer — A motion by MP Dassen on preconditio...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-26</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-26">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-26/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-26/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-26/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>New items: 1 | Sources: Tweede Kamer | Generated: 2026-11-26 08:01 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>A <a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26262&did=2026D60817">motion by Dassen</a> on conditions for stimulating physical AI appears in the Tweede Kamer. The <a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26262&did=2026D60817">Tweede Kamer item</a> is a motion.</p>
+<hr>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-25</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z26262&did=2026D60817">Motie van het lid Dassen over randvoorwaarden voor stimulering van fysieke AI</a></td>
+<td align="left">Tweede Kamer</td>
+<td align="left">—</td>
+<td align="left">A motion by MP Dassen on preconditions for stimulating physical AI was published in the Tweede Kamer on 25 November 2026 as part of the 2027 budget states for the Ministry of Economic Affairs and Climate.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+<td align="left">Calendar</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-25</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-25/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-25/ai-policy</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-25 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering New items: 1 | Sources: Open States | Generated: 2026-11-25 08:14 UTC Highlights New York has enacted bill S 9408, which prohibits chatbot toys. US states Date Item Source Stage Summary 2026-11-24 New York S 9408: Relates to a prohibition on chatbot toys Open States Enacted New York enacted bill S 9408 prohibiting chatbot toys, with the latest action being an approval memo. Coming up Dea...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-25</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-25">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-25/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-25/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-25/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>New items: 1 | Sources: Open States | Generated: 2026-11-25 08:14 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>New York has enacted bill <a href="https://openstates.org/ny/bills/2025-2026/S9408/">S 9408</a>, which prohibits chatbot toys.</p>
+<hr>
+<h2>US states</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-24</td>
+<td align="left"><a href="https://openstates.org/ny/bills/2025-2026/S9408/">New York S 9408: Relates to a prohibition on chatbot toys</a></td>
+<td align="left">Open States</td>
+<td align="left">Enacted</td>
+<td align="left">New York enacted bill S 9408 prohibiting chatbot toys, with the latest action being an approval memo.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+<td align="left">Calendar</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-23</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-23/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-23/ai-policy</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-23 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends New items: 1 | Sources: European Commission | Generated: 2026-11-23 07:21 UTC Highlights The European Commission is seeking feedback on a draft template for a questionnaire intended to help certain deployers of high-risk AI systems with their fundamental rights impact assessment under the AI Act. The template is a draft questionnaire, and the Commission’s requ...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-23</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-23">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-23/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-23/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-23/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-23/ai-weekly">⬜ Weekly Diff</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-23/ai-trends">🟫 Trends</a></p>
+<blockquote>
+<p>New items: 1 | Sources: European Commission | Generated: 2026-11-23 07:21 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The <a href="https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act">European Commission is seeking feedback</a> on a draft template for a questionnaire intended to help certain deployers of high-risk AI systems with their fundamental rights impact assessment under the AI Act. The template is a draft questionnaire, and the Commission’s request is for feedback on that draft.</p>
+<hr>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-16</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act">Commission seeks feedback on draft template for the fundamental rights impact assessment under the AI Act</a></td>
+<td align="left">European Commission</td>
+<td align="left">—</td>
+<td align="left">The European Commission has opened a feedback process on a draft template for a questionnaire under the AI Act. The template is intended to help certain deployers of high-risk AI systems meet their obligation to prepare a fundamental rights impact assessment under Article 27 AI Act.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+<td align="left">Calendar</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-22</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-22/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-22/ai-policy</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-22 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering New items: 2 | Sources: Politico US + Politico Europe | Generated: 2026-11-22 06:30 UTC Highlights According to AI’s blue state reckoning is growing, lawmakers in states with a new Democratic trifecta are preparing tighter rules for AI and data centers. According to Effort to regulate ‘killer robots’ delayed to 2028, Russia blocked the talks, other countries were also opposed, and the ef...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-22</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-22">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-22/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-22/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-22/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>New items: 2 | Sources: Politico US + Politico Europe | Generated: 2026-11-22 06:30 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>According to <a href="https://www.politico.com/news/2026/11/21/state-democrats-ai-data-center-regulation-01179300">AI’s blue state reckoning is growing</a>, lawmakers in states with a new Democratic trifecta are preparing tighter rules for AI and data centers. According to <a href="https://www.politico.eu/article/effort-regulate-killer-robots-delayed-until-2028-ai-un/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Effort to regulate ‘killer robots’ delayed to 2028</a>, Russia blocked the talks, other countries were also opposed, and the effort has been delayed to 2028.</p>
+<hr>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-21</td>
+<td align="left"><a href="https://www.politico.com/news/2026/11/21/state-democrats-ai-data-center-regulation-01179300">AI’s blue state reckoning is growing</a></td>
+<td align="left">Politico US</td>
+<td align="left">Lawmakers in US states that newly elected Democratic trifectas now control are preparing tougher regulation of data centres and AI.</td>
+</tr>
+<tr>
+<td align="left">2026-11-21</td>
+<td align="left"><a href="https://www.politico.eu/article/effort-regulate-killer-robots-delayed-until-2028-ai-un/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Effort to regulate ‘killer robots’ delayed to 2028</a></td>
+<td align="left">Politico Europe</td>
+<td align="left">Talks on regulating lethal autonomous weapons, or &quot;killer robots&quot;, have been postponed to 2028 after Russia blocked them, with other countries also opposed.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+<td align="left">Calendar</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-21</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-21/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-21/ai-policy</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-21 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering New items: 1 | Sources: Transformer | Generated: 2026-11-21 06:55 UTC Highlights Transformer Weekly’s Policy can still work on short timelines reports California’s bid to regulate AI, a new FRONTIER ACT, and Anthropic’s record-breaking IPO. News &amp;amp; commentary Date Item Source Summary 2026-11-20 Policy can still work on short timelines Transformer Transformer Weekly (2026-11-20) publis...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-21</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-21">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-21/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-21/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-21/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>New items: 1 | Sources: Transformer | Generated: 2026-11-21 06:55 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>Transformer Weekly’s <a href="https://www.transformernews.ai/p/policy-can-still-work-on-short-timelines-california-states-ai">Policy can still work on short timelines</a> reports California’s bid to regulate AI, a new FRONTIER ACT, and Anthropic’s record-breaking IPO.</p>
+<hr>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-20</td>
+<td align="left"><a href="https://www.transformernews.ai/p/policy-can-still-work-on-short-timelines-california-states-ai">Policy can still work on short timelines</a></td>
+<td align="left">Transformer</td>
+<td align="left">Transformer Weekly (2026-11-20) published a briefing on California’s bid to regulate AI, a new FRONTIER ACT, and Anthropic’s record-breaking IPO.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+<td align="left">Calendar</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-20</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-20/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-20/ai-policy</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-20 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering New items: 3 | Sources: Tweede Kamer + Federal Register | Generated: 2026-11-20 06:58 UTC Highlights In the Tweede Kamer, written questions were submitted about Germany’s proposal for copyright protection in the age of artificial intelligence. A motion on establishing a Taskforce RAID for AI at Defense proposes examining how such a taskforce could accelerate the integration of AI at Defe...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-20</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-20">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-20/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-20/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-20/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>New items: 3 | Sources: Tweede Kamer + Federal Register | Generated: 2026-11-20 06:58 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>In the Tweede Kamer, <a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25670&did=2026D59330">written questions were submitted about Germany’s proposal for copyright protection in the age of artificial intelligence</a>. <a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25596&did=2026D59179">A motion on establishing a Taskforce RAID for AI at Defense</a> proposes examining how such a taskforce could accelerate the integration of AI at Defense. The US Commerce Department issued <a href="https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors">an interim final rule on remote access to advanced semiconductors</a>, establishing new rules to prevent certain foreign actors from leveraging such semiconductors through remote access.</p>
+<hr>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-19</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25670&did=2026D59330">Het Duitse voorstel voor bescherming van auteursrechten in het tijdperk van kunstmatige intelligentie</a></td>
+<td align="left">Tweede Kamer</td>
+<td align="left">—</td>
+<td align="left">Written questions to the Tweede Kamer concern the German proposal for protecting copyright in the age of artificial intelligence.</td>
+</tr>
+<tr>
+<td align="left">2026-11-18</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25596&did=2026D59179">Motie van de leden Rajkowski en Peter de Groot over onderzoeken hoe een Taskforce RAID kan worden ingericht om AI versneld bij Defensie te integreren</a></td>
+<td align="left">Tweede Kamer</td>
+<td align="left">—</td>
+<td align="left">A motion by members Rajkowski and Peter de Groot requests an investigation into how a Taskforce RAID can be set up to integrate AI rapidly at Defense.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>US federal</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-19</td>
+<td align="left"><a href="https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors">Commerce Department: Addressing Remote Access to Advanced Semiconductors</a></td>
+<td align="left">Federal Register</td>
+<td align="left">—</td>
+<td align="left">The U.S. Commerce Department issued an interim final rule that establishes restrictions on exports, reexports, or in-country transfers to overseas data centers remotely supplying significant volumes of compute to companies headquartered in Country Group D:5 or Macau, new license requirements for advanced semiconductors to Indonesia, Malaysia, Singapore, Thailand, or Brazil, and customer due-diligence requirements, while formally rescinding the AI Diffusion Rule. The license requirement does not apply to commercial recommender systems, such as those used by online retailers or social media companies.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+<td align="left">Calendar</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-19</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-19/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-19/ai-policy</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-19 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering New items: 1 | Sources: Autoriteit Persoonsgegevens | Generated: 2026-11-19 07:10 UTC Highlights The Autoriteit Persoonsgegevens has advised consumers against buying AI camera glasses for general use. The AP says its own study of six AI camera glasses found serious risks for users and bystanders. Netherlands Date Item Source Stage Summary 2026-11-19 AP raadt aankoop AI-camerabrillen af: ...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-19</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-19">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-19/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-19/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-19/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>New items: 1 | Sources: Autoriteit Persoonsgegevens | Generated: 2026-11-19 07:10 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The Autoriteit Persoonsgegevens has advised consumers against buying AI camera glasses for general use. The AP says its own study of six AI camera glasses found serious risks for users and bystanders.</p>
+<hr>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-19</td>
+<td align="left"><a href="https://autoriteitpersoonsgegevens.nl/actueel/ap-raadt-aankoop-ai-camerabrillen-af-ernstige-risicos-voor-gebruikers-en-omstanders">AP raadt aankoop AI-camerabrillen af: ernstige risico’s voor gebruikers en omstanders</a></td>
+<td align="left">Autoriteit Persoonsgegevens</td>
+<td align="left">—</td>
+<td align="left">The Dutch Data Protection Authority (Autoriteit Persoonsgegevens) advises consumers against buying AI camera glasses for general use, citing an own study of six such glasses that found risks to bystanders&#39; privacy and to the safety of users and those around them, including a glasses device falsely indicating an ambulance was on its way during a simulated resuscitation, insufficient consideration of minors&#39; safety and software security flaws.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+<td align="left">Calendar</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-18</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-18/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-18/ai-policy</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-18 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: EUR-Lex + Tweede Kamer + Politico Europe | 3 new items ranked by Jev relevance | Generated: 2026-11-18 07:08 UTC Highlights The Irish regulator says it has stopped X training AI with data gathered by agents, citing significant concerns about the use of personal data collected by AI agents (Politico Europe). The European Commission published guidance on applying the Cyber Resilie...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-18</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-18">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-18/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-18/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-18/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Sources: EUR-Lex + Tweede Kamer + Politico Europe | 3 new items ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-18 07:08 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The Irish regulator says it has stopped X training AI with data gathered by agents, citing significant concerns about the use of personal data collected by AI agents (<a href="https://www.politico.eu/article/x-stops-training-ai-with-agents-data-after-ireland-intervened/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Politico Europe</a>). The European Commission published guidance on applying the Cyber Resilience Act (Regulation (EU) 2024/2847), listed as a preparatory document (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026XC06013">EUR-Lex</a>). A Tweede Kamer motion concerns inventorying what is needed for supervision of the AI Act (<a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25300&did=2026D58461">Tweede Kamer</a>).</p>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-17</td>
+<td align="left">EUR-Lex</td>
+<td align="left"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026XC06013">Communication from the Commission – Commission guidance on the application of Regulation (EU) 2024/2847 (Cyber Resilience Act)</a></td>
+<td align="left">Preparatory document</td>
+<td align="left">The Commission published a Communication providing guidance on the application of Regulation (EU) 2024/2847 (Cyber Resilience Act), issued as a preparatory document.</td>
+</tr>
+</tbody></table>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-17</td>
+<td align="left">Tweede Kamer</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z25300&did=2026D58461">Gewijzigde motie van het lid El Boujdaini c.s. over inventariseren wat nodig is voor het toezicht op de AI-Verordening (t.v.v. 37020-XIII-13)</a></td>
+<td align="left">—</td>
+<td align="left">MP El Boujdaini and others submitted an amended motion on inventorying what is needed for the supervision of the AI Regulation, in connection with the 2027 budget of the Ministry of Economic Affairs and Climate.</td>
+</tr>
+</tbody></table>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-17</td>
+<td align="left">Politico Europe</td>
+<td align="left"><a href="https://www.politico.eu/article/x-stops-training-ai-with-agents-data-after-ireland-intervened/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Irish regulator stops X training AI with data gathered by agents</a></td>
+<td align="left">An Irish regulator stopped X from training AI with data gathered by AI agents, stating it has significant concerns about the use of personal data collected by AI agents.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left">Calendar</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-17</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-17/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-17/ai-policy</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-17 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: European Commission + Digitale Overheid + Politico US | 3 new items ranked by Jev relevance | Generated: 2026-11-17 07:44 UTC Highlights The European Commission is collecting feedback on a draft questionnaire template to help certain deployers of high-risk AI systems conduct the fundamental rights impact assessment required by the AI Act. In the Netherlands, municipalities and p...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-17</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-17">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-17/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-17/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-17/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Sources: European Commission + Digitale Overheid + Politico US | 3 new items ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-17 07:44 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The European Commission is collecting feedback on a draft questionnaire template to help certain deployers of high-risk AI systems conduct the fundamental rights impact assessment required by the AI Act. In the Netherlands, municipalities and provinces have expressed support for European digital autonomy plans and see room to shape the legislative proposal for the Cloud and AI Development Act. Meanwhile, California has sued OpenAI, alleging the company tested advanced AI models without adequate safeguards and misled the public about safety following a reported hack of Hugging Face.</p>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-16</td>
+<td align="left">European Commission</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/news-redirect/965945">Commission seeks feedback on draft template for the fundamental rights impact assessment under the AI Act</a></td>
+<td align="left">—</td>
+<td align="left">The European Commission is collecting feedback on a draft template for a questionnaire to facilitate certain deployers of high-risk AI systems in complying with their obligations to prepare a fundamental rights impact assessment under Article 27 of the AI Act. The template aims to help deployers meet their fundamental rights impact assessment requirements.</td>
+</tr>
+</tbody></table>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-11</td>
+<td align="left">Digitale Overheid</td>
+<td align="left"><a href="https://www.digitaleoverheid.nl/nieuws-nds/positie-van-gemeenten-en-provincies-rondom-cada/">Positie van gemeenten en provincies rondom CADA</a></td>
+<td align="left">—</td>
+<td align="left">Dutch municipalities and provinces support European plans for greater digital autonomy and see room to strengthen the legislative proposal for the Cloud and AI Development Act.</td>
+</tr>
+</tbody></table>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-16</td>
+<td align="left">Politico US</td>
+<td align="left"><a href="https://www.politico.com/news/2026/11/16/bonta-sues-openai-over-rogue-ai-hack-of-hugging-face-01166953">California sues OpenAI over rogue AI hack of Hugging Face</a></td>
+<td align="left">California has sued OpenAI, alleging the company tested advanced AI models without adequate safeguards and misled the public about safety.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left">Calendar</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-16</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-16/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-16/ai-policy</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-16 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends Sources: European Commission | 1 new item ranked by Jev relevance | Generated: 2026-11-16 09:26 UTC Highlights The European Commission opened a consultation on draft revised election guidelines under the Digital Services Act (Commission invites views on draft revised election guidelines under Digital Services Act), aiming to address the rapid evolution of onli...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-16</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-16">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-weekly">⬜ Weekly Diff</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-trends">🟫 Trends</a></p>
+<blockquote>
+<p>Sources: European Commission | 1 new item ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-16 09:26 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The European Commission opened a consultation on draft revised election guidelines under the Digital Services Act (<a href="https://digital-strategy.ec.europa.eu/en/news/commission-invites-views-draft-revised-election-guidelines-under-digital-services-act">Commission invites views on draft revised election guidelines under Digital Services Act</a>), aiming to address the rapid evolution of online electoral processes. The initiative targets very large online platforms and search engines, seeking stakeholder input on updated mitigation measures for systemic risks related to electoral integrity.</p>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-10</td>
+<td align="left">European Commission</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/en/news/commission-invites-views-draft-revised-election-guidelines-under-digital-services-act">Commission invites views on draft revised election guidelines under Digital Services Act</a></td>
+<td align="left">—</td>
+<td align="left">The European Commission launched a consultation to update its election guidelines under the Digital Services Act, addressing the rapid evolution of generative AI and growing manipulation risks.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left">Calendar</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-15</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-15/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-15/ai-policy</guid>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-15 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: CSET | 1 new item ranked by Jev relevance | Generated: 2026-11-15 06:12 UTC Highlights CSET analyzes how a convergence of political, commercial, and ideological pressures could impede U.S. AI leadership, noting that public controversies are powerful enough to catalyze shifts in the landscape (Convergent Interests: How America Could Undermine Its Own AI Advantage). News &amp;amp; com...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-15</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-15">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-15/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-15/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-15/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Sources: CSET | 1 new item ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-15 06:12 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>CSET analyzes how a convergence of political, commercial, and ideological pressures could impede U.S. AI leadership, noting that public controversies are powerful enough to catalyze shifts in the landscape (<a href="https://cset.georgetown.edu/article/convergent-interests-how-america-could-undermine-its-own-ai-advantage/">Convergent Interests: How America Could Undermine Its Own AI Advantage</a>).</p>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-14</td>
+<td align="left">CSET</td>
+<td align="left"><a href="https://cset.georgetown.edu/article/convergent-interests-how-america-could-undermine-its-own-ai-advantage/">Convergent Interests: How America Could Undermine Its Own AI Advantage</a></td>
+<td align="left">CSET published a piece arguing that convergent political, commercial, and ideological pressures could undermine U.S. AI leadership, urging policymakers to regulate responsibly without stifling innovation.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left">Calendar</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-13</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-13/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-13/ai-policy</guid>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-13 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: EUR-Lex + Tweede Kamer + CSET + Politico US | 4 new items ranked by Jev relevance | Generated: 2026-11-13 06:24 UTC Highlights The European Commission published a Communication from the Commission – Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 of Regulation (EU) 2024/1689 (the AI Act) as a preparatory document. In the N...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-13</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-13">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-13/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-13/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-13/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Sources: EUR-Lex + Tweede Kamer + CSET + Politico US | 4 new items ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-13 06:24 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The European Commission published a <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026XC06005">Communication from the Commission – Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 of Regulation (EU) 2024/1689 (the AI Act)</a> as a preparatory document. In the Netherlands, the Tweede Kamer is considering an <a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24997&did=2026D57726">amended motion by MP Beckerman to research how artists and creators can be better protected against AI</a> during 2027 budget deliberations. Meanwhile, CSET examines <a href="https://cset.georgetown.edu/article/ai-kill-switches-what-policymakers-should-know/">policymaker proposals for &quot;AI kill switches&quot; to halt or limit harmful AI systems</a>, and Politico reports that <a href="https://www.politico.com/news/2026/11/12/nonprofits-sue-ai-companies-over-existential-risk-01161965">nonprofits have sued Anthropic, Google, and other tech giants in San Francisco seeking to block more advanced models and self-improving AI</a>.</p>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-12</td>
+<td align="left">EUR-Lex</td>
+<td align="left"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026XC06005">Communication from the Commission – Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 of Regulation (EU) 2024/1689 (the AI Act)</a></td>
+<td align="left">Preparatory document</td>
+<td align="left">The European Commission published preparatory guidelines on implementing transparency obligations for certain AI systems under Article 50 of the AI Act.</td>
+</tr>
+</tbody></table>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-12</td>
+<td align="left">Tweede Kamer</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24997&did=2026D57726">Gewijzigde motie van het lid Beckerman over onderzoeken hoe kunstenaars en makers beter beschermd kunnen worden tegen AI (t.v.v. 37020-XIII-28)</a></td>
+<td align="left">—</td>
+<td align="left">The Dutch House of Representatives adopted a motion by MP Beckerman calling for research into better protection of artists and creators against AI.</td>
+</tr>
+</tbody></table>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-12</td>
+<td align="left">CSET</td>
+<td align="left"><a href="https://cset.georgetown.edu/article/ai-kill-switches-what-policymakers-should-know/">AI Kill Switches: What Policymakers Should Know</a></td>
+<td align="left">CSET released a brief outlining potential implementations of AI kill switches across the AI stack and key takeaways for policymakers.</td>
+</tr>
+<tr>
+<td align="left">2026-11-12</td>
+<td align="left">Politico US</td>
+<td align="left"><a href="https://www.politico.com/news/2026/11/12/nonprofits-sue-ai-companies-over-existential-risk-01161965">Nonprofits sue Anthropic, Google, and other tech giants to freeze the AI arms race</a></td>
+<td align="left">Nonprofits filed a lawsuit in San Francisco seeking to halt the development of more advanced and self‑improving AI models by five major tech companies.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left">Calendar</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-12</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-12/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-12/ai-policy</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: EUR-Lex + Tweede Kamer + Politico Europe | 3 new items ranked by Jev relevance | Generated: 2026-11-12 06:59 UTC Highlights The European Commission adopted Implementing Regulation (EU) 2026/2487 laying down rules for the application of the AI Act (Regulation (EU) 2024/1689). Finland and Estonia called for EU-level arrangements for responding to serious AI incidents, according to...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-12</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-12">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-12/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-12/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-12/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Sources: EUR-Lex + Tweede Kamer + Politico Europe | 3 new items ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-12 06:59 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The European Commission adopted Implementing Regulation (EU) 2026/2487 laying down rules for the application of the AI Act (Regulation (EU) 2024/1689). Finland and Estonia called for EU-level arrangements for responding to serious AI incidents, according to a letter seen by Politico Europe. In the Netherlands, MPs Mathlouti and Struijs submitted a motion requesting insight into the AI applications the police already deploy and the possibilities to scale them.</p>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-10</td>
+<td align="left">EUR-Lex</td>
+<td align="left"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2487">Commission Implementing Regulation (EU) 2026/2487 of 10 November 2026 laying down rules for the application of Regulation (EU) 2024/1689 of the European Parliament and of the Council as regards the es…</a></td>
+<td align="left">Regulation adopted</td>
+<td align="left">The Commission adopted an implementing regulation establishing rules for the establishment, development, implementation, operation and supervision of AI regulatory sandboxes under the AI Act.</td>
+</tr>
+</tbody></table>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-10</td>
+<td align="left">Tweede Kamer</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24707&did=2026D57026">Motie van de leden Mathlouti en Struijs over inzicht in de AI-toepassingen die de politie al inzet en de mogelijkheden ọm deze op te schalen</a></td>
+<td align="left">—</td>
+<td align="left">Dutch MPs Mathlouti and Struijs submitted a motion during the 2027 budget debates calling for transparency on AI applications already used by the police and their potential for scaling.</td>
+</tr>
+</tbody></table>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-11</td>
+<td align="left">Politico Europe</td>
+<td align="left"><a href="https://www.politico.eu/article/eu-needs-a-system-to-respond-to-ai-incidents-finland-and-estonia-say/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">EU needs a system to respond to AI incidents, Finland and Estonia say</a></td>
+<td align="left">Finland and Estonia called for EU-level arrangements to respond to serious AI incidents in a letter ahead of a European leaders&#39; meeting on AI.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-02</td>
+<td align="left">Calendar</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-11</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-11/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-11/ai-policy</guid>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-11 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: European Commission + Digitale Overheid + Tweede Kamer + Binnenlands Bestuur + Politico US | 10 new items ranked by Jev relevance | Generated: 2026-11-11 05:56 UTC Highlights The Tweede Kamer tabled motions urging the government to equip supervisors for AI Act enforcement (El Boujdaini) and to develop a liability framework for AI model damage (Dassen), signaling stricter oversig...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-11</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-11">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-11/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-11/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-11/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Sources: European Commission + Digitale Overheid + Tweede Kamer + Binnenlands Bestuur + Politico US | 10 new items ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-11 05:56 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The Tweede Kamer tabled motions urging the government to equip supervisors for AI Act enforcement (<a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24543&did=2026D56682">El Boujdaini</a>) and to develop a liability framework for AI model damage (<a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24563&did=2026D56703">Dassen</a>), signaling stricter oversight and clearer accountability for deployers. The European Commission opened a targeted consultation on revised DSA election guidelines addressing generative AI risks for very large platforms (<a href="https://digital-strategy.ec.europa.eu/news-redirect/964768">European Commission</a>), which may shape emerging governance standards for GenAI integrations. Today is the deadline for the consultation on the Cloud and AI Development Act (<a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14628_en">Have your say</a>), a proposed regulation affecting the cloud infrastructure underpinning many AI deployments. The Dutch cabinet published its strategic vision for AI aimed at economic strength and public service improvement (<a href="https://www.digitaleoverheid.nl/nieuws/kabinet-kiest-voor-ai-die-nederland-vooruithelpt/">Digitale Overheid</a>), while Binnenlands Bestuur reports the government is preparing a legal basis for facial recognition scanners in identity verification (<a href="https://www.binnenlandsbestuur.nl/digitaal/gezichtsscanner-rukt-op-omvang-fraude-onbekend">Binnenlands Bestuur</a>).</p>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-10</td>
+<td align="left">European Commission</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/news-redirect/964768">Targeted consultation on the draft revised election guidelines under the Digital Services Act (DSA)</a></td>
+<td align="left">—</td>
+<td align="left">The European Commission launched a targeted consultation on draft revised election guidelines under the DSA focusing on measures VLOPs and VLOSEs should adopt to address generative AI and information manipulation risks to electoral processes.</td>
+</tr>
+<tr>
+<td align="left">2026-11-10</td>
+<td align="left">European Commission</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/news-redirect/964805">Commission invites views on draft revised election guidelines under Digital Services Act</a></td>
+<td align="left">—</td>
+<td align="left">The European Commission launched a consultation to update its election guidelines under the DSA addressing the rapid evolution of generative AI and growing sophistication of manipulation risks.</td>
+</tr>
+<tr>
+<td align="left">2026-11-05</td>
+<td align="left">European Commission</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/news-redirect/964507">AI toolbox supports public administrations to put the Apply AI Strategy into practice</a></td>
+<td align="left">—</td>
+<td align="left">The European Commission published an AI toolbox on the Interoperable Europe portal to support public administrations in implementing the Apply AI Strategy with practical tools, guidance and examples.</td>
+</tr>
+</tbody></table>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-10</td>
+<td align="left">Digitale Overheid</td>
+<td align="left"><a href="https://www.digitaleoverheid.nl/nieuws/kabinet-kiest-voor-ai-die-nederland-vooruithelpt/">Kabinet kiest voor AI die Nederland vooruithelpt</a></td>
+<td align="left">—</td>
+<td align="left">The Dutch cabinet adopted a vision for AI aimed at contributing to a strong economy, good public service delivery and solutions for societal challenges.</td>
+</tr>
+<tr>
+<td align="left">2026-11-09</td>
+<td align="left">Tweede Kamer</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24543&did=2026D56682">Motie van het lid El Boujdaini c.s. over autoriteiten voldoende toerusten voor het toezicht op de AI-verordening</a></td>
+<td align="left">—</td>
+<td align="left">The Dutch House of Representatives received a motion by El Boujdaini and others calling for authorities to be sufficiently equipped for supervision of the AI Regulation.</td>
+</tr>
+<tr>
+<td align="left">2026-11-09</td>
+<td align="left">Tweede Kamer</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24563&did=2026D56703">Motie van het lid Dassen over een juridisch kader voor de aansprakelijkheid bij schade van AI-modellen</a></td>
+<td align="left">—</td>
+<td align="left">The Dutch House of Representatives received a motion by Dassen calling for a legal framework for liability for damage caused by AI models.</td>
+</tr>
+<tr>
+<td align="left">2026-11-09</td>
+<td align="left">Tweede Kamer</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24559&did=2026D56699">Motie van het lid Beckerman over onderzoeken hoe kunstenaars en makers beter beschermd kunnen worden tegen AI</a></td>
+<td align="left">—</td>
+<td align="left">The Dutch House of Representatives received a motion by Beckerman calling for an investigation into how artists and creators can be better protected against AI.</td>
+</tr>
+</tbody></table>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-10</td>
+<td align="left">Binnenlands Bestuur</td>
+<td align="left"><a href="https://www.binnenlandsbestuur.nl/digitaal/gezichtsscanner-rukt-op-omvang-fraude-onbekend">Gezichtsscanner rukt op, maar cijfers over omvang fraude ontbreken</a></td>
+<td align="left">The Dutch cabinet is working on a legal basis for using facial scanners for passport and ID applications while more than half of municipalities already use automatic facial comparison, though the scale of fraud remains unknown.</td>
+</tr>
+<tr>
+<td align="left">2026-11-10</td>
+<td align="left">Politico US</td>
+<td align="left"><a href="https://www.politico.com/live-updates/2026/11/10/congress/trahan-crafting-ai-safety-bill-with-narrower-state-law-preemption-01158965">Trahan crafting AI safety bill with narrower state preemption</a></td>
+<td align="left">US Representative Trahan is crafting an AI safety bill with narrower state preemption as a Democrat-controlled Congress may be less likely to supersede state AI laws.</td>
+</tr>
+<tr>
+<td align="left">2026-11-11</td>
+<td align="left">Politico US</td>
+<td align="left"><a href="https://www.politico.com/news/2026/11/10/nvidia-ceos-spy-scandal-tilts-capitol-hills-chip-fight-01160548">Nvidia loses ground in Washington chip fight after CEO spy scandal</a></td>
+<td align="left">Nvidia&#39;s influence in Washington has weakened amid a CEO spy scandal as it tries to block new curbs on AI chips.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-11</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14628_en">Cloud and AI Development Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left">Calendar</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-10</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-10/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-10/ai-policy</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: European Commission + Covington Inside Privacy | 2 new items ranked by Jev relevance | Generated: 2026-11-10 07:03 UTC Highlights The European Commission preliminarily found TikTok’s ‘For You’ feed in breach of the Digital Services Act for its ‘rabbit hole effect’ recommender system. Pennsylvania enacted the Artificial Intelligence Deceptive Advertising Act, establishing new rul...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-10</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-10">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-10/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-10/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-10/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Sources: European Commission + Covington Inside Privacy | 2 new items ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-10 07:03 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The European Commission preliminarily found TikTok’s ‘For You’ feed in breach of the Digital Services Act for its ‘rabbit hole effect’ recommender system. Pennsylvania enacted the Artificial Intelligence Deceptive Advertising Act, establishing new rules for AI use in advertising. The consultation on the EU Cloud and AI Development Act closes on 11 November 2026.</p>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-06</td>
+<td align="left">European Commission</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/news-redirect/964582">Commission preliminarily finds TikTok’s ‘For You’ feed in breach of Digital Services Act for harmful ‘rabbit holes’ effect</a></td>
+<td align="left">—</td>
+<td align="left">The European Commission preliminarily found TikTok in breach of the Digital Services Act for the &#39;rabbit hole effect&#39; of its recommender system.</td>
+</tr>
+</tbody></table>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-09</td>
+<td align="left">Covington Inside Privacy</td>
+<td align="left"><a href="https://www.insideprivacy.com/artificial-intelligence/pennsylvania-enacts-artificial-intelligence-deceptive-advertising-act/">Pennsylvania Enacts Artificial Intelligence Deceptive Advertising Act</a></td>
+<td align="left">Pennsylvania enacted the Artificial Intelligence Deceptive Advertising Act (Senate Bill 806) on October 22, 2026.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-11</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14628_en">Cloud and AI Development Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left">Calendar</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-09</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-09/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-09/ai-policy</guid>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-09 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · 🟫 Trends Sources: Politico Europe | 1 new item ranked by Jev relevance | Generated: 2026-11-09 06:01 UTC Highlights Politico Europe reports that sixteen EU countries have not yet appointed AI safety captains and many missed an important deadline on data centers, signalling uneven national implementation of the AI Act. Two European Commission consultations remain open: the implementing...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-09</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-09">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-09/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-09/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-09/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-09/ai-trends">🟫 Trends</a></p>
+<blockquote>
+<p>Sources: Politico Europe | 1 new item ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-09 06:01 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>Politico Europe reports that sixteen EU countries have not yet appointed AI safety captains and many missed an important deadline on data centers, signalling uneven national implementation of the AI Act. Two European Commission consultations remain open: the implementing act for Articles 75c–75d of the AI Act (deadline 2026-11-09) and the Cloud and AI Development Act (deadline 2026-11-11).</p>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-08</td>
+<td align="left">Politico Europe</td>
+<td align="left"><a href="https://www.politico.eu/article/eu-countries-still-cant-get-it-together-on-ai/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">EU countries still can’t get it together on AI</a></td>
+<td align="left">Sixteen EU countries have not yet appointed AI safety captains, and many missed an important deadline on data centers.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-09</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292_en">Articles 75c – 75d AI Act Implementing Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-11-11</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14628_en">Cloud and AI Development Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left">Calendar</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-07</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-07/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-07/ai-policy</guid>
+      <pubDate>Sat, 07 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-07 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: European Commission + Tweede Kamer + Rijksoverheid + Politico Europe + Binnenlands Bestuur | 8 new items ranked by Jev relevance | Generated: 2026-11-07 05:47 UTC Highlights The Dutch Cabinet published its AI vision (Kabinetsvisie op Artificial Intelligence – kiezen voor AI voor iedereen) alongside formal responses to the SER advice on work and AI and to the AI Deltaplan and Eur...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-07</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-07">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-07/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-07/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-07/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Sources: European Commission + Tweede Kamer + Rijksoverheid + Politico Europe + Binnenlands Bestuur | 8 new items ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-07 05:47 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The Dutch Cabinet published its AI vision (<em>Kabinetsvisie op Artificial Intelligence – kiezen voor AI voor iedereen</em>) alongside formal responses to the SER advice on work and AI and to the AI Deltaplan and Europe2031 report, signalling a national push for “open strategic autonomy” while acknowledging persistent US and Chinese influence. The European Commission preliminarily found TikTok’s recommender system in breach of the Digital Services Act for creating harmful “rabbit holes,” marking the first time the Commission has targeted a platform’s algorithmic recommendations as a DSA violation. The Dutch College voor de Rechten van de Mens warns it receives only half the funding needed for fundamental-rights oversight of AI systems, raising questions about supervisory capacity. Two EU consultations close soon: the Articles 75c–75d AI Act Implementing Act (9 November) and the Cloud and AI Development Act (11 November).</p>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-06</td>
+<td align="left">European Commission</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktoks-you-feed-breach-digital-services-act-harmful-rabbit-holes">Commission preliminarily finds TikTok’s ‘For You’ feed in breach of Digital Services Act for harmful ‘rabbit holes’ effect</a></td>
+<td align="left">—</td>
+<td align="left">The European Commission preliminarily found TikTok&#39;s &#39;For You&#39; feed in breach of the Digital Services Act for its recommender system&#39;s harmful &#39;rabbit hole&#39; effect.</td>
+</tr>
+</tbody></table>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-06</td>
+<td align="left">Tweede Kamer</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24319&did=2026D56155">Kabinetsvisie op Artificial Intelligence – kiezen voor AI voor iedereen</a></td>
+<td align="left">—</td>
+<td align="left">The Dutch government published a policy vision on artificial intelligence titled &quot;Kabinetsvisie op Artificial Intelligence – kiezen voor AI voor iedereen&quot; to the Tweede Kamer.</td>
+</tr>
+<tr>
+<td align="left">2026-11-06</td>
+<td align="left">Rijksoverheid</td>
+<td align="left"><a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/11/06/kabinet-kiest-voor-ai-die-nederland-vooruithelpt">Kabinet kiest voor AI die Nederland vooruithelpt</a></td>
+<td align="left">—</td>
+<td align="left">The Dutch cabinet presented a vision stating that AI is rapidly transforming the economy, society, and security, and that current choices will determine future jobs, businesses, and public services.</td>
+</tr>
+<tr>
+<td align="left">2026-11-06</td>
+<td align="left">Tweede Kamer</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24325&did=2026D56181">Kabinetsreactie op het SER-advies over werk en AI</a></td>
+<td align="left">—</td>
+<td align="left">The Dutch government sent a response to the SER advice on work and AI to the Tweede Kamer.</td>
+</tr>
+<tr>
+<td align="left">2026-11-06</td>
+<td align="left">Tweede Kamer</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z24324&did=2026D56179">Reactie op het AI Deltaplan en het rapport Europe2031</a></td>
+<td align="left">—</td>
+<td align="left">The Dutch government sent a response to the AI Deltaplan and the Europe2031 report to the Tweede Kamer.</td>
+</tr>
+</tbody></table>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-06</td>
+<td align="left">Politico Europe</td>
+<td align="left"><a href="https://www.politico.eu/article/eu-accuses-tiktok-of-breaching-digital-rules-because-algorithm-creates-rabbit-holes/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">EU accuses TikTok of designing algorithm that creates ‘rabbit holes’</a></td>
+<td align="left">Politico Europe reported that the EU&#39;s preliminary findings mark the first time the Commission has focused on a social media platform&#39;s recommender systems as a breach of the Digital Services Act.</td>
+</tr>
+<tr>
+<td align="left">2026-11-06</td>
+<td align="left">Binnenlands Bestuur</td>
+<td align="left"><a href="https://www.binnenlandsbestuur.nl/digitaal/kabinet-wil-eigen-ai-koers-maar-de-vs-is-nooit-ver-weg">Kabinet wil eigen AI-koers, maar de VS en China zijn nooit ver weg</a></td>
+<td align="left">The Dutch cabinet presented an AI vision aiming for open strategic autonomy while using targeted AI diplomacy to secure access to advanced AI capabilities.</td>
+</tr>
+<tr>
+<td align="left">2026-11-06</td>
+<td align="left">Binnenlands Bestuur</td>
+<td align="left"><a href="https://www.binnenlandsbestuur.nl/digitaal/mensenrechtencollege-mist-geld-voor-toezicht-op-ai-systemen">College voor de Rechten van de Mens mist geld voor toezicht op AI-systemen</a></td>
+<td align="left">The Dutch College for Human Rights warned that it receives only half the funding needed for AI fundamental rights supervision, leaving it unable to hire more than half the required specialists.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-09</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292_en">Articles 75c – 75d AI Act Implementing Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-11-11</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14628_en">Cloud and AI Development Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left">Calendar</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-06</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-06/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-06/ai-policy</guid>
+      <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-06 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: European Commission + Politico Europe | 2 new items ranked by Jev relevance | Generated: 2026-11-06 06:22 UTC Highlights The European Commission released an AI toolbox to help public administrations implement the Apply AI Strategy. Politico Europe reports that the White House criticized a French proposal for G7-level AI safety oversight as unnecessary bureaucracy. Two European C...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-06</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-06">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-06/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-06/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-06/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Sources: European Commission + Politico Europe | 2 new items ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-06 06:22 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The European Commission released an AI toolbox to help public administrations implement the Apply AI Strategy. Politico Europe reports that the White House criticized a French proposal for G7-level AI safety oversight as unnecessary bureaucracy. Two European Commission consultations remain open: the Articles 75c–75d AI Act Implementing Act (closes 9 November) and the Cloud and AI Development Act (closes 11 November).</p>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-05</td>
+<td align="left">European Commission</td>
+<td align="left"><a href="https://interoperable-europe.ec.europa.eu/interoperable-europe/news/ai-toolbox-support-public-administrations-adopting-ai">AI toolbox supports public administrations to put the Apply AI Strategy into practice</a></td>
+<td align="left">—</td>
+<td align="left">The European Commission launched an AI toolbox on the Interoperable Europe portal to help public administrations implement the Apply AI Strategy with practical tools, guidance and examples.</td>
+</tr>
+</tbody></table>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-05</td>
+<td align="left">Politico Europe</td>
+<td align="left"><a href="https://www.politico.eu/article/france-us-clash-ai-safety-talks-a-g7/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">France, US clash over G7 effort on AI safety</a></td>
+<td align="left">The White House criticised France&#39;s proposal for G7 oversight of AI safety as unnecessary bureaucracy.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-09</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292_en">Articles 75c – 75d AI Act Implementing Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-11-11</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14628_en">Cloud and AI Development Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left">Calendar</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-05</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-05/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-05/ai-policy</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-05 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: Transformer + Politico Europe | 2 new items ranked by Jev relevance | Generated: 2026-11-05 06:28 UTC Highlights The Transformer reports that a Democratic &amp;quot;blue tsunami&amp;quot; in the US midterms makes strong federal AI legislation much more likely, a development relevant for Dutch firms integrating US-vendor models. Politico Europe notes that European Parliament President Ro...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-05</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-05">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-05/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-05/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-05/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Sources: Transformer + Politico Europe | 2 new items ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-05 06:28 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The Transformer reports that a Democratic &quot;blue tsunami&quot; in the US midterms makes strong federal AI legislation much more likely, a development relevant for Dutch firms integrating US-vendor models. Politico Europe notes that European Parliament President Roberta Metsola has instructed MEPs not to rely on AI when drafting laws, with the Parliament preparing internal guidelines for lawmakers&#39; AI use. Two European Commission consultations remain open: the <a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292_en">Articles 75c–75d AI Act Implementing Act</a> (deadline 2026-11-09) and the <a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14628_en">Cloud and AI Development Act</a> (deadline 2026-11-11).</p>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-04</td>
+<td align="left">Transformer</td>
+<td align="left"><a href="https://www.transformernews.ai/p/midterms-democrats-blue-tsunami-ai-policy-legislation">What the blue tsunami means for AI policy</a></td>
+<td align="left">Transformer published analysis indicating that a &quot;blue tsunami&quot; makes strong AI legislation much more likely.</td>
+</tr>
+<tr>
+<td align="left">2026-11-04</td>
+<td align="left">Politico Europe</td>
+<td align="left"><a href="https://www.politico.eu/article/roberta-metsola-tells-meps-not-to-rely-on-ai-when-drafting-laws/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Metsola tells MEPs not to rely on AI when drafting laws</a></td>
+<td align="left">Politico Europe reported that European Parliament President Metsola instructed MEPs not to rely on AI for drafting laws and that the Parliament is preparing guidelines for lawmakers on AI use.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-09</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292_en">Articles 75c – 75d AI Act Implementing Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-11-11</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14628_en">Cloud and AI Development Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left">Calendar</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-11-03</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-11-03/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-03/ai-policy</guid>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-11-03 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: Politico Europe | 1 new item ranked by Jev relevance | Generated: 2026-11-03 06:30 UTC Highlights Germany plans to become a “sovereign AI nation” by 2030 according to a blueprint unveiled in Berlin Politico Europe. The European Commission’s consultation on the AI Act implementing act for Articles 75c–75d remains open until 2026-11-09 Have your say. News &amp;amp; commentary Date Sou...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-11-03</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-11-03">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-03/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-03/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-03/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Sources: Politico Europe | 1 new item ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-03 06:30 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>Germany plans to become a “sovereign AI nation” by 2030 according to a blueprint unveiled in Berlin <a href="https://www.politico.eu/article/berlin-unveil-blueprint-catch-up-ai-artificial-intelligence/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Politico Europe</a>. The European Commission’s consultation on the AI Act implementing act for Articles 75c–75d remains open until 2026-11-09 <a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292_en">Have your say</a>.</p>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-02</td>
+<td align="left">Politico Europe</td>
+<td align="left"><a href="https://www.politico.eu/article/berlin-unveil-blueprint-catch-up-ai-artificial-intelligence/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Berlin unveils blueprint to catch up on AI</a></td>
+<td align="left">Germany aims to become a “sovereign AI nation” by 2030 under a blueprint set for release on Monday.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-09</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292_en">Articles 75c – 75d AI Act Implementing Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-11-11</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14628_en">Cloud and AI Development Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left">Calendar</td>
+<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-10-31</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-10-31/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-10-31/ai-policy</guid>
+      <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-10-31 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: Rijksoverheid + Tweede Kamer + Covington Inside Privacy + Binnenlands Bestuur | 5 new items ranked by Jev relevance | Generated: 2026-10-31 05:21 UTC Highlights The Dutch cabinet endorsed the European Commission’s EU Kids Act proposal while flagging privacy and fundamental-rights concerns, signalling tighter upcoming rules for online services used by children. In the United Stat...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-10-31</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-10-31">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-10-31/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-10-31/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-10-31/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Sources: Rijksoverheid + Tweede Kamer + Covington Inside Privacy + Binnenlands Bestuur | 5 new items ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-10-31 05:21 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The Dutch cabinet endorsed the European Commission’s EU Kids Act proposal while flagging privacy and fundamental-rights concerns, signalling tighter upcoming rules for online services used by children. In the United States, Covington reports a growing patchwork of state and federal legislative activity targeting algorithmic pricing, a development relevant to Dutch firms integrating US vendor solutions. Meanwhile, Binnenlands Bestuur notes that civil servants’ ChatGPT and Copilot conversations may be subject to disclosure under the Dutch Open Government Act (Woo), extending transparency obligations to generative-AI use in the public sector. Two parliamentary motions also call for systemic AI integration in education and improved AI literacy across vocational and higher education.</p>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-10-30</td>
+<td align="left">Rijksoverheid</td>
+<td align="left"><a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/10/30/kabinet-steunt-eu-kids-act-maar-uit-zorgen-over-privacy-en-grondrechten">Kabinet steunt EU Kids Act, maar uit zorgen over privacy en grondrechten</a></td>
+<td align="left">—</td>
+<td align="left">The Dutch cabinet supports the European Commission&#39;s EU Kids Act proposal to better protect children from online risks, which aims to make digital services such as social media, online games, and AI chatbots safer for children.</td>
+</tr>
+<tr>
+<td align="left">2026-10-29</td>
+<td align="left">Tweede Kamer</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23514&did=2026D54213">Motie van het lid Dassen c.s. over het onderwijssysteem integraal aanpassen op AI</a></td>
+<td align="left">—</td>
+<td align="left">A motion by MP Dassen and others calls for the education system to be integrally adapted to AI, submitted during the 2027 budget approval for the Ministry of Education, Culture and Science.</td>
+</tr>
+<tr>
+<td align="left">2026-10-29</td>
+<td align="left">Tweede Kamer</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z23485&did=2026D54177">Motie van het lid Rooderkerk c.s. over de AI-vaardigheid van docenten en studenten in het mbo, hbo en wo bevorderen</a></td>
+<td align="left">—</td>
+<td align="left">A motion by MP Rooderkerk and others seeks to promote AI skills among teachers and students in vocational, higher professional, and university education, submitted during the 2027 budget approval for the Ministry of Education, Culture and Science.</td>
+</tr>
+</tbody></table>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-10-30</td>
+<td align="left">Covington Inside Privacy</td>
+<td align="left"><a href="https://www.insideprivacy.com/consumer-protection/algorithmic-pricing-laws-a-growing-state-patchwork-and-what-businesses-should-know/">Algorithmic Pricing Laws: A Growing State Patchwork and What Businesses Should Know</a></td>
+<td align="left">Lawmakers and regulators at state and federal levels are increasingly focusing on consumer protection considerations related to algorithmic pricing, with the FTC closing the comment period on a proposed enforcement policy statement on personalized pricing.</td>
+</tr>
+<tr>
+<td align="left">2026-10-30</td>
+<td align="left">Binnenlands Bestuur</td>
+<td align="left"><a href="https://www.binnenlandsbestuur.nl/digitaal/gesprekken-van-ambtenaren-met-chatgpt-kunnen-openbaar-worden">Ook ChatGPT-gesprekken van ambtenaren kunnen openbaar worden via Woo</a></td>
+<td align="left">An article reports that civil servants&#39; conversations with ChatGPT or Copilot used for policy preparation can become public under the Dutch Freedom of Information Act (Woo), and that deleting such AI chats may have legal consequences; existing laws provide a legal framework, but practical guidelines for government organisations deploying AI are still lacking.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-09</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292_en">Articles 75c – 75d AI Act Implementing Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-11-11</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14628_en">Cloud and AI Development Act</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-10-30</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-10-30/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-10-30/ai-policy</guid>
+      <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
+      <description>AI Policy 2026-10-30 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: Digitale Overheid + Autoriteit Persoonsgegevens | 2 new items ranked by Jev relevance | Generated: 2026-10-30 05:34 UTC Highlights The Dutch government published new guidance on jointly applying the Human Rights and Algorithms Impact Assessment (IAMA) and a model Data Protection Impact Assessment (DPIA) for public-sector use. Separately, the Dutch Data Protection Authority (AP) ...</description>
+      <content:encoded><![CDATA[<h1>AI Policy 2026-10-30</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-10-30">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-10-30/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-10-30/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-10-30/ai-data">🟨 Data Engineering</a></p>
+<blockquote>
+<p>Sources: Digitale Overheid + Autoriteit Persoonsgegevens | 2 new items ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-10-30 05:34 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The Dutch government published new guidance on jointly applying the Human Rights and Algorithms Impact Assessment (IAMA) and a model Data Protection Impact Assessment (DPIA) for public-sector use. Separately, the Dutch Data Protection Authority (AP) contacted 29 debt-collection agencies following a sample review of their growing use of algorithms and AI, signalling supervisory attention to responsible deployment in that sector.</p>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Title</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-10-29</td>
+<td align="left">Digitale Overheid</td>
+<td align="left"><a href="https://www.digitaleoverheid.nl/nieuws/nieuwe-handreiking-gebruik-iama-en-model-dpia-rijksdienst/">Nieuwe handreiking gebruik IAMA en Model DPIA Rijksdienst</a></td>
+<td align="left">—</td>
+<td align="left">The Dutch Digital Government published new guidance for the combined use of the Human Rights and Algorithms Impact Assessment (IAMA) and a model Data Protection Impact Assessment (DPIA) by the Government Service.</td>
+</tr>
+<tr>
+<td align="left">2026-10-29</td>
+<td align="left">Autoriteit Persoonsgegevens</td>
+<td align="left"><a href="https://autoriteitpersoonsgegevens.nl/actueel/ap-informeert-incassobureaus-over-verantwoorde-inzet-ai">AP informeert incassobureaus over verantwoorde inzet AI</a></td>
+<td align="left">—</td>
+<td align="left">The Dutch Data Protection Authority (AP) informed debt collection agencies about responsible AI use after a survey revealed risks of incorrect decisions, discrimination, and unequal treatment. The AP issued recommendations to the sector to help prevent misuse of algorithmic systems.</td>
+</tr>
+</tbody></table>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Source</th>
+<th align="left">Item</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-09</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292_en">Articles 75c – 75d AI Act Implementing Act</a></td>
+</tr>
+<tr>
+<td align="left">2026-11-11</td>
+<td align="left">Have your say</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14628_en">Cloud and AI Development Act</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

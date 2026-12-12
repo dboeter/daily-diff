@@ -8,11 +8,11 @@ The reports are Markdown files in [`digests/`](../digests/). The same files are 
 
 ## RSS feed
 
-**[feed.xml](https://dboeter.github.io/daily-diff/feed.xml)** carries the latest 30 reports of every type. Each report also has its own feed, `feeds/<id>.xml` (e.g. [`feeds/ai-data.xml`](https://dboeter.github.io/daily-diff/feeds/ai-data.xml) for Data Platforms alone).
+**[feed.xml](https://dboeter.github.io/daily-diff/feed.xml)** carries the latest 30 reports of every type. Each report also has its own feed, `feeds/<id>.xml` (e.g. [`feeds/data-platforms.xml`](https://dboeter.github.io/daily-diff/feeds/data-platforms.xml) for Data Platforms alone; a page renamed on 2026-12-13 also keeps its feed under its old id, listed in [reports.md](reports.md#archive)).
 
 ## Latest pages and llms.txt
 
-**`latest/<id>.md`** always serves a report's newest edition, e.g. [`latest/ai-data.md`](https://dboeter.github.io/daily-diff/latest/ai-data.md), so a script or an AI client can fetch it without looking up the date first. A specific day is at `digests/YYYY-MM-DD/<id>.md`. The newest day's `highlights.json`, `talked-about.json` and `coming-up.json` are under `latest/` too.
+**`latest/<id>.md`** always serves a report's newest edition, e.g. [`latest/data-platforms.md`](https://dboeter.github.io/daily-diff/latest/data-platforms.md), so a script or an AI client can fetch it without looking up the date first. A specific day is at `digests/YYYY-MM-DD/<id>.md`. The newest day's `highlights.json`, `talked-about.json` and `coming-up.json` are under `latest/` too.
 
 **[llms.txt](https://dboeter.github.io/daily-diff/llms.txt)** lists those pages and JSON files, the feeds and the MCP server for an AI client, in the [llms.txt](https://llmstxt.org) format. It sits under `/daily-diff/`, not at the domain root, so a crawler that only checks the root does not find it.
 
