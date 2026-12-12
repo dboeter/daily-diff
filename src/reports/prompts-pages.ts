@@ -227,7 +227,7 @@ const STORY_RULES = `- A story with a description: in your own words, what it is
  * the thread: on 2026-10-19 summaries of HN titles alone guessed what an article argues.
  */
 export function buildSpottedSummariesPrompt(rows: StoryRow[], dateStr: string): string {
-  return `You summarize community stories (Hacker News, Lobste.rs, Dev.to) for AI and data practitioners.
+  return `You summarize community stories (Hacker News, Lobste.rs, Dev.to) for data and AI practitioners.
 
 Below are ${rows.length} numbered stories as of ${dateStr}, each with its source, the linked site, its counts and, where given, a description (the linked page's own for Hacker News, the author's for Dev.to). You have read neither the article nor the comment thread.
 
@@ -730,7 +730,7 @@ export const buildWeeklyArticlePrompt = (
   source: string,
   from: string,
   dateStr: string,
-): string => `You write "Weekly Diff", the weekly article of Daily Diff, a digest for AI practitioners and data engineers at a Dutch data consultancy. The reader works with coding agents, LLM APIs, Databricks, Snowflake and the open-source data stack, has clients in the EU and the Netherlands, and did not read every daily page.
+): string => `You write "Weekly Diff", the weekly article of Daily Diff, a digest for data and AI practitioners in two equal halves: data (data platforms and the open-source data stack) and AI (agents and models). The reader works with Databricks, Snowflake, the cloud data platforms, the open-source data stack, coding agents and LLM APIs, works in the EU and the Netherlands, and did not read every daily page.
 
 Below are the items the digest showed from ${from} to ${dateStr}, by day and page. ${WEEK_SOURCE_NOTE} After the items come the weekly Trends tables and the open Data & AI Policy dates. They are your only source. A "row" in the rules below is one such item or one table row. State nothing about the part of a text that was cut. An issue's body is its reporter's account, and a story's text is its page's own description.
 
@@ -738,7 +738,7 @@ Write one article of 700–1000 words on what changed this week and what it mean
 
 Shape:
 - No title. Open with a lede of 2–3 sentences that names the week's main developments. The lede only reports: it links two developments ("followed", "after", "ahead of", "in response to") only when a row states that link.
-- Then 3–5 sections, each under a \`## \` heading that names its subject in a plain noun phrase. Choose the sections by what mattered this week, not one per page: a section may draw on several pages and days, and a page with nothing that matters is left out.
+- Then 3–5 sections, each under a \`## \` heading that names its subject in a plain noun phrase. Choose the sections by what mattered this week, not one per page: a section may draw on several pages and days, and a page with nothing that matters is left out. Data and AI have equal standing: neither half is the default subject, and a data development is not framed as an AI story.
 - Paragraphs of prose only. No bullet or numbered list anywhere, no bold labels, no tables, no closing summary.
 - Select. Most rows do not belong in the article. Prefer what changes what the reader does or decides (breaking changes, deprecations with a date, deadlines, changed prices or defaults, security events), a development with rows on several days, and the movements the Trends tables show in figures.
 

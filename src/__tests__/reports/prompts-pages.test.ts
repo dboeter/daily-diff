@@ -10,6 +10,7 @@ import {
   buildPolicyProsePrompt,
   buildPolicySummariesPrompt,
   buildSpottedSummariesPrompt,
+  buildWeeklyArticlePrompt,
   buildTrendingSummariesPrompt,
   buildHfSummariesPrompt,
   buildTrendsProsePrompt,
@@ -543,6 +544,16 @@ describe("highlights.json for Trends", () => {
         "owner/repo gains +16,593 stars in 7 days.",
       ],
     });
+  });
+});
+
+describe("digest-wide prompts", () => {
+  // Data and AI have equal standing (M-26): the reader of the whole digest is not an AI reader first.
+  it("address data and AI practitioners, data first", () => {
+    expect(buildSpottedSummariesPrompt([], "2026-12-14")).toContain("for data and AI practitioners");
+    const article = buildWeeklyArticlePrompt("SOURCE", "2026-12-07", "2026-12-13");
+    expect(article).toContain("a digest for data and AI practitioners");
+    expect(article).not.toMatch(/consultancy/);
   });
 });
 

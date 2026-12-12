@@ -1,6 +1,6 @@
 # Data & AI: one digest, two equal halves
 
-Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed in Roadbook, M-22 to M-27, one per milestone below. Milestones 1 (M-22, the sources), 2 (M-23, the split), 3 (M-24, Data & AI Policy) and 4 (M-25, Trends' data half) were built on 2026-12-12; the rest is not built.
+Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed in Roadbook, M-22 to M-27, one per milestone below. Milestones 1 (M-22, the sources), 2 (M-23, the split), 3 (M-24, Data & AI Policy), 4 (M-25, Trends' data half) and 5 (M-26, the front door) were built on 2026-12-12; the page-id migration (M-27) is not built.
 
 ## Why
 
@@ -234,3 +234,28 @@ Doubtful rows on that run were a finance terminal, an IoT platform, a stock data
 - **Candidates to track** (T-218): 82 🔥 rows, 48 of them data. 39 of those are in no `config.yml` section and are listed under `data_stack.repos` (Kestra, Airbyte, ClickHouse, DataFusion, Flink, RisingWave, lakeFS, Great Expectations, Superset and others); tracked ones such as Airflow and DuckDB are left out. Nearly every row is 🔥 because the "last week" was the same fetch: a real second Monday lists far fewer.
 - **Highlights and Signals** (T-220): one prose call by the writer (Claude Opus, as on Mondays) over the page and `trendsFacts`. One of the three Highlights is a data row (ArcticDB, the largest relative gain across the data tables), and the Signals give the agent tables' and the data tables' gain leaders apart (DuckDB +274, ArcticDB +9.7%). No fact or Signal compared an agent repo with a data repo.
 - **Size**: the Data tools section is about 10 KB with descriptions as summaries. The Trends pages of 2026-11-16 to 12-10 were 31 to 34 KB, so a page with both halves is about 41 to 44 KB, under GitHub's 65,536-character issue limit (a longer body is cut with a notice, `src/core/github.ts`).
+
+## Milestone 5: the front door (M-26, built 2026-12-12)
+
+- **Reading order.** `REPORTS` (`src/core/strings.ts`) reads Data Platforms, Data Stack, AI Agents, AI Models & Labs, Data & AI Policy, Weekly Diff, Trends. The report bar, the web UI's page list, the Overview, Telegram and `llms.txt` follow it; the Teams card carries the two data pages, in that order.
+- **Copy.** README, `docs/`, GLOSSARY, AGENTS.md and the site description present data and AI as equal halves for data & AI practitioners.
+- **Images.** `site/banner.png` and `site/og-image.png` have SVG sources in `scripts/brand/`, rendered by `scripts/render-brand.sh`. The banner's hunk reads "+ Data platforms, data stack, + AI agents and models, + Data & AI policy: EU, NL, US, − the noise".
+- **Prompts.** Spotted's `policy` topic is data and AI law (a privacy fine or ruling, a court case on AI or data), and `other`'s examples name data as well as AI ("a story only loosely about data or AI"). The community-story summaries and the Weekly Diff writer address data and AI practitioners, and the writer is told neither half is the default subject. The writer's change is not measured by the Weekly Diff lab (`.scratch/weekly-diff/`).
+
+### The routing check, 2026-12-12
+
+`.scratch/data-and-ai/spotted-routing-check.ts` routed every story of the saved Spotted verdicts (1,048, decided 2026-11-04 to 12-12) twice with live Jev and an empty cache: once with the topic question before the change and once after. 368 stories still had their description in the Spotted log; the rest went as titles only, the same in both runs.
+
+| Topic          | Page   |      Before |       After |
+| -------------- | ------ | ----------: | ----------: |
+| agents         | agents | 220 (21.0%) | 217 (20.7%) |
+| models         | models | 218 (20.8%) | 219 (20.9%) |
+| research       | models |   82 (7.8%) |   79 (7.5%) |
+| data_platforms | data   |    2 (0.2%) |    2 (0.2%) |
+| data_stack     | stack  |   47 (4.5%) |   47 (4.5%) |
+| policy         | none   |   64 (6.1%) |   69 (6.6%) |
+| other          | none   | 415 (39.6%) | 415 (39.6%) |
+
+20 stories (1.9%) changed topic. No story left or joined a data topic. Policy gained 5, among them "Character.ai Bankruptcy Auctions 21M Users' Private Conversations" and a court case. The other moves are between the AI topics and `other` both ways, on stories that sit between two topics ("Foundation Models framework", agents to models); Jev's own run-to-run variation on the same question was not measured.
+
+A first draft added "a security incident or engineering post that names a tool in passing" to `other`'s examples, after the seven such stories of the M-23 check. It moved 42 stories, 19 of them off the AI pages, AI-tool security events among them ("Fireworks AI Hacked", "FBI says Artex AI open-source hacking tool used to breach networks"), which belong on their page with the 🔓 mark. It was dropped. Saved verdicts are not asked again: the question applies to new stories.
