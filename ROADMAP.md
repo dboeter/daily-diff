@@ -152,7 +152,7 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 
 Tickets that are part of no milestone.
 
-- [ ] T-236 candidates.json keeps the lines the same-event check dropped (in progress)
+- [ ] T-236 candidates.json keeps the lines the same-event check dropped (in review)
 - [ ] T-238 A skipped data page claims no Spotted link (in review)
 - [x] T-237 Weekly Diff source reads an 'also on' link as a reference, not an item (done on 2026-12-12)
 - [x] T-235 Skipped data pages' Spotted rows suppress nothing (done on 2026-12-12)
