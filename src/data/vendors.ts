@@ -11,6 +11,7 @@ import { fetchBigQueryNotes, STAGE_MARKER } from "./bigquery.ts";
 import path from "node:path";
 import {
   loadReportedState,
+  nextReportedState,
   markStaleOnFirstSight,
   nextDeadlines,
   type Deadline,
@@ -25,6 +26,7 @@ import type { AskJev } from "../core/jev.ts";
 import type { RepoConfig } from "../core/github.ts";
 import { agentMatcher } from "../reports/project-news.ts";
 import { daysBefore, toUtcDateStr } from "../core/date.ts";
+import type { AlsoLink } from "../core/lines.ts";
 
 export interface VendorItem {
   /** Stable per note: the guid, or the parser's own key. */
@@ -52,16 +54,22 @@ export interface VendorItem {
   stableId?: true;
   /** Earlier titles the state may key the note under (title + date): a BigQuery note's before 2026-10-28. */
   formerTitles?: string[];
+  /** Lines the same-event check dropped as repeats of this one, linked after it (`alsoText`). */
+  also?: AlsoLink[];
 }
 
 /** An item as a parser returns it, before the feed's vendor and name are added. */
 export type VendorNote = Omit<VendorItem, "vendor" | "source" | "stableId">;
 
+/** AWS What's New joins its values in one <category> ("marketing:marchitecture/analytics,general:products/amazon-redshift"). */
+const categoryValues = (categories: string[] = []): string[] =>
+  categories.flatMap((c) => c.split(",").map((v) => v.trim()));
+
 async function fetchRssNotes(feed: DataFeed): Promise<VendorNote[]> {
   const items = await fetchRssFeed(feed.url, vendorText);
   const wanted = feed.categories;
   return items
-    .filter((i) => !wanted || i.categories?.some((c) => wanted.includes(c)))
+    .filter((i) => !wanted || categoryValues(i.categories).some((c) => wanted.includes(c)))
     .map((i) => ({
       id: i.id,
       title: i.title,
@@ -174,6 +182,43 @@ const VENDOR_MAX_AGE_DAYS = 7;
 export const loadDataState = (file = DATA_STATE_FILE): DataState | null => loadReportedState(file);
 
 /**
+ * Data Stack's state: the releases (`release:<repo>@<tag>`) and community posts (`post:<linkKey>`)
+ * it showed. It has no vendor items, so it holds no `actions`.
+ */
+export const DATA_STACK_STATE_FILE = path.join("digests", "data-stack-state.json");
+
+/**
+ * Data Stack's state, pruned like every reported state. Until the page's first save, the shared data
+ * state's `release:` and `post:` keys stand in: the data page showed them before the split
+ * (2026-12), so a release of the week or a post shown the day before is not shown again.
+ */
+export function loadDataStackState(
+  dateStr: string,
+  file = DATA_STACK_STATE_FILE,
+  sharedFile = DATA_STATE_FILE,
+): DataState {
+  const own = loadReportedState<DataState>(file);
+  const seed = Object.fromEntries(
+    Object.entries(loadDataState(sharedFile)?.reported ?? {}).filter(
+      ([k]) => k.startsWith("release:") || k.startsWith("post:"),
+    ),
+  );
+  const { reported } = nextReportedState(own ?? { reported: seed }, [], dateStr);
+  return { reported };
+}
+
+/**
+ * Data Stack's `VendorData`: no vendor feed, so no item, trace or verdicts, only its state. The
+ * data page builder reads the shown releases and posts from `nextState` and saves it.
+ */
+export const stackVendorData = (state: DataState): VendorData => ({
+  items: [],
+  fetchSuccess: true,
+  nextState: state,
+  observedState: state,
+});
+
+/**
  * The state's StateItem: it dates an item by `published`. A note is keyed
  * on dedupeKey, not its id: Databricks lists a note under two guids and the run
  * keeps whichever comes first. A `stable_id` feed's note (Fabric, Azure
@@ -284,7 +329,7 @@ export async function fetchVendorData(
   const matchers = trackedProjects.map(agentMatcher);
   const tracked = (i: VendorItem) => matchers.some((re) => re.test(`${i.title} ${i.description}`));
   let counts: Record<string, number | null> = {};
-  return collectNewItems({
+  const data: VendorData = await collectNewItems({
     tag: "data",
     state,
     dateStr,
@@ -338,4 +383,5 @@ export async function fetchVendorData(
       return { ...selection, alsoNew: selection.alsoNew?.filter((i) => !COMING_SOON_RE.test(i.title)) };
     },
   });
+  return data;
 }

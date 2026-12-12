@@ -118,7 +118,7 @@ describe("buildWeekSource", () => {
 
     const { text } = await buildWeekSource([day("2026-11-10", [note], { "ai-data": page })], [], noGitHub);
 
-    expect(text).toContain("digest: shown under Data Engineering › Databricks · ⚠️ · 🤖");
+    expect(text).toContain("digest: shown under Data Platforms › Databricks · ⚠️ · 🤖");
   });
 
   it("lists a note that is also an open Action required row once, as the note, with the end date", async () => {

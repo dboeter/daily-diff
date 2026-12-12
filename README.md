@@ -25,9 +25,9 @@ A diff shows what changed and leaves the rest alone. The digest does the same: a
 
 ## How it thinks
 
-**A page is a topic.** Agents, models, policy and data engineering each have a page. A story goes to the page of its topic, whether it surfaced in a changelog, on Hacker News or in a government register.
+**A page is a topic.** Agents, models, policy, data platforms and the open-source data stack each have a page. A story goes to the page of its topic, whether it surfaced in a changelog, on Hacker News or in a government register.
 
-**Tracked first, then Spotted.** A daily page starts with what it follows by name. For a project that is its releases, the issues that drew the most reactions that day and the news about it. For a lab, a vendor or a legislature it is what they published. The agents, models and data pages then add Spotted, the best community stories on their topic. The tracked list is a deliberate choice. The weekly Trends page suggests candidates, and a person adds them.
+**Tracked first, then Spotted.** A daily page starts with what it follows by name. For a project that is its releases, the issues that drew the most reactions that day and the news about it. For a lab, a vendor or a legislature it is what they published. The agents, models and two data pages then add Spotted, the best community stories on their topic. The tracked list is a deliberate choice. The weekly Trends page suggests candidates, and a person adds them.
 
 **Every item is news once.** An item a page showed is settled. A bill or a vendor note returns when it reaches its next stage.
 
@@ -48,7 +48,8 @@ A diff shows what changed and leaves the rest alone. The digest does the same: a
 | AI Agents        | daily   | Releases, hot issues and news of the coding agents and agent tooling it tracks                         |
 | AI Models & Labs | daily   | New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models  |
 | Data & AI Policy | daily   | New data and AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates |
-| Data Engineering | daily   | Vendor changes that need action, release notes and the open-source data stack                          |
+| Data Platforms   | daily   | Databricks, Snowflake, Azure / Fabric, AWS and GCP: vendor changes that need action and release notes  |
+| Data Stack       | daily   | Releases, hot issues and news of the open-source data stack it tracks, and posts from its blogs        |
 | Trends           | Mondays | What is rising: tools, models, papers and the week's most discussed stories                            |
 | Weekly Diff      | Mondays | One article on what changed in the week and what it means                                              |
 
@@ -129,7 +130,7 @@ The projects Daily Diff follows by name. The lists live in `config.yml`, and a p
 </details>
 
 <details>
-<summary>Data engineering</summary>
+<summary>Data Platforms (Databricks, Snowflake) and Data Stack (the open-source data stack)</summary>
 
 <!-- tracked:databricks -->
 <!-- generated from config.yml: edit config.yml, then run pnpm readme -->
@@ -180,6 +181,8 @@ The projects Daily Diff follows by name. The lists live in `config.yml`, and a p
 | DuckDB             | [duckdb/duckdb](https://github.com/duckdb/duckdb)                                                 |
 | Polars             | [pola-rs/polars](https://github.com/pola-rs/polars)                                               |
 | Trino              | [trinodb/trino](https://github.com/trinodb/trino)                                                 |
+| Apache Spark       | [apache/spark](https://github.com/apache/spark)                                                   |
+| Apache Arrow       | [apache/arrow](https://github.com/apache/arrow)                                                   |
 | Great Expectations | [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations) |
 | Soda Core          | [sodadata/soda-core](https://github.com/sodadata/soda-core)                                       |
 | OpenLineage        | [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage)                             |

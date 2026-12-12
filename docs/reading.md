@@ -31,4 +31,4 @@ The `Deploy MCP` workflow deploys it on pushes to `main` that touch `mcp/`; new 
 
 ## Telegram and Teams
 
-With `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` set, each run sends a Telegram message linking every report with its highlights, then up to 5 Coming up items. With `TEAMS_WEBHOOK_URL` set, the Data Engineering highlights go to a Teams channel as an Adaptive Card. Either one unset is skipped silently.
+With `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` set, each run sends a Telegram message linking every report with its highlights, then up to 5 Coming up items. With `TEAMS_WEBHOOK_URL` set, the highlights of both data pages, Data Platforms and Data Stack, go to a Teams channel as one Adaptive Card; a skipped page is left out. Either one unset is skipped silently.

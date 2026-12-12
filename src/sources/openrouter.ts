@@ -16,6 +16,7 @@
 
 import { nowMs } from "../core/clock.ts";
 import { newItems, type ReportedState } from "../core/report-state.ts";
+import type { AlsoLink } from "../core/lines.ts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -66,6 +67,10 @@ export interface OpenRouterListedModel {
   contextLength: number;
   /** The catalog model this entry is a variant of (a batch copy, a Pro mode), else null (`variantBase`). */
   base: string | null;
+  /** Lines the same-event check dropped as repeats of this one, linked after it (`alsoText`). */
+  also?: AlsoLink[];
+  /** The same-event check dropped its row: saved as listed, never shown (`buildModelsPage`). */
+  repeat?: true;
 }
 
 /** A New on OpenRouter row: one model, its other new entries as variants (`foldVariants`). */

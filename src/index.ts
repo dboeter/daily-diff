@@ -49,12 +49,44 @@ import {
 } from "./reports/project-news.ts";
 import { judgeNewsAbout, loadAboutVerdicts, saveAboutVerdicts } from "./reports/news-about.ts";
 import {
+  dropLineRepeats,
   dropSameDayNewsRepeats,
   dropSameDayRepeats,
   dropShownRepeats,
+  lineEarlier,
+  dropPostRepeats,
+  storyLine,
   loadSameEventVerdicts,
+  sameEventTraceFile,
   saveSameEventVerdicts,
+  type Earlier,
 } from "./spotted/same-event.ts";
+import {
+  earlierDayLines,
+  linesSince,
+  loadShownLines,
+  type ShownLine,
+  nextShownLines,
+  saveShownLines,
+  type AlsoLink,
+  type Line,
+  type SameItem,
+} from "./core/lines.ts";
+import {
+  applyLineCheck,
+  attachAlso,
+  lineAlso,
+  storyAlso,
+  storyLineOf,
+  trackedLines,
+  type ProjectFetch,
+} from "./reports/day-lines.ts";
+import {
+  nextReleasesState,
+  releaseStateItem,
+  RELEASES_STATE_FILE,
+  withoutShownReleases,
+} from "./core/shown-releases.ts";
 import { buildSpottedSummariesPrompt, pageHighlights } from "./reports/prompts-pages.ts";
 import {
   generateOr,
@@ -74,12 +106,14 @@ import {
   buildWeeklyReport,
   buildPolicyReport,
   buildDataReport,
+  buildDataStackReport,
   buildAgentsReport,
   hasDataNews,
   labPosts,
   labPostsWithStoryText,
   LAB_POSTS_MAX,
   MODELS_STATE_FILE,
+  type CommunityInput,
   type SavedReport,
 } from "./reports/pages.ts";
 import {
@@ -96,7 +130,13 @@ import { fetchArxivData, saveArxivState, type ArxivData } from "./sources/arxiv.
 import { loadResearchState, nextResearchState, saveResearchState, weekPapers } from "./trending/research.ts";
 import { fetchPolicyData, loadPolicyState, type PolicyData } from "./policy/items.ts";
 import { isDataLaw } from "./policy/relevance.ts";
-import { fetchVendorData, loadDataState, type VendorData } from "./data/vendors.ts";
+import {
+  fetchVendorData,
+  loadDataStackState,
+  loadDataState,
+  stackVendorData,
+  type VendorData,
+} from "./data/vendors.ts";
 import {
   fetchCommunityPosts,
   judgeCommunityPosts,
@@ -104,6 +144,7 @@ import {
   newsPosts,
   unshownPosts,
   type CommunityPost,
+  type CommunityRow,
 } from "./data/community.ts";
 import { buildComingUp } from "./reports/coming-up.ts";
 import { buildCandidates, candidatesFile } from "./reports/candidates.ts";
@@ -135,6 +176,7 @@ import {
   saveSpottedVerdicts,
   spottedTraceFile,
   PAGE_OF_TOPIC,
+  topicProbability,
 } from "./spotted/topics.ts";
 import {
   judgeSecurityStories,
@@ -143,17 +185,31 @@ import {
   securityTraceFile,
   type Placement,
 } from "./security/stories.ts";
-import { DATA_SECTION_KEYS, loadConfig, type SectionKey } from "./core/config.ts";
+import {
+  DATA_PAGE_IDS,
+  DATA_PAGE_OF_SECTION,
+  DATA_SECTION_KEYS,
+  loadConfig,
+  type DataPageId,
+  type SectionKey,
+} from "./core/config.ts";
 import { resolvePagesUrl } from "./cli/notify.ts";
 import { toUtcDateStr, toUtcStr, isWeeklyRun, weekSince } from "./core/date.ts";
 import { pinClock } from "./core/clock.ts";
 import { installFetchLog } from "./core/recording.ts";
+import {
+  fetchTagReleases,
+  loadTagReleasesState,
+  saveTagReleasesState,
+  type TagReleasesState,
+} from "./core/tag-releases.ts";
 import {
   LIVE_REPORT_IDS,
   MSG,
   PROJECT_SCOPE,
   REPORTS,
   reportIssueTitle,
+  type ReportId,
   SECURITY,
   SPOTTED,
 } from "./core/strings.ts";
@@ -164,6 +220,8 @@ import {
 
 const CONFIG = loadConfig();
 const DATA_SECTIONS = DATA_SECTION_KEYS.map((key) => CONFIG[key]);
+/** Each data page's Spotted rows. */
+const SPOTTED_OF_DATA_PAGE: Record<DataPageId, SpottedPage> = { "ai-data": "data", "data-stack": "stack" };
 const AGENTS = CONFIG.agents.repos;
 const INFRA_REPOS = CONFIG.infra.repos;
 
@@ -182,9 +240,6 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 // ---------------------------------------------------------------------------
 // Phase 1: Fetch
 // ---------------------------------------------------------------------------
-
-/** A project's releases and hot issues; agent news is matched after every source is in. */
-type ProjectFetch = Omit<ProjectActivity, "news">;
 
 /**
  * Prereleases sent to the model per project that has never shipped a stable
@@ -217,11 +272,19 @@ async function fetchProject(
   cfg: RepoConfig,
   since: Date,
   hot: HotIssueRun,
+  tags: { state: TagReleasesState; now: Date },
   weekSince?: Date,
 ): Promise<ProjectFetch> {
   try {
+    const releaseFetch =
+      cfg.releases === "tags"
+        ? fetchTagReleases(cfg.repo, tags.state, tags.now).then((all) => ({
+            recent: all.filter((r) => new Date(r.published_at) >= (weekSince ?? since)),
+            noStableYet: false,
+          }))
+        : fetchRecentReleases(cfg.repo, weekSince ?? since);
     const [{ recent, noStableYet }, hotIssues] = await Promise.all([
-      fetchRecentReleases(cfg.repo, weekSince ?? since).then(async (r) => ({
+      releaseFetch.then(async (r) => ({
         ...r,
         recent: await Promise.all(r.recent.map(withAnnouncement)),
       })),
@@ -261,6 +324,8 @@ async function fetchAllData(
   /** A Hacker News story out of the Spotted pool: a page showed it or a copy of its link (`isFresh`). */
   hnShown: (story: HnStory) => boolean,
   hot: HotIssueRun,
+  /** `releases: tags` repos: the first-sight dates, updated in place (`src/core/tag-releases.ts`). */
+  tagState: TagReleasesState,
 ): Promise<{
   agentFetches: ProjectFetch[];
   infraFetches: ProjectFetch[];
@@ -280,6 +345,7 @@ async function fetchAllData(
   modelCatalog: ModelCatalog | null;
 }> {
   const daySince = new Date(now.getTime() - DAY_MS);
+  const tags = { state: tagState, now };
   // The data report's Releases this week: its repos release about weekly, so a 24h window saw none on most days.
   const weekSince = new Date(now.getTime() - 7 * DAY_MS);
   console.log(
@@ -303,11 +369,11 @@ async function fetchAllData(
     lobstersData,
     modelCatalog,
   ] = await Promise.all([
-    Promise.all(AGENTS.map((cfg) => fetchProject(cfg, daySince, hot))),
-    Promise.all(INFRA_REPOS.map((cfg) => fetchProject(cfg, daySince, hot))),
+    Promise.all(AGENTS.map((cfg) => fetchProject(cfg, daySince, hot, tags))),
+    Promise.all(INFRA_REPOS.map((cfg) => fetchProject(cfg, daySince, hot, tags))),
     Promise.all(
       DATA_SECTIONS.map((s) =>
-        Promise.all(s.repos.map((cfg) => fetchProject(cfg, daySince, hot, weekSince))),
+        Promise.all(s.repos.map((cfg) => fetchProject(cfg, daySince, hot, tags, weekSince))),
       ),
     ),
     // No fetcher here throws: each returns its empty value (fetchSuccess false) on a failure.
@@ -391,6 +457,7 @@ async function main(): Promise<void> {
 
   // 1. Fetch all data in parallel
   const labsState = loadLabsState();
+  const tagState = loadTagReleasesState();
   // Before the fetch: HN's cut counts only the stories no page has shown.
   const spottedLog = loadSpottedLog();
   const inPool = isFresh(spottedLog, dateStr);
@@ -409,20 +476,20 @@ async function main(): Promise<void> {
     ),
   };
   const {
-    agentFetches,
-    infraFetches,
-    dataFetches,
-    labsResults,
+    agentFetches: fetchedAgents,
+    infraFetches: fetchedInfra,
+    dataFetches: fetchedData,
+    labsResults: fetchedLabs,
     trendingData,
     hnData,
     arxivData,
-    policyData,
-    vendorData,
+    policyData: fetchedPolicy,
+    vendorData: fetchedVendor,
     communityData,
     hfData,
     devtoData,
     lobstersData,
-    modelCatalog,
+    modelCatalog: fetchedCatalog,
   } = await fetchAllData(
     now,
     dateStr,
@@ -430,16 +497,89 @@ async function main(): Promise<void> {
     weekly,
     (s) => !inPool({ id: `hn:${s.id}`, url: s.url }),
     hotIssueRun,
+    tagState,
   );
+  // Saved whether or not a page is published, as the labs state: a tag is new once, the day it is first seen.
+  saveTagReleasesState(tagState);
   console.log(`  ${hotIssueCallsLine(hotIssueRun.calls)}`);
+
+  // One event, one line (.scratch/same-event-all/spec.md). The same item, in code: a release an
+  // earlier day showed (the Data & AI Policy and vendor copies are left out in their fetch). Then the same
+  // event, by Jev: each Tracked line against the lines above it today and on the last two published
+  // days (`dropLineRepeats`); the stories are checked in the steps below, against these lines too.
+  const releasesState = loadReportedState(RELEASES_STATE_FILE);
+  const sameItems: SameItem[] = [...(fetchedPolicy.sameItems ?? [])];
+  const unshown = (f: ProjectFetch): ProjectFetch => {
+    const { project, dropped } = withoutShownReleases(f, releasesState, dateStr);
+    sameItems.push(...dropped);
+    return project;
+  };
+  // Data Stack's own state: the releases and community posts it showed.
+  const dataStackState = loadDataStackState(dateStr);
+  const fetchedTracked = {
+    agents: fetchedAgents.map(unshown),
+    infra: fetchedInfra.map(unshown),
+    data: fetchedData.map((s) => s.map(unshown)),
+    labs: fetchedLabs,
+    catalog: fetchedCatalog,
+    policy: fetchedPolicy,
+    vendor: fetchedVendor,
+    dataStack: dataStackState,
+  };
+  const shownLines = loadShownLines();
+  const shownEarlier = (l: ShownLine & { id: string }): Earlier => ({
+    id: l.id,
+    kind: l.kind,
+    title: l.title,
+    url: l.url,
+    ...(l.description ? { description: l.description } : {}),
+    day: l.shown,
+  });
+  const earlierDays = earlierDayLines(shownLines, dateStr).map(shownEarlier);
+  const lineCheck = await dropLineRepeats(
+    trackedLines(fetchedTracked, loadReportedState(MODELS_STATE_FILE), dateStr),
+    {
+      apiKey: process.env["TYPESAFE_API_KEY"],
+      cache: loadSameEventVerdicts(),
+      dateStr,
+      earlierDays,
+      // The models page lists LAB_POSTS_MAX posts: the rest is a count line, no line of its own.
+      caps: { lab_post: LAB_POSTS_MAX },
+    },
+  );
+  const {
+    agents: agentFetches,
+    infra: infraFetches,
+    data: dataFetches,
+    labs: labsResults,
+    catalog: modelCatalog,
+    policy: policyData,
+    vendor: vendorData,
+  } = applyLineCheck(fetchedTracked, new Set(lineCheck.repeats.map((l) => l.id)), dateStr);
+  // Today's kept Tracked lines: a story repeating one of them goes, they stay.
+  const trackedAbove = lineCheck.kept.map(lineEarlier);
+  // The kept line's links to the lines dropped as its repeats, by its id; set before the builders.
+  const also = new Map<string, AlsoLink[]>();
+  const addAlso = (of: Map<string, Earlier>, linkOf: (id: string) => AlsoLink | undefined) => {
+    for (const [id, kept] of of) {
+      const link = linkOf(id);
+      if (link) also.set(kept.id, [...(also.get(kept.id) ?? []), link]);
+    }
+  };
+  const repeatLines = new Map(lineCheck.repeats.map((l) => [l.id, l]));
+  addAlso(lineCheck.of, (id) => {
+    const l = repeatLines.get(id);
+    return l && lineAlso(l);
+  });
   const stories = storiesFrom(hnData, lobstersData, devtoData);
   const carried = carriedStories(spottedLog, stories, dateStr);
   // A story on an event a page showed on an earlier day leaves the pool before news matching, so
   // a repeat is neither project news nor Spotted. Today's repeats are removed after selection.
   const shownRepeats = await dropShownRepeats(freshStories([...stories, ...carried], spottedLog, dateStr), {
     log: spottedLog,
+    earlierLines: earlierDays,
     apiKey: process.env["TYPESAFE_API_KEY"],
-    cache: loadSameEventVerdicts(),
+    cache: lineCheck.nextCache,
     dateStr,
   });
   const fresh = shownRepeats.kept;
@@ -459,7 +599,16 @@ async function main(): Promise<void> {
   // The community feeds' posts no earlier report showed (`unshownPosts`: a post stays in its feed for
   // 7 days, and is news once) are judged before news matching: the release and technical ones are
   // data news candidates (a DuckDB blog post is DuckDB news; a vendor's customer story is not).
-  const posts = unshownPosts(communityData.posts, vendorData.nextState.reported, dateStr);
+  // Each data page keeps its own state. A post is recorded on the page that showed it: its feed's
+  // (config `page`), or the page of the project that took it as news, which can be the other one. So
+  // a post is unshown only when neither page's state has it from an earlier day.
+  const feedPage = new Map(CONFIG.data.community.map((f) => [f.name, f.page]));
+  const pageOfPost = (p: CommunityPost): DataPageId => feedPage.get(p.source) ?? "data-stack";
+  const posts = unshownPosts(
+    unshownPosts(communityData.posts, vendorData.nextState.reported, dateStr),
+    dataStackState.reported,
+    dateStr,
+  );
   const communityJudgment = await judgeCommunityPosts(posts, {
     apiKey: process.env["TYPESAFE_API_KEY"],
     cache: loadCommunityVerdicts(),
@@ -486,7 +635,12 @@ async function main(): Promise<void> {
   );
   // Two outlets on one event are one news bullet: a story repeating a higher-ranked news story's
   // event leaves its pool's news (and stays out of Spotted, its link being matched).
-  const sameEventOpts = { apiKey: process.env["TYPESAFE_API_KEY"], dateStr };
+  const sameEventOpts = { apiKey: process.env["TYPESAFE_API_KEY"], dateStr, above: trackedAbove };
+  const storyById = new Map(fresh.map((s) => [s.id, s]));
+  const storyLink = (id: string) => {
+    const s = storyById.get(id);
+    return s && storyAlso(s);
+  };
   const newsIds = (news: Map<string, NewsItem[]>) =>
     new Set([...news.values()].flat().flatMap((n) => (n.id ? [n.id] : [])));
   const agentsNewsRepeats = await dropSameDayNewsRepeats(
@@ -494,10 +648,11 @@ async function main(): Promise<void> {
     "agents",
     { ...sameEventOpts, cache: shownRepeats.nextCache },
   );
-  const withoutRepeats = (news: Map<string, NewsItem[]>, repeats: Story[]) => {
+  const withoutRepeats = (news: Map<string, NewsItem[]>, repeats: { id: string }[]) => {
     const ids = new Set(repeats.map((s) => s.id));
     return new Map([...news].map(([k, items]) => [k, items.filter((n) => !n.id || !ids.has(n.id))]));
   };
+  addAlso(agentsNewsRepeats.of, storyLink);
   const projectNews = withoutRepeats(matchedProjectNews, agentsNewsRepeats.repeats);
   const withNews = (f: ProjectFetch): ProjectActivity => ({ ...f, news: projectNews.get(f.config.id) ?? [] });
   const agentActivities = agentFetches.map(withNews);
@@ -507,12 +662,43 @@ async function main(): Promise<void> {
   // the project it names first. The release and technical community posts join it; the posts no
   // project takes are the data report's News & discussion candidates.
   const matchedDataNews = matchProjectNews(dataProjects, dataSources, FIRST_NAMED, about.notAbout);
+  // The feed posts a data project took as news are compared too, after the stories.
+  const newsPostsMatched = dataSources.posts.filter((p) => newsIds(matchedDataNews).has(p.id));
+  // The agents page comes first: its kept news is above the data pool's (one story in both pools
+  // is one id, never its own repeat; the pools claim links apart on purpose).
+  const agentsNewsIds = newsIds(projectNews);
   const dataNewsRepeats = await dropSameDayNewsRepeats(
     fresh.filter((s) => newsIds(matchedDataNews).has(s.id)),
     "data",
-    { ...sameEventOpts, cache: agentsNewsRepeats.nextCache },
+    {
+      ...sameEventOpts,
+      above: [
+        ...trackedAbove,
+        ...fresh.filter((s) => agentsNewsIds.has(s.id)).map((s) => storyLine(s, "project_news")),
+      ],
+      cache: agentsNewsRepeats.nextCache,
+      posts: newsPostsMatched,
+      earlierLines: earlierDays,
+    },
   );
-  const dataNews = withoutRepeats(matchedDataNews, dataNewsRepeats.repeats);
+  const postById = new Map(newsPostsMatched.map((p) => [p.id, p]));
+  const keptNewsPosts = newsPostsMatched
+    .filter((p) => !dataNewsRepeats.postRepeats.includes(p.id))
+    .map((p): Earlier => ({
+      id: p.id,
+      kind: "feed_post",
+      title: p.title,
+      url: p.url,
+      description: p.description,
+    }));
+  addAlso(dataNewsRepeats.of, (id) => {
+    const p = postById.get(id);
+    return p ? { label: p.source, url: p.url } : storyLink(id);
+  });
+  const dataNews = withoutRepeats(matchedDataNews, [
+    ...dataNewsRepeats.repeats,
+    ...dataNewsRepeats.postRepeats.map((id) => ({ id })),
+  ]);
   const dataSections = DATA_SECTION_KEYS.map((key, i) => ({
     key,
     subject: CONFIG[key].subject,
@@ -521,6 +707,17 @@ async function main(): Promise<void> {
       news: dataNews.get(f.config.id) ?? [],
     })),
   }));
+  // Data Platforms holds the vendor-owned repos, Data Stack the open-source stack.
+  const sectionsOf = (page: DataPageId) => dataSections.filter((s) => DATA_PAGE_OF_SECTION[s.key] === page);
+  const dataPageOfProject = new Map(
+    dataSections.flatMap((s) => s.activities.map((a) => [a.config.id, DATA_PAGE_OF_SECTION[s.key]] as const)),
+  );
+  const stackVendor = stackVendorData(dataStackState);
+  // Each data page's skip rule, known before the builders run: Spotted rows on a skipped page do not show.
+  const dataPageHasNews: Record<DataPageId, boolean> = {
+    "ai-data": hasDataNews(sectionsOf("ai-data"), vendorData, dateStr),
+    "data-stack": hasDataNews(sectionsOf("data-stack"), stackVendor, dateStr),
+  };
 
   // Spotted: the fresh stories whose link no project in either pool took as news and no lab post
   // the models page lists is, routed to their topic's page.
@@ -555,7 +752,8 @@ async function main(): Promise<void> {
   };
   const probabilityOf = (s: Story): number | undefined => {
     const topic = routing.topics.get(s.id);
-    return topic ? routing.judgment.verdicts.get(s.id)?.answers.topic.probabilities?.[topic] : undefined;
+    const answers = routing.judgment.verdicts.get(s.id)?.answers;
+    return topic && answers ? topicProbability(answers, topic) : undefined;
   };
   // Spotted rows and the Overview's policy list and "Also talked about" (stories routed to a topic
   // with no page); a row that repeats an event shown above it today (project news first) is removed
@@ -580,14 +778,20 @@ async function main(): Promise<void> {
         shown: [...rows, ...candidates.filter((s) => talkedIds.has(s.id))],
       };
     },
-    { ...sameEventOpts, cache: dataNewsRepeats.nextCache },
+    {
+      ...sameEventOpts,
+      // The news posts kept show too: a row repeating one goes.
+      above: [...trackedAbove, ...keptNewsPosts],
+      cache: dataNewsRepeats.nextCache,
+    },
   );
+  addAlso(sameDay.of, storyLink);
   const { rows: spottedRows, talked: talkedAbout, dropped: spottedDropped } = sameDay.selection;
   for (const s of sameDay.repeats) spottedDropped.set(s.id, "repeat");
   const spottedOf = (page: SpottedPage) => spottedRows.filter((r) => r.page === page);
   // Trends' Most discussed leaves out what today's pages show: a skipped data page shows no Spotted
   // rows (a data page with project news is never skipped, nor a models page with a lab post).
-  const discussed = weekly
+  const weekDiscussed = weekly
     ? mostDiscussed(
         spottedLog,
         dateStr,
@@ -595,14 +799,40 @@ async function main(): Promise<void> {
           ...shownNews,
           ...pool.lab,
           ...talkedAbout,
-          ...(hasDataNews(dataSections, vendorData, dateStr)
-            ? spottedRows
-            : spottedRows.filter((r) => r.page !== "data")),
+          ...spottedRows.filter(
+            (r) =>
+              (r.page !== "data" || dataPageHasNews["ai-data"]) &&
+              (r.page !== "stack" || dataPageHasNews["data-stack"]),
+          ),
         ],
         (id) => spottedVerdicts?.items[id]?.answers.topic.choice,
         since,
       )
     : [];
+  // Most discussed: the week's stories no page showed, each against today's lines, the lines shown
+  // since the last Trends page and the rows above it; a repeat is not listed.
+  let sameEventCache = sameDay.nextCache;
+  const discussedCheck = await dropPostRepeats(weekDiscussed, {
+    ...sameEventOpts,
+    kind: "spotted_story",
+    key: "#discussed",
+    cache: sameEventCache,
+    above: [
+      ...trackedAbove,
+      ...keptNewsPosts,
+      ...shownNews.map((s) => storyLine(s, "project_news")),
+      ...spottedRows.map((s) => storyLine(s)),
+      ...talkedAbout.map((t): Earlier => ({ id: t.id, kind: "talked_about", title: t.title, url: t.url })),
+    ],
+    earlierLines: linesSince(shownLines, since, dateStr).map(shownEarlier),
+  });
+  sameEventCache = discussedCheck.nextCache;
+  const discussed = weekDiscussed.filter((s) => !discussedCheck.repeats.includes(s.id));
+  const discussedById = new Map(weekDiscussed.map((s) => [s.id, s]));
+  addAlso(discussedCheck.of, (id) => {
+    const s = discussedById.get(id);
+    return s && { label: SPOTTED.sources[s.source], url: s.discussionUrl };
+  });
 
   // 2. The agents report's two sections and the story summaries of every page's Spotted rows and
   // Trends' Most discussed (one call, before the page builders: their Highlights calls see their
@@ -624,6 +854,119 @@ async function main(): Promise<void> {
       : "",
   ]);
   const spottedSummaryMap = dropTitleRestatements(parseRowSummaries(spottedSummaries), storyRows, "spotted");
+  attachAlso(also, {
+    activities: [...agentActivities, ...infraActivities, ...dataSections.flatMap((s) => s.activities)],
+    labs: shownLabs,
+    catalog: modelCatalog,
+    policy: policyData,
+    vendor: vendorData,
+    stories: [...spottedRows, ...talkedAbout, ...discussedRows],
+  });
+  // News & discussion: each data page's selected rows, against everything that shows today, the
+  // rows above them and the last two published days (`dropPostRepeats`), inside the builder, once
+  // its selection is made. The verdicts carry on from the steps above. Data Platforms comes first in
+  // reading order, so Data Stack's check waits for its check (or for its builder, which makes none
+  // when the page is skipped) and compares with its rows too: the two builders run at the same time.
+  const discussion: Record<DataPageId, CommunityRow[]> = { "ai-data": [], "data-stack": [] };
+  const discussionChecks: Awaited<ReturnType<typeof dropPostRepeats>>[] = [];
+  let platformsChecked = () => {};
+  const platformsDone = new Promise<void>((resolve) => (platformsChecked = resolve));
+  const postEarlier = (r: CommunityRow): Earlier => ({
+    id: r.id,
+    kind: "feed_post",
+    title: r.title,
+    url: r.url,
+    description: r.description,
+  });
+  const dropDiscussionRepeats =
+    (page: DataPageId) =>
+    async (rows: CommunityRow[]): Promise<ReadonlySet<string>> => {
+      if (page === "data-stack") await platformsDone;
+      try {
+        const check = await dropPostRepeats(rows, {
+          ...sameEventOpts,
+          cache: sameEventCache,
+          above: [
+            ...trackedAbove,
+            ...keptNewsPosts,
+            ...shownNews.map((s) => storyLine(s, "project_news")),
+            ...spottedRows.map((s) => storyLine(s)),
+            ...talkedAbout.map((t): Earlier => ({
+              id: t.id,
+              kind: "talked_about",
+              title: t.title,
+              url: t.url,
+            })),
+            // Trends' Most discussed is decided first (on a weekly run), so a post repeating one goes.
+            ...discussed.map((s) => storyLine(s)),
+            ...discussion["ai-data"].map(postEarlier),
+          ],
+          earlierLines: earlierDays,
+        });
+        sameEventCache = check.nextCache;
+        discussionChecks.push(check);
+        discussion[page] = rows.filter((r) => !check.repeats.includes(r.id));
+        // The other pages are built at the same time: only this page's lines get a link here.
+        const byId = new Map(rows.map((r) => [r.id, r]));
+        const pageIds = new Set([
+          ...lineCheck.kept.filter((l) => l.page === page).map((l) => l.id),
+          ...sectionsOf(page).flatMap((s) =>
+            s.activities.flatMap((a) => a.news.flatMap((n) => (n.id ? [n.id] : []))),
+          ),
+          ...spottedOf(SPOTTED_OF_DATA_PAGE[page]).map((r) => r.id),
+          ...discussion[page].map((r) => r.id),
+        ]);
+        const links = new Map<string, AlsoLink[]>();
+        for (const [id, kept] of check.of) {
+          const p = byId.get(id);
+          if (p && pageIds.has(kept.id))
+            links.set(kept.id, [...(links.get(kept.id) ?? []), { label: p.source, url: p.url }]);
+        }
+        attachAlso(links, {
+          activities: sectionsOf(page).flatMap((s) => s.activities),
+          labs: [],
+          catalog: null,
+          policy: { ...policyData, items: [] },
+          vendor: page === "ai-data" ? vendorData : stackVendor,
+          stories: [...spottedOf(SPOTTED_OF_DATA_PAGE[page]), ...discussion[page]],
+        });
+        return new Set(check.repeats);
+      } finally {
+        if (page === "ai-data") platformsChecked();
+      }
+    };
+
+  // Each data page's community input. A post no project took goes to its feed's page (config
+  // `page`); one a project took is that project's page's: its News, or, when the section leaves it
+  // out, a News & discussion candidate there.
+  const matchedPostPage = new Map(
+    [...matchedDataNews].flatMap(([projectId, items]) =>
+      items.flatMap((n) =>
+        n.id?.startsWith("post:") ? [[n.id, dataPageOfProject.get(projectId)] as const] : [],
+      ),
+    ),
+  );
+  const communityOf = (page: DataPageId): CommunityInput => ({
+    feeds: CONFIG.data.community.filter((f) => f.page === page),
+    posts: posts.filter((p) => !matchedIds.has(p.id) && pageOfPost(p) === page),
+    matchedPosts: posts.filter(
+      (p) => matchedIds.has(p.id) && (matchedPostPage.get(p.id) ?? pageOfPost(p)) === page,
+    ),
+    counts: Object.fromEntries(
+      Object.entries(communityData.counts).filter(([feed]) => feedPage.get(feed) === page),
+    ),
+    judgment: communityJudgment,
+    dropRepeats: dropDiscussionRepeats(page),
+    // Every page's Spotted rows: a post whose link a story on any page shows is a repeat. And a
+    // news post the same-event check dropped: left out of its section, it is no candidate either.
+    taken: new Set([
+      ...spottedRows.map((r) => linkKey(r.url)),
+      ...dataNewsRepeats.postRepeats.flatMap((id) => {
+        const p = postById.get(id);
+        return p ? [linkKey(p.url)] : [];
+      }),
+    ]),
+  });
 
   // 3. Build every report
   if (!weekly) console.log("  [weekly] Trends page — not scheduled today, skipping.");
@@ -650,7 +993,7 @@ async function main(): Promise<void> {
     ),
     buildPolicyReport(policyData, utcStr, dateStr),
     buildDataReport(
-      dataSections,
+      sectionsOf("ai-data"),
       vendorData,
       policyData.items.filter((i) => isDataLaw(i, CONFIG.policy.dataLaw)),
       { rows: spottedOf("data"), summaries: spottedSummaryMap },
@@ -658,15 +1001,16 @@ async function main(): Promise<void> {
       dateStr,
       undefined,
       undefined,
-      {
-        feeds: CONFIG.data.community,
-        posts: posts.filter((p) => !matchedIds.has(p.id)),
-        matchedPosts: posts.filter((p) => matchedIds.has(p.id)),
-        counts: communityData.counts,
-        judgment: communityJudgment,
-        // Every page's Spotted rows: a post whose link a story on any page shows is a repeat.
-        taken: new Set(spottedRows.map((r) => linkKey(r.url))),
-      },
+      communityOf("ai-data"),
+    ).finally(platformsChecked),
+    buildDataStackReport(
+      sectionsOf("data-stack"),
+      dataStackState,
+      { rows: spottedOf("stack"), summaries: spottedSummaryMap },
+      utcStr,
+      dateStr,
+      undefined,
+      communityOf("data-stack"),
     ),
     ...(weekly
       ? [
@@ -704,34 +1048,179 @@ async function main(): Promise<void> {
   const pageActivities = [
     ...agentActivities,
     ...infraActivities,
-    ...(savedIds.has("ai-data") ? dataSections.flatMap((s) => s.activities) : []),
+    ...DATA_PAGE_IDS.flatMap((page) =>
+      savedIds.has(page) ? sectionsOf(page).flatMap((s) => s.activities) : [],
+    ),
   ];
   const dailyShown = new Set([
     ...talkedAbout.map((s) => s.id),
     ...spottedOf("agents").map((r) => r.id),
     ...(savedIds.has("ai-models") ? [...spottedOf("models"), ...pool.lab].map((s) => s.id) : []),
-    ...(savedIds.has("ai-data") ? spottedOf("data").map((r) => r.id) : []),
+    ...DATA_PAGE_IDS.flatMap((page) =>
+      savedIds.has(page) ? spottedOf(SPOTTED_OF_DATA_PAGE[page]).map((r) => r.id) : [],
+    ),
     ...pageActivities.flatMap((a) => a.news.flatMap((n) => (n.id ? [n.id] : []))),
   ]);
   const shownIds = [...dailyShown, ...(savedIds.has("ai-trends") ? discussed.map((s) => s.id) : [])];
   const cutIds = [...spottedDropped].flatMap(([id, reason]) => (reason === "cap" ? [id] : []));
   const repeatIds = [...[...shownRepeats.repeats, ...sameDay.repeats].map((s) => s.id), ...newsRepeatIds];
   saveSpottedLog(nextLog(spottedLog, stories, shownIds, dateStr, cutIds, repeatIds));
+  // A release or hot issue dropped as a repeat is recorded too: its event showed, so it never returns.
+  const droppedOf = (kind: Line["kind"]) =>
+    lineCheck.repeats.filter((l) => l.kind === kind).map((l) => ({ id: l.id, published: dateStr }));
   saveReportedState(
     nextHotIssuesState(
       hotIssuesState,
-      pageActivities.flatMap((a) => a.hotIssues.map((i) => hotIssueStateItem(a.config.repo, i))),
+      [
+        ...pageActivities.flatMap((a) => a.hotIssues.map((i) => hotIssueStateItem(a.config.repo, i))),
+        ...droppedOf("hot_issue"),
+      ],
       dateStr,
     ),
     HOT_ISSUES_STATE_FILE,
   );
+  saveReportedState(
+    nextReleasesState(
+      releasesState,
+      [
+        ...pageActivities.flatMap((a) =>
+          [...a.releases, ...a.previews].map((r) => releaseStateItem(a.config.repo, r)),
+        ),
+        ...droppedOf("release"),
+      ],
+      dateStr,
+    ),
+    RELEASES_STATE_FILE,
+  );
+  // The lines today's published pages show, for the next runs' same-event checks.
+  const pageOfReport: Record<SpottedPage, ReportId> = {
+    agents: "ai-agents",
+    models: "ai-models",
+    data: "ai-data",
+    stack: "data-stack",
+  };
+  if (shownLines) {
+    saveShownLines(
+      nextShownLines(
+        shownLines,
+        [
+          ...lineCheck.kept.filter((l) => savedIds.has(l.page as ReportId)),
+          ...pageActivities.flatMap((a) =>
+            a.news.flatMap((n): Line[] => {
+              const page = dataPageOfProject.get(a.config.id) ?? "ai-agents";
+              const s = n.id ? storyById.get(n.id) : undefined;
+              if (s) return [storyLineOf(s, "project_news", page)];
+              // A feed post (`post:` id); a trending repo has no id and is never compared.
+              const p = n.id ? postById.get(n.id) : undefined;
+              return p
+                ? [
+                    {
+                      id: p.id,
+                      kind: "feed_post",
+                      page,
+                      title: p.title,
+                      url: p.url,
+                      description: p.description,
+                      label: p.source,
+                    },
+                  ]
+                : [];
+            }),
+          ),
+          ...spottedRows
+            .filter((r) => savedIds.has(pageOfReport[r.page] as ReportId))
+            .map((r) => storyLineOf(r, "spotted_story", pageOfReport[r.page])),
+          ...talkedAbout.flatMap((t) => {
+            const s = storyById.get(t.id);
+            return s ? [storyLineOf(s, "talked_about", "overview")] : [];
+          }),
+          ...(savedIds.has("ai-trends") ? discussed : []).map((s) =>
+            storyLineOf(s, "spotted_story", "ai-trends"),
+          ),
+          ...DATA_PAGE_IDS.flatMap((page) =>
+            (savedIds.has(page) ? discussion[page] : []).map((r): Line => ({
+              id: r.id,
+              kind: "feed_post",
+              page,
+              title: r.title,
+              url: r.url,
+              description: r.description,
+              label: r.source,
+            })),
+          ),
+        ],
+        dateStr,
+      ),
+    );
+  }
   // Every repo's listed issues, published page or not, so each has a baseline tomorrow.
   saveItemsFile(
     nextHotIssueSnapshot(hotIssueRun.snapshot, hotIssueRun.seen, dateStr),
     HOT_ISSUES_SNAPSHOT_FILE,
   );
   if (routing.judgment.nextCache) saveSpottedVerdicts(routing.judgment.nextCache);
-  if (sameDay.nextCache) saveSameEventVerdicts(sameDay.nextCache);
+  if (sameEventCache) saveSameEventVerdicts(sameEventCache);
+  console.log(
+    `  Saved ${saveFile(
+      sameEventTraceFile({
+        dateStr,
+        sameItems,
+        lines: lineCheck.trace,
+        stories: [
+          ...shownRepeats.repeats.map((s) => ({
+            step: "earlier_days" as const,
+            story: s,
+            fields: shownRepeats.traceFields(s),
+          })),
+          ...[
+            ...agentsNewsRepeats.repeats,
+            ...dataNewsRepeats.repeats,
+            ...dataNewsRepeats.postRepeats.flatMap((id) => postById.get(id) ?? []),
+          ].map((s) => ({
+            step: "news" as const,
+            story: s,
+            of: agentsNewsRepeats.of.get(s.id) ?? dataNewsRepeats.of.get(s.id),
+          })),
+          ...sameDay.repeats.map((s) => ({
+            step: "same_day" as const,
+            story: s,
+            of: sameDay.of.get(s.id),
+            fields: sameDay.traceFields(s),
+          })),
+          ...discussedCheck.repeats.flatMap((id) => {
+            const s = discussedById.get(id);
+            return s
+              ? [
+                  {
+                    step: "discussed" as const,
+                    story: s,
+                    of: discussedCheck.of.get(id),
+                    fields: discussedCheck.trace.get(id),
+                  },
+                ]
+              : [];
+          }),
+          ...discussionChecks.flatMap((check) =>
+            check.repeats.flatMap((id) => {
+              const p = posts.find((x) => x.id === id);
+              return p
+                ? [
+                    {
+                      step: "discussion" as const,
+                      story: p,
+                      of: check.of.get(id),
+                      fields: check.trace.get(id),
+                    },
+                  ]
+                : [];
+            }),
+          ),
+        ],
+      }),
+      dateStr,
+      "same-event-trace.json",
+    )}`,
+  );
   console.log(
     `  Saved ${saveFile(
       spottedTraceFile(unmatched, routing, dailyShown, {
@@ -817,7 +1306,9 @@ async function main(): Promise<void> {
   console.log(`  Saved ${saveFile(JSON.stringify(talkedFile, null, 2), dateStr, "talked-about.json")}`);
   const candidates = buildCandidates({
     agents: [...agentFetches, ...infraFetches],
-    data: dataFetches.flat(),
+    data: DATA_SECTION_KEYS.flatMap((key, i) =>
+      dataFetches[i]!.map((p) => ({ ...p, page: DATA_PAGE_OF_SECTION[key] })),
+    ),
     // Yesterday's stories the cap alone cut are in today's Spotted pool too.
     stories: [...stories, ...carried],
     labs: shownLabs,
@@ -826,6 +1317,7 @@ async function main(): Promise<void> {
     modelsState: loadReportedState(MODELS_STATE_FILE),
     trending: trendingData.trendingRepos,
     posts: communityData.posts,
+    pageOfPost,
     policy: policyData.candidates ?? [],
     vendor: vendorData.candidates ?? [],
     actions: vendorData.nextState.actions ?? {},

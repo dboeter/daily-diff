@@ -1,6 +1,6 @@
 # Data & AI: one digest, two equal halves
 
-Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed in Roadbook, M-22 to M-27, one per milestone below. Milestone 3, Data & AI Policy (M-24), is built (results below); the others are not.
+Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed in Roadbook, M-22 to M-27, one per milestone below. Milestones 1 (M-22, the sources), 2 (M-23, the split) and 3 (M-24, Data & AI Policy) were built on 2026-12-12; the rest is not built.
 
 ## Why
 
@@ -48,6 +48,52 @@ Daily Diff reads as an AI digest with data engineering tacked on, though its mai
 
 Milestones 3 and 4 do not depend on 1 and 2 and can run beside them. 5 comes after 2 to 4, and 6 comes last. Each milestone updates the docs of what it changes, in the same change.
 
+## Baseline and the re-measure (milestone 1)
+
+Measured from the committed archive by `pnpm tsx scripts/data-baseline.ts FROM TO` (no network, no LLM call; the script's header defines each measure). Per week is per 7 digest days. A "quiet" project-day is a tracked project named in a "Quiet today" line or a "Nothing new from …" group on a published data page.
+
+| Measure                                        | Baseline, 2026-11-10..2026-12-10 | Two weeks after the sources ship |
+| ---------------------------------------------- | -------------------------------- | -------------------------------- |
+| Digest days (with a data page)                 | 28 (27)                          | not yet measured                 |
+| Data Spotted rows per week                     | 9.0 (36 rows)                    | not yet measured                 |
+| Data News & discussion rows per week           | 4.8 (19 rows)                    | not yet measured                 |
+| Open-source stack project-days "Quiet today"   | 90% (365 of 405)                 | not yet measured                 |
+| All tracked data project-days "Quiet today"    | 91% (637 of 702)                 | not yet measured                 |
+| Data page's share of `highlights.json` entries | 24% (44 of 187)                  | not yet measured                 |
+
+The "4 data rows" under Why counted only rows that open with a date: Spotted tables got their Date column on 2026-12-08. Counting every row, the data page held 36.
+
+## Data newsletters and blogs (milestone 1)
+
+Checked live on 2026-12-12 with the digest's own fetcher and parser (`fetchOk`, `parseFeedItems`), locally. A candidate is added when its feed answers, at least half of its posts of the last 60 days are on data topics (judged by title), it is not vendor marketing, and it is not on Substack (Substack answers 403 to GitHub Actions: `../data-watch/spec.md`). A quiet feed that is wholly on topic is added: it costs nothing when quiet. Added: Postgres Weekly, the Apache DataFusion blog, the Apache Hudi blog, Jack Vanlightly and Andy Pavlo (`data.community` in `config.yml`, each with its measure).
+
+| Candidate                           | Why it is out                                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------------ |
+| Data Engineering Weekly             | Substack (custom domain); 13 posts in 60 days, all on topic                    |
+| Seattle Data Guy                    | Substack; 4 posts in 60 days                                                   |
+| Joe Reis                            | Substack; 11 posts in 60 days, about half on data, the rest events and careers |
+| Materialized View (Chris Riccomini) | Substack; no post since 2025-09                                                |
+| Data News (blef.fr)                 | No feed found: `/rss/`, `/feed`, `/rss.xml` answer 404                         |
+| Start Data Engineering              | No feed found: `/index.xml`, `/rss.xml`, `/feed.xml` answer 404                |
+| Data Engineering Podcast            | Its feed answers 410                                                           |
+| Apache Iceberg, Spark and Kafka     | No blog feed (404); Spark is tracked as a repo instead (milestone 1)           |
+| Apache Arrow blog                   | Release announcements only (10 of 10)                                          |
+| Planet PostgreSQL                   | ~15 posts a day, many vendor posts; Postgres Weekly curates it                 |
+| Phil Eaton                          | 3 of 8 posts in 60 days on databases                                           |
+| Marc Brooker                        | 1 of 5 posts in 60 days on data systems; the rest systems correctness          |
+| Murat Demirbas (Metadata)           | 3 of 10 posts in 60 days on databases; the rest TLA+ and LLMs                  |
+| Robin Moffatt (rmoff.net)           | 2 of 5 posts in 60 days on data (the monthly "Interesting links")              |
+| Netflix Tech Blog                   | 3 of 10 posts in 60 days on data; the rest media, ML and platform              |
+| Airbnb Tech Blog                    | 3 posts in 60 days                                                             |
+| Uber Engineering                    | Its feed answers 406                                                           |
+| Data Elixir                         | 1 item in its feed, none in 60 days                                            |
+
+## Data projects to track (milestone 1)
+
+Shown to the maintainer on 2026-12-12 with their stable GitHub releases from 2026-09-12 to 2026-12-12. Approved: **Apache Spark** (required) and **Apache Arrow** (apache/arrow, 2). Not picked: the AI data tools LanceDB (5), Qdrant (5), Milvus (13) and Unstructured (19), since the maintainer does not know them; Apache Hudi (2), Apache Paimon (2) and Apache Superset (2). Left out before the list: ClickHouse (100 releases in 90 days, too noisy), Chroma (none since 2026-05), Airbyte (none since 2025-10).
+
+Spark publishes no GitHub releases, only tags, and a final tag points at its last rc commit. The maintainer chose tag-based releases now over news only: a repo with `releases: tags` reads its stable tags and dates each the day a run first sees it (`src/core/tag-releases.ts`). DataFusion, Flink, pgvector and sqlglot are tags-only too, so they could be tracked the same way later.
+
 ## Defaults
 
 The maintainer did not decide these. Each can be overruled at its milestone.
@@ -57,6 +103,45 @@ The maintainer did not decide these. Each can be overruled at its milestone.
 - **The Policy scope**: AI; data protection and privacy; data sharing and access (Data Act, Data Governance Act, EHDS); cloud and data sovereignty; the cybersecurity rules that bind data platforms (NIS2, the CRA).
 - **The EU data law links stay on Data Platforms**, fed by the broader Policy page, so the Teams readers keep them.
 - **News & discussion per feed.** Each `data.community` feed names its page; a platform feed (Snowflake on Medium) goes to Data Platforms.
+
+## Not planned
+
+Ideas from the brainstorm that the maintainer did not pick. Each needs its own decision. An ADR for the equal halves and the id scheme was offered and declined on 2026-12-11.
+
+- An Action required block across all pages on the Overview (platform deprecations, model retirements, lab API sunsets, legal dates).
+- A "where data meets AI" list on the Overview.
+- PyPI download movers and trending Hugging Face datasets on Trends.
+
+## Milestone 2: the split (M-23, built 2026-12-12)
+
+Built on 2026-12-12, next to milestone 1, and merged after it: Data Stack starts on milestone 1's sources (the added feeds, Spark and Arrow, the Dev.to and Lobste.rs data tags).
+
+### What each page owns
+
+- **Data Platforms** (`ai-data`, `buildDataReport`): the `databricks` and `snowflake` repo sections, the vendor feeds, Action required, its Releases this week, the community feeds with `page: ai-data` (Snowflake on Medium), Spotted's `data_platforms` topic and EU data law. State `digests/data-state.json`, traces `data-trace.json` and `community-trace.json`.
+- **Data Stack** (`data-stack`, `buildDataStackReport`): the `data_stack` repo section, its Releases this week, the community feeds with `page: data-stack` (every other feed), Spotted's `data_stack` topic. State `digests/data-stack-state.json`, trace `data-stack-community-trace.json`. Until its first save it starts from the shared state's `release:` and `post:` keys, so nothing the data page showed before the split shows again.
+- News matching stays one data pool (`FIRST_NAMED`): a story is listed once, under the first project it names, on that project's page. A feed post a project took as news belongs to the project's page, also when the section leaves it out and it becomes a News & discussion candidate there.
+
+### The Spotted split, checked on 2026-12-12
+
+`.scratch/data-and-ai/spotted-split-check.ts` routed again, with live Jev and the two data topics, the 58 stories the saved verdicts (`digests/spotted-verdicts.json`, 2026-11-11 to 12-12) had put on the one data topic:
+
+| Topic          | Stories | Share | Page           |
+| -------------- | ------- | ----- | -------------- |
+| data_stack     | 45      | 77.6% | Data Stack     |
+| other          | 7       | 12.1% | none           |
+| data_platforms | 3       | 5.2%  | Data Platforms |
+| research       | 1       | 1.7%  | AI Models      |
+| models         | 1       | 1.7%  | AI Models      |
+| agents         | 1       | 1.7%  | AI Agents      |
+
+Data Platforms took the platform and vendor stories: "ClickHouse Acquires Xata", an AlloyDB post on Google Cloud, and a vendor post on Postgres replication cost. Data Stack took the open-source databases and tools (Postgres 19, SQLite, DuckDB, Polars, Kafka). The seven that left for `other` are security incidents and general engineering posts that named a database in passing ("Nearly 2B credentials exposed in a publicly accessible database", "A fork(2) in the road"). The keyword split (`dataTopicOf`, used for the saved `data` verdicts and the fallback) agrees with Jev on 45 of the 48 stories Jev kept on a data topic.
+
+### The thin rule and the review
+
+- **Rule** (Defaults above): over Data Stack's first four weeks, if it was skipped, or held fewer than 3 items besides "Quiet today", on more than half the days, it moves to Mondays. Items count as the rows and bullets a reader sees: repo section releases, hot issues and news, Releases this week rows, News & discussion rows and Spotted rows.
+- **Review date: 2027-01-11**, four weeks after 2026-12-14, the first daily run that can publish Data Stack. If the page first runs later, the review moves by the same days.
+- **At the review**: count each of the 28 days against the rule, put the numbers and a recommendation to the maintainer, and record the maintainer's decision here. Data Stack moves to Mondays only on that decision.
 
 ## Milestone 3: the Jev lab, AI only against data & AI (2026-12-12)
 
@@ -105,11 +190,3 @@ Verdicts saved under the old question are kept by a rule in the code (`fromLegac
 ### T-158: AI Policy items near the keep bar
 
 The four items of the 2026-11-10 review (`../digest-review-2026-11-10/issues/10-fetched-but-not-shown.md`) stay dropped under the new question, see that ticket. Decision (maintainer, 2026-12-12): no fill rule. A jurisdiction with no kept item stays empty. On the seven lab days, a fill rule would have added mostly US notices Jev judged of no effect outside the US, an off-topic EU proposal and a Dutch education paper.
-
-## Not planned
-
-Ideas from the brainstorm that the maintainer did not pick. Each needs its own decision. An ADR for the equal halves and the id scheme was offered and declined on 2026-12-11.
-
-- An Action required block across all pages on the Overview (platform deprecations, model retirements, lab API sunsets, legal dates).
-- A "where data meets AI" list on the Overview.
-- PyPI download movers and trending Hugging Face datasets on Trends.

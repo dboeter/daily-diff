@@ -6,6 +6,7 @@ import {
   spottedTraceFile,
   PAGE_OF_TOPIC,
   topicOf,
+  topicProbability,
   type TopicAnswers,
 } from "../../spotted/topics.ts";
 import type { Story } from "../../spotted/pool.ts";
@@ -40,6 +41,21 @@ describe("topicOf", () => {
     expect(() => topicOf(answers("science"))).toThrow(/Unexpected/);
     expect(() => topicOf({} as TopicAnswers)).toThrow(/Unexpected/);
   });
+
+  // Verdicts saved before the data topic split in two (2026-12) chose `data`.
+  it("splits a saved data verdict by its story: a platform or vendor is Data Platforms'", () => {
+    expect(topicOf(answers("data"), { title: "Snowflake buys a Postgres company" })).toBe("data_platforms");
+    expect(topicOf(answers("data"), { title: "DuckDB 2.0 released" })).toBe("data_stack");
+    expect(() => topicOf(answers("data"))).toThrow(/Unexpected/);
+  });
+});
+
+describe("topicProbability", () => {
+  it("reads the chosen topic's probability, a saved data verdict's under data", () => {
+    expect(topicProbability(answers("data_stack"), "data_stack")).toBe(0.9);
+    expect(topicProbability(answers("data"), "data_platforms")).toBe(0.9);
+    expect(topicProbability(answers("models"), "data_stack")).toBeUndefined();
+  });
 });
 
 describe("PAGE_OF_TOPIC", () => {
@@ -48,7 +64,8 @@ describe("PAGE_OF_TOPIC", () => {
       agents: "agents",
       models: "models",
       research: "models",
-      data: "data",
+      data_platforms: "data",
+      data_stack: "stack",
       policy: null,
       other: null,
     });
@@ -58,7 +75,7 @@ describe("PAGE_OF_TOPIC", () => {
 describe("fallbackTopic", () => {
   it("tries policy, data, agents, research, models, else other", () => {
     expect(fallbackTopic({ title: "DeepSeek banned from U.S. federal civilian agencies" })).toBe("policy");
-    expect(fallbackTopic({ title: "An LLM agent that writes SQL for DuckDB" })).toBe("data");
+    expect(fallbackTopic({ title: "An LLM agent that writes SQL for DuckDB" })).toBe("data_stack");
     expect(fallbackTopic({ title: "A coding agent paper with a new model" })).toBe("agents");
     expect(fallbackTopic({ title: "A paper on a new model" })).toBe("research");
     expect(fallbackTopic({ title: "Qwen 4 released" })).toBe("models");
@@ -66,7 +83,18 @@ describe("fallbackTopic", () => {
   });
 
   it("reads the description too", () => {
-    expect(fallbackTopic({ title: "Show HN: Rill", description: "A lakehouse in one binary" })).toBe("data");
+    expect(fallbackTopic({ title: "Show HN: Rill", description: "A lakehouse in one binary" })).toBe(
+      "data_stack",
+    );
+  });
+
+  it("splits data: a story naming a data platform or vendor is Data Platforms'", () => {
+    expect(fallbackTopic({ title: "Databricks raises at a $100B valuation" })).toBe("data_platforms");
+    expect(fallbackTopic({ title: "Amazon Redshift adds Iceberg writes" })).toBe("data_platforms");
+    expect(fallbackTopic({ title: "Migrating from BigQuery to DuckDB" })).toBe("data_platforms");
+    expect(fallbackTopic({ title: "Apache Iceberg 2.0 and the data lake" })).toBe("data_stack");
+    // "Fabric" alone is an ordinary word.
+    expect(fallbackTopic({ title: "A fabric of agents" })).toBe("agents");
   });
 });
 
@@ -102,17 +130,43 @@ describe("routeStories", () => {
     const s = story("2", "Anything");
     const cache = {
       items: {
-        [s.id]: { title: "Anything", answers: answers("data"), pinned: true as const, lastSeen: DATE },
+        [s.id]: { title: "Anything", answers: answers("models"), pinned: true as const, lastSeen: DATE },
       },
     };
     const { topics } = await routeStories([s], { apiKey: "k", cache, dateStr: DATE, ask });
     expect(ask).not.toHaveBeenCalled();
-    expect(topics.get(s.id)).toBe("data");
+    expect(topics.get(s.id)).toBe("models");
+  });
+
+  it("routes a data verdict saved before the split without error or a new question", async () => {
+    const ask = vi.fn(answer("models"));
+    const [platform, stack] = [story("p", "Snowflake Cortex adds agents"), story("s", "Polars 2.0")];
+    const saved = (title: string) => ({
+      title,
+      answers: answers("data"),
+      lastSeen: DATE,
+      decided: "2026-11-30",
+    });
+    const cache = { items: { [platform.id]: saved(platform.title), [stack.id]: saved(stack.title) } };
+    const { topics, judgment } = await routeStories([platform, stack], {
+      apiKey: "k",
+      cache,
+      dateStr: DATE,
+      ask,
+    });
+    expect(ask).not.toHaveBeenCalled();
+    expect(judgment.rankedBy).toBe("jev");
+    expect(topics.get(platform.id)).toBe("data_platforms");
+    expect(topics.get(stack.id)).toBe("data_stack");
+    expect(PAGE_OF_TOPIC[topics.get(platform.id)!]).toBe("data");
+    expect(PAGE_OF_TOPIC[topics.get(stack.id)!]).toBe("stack");
   });
 
   it("falls back to keywords without a key, and when Jev answers outside the list", async () => {
     const s = story("3", "Postgres 19 released");
-    expect((await routeStories([s], { cache: { items: {} }, dateStr: DATE })).topics.get(s.id)).toBe("data");
+    expect((await routeStories([s], { cache: { items: {} }, dateStr: DATE })).topics.get(s.id)).toBe(
+      "data_stack",
+    );
     const routed = await routeStories([s], {
       apiKey: "k",
       cache: { items: {} },
@@ -120,7 +174,7 @@ describe("routeStories", () => {
       ask: answer("science"),
     });
     expect(routed.judgment.rankedBy).toBe("keywords");
-    expect(routed.topics.get(s.id)).toBe("data");
+    expect(routed.topics.get(s.id)).toBe("data_stack");
   });
 });
 

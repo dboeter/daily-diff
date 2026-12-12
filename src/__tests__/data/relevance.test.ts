@@ -130,6 +130,11 @@ describe("keywordVerdict", () => {
     expect(keywordVerdict(item("a", { title: "Lakeflow Connect is GA" })).keep).toBe(true);
     expect(keywordVerdict(item("b", { title: "Cortex Agents in public preview" })).keep).toBe(true);
     expect(keywordVerdict(item("c", { title: "AI functions for SQL warehouses" })).keep).toBe(true);
+    expect(
+      keywordVerdict(
+        item("e", { title: "Amazon MSK Express brokers now support Apache Kafka DeleteRecords API" }),
+      ).keep,
+    ).toBe(true);
     expect(keywordVerdict(item("d", { title: "FabCon Vienna recap: a saga of community" }))).toEqual({
       keep: false,
       deprecation: false,

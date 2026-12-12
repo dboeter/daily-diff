@@ -7,6 +7,7 @@ import { nowMs } from "./clock.ts";
 import { LIVE_REPORT_IDS, REPORTS, WEEKLY_REPORT_IDS } from "./strings.ts";
 import { toUtcDateStr, sleep } from "./date.ts";
 import { FETCH_TIMEOUT_MS } from "./http.ts";
+import type { AlsoLink } from "./lines.ts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -24,6 +25,8 @@ export interface RepoConfig {
    * and repo name; set this when the name is a common word (e.g. "Pi").
    */
   keywords?: string[];
+  /** `tags`: the repo publishes no GitHub releases; its stable tags stand in (`src/core/tag-releases.ts`). */
+  releases?: "tags";
 }
 
 export interface GitHubUser {
@@ -64,6 +67,8 @@ export interface GitHubRelease {
   prerelease: boolean;
   /** A major release's announcement post description (index.ts `withAnnouncement`). */
   announcement?: string;
+  /** A Releases this week row's (`renderReleaseTable`); a repo section's are its project's (`ProjectActivity.also`). */
+  also?: AlsoLink[];
 }
 
 // ---------------------------------------------------------------------------
@@ -319,6 +324,7 @@ const LABEL_COLORS: Record<string, string> = {
   models: "7c3aed",
   policy: "1d4ed8",
   data: "0d9488",
+  "data-stack": "14b8a6",
   trends: "f9a825",
   weekly: "6b7280",
 };

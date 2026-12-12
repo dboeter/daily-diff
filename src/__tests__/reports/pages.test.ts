@@ -5,6 +5,7 @@ import { describe, it, expect, vi } from "vitest";
 import {
   buildAgentsReport,
   buildDataReport,
+  buildDataStackReport,
   buildModelsPage,
   buildPolicyReport,
   buildTrendsReport,
@@ -29,7 +30,7 @@ import type { AskJev } from "../../core/jev.ts";
 import { selectVendorItems } from "../../data/relevance.ts";
 import { type DataState, fetchVendorData } from "../../data/vendors.ts";
 import { numberRows } from "../../reports/summarized-table.ts";
-import type { SpottedRow, Story } from "../../spotted/pool.ts";
+import type { SpottedRow, SpottedSection, Story } from "../../spotted/pool.ts";
 
 const NO_SPOTTED = { rows: [], summaries: new Map<number, string>() };
 /** A page's `##` headings, in order. */
@@ -1046,7 +1047,7 @@ describe("buildDataReport", () => {
   const reply = (prompt: string) => {
     if (prompt.startsWith("You summarize data platform")) return "1: Retiring soon.\n3: Snowflake note.";
     if (prompt.startsWith("You are the editor")) return PROSE;
-    return `${["Delta", "Polaris", "DuckDB"]
+    return `${["Delta", "MLflow", "Polaris", "DuckDB"]
       .filter((n) => prompt.includes(`## ${n} (github.com`))
       .map((n) => `## ${n}\n- Released v1.`)
       .join("\n\n")}`;
@@ -1097,26 +1098,28 @@ describe("buildDataReport", () => {
     const report = await build(sections(false));
     const content = report!.content;
     expect(report!.id).toBe("ai-data");
-    expect(content).toMatch(/^# Data Engineering 2026-10-17\n/);
+    expect(content).toMatch(/^# Data Platforms 2026-10-17\n/);
     expect(content.indexOf("## Highlights")).toBeLessThan(content.indexOf("## Databricks"));
-    expect(content.indexOf("## Databricks")).toBeLessThan(content.indexOf("## Open-source stack"));
+    // The open-source stack is Data Stack's: its section is not built here.
+    expect(content).not.toContain("Open-source stack");
+    expect(content).not.toContain("DuckDB");
     // The model wrote one; code drops it.
     expect(content).not.toContain("## Worth a Look");
     // 2026-10-19..21: "Active today: 0" and no sign the stack was tracked at all. An empty section
     // goes in one line, its quiet repos named in it.
     expect(content).toContain(
-      "Nothing new from Snowflake ([Polaris](https://github.com/org/polaris)) or Azure / Fabric & GCP today.",
+      "Nothing new from Snowflake ([Polaris](https://github.com/org/polaris)) or Azure / Fabric, AWS & GCP today.",
     );
     expect(content).not.toContain("## Snowflake");
-    expect(content).not.toContain("## Azure / Fabric & GCP");
+    expect(content).not.toContain("## Azure / Fabric, AWS & GCP");
     // After the sections, before Spotted and the footer.
-    expect(content.indexOf("## Open-source stack")).toBeLessThan(content.indexOf("Nothing new from"));
+    expect(content.indexOf("## Databricks")).toBeLessThan(content.indexOf("Nothing new from"));
     expect(content).not.toContain("<!-- tables -->");
     expect(content).toContain("### Delta");
     expect(content).toContain("**Quiet today:** [MLflow](https://github.com/org/mlflow)");
-    expect(content).toContain("Projects: 4 | Active today: 2");
-    // Two repo sections and the prose; no vendor items, so no summaries call.
-    expect(generateBody).toHaveBeenCalledTimes(3);
+    expect(content).toContain("Projects: 3 | Active today: 1");
+    // One repo section and the prose; no vendor items, so no summaries call.
+    expect(generateBody).toHaveBeenCalledTimes(2);
   });
 
   it("has news from a vendor item, a release of the week no report showed or an active project", () => {
@@ -1160,7 +1163,7 @@ describe("buildDataReport", () => {
     });
     const content = (await build(sections(true)))!.content;
     expect(content).toContain(`## Snowflake\n\n${MSG.summaryFailed}`);
-    expect(content).toContain("### DuckDB");
+    expect(content).toContain("### Delta");
   });
 
   it("puts each vendor's table above its repo section, deprecations first, rows numbered across sections", async () => {
@@ -1187,10 +1190,9 @@ describe("buildDataReport", () => {
     expect(at("bundle)")).toBeLessThan(at("sf)"));
     // Snowflake's repos are quiet: its table, then the quiet line.
     expect(content.slice(at("## Snowflake"), at("## Azure"))).toContain("**Quiet today:** [Polaris]");
-    expect(at("## Azure / Fabric & GCP")).toBeLessThan(at("## Open-source stack"));
     expect(content).toContain("[Feature: new preview](https://example.com/gcp)");
-    // Two repo sections, the summaries and the prose; the state is saved once the report exists.
-    expect(generateBody).toHaveBeenCalledTimes(4);
+    // One repo section, the summaries and the prose; the state is saved once the report exists.
+    expect(generateBody).toHaveBeenCalledTimes(3);
     expect(JSON.parse(fs.readFileSync(stateFile, "utf-8"))).toEqual({
       reported: { "dbx-new": "2026-10-17" },
       stages: {},
@@ -1210,9 +1212,7 @@ describe("buildDataReport", () => {
     expect(content).toContain("## Databricks\n\n| Date | Item | Summary |");
     // Databricks' table keeps its section (and its quiet repos' line); the empty ones share one line.
     expect(content).toContain("**Quiet today:** [Delta](https://github.com/org/delta)");
-    expect(content).toContain(
-      "Nothing new from Open-source stack ([DuckDB](https://github.com/org/duckdb)) today.",
-    );
+    expect(content).not.toContain("Open-source stack");
     // 2026-10-19: "Projects: 17 | Active today: 0" sat above 16 vendor rows.
     expect(content).toContain("Vendor items: 5 | Projects:");
     expect(generateBody).toHaveBeenCalledTimes(2);
@@ -1412,8 +1412,8 @@ describe("buildDataReport", () => {
       },
     };
     const s = sections(true);
-    s[2]!.activities[0] = {
-      ...s[2]!.activities[0]!,
+    s[0]!.activities[1] = {
+      ...s[0]!.activities[1]!,
       weekReleases: [weekRelease("v2.0.0", "2026-10-14T09:00:00Z")],
     };
     const policy = [policyItem("nis2", "NIS2 implementing act adopted")];
@@ -1433,8 +1433,7 @@ describe("buildDataReport", () => {
       "Action required",
       "Databricks",
       "Snowflake",
-      "Azure / Fabric & GCP",
-      "Open-source stack",
+      "Azure / Fabric, AWS & GCP",
       "Releases this week",
       "Spotted",
       "EU data law",
@@ -1475,19 +1474,19 @@ describe("buildDataReport", () => {
     fs.rmSync(stateFile, { force: true });
     const s = releasedThisWeek();
     const today = weekRelease("v2.0.1", "2026-10-16T09:00:00Z");
-    s[2]!.activities[0] = {
-      ...s[2]!.activities[0]!,
+    s[0]!.activities[1] = {
+      ...s[0]!.activities[1]!,
       releases: [today],
-      weekReleases: [today, ...s[2]!.activities[0]!.weekReleases!],
+      weekReleases: [today, ...s[0]!.activities[1]!.weekReleases!],
     };
     const content = (await build(s, vendorOf([])))!.content;
     const table = content.slice(content.indexOf("## Releases this week"));
     expect(table).toContain("[v2.0.0]");
     expect(table).not.toContain("[v2.0.1]");
-    expect(content).toContain("### DuckDB");
+    expect(content).toContain("### MLflow");
     expect(JSON.parse(fs.readFileSync(stateFile, "utf-8")).reported).toMatchObject({
-      "release:org/duckdb@v2.0.1": "2026-10-17",
-      "release:org/duckdb@v2.0.0": "2026-10-17",
+      "release:org/mlflow@v2.0.1": "2026-10-17",
+      "release:org/mlflow@v2.0.0": "2026-10-17",
     });
   });
 
@@ -1539,8 +1538,8 @@ describe("buildDataReport", () => {
   /** Quiet today, with a stable release earlier this week. */
   const releasedThisWeek = (): DataSection[] => {
     const s = sections(false, false);
-    s[2]!.activities[0] = {
-      ...s[2]!.activities[0]!,
+    s[0]!.activities[1] = {
+      ...s[0]!.activities[1]!,
       weekReleases: [weekRelease("v2.0.0", "2026-10-14T09:00:00Z")],
     };
     return s;
@@ -1561,18 +1560,18 @@ describe("buildDataReport", () => {
     const content = (await build(releasedThisWeek(), vendor))!.content;
     const at = (s: string) => content.indexOf(s);
     expect(content).toContain(
-      "## Releases this week\n\n| Date | Project | Version | Summary |\n| :--- | :--- | :--- | :--- |\n| 2026-10-14 | [DuckDB](https://github.com/org/duckdb) | [v2.0.0](https://github.com/org/duckdb/releases/tag/v2.0.0) | Major release: drops Python 3.9. |",
+      "## Releases this week\n\n| Date | Project | Version | Summary |\n| :--- | :--- | :--- | :--- |\n| 2026-10-14 | [MLflow](https://github.com/org/mlflow) | [v2.0.0](https://github.com/org/mlflow/releases/tag/v2.0.0) | Major release: drops Python 3.9. |",
     );
-    expect(at("## Open-source stack")).toBeLessThan(at("## Releases this week"));
+    expect(at("## Databricks")).toBeLessThan(at("## Releases this week"));
     // The summaries call lists the release after the (here: no) vendor rows.
     const summariesPrompt = generateBody.mock.calls
       .map((c) => c[0] as string)
       .find((p) => p.startsWith("You summarize data platform"))!;
-    expect(summariesPrompt).toContain("1. DuckDB v2.0.0 (release, 2026-10-14) — ## Notes v2.0.0 notes.");
+    expect(summariesPrompt).toContain("1. MLflow v2.0.0 (release, 2026-10-14) — ## Notes v2.0.0 notes.");
     const state = JSON.parse(fs.readFileSync(stateFile, "utf-8"));
     expect(state.reported).toEqual({
       "older|2026-10-10": "2026-10-11",
-      "release:org/duckdb@v2.0.0": "2026-10-17",
+      "release:org/mlflow@v2.0.0": "2026-10-17",
     });
 
     // The next day: already shown, and nothing else new, so no report.
@@ -1705,15 +1704,93 @@ describe("buildDataReport", () => {
     });
   });
 
+  describe("Data Stack (buildDataStackReport)", () => {
+    const stackState = path.join(dir, "stack-state.json");
+    const stack = (
+      s: DataSection[],
+      state: DataState = { reported: {} },
+      spotted: SpottedSection = NO_SPOTTED,
+    ) => buildDataStackReport(s, state, spotted, "00:00", "2026-10-17", stackState);
+
+    it("shows the open-source stack, its releases of the week and Spotted, and no vendor section", async () => {
+      generateBody.mockReset();
+      generateBody.mockImplementation(async (prompt: string) =>
+        prompt.startsWith("You summarize") ? "1: Drops Python 3.9." : reply(prompt),
+      );
+      fs.rmSync(stackState, { force: true });
+      const s = sections(false);
+      s[2]!.activities.push({
+        ...project("Trino", false),
+        weekReleases: [weekRelease("484", "2026-10-14T09:00:00Z")],
+      });
+      const spotted = { rows: [spottedRow(1, "stack")], summaries: new Map([[1, "A story."]]) };
+      const report = await stack(s, { reported: {} }, spotted);
+      const content = report!.content;
+      expect(report!.id).toBe("data-stack");
+      expect(content).toMatch(/^# Data Stack 2026-10-17\n/);
+      expect(headings(content)).toEqual(["Highlights", "Open-source stack", "Releases this week", "Spotted"]);
+      // Its own repos only: Databricks' active Delta is Data Platforms'.
+      expect(content).not.toContain("Delta");
+      expect(content).not.toContain("Vendor items");
+      expect(content).toContain("Projects: 2 | Active today: 1");
+      // Its own reader, in its own calls.
+      const prompts = generateBody.mock.calls.map((c) => c[0] as string);
+      expect(prompts.find((p) => p.startsWith("You summarize"))).toContain(
+        "You summarize open-source data stack releases and posts for a data engineer who runs the open-source data stack",
+      );
+      expect(prompts.find((p) => p.startsWith("You are the editor"))).toContain(
+        "You are the editor of a daily open-source data stack report",
+      );
+      // Its own state file, with the release it showed.
+      expect(JSON.parse(fs.readFileSync(stackState, "utf-8")).reported).toEqual({
+        "release:org/trino@484": "2026-10-17",
+      });
+    });
+
+    it("is skipped on a day with only vendor news, which writes Data Platforms", async () => {
+      generateBody.mockReset();
+      generateBody.mockImplementation(async (prompt: string) => reply(prompt));
+      // Quiet repos on both pages, vendor items for Data Platforms.
+      const quiet = sections(false, false);
+      expect(await stack(quiet)).toBeNull();
+      expect(generateBody).not.toHaveBeenCalled();
+      const platforms = await build(quiet, await vendorData());
+      expect(platforms!.id).toBe("ai-data");
+      // The skipped page still saves its (pruned) state, as a quiet data page always did.
+      expect(JSON.parse(fs.readFileSync(stackState, "utf-8"))).toEqual({ reported: {} });
+    });
+
+    it("leaves a release Data Stack showed before out, whatever the Data Platforms state says", async () => {
+      generateBody.mockReset();
+      const s = sections(false, false);
+      s[2]!.activities[0] = {
+        ...s[2]!.activities[0]!,
+        weekReleases: [weekRelease("v2.0.0", "2026-10-14T09:00:00Z")],
+      };
+      expect(await stack(s, { reported: { "release:org/duckdb@v2.0.0": "2026-10-15" } })).toBeNull();
+      generateBody.mockImplementation(async (prompt: string) => reply(prompt));
+      expect(await stack(s, { reported: {} })).not.toBeNull();
+    });
+  });
+
   describe("News & discussion (community feeds)", () => {
+    // Data Stack's: News & discussion is built the same on both data pages, from the feeds main() gives each.
     const communityVerdicts = path.join(dir, "community-verdicts.json");
+    const stackStateFile = path.join(dir, "data-stack-state.json");
     const feeds = [
-      { name: "DuckDB blog", url: "https://duckdb.org/feed.xml", kind: "blog" as const, cap: 1 },
       {
-        name: "Snowflake on Medium",
-        url: "https://medium.com/feed/snowflake",
+        name: "DuckDB blog",
+        url: "https://duckdb.org/feed.xml",
+        kind: "blog" as const,
+        cap: 1,
+        page: "data-stack" as const,
+      },
+      {
+        name: "dbt Developer blog",
+        url: "https://docs.getdbt.com/blog/rss.xml",
         kind: "blog" as const,
         cap: 2,
+        page: "data-stack" as const,
       },
     ];
     const post = (id: string, source: string, title: string, date: string): CommunityPost => ({
@@ -1728,8 +1805,8 @@ describe("buildDataReport", () => {
     });
     const posts = [
       post("a", "DuckDB blog", "What is inside an Iceberg table?", "2026-10-16"),
-      post("b", "Snowflake on Medium", "Snowpark to_polars", "2026-10-15"),
-      post("c", "Snowflake on Medium", "A conference recap", "2026-10-16"),
+      post("b", "dbt Developer blog", "dbt and Polars", "2026-10-15"),
+      post("c", "dbt Developer blog", "A conference recap", "2026-10-16"),
     ];
     const askJev: AskJev = async (state) => {
       const title = (state as { title: string }).title;
@@ -1754,26 +1831,26 @@ describe("buildDataReport", () => {
         post("news", "DuckDB blog", "DuckDB 2.0 released", "2026-10-16"),
         post("passing", "DuckDB blog", "A DuckDB meetup recap", "2026-10-16"),
       ],
-      counts: { "DuckDB blog": 3, "Snowflake on Medium": 5 },
+      counts: { "DuckDB blog": 3, "dbt Developer blog": 5 },
       taken: new Set(),
       jev: { apiKey: "k", cache: { items: {} }, ask: askJev },
       verdictsFile: communityVerdicts,
       ...over,
     });
-    const withCommunity = (s: DataSection[], vendor: VendorData, c: CommunityInput) =>
-      buildDataReport(s, vendor, [], NO_SPOTTED, "00:00", "2026-10-17", stateFile, verdictsFile, c);
+    const withCommunity = (s: DataSection[], state: DataState, c: CommunityInput) =>
+      buildDataStackReport(s, state, NO_SPOTTED, "00:00", "2026-10-17", stackStateFile, c);
 
     it("renders the kept posts after the sections and before Spotted, summarized by the vendor call, and records them as shown", async () => {
       generateBody.mockReset();
       saveFile.mockClear();
       generateBody.mockImplementation(async (prompt: string) => {
-        if (prompt.startsWith("You summarize data platform")) {
+        if (prompt.startsWith("You summarize open-source data stack")) {
           // The posts are numbered after the vendor rows (none here) and the releases (none).
           expect(prompt).toContain(
             "1. What is inside an Iceberg table? (blog post, 2026-10-16, DuckDB blog) — Text of a.",
           );
           expect(prompt).toContain(
-            "2. Snowpark to_polars (blog post, 2026-10-15, Snowflake on Medium) — Text of b.",
+            "2. dbt and Polars (blog post, 2026-10-15, dbt Developer blog) — Text of b.",
           );
           expect(prompt).not.toContain("conference recap");
           return "1: Iceberg metadata walkthrough.\n2: Native Polars conversion.";
@@ -1788,27 +1865,29 @@ describe("buildDataReport", () => {
           return "## DuckDB\n- Released v1.\n- **News:** [DuckDB 2.0 released](https://example.com/news/).";
         return reply(prompt);
       });
-      const report = await withCommunity(sections(false), vendorOf([]), community());
+      const report = await withCommunity(sections(true), { reported: {} }, community());
       const content = report!.content;
       expect(content).toContain(
         "## News & discussion\n\n| Date | Post | Source | Summary |\n| :--- | :--- | :--- | :--- |\n" +
           "| 2026-10-16 | [What is inside an Iceberg table?](https://example.com/a) | DuckDB blog | Iceberg metadata walkthrough. |\n" +
-          "| 2026-10-15 | [Snowpark to_polars](https://example.com/b) | Snowflake on Medium | Native Polars conversion. |",
+          "| 2026-10-15 | [dbt and Polars](https://example.com/b) | dbt Developer blog | Native Polars conversion. |",
       );
       expect(content).not.toContain("conference recap");
       expect(content.indexOf("## Open-source stack")).toBeLessThan(content.indexOf("## News & discussion"));
       // Trace and verdicts saved; the one the model left out was a News & discussion candidate (a
       // recap: dropped), the linked one was not. Every matched post is in the state.
-      const trace = (saveFile.mock.calls as unknown[][]).find((c) => c[2] === "community-trace.json")![0];
+      const trace = (saveFile.mock.calls as unknown[][]).find(
+        (c) => c[2] === "data-stack-community-trace.json",
+      )![0];
       expect(trace).toContain("A DuckDB meetup recap");
       expect(trace).not.toContain("DuckDB 2.0 released");
       expect(saveFile).toHaveBeenCalledWith(
         expect.stringContaining('"insight_min"'),
         "2026-10-17",
-        "community-trace.json",
+        "data-stack-community-trace.json",
       );
       expect(Object.keys(JSON.parse(fs.readFileSync(communityVerdicts, "utf-8")).items)).toHaveLength(4);
-      const state = JSON.parse(fs.readFileSync(stateFile, "utf-8")) as DataState;
+      const state = JSON.parse(fs.readFileSync(stackStateFile, "utf-8")) as DataState;
       expect(state.reported).toMatchObject({
         "post:example.com/a": "2026-10-17",
         "post:example.com/b": "2026-10-17",
@@ -1818,23 +1897,56 @@ describe("buildDataReport", () => {
       expect(state.reported["post:example.com/passing"]).toBe("2026-10-17");
     });
 
+    it("leaves out a selected row the same-event check drops, renumbers the rest and records it as shown", async () => {
+      generateBody.mockReset();
+      generateBody.mockImplementation(async (prompt: string) => {
+        if (prompt.startsWith("You summarize open-source data stack")) {
+          // Row b is number 1 once row a is dropped.
+          expect(prompt).toContain("1. dbt and Polars");
+          expect(prompt).not.toContain("Iceberg table");
+          return "1: Native Polars conversion.";
+        }
+        if (prompt.startsWith("You are the editor")) return PROSE;
+        return reply(prompt);
+      });
+      const seen: string[][] = [];
+      const report = await withCommunity(
+        sections(true),
+        { reported: {} },
+        community({
+          dropRepeats: async (rows) => {
+            seen.push(rows.map((r) => r.id));
+            return new Set(["post:example.com/a"]);
+          },
+        }),
+      );
+      // Only the selected rows are checked (the recap never was a row).
+      expect(seen).toEqual([["post:example.com/a", "post:example.com/b"]]);
+      expect(report!.content).not.toContain("Iceberg table");
+      expect(report!.content).toContain(
+        "| [dbt and Polars](https://example.com/b) | dbt Developer blog | Native Polars conversion. |",
+      );
+      const state = JSON.parse(fs.readFileSync(stackStateFile, "utf-8")) as DataState;
+      expect(state.reported["post:example.com/a"]).toBe("2026-10-17");
+    });
+
     it("skips posts an earlier report showed and never makes a report on its own", async () => {
       generateBody.mockReset();
       generateBody.mockImplementation(async (prompt: string) => reply(prompt));
       const shown = { reported: { "post:example.com/a": "2026-10-16" }, stages: {} };
       // Quiet sections, no vendor item: the posts alone do not publish, but the trace is written.
       saveFile.mockClear();
-      const quiet = await withCommunity(
-        sections(false, false),
-        { ...vendorOf([]), nextState: shown },
-        community(),
-      );
+      const quiet = await withCommunity(sections(false, false), shown, community());
       expect(quiet).toBeNull();
-      expect(saveFile).toHaveBeenCalledWith(expect.any(String), "2026-10-17", "community-trace.json");
+      expect(saveFile).toHaveBeenCalledWith(
+        expect.any(String),
+        "2026-10-17",
+        "data-stack-community-trace.json",
+      );
       // With news: a is left out as shown, b is a row.
-      const report = await withCommunity(sections(false), { ...vendorOf([]), nextState: shown }, community());
+      const report = await withCommunity(sections(true), shown, community());
       expect(report!.content).not.toContain("Iceberg table");
-      expect(report!.content).toContain("[Snowpark to_polars](https://example.com/b)");
+      expect(report!.content).toContain("[dbt and Polars](https://example.com/b)");
     });
   });
 });

@@ -130,11 +130,10 @@ describe("dropSameDayRepeats: among what shows today", () => {
     });
     expect(check.repeats.map((s) => s.id)).toEqual(["hn:50315987"]);
     expect(check.selection).toEqual([TOP, BYSTANDER]);
-    // The second game story and the bystander that took its slot; the third never showed.
-    expect(ask).toHaveBeenCalledTimes(2);
-    expect(Object.keys(check.nextCache!.items).sort()).toEqual(
-      ["hn:50315987#same-day", `${BYSTANDER}#same-day`].sort(),
-    );
+    // The second game story only: the bystander that took its slot shares no distinctive word with
+    // the top story (the prefilter), so it is not asked; the third game story never showed.
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(Object.keys(check.nextCache!.items)).toEqual(["hn:50315987#same-day"]);
   });
 
   it("ranks a story from the day's window above an older one with more points, as Spotted does", async () => {
@@ -176,7 +175,7 @@ describe("dropSameDayRepeats: among what shows today", () => {
   });
 
   it("does not drop both copies on a same-day re-run whose ranking changed", async () => {
-    // Project news above both rows, so each row is asked in both runs.
+    // Project news above both rows; it shares no word with them, so only the lower row is asked.
     const news = [byId(BYSTANDER)];
     const pair = [byId(TOP), byId("hn:50315987")];
     const first = await dropSameDayRepeats(news, lane(pair, 2), {
@@ -186,7 +185,8 @@ describe("dropSameDayRepeats: among what shows today", () => {
     });
     expect(first.selection).toEqual([TOP]);
     // Points moved overnight: the second story now ranks first. Its saved repeat verdict was made
-    // against [news, TOP], so it is not reused: it shows, and TOP is the repeat.
+    // against [TOP], so it is not reused (nothing above it is similar now): it shows, and TOP is
+    // asked against it and is the repeat.
     const reordered = [byId(TOP), { ...byId("hn:50315987"), points: 500 }];
     const ask = vi.fn(truth);
     const again = await dropSameDayRepeats(news, lane(reordered, 2), {
@@ -194,7 +194,7 @@ describe("dropSameDayRepeats: among what shows today", () => {
       cache: first.nextCache,
       ask,
     });
-    expect(ask).toHaveBeenCalledTimes(2);
+    expect(ask).toHaveBeenCalledTimes(1);
     expect(again.selection).toEqual(["hn:50315987"]);
     expect(again.repeats.map((s) => s.id)).toEqual([TOP]);
   });

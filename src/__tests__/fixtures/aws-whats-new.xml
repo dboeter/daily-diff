@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>Recent Announcements</title>
+<item>
+<guid isPermaLink="false">b1</guid>
+<title>Amazon Redshift simplifies federated permissions setup across multiple warehouses</title>
+<link>https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-federated-permissions/</link>
+<description>Amazon Redshift now simplifies federated permissions.</description>
+<pubDate>Wed, 09 Dec 2026 17:00:00 GMT</pubDate>
+<category>marketing:marchitecture/analytics,general:products/amazon-redshift</category>
+</item>
+<item>
+<guid isPermaLink="false">b2</guid>
+<title>OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock</title>
+<link>https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/</link>
+<description>A new model on Amazon Bedrock.</description>
+<pubDate>Fri, 11 Dec 2026 18:54:00 GMT</pubDate>
+<category>general:products/amazon-bedrock,marketing:marchitecture/artificial-intelligence</category>
+</item>
+</channel>
+</rss>

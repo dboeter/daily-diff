@@ -1,10 +1,11 @@
 {
-  "generated": "2026-12-12T08:33:28.879Z",
+  "generated": "2026-12-12T08:50:41.135Z",
   "labels": {
     "ai-agents": "AI Agents",
     "ai-models": "AI Models & Labs",
     "ai-policy": "Data & AI Policy",
-    "ai-data": "Data Engineering",
+    "ai-data": "Data Platforms",
+    "data-stack": "Data Stack",
     "ai-weekly": "Weekly Diff",
     "ai-trends": "Trends",
     "ai-hn": "AI Discussions",
@@ -27,6 +28,7 @@
     "ai-models": "feeds/ai-models.xml",
     "ai-policy": "feeds/ai-policy.xml",
     "ai-data": "feeds/ai-data.xml",
+    "data-stack": "feeds/data-stack.xml",
     "ai-weekly": "feeds/ai-weekly.xml",
     "ai-trends": "feeds/ai-trends.xml"
   },
@@ -35,6 +37,7 @@
     "ai-models": "#55ACEE",
     "ai-policy": "#F4900C",
     "ai-data": "#FDCB58",
+    "data-stack": "#FDCB58",
     "ai-weekly": "#B0B7BF",
     "ai-trends": "#C1694F"
   },

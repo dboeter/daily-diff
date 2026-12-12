@@ -21,6 +21,7 @@ import { loadReportedState, nextDeadlines, type Deadline, type ReportedState } f
 import { collectNewItems, type NewItems } from "../core/new-items.ts";
 import { numberRows, type Numbered } from "../reports/summarized-table.ts";
 import { POLICY_REPORT } from "../core/strings.ts";
+import type { AlsoLink, SameItem } from "../core/lines.ts";
 
 export interface PolicyItem extends FeedItem {
   /** The feed's display name (config.yml policy.feeds). */
@@ -43,6 +44,8 @@ export interface PolicyItem extends FeedItem {
    * newly watchlisted file does not open with stale news.
    */
   recordOnly?: boolean;
+  /** Lines the same-event check dropped as repeats of this one, linked after it (`alsoText`). */
+  also?: AlsoLink[];
 }
 
 /** The reported-items state plus the open deadlines of reported items. */
@@ -51,6 +54,12 @@ export interface PolicyState extends ReportedState {
   deadlines?: Record<string, Deadline>;
   /** Primary source name → the first day of its run of days with no fetched item (`nextZeroSince`). */
   zeroSince?: Record<string, string>;
+  /**
+   * A reported Commission item's normalized title (`commissionTitle`) → its id. The mailing gives an
+   * item the site's node id only when its redirect resolves, which it never does on CI (the site
+   * answers 403), so a mailed copy of a feed item has another id: its title tells it is that item.
+   */
+  titles?: Record<string, string>;
 }
 
 export interface PolicyData extends NewItems<
@@ -64,12 +73,75 @@ export interface PolicyData extends NewItems<
   deadlines: Deadline[];
   /** config.yml `policy.reader_profile`, for the report prompts. */
   readerProfile: string;
+  /** The Commission items left out as copies of an item reported or fetched under another id. */
+  sameItems?: SameItem[];
 }
 
 export const POLICY_STATE_FILE = path.join("digests", "policy-state.json");
 
 /** Missing or malformed → null: every item in the age window counts as new, like a first run. */
 export const loadPolicyState = (file = POLICY_STATE_FILE): PolicyState | null => loadReportedState(file);
+
+/** The source name of the Commission's site feed and of its mailing's items (`commission-mail.ts`). */
+const COMMISSION = "European Commission";
+
+/** A title as the Commission copies are matched on: lowercased, letters and digits only. */
+export const commissionTitle = (title: string): string =>
+  title
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+/**
+ * The Commission items without a copy under another id: within the run, one item per title, the last
+ * fetched kept (the site feed's, which follows the mailing); and each item the state reported under
+ * another id by its title (`PolicyState.titles`) gets that id as its alias, so `newItems` sees it as
+ * reported. On 2026-12-03 a consultation showed twice, from the feed and the mailing, and the
+ * nudification ban, shown from the feed on 12-03, came back from the mailing on 12-04.
+ */
+export function withoutCommissionCopies(
+  items: PolicyItem[],
+  state: PolicyState | null,
+  dateStr: string,
+): { items: (PolicyItem & { aliases?: string[] })[]; sameItems: SameItem[] } {
+  const sameItems: SameItem[] = [];
+  const lastOfTitle = new Map<string, PolicyItem>();
+  for (const i of items) if (i.source === COMMISSION) lastOfTitle.set(commissionTitle(i.title), i);
+  const kept = items.filter((i) => {
+    const last = i.source === COMMISSION ? lastOfTitle.get(commissionTitle(i.title)) : i;
+    if (last === i) return true;
+    sameItems.push({ id: i.id, kind: "policy_item", title: i.title, reason: `same title as ${last!.id}` });
+    return false;
+  });
+  return {
+    items: kept.map((i) => {
+      const alias = i.source === COMMISSION ? state?.titles?.[commissionTitle(i.title)] : undefined;
+      if (!alias || alias === i.id) return i;
+      const day = state?.reported[alias];
+      if (day !== undefined && day !== dateStr)
+        sameItems.push({
+          id: i.id,
+          kind: "policy_item",
+          title: i.title,
+          reason: `reported as ${alias} on ${day}`,
+        });
+      return { ...i, aliases: [alias] };
+    }),
+    sameItems,
+  };
+}
+
+/** The titles after a run reported `kept`: the earlier ones whose item the state still holds, and today's Commission items. */
+function nextTitles(state: PolicyState | null, kept: PolicyItem[]): Record<string, string> {
+  const titles = Object.fromEntries(
+    Object.entries(state?.titles ?? {}).filter(([, id]) => state?.reported[id] !== undefined),
+  );
+  for (const i of kept) if (i.source === COMMISSION) titles[commissionTitle(i.title)] = i.id;
+  return titles;
+}
+
+/** The `titles` field, left out while empty (a state without Commission items). */
+const titlesField = (titles: Record<string, string>) => (Object.keys(titles).length ? { titles } : {});
 
 /** A paid advertorial's link path. */
 const SPONSORED_LINK_RE = /\/sponsored-content\//;
@@ -171,6 +243,7 @@ export async function fetchPolicyData(
   const listed: Record<string, number> = {};
   const originOf = new Map<string, string>();
   let zeroSince = state?.zeroSince;
+  let sameItems: SameItem[] = [];
   const data = await collectNewItems({
     tag: "policy",
     state,
@@ -185,11 +258,14 @@ export async function fetchPolicyData(
       // One row per id: the Commission mailing repeats items of the Commission's RSS feed, under its guid.
       // The last copy wins: feeds come after sources, so the RSS item (its own pubDate) is the one shown.
       const byId = new Map(results.flatMap((r) => r ?? []).map((i) => [i.id, i] as const));
-      return { items: [...byId.values()], fetchSuccess: results.some((r) => r !== null) };
+      const unique = withoutCommissionCopies([...byId.values()], state, dateStr);
+      sameItems = unique.sameItems;
+      for (const s of sameItems) console.log(`  [policy] ${s.title}: ${s.reason}, left out`);
+      return { items: unique.items, fetchSuccess: results.some((r) => r !== null) };
     },
     // A source sets `recordOnly` itself (staleOnFirstSight): Have your say, for one, keeps an open
-    // initiative whose stage started long ago.
-    stateItem: (i: PolicyItem) => i,
+    // initiative whose stage started long ago. A Commission copy carries its reported id as `aliases`.
+    stateItem: (i: PolicyItem & { aliases?: string[] }) => i,
     select: async (candidates) => {
       console.log(`  [policy] ${POLICY_REPORT.newItems(candidates.length)}`);
       const judged = candidates.map((c) => originOf.get(c.id) ?? c.source);
@@ -208,14 +284,16 @@ export async function fetchPolicyData(
       // and the summaries prompt both read each row's own number.
       return { ...selection, items: numberRows(selection.items) };
     },
-    extend: (kept, fetchedItems): Pick<PolicyState, "deadlines" | "zeroSince"> => ({
+    extend: (kept, fetchedItems): Pick<PolicyState, "deadlines" | "zeroSince" | "titles"> => ({
       deadlines: nextDeadlines(state?.deadlines, kept, fetchedItems, dateStr),
       ...(zeroSince ? { zeroSince } : {}),
+      ...titlesField(nextTitles(state, kept)),
     }),
   });
   return {
     ...data,
     deadlines: upcomingDeadlines(data.nextState.deadlines ?? {}, config.calendar, dateStr),
     readerProfile: config.readerProfile,
+    sameItems,
   };
 }

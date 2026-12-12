@@ -1,8 +1,11 @@
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { DataFeed } from "../../core/config.ts";
 import { type ReportedState, newItems, nextReportedState } from "../../core/report-state.ts";
 import {
+  loadDataStackState,
   type DataState,
   type VendorItem,
   asStateItem,
@@ -73,6 +76,20 @@ describe("fetchVendorFeeds", () => {
     );
     expect(azure.map((i) => i.id)).toEqual(["573691"]);
     expect(azure[0]).toMatchObject({ source: "Azure updates", date: "2026-10-08" });
+  });
+
+  it("matches each value of a comma-joined <category>, as AWS What's New joins them", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(fixture("aws-whats-new.xml")));
+    const aws: DataFeed = {
+      name: "AWS What's New",
+      vendor: "aws",
+      url: "https://x/aws.xml",
+      parser: "rss",
+      categories: ["general:products/amazon-redshift"],
+    };
+    const { items } = await fetchVendorFeeds({ feeds: [aws], community: [] }, now);
+    expect(items.map((i) => [i.id, i.vendor])).toEqual([["b1", "aws"]]);
   });
 
   it("logs and skips a failing feed", async () => {
@@ -446,5 +463,34 @@ describe("withMovedUnnamed", () => {
 
   it("leaves a new action as it is", () => {
     expect(withMovedUnnamed(undefined, { a: action })).toEqual({ a: action });
+  });
+});
+
+describe("loadDataStackState", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "stack-state-"));
+  const own = path.join(dir, "data-stack-state.json");
+  const shared = path.join(dir, "data-state.json");
+  fs.writeFileSync(
+    shared,
+    JSON.stringify({
+      reported: {
+        "release:org/duckdb@v2": "2026-12-10",
+        "post:duckdb.org/a": "2026-12-11",
+        "Snowflake note|2026-12-10": "2026-12-10",
+        "release:org/old@v1": "2026-10-01",
+      },
+    }),
+  );
+
+  it("starts from the shared state's releases and posts until its first save, pruned", () => {
+    fs.rmSync(own, { force: true });
+    expect(loadDataStackState("2026-12-12", own, shared)).toEqual({
+      reported: { "release:org/duckdb@v2": "2026-12-10", "post:duckdb.org/a": "2026-12-11" },
+    });
+  });
+
+  it("reads its own file once it exists, and prunes it", () => {
+    fs.writeFileSync(own, JSON.stringify({ reported: { "post:x": "2026-12-12", "post:old": "2026-10-01" } }));
+    expect(loadDataStackState("2026-12-12", own, shared)).toEqual({ reported: { "post:x": "2026-12-12" } });
   });
 });

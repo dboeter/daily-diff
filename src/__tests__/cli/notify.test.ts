@@ -56,6 +56,17 @@ describe("buildMessage", () => {
     }
   });
 
+  it("lists both data pages, each with its mark and highlights", () => {
+    const msg = buildMessage("2026-12-14", ["ai-data", "data-stack"], BASE_URL, {
+      "ai-data": ["Snowflake retires a driver."],
+      "data-stack": ["DuckDB 2.0 reads Iceberg."],
+    });
+    expect(msg).toContain(`🟨 <a href="${BASE_URL}/#2026-12-14/ai-data">Data Platforms</a>`);
+    expect(msg).toContain(`🟡 <a href="${BASE_URL}/#2026-12-14/data-stack">Data Stack</a>`);
+    expect(msg.indexOf("Data Platforms")).toBeLessThan(msg.indexOf("Data Stack"));
+    expect(msg).toContain("+ DuckDB 2.0 reads Iceberg.");
+  });
+
   it("builds a daily message with report links", () => {
     const msg = buildMessage("2026-03-09", ["ai-agents", "ai-models"], BASE_URL);
     expect(msg.split("\n")[0]).toBe("<b>daily diff</b> · 2026-03-09");
@@ -149,7 +160,11 @@ describe("buildMessage", () => {
 describe("buildTeamsCard", () => {
   const card = buildTeamsCard(
     "2026-10-17",
-    ["Spark *4.1* drops `_legacy_` [API](x)", "- not a list"],
+    {
+      "ai-agents": ["Not a data page."],
+      "ai-data": ["Spark *4.1* drops `_legacy_` [API](x)", "- not a list"],
+      "data-stack": ["DuckDB 2.0 reads Iceberg."],
+    },
     BASE_URL,
   );
   const attachment = card.attachments[0]!;
@@ -164,29 +179,40 @@ describe("buildTeamsCard", () => {
     expect(attachment.content.version).toBe("1.2");
   });
 
+  // The data report is two pages since 2026-12: both names, Data Platforms first, and no other page.
   it("shows the data report's name and the date", () => {
-    expect(texts).toContain(REPORT_LABELS["ai-data"]!);
+    expect(texts.indexOf(REPORT_LABELS["ai-data"]!)).toBeGreaterThan(-1);
+    expect(texts.indexOf(REPORT_LABELS["ai-data"]!)).toBeLessThan(
+      texts.indexOf(REPORT_LABELS["data-stack"]!),
+    );
     expect(texts).toContain("2026-10-17");
+    expect(texts).not.toContain("Not a data page");
   });
 
   it("puts highlights in plain-text runs, so Markdown in them is not parsed", () => {
     const runs = attachment.content.body
       .filter((b) => b.type === "RichTextBlock")
       .map((b) => (b as { inlines: { type: string; text: string }[] }).inlines[0]!);
-    expect(runs.map((r) => r.type)).toEqual(["TextRun", "TextRun"]);
-    expect(runs.map((r) => r.text)).toEqual(["+ Spark *4.1* drops `_legacy_` [API](x)", "+ - not a list"]);
+    expect(runs.map((r) => r.type)).toEqual(["TextRun", "TextRun", "TextRun"]);
+    expect(runs.map((r) => r.text)).toEqual([
+      "+ Spark *4.1* drops `_legacy_` [API](x)",
+      "+ - not a list",
+      "+ DuckDB 2.0 reads Iceberg.",
+    ]);
+    expect(texts.indexOf("not a list")).toBeLessThan(texts.indexOf(REPORT_LABELS["data-stack"]!));
   });
 
   it("links the report on Pages", () => {
     expect(attachment.content.actions).toEqual([
-      { type: "Action.OpenUrl", title: "Open report", url: `${BASE_URL}/#2026-10-17/ai-data` },
+      { type: "Action.OpenUrl", title: "Open Data Platforms", url: `${BASE_URL}/#2026-10-17/ai-data` },
+      { type: "Action.OpenUrl", title: "Open Data Stack", url: `${BASE_URL}/#2026-10-17/data-stack` },
     ]);
   });
 
-  it("still has the title and the report link without highlights", () => {
-    const empty = buildTeamsCard("2026-10-17", [], BASE_URL).attachments[0]!.content;
-    expect(empty.body).toHaveLength(3);
-    expect(empty.actions[0]!.url).toBe(`${BASE_URL}/#2026-10-17/ai-data`);
+  it("leaves out a data page without highlights (a skipped page)", () => {
+    const one = buildTeamsCard("2026-10-17", { "data-stack": ["S."] }, BASE_URL).attachments[0]!.content;
+    expect(JSON.stringify(one.body)).not.toContain(REPORT_LABELS["ai-data"]!);
+    expect(one.actions.map((a) => a.url)).toEqual([`${BASE_URL}/#2026-10-17/data-stack`]);
   });
 });
 
@@ -232,5 +258,23 @@ describe("sendTeams", () => {
     expect(fetchMock).toHaveBeenCalledOnce();
     expect(errorSpy).toHaveBeenCalled();
     expect(fs.readFileSync(summary, "utf-8")).toContain("**Teams notification failed** — HTTP 400: bad card");
+  });
+});
+
+describe("sendTeams with one data page", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    delete process.env["TEAMS_WEBHOOK_URL"];
+  });
+
+  it("posts when only Data Stack has highlights", async () => {
+    process.env["TEAMS_WEBHOOK_URL"] = "https://teams.example.com/hook";
+    const fetchMock = vi.fn().mockResolvedValue(new Response("", { status: 202 }));
+    vi.stubGlobal("fetch", fetchMock);
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    await sendTeams("2026-10-17", { "data-stack": ["DuckDB 2.0."] });
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(String(fetchMock.mock.calls[0]![1].body)).toContain("DuckDB 2.0.");
   });
 });
