@@ -63,17 +63,22 @@ export type VendorNote = Omit<VendorItem, "vendor" | "source" | "stableId">;
 async function fetchRssNotes(feed: DataFeed): Promise<VendorNote[]> {
   const items = await fetchRssFeed(feed.url, vendorText);
   const wanted = feed.categories;
-  return items
-    .filter((i) => !wanted || i.categories?.some((c) => wanted.includes(c)))
-    .map((i) => ({
-      id: i.id,
-      title: i.title,
-      link: i.link,
-      // pubDate is a UTC date (Databricks: 00:00:00 GMT), so the ISO date part is the day.
-      date: i.published.slice(0, 10),
-      description: i.description,
-      ...(i.categories ? { categories: i.categories } : {}),
-    }));
+  return (
+    items
+      // AWS What's New joins its values in one <category> ("marketing:marchitecture/analytics,general:products/amazon-redshift").
+      .filter(
+        (i) => !wanted || i.categories?.some((c) => c.split(",").some((v) => wanted.includes(v.trim()))),
+      )
+      .map((i) => ({
+        id: i.id,
+        title: i.title,
+        link: i.link,
+        // pubDate is a UTC date (Databricks: 00:00:00 GMT), so the ISO date part is the day.
+        date: i.published.slice(0, 10),
+        description: i.description,
+        ...(i.categories ? { categories: i.categories } : {}),
+      }))
+  );
 }
 
 const PARSERS: Record<DataFeed["parser"], (feed: DataFeed) => Promise<VendorNote[]>> = {

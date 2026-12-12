@@ -95,9 +95,9 @@ export interface PolicyConfig {
   calendar: PolicyCalendarEntry[];
 }
 
-export const VENDORS = ["databricks", "snowflake", "azure", "gcp"] as const;
+export const VENDORS = ["databricks", "snowflake", "azure", "aws", "gcp"] as const;
 export type Vendor = (typeof VENDORS)[number];
-/** The data report's vendor sections, in report order: Azure and GCP share one. */
+/** The data report's vendor sections, in report order: Azure, AWS and GCP share one. */
 export const VENDOR_SECTIONS = ["databricks", "snowflake", "cloud"] as const;
 export type VendorSection = (typeof VENDOR_SECTIONS)[number];
 export const vendorSection = (v: Vendor): VendorSection =>

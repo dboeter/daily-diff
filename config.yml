@@ -286,11 +286,11 @@ data_stack:
 # ── Data: vendor and community feeds ──────────────────────────────────────────
 # Vendor release notes for the data report (ai-data), from the 2026-10-17 feed
 # spike (.scratch/data-watch/issues/01-feed-spike.md); the vendor blogs repeat them.
-#   feeds   name, vendor (databricks | snowflake | azure | gcp), url and parser:
+#   feeds   name, vendor (databricks | snowflake | azure | aws | gcp), url and parser:
 #           rss (RSS 2.0), snowflake (release-notes page), snowflake-bcr
 #           (behavior-change bundles), bigquery (Atom, one entry per day);
 #           categories (rss only): keep an item only when one of its
-#           <category> values is listed
+#           <category> values is listed (a comma-joined value counts per part)
 # Engineering blogs and newsletters (RSS 2.0 or Atom), from the 2026-10-30 spike
 # (.scratch/data-watch/issues/12-community-sources.md). A post naming a tracked
 # project is that project's news; the rest Jev judges for the News & discussion
@@ -340,6 +340,28 @@ data:
         - Azure Stream Analytics
         - Microsoft Purview
         - Azure Data Explorer
+    # AWS What's New, all of AWS (~20 items a day around re:Invent). Its one
+    # <category> joins the values with commas. The analytics architecture plus
+    # the data products: 42 of 500 items from 2026-11-16 to 12-11 (the site's
+    # directory API). Not amazon-s3 (27, mostly storage) or SageMaker (the AI
+    # half); not RDS or Aurora (operational databases).
+    - name: AWS What's New
+      vendor: aws
+      url: https://aws.amazon.com/about-aws/whats-new/recent/feed/
+      parser: rss
+      categories:
+        - marketing:marchitecture/analytics
+        - general:products/amazon-redshift
+        - general:products/amazon-athena
+        - general:products/aws-glue
+        - general:products/amazon-emr
+        - general:products/amazon-msk
+        - general:products/amazon-kinesis-streams
+        - general:products/aws-lake-formation
+        - general:products/amazon-datazone
+        - general:products/amazon-mwaa
+        - general:use-case/database-and-data-warehouse
+        - general:use-case/big-data-analytics-and-business-intelligence-bi
     - name: Snowflake
       vendor: snowflake
       url: https://docs.snowflake.com/en/release-notes/all-release-notes?bundle=false
