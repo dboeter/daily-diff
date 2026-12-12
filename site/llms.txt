@@ -11,7 +11,7 @@ Each link serves the newest edition of that page.
 - [AI Agents](https://dboeter.github.io/daily-diff/latest/ai-agents.md): Releases, hot issues and news of the coding agents and agent tooling it tracks (daily)
 - [AI Models & Labs](https://dboeter.github.io/daily-diff/latest/ai-models.md): New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models (daily)
 - [AI Policy](https://dboeter.github.io/daily-diff/latest/ai-policy.md): New AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates (daily)
-- [Data Platforms](https://dboeter.github.io/daily-diff/latest/ai-data.md): Databricks, Snowflake, Azure / Fabric and GCP: vendor changes that need action, release notes and the vendors' open-source repos (daily)
+- [Data Platforms](https://dboeter.github.io/daily-diff/latest/ai-data.md): Databricks, Snowflake, Azure / Fabric, AWS and GCP: vendor changes that need action, release notes and the vendors' open-source repos (daily)
 - [Data Stack](https://dboeter.github.io/daily-diff/latest/data-stack.md): Releases, hot issues and news of the open-source data stack it tracks, and posts from its blogs (daily)
 - [Weekly Diff](https://dboeter.github.io/daily-diff/latest/ai-weekly.md): One article on what changed in the week and what it means (Mondays)
 - [Trends](https://dboeter.github.io/daily-diff/latest/ai-trends.md): What is rising: tools, models, papers and the week's most discussed stories (Mondays)

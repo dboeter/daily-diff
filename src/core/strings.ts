@@ -69,7 +69,7 @@ export const REPORT_ABOUT: Record<ReportId, string> = {
   "ai-policy":
     "New AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates",
   "ai-data":
-    "Databricks, Snowflake, Azure / Fabric and GCP: vendor changes that need action, release notes and the vendors' open-source repos",
+    "Databricks, Snowflake, Azure / Fabric, AWS and GCP: vendor changes that need action, release notes and the vendors' open-source repos",
   "data-stack":
     "Releases, hot issues and news of the open-source data stack it tracks, and posts from its blogs",
   "ai-weekly": "One article on what changed in the week and what it means",
@@ -298,7 +298,7 @@ export const DATA_REPORT = {
   headings: {
     databricks: "Databricks",
     snowflake: "Snowflake",
-    cloud: "Azure / Fabric & GCP",
+    cloud: "Azure / Fabric, AWS & GCP",
     data_stack: "Open-source stack",
   },
   /** The table rows, and apart the links of the `alsoNew` lines: on 2026-11-10 "15" stood above 20 linked notes. */

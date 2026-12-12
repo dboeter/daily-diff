@@ -25,6 +25,8 @@ export interface RepoConfig {
    * and repo name; set this when the name is a common word (e.g. "Pi").
    */
   keywords?: string[];
+  /** `tags`: the repo publishes no GitHub releases; its stable tags stand in (`src/core/tag-releases.ts`). */
+  releases?: "tags";
 }
 
 export interface GitHubUser {

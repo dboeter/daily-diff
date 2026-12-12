@@ -120,4 +120,36 @@ describe("fetchLobstersData", () => {
     expect(stories[0]).toMatchObject({ id: "essay", opening: expect.stringMatching(/^The first paragraph/) });
     expect(stories[0]).not.toHaveProperty("description");
   });
+
+  it("fetches the data tags and keeps their stories when the AI tags' fill the cap", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const now = new Date().toISOString();
+    const api = (id: string, score: number): LobstersApiStory => ({
+      short_id: id,
+      title: id,
+      url: "",
+      comments_url: `https://lobste.rs/s/${id}`,
+      score,
+      comment_count: 1,
+      created_at: now,
+    });
+    const tagUrls: string[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      tagUrls.push(url);
+      if (url.endsWith("/t/ai.json"))
+        return Response.json(Array.from({ length: 25 }, (_, i) => api(`ai${i}`, 50)));
+      if (url.endsWith("/t/distributed.json")) return Response.json([api("dist", 6)]);
+      return Response.json([]);
+    });
+    const { stories } = await fetchLobstersData();
+    expect(tagUrls.sort()).toEqual([
+      "https://lobste.rs/t/ai.json",
+      "https://lobste.rs/t/databases.json",
+      "https://lobste.rs/t/distributed.json",
+      "https://lobste.rs/t/vibecoding.json",
+    ]);
+    expect(stories).toHaveLength(21);
+    expect(stories.map((s) => s.id)).toContain("dist");
+  });
 });

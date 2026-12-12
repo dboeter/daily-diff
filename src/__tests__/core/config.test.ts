@@ -21,6 +21,18 @@ describe("toRepoConfig", () => {
     const result = toRepoConfig({ id: "test", repo: "org/test", name: "Test", keywords: [] });
     expect(result).not.toHaveProperty("keywords");
   });
+
+  it("keeps releases: tags and refuses any other releases value", () => {
+    expect(toRepoConfig({ id: "spark", repo: "apache/spark", name: "Spark", releases: "tags" })).toEqual({
+      id: "spark",
+      repo: "apache/spark",
+      name: "Spark",
+      releases: "tags",
+    });
+    expect(() => toRepoConfig({ id: "spark", repo: "apache/spark", name: "Spark", releases: "tag" })).toThrow(
+      /spark\.releases must be "tags"/,
+    );
+  });
 });
 
 // ---------------------------------------------------------------------------

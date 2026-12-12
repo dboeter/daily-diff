@@ -61,11 +61,15 @@ export interface VendorItem {
 /** An item as a parser returns it, before the feed's vendor and name are added. */
 export type VendorNote = Omit<VendorItem, "vendor" | "source" | "stableId">;
 
+/** AWS What's New joins its values in one <category> ("marketing:marchitecture/analytics,general:products/amazon-redshift"). */
+const categoryValues = (categories: string[] = []): string[] =>
+  categories.flatMap((c) => c.split(",").map((v) => v.trim()));
+
 async function fetchRssNotes(feed: DataFeed): Promise<VendorNote[]> {
   const items = await fetchRssFeed(feed.url, vendorText);
   const wanted = feed.categories;
   return items
-    .filter((i) => !wanted || i.categories?.some((c) => wanted.includes(c)))
+    .filter((i) => !wanted || categoryValues(i.categories).some((c) => wanted.includes(c)))
     .map((i) => ({
       id: i.id,
       title: i.title,

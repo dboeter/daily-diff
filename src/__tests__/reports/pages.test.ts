@@ -1108,10 +1108,10 @@ describe("buildDataReport", () => {
     // 2026-10-19..21: "Active today: 0" and no sign the stack was tracked at all. An empty section
     // goes in one line, its quiet repos named in it.
     expect(content).toContain(
-      "Nothing new from Snowflake ([Polaris](https://github.com/org/polaris)) or Azure / Fabric & GCP today.",
+      "Nothing new from Snowflake ([Polaris](https://github.com/org/polaris)) or Azure / Fabric, AWS & GCP today.",
     );
     expect(content).not.toContain("## Snowflake");
-    expect(content).not.toContain("## Azure / Fabric & GCP");
+    expect(content).not.toContain("## Azure / Fabric, AWS & GCP");
     // After the sections, before Spotted and the footer.
     expect(content.indexOf("## Databricks")).toBeLessThan(content.indexOf("Nothing new from"));
     expect(content).not.toContain("<!-- tables -->");
@@ -1433,7 +1433,7 @@ describe("buildDataReport", () => {
       "Action required",
       "Databricks",
       "Snowflake",
-      "Azure / Fabric & GCP",
+      "Azure / Fabric, AWS & GCP",
       "Releases this week",
       "Spotted",
       "EU data law",

@@ -1,6 +1,6 @@
 # Data & AI: one digest, two equal halves
 
-Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed in Roadbook, M-22 to M-27, one per milestone below. Milestone 2 (M-23, the split) was built on 2026-12-12, before milestone 1, at the maintainer's choice; the rest is not built.
+Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed in Roadbook, M-22 to M-27, one per milestone below. Milestones 1 (M-22, the sources) and 2 (M-23, the split) were built on 2026-12-12; the rest is not built.
 
 ## Why
 
@@ -23,14 +23,14 @@ Daily Diff reads as an AI digest with data engineering tacked on, though its mai
 
 ## The pages
 
-| Half   | Page             | Id now      | Id after the migration | Cadence                   |
-| ------ | ---------------- | ----------- | ---------------------- | ------------------------- |
-| Data   | Data Platforms   | `ai-data`   | `data-platforms`       | daily                     |
-| Data   | Data Stack (new) | –           | `data-stack`           | daily; Mondays if thin    |
-| AI     | AI Agents        | `ai-agents` | `ai-agents`            | daily                     |
-| AI     | AI Models & Labs | `ai-models` | `ai-models`            | daily                     |
-| Shared | Data & AI Policy | `ai-policy` | `policy`               | daily                     |
-| Shared | Weekly Diff      | `ai-weekly` | `weekly`               | Mondays                   |
+| Half   | Page             | Id now      | Id after the migration | Cadence                        |
+| ------ | ---------------- | ----------- | ---------------------- | ------------------------------ |
+| Data   | Data Platforms   | `ai-data`   | `data-platforms`       | daily                          |
+| Data   | Data Stack (new) | –           | `data-stack`           | daily; Mondays if thin         |
+| AI     | AI Agents        | `ai-agents` | `ai-agents`            | daily                          |
+| AI     | AI Models & Labs | `ai-models` | `ai-models`            | daily                          |
+| Shared | Data & AI Policy | `ai-policy` | `policy`               | daily                          |
+| Shared | Weekly Diff      | `ai-weekly` | `weekly`               | Mondays                        |
 | Shared | Trends           | `ai-trends` | `trends`               | Mondays, a data and an AI half |
 
 **Data Platforms**: Highlights, Action required, the Databricks, Snowflake and cloud (Azure / Fabric, AWS, GCP) vendor tables with the vendor-owned repos (`databricks`, `snowflake` in `config.yml`), their releases this week, platform stories in Spotted and the EU data law links.
@@ -47,6 +47,52 @@ Daily Diff reads as an AI digest with data engineering tacked on, though its mai
 6. **The page-id migration.** Four ids, with the old links kept working and the archive left as it is.
 
 Milestones 3 and 4 do not depend on 1 and 2 and can run beside them. 5 comes after 2 to 4, and 6 comes last. Each milestone updates the docs of what it changes, in the same change.
+
+## Baseline and the re-measure (milestone 1)
+
+Measured from the committed archive by `pnpm tsx scripts/data-baseline.ts FROM TO` (no network, no LLM call; the script's header defines each measure). Per week is per 7 digest days. A "quiet" project-day is a tracked project named in a "Quiet today" line or a "Nothing new from …" group on a published data page.
+
+| Measure                                        | Baseline, 2026-11-10..2026-12-10 | Two weeks after the sources ship |
+| ---------------------------------------------- | -------------------------------- | -------------------------------- |
+| Digest days (with a data page)                 | 28 (27)                          | not yet measured                 |
+| Data Spotted rows per week                     | 9.0 (36 rows)                    | not yet measured                 |
+| Data News & discussion rows per week           | 4.8 (19 rows)                    | not yet measured                 |
+| Open-source stack project-days "Quiet today"   | 90% (365 of 405)                 | not yet measured                 |
+| All tracked data project-days "Quiet today"    | 91% (637 of 702)                 | not yet measured                 |
+| Data page's share of `highlights.json` entries | 24% (44 of 187)                  | not yet measured                 |
+
+The "4 data rows" under Why counted only rows that open with a date: Spotted tables got their Date column on 2026-12-08. Counting every row, the data page held 36.
+
+## Data newsletters and blogs (milestone 1)
+
+Checked live on 2026-12-12 with the digest's own fetcher and parser (`fetchOk`, `parseFeedItems`), locally. A candidate is added when its feed answers, at least half of its posts of the last 60 days are on data topics (judged by title), it is not vendor marketing, and it is not on Substack (Substack answers 403 to GitHub Actions: `../data-watch/spec.md`). A quiet feed that is wholly on topic is added: it costs nothing when quiet. Added: Postgres Weekly, the Apache DataFusion blog, the Apache Hudi blog, Jack Vanlightly and Andy Pavlo (`data.community` in `config.yml`, each with its measure).
+
+| Candidate                           | Why it is out                                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------------ |
+| Data Engineering Weekly             | Substack (custom domain); 13 posts in 60 days, all on topic                    |
+| Seattle Data Guy                    | Substack; 4 posts in 60 days                                                   |
+| Joe Reis                            | Substack; 11 posts in 60 days, about half on data, the rest events and careers |
+| Materialized View (Chris Riccomini) | Substack; no post since 2025-09                                                |
+| Data News (blef.fr)                 | No feed found: `/rss/`, `/feed`, `/rss.xml` answer 404                         |
+| Start Data Engineering              | No feed found: `/index.xml`, `/rss.xml`, `/feed.xml` answer 404                |
+| Data Engineering Podcast            | Its feed answers 410                                                           |
+| Apache Iceberg, Spark and Kafka     | No blog feed (404); Spark is tracked as a repo instead (milestone 1)           |
+| Apache Arrow blog                   | Release announcements only (10 of 10)                                          |
+| Planet PostgreSQL                   | ~15 posts a day, many vendor posts; Postgres Weekly curates it                 |
+| Phil Eaton                          | 3 of 8 posts in 60 days on databases                                           |
+| Marc Brooker                        | 1 of 5 posts in 60 days on data systems; the rest systems correctness          |
+| Murat Demirbas (Metadata)           | 3 of 10 posts in 60 days on databases; the rest TLA+ and LLMs                  |
+| Robin Moffatt (rmoff.net)           | 2 of 5 posts in 60 days on data (the monthly "Interesting links")              |
+| Netflix Tech Blog                   | 3 of 10 posts in 60 days on data; the rest media, ML and platform              |
+| Airbnb Tech Blog                    | 3 posts in 60 days                                                             |
+| Uber Engineering                    | Its feed answers 406                                                           |
+| Data Elixir                         | 1 item in its feed, none in 60 days                                            |
+
+## Data projects to track (milestone 1)
+
+Shown to the maintainer on 2026-12-12 with their stable GitHub releases from 2026-09-12 to 2026-12-12. Approved: **Apache Spark** (required) and **Apache Arrow** (apache/arrow, 2). Not picked: the AI data tools LanceDB (5), Qdrant (5), Milvus (13) and Unstructured (19), since the maintainer does not know them; Apache Hudi (2), Apache Paimon (2) and Apache Superset (2). Left out before the list: ClickHouse (100 releases in 90 days, too noisy), Chroma (none since 2026-05), Airbyte (none since 2025-10).
+
+Spark publishes no GitHub releases, only tags, and a final tag points at its last rc commit. The maintainer chose tag-based releases now over news only: a repo with `releases: tags` reads its stable tags and dates each the day a run first sees it (`src/core/tag-releases.ts`). DataFusion, Flink, pgvector and sqlglot are tags-only too, so they could be tracked the same way later.
 
 ## Defaults
 
@@ -68,7 +114,7 @@ Ideas from the brainstorm that the maintainer did not pick. Each needs its own d
 
 ## Milestone 2: the split (M-23, built 2026-12-12)
 
-Built before milestone 1, so Data Stack starts on today's sources. The thin rule below is measured on its first four weeks whatever milestone 1 adds in that time; the review weighs that.
+Built on 2026-12-12, next to milestone 1, and merged after it: Data Stack starts on milestone 1's sources (the added feeds, Spark and Arrow, the Dev.to and Lobste.rs data tags).
 
 ### What each page owns
 

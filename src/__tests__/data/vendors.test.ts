@@ -78,6 +78,20 @@ describe("fetchVendorFeeds", () => {
     expect(azure[0]).toMatchObject({ source: "Azure updates", date: "2026-10-08" });
   });
 
+  it("matches each value of a comma-joined <category>, as AWS What's New joins them", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(fixture("aws-whats-new.xml")));
+    const aws: DataFeed = {
+      name: "AWS What's New",
+      vendor: "aws",
+      url: "https://x/aws.xml",
+      parser: "rss",
+      categories: ["general:products/amazon-redshift"],
+    };
+    const { items } = await fetchVendorFeeds({ feeds: [aws], community: [] }, now);
+    expect(items.map((i) => [i.id, i.vendor])).toEqual([["b1", "aws"]]);
+  });
+
   it("logs and skips a failing feed", async () => {
     stubFetch();
     const { items } = await fetchVendorFeeds({ feeds, community: [] }, now);

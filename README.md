@@ -48,7 +48,7 @@ A diff shows what changed and leaves the rest alone. The digest does the same: a
 | AI Agents        | daily   | Releases, hot issues and news of the coding agents and agent tooling it tracks                        |
 | AI Models & Labs | daily   | New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models |
 | AI Policy        | daily   | New AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates         |
-| Data Platforms   | daily   | Databricks, Snowflake, Azure / Fabric and GCP: vendor changes that need action and release notes      |
+| Data Platforms   | daily   | Databricks, Snowflake, Azure / Fabric, AWS and GCP: vendor changes that need action and release notes |
 | Data Stack       | daily   | Releases, hot issues and news of the open-source data stack it tracks, and posts from its blogs       |
 | Trends           | Mondays | What is rising: tools, models, papers and the week's most discussed stories                           |
 | Weekly Diff      | Mondays | One article on what changed in the week and what it means                                             |
@@ -181,6 +181,8 @@ The projects Daily Diff follows by name. The lists live in `config.yml`, and a p
 | DuckDB             | [duckdb/duckdb](https://github.com/duckdb/duckdb)                                                 |
 | Polars             | [pola-rs/polars](https://github.com/pola-rs/polars)                                               |
 | Trino              | [trinodb/trino](https://github.com/trinodb/trino)                                                 |
+| Apache Spark       | [apache/spark](https://github.com/apache/spark)                                                   |
+| Apache Arrow       | [apache/arrow](https://github.com/apache/arrow)                                                   |
 | Great Expectations | [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations) |
 | Soda Core          | [sodadata/soda-core](https://github.com/sodadata/soda-core)                                       |
 | OpenLineage        | [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage)                             |
