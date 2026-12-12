@@ -1,6 +1,6 @@
 # Daily Diff
 
-A digest generator for the AI coding-agent ecosystem: it turns releases, issues and news from the AI open-source world into reports a maintainer can read in one sitting.
+A digest generator for data & AI, in two equal halves: it turns the releases, vendor notes, lab posts, legislation and community stories of data platforms, the open-source data stack, AI agents and AI models into reports a data or AI practitioner can read in one sitting.
 
 ## Language
 
@@ -18,7 +18,7 @@ The set of reports of one cadence published for one day; there is a Daily Digest
 _Avoid_: Edition, run output
 
 **Daily Digest**:
-The digest published every day: AI Agents, AI Models & Labs, Data & AI Policy, Data Platforms and Data Stack.
+The digest published every day: Data Platforms, Data Stack, AI Agents, AI Models & Labs and Data & AI Policy.
 
 **Weekly Digest**:
 The digest published once a week, alongside that day's Daily Digest: the Trends page.
@@ -70,7 +70,7 @@ The dated items of the next 30 days: Data & AI Policy's deadlines and calendar d
 ### Tracking
 
 **Tracked Project**:
-One named entry on a repo list in `config.yml` (Agents and Infra on the AI Agents page; Databricks and Snowflake on Data Platforms; the open-source stack on Data Stack), followed for its releases, hot issues and news whether or not its repo has any.
+One named entry on a repo list in `config.yml` (Databricks and Snowflake on Data Platforms; the open-source stack on Data Stack; Agents and Infra on the AI Agents page), followed for its releases, hot issues and news whether or not its repo has any.
 _Avoid_: Repo, agent (for a list entry)
 
 **Repo**:

@@ -2,7 +2,7 @@
 
 ## Project overview
 
-Daily Diff is a daily digest generator for the AI open-source ecosystem, data & AI policy, and the data engineering stack of the maintainer's colleagues at Digital Power (Databricks, Snowflake, the open-source data tools). A GitHub Actions cron job is set for 00:07 UTC (GitHub has started it 4.5–8 h late since 2026-10-26) and names each digest by its UTC date and produces English reports, published as GitHub Issues and committed Markdown files. Most reports are daily; the Trends page and the Weekly Diff article run weekly, on Mondays (UTC).
+Daily Diff is a daily digest generator for data & AI practitioners, in two equal halves: data (Data Platforms: Databricks, Snowflake and the clouds; Data Stack: the open-source data tools) and AI (AI Agents; AI Models & Labs), with Data & AI Policy, the Weekly Diff and Trends shared by both (`.scratch/data-and-ai/spec.md`). A GitHub Actions cron job is set for 00:07 UTC (GitHub has started it 4.5–8 h late since 2026-10-26) and names each digest by its UTC date and produces English reports, published as GitHub Issues and committed Markdown files. Most reports are daily; the Trends page and the Weekly Diff article run weekly, on Mondays (UTC).
 
 Each module's comments carry its API details and the reasons behind its filters and thresholds. This file holds what spans files: the pipeline, the shared state and verdict caches, the decisions, and how to fix things by hand.
 
