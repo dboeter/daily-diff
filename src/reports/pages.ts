@@ -116,7 +116,13 @@ import { POLICY_STATE_FILE, type PolicyData, type PolicyItem } from "../policy/i
 import { POLICY_VERDICTS_FILE } from "../policy/relevance.ts";
 import { nearPolicyDeadlines, renderDeadlines } from "../policy/deadlines.ts";
 import { newModelRows, type ModelCatalog } from "../sources/openrouter.ts";
-import { DATA_STATE_FILE, type DataState, type VendorData } from "../data/vendors.ts";
+import {
+  DATA_STACK_STATE_FILE,
+  DATA_STATE_FILE,
+  stackVendorData,
+  type DataState,
+  type VendorData,
+} from "../data/vendors.ts";
 import { DATA_VERDICTS_FILE } from "../data/relevance.ts";
 import {
   COMMUNITY_VERDICTS_FILE,
@@ -132,7 +138,7 @@ import {
 import type { CommunityFeed } from "../core/config.ts";
 import { saveItemsFile, type AskJev } from "../core/jev.ts";
 import { commitWrites, planWrites } from "../core/new-items.ts";
-import type { DataSectionKey } from "../core/config.ts";
+import { DATA_PAGE_OF_SECTION, type DataPageId, type DataSectionKey } from "../core/config.ts";
 import { linkKey, type SpottedSection, type Story, type StoryRow } from "../spotted/pool.ts";
 
 /** A finished report: main() writes its file and opens its issue (title and label from REPORTS). */
@@ -896,9 +902,10 @@ export function newReleases(
 }
 
 /**
- * Whether the data report has news: a kept vendor item, a release of the week
- * no earlier report showed that no repo section lists, or an active project.
- * Without any it is skipped: Spotted rows and EU data law never make one.
+ * A data page's skip rule: whether it has news, a kept vendor item (Data Platforms only), a release
+ * of the week no earlier report of the page showed that no repo section lists, or an active project
+ * of its sections. Without any it is skipped: Spotted rows, News & discussion and EU data law never
+ * make one.
  */
 export function hasDataNews(sections: DataSection[], vendor: VendorData, dateStr: string): boolean {
   return (
@@ -908,12 +915,30 @@ export function hasDataNews(sections: DataSection[], vendor: VendorData, dateStr
   );
 }
 
+/** How the two data pages differ; everything else is one page body (`buildDataPage`). */
+const DATA_PAGES = {
+  "ai-data": {
+    tag: "data",
+    summariesLabel: "data-vendor-summaries",
+    highlightsLabel: "data-highlights",
+    communityTrace: "community-trace.json",
+    noNewItems: DATA_REPORT.noNewItems,
+  },
+  "data-stack": {
+    tag: "stack",
+    summariesLabel: "stack-summaries",
+    highlightsLabel: "stack-highlights",
+    communityTrace: "data-stack-community-trace.json",
+    noNewItems: DATA_REPORT.stackNoNewItems,
+  },
+} as const satisfies Record<DataPageId, object>;
+
 /**
- * The data report: Highlights, then Databricks, Snowflake and Azure / Fabric &
+ * Data Platforms (id ai-data): Highlights, then Databricks, Snowflake and Azure / Fabric &
  * GCP (each its code-rendered vendor table, then the vendor's repo section),
  * with Action required (code-rendered: the open end dates of reported
  * deprecations, in the state until they pass) between Highlights and them,
- * the open-source stack, Releases this week (code-rendered: the data repos'
+ * Releases this week (code-rendered: its repos'
  * stable releases of the last 7 days not shown before, summarized by the vendor
  * summaries call), News & discussion, Spotted and EU data law. A section with neither vendor items
  * nor repo activity is named in one "Nothing new from …" line instead (`nothingNew`). LLM calls: one per active repo section (as in
@@ -927,8 +952,9 @@ export function hasDataNews(sections: DataSection[], vendor: VendorData, dateStr
  * never makes a report on its own. Spotted (code-rendered, summarized by
  * main()'s Spotted call) goes between News & discussion and EU data law, and
  * never makes a report on its own either; the prose call sees it. News & discussion (code-rendered,
- * after the sections, before Spotted) holds the community feed posts Jev kept that named no tracked
- * project (`community`), and those a project took as news that its section does not link, summarized
+ * after the sections, before Spotted) holds the posts of its community feeds (config `page`) Jev
+ * kept that named no tracked project (`community`), and those a project of the page took as news that
+ * its section does not link, summarized
  * by the vendor summaries call and recorded in the state as shown (`post:` keys, with every news
  * post); the repo sections are written first for that. Its trace and verdicts are saved
  * before the skip, like the vendor ones, and its rows never make a report on their own either.
@@ -944,6 +970,64 @@ export async function buildDataReport(
   verdictsFile = DATA_VERDICTS_FILE,
   community: CommunityInput = NO_COMMUNITY,
 ): Promise<SavedReport | null> {
+  return buildDataPage(
+    "ai-data",
+    sections,
+    vendor,
+    dataLaw,
+    spotted,
+    utcStr,
+    dateStr,
+    stateFile,
+    verdictsFile,
+    community,
+  );
+}
+
+/**
+ * Data Stack: Highlights, Open-source stack (the `data_stack` repos), Releases this week, News &
+ * discussion and Spotted, made as Data Platforms' are, with no vendor feed: no vendor table,
+ * Action required or EU data law. Its own state (`DATA_STACK_STATE_FILE`: the releases and posts it
+ * showed), skip rule, LLM calls and community trace. Null without news (`hasDataNews`).
+ */
+export async function buildDataStackReport(
+  sections: DataSection[],
+  state: DataState,
+  spotted: SpottedSection,
+  utcStr: string,
+  dateStr: string,
+  stateFile = DATA_STACK_STATE_FILE,
+  community: CommunityInput = NO_COMMUNITY,
+): Promise<SavedReport | null> {
+  return buildDataPage(
+    "data-stack",
+    sections,
+    stackVendorData(state),
+    [],
+    spotted,
+    utcStr,
+    dateStr,
+    stateFile,
+    DATA_VERDICTS_FILE,
+    community,
+  );
+}
+
+async function buildDataPage(
+  page: DataPageId,
+  allSections: DataSection[],
+  vendor: VendorData,
+  dataLaw: PolicyItem[],
+  spotted: SpottedSection,
+  utcStr: string,
+  dateStr: string,
+  stateFile: string,
+  verdictsFile: string,
+  community: CommunityInput,
+): Promise<SavedReport | null> {
+  const P = DATA_PAGES[page];
+  // Only the page's own sections: their repos, releases and skip rule.
+  const sections = allSections.filter((s) => DATA_PAGE_OF_SECTION[s.key] === page);
   // Before the skip, as in buildPolicyReport: dropped items are then not asked again tomorrow, and
   // a quiet day keeps its record-only bundles.
   const files = { state: stateFile, verdicts: verdictsFile, trace: "data-trace.json" };
@@ -994,12 +1078,12 @@ export async function buildDataReport(
     dateStr,
   });
   if (community.feeds.length) {
-    console.log(`  Saved ${saveFile(selection.traceFile, dateStr, "community-trace.json")}`);
+    console.log(`  Saved ${saveFile(selection.traceFile, dateStr, P.communityTrace)}`);
     if (selection.nextVerdicts)
       saveItemsFile(selection.nextVerdicts, community.verdictsFile ?? COMMUNITY_VERDICTS_FILE);
   }
   if (!hasNews) {
-    console.log(`  [data] ${DATA_REPORT.noNewItems}`);
+    console.log(`  [${P.tag}] ${P.noNewItems}`);
     return null;
   }
   const repeated = community.dropRepeats ? await community.dropRepeats(selection.rows) : new Set<string>();
@@ -1012,8 +1096,8 @@ export async function buildDataReport(
   const rowSummaries =
     items.length + releases.length + posts.length > 0
       ? await generateOr(
-          "data-vendor-summaries",
-          buildDataSummariesPrompt(items, dateStr, releases, posts),
+          P.summariesLabel,
+          buildDataSummariesPrompt(items, dateStr, releases, posts, page),
           "",
           LLM_TOKENS_LISTING,
         )
@@ -1028,7 +1112,7 @@ export async function buildDataReport(
       ]),
       ...posts.map((p): [number, string] => [p.n, `${p.title} ${p.description}`]),
     ]),
-    "data-vendor-summaries",
+    P.summariesLabel,
   );
   // The prose call does not see the over-cap links: they have no summary to write from.
   const proseTables = renderVendorTables(items, summaries);
@@ -1047,12 +1131,15 @@ export async function buildDataReport(
     const r = repos.find((s) => s.key === key);
     return { activities: r?.activities ?? [], summary: r?.summary ?? "" };
   };
-  // Report order; Azure and GCP have no repo section.
+  // Report order; Azure and GCP have no repo section, Data Stack no vendor table.
   const groupsWith = (tables: ReturnType<typeof renderVendorTables>): ProjectGroup[] => [
-    { title: H.databricks, ...repo("databricks"), preamble: tables.databricks },
-    { title: H.snowflake, ...repo("snowflake"), preamble: tables.snowflake },
-    { title: H.cloud, activities: [], summary: "", preamble: tables.cloud },
-    { title: H.data_stack, ...repo("data_stack") },
+    ...(page === "ai-data"
+      ? [
+          { title: H.databricks, ...repo("databricks"), preamble: tables.databricks },
+          { title: H.snowflake, ...repo("snowflake"), preamble: tables.snowflake },
+          { title: H.cloud, activities: [], summary: "", preamble: tables.cloud },
+        ]
+      : [{ title: H.data_stack, ...repo("data_stack") }]),
     {
       title: DATA_REPORT.releasesHeading,
       activities: [],
@@ -1073,7 +1160,7 @@ export async function buildDataReport(
   const titleOnly = [...titleOnlyStories(spotted.rows, spotted.summaries), ...titleOnlyNews(groups)];
   const claims = unconfirmedClaims(spotted.rows, groups);
   const prose = await generateOr(
-    "data-highlights",
+    P.highlightsLabel,
     buildDataProsePrompt(
       sectionsMd,
       dateStr,
@@ -1081,6 +1168,7 @@ export async function buildDataReport(
       titleOnly.map((r) => r.name),
       claims.map((r) => r.name),
       urgent,
+      page,
     ),
     null,
     LLM_TOKENS_LISTING,
@@ -1095,7 +1183,7 @@ export async function buildDataReport(
   const highlights = pageHighlights(
     prose,
     [...minor, ...titleOnly, ...claims],
-    "data",
+    P.tag,
     isGroupOrAbsenceBullet,
   );
   const lawLinks = dataLaw
@@ -1109,7 +1197,7 @@ export async function buildDataReport(
     .join("\n\n---\n\n");
 
   const content = buildProjectReportContent({
-    heading: reportHeading("ai-data", dateStr),
+    heading: reportHeading(page, dateStr),
     utcStr,
     groups,
     period: PROJECT_SCOPE.period,
@@ -1118,7 +1206,9 @@ export async function buildDataReport(
       .map((s) => `${s}\n\n---\n\n`)
       .join(""),
     // On 2026-10-19 "Projects: 17 | Active today: 0" was all the header said above 16 vendor rows.
-    leadingCounts: DATA_REPORT.vendorCount(items.length, vendor.alsoNew?.length),
+    ...(page === "ai-data"
+      ? { leadingCounts: DATA_REPORT.vendorCount(items.length, vendor.alsoNew?.length) }
+      : {}),
     trailingCounts: REPORT_META.spotted(spotted.rows.length),
     ...(epilogue ? { epilogue: `\n\n---\n\n${epilogue}` } : {}),
     footer: autoGenFooter(),
@@ -1141,5 +1231,5 @@ export async function buildDataReport(
   };
   // The reported state as the report left it: today's action summaries and shown releases added.
   commitWrites(planWrites({ ...vendor, nextState }).onReported, files, dateStr);
-  return { id: "ai-data", content };
+  return { id: page, content };
 }

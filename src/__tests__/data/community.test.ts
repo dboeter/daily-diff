@@ -25,6 +25,7 @@ const feed = (name: string, over: Partial<CommunityFeed> = {}): CommunityFeed =>
   url: `https://example.com/${name.toLowerCase().replace(/\s+/g, "-")}/feed`,
   kind: "blog",
   cap: 1,
+  page: "data-stack",
   ...over,
 });
 

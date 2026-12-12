@@ -1,6 +1,6 @@
 # Data & AI: one digest, two equal halves
 
-Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed as Roadbook drafts, M-22 to M-27, one per milestone below. Nothing is built.
+Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed in Roadbook, M-22 to M-27, one per milestone below. Milestones 1 (M-22, the sources) and 2 (M-23, the split) were built on 2026-12-12; the rest is not built.
 
 ## Why
 
@@ -111,3 +111,34 @@ Ideas from the brainstorm that the maintainer did not pick. Each needs its own d
 - An Action required block across all pages on the Overview (platform deprecations, model retirements, lab API sunsets, legal dates).
 - A "where data meets AI" list on the Overview.
 - PyPI download movers and trending Hugging Face datasets on Trends.
+
+## Milestone 2: the split (M-23, built 2026-12-12)
+
+Built on 2026-12-12, next to milestone 1, and merged after it: Data Stack starts on milestone 1's sources (the added feeds, Spark and Arrow, the Dev.to and Lobste.rs data tags).
+
+### What each page owns
+
+- **Data Platforms** (`ai-data`, `buildDataReport`): the `databricks` and `snowflake` repo sections, the vendor feeds, Action required, its Releases this week, the community feeds with `page: ai-data` (Snowflake on Medium), Spotted's `data_platforms` topic and EU data law. State `digests/data-state.json`, traces `data-trace.json` and `community-trace.json`.
+- **Data Stack** (`data-stack`, `buildDataStackReport`): the `data_stack` repo section, its Releases this week, the community feeds with `page: data-stack` (every other feed), Spotted's `data_stack` topic. State `digests/data-stack-state.json`, trace `data-stack-community-trace.json`. Until its first save it starts from the shared state's `release:` and `post:` keys, so nothing the data page showed before the split shows again.
+- News matching stays one data pool (`FIRST_NAMED`): a story is listed once, under the first project it names, on that project's page. A feed post a project took as news belongs to the project's page, also when the section leaves it out and it becomes a News & discussion candidate there.
+
+### The Spotted split, checked on 2026-12-12
+
+`.scratch/data-and-ai/spotted-split-check.ts` routed again, with live Jev and the two data topics, the 58 stories the saved verdicts (`digests/spotted-verdicts.json`, 2026-11-11 to 12-12) had put on the one data topic:
+
+| Topic          | Stories | Share | Page           |
+| -------------- | ------- | ----- | -------------- |
+| data_stack     | 45      | 77.6% | Data Stack     |
+| other          | 7       | 12.1% | none           |
+| data_platforms | 3       | 5.2%  | Data Platforms |
+| research       | 1       | 1.7%  | AI Models      |
+| models         | 1       | 1.7%  | AI Models      |
+| agents         | 1       | 1.7%  | AI Agents      |
+
+Data Platforms took the platform and vendor stories: "ClickHouse Acquires Xata", an AlloyDB post on Google Cloud, and a vendor post on Postgres replication cost. Data Stack took the open-source databases and tools (Postgres 19, SQLite, DuckDB, Polars, Kafka). The seven that left for `other` are security incidents and general engineering posts that named a database in passing ("Nearly 2B credentials exposed in a publicly accessible database", "A fork(2) in the road"). The keyword split (`dataTopicOf`, used for the saved `data` verdicts and the fallback) agrees with Jev on 45 of the 48 stories Jev kept on a data topic.
+
+### The thin rule and the review
+
+- **Rule** (Defaults above): over Data Stack's first four weeks, if it was skipped, or held fewer than 3 items besides "Quiet today", on more than half the days, it moves to Mondays. Items count as the rows and bullets a reader sees: repo section releases, hot issues and news, Releases this week rows, News & discussion rows and Spotted rows.
+- **Review date: 2027-01-11**, four weeks after 2026-12-14, the first daily run that can publish Data Stack. If the page first runs later, the review moves by the same days.
+- **At the review**: count each of the 28 days against the rule, put the numbers and a recommendation to the maintainer, and record the maintainer's decision here. Data Stack moves to Mondays only on that decision.

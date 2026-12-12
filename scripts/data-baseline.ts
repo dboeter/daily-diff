@@ -7,7 +7,8 @@
  *
  * Per week means per 7 digest days: the count over the digest days in range (days with a
  * digest folder, a data page or not), times 7. Rows are table rows under the data page's
- * `## Spotted` and `## News & discussion`. A tracked project is "quiet" when the page names it
+ * `## Spotted` and `## News & discussion`. Since the split (M-23, 2026-12) the data half is two pages,
+ * Data Platforms (`ai-data`) and Data Stack (`data-stack`): every measure sums both. A tracked project is "quiet" when the page names it
  * in a "Quiet today" line or in the brackets of a "Nothing new from …" line; it is tracked that
  * day when it is quiet or has its own `###` section, so a day without a data page counts neither.
  */
@@ -16,7 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const DIGESTS = "digests";
-const DATA_PAGE = "ai-data";
+const DATA_PAGES = ["ai-data", "data-stack"];
 const STACK_HEADING = "Open-source stack";
 
 export interface DayMeasure {
@@ -76,18 +77,26 @@ export function quietCounts(md: string): Map<string, [number, number]> {
 }
 
 export function measureDay(dir: string, date: string): DayMeasure {
-  const pagePath = path.join(dir, date, `${DATA_PAGE}.md`);
-  const md = fs.existsSync(pagePath) ? fs.readFileSync(pagePath, "utf8") : "";
+  const pages = DATA_PAGES.flatMap((id) => {
+    const pagePath = path.join(dir, date, `${id}.md`);
+    return fs.existsSync(pagePath) ? [fs.readFileSync(pagePath, "utf8")] : [];
+  });
   const hlPath = path.join(dir, date, "highlights.json");
   const hl: Record<string, string[]> = fs.existsSync(hlPath)
     ? JSON.parse(fs.readFileSync(hlPath, "utf8"))
     : {};
+  const quiet = new Map<string, [number, number]>();
+  for (const md of pages)
+    for (const [h, [q, t]] of quietCounts(md)) {
+      const [pq, pt] = quiet.get(h) ?? [0, 0];
+      quiet.set(h, [pq + q, pt + t]);
+    }
   return {
     date,
-    spotted: md ? sectionRows(md, "Spotted") : 0,
-    news: md ? sectionRows(md, "News & discussion") : 0,
-    quiet: md ? quietCounts(md) : new Map(),
-    dataHighlights: hl[DATA_PAGE]?.length ?? 0,
+    spotted: pages.reduce((n, md) => n + sectionRows(md, "Spotted"), 0),
+    news: pages.reduce((n, md) => n + sectionRows(md, "News & discussion"), 0),
+    quiet,
+    dataHighlights: DATA_PAGES.reduce((n, id) => n + (hl[id]?.length ?? 0), 0),
     allHighlights: Object.values(hl).reduce((n, list) => n + list.length, 0),
   };
 }
@@ -127,7 +136,7 @@ function main() {
     `| All tracked data projects "Quiet today" (project-days) | ${pct(allQuiet[0], allQuiet[1])} |`,
   );
   console.log(
-    `| Data page's share of highlights.json entries | ${pct(
+    `| Data pages' share of highlights.json entries | ${pct(
       sum((m) => m.dataHighlights),
       sum((m) => m.allHighlights),
     )} |`,
