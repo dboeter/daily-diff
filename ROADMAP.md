@@ -38,25 +38,7 @@ Requirements:
 - [ ] T-223 Banner and social image for Data & AI (to do)
 - [ ] T-224 The digest-wide prompts give data and AI equal standing (to do)
 
-### M-25 Data & AI 4: Trends gets a data half (active, 0 of 4 tickets done)
-
-Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Equal halves: Trends shows what is rising in data as well as in AI. Milestone 4 of 6, see the spec.
-
-Requirements:
-
-- [ ] R1 Trends has a data radar beside the agents radar: a weekly GitHub search over data tool topics, each topic listed in code with the reason it is there, with star thresholds kept or set from a measured week, grouped into categories like the agents radar (open)
-- [ ] R2 Candidates to track suggests data repos too, from the data radar, leaving out repos already in config.yml (open)
-- [ ] R3 Research reads arXiv cs.DB beside cs.AI, cs.CL and cs.LG, and the daily paper ranking judges data papers on equal terms with AI papers; the cs.DB volume per day is measured before it is added and noted in a comment (open)
-- [ ] R4 The Trends Highlights and Signals prompts, trendsFacts and the Weekly Diff's source read the data half as well as the AI half (open)
-- [ ] R5 docs/reports.md, README and AGENTS.md describe the data half, tests cover the new search and section, and pnpm test, lint and typecheck pass (open)
-
-- [ ] T-217 A data radar on Trends (to do)
-- [ ] T-218 Data candidates to track (to do)
-- [ ] T-219 Data papers in Research (to do)
-- [ ] T-220 Trends prose and the Weekly Diff read both halves (to do)
-
-
-### M-23 Data & AI 2: split the data page into Data Platforms and Data Stack (active, 0 of 4 tickets done)
+### M-23 Data & AI 2: split the data page into Data Platforms and Data Stack (active, 3 of 4 tickets done)
 
 Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Equal halves: data gets two daily pages like AI does. Data Stack starts daily and moves to weekly if proven too thin. The Teams post carries both data pages. Milestone 2 of 6, see the spec.
 
@@ -71,12 +53,12 @@ Requirements:
 - [ ] R7 The thin rule and the date of the four-week review are recorded in the spec; at that date Data Stack's four weeks are measured against the rule and the result is put to the maintainer, who decides whether it moves to Mondays (open)
 - [ ] R8 docs/reports.md, docs/reading.md, README, GLOSSARY, AGENTS.md, REPORT_ABOUT/llms.txt and the MCP server's report types describe both pages, and pnpm test, lint and typecheck pass (open)
 
-- [ ] T-210 Two builders for the data pages (to do)
-- [ ] T-211 Route data stories to the two pages (to do)
-- [ ] T-212 Register Data Stack everywhere (to do)
-- [ ] T-213 Review Data Stack after four weeks (to do)
+- [x] T-210 Two builders for the data pages (done)
+- [x] T-211 Route data stories to the two pages (done)
+- [x] T-212 Register Data Stack everywhere (done)
+- [ ] T-213 Review Data Stack after four weeks (waiting for human)
 
-### M-22 Data & AI 1: more data sources (active, 0 of 6 tickets done)
+### M-22 Data & AI 1: more data sources (active, 5 of 6 tickets done)
 
 Request: The daily diff currently feels like "data engineering" was an afterthought tacked onto the AI main subject. I'd like to fix that by refocussing the whole daily diff on "Data & AI". (Decided 2026-12-11: equal halves; audience data & AI practitioners; add AWS. Milestone 1 of 6, see the spec.)
 
@@ -90,11 +72,11 @@ Requirements:
 - [ ] R6 Two weeks after the sources ship, the baseline measure is re-run and the result is recorded next to the baseline in the spec (open)
 - [ ] R7 docs/reports.md, config.yml comments and AGENTS.md describe the new sources, and pnpm test, lint and typecheck pass (open)
 
-- [ ] T-204 Measure the data half's baseline (to do)
-- [ ] T-205 Data tags on Dev.to and Lobste.rs (to do)
-- [ ] T-206 Data newsletters and blogs (to do)
-- [ ] T-207 Track Spark and approved data projects (to do)
-- [ ] T-208 AWS analytics release notes (to do)
+- [x] T-204 Measure the data half's baseline (done)
+- [x] T-205 Data tags on Dev.to and Lobste.rs (done)
+- [x] T-206 Data newsletters and blogs (done)
+- [x] T-207 Track Spark and approved data projects (done)
+- [x] T-208 AWS analytics release notes (done)
 - [ ] T-209 Measure the data half two weeks later (to do)
 
 ### M-16 Replay goes live (active, 0 of 2 tickets done)
@@ -113,6 +95,23 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 - [ ] T-152 Show the banner on the pages and the Overview (to do)
 - [ ] T-153 Carry the banner in Telegram and Teams (to do)
 - [x] T-172 Keep saved security verdicts that predate the about question (done)
+
+### M-25 Data & AI 4: Trends gets a data half (done on 2026-12-12)
+
+Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Equal halves: Trends shows what is rising in data as well as in AI. Milestone 4 of 6, see the spec.
+
+Requirements:
+
+- [x] R1 Trends has a data radar beside the agents radar: a weekly GitHub search over data tool topics, each topic listed in code with the reason it is there, with star thresholds kept or set from a measured week, grouped into categories like the agents radar (met)
+- [x] R2 Candidates to track suggests data repos too, from the data radar, leaving out repos already in config.yml (met)
+- [x] R3 Research reads arXiv cs.DB beside cs.AI, cs.CL and cs.LG, and the daily paper ranking judges data papers on equal terms with AI papers; the cs.DB volume per day is measured before it is added and noted in a comment (met)
+- [x] R4 The Trends Highlights and Signals prompts, trendsFacts and the Weekly Diff's source read the data half as well as the AI half (met)
+- [x] R5 docs/reports.md, README and AGENTS.md describe the data half, tests cover the new search and section, and pnpm test, lint and typecheck pass (met)
+
+- [x] T-217 A data radar on Trends (done)
+- [x] T-218 Data candidates to track (done)
+- [x] T-219 Data papers in Research (done)
+- [x] T-220 Trends prose and the Weekly Diff read both halves (done)
 
 ### M-24 Data & AI 3: Data & AI Policy (done on 2026-12-12)
 
@@ -153,6 +152,10 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 
 Tickets that are part of no milestone.
 
+- [x] T-238 A skipped data page claims no Spotted link (done on 2026-12-12)
+- [x] T-236 candidates.json keeps the lines the same-event check dropped (done on 2026-12-12)
+- [x] T-237 Weekly Diff source reads an 'also on' link as a reference, not an item (done on 2026-12-12)
+- [x] T-235 Skipped data pages' Spotted rows suppress nothing (done on 2026-12-12)
 - [x] T-201 PR review uses the OAuth token, not the new API key (done on 2026-12-10)
 - [x] T-199 Issue bodies: a bare #N rank does not link an old issue (done on 2026-12-10)
 - [x] T-198 Weekly Diff meta line like the other pages; replay childEnv test (done on 2026-12-10)

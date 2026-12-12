@@ -1,0 +1,2658 @@
+{
+ "measured": "2026-12-12",
+ "perTopic": {
+  "data-engineering": {
+   "established": 62,
+   "fresh": 2,
+   "added": 64
+  },
+  "etl": {
+   "established": 51,
+   "fresh": 0,
+   "added": 32
+  },
+  "elt": {
+   "established": 20,
+   "fresh": 0,
+   "added": 2
+  },
+  "data-pipeline": {
+   "established": 24,
+   "fresh": 1,
+   "added": 11
+  },
+  "data-orchestration": {
+   "established": 2,
+   "fresh": 0,
+   "added": 0
+  },
+  "workflow-orchestration": {
+   "established": 9,
+   "fresh": 1,
+   "added": 7
+  },
+  "lakehouse": {
+   "established": 19,
+   "fresh": 1,
+   "added": 17
+  },
+  "data-lake": {
+   "established": 6,
+   "fresh": 1,
+   "added": 3
+  },
+  "data-warehouse": {
+   "established": 9,
+   "fresh": 0,
+   "added": 4
+  },
+  "olap": {
+   "established": 25,
+   "fresh": 1,
+   "added": 16
+  },
+  "dataframe": {
+   "established": 27,
+   "fresh": 0,
+   "added": 18
+  },
+  "stream-processing": {
+   "established": 26,
+   "fresh": 0,
+   "added": 18
+  },
+  "apache-spark": {
+   "established": 7,
+   "fresh": 1,
+   "added": 5
+  },
+  "apache-iceberg": {
+   "established": 10,
+   "fresh": 1,
+   "added": 3
+  },
+  "duckdb": {
+   "established": 53,
+   "fresh": 0,
+   "added": 40
+  },
+  "dbt": {
+   "established": 21,
+   "fresh": 0,
+   "added": 5
+  },
+  "change-data-capture": {
+   "established": 14,
+   "fresh": 0,
+   "added": 5
+  },
+  "data-integration": {
+   "established": 24,
+   "fresh": 0,
+   "added": 3
+  },
+  "data-quality": {
+   "established": 17,
+   "fresh": 1,
+   "added": 7
+  },
+  "data-catalog": {
+   "established": 8,
+   "fresh": 0,
+   "added": 4
+  },
+  "data-lineage": {
+   "established": 10,
+   "fresh": 0,
+   "added": 3
+  },
+  "data-governance": {
+   "established": 14,
+   "fresh": 0,
+   "added": 2
+  },
+  "big-data": {
+   "established": 67,
+   "fresh": 0,
+   "added": 48
+  }
+ },
+ "rows": [
+  {
+   "name": "duckdb/duckdb",
+   "topic": "olap",
+   "stars": 43930,
+   "gain": 274,
+   "isNew": false,
+   "description": "DuckDB is a high-performance analytical database system"
+  },
+  {
+   "name": "shy3130/tick-stock-panel",
+   "topic": "duckdb",
+   "stars": 8918,
+   "gain": 268,
+   "isNew": false,
+   "description": "TSP自托管、零运维的 A 股「自建策略 + 监控 + 回测」量化工作台引擎 | LLM能力驱使策略定制+个股分析+复盘 | 自由接入第三方数据源与个性化扩展数据 | 能力插件化可自由扩展开发"
+  },
+  {
+   "name": "man-group/arcticdb",
+   "topic": "dataframe",
+   "stars": 2939,
+   "gain": 260,
+   "isNew": false,
+   "description": "ArcticDB is a high performance, serverless DataFrame database built for the Python Data Science ecos"
+  },
+  {
+   "name": "helixdb/helix-foundry",
+   "topic": "data-integration",
+   "stars": 2524,
+   "gain": 181,
+   "isNew": false,
+   "description": "Connect your company's data, let an agent draft an ontology over it, and load it into HelixDB as one"
+  },
+  {
+   "name": "datatalksclub/data-engineering-zoomcamp",
+   "topic": "data-engineering",
+   "stars": 47399,
+   "gain": 172,
+   "isNew": false,
+   "description": "Data Engineering Zoomcamp is a free 12-week course on building production-ready data pipelines. Join"
+  },
+  {
+   "name": "clickhouse/clickhouse",
+   "topic": "lakehouse",
+   "stars": 51516,
+   "gain": 167,
+   "isNew": false,
+   "description": "ClickHouse® is a real-time analytics database management system"
+  },
+  {
+   "name": "posthog/posthog",
+   "topic": "data-warehouse",
+   "stars": 41518,
+   "gain": 164,
+   "isNew": false,
+   "description": ":hedgehog: PostHog is the leading platform for building self-driving products. Our developer tools –"
+  },
+  {
+   "name": "apache/superset",
+   "topic": "data-engineering",
+   "stars": 75899,
+   "gain": 135,
+   "isNew": false,
+   "description": "Apache Superset is a Data Visualization and Data Exploration Platform"
+  },
+  {
+   "name": "hithink-tech-org/financial-api",
+   "topic": "duckdb",
+   "stars": 4930,
+   "gain": 131,
+   "isNew": false,
+   "description": "同花顺官方 A股金融数据服务，提供股票实时行情、历史行情、财务报表、指数、板块、涨停等数据，适用于 AI Agent、量化研究和应用开发，支持 API、MCP、CLI 和 Python。Officia"
+  },
+  {
+   "name": "mlflow/mlflow",
+   "topic": "apache-spark",
+   "stars": 29199,
+   "gain": 122,
+   "isNew": false,
+   "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all"
+  },
+  {
+   "name": "pola-rs/polars",
+   "topic": "dataframe",
+   "stars": 40821,
+   "gain": 116,
+   "isNew": false,
+   "description": "Extremely fast Query Engine for DataFrames, written in Rust"
+  },
+  {
+   "name": "google-ai-edge/mediapipe",
+   "topic": "stream-processing",
+   "stars": 38124,
+   "gain": 109,
+   "isNew": false,
+   "description": "Cross-platform, customizable ML solutions for live and streaming media."
+  },
+  {
+   "name": "chaw1/datakeel",
+   "topic": "data-quality",
+   "stars": 630,
+   "gain": 107,
+   "isNew": false,
+   "description": "Local-first workbench for auditable AI datasets, traceable business metrics, and human-approved MCP "
+  },
+  {
+   "name": "opengeos/geolibre",
+   "topic": "duckdb",
+   "stars": 9316,
+   "gain": 102,
+   "isNew": false,
+   "description": "A lightweight, cloud-native GIS platform for visualizing, exploring, and analyzing geospatial data. "
+  },
+  {
+   "name": "apache/airflow",
+   "topic": "data-engineering",
+   "stars": 47904,
+   "gain": 98,
+   "isNew": false,
+   "description": "Apache Airflow - A platform to programmatically author, schedule, and monitor workflows"
+  },
+  {
+   "name": "vectordotdev/vector",
+   "topic": "etl",
+   "stars": 23146,
+   "gain": 95,
+   "isNew": false,
+   "description": "A high-performance observability data pipeline."
+  },
+  {
+   "name": "qiantongtech/qdata",
+   "topic": "data-pipeline",
+   "stars": 1182,
+   "gain": 89,
+   "isNew": false,
+   "description": "qData is a lightweight, feature-complete, AI-native open-source data platform. It covers data integr"
+  },
+  {
+   "name": "apache/datafusion",
+   "topic": "olap",
+   "stars": 9851,
+   "gain": 82,
+   "isNew": false,
+   "description": "Apache DataFusion SQL Query Engine"
+  },
+  {
+   "name": "semantica-agi/semantica",
+   "topic": "data-engineering",
+   "stars": 15030,
+   "gain": 78,
+   "isNew": false,
+   "description": "Graph-Native Semantic Layer for Trustworthy Enterprise AI "
+  },
+  {
+   "name": "feigecode/navop",
+   "topic": "duckdb",
+   "stars": 2396,
+   "gain": 77,
+   "isNew": false,
+   "description": "Native desktop workspace for databases, servers, and AI — built with Rust and GPUI. No WebView, no E"
+  },
+  {
+   "name": "kestra-io/kestra",
+   "topic": "data-engineering",
+   "stars": 30492,
+   "gain": 75,
+   "isNew": false,
+   "description": "Orchestrate everything, everywhere. The open-source control plane for workflows across data, infrast"
+  },
+  {
+   "name": "open-metadata/openmetadata",
+   "topic": "data-quality",
+   "stars": 16023,
+   "gain": 75,
+   "isNew": false,
+   "description": "The Open Context Layer for Data and AI ,  OpenMetadata is the open platform for building trusted dat"
+  },
+  {
+   "name": "modernrelay/omnigraph",
+   "topic": "lakehouse",
+   "stars": 3486,
+   "gain": 74,
+   "isNew": false,
+   "description": "Object-storage native graph database with branching and typed ontology"
+  },
+  {
+   "name": "apache/spark",
+   "topic": "big-data",
+   "stars": 44770,
+   "gain": 70,
+   "isNew": false,
+   "description": "Apache Spark - A unified analytics engine for large-scale data processing"
+  },
+  {
+   "name": "tongxuanrui/ai-iteration-cockpit",
+   "topic": "workflow-orchestration",
+   "stars": 91,
+   "gain": 66,
+   "isNew": true,
+   "description": "面向迭代需求的开源 AI 研发员工脚手架。编排 AI 编码助手完成开发与验证，支持按提交验收、人工审批和创建待人工合入的 GitHub PR。"
+  },
+  {
+   "name": "zleap-ai/sag",
+   "topic": "data-engineering",
+   "stars": 3106,
+   "gain": 64,
+   "isNew": false,
+   "description": "A new SOTA for RAG — an original retrieval architecture and an open-source knowledge base for humans"
+  },
+  {
+   "name": "canner/wrenai",
+   "topic": "duckdb",
+   "stars": 18532,
+   "gain": 62,
+   "isNew": false,
+   "description": "GenBI (Generative BI) for AI agents, an open-source, governed text-to-SQL through an open context la"
+  },
+  {
+   "name": "dagucloud/dagu",
+   "topic": "data-pipeline",
+   "stars": 4811,
+   "gain": 59,
+   "isNew": false,
+   "description": "Self-hostable workflow orchestrator for teams whose main work isn't orchestration. Declarative YAML "
+  },
+  {
+   "name": "hazrat-ali9/api-database-engineering",
+   "topic": "data-engineering",
+   "stars": 57,
+   "gain": 57,
+   "isNew": true,
+   "description": "🍏 APIs 🍎 and 🍅 databases 🌽 are 🫑 fundamental 🍖 components 🥩 of 🍔 almost 🍿 every 🥞 modern \ud83e"
+  },
+  {
+   "name": "perspective-dev/perspective",
+   "topic": "duckdb",
+   "stars": 12079,
+   "gain": 56,
+   "isNew": false,
+   "description": "A data visualization and analytics component, especially well-suited for large and/or streaming data"
+  },
+  {
+   "name": "dathere/qsv",
+   "topic": "data-engineering",
+   "stars": 3990,
+   "gain": 55,
+   "isNew": false,
+   "description": "Blazing-fast, Neuro-symbolic Data-Wrangling toolkit"
+  },
+  {
+   "name": "contrastdata/lakeserve",
+   "topic": "lakehouse",
+   "stars": 159,
+   "gain": 54,
+   "isNew": true,
+   "description": "Ultrafast, realtime SQL engine for Apache Iceberg. Faster than ClickHouse, DuckDB and Snowflake. Spa"
+  },
+  {
+   "name": "cocoindex-io/cocoindex",
+   "topic": "data-engineering",
+   "stars": 12038,
+   "gain": 52,
+   "isNew": false,
+   "description": "Incremental engine for long horizon agents 🌟 Star if you like it!"
+  },
+  {
+   "name": "airbytehq/airbyte",
+   "topic": "data-engineering",
+   "stars": 22520,
+   "gain": 50,
+   "isNew": false,
+   "description": "Open-source data movement for ELT pipelines and AI agents — from APIs, databases & files to warehous"
+  },
+  {
+   "name": "tableproapp/tablepro",
+   "topic": "duckdb",
+   "stars": 6632,
+   "gain": 45,
+   "isNew": false,
+   "description": "Free, open-source native database client for macOS, Linux, iPhone and iPad."
+  },
+  {
+   "name": "prefecthq/prefect",
+   "topic": "data-engineering",
+   "stars": 24321,
+   "gain": 44,
+   "isNew": false,
+   "description": "Prefect is a workflow orchestration framework for building resilient data pipelines in Python."
+  },
+  {
+   "name": "dbt-labs/dbt",
+   "topic": "elt",
+   "stars": 14282,
+   "gain": 38,
+   "isNew": false,
+   "description": "dbt enables data analysts and engineers to transform their data using the same practices that softwa"
+  },
+  {
+   "name": "questdb/questdb",
+   "topic": "stream-processing",
+   "stars": 17603,
+   "gain": 34,
+   "isNew": false,
+   "description": "QuestDB is a high performance, open-source, time-series database"
+  },
+  {
+   "name": "quickwit-oss/quickwit",
+   "topic": "big-data",
+   "stars": 11865,
+   "gain": 34,
+   "isNew": false,
+   "description": "Cloud-native OSS search engine for observability"
+  },
+  {
+   "name": "dagster-io/dagster",
+   "topic": "data-engineering",
+   "stars": 16541,
+   "gain": 33,
+   "isNew": false,
+   "description": "An orchestration platform for the development, production, and observation of data assets."
+  },
+  {
+   "name": "thingsboard/thingsboard",
+   "topic": "big-data",
+   "stars": 22778,
+   "gain": 33,
+   "isNew": false,
+   "description": "All-in-one IoT Platform - Device management, data collection, processing and visualization."
+  },
+  {
+   "name": "datazip-inc/olake-go",
+   "topic": "etl",
+   "stars": 2618,
+   "gain": 31,
+   "isNew": false,
+   "description": "OLake Go: open-source replication from databases, Kafka and S3 to Apache Iceberg and Parquet. Source"
+  },
+  {
+   "name": "datahub-project/datahub",
+   "topic": "data-catalog",
+   "stars": 13080,
+   "gain": 31,
+   "isNew": false,
+   "description": "The Context Platform for your Data and AI Stack"
+  },
+  {
+   "name": "apache/doris",
+   "topic": "lakehouse",
+   "stars": 16308,
+   "gain": 30,
+   "isNew": false,
+   "description": "Apache Doris is a real-time analytics and hybrid search database for AI agents."
+  },
+  {
+   "name": "rootsunc/cnequity",
+   "topic": "data-lake",
+   "stars": 1175,
+   "gain": 30,
+   "isNew": false,
+   "description": "开源中国股市（A股）本地数据湖：沪深股票行情、A股股票数据与金融数据，面向量化研究、量化交易与回测，含财务数据、期货数据、资金流向、公告、指数行业与宏观。86个日更数据集，复权与历史成分内置，行级溯源"
+  },
+  {
+   "name": "pugyy/pairforge",
+   "topic": "data-engineering",
+   "stars": 30,
+   "gain": 29,
+   "isNew": true,
+   "description": "Auditable image-text training datasets with CLIP scoring and versioned Parquet · 可复核的图文训练数据集：CLIP 评分"
+  },
+  {
+   "name": "growthbook/growthbook",
+   "topic": "data-engineering",
+   "stars": 8712,
+   "gain": 29,
+   "isNew": false,
+   "description": "Open Source Feature Flags, Experimentation, and Product Analytics"
+  },
+  {
+   "name": "pathwaycom/pathway",
+   "topic": "etl",
+   "stars": 61895,
+   "gain": 27,
+   "isNew": false,
+   "description": "Python ETL framework for stream processing, real-time analytics, LLM pipelines, and RAG."
+  },
+  {
+   "name": "dlt-hub/dlt",
+   "topic": "data-engineering",
+   "stars": 6203,
+   "gain": 25,
+   "isNew": false,
+   "description": "data load tool (dlt) is an open source Python library that makes data loading easy 🛠️ "
+  },
+  {
+   "name": "ucbepic/docetl",
+   "topic": "etl",
+   "stars": 4322,
+   "gain": 25,
+   "isNew": false,
+   "description": "A system for agentic LLM-powered data processing and ETL"
+  },
+  {
+   "name": "starrocks/starrocks",
+   "topic": "lakehouse",
+   "stars": 12340,
+   "gain": 25,
+   "isNew": false,
+   "description": "The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. W"
+  },
+  {
+   "name": "apache/gravitino",
+   "topic": "lakehouse",
+   "stars": 3473,
+   "gain": 25,
+   "isNew": false,
+   "description": "World's most powerful open data catalog for building a high-performance, geo-distributed and federat"
+  },
+  {
+   "name": "antvis/ava",
+   "topic": "duckdb",
+   "stars": 1724,
+   "gain": 25,
+   "isNew": false,
+   "description": "👾 AI-native Visual Analytics framework build for agents."
+  },
+  {
+   "name": "datatalksclub/mlops-zoomcamp",
+   "topic": "workflow-orchestration",
+   "stars": 15651,
+   "gain": 24,
+   "isNew": false,
+   "description": "Free MLOps course from DataTalks.Club. Register here 👇🏼 to get notified about the next cohort"
+  },
+  {
+   "name": "lance-format/lance",
+   "topic": "duckdb",
+   "stars": 7445,
+   "gain": 23,
+   "isNew": false,
+   "description": "Open Lakehouse Format for Multimodal AI. Convert from Parquet in 2 lines of code for 100x faster ran"
+  },
+  {
+   "name": "risingwavelabs/risingwave",
+   "topic": "data-engineering",
+   "stars": 9459,
+   "gain": 22,
+   "isNew": false,
+   "description": "Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in "
+  },
+  {
+   "name": "evidence-dev/evidence",
+   "topic": "data-engineering",
+   "stars": 7187,
+   "gain": 21,
+   "isNew": false,
+   "description": "Business intelligence as code: build fast, interactive data visualizations in SQL and markdown"
+  },
+  {
+   "name": "lakehq/sail",
+   "topic": "data-engineering",
+   "stars": 3552,
+   "gain": 21,
+   "isNew": false,
+   "description": "Drop-in Apache Spark replacement written in Rust, unifying batch processing, stream processing, and "
+  },
+  {
+   "name": "debezium/debezium",
+   "topic": "data-pipeline",
+   "stars": 13430,
+   "gain": 21,
+   "isNew": false,
+   "description": "Change data capture for a variety of databases. Please log issues at https://github.com/debezium/dbz"
+  },
+  {
+   "name": "argoproj/argo-workflows",
+   "topic": "data-engineering",
+   "stars": 17153,
+   "gain": 20,
+   "isNew": false,
+   "description": "Workflow Engine for Kubernetes"
+  },
+  {
+   "name": "apache/seatunnel",
+   "topic": "elt",
+   "stars": 9873,
+   "gain": 19,
+   "isNew": false,
+   "description": "SeaTunnel is a multimodal, high-performance, distributed, massive data integration tool."
+  },
+  {
+   "name": "tobymao/sqlglot",
+   "topic": "duckdb",
+   "stars": 9860,
+   "gain": 19,
+   "isNew": false,
+   "description": "Python SQL Parser and Transpiler"
+  },
+  {
+   "name": "yvgude/lean-ctx",
+   "topic": "data-governance",
+   "stars": 3985,
+   "gain": 19,
+   "isNew": false,
+   "description": "LeanCTX is the Context Gateway for AI Systems. Select task-relevant context, apply supported control"
+  },
+  {
+   "name": "feast-dev/feast",
+   "topic": "data-engineering",
+   "stars": 7392,
+   "gain": 18,
+   "isNew": false,
+   "description": "The Open Source Feature Store for AI/ML"
+  },
+  {
+   "name": "datajuicer/data-juicer",
+   "topic": "data-pipeline",
+   "stars": 7317,
+   "gain": 18,
+   "isNew": false,
+   "description": "Data processing for and with foundation models!  🍎 🍋 🌽 ➡️ ➡️🍸 🍹 🍷"
+  },
+  {
+   "name": "paradedb/paradedb",
+   "topic": "olap",
+   "stars": 9604,
+   "gain": 18,
+   "isNew": false,
+   "description": "One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home o"
+  },
+  {
+   "name": "voxel51/fiftyone",
+   "topic": "data-quality",
+   "stars": 11386,
+   "gain": 18,
+   "isNew": false,
+   "description": "Refine high-quality datasets and visual AI models"
+  },
+  {
+   "name": "bytebase/bytebase",
+   "topic": "data-governance",
+   "stars": 14785,
+   "gain": 18,
+   "isNew": false,
+   "description": "Database governance built for humans and agents — controlling changes and access across every major "
+  },
+  {
+   "name": "apache/flink",
+   "topic": "big-data",
+   "stars": 26518,
+   "gain": 18,
+   "isNew": false,
+   "description": "Apache Flink"
+  },
+  {
+   "name": "fivetran/great_expectations",
+   "topic": "data-engineering",
+   "stars": 11982,
+   "gain": 16,
+   "isNew": false,
+   "description": "Always know what to expect from your data."
+  },
+  {
+   "name": "zipstack/unstract",
+   "topic": "data-engineering",
+   "stars": 7507,
+   "gain": 16,
+   "isNew": false,
+   "description": "LLM-Driven Extraction of Unstructured Data — Built for API Deployments & ETL Pipeline Workflows"
+  },
+  {
+   "name": "apache/fluss",
+   "topic": "lakehouse",
+   "stars": 2273,
+   "gain": 16,
+   "isNew": false,
+   "description": "Apache Fluss is a streaming storage built for real-time analytics."
+  },
+  {
+   "name": "narwhals-dev/narwhals",
+   "topic": "duckdb",
+   "stars": 1781,
+   "gain": 16,
+   "isNew": false,
+   "description": "Lightweight and extensible compatibility layer between dataframe libraries!"
+  },
+  {
+   "name": "arpanghosh8453/open-dronelog",
+   "topic": "duckdb",
+   "stars": 1624,
+   "gain": 16,
+   "isNew": false,
+   "description": "Drone Log analyzer: A high-performance universal dashboard application for organizing and analyzing "
+  },
+  {
+   "name": "metabrainz/listenbrainz-server",
+   "topic": "big-data",
+   "stars": 1112,
+   "gain": 16,
+   "isNew": false,
+   "description": "Server for the ListenBrainz project, including the front-end (javascript/react) code that it serves "
+  },
+  {
+   "name": "getnao/nao",
+   "topic": "data-engineering",
+   "stars": 2066,
+   "gain": 15,
+   "isNew": false,
+   "description": "👾 nao is the #1 open source agentic BI. (1) Create context with nao-core cli, (2) deploy nao chat i"
+  },
+  {
+   "name": "apache/dolphinscheduler",
+   "topic": "workflow-orchestration",
+   "stars": 14592,
+   "gain": 14,
+   "isNew": false,
+   "description": "Apache DolphinScheduler is the modern data orchestration platform. Agile to create high performance "
+  },
+  {
+   "name": "nvidia/cudf",
+   "topic": "dataframe",
+   "stars": 9829,
+   "gain": 14,
+   "isNew": false,
+   "description": "cuDF - GPU DataFrame Library "
+  },
+  {
+   "name": "serenedb/serenedb",
+   "topic": "olap",
+   "stars": 1134,
+   "gain": 13,
+   "isNew": false,
+   "description": "The First Real-Time Search Analytics Database"
+  },
+  {
+   "name": "fluent/fluent-bit",
+   "topic": "stream-processing",
+   "stars": 8236,
+   "gain": 13,
+   "isNew": false,
+   "description": "Fast and Lightweight Logs, Metrics and Traces processor for Linux, BSD, OSX and Windows"
+  },
+  {
+   "name": "trinodb/trino",
+   "topic": "big-data",
+   "stars": 13583,
+   "gain": 13,
+   "isNew": false,
+   "description": "Official repository of Trino, the distributed SQL query engine for big data, formerly known as Prest"
+  },
+  {
+   "name": "apache/hamilton",
+   "topic": "data-engineering",
+   "stars": 2655,
+   "gain": 12,
+   "isNew": false,
+   "description": "Apache Hamilton helps data scientists and engineers define testable, modular, self-documenting dataf"
+  },
+  {
+   "name": "superlinked/sie",
+   "topic": "data-pipeline",
+   "stars": 3595,
+   "gain": 12,
+   "isNew": false,
+   "description": "Open-source inference server and production cluster for all the models your agent needs."
+  },
+  {
+   "name": "online-ml/river",
+   "topic": "stream-processing",
+   "stars": 6179,
+   "gain": 12,
+   "isNew": false,
+   "description": "🌊 Online machine learning in Python"
+  },
+  {
+   "name": "ibis-project/ibis",
+   "topic": "duckdb",
+   "stars": 6716,
+   "gain": 12,
+   "isNew": false,
+   "description": "the portable Python dataframe library"
+  },
+  {
+   "name": "ctrlspice/otel-desktop-viewer",
+   "topic": "duckdb",
+   "stars": 1378,
+   "gain": 12,
+   "isNew": false,
+   "description": "A friendly OpenTelemetry desktop app for traces, metrics, and logs, built for humans and coding agen"
+  },
+  {
+   "name": "electkismet/axdata",
+   "topic": "duckdb",
+   "stars": 381,
+   "gain": 12,
+   "isNew": false,
+   "description": "AxData 是一个开源量化数据库框架，覆盖通达信、巨潮、腾讯财经、新浪财经、东方财富、财联社、开盘红等公开源接口。"
+  },
+  {
+   "name": "vespa-engine/vespa",
+   "topic": "big-data",
+   "stars": 7216,
+   "gain": 12,
+   "isNew": false,
+   "description": "The AI search platform"
+  },
+  {
+   "name": "turbot/steampipe",
+   "topic": "etl",
+   "stars": 8039,
+   "gain": 11,
+   "isNew": false,
+   "description": "Zero-ETL, infinite possibilities. Live query APIs, code & more with SQL. No DB required."
+  },
+  {
+   "name": "quintinshaw/pi-dynamic-workflows",
+   "topic": "workflow-orchestration",
+   "stars": 622,
+   "gain": 11,
+   "isNew": false,
+   "description": "Claude Code–style dynamic workflows for Pi: code-mode subagents with real model routing, journaled r"
+  },
+  {
+   "name": "databendlabs/databend",
+   "topic": "lakehouse",
+   "stars": 9525,
+   "gain": 11,
+   "isNew": false,
+   "description": "Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch"
+  },
+  {
+   "name": "amark/gun",
+   "topic": "big-data",
+   "stars": 19174,
+   "gain": 11,
+   "isNew": false,
+   "description": "An open source cybersecurity protocol for syncing decentralized graph data."
+  },
+  {
+   "name": "catboost/catboost",
+   "topic": "big-data",
+   "stars": 9239,
+   "gain": 11,
+   "isNew": false,
+   "description": "A fast, scalable, high performance Gradient Boosting on Decision Trees library, used for ranking, cl"
+  },
+  {
+   "name": "eventual-inc/daft",
+   "topic": "data-engineering",
+   "stars": 5893,
+   "gain": 10,
+   "isNew": false,
+   "description": "High-performance data engine for AI and multimodal workloads. Process images, audio, video, and stru"
+  },
+  {
+   "name": "treeverse/lakefs",
+   "topic": "data-engineering",
+   "stars": 5610,
+   "gain": 10,
+   "isNew": false,
+   "description": "lakeFS - Data version control for your data lake | Git for data"
+  },
+  {
+   "name": "apache/shardingsphere",
+   "topic": "data-pipeline",
+   "stars": 20847,
+   "gain": 10,
+   "isNew": false,
+   "description": "Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All"
+  },
+  {
+   "name": "lakekeeper/lakekeeper",
+   "topic": "lakehouse",
+   "stars": 1541,
+   "gain": 10,
+   "isNew": false,
+   "description": "Apache Iceberg REST Catalog in Rust — access control, credential vending and audit for every engine "
+  },
+  {
+   "name": "antonycourtney/tad",
+   "topic": "duckdb",
+   "stars": 3522,
+   "gain": 10,
+   "isNew": false,
+   "description": "A desktop application for viewing and analyzing tabular data"
+  },
+  {
+   "name": "moj-analytical-services/splink",
+   "topic": "duckdb",
+   "stars": 2633,
+   "gain": 10,
+   "isNew": false,
+   "description": "Fast, accurate and scalable probabilistic data linkage with support for multiple SQL backends"
+  },
+  {
+   "name": "cloudquery/cloudquery",
+   "topic": "data-engineering",
+   "stars": 6586,
+   "gain": 9,
+   "isNew": false,
+   "description": "Data pipelines for cloud config and security data. Build cloud asset inventory, CSPM, FinOps, and vu"
+  },
+  {
+   "name": "moataz-elmesmary/data-science-roadmap",
+   "topic": "data-engineering",
+   "stars": 4444,
+   "gain": 9,
+   "isNew": false,
+   "description": "Data Science Roadmap from A to Z"
+  },
+  {
+   "name": "open-source-legal/opencontracts",
+   "topic": "etl",
+   "stars": 1581,
+   "gain": 9,
+   "isNew": false,
+   "description": "The open document intelligence platform for builders and hackers - DMS for the agentic world"
+  },
+  {
+   "name": "galaxy-io/filament",
+   "topic": "etl",
+   "stars": 376,
+   "gain": 9,
+   "isNew": false,
+   "description": "Pluggable data replication with checkpointing, batching, and integrity events"
+  },
+  {
+   "name": "apache/hudi",
+   "topic": "stream-processing",
+   "stars": 6408,
+   "gain": 9,
+   "isNew": false,
+   "description": "Upserts, Deletes And Incremental Processing on Big Data."
+  },
+  {
+   "name": "dbcodeio/public",
+   "topic": "duckdb",
+   "stars": 383,
+   "gain": 9,
+   "isNew": false,
+   "description": "The database IDE for VS Code, Cursor, and Windsurf. 80+ databases: Postgres, MySQL, SQL Server, Mong"
+  },
+  {
+   "name": "nvidia-nemo/curator",
+   "topic": "data-quality",
+   "stars": 1894,
+   "gain": 9,
+   "isNew": false,
+   "description": "Scalable data pre processing and curation toolkit for LLMs"
+  },
+  {
+   "name": "delta-io/delta",
+   "topic": "big-data",
+   "stars": 9104,
+   "gain": 9,
+   "isNew": false,
+   "description": "An open-source storage framework that enables building a Lakehouse architecture with compute engines"
+  },
+  {
+   "name": "apache/beam",
+   "topic": "big-data",
+   "stars": 8737,
+   "gain": 9,
+   "isNew": false,
+   "description": "Apache Beam is a unified programming model for Batch and Streaming data processing."
+  },
+  {
+   "name": "xonsh/xonsh",
+   "topic": "data-engineering",
+   "stars": 9715,
+   "gain": 8,
+   "isNew": false,
+   "description": "🐚 Python-powered shell. Full-featured, cross-platform and AI-friendly."
+  },
+  {
+   "name": "slothflowlabs/duckle",
+   "topic": "data-engineering",
+   "stars": 1584,
+   "gain": 8,
+   "isNew": false,
+   "description": "Open-source ETL/ELT on DuckDB for every environment: build data pipelines on a visual canvas, in Pyt"
+  },
+  {
+   "name": "apache/polaris",
+   "topic": "lakehouse",
+   "stars": 2138,
+   "gain": 8,
+   "isNew": false,
+   "description": "Apache Polaris, the interoperable, open source catalog for Apache Iceberg"
+  },
+  {
+   "name": "seandavi/awesome-single-cell",
+   "topic": "data-integration",
+   "stars": 3904,
+   "gain": 8,
+   "isNew": false,
+   "description": "Community-curated list of software packages and data resources for single-cell, including RNA-seq, A"
+  },
+  {
+   "name": "marmotdata/marmot",
+   "topic": "data-catalog",
+   "stars": 652,
+   "gain": 8,
+   "isNew": false,
+   "description": "The open source knowledgehouse for your company. Marmot knows what your data means, governs who may "
+  },
+  {
+   "name": "redpanda-data/connect",
+   "topic": "data-engineering",
+   "stars": 8826,
+   "gain": 7,
+   "isNew": false,
+   "description": "Fancy stream processing made operationally mundane"
+  },
+  {
+   "name": "sqlmesh/sqlmesh",
+   "topic": "etl",
+   "stars": 3378,
+   "gain": 7,
+   "isNew": false,
+   "description": "Scalable and efficient data transformation framework - backwards compatible with dbt."
+  },
+  {
+   "name": "apache/hop",
+   "topic": "etl",
+   "stars": 1565,
+   "gain": 7,
+   "isNew": false,
+   "description": "Hop Orchestration Platform"
+  },
+  {
+   "name": "bruin-data/ingestr",
+   "topic": "data-pipeline",
+   "stars": 4064,
+   "gain": 7,
+   "isNew": false,
+   "description": "ingestr is a CLI tool to copy data between any databases with a single command seamlessly."
+  },
+  {
+   "name": "arroyosystems/arroyo",
+   "topic": "stream-processing",
+   "stars": 5100,
+   "gain": 7,
+   "isNew": false,
+   "description": "Distributed stream processing engine in Rust"
+  },
+  {
+   "name": "point72/csp",
+   "topic": "stream-processing",
+   "stars": 498,
+   "gain": 7,
+   "isNew": false,
+   "description": "csp is a high performance reactive stream processing library, written in C++ and Python"
+  },
+  {
+   "name": "rilldata/rill",
+   "topic": "duckdb",
+   "stars": 3028,
+   "gain": 7,
+   "isNew": false,
+   "description": "The fastest business intelligence tool for humans and agents."
+  },
+  {
+   "name": "supabase/realtime",
+   "topic": "change-data-capture",
+   "stars": 7707,
+   "gain": 7,
+   "isNew": false,
+   "description": "Broadcast, Presence, and Postgres Changes via WebSockets"
+  },
+  {
+   "name": "cython/cython",
+   "topic": "big-data",
+   "stars": 10914,
+   "gain": 7,
+   "isNew": false,
+   "description": "The most widely used Python to C compiler"
+  },
+  {
+   "name": "apache/datafusion-sqlparser-rs",
+   "topic": "big-data",
+   "stars": 3493,
+   "gain": 7,
+   "isNew": false,
+   "description": "Extensible SQL Lexer and Parser for Rust"
+  },
+  {
+   "name": "bitol-io/open-data-contract-standard",
+   "topic": "data-engineering",
+   "stars": 1273,
+   "gain": 6,
+   "isNew": false,
+   "description": "Home of the Open Data Contract Standard (ODCS)."
+  },
+  {
+   "name": "datacontract/datacontract-cli",
+   "topic": "data-engineering",
+   "stars": 1133,
+   "gain": 6,
+   "isNew": false,
+   "description": "Open-source data contract testing for Snowflake, Databricks, BigQuery, Kafka & 15 more. Built on the"
+  },
+  {
+   "name": "peerdb-io/peerdb",
+   "topic": "etl",
+   "stars": 3339,
+   "gain": 6,
+   "isNew": false,
+   "description": "Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues an"
+  },
+  {
+   "name": "clidey/whodb",
+   "topic": "data-pipeline",
+   "stars": 5082,
+   "gain": 6,
+   "isNew": false,
+   "description": "Where data access meets operational intelligence"
+  },
+  {
+   "name": "prestodb/presto",
+   "topic": "lakehouse",
+   "stars": 16783,
+   "gain": 6,
+   "isNew": false,
+   "description": "The official home of the Presto distributed SQL query engine for big data"
+  },
+  {
+   "name": "kanaries/pygwalker",
+   "topic": "dataframe",
+   "stars": 16014,
+   "gain": 6,
+   "isNew": false,
+   "description": "PyGWalker: Turn your dataframe into an interactive UI for visual analysis"
+  },
+  {
+   "name": "materializeinc/materialize",
+   "topic": "stream-processing",
+   "stars": 6424,
+   "gain": 6,
+   "isNew": false,
+   "description": "The live data layer for apps and AI agents. Create up-to-the-second views into your business, just u"
+  },
+  {
+   "name": "lightdash/lightdash",
+   "topic": "dbt",
+   "stars": 6284,
+   "gain": 6,
+   "isNew": false,
+   "description": "Agentic BI. Analytics at the speed of code ⚡️"
+  },
+  {
+   "name": "jitsucom/jitsu",
+   "topic": "data-integration",
+   "stars": 5157,
+   "gain": 6,
+   "isNew": false,
+   "description": "Jitsu is an open-source Segment alternative. Fully-scriptable data ingestion engine for modern data "
+  },
+  {
+   "name": "meltano/meltano",
+   "topic": "data-engineering",
+   "stars": 2695,
+   "gain": 5,
+   "isNew": false,
+   "description": "Meltano: the declarative code-first data integration engine that powers your wildest data and ML-pow"
+  },
+  {
+   "name": "kzaremski/apple-notes-exporter",
+   "topic": "etl",
+   "stars": 797,
+   "gain": 5,
+   "isNew": false,
+   "description": "MacOS app written in Swift that bulk exports Apple Notes (including iCloud Notes) to a multitude of "
+  },
+  {
+   "name": "johnson-durui/apexcluster",
+   "topic": "workflow-orchestration",
+   "stars": 336,
+   "gain": 5,
+   "isNew": false,
+   "description": "ApexCluster v2.0 — Local-First Multi-Lab Agent Command OS: 6 Frontier Labs, Fabel DAG, Git Worktrees"
+  },
+  {
+   "name": "apache/datafusion-ballista",
+   "topic": "olap",
+   "stars": 2191,
+   "gain": 5,
+   "isNew": false,
+   "description": "Apache DataFusion Ballista Distributed Query Engine"
+  },
+  {
+   "name": "posit-dev/great-tables",
+   "topic": "dataframe",
+   "stars": 2935,
+   "gain": 5,
+   "isNew": false,
+   "description": "Make awesome display tables using Python"
+  },
+  {
+   "name": "ag2ai/faststream",
+   "topic": "stream-processing",
+   "stars": 5404,
+   "gain": 5,
+   "isNew": false,
+   "description": "Asynchronous Python framework for event-driven services. A thin client for Kafka, RabbitMQ, NATS, Re"
+  },
+  {
+   "name": "unitycatalog/unitycatalog",
+   "topic": "apache-spark",
+   "stars": 3604,
+   "gain": 5,
+   "isNew": false,
+   "description": "Open, Multi-modal Catalog for Data & AI"
+  },
+  {
+   "name": "frappe/insights",
+   "topic": "duckdb",
+   "stars": 1058,
+   "gain": 5,
+   "isNew": false,
+   "description": "Open Source Business Intelligence Tool"
+  },
+  {
+   "name": "dbt-labs/dbt-charts",
+   "topic": "duckdb",
+   "stars": 612,
+   "gain": 5,
+   "isNew": false,
+   "description": "Declarative YAML around SQL for dbt-native dashboards: easy for agents to write, easy for humans to "
+  },
+  {
+   "name": "fidetolabs/qanat",
+   "topic": "duckdb",
+   "stars": 341,
+   "gain": 5,
+   "isNew": false,
+   "description": "A data platform for investment research. Ingests financial data sources and computes point-in-time f"
+  },
+  {
+   "name": "debezium/debezium-examples",
+   "topic": "change-data-capture",
+   "stars": 1697,
+   "gain": 5,
+   "isNew": false,
+   "description": "Examples for running Debezium (Configuration, Docker Compose files etc.). Please log issues at https"
+  },
+  {
+   "name": "databrickslabs/dqx",
+   "topic": "data-quality",
+   "stars": 496,
+   "gain": 5,
+   "isNew": false,
+   "description": "Databricks framework to validate Data Quality of pySpark DataFrames and Tables"
+  },
+  {
+   "name": "geolens-io/geolens",
+   "topic": "data-catalog",
+   "stars": 333,
+   "gain": 5,
+   "isNew": false,
+   "description": "An open-source, self-hosted alternative to ArcGIS Online: a spatial data catalog with maps, stories "
+  },
+  {
+   "name": "arkime/arkime",
+   "topic": "big-data",
+   "stars": 7615,
+   "gain": 5,
+   "isNew": false,
+   "description": "Arkime is an open source, large scale, full packet capturing, indexing, and database system."
+  },
+  {
+   "name": "apache/iotdb",
+   "topic": "big-data",
+   "stars": 6444,
+   "gain": 5,
+   "isNew": false,
+   "description": "Apache IoTDB"
+  },
+  {
+   "name": "apache/paimon",
+   "topic": "big-data",
+   "stars": 3467,
+   "gain": 5,
+   "isNew": false,
+   "description": "Apache Paimon is a lake format that enables building a Realtime Lakehouse Architecture with Flink an"
+  },
+  {
+   "name": "apache/hugegraph",
+   "topic": "big-data",
+   "stars": 3220,
+   "gain": 5,
+   "isNew": false,
+   "description": "A graph database that supports more than 100+ billion data, high performance and scalability (Includ"
+  },
+  {
+   "name": "mage-ai/mage-ai",
+   "topic": "data-engineering",
+   "stars": 8855,
+   "gain": 4,
+   "isNew": false,
+   "description": "🧙 Build, run, and manage data pipelines for integrating and transforming data."
+  },
+  {
+   "name": "apache/devlake",
+   "topic": "data-engineering",
+   "stars": 3218,
+   "gain": 4,
+   "isNew": false,
+   "description": "Apache DevLake is an open-source dev data platform to ingest, analyze, and visualize the fragmented "
+  },
+  {
+   "name": "desbordante/desbordante-core",
+   "topic": "data-engineering",
+   "stars": 531,
+   "gain": 4,
+   "isNew": false,
+   "description": "Desbordante is a high-performance data profiler that is capable of discovering many different patter"
+  },
+  {
+   "name": "hugues31/duckpad",
+   "topic": "data-engineering",
+   "stars": 314,
+   "gain": 4,
+   "isNew": false,
+   "description": "The data transformation tool the open-source community deserves.  Build visual DuckDB pipelines in S"
+  },
+  {
+   "name": "elementary-data/elementary",
+   "topic": "data-pipeline",
+   "stars": 2447,
+   "gain": 4,
+   "isNew": false,
+   "description": "The dbt-native data observability solution for data & analytics engineers. Monitor your data pipelin"
+  },
+  {
+   "name": "synergycodes/workflowbuilder",
+   "topic": "workflow-orchestration",
+   "stars": 461,
+   "gain": 4,
+   "isNew": false,
+   "description": "Workflow orchestration framework for your product, open source: a white-label React workflow builder"
+  },
+  {
+   "name": "apache/amoro",
+   "topic": "data-lake",
+   "stars": 1217,
+   "gain": 4,
+   "isNew": false,
+   "description": "Apache Amoro(incubating) is a Lakehouse management system built on open data lake formats."
+  },
+  {
+   "name": "heavyai/heavydb",
+   "topic": "olap",
+   "stars": 3135,
+   "gain": 4,
+   "isNew": false,
+   "description": "HeavyDB (formerly MapD/OmniSciDB)"
+  },
+  {
+   "name": "chdb-io/chdb",
+   "topic": "olap",
+   "stars": 2938,
+   "gain": 4,
+   "isNew": false,
+   "description": "chDB is an in-process OLAP SQL Engine 🚀 powered by ClickHouse "
+  },
+  {
+   "name": "duckdb/duckdb-wasm",
+   "topic": "olap",
+   "stars": 2181,
+   "gain": 4,
+   "isNew": false,
+   "description": "WebAssembly version of DuckDB"
+  },
+  {
+   "name": "haifengl/smile",
+   "topic": "dataframe",
+   "stars": 6444,
+   "gain": 4,
+   "isNew": false,
+   "description": "Statistical Machine Intelligence & Learning Engine"
+  },
+  {
+   "name": "freqtrade/technical",
+   "topic": "dataframe",
+   "stars": 1050,
+   "gain": 4,
+   "isNew": false,
+   "description": "Various indicators developed or collected for the Freqtrade"
+  },
+  {
+   "name": "hazelcast/hazelcast",
+   "topic": "stream-processing",
+   "stars": 6642,
+   "gain": 4,
+   "isNew": false,
+   "description": "Hazelcast is a unified real-time data platform combining stream processing with a fast data store, a"
+  },
+  {
+   "name": "nisshi-io/solace-nisshi",
+   "topic": "apache-iceberg",
+   "stars": 1943,
+   "gain": 4,
+   "isNew": false,
+   "description": "Apache Kafka® compatible broker with S3, PostgreSQL, SQLite, Apache Iceberg and Delta Lake"
+  },
+  {
+   "name": "uwdata/mosaic",
+   "topic": "duckdb",
+   "stars": 1422,
+   "gain": 4,
+   "isNew": false,
+   "description": "An extensible framework for linking databases and interactive views."
+  },
+  {
+   "name": "giorgi/duckdb.net",
+   "topic": "duckdb",
+   "stars": 736,
+   "gain": 4,
+   "isNew": false,
+   "description": "Bindings and ADO.NET Provider for DuckDB"
+  },
+  {
+   "name": "apache/couchdb",
+   "topic": "big-data",
+   "stars": 7025,
+   "gain": 4,
+   "isNew": false,
+   "description": "Seamless multi-primary syncing database with an intuitive HTTP/JSON API, designed for reliability"
+  },
+  {
+   "name": "apache/hive",
+   "topic": "big-data",
+   "stars": 6041,
+   "gain": 4,
+   "isNew": false,
+   "description": "Apache Hive"
+  },
+  {
+   "name": "apache/calcite",
+   "topic": "big-data",
+   "stars": 5222,
+   "gain": 4,
+   "isNew": false,
+   "description": "Apache Calcite"
+  },
+  {
+   "name": "apache/auron",
+   "topic": "big-data",
+   "stars": 1858,
+   "gain": 4,
+   "isNew": false,
+   "description": "Apache Auron is an accelerator for big data engines, leveraging native vectorized execution to accel"
+  },
+  {
+   "name": "rudderlabs/rudder-server",
+   "topic": "data-engineering",
+   "stars": 4521,
+   "gain": 3,
+   "isNew": false,
+   "description": "Privacy and Security focused Segment-alternative, in Golang and React  "
+  },
+  {
+   "name": "sodadata/soda-core",
+   "topic": "data-engineering",
+   "stars": 2470,
+   "gain": 3,
+   "isNew": false,
+   "description": "Data Contracts engine for the modern data stack. https://www.soda.io"
+  },
+  {
+   "name": "kaelio/ktx",
+   "topic": "data-engineering",
+   "stars": 1653,
+   "gain": 3,
+   "isNew": false,
+   "description": "ktx is an executable context layer for data and analytics agents 🐙 Allow Claude Code, Codex, or oth"
+  },
+  {
+   "name": "quiltdata/quilt",
+   "topic": "data-engineering",
+   "stars": 1374,
+   "gain": 3,
+   "isNew": false,
+   "description": "Quilt is a Scientific Data Management Platform on AWS that helps teams and AI find, trust, and reuse"
+  },
+  {
+   "name": "apache/streampipes",
+   "topic": "data-engineering",
+   "stars": 767,
+   "gain": 3,
+   "isNew": false,
+   "description": "Apache StreamPipes is an Industrial IoT Data Management and Exploration Platform."
+  },
+  {
+   "name": "hebbian-robotics/hflow",
+   "topic": "data-engineering",
+   "stars": 317,
+   "gain": 3,
+   "isNew": false,
+   "description": "SDK for robotics teams to verify the quality of their data used for AI model training."
+  },
+  {
+   "name": "johnkerl/miller",
+   "topic": "etl",
+   "stars": 10075,
+   "gain": 3,
+   "isNew": false,
+   "description": "Miller is like awk, sed, cut, join, and sort for name-indexed data such as CSV, TSV, and tabular JSO"
+  },
+  {
+   "name": "apache/flink-cdc",
+   "topic": "etl",
+   "stars": 6499,
+   "gain": 3,
+   "isNew": false,
+   "description": "Flink CDC is a streaming data integration tool"
+  },
+  {
+   "name": "wgzhao/addax",
+   "topic": "etl",
+   "stars": 1458,
+   "gain": 3,
+   "isNew": false,
+   "description": "Actively maintained successor to Alibaba DataX — a fast, versatile, open-source ETL tool for 30+ RDB"
+  },
+  {
+   "name": "datavane/tis",
+   "topic": "etl",
+   "stars": 1454,
+   "gain": 3,
+   "isNew": false,
+   "description": "新一代 AI 原生数据集成平台：批流一体（DataX / Flink-CDC），一句话创建数据管道，ChatBI 用自然语言洞察数据｜Pipeline AI Agent + Ontology 知识图谱"
+  },
+  {
+   "name": "catalyst-cooperative/pudl",
+   "topic": "etl",
+   "stars": 627,
+   "gain": 3,
+   "isNew": false,
+   "description": "The Public Utility Data Liberation Project provides analysis-ready energy system data to climate adv"
+  },
+  {
+   "name": "sipyourdrink-ltd/bernstein",
+   "topic": "workflow-orchestration",
+   "stars": 1218,
+   "gain": 3,
+   "isNew": false,
+   "description": "Open-source AI agent governance. Write the rules declaratively, Bernstein enforces them and produces"
+  },
+  {
+   "name": "apache/streampark",
+   "topic": "lakehouse",
+   "stars": 4357,
+   "gain": 3,
+   "isNew": false,
+   "description": "The Open Control Plane for Real-Time Data"
+  },
+  {
+   "name": "lakesoul-io/lakesoul",
+   "topic": "lakehouse",
+   "stars": 3268,
+   "gain": 3,
+   "isNew": false,
+   "description": "An open lakehouse engine for agents — Postgres-native, vector-native and Python-native. Speaks Postg"
+  },
+  {
+   "name": "ytsaurus/ytsaurus",
+   "topic": "lakehouse",
+   "stars": 2331,
+   "gain": 3,
+   "isNew": false,
+   "description": "YTsaurus is a scalable and fault-tolerant open-source big data platform."
+  },
+  {
+   "name": "basekick-labs/arc",
+   "topic": "lakehouse",
+   "stars": 700,
+   "gain": 3,
+   "isNew": false,
+   "description": "The open-source time-series lakehouse. Keep every telemetry reading: hot data fast, cold history che"
+  },
+  {
+   "name": "apache/cloudberry",
+   "topic": "data-warehouse",
+   "stars": 1456,
+   "gain": 3,
+   "isNew": false,
+   "description": "One advanced and mature open-source MPP (Massively Parallel Processing) database. Open source altern"
+  },
+  {
+   "name": "datalinkdc/dinky",
+   "topic": "olap",
+   "stars": 3783,
+   "gain": 3,
+   "isNew": false,
+   "description": "Dinky is a real-time data development platform based on Apache Flink, enabling agile data developmen"
+  },
+  {
+   "name": "matrixorigin/matrixone",
+   "topic": "olap",
+   "stars": 2071,
+   "gain": 3,
+   "isNew": false,
+   "description": "AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory"
+  },
+  {
+   "name": "skrub-data/skrub",
+   "topic": "dataframe",
+   "stars": 1677,
+   "gain": 3,
+   "isNew": false,
+   "description": "Machine learning with dataframes"
+  },
+  {
+   "name": "kotlin/dataframe",
+   "topic": "dataframe",
+   "stars": 1078,
+   "gain": 3,
+   "isNew": false,
+   "description": "Kotlin DataFrame: typesafe in-memory structured data processing for JVM"
+  },
+  {
+   "name": "quantco/dataframely",
+   "topic": "dataframe",
+   "stars": 632,
+   "gain": 3,
+   "isNew": false,
+   "description": "A declarative, 🐻❄️-native data frame validation library."
+  },
+  {
+   "name": "manuzhang/awesome-streaming",
+   "topic": "stream-processing",
+   "stars": 3041,
+   "gain": 3,
+   "isNew": false,
+   "description": "a curated list of awesome streaming frameworks, applications, etc"
+  },
+  {
+   "name": "p2panda/p2panda",
+   "topic": "stream-processing",
+   "stars": 607,
+   "gain": 3,
+   "isNew": false,
+   "description": "All the things a panda needs"
+  },
+  {
+   "name": "apache/incubator-xtable",
+   "topic": "apache-iceberg",
+   "stars": 1368,
+   "gain": 3,
+   "isNew": false,
+   "description": "Apache XTable (incubating) is a cross-table converter for lakehouse table formats that facilitates i"
+  },
+  {
+   "name": "chunkhound/chunkhound",
+   "topic": "duckdb",
+   "stars": 1472,
+   "gain": 3,
+   "isNew": false,
+   "description": "Enterprise-scale engineering research. On your laptop."
+  },
+  {
+   "name": "taleshape-com/shaper",
+   "topic": "duckdb",
+   "stars": 1287,
+   "gain": 3,
+   "isNew": false,
+   "description": "Visualize and share your data. All in SQL. Powered by DuckDB."
+  },
+  {
+   "name": "alpcanaydin/tusk",
+   "topic": "duckdb",
+   "stars": 451,
+   "gain": 3,
+   "isNew": false,
+   "description": "A fast, native, keyboard-driven database client for macOS. 20 databases, an AI assistant that shows "
+  },
+  {
+   "name": "saramanda9988/lunabox",
+   "topic": "duckdb",
+   "stars": 411,
+   "gain": 3,
+   "isNew": false,
+   "description": "Lightweight, sleek, and feature-rich visual novel management and game statistics tool"
+  },
+  {
+   "name": "husamql3/db-studio",
+   "topic": "duckdb",
+   "stars": 322,
+   "gain": 3,
+   "isNew": false,
+   "description": "Every database. One studio. A free, open-source database GUI for SQL, document, and key-value databa"
+  },
+  {
+   "name": "marquezproject/marquez",
+   "topic": "data-lineage",
+   "stars": 2322,
+   "gain": 3,
+   "isNew": false,
+   "description": "Collect, aggregate, and visualize a data ecosystem's metadata"
+  },
+  {
+   "name": "apache/zeppelin",
+   "topic": "big-data",
+   "stars": 6676,
+   "gain": 3,
+   "isNew": false,
+   "description": "Web-based notebook that enables data-driven, interactive data analytics and collaborative documents "
+  },
+  {
+   "name": "mlrun/mlrun",
+   "topic": "data-engineering",
+   "stars": 1707,
+   "gain": 2,
+   "isNew": false,
+   "description": "MLRun is an open source MLOps platform for quickly building and managing continuous ML applications "
+  },
+  {
+   "name": "flow-php/flow",
+   "topic": "data-engineering",
+   "stars": 880,
+   "gain": 2,
+   "isNew": false,
+   "description": "Strongly typed data processing framework for PHP with a low memory footprint."
+  },
+  {
+   "name": "zoltanctoth/complete-dbt-bootcamp-zero-to-hero",
+   "topic": "data-engineering",
+   "stars": 852,
+   "gain": 2,
+   "isNew": false,
+   "description": "Supplementary Materials for the The Complete dbt (Data Build Tool) Bootcamp Udemy course"
+  },
+  {
+   "name": "dbt-labs/dbt-mcp",
+   "topic": "data-engineering",
+   "stars": 628,
+   "gain": 2,
+   "isNew": false,
+   "description": "A MCP (Model Context Protocol) server for interacting with dbt."
+  },
+  {
+   "name": "posit-dev/pointblank",
+   "topic": "data-engineering",
+   "stars": 509,
+   "gain": 2,
+   "isNew": false,
+   "description": "Data validation toolkit for assessing and monitoring data quality."
+  },
+  {
+   "name": "timeplus-io/proton",
+   "topic": "etl",
+   "stars": 2292,
+   "gain": 2,
+   "isNew": false,
+   "description": "The fastest unified streaming SQL engine in a single C++ binary.        ⚡ Millisecond latency. 100+ "
+  },
+  {
+   "name": "aelassas/wexflow",
+   "topic": "etl",
+   "stars": 848,
+   "gain": 2,
+   "isNew": false,
+   "description": "Workflow Automation Engine"
+  },
+  {
+   "name": "microsoft/etl2pcapng",
+   "topic": "etl",
+   "stars": 747,
+   "gain": 2,
+   "isNew": false,
+   "description": "Utility that converts an .etl file containing a Windows network packet capture into .pcapng format."
+  },
+  {
+   "name": "stn1slv/awesome-integration",
+   "topic": "etl",
+   "stars": 575,
+   "gain": 2,
+   "isNew": false,
+   "description": "A curated list of awesome system integration software and resources."
+  },
+  {
+   "name": "reductstore/reductstore",
+   "topic": "etl",
+   "stars": 473,
+   "gain": 2,
+   "isNew": false,
+   "description": "High-performance, time-indexed object storage for robotics and industrial IoT"
+  },
+  {
+   "name": "edwardvaneechoud/flowfile",
+   "topic": "etl",
+   "stars": 420,
+   "gain": 2,
+   "isNew": false,
+   "description": "Flowfile is a visual ETL tool and Python library combining drag-and-drop workflows with Polars dataf"
+  },
+  {
+   "name": "nao1215/filesql",
+   "topic": "etl",
+   "stars": 390,
+   "gain": 2,
+   "isNew": false,
+   "description": "loads CSV, TSV, LTSV, JSON, JSONL, Parquet, XLSX, ACH, and Fedwire files into SQLite; includes prep "
+  },
+  {
+   "name": "snowplow/snowplow",
+   "topic": "data-pipeline",
+   "stars": 7053,
+   "gain": 2,
+   "isNew": false,
+   "description": "The leader in Customer Data Infrastructure"
+  },
+  {
+   "name": "clickhouse/clickbench",
+   "topic": "lakehouse",
+   "stars": 1181,
+   "gain": 2,
+   "isNew": false,
+   "description": "ClickBench: a Benchmark For Analytical Databases"
+  },
+  {
+   "name": "elbwalker/walkeros",
+   "topic": "data-warehouse",
+   "stars": 356,
+   "gain": 2,
+   "isNew": false,
+   "description": "Open-source tag manager for developers and agents"
+  },
+  {
+   "name": "apache/pinot",
+   "topic": "olap",
+   "stars": 6181,
+   "gain": 2,
+   "isNew": false,
+   "description": "Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-fac"
+  },
+  {
+   "name": "crate/crate",
+   "topic": "olap",
+   "stars": 4460,
+   "gain": 2,
+   "isNew": false,
+   "description": "CrateDB is a distributed and scalable SQL database for storing and analyzing massive amounts of data"
+  },
+  {
+   "name": "sfu-db/connector-x",
+   "topic": "dataframe",
+   "stars": 2669,
+   "gain": 2,
+   "isNew": false,
+   "description": "Fastest library to load data from DB to DataFrames in Rust and Python"
+  },
+  {
+   "name": "numaproj/numaflow",
+   "topic": "stream-processing",
+   "stars": 2836,
+   "gain": 2,
+   "isNew": false,
+   "description": "Kubernetes-native platform to run massively parallel data/streaming jobs"
+  },
+  {
+   "name": "microsoft/synapseml",
+   "topic": "apache-spark",
+   "stars": 5263,
+   "gain": 2,
+   "isNew": false,
+   "description": "Simple and Distributed Machine Learning Python Library porting ML algorithms for Spark"
+  },
+  {
+   "name": "kubeflow/spark-operator",
+   "topic": "apache-spark",
+   "stars": 3163,
+   "gain": 2,
+   "isNew": false,
+   "description": "Kubernetes operator for managing the lifecycle of Apache Spark applications on Kubernetes. "
+  },
+  {
+   "name": "turbot/powerpipe",
+   "topic": "duckdb",
+   "stars": 529,
+   "gain": 2,
+   "isNew": false,
+   "description": "Powerpipe: Dashboards for DevOps. Visualize cloud configurations. Assess security posture against a "
+  },
+  {
+   "name": "elsbrock/hetzner-radar",
+   "topic": "duckdb",
+   "stars": 421,
+   "gain": 2,
+   "isNew": false,
+   "description": "🕵️Track prices of the Hetzner dedicated server auction"
+  },
+  {
+   "name": "extelligence-ai/bagel",
+   "topic": "duckdb",
+   "stars": 410,
+   "gain": 2,
+   "isNew": false,
+   "description": "Query robotics, drone, and IoT data in plain English through an MCP server, with an intelligent edge"
+  },
+  {
+   "name": "holoviz/lumen",
+   "topic": "duckdb",
+   "stars": 379,
+   "gain": 2,
+   "isNew": false,
+   "description": "Illuminate your data. Agent framework turning natural language into SQL, charts, dashboards and repo"
+  },
+  {
+   "name": "astronomer/astronomer-cosmos",
+   "topic": "dbt",
+   "stars": 1289,
+   "gain": 2,
+   "isNew": false,
+   "description": "Run your dbt (Core, Fusion, OSS) projects as Apache Airflow DAGs and Task Groups with a few lines of"
+  },
+  {
+   "name": "agentswarms-fyi/agentswarms",
+   "topic": "data-catalog",
+   "stars": 314,
+   "gain": 2,
+   "isNew": false,
+   "description": "Unified Agentic AI and Data Platform"
+  },
+  {
+   "name": "laminlabs/lamindb",
+   "topic": "data-lineage",
+   "stars": 436,
+   "gain": 2,
+   "isNew": false,
+   "description": "Open-source data management for multimodal AI. Query, trace, and govern with a lineage-native, forma"
+  },
+  {
+   "name": "apache/ignite",
+   "topic": "big-data",
+   "stars": 5094,
+   "gain": 2,
+   "isNew": false,
+   "description": "Apache Ignite"
+  },
+  {
+   "name": "tonbo-io/tonbo",
+   "topic": "big-data",
+   "stars": 1644,
+   "gain": 2,
+   "isNew": false,
+   "description": "Tonbo is an embedded database for serverless and edge runtimes."
+  },
+  {
+   "name": "apache/ozone",
+   "topic": "big-data",
+   "stars": 1341,
+   "gain": 2,
+   "isNew": false,
+   "description": "Scalable, reliable, distributed storage system optimized for data analytics and object store workloa"
+  },
+  {
+   "name": "bodo-ai/bodo",
+   "topic": "big-data",
+   "stars": 388,
+   "gain": 2,
+   "isNew": false,
+   "description": "High Performance Scalable Data Processing in Python and SQL"
+  },
+  {
+   "name": "pyjanitor-devs/pyjanitor",
+   "topic": "data-engineering",
+   "stars": 1502,
+   "gain": 1,
+   "isNew": false,
+   "description": "Clean APIs for data cleaning. Python implementation of R package Janitor"
+  },
+  {
+   "name": "odpi/egeria",
+   "topic": "data-engineering",
+   "stars": 928,
+   "gain": 1,
+   "isNew": false,
+   "description": "Project Egeria's core platform providing Open Metadata and Governance support.  It has an open type "
+  },
+  {
+   "name": "bacalhau-project/bacalhau",
+   "topic": "data-engineering",
+   "stars": 876,
+   "gain": 1,
+   "isNew": false,
+   "description": "Community-driven, simple, yet powerful framework for fast, cost-effective distributed Compute over D"
+  },
+  {
+   "name": "altimateai/altimate-code",
+   "topic": "data-engineering",
+   "stars": 824,
+   "gain": 1,
+   "isNew": false,
+   "description": "Open-source agentic data engineering harness for dbt, SQL, and cloud warehouses. 100+ tools, 10 ware"
+  },
+  {
+   "name": "conduitio/conduit",
+   "topic": "data-engineering",
+   "stars": 618,
+   "gain": 1,
+   "isNew": false,
+   "description": "Conduit streams data between data stores. Kafka Connect replacement. No JVM required."
+  },
+  {
+   "name": "dagster-io/dagster-open-platform",
+   "topic": "data-engineering",
+   "stars": 483,
+   "gain": 1,
+   "isNew": false,
+   "description": "Dagster Labs' open-source data platform, built with Dagster."
+  },
+  {
+   "name": "astronomer/agents",
+   "topic": "data-engineering",
+   "stars": 467,
+   "gain": 1,
+   "isNew": false,
+   "description": "AI agent tooling for data engineering workflows."
+  },
+  {
+   "name": "slingdata-io/sling-cli",
+   "topic": "etl",
+   "stars": 931,
+   "gain": 1,
+   "isNew": false,
+   "description": "Sling is a CLI tool that extracts data from a source storage/database and loads it in a target stora"
+  },
+  {
+   "name": "datavault-uk/automate-dv",
+   "topic": "etl",
+   "stars": 599,
+   "gain": 1,
+   "isNew": false,
+   "description": "A free to use dbt package for creating and loading Data Vault 2.0 compliant Data Warehouses (powered"
+  },
+  {
+   "name": "agnostiqhq/covalent",
+   "topic": "data-pipeline",
+   "stars": 871,
+   "gain": 1,
+   "isNew": false,
+   "description": "Pythonic tool for orchestrating machine-learning/high performance/quantum-computing workflows in het"
+  },
+  {
+   "name": "spiculedata/saiku",
+   "topic": "olap",
+   "stars": 1339,
+   "gain": 1,
+   "isNew": false,
+   "description": "Open-source semantic layer: one cube for Excel (MDX/XMLA), dashboards, and AI agents (MCP). Mondrian"
+  },
+  {
+   "name": "duckdb/duckdb-rs",
+   "topic": "olap",
+   "stars": 998,
+   "gain": 1,
+   "isNew": false,
+   "description": " Ergonomic bindings to duckdb for Rust "
+  },
+  {
+   "name": "pometry/raphtory",
+   "topic": "olap",
+   "stars": 657,
+   "gain": 1,
+   "isNew": false,
+   "description": "Scalable graph analytics database powered by a multithreaded, vectorized temporal engine, written in"
+  },
+  {
+   "name": "lk-geimfari/mimesis",
+   "topic": "dataframe",
+   "stars": 4877,
+   "gain": 1,
+   "isNew": false,
+   "description": "Mimesis is a Python library for generating fake but realistic data in multiple languages and locales"
+  },
+  {
+   "name": "hosseinmoein/dataframe",
+   "topic": "dataframe",
+   "stars": 2997,
+   "gain": 1,
+   "isNew": false,
+   "description": "C++ DataFrame for statistical, financial, and ML analysis in modern C++"
+  },
+  {
+   "name": "nshiab/simple-data-analysis",
+   "topic": "dataframe",
+   "stars": 361,
+   "gain": 1,
+   "isNew": false,
+   "description": "Fast DuckDB-powered TypeScript library for tabular analysis, geospatial analysis, network graph anal"
+  },
+  {
+   "name": "kurento/kurento",
+   "topic": "stream-processing",
+   "stars": 443,
+   "gain": 1,
+   "isNew": false,
+   "description": "Kurento WebRTC Media Server"
+  },
+  {
+   "name": "confluentinc/ksql",
+   "topic": "stream-processing",
+   "stars": 321,
+   "gain": 1,
+   "isNew": false,
+   "description": "The database purpose-built for stream processing applications."
+  },
+  {
+   "name": "mahmoudparsian/data-algorithms-book",
+   "topic": "apache-spark",
+   "stars": 1082,
+   "gain": 1,
+   "isNew": false,
+   "description": " MapReduce, Spark, Java, and Scala for Data Algorithms Book"
+  },
+  {
+   "name": "dotnetcore/freesql",
+   "topic": "duckdb",
+   "stars": 4402,
+   "gain": 1,
+   "isNew": false,
+   "description": ".NET aot orm, VB.NET/C# orm, Mysql/PostgreSQL/SqlServer/Oracle orm, Sqlite/Firebird/Clickhouse/DuckD"
+  },
+  {
+   "name": "arkflow-rs/arkflow",
+   "topic": "duckdb",
+   "stars": 1318,
+   "gain": 1,
+   "isNew": false,
+   "description": "High performance Rust stream processing engine seamlessly integrates AI capabilities, providing powe"
+  },
+  {
+   "name": "litestar-org/advanced-alchemy",
+   "topic": "duckdb",
+   "stars": 823,
+   "gain": 1,
+   "isNew": false,
+   "description": "A carefully crafted, thoroughly tested, optimized companion library for SQLAlchemy"
+  },
+  {
+   "name": "simpleai2026/simplebase",
+   "topic": "duckdb",
+   "stars": 358,
+   "gain": 1,
+   "isNew": false,
+   "description": "A self-hosted, AI-native backend in one Go binary: SQL/document/KV databases (DuckDB/SQLite), Go clo"
+  },
+  {
+   "name": "agoodway/walex",
+   "topic": "change-data-capture",
+   "stars": 371,
+   "gain": 1,
+   "isNew": false,
+   "description": "Postgres change events (CDC) in Elixir [WAL]"
+  },
+  {
+   "name": "debezium/container-images",
+   "topic": "change-data-capture",
+   "stars": 343,
+   "gain": 1,
+   "isNew": false,
+   "description": "Docker images for Debezium. Please log issues at https://github.com/debezium/dbz/issues."
+  },
+  {
+   "name": "reata/sqllineage",
+   "topic": "data-lineage",
+   "stars": 1689,
+   "gain": 1,
+   "isNew": false,
+   "description": "SQL Lineage Analysis Tool powered by Python"
+  },
+  {
+   "name": "fluid-cloudnative/fluid",
+   "topic": "big-data",
+   "stars": 2002,
+   "gain": 1,
+   "isNew": false,
+   "description": "Fluid, elastic data abstraction and acceleration for BigData/AI applications in cloud. (Project unde"
+  },
+  {
+   "name": "apache/accumulo",
+   "topic": "big-data",
+   "stars": 1190,
+   "gain": 1,
+   "isNew": false,
+   "description": "Apache Accumulo"
+  },
+  {
+   "name": "delta-io/delta-sharing",
+   "topic": "big-data",
+   "stars": 966,
+   "gain": 1,
+   "isNew": false,
+   "description": "An open protocol for secure data sharing"
+  },
+  {
+   "name": "gchq/stroom",
+   "topic": "big-data",
+   "stars": 501,
+   "gain": 1,
+   "isNew": false,
+   "description": "Stroom is a highly scalable data storage, processing and analysis platform."
+  },
+  {
+   "name": "aws/aws-sdk-pandas",
+   "topic": "data-engineering",
+   "stars": 4123,
+   "gain": 0,
+   "isNew": false,
+   "description": "pandas on AWS - Easy integration with Athena, Glue, Redshift, Timestream, Neptune, OpenSearch, Quick"
+  },
+  {
+   "name": "quixio/quix-streams",
+   "topic": "data-engineering",
+   "stars": 1583,
+   "gain": 0,
+   "isNew": false,
+   "description": "Python Streaming DataFrames for Kafka"
+  },
+  {
+   "name": "estuary/flow",
+   "topic": "data-engineering",
+   "stars": 998,
+   "gain": 0,
+   "isNew": false,
+   "description": "🌊 Continuously synchronize the systems where your data lives, to the systems where you _want_ it to"
+  },
+  {
+   "name": "unytics/bigfunctions",
+   "topic": "data-engineering",
+   "stars": 761,
+   "gain": 0,
+   "isNew": false,
+   "description": "Supercharge BigQuery with BigFunctions"
+  },
+  {
+   "name": "airbytehq/pyairbyte",
+   "topic": "data-engineering",
+   "stars": 344,
+   "gain": 0,
+   "isNew": false,
+   "description": "PyAirbyte brings the power of Airbyte to every Python developer. Powers the Airbyte Cloud Replicatio"
+  },
+  {
+   "name": "snowflakedb/snowpark-python",
+   "topic": "data-engineering",
+   "stars": 339,
+   "gain": 0,
+   "isNew": false,
+   "description": "Snowflake Snowpark Python API"
+  },
+  {
+   "name": "ebonnal/streamable",
+   "topic": "data-engineering",
+   "stars": 337,
+   "gain": 0,
+   "isNew": false,
+   "description": "sync/async concurrent iterable streams for Python"
+  },
+  {
+   "name": "rocky-data/rocky",
+   "topic": "data-engineering",
+   "stars": 313,
+   "gain": 0,
+   "isNew": false,
+   "description": "A SQL transformation engine that type-checks your whole pipeline and catches breaking changes before"
+  },
+  {
+   "name": "thbar/kiba",
+   "topic": "etl",
+   "stars": 1773,
+   "gain": 0,
+   "isNew": false,
+   "description": "Data processing & ETL framework for Ruby"
+  },
+  {
+   "name": "ariacom/seal-report",
+   "topic": "etl",
+   "stars": 1664,
+   "gain": 0,
+   "isNew": false,
+   "description": "Database Reporting Tool and Tasks (.Net)"
+  },
+  {
+   "name": "subsquid/squid-sdk",
+   "topic": "etl",
+   "stars": 1347,
+   "gain": 0,
+   "isNew": false,
+   "description": "TypeScript ETL toolkit for indexing Ethereum, Solana, and Substrate data, sourced from SQD Network."
+  },
+  {
+   "name": "osalvador/replicadb",
+   "topic": "etl",
+   "stars": 506,
+   "gain": 0,
+   "isNew": false,
+   "description": "ReplicaDB is open source tool for database replication, designed for efficiently transferring bulk d"
+  },
+  {
+   "name": "fedspendingtransparency/usaspending-api",
+   "topic": "etl",
+   "stars": 478,
+   "gain": 0,
+   "isNew": false,
+   "description": "Server application to serve U.S. federal spending data via a RESTful API"
+  },
+  {
+   "name": "categoricaldata/cql",
+   "topic": "etl",
+   "stars": 366,
+   "gain": 0,
+   "isNew": false,
+   "description": "Categorical Query Language IDE"
+  },
+  {
+   "name": "dflib/dflib",
+   "topic": "etl",
+   "stars": 323,
+   "gain": 0,
+   "isNew": false,
+   "description": "In-memory Java DataFrame library"
+  },
+  {
+   "name": "apache/doris-mcp-server",
+   "topic": "lakehouse",
+   "stars": 361,
+   "gain": 0,
+   "isNew": false,
+   "description": "Apache Doris MCP Server"
+  },
+  {
+   "name": "apache/kyuubi",
+   "topic": "data-lake",
+   "stars": 2381,
+   "gain": 0,
+   "isNew": false,
+   "description": "Apache Kyuubi is a distributed and multi-tenant gateway to provide serverless SQL on data warehouses"
+  },
+  {
+   "name": "cloudera/hue",
+   "topic": "data-warehouse",
+   "stars": 1410,
+   "gain": 0,
+   "isNew": false,
+   "description": "Open source SQL Query Assistant service for Databases/Warehouses"
+  },
+  {
+   "name": "pentaho/mondrian",
+   "topic": "olap",
+   "stars": 1177,
+   "gain": 0,
+   "isNew": false,
+   "description": "Mondrian is an Online Analytical Processing (OLAP) server that enables business users to analyze lar"
+  },
+  {
+   "name": "redislabs/spark-redis",
+   "topic": "dataframe",
+   "stars": 944,
+   "gain": 0,
+   "isNew": false,
+   "description": "A connector for Spark that allows reading and writing to/from Redis cluster"
+  },
+  {
+   "name": "mrpowers-io/spark-daria",
+   "topic": "dataframe",
+   "stars": 765,
+   "gain": 0,
+   "isNew": false,
+   "description": "Essential Spark extensions and helper methods ✨😲"
+  },
+  {
+   "name": "tidyverse/duckplyr",
+   "topic": "dataframe",
+   "stars": 401,
+   "gain": 0,
+   "isNew": false,
+   "description": "A drop-in replacement for dplyr, powered by DuckDB for speed."
+  },
+  {
+   "name": "scicloj/tablecloth",
+   "topic": "dataframe",
+   "stars": 370,
+   "gain": 0,
+   "isNew": false,
+   "description": "Dataset manipulation library built on the top of tech.ml.dataset"
+  },
+  {
+   "name": "spring-cloud/spring-cloud-stream",
+   "topic": "stream-processing",
+   "stars": 1071,
+   "gain": 0,
+   "isNew": false,
+   "description": "Framework for building Event-Driven Microservices"
+  },
+  {
+   "name": "vladimirvivien/automi",
+   "topic": "stream-processing",
+   "stars": 853,
+   "gain": 0,
+   "isNew": false,
+   "description": "Lightweight, errgroup-style streaming toolkit for Go 1.27"
+  },
+  {
+   "name": "bethunebtj/datasource_architecture",
+   "topic": "stream-processing",
+   "stars": 333,
+   "gain": 0,
+   "isNew": false,
+   "description": "Interactive Apache Flink 1.20 internals studio, runnable MiniCluster labs, xAI Grok API plan explain"
+  },
+  {
+   "name": "streamthoughts/jikkou",
+   "topic": "apache-iceberg",
+   "stars": 319,
+   "gain": 0,
+   "isNew": false,
+   "description": "The Open source Resource as Code framework for Apache Kafka. Jikkou helps you implement GitOps for K"
+  },
+  {
+   "name": "duckdb/dbt-duckdb",
+   "topic": "duckdb",
+   "stars": 1379,
+   "gain": 0,
+   "isNew": false,
+   "description": "dbt adapter for DuckDB"
+  },
+  {
+   "name": "turbot/tailpipe",
+   "topic": "duckdb",
+   "stars": 589,
+   "gain": 0,
+   "isNew": false,
+   "description": "select * from logs; Tailpipe is an open source SIEM for instant log insights, powered by DuckDB. Ana"
+  },
+  {
+   "name": "erikdarlingdata/performancemonitor",
+   "topic": "duckdb",
+   "stars": 546,
+   "gain": 0,
+   "isNew": false,
+   "description": "Free, open-source SQL Server and Postgres performance monitoring. Collectors, real-time alerts, grap"
+  },
+  {
+   "name": "altimateai/vscode-dbt-power-user",
+   "topic": "dbt",
+   "stars": 585,
+   "gain": 0,
+   "isNew": false,
+   "description": "This extension makes vscode seamlessly work with dbt™: Auto-complete, preview, column lineage, AI do"
+  },
+  {
+   "name": "tconbeer/sqlfmt",
+   "topic": "dbt",
+   "stars": 550,
+   "gain": 0,
+   "isNew": false,
+   "description": "sqlfmt formats your dbt SQL files so you don't have to"
+  },
+  {
+   "name": "clickhouse/dbt-clickhouse",
+   "topic": "dbt",
+   "stars": 368,
+   "gain": 0,
+   "isNew": false,
+   "description": "The Clickhouse plugin for dbt (data build tool)"
+  },
+  {
+   "name": "jumpmindinc/symmetric-ds",
+   "topic": "change-data-capture",
+   "stars": 881,
+   "gain": 0,
+   "isNew": false,
+   "description": "SymmetricDS is database replication and file synchronization software that is platform independent, "
+  },
+  {
+   "name": "limingrui679-design/high-stakes-analytics-decision-lab",
+   "topic": "data-quality",
+   "stars": 1007,
+   "gain": 0,
+   "isNew": false,
+   "description": "A reusable analytics skill with 15 public-data cases. Define the decision and available resources, t"
+  },
+  {
+   "name": "daniel15568/percentify",
+   "topic": "data-quality",
+   "stars": 511,
+   "gain": 0,
+   "isNew": false,
+   "description": ""
+  },
+  {
+   "name": "apache/ambari",
+   "topic": "big-data",
+   "stars": 2314,
+   "gain": 0,
+   "isNew": false,
+   "description": "Apache Ambari simplifies provisioning, managing, and monitoring of Apache Hadoop clusters."
+  },
+  {
+   "name": "apache/drill",
+   "topic": "big-data",
+   "stars": 2024,
+   "gain": 0,
+   "isNew": false,
+   "description": "Apache Drill is a distributed MPP query layer for self describing data"
+  },
+  {
+   "name": "apache/bookkeeper",
+   "topic": "big-data",
+   "stars": 2022,
+   "gain": 0,
+   "isNew": false,
+   "description": "Apache BookKeeper - a scalable, fault tolerant and low latency storage service optimized for append-"
+  },
+  {
+   "name": "apache/kudu",
+   "topic": "big-data",
+   "stars": 1920,
+   "gain": 0,
+   "isNew": false,
+   "description": "Mirror of Apache Kudu"
+  },
+  {
+   "name": "wgzhao/hdfs",
+   "topic": "big-data",
+   "stars": 1409,
+   "gain": 0,
+   "isNew": false,
+   "description": "Native Go client and CLI for HDFS — no JVM or Hadoop install required. Kerberos, delegation tokens, "
+  },
+  {
+   "name": "uxlfoundation/scikit-learn-intelex",
+   "topic": "big-data",
+   "stars": 1360,
+   "gain": 0,
+   "isNew": false,
+   "description": " Extension for Scikit-learn is a seamless way to speed up your Scikit-learn application"
+  },
+  {
+   "name": "apache/flink-kubernetes-operator",
+   "topic": "big-data",
+   "stars": 1045,
+   "gain": 0,
+   "isNew": false,
+   "description": "Apache Flink Kubernetes Operator"
+  },
+  {
+   "name": "nvidia/cudf-spark",
+   "topic": "big-data",
+   "stars": 1023,
+   "gain": 0,
+   "isNew": false,
+   "description": "NVIDIA cuDF for Apache Spark plugin - accelerate Apache Spark with GPUs"
+  },
+  {
+   "name": "h2oai/sparkling-water",
+   "topic": "big-data",
+   "stars": 982,
+   "gain": 0,
+   "isNew": false,
+   "description": "Sparkling Water provides H2O functionality inside Spark cluster"
+  },
+  {
+   "name": "nipy/nipype",
+   "topic": "big-data",
+   "stars": 837,
+   "gain": 0,
+   "isNew": false,
+   "description": "Workflows and interfaces for neuroimaging packages"
+  },
+  {
+   "name": "caioricciuti/ch-ui",
+   "topic": "big-data",
+   "stars": 728,
+   "gain": 0,
+   "isNew": false,
+   "description": "Use CH-UI to work with your data from Click House self-hosted with a user-friendly interface. CH-UI "
+  },
+  {
+   "name": "uxlfoundation/onedal",
+   "topic": "big-data",
+   "stars": 656,
+   "gain": 0,
+   "isNew": false,
+   "description": "oneAPI Data Analytics Library (oneDAL)"
+  },
+  {
+   "name": "unum-cloud/ustore",
+   "topic": "big-data",
+   "stars": 655,
+   "gain": 0,
+   "isNew": false,
+   "description": "Embedded transactional database for blobs, documents & graphs, with kernel-bypass NVMe through io_ur"
+  },
+  {
+   "name": "lonero-team/decentralized-internet",
+   "topic": "big-data",
+   "stars": 526,
+   "gain": 0,
+   "isNew": false,
+   "description": "A SDK/library for decentralized web and distributing computing projects"
+  },
+  {
+   "name": "apache/tez",
+   "topic": "big-data",
+   "stars": 523,
+   "gain": 0,
+   "isNew": false,
+   "description": "Apache Tez"
+  },
+  {
+   "name": "knowagelabs/knowage-server",
+   "topic": "big-data",
+   "stars": 448,
+   "gain": 0,
+   "isNew": false,
+   "description": "Knowage is the professional open source suite for modern business analytics over traditional sources"
+  },
+  {
+   "name": "linkedin/openhouse",
+   "topic": "big-data",
+   "stars": 406,
+   "gain": 0,
+   "isNew": false,
+   "description": "Open Control Plane for Tables in Data Lakehouse"
+  },
+  {
+   "name": "hortonworks/cloudbreak",
+   "topic": "big-data",
+   "stars": 361,
+   "gain": 0,
+   "isNew": false,
+   "description": "CDP Public Cloud is an integrated analytics and data management platform deployed on cloud services."
+  }
+ ]
+}

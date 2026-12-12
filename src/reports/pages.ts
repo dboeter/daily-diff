@@ -58,7 +58,14 @@ import { loadReportedState, newItems, nextReportedState, saveReportedState } fro
 import type { TrendingData } from "../trending/compose.ts";
 import { saveTrendingVerdicts } from "../trending/classify.ts";
 import { saveMatchState } from "../trending/match.ts";
-import { lastWeekKeys, previousRun, saveStarHistory, summaryRows } from "../trending/rank.ts";
+import {
+  isDataCategory,
+  lastWeekKeys,
+  previousRun,
+  saveStarHistory,
+  summaryRows,
+  type Category,
+} from "../trending/rank.ts";
 import { trendsFacts } from "../trending/facts.ts";
 import {
   AGENTS_HIGHLIGHTS_FOCUS,
@@ -262,7 +269,7 @@ export function checkTrendsLinks(prose: string): string {
 
 /**
  * The weekly Trends page: Highlights, Agents & coding tools (the Radar and
- * category tables), Candidates to track (code only),
+ * agent category tables), Data tools (the data radar's tables), Candidates to track (code only),
  * Models, Research, Most discussed, Signals. An empty section is left out; the
  * page is null when every section is. First round, in parallel: the trending
  * row summaries, the Hugging Face row summaries and the Research rows'
@@ -325,6 +332,7 @@ export async function buildTrendsReport(
   const trendingSummaries = tidyTrendsSummaries(parseRowSummaries(summaries), report);
   const hfSummaries = tidyTrendsSummaries(parseRowSummaries(models));
   const tables = report ? renderTrendingTables(report, trendingSummaries) : "";
+  const dataTables = report ? renderTrendingTables(report, trendingSummaries, "data") : "";
   const hfTable = renderHfTable(
     hfTableRows,
     hfSummaries,
@@ -333,6 +341,7 @@ export async function buildTrendsReport(
   const page = [
     // The tables' own `##` headings go below the section's.
     tables && `## ${T.agentsHeading}\n\n${nestHeadings(tables, 3)}`,
+    dataTables && `## ${T.dataHeading}\n\n${nestHeadings(dataTables, 3)}`,
     report ? renderCandidates(report.onFire, input.tracked) : "",
     (hasOpenRouter || hfTable) &&
       `## ${T.modelsHeading}\n\n${nestHeadings(
@@ -354,6 +363,8 @@ export async function buildTrendsReport(
     .filter(Boolean)
     .join("\n\n---\n\n");
   const noHighlight = unsummarizedRows(report, trendingSummaries, hfTableRows, hfSummaries);
+  const tableRows = (pick: (c: Category) => boolean) =>
+    (report?.categories ?? []).filter((c) => pick(c.category)).reduce((n, c) => n + c.rows.length, 0);
   const prose = await writtenOr(
     writer,
     "trends",
@@ -366,6 +377,7 @@ export async function buildTrendsReport(
         tables: (report?.categories ?? []).map((c) => ({
           title: T.categoryTitles[c.category],
           rows: c.rows,
+          ...(isDataCategory(c.category) && { data: true }),
         })),
         openrouter: { models: trending.openrouter.topModels, date: trending.openrouter.topModelsDate },
         hf: hfTableRows,
@@ -394,7 +406,8 @@ export async function buildTrendsReport(
     REPORT_META.line(
       [
         T.counts(
-          (report?.radar.length ?? 0) + (report?.categories ?? []).reduce((n, c) => n + c.rows.length, 0),
+          (report?.radar.length ?? 0) + tableRows((c) => !isDataCategory(c)),
+          tableRows(isDataCategory),
           trending.openrouter.topModels.length + hfTableRows.length,
           papers.length,
           stories.length,

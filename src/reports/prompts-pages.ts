@@ -17,6 +17,7 @@ import {
   SECTIONS,
   SECURITY,
   SPOTTED,
+  TRENDS_REPORT,
 } from "../core/strings.ts";
 import {
   TABLES_MARKER,
@@ -70,7 +71,7 @@ export function buildTrendingSummariesPrompt(rows: ReturnType<typeof summaryRows
     rows,
     (r) => `${r.name} — ${r.description || "(no description)"}${r.facts ? ` — ${r.facts}` : ""}`,
   );
-  return `You are a technical analyst covering AI coding tools, agents and agent harnesses. Below are ${rows.length} numbered projects and tools from the weekly trends report, week ending ${dateStr}, each with its description and where it was found.
+  return `You are a technical analyst covering AI coding tools, agents and agent harnesses, and open-source data engineering tools. Below are ${rows.length} numbered projects and tools from the weekly trends report, week ending ${dateStr}, each with its description and where it was found.
 
 ${list}
 
@@ -101,7 +102,7 @@ export function buildTrendsProsePrompt(
   /** `trendsFacts`: the comparisons computed in code from the tables' rows. */
   facts = "",
 ): string {
-  return `You are the editor of a weekly trends report for AI practitioners: agents and coding tools, models, research and the community's most discussed stories. Below is this week's page, week ending ${dateStr}. Its tables were selected and ranked in code from GitHub Trending (weekly), GitHub topic search, OpenRouter app and model rankings, npm downloads, Hugging Face, arXiv (ranked by relevance) and Hacker News, Lobste.rs and Dev.to. 🆕 in a Signal column means created or listed in the last 14 days; 🔥 before a name means the item was also in last week's report.
+  return `You are the editor of a weekly trends report for data and AI practitioners: agents and coding tools, open-source data tools, models, research and the community's most discussed stories. Below is this week's page, week ending ${dateStr}. Its tables were selected and ranked in code from GitHub Trending (weekly), GitHub topic search, OpenRouter app and model rankings, npm downloads, Hugging Face, arXiv (ranked by relevance) and Hacker News, Lobste.rs and Dev.to. 🆕 in a Signal column means created or listed in the last 14 days; 🔥 before a name means the item was also in last week's report.
 
 ${pageMd || "(The page has no sections this week.)"}
 ${facts ? `\nFacts computed in code from the tables above (each names its table, row and window):\n\n${facts}\n` : ""}
@@ -109,13 +110,13 @@ ${facts ? `\nFacts computed in code from the tables above (each names its table,
 
 Write only these parts, in this order:
 
-1. \`## ${SECTIONS.highlights}\` — 1-3 bullets on the most noteworthy items of the week for a data or AI engineer, most relevant first, across the page's sections.
+1. \`## ${SECTIONS.highlights}\` — 1-3 bullets on the most noteworthy items of the week for a data or AI engineer, most relevant first, across the page's sections. The ${TRENDS_REPORT.dataHeading} section weighs the same as the AI sections: the most noteworthy item can come from either.
 2. The line \`${TABLES_MARKER}\` exactly once, on its own line. The page is inserted there.
 3. \`## ${SECTIONS.signals}\` — 100-300 words, 2-4 short paragraphs: what the tables' figures show, such as the largest star gains, rank moves against last week's page and the usage leaders. This is the one place for trend claims, and each Signal:
    - opens with one fact from the facts block, as given, and links the rows that fact names; every other name and figure in it appears in those rows, and it lists no rows beyond them;
    - rests on those rows' figures (stars gained, %, rank, tokens, downloads, likes), never on what their summaries, descriptions or titles have in common: three tools that all support Codex are not a signal;
    - uses no trend verb the figures cannot show (dominates, is accelerating, is converging): one snapshot shows no change over time.
-   The Research table has no figures, so it gives no Signal. Fewer Signals beat an unsupported one.
+   The Research table has no figures, so it gives no Signal. Fewer Signals beat an unsupported one. When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the Signals cover both.
 
 Rules:
 - ${NO_TITLE_RULE}
@@ -245,7 +246,7 @@ ${summaryOutputRule(rows.length)}
  * through the Spotted call (buildSpottedSummariesPrompt). parseRowSummaries reads the reply.
  */
 export function buildTrendsSummariesPrompt(papers: Numbered<ResearchPaper>[], dateStr: string): string {
-  return `You summarize research papers for AI practitioners.
+  return `You summarize research papers for data and AI practitioners.
 
 Below are ${papers.length} numbered arXiv papers of the week ending ${dateStr}, each with its abstract (cut). You have not read the full papers.
 

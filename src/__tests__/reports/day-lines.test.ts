@@ -13,6 +13,7 @@ import type { Story } from "../../spotted/pool.ts";
 import {
   applyLineCheck,
   attachAlso,
+  candidateProjects,
   lineAlso,
   storyAlso,
   trackedLines,
@@ -197,6 +198,21 @@ describe("applyLineCheck", () => {
     expect(t.catalog!.newModels[0]!.repeat).toBe(true);
     expect(t.policy.items.map((i) => [i.id, i.n])).toEqual([["b", 1]]);
     expect(t.vendor.items).toEqual([]);
+  });
+});
+
+describe("candidateProjects", () => {
+  it("gives candidates.json the lines the same-event check drops: from the Tracked before applyLineCheck", () => {
+    const drop = new Set(["release:1jehuang/jcode@v1.1.7", "issue:anthropics/claude-code#114273"]);
+    const fetched = day();
+    const shown = applyLineCheck(fetched, drop, DATE);
+    expect(shown.infra[0]!.releases).toEqual([]);
+    const projects = candidateProjects(fetched);
+    // The agents and infra projects, all on ai-agents; each data section on its own page.
+    expect(projects.agents.map((p) => p.config.repo)).toEqual(["anthropics/claude-code", "1jehuang/jcode"]);
+    expect(projects.agents[1]!.releases.map((r) => r.tag_name)).toEqual(["v1.1.7"]);
+    expect(projects.agents[0]!.hotIssues.map((i) => i.number)).toContain(114273);
+    expect(projects.data.map((p) => [p.config.repo, p.page])).toEqual([["pola-rs/polars", "ai-data"]]);
   });
 });
 

@@ -1,6 +1,6 @@
 # Data & AI: one digest, two equal halves
 
-Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed in Roadbook, M-22 to M-27, one per milestone below. Milestones 1 (M-22, the sources), 2 (M-23, the split) and 3 (M-24, Data & AI Policy) were built on 2026-12-12; the rest is not built.
+Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed in Roadbook, M-22 to M-27, one per milestone below. Milestones 1 (M-22, the sources), 2 (M-23, the split), 3 (M-24, Data & AI Policy) and 4 (M-25, Trends' data half) were built on 2026-12-12; the rest is not built.
 
 ## Why
 
@@ -190,3 +190,47 @@ Verdicts saved under the old question are kept by a rule in the code (`fromLegac
 ### T-158: AI Policy items near the keep bar
 
 The four items of the 2026-11-10 review (`../digest-review-2026-11-10/issues/10-fetched-but-not-shown.md`) stay dropped under the new question, see that ticket. Decision (maintainer, 2026-12-12): no fill rule. A jurisdiction with no kept item stays empty. On the seven lab days, a fill rule would have added mostly US notices Jev judged of no effect outside the US, an off-topic EU proposal and a Dutch education paper.
+
+## Milestone 4: Trends' data half (M-25, built 2026-12-12)
+
+### The data radar: one measured week
+
+Measured on 2026-12-12 by `data-radar-measure.ts` (live GitHub search, no LLM): 23 candidate data topics, the repos pushed in the last 7 days with 300+ stars and those created in the last 14 days with 25+, each with its stars gained in the last 7 days from the history API (as `fetchMissingGains` asks it). Every repo is in `data-radar-week.json`.
+
+| Established repos (not created in 14 days) | Repos | Gain median | p75 | p90 | Gained 50+ | Gained 100+ |
+| ------------------------------------------ | ----- | ----------- | --- | --- | ---------- | ----------- |
+| 300+ stars                                 | 313   | 4           | 12  | 44  | 31         | 14          |
+| 500+ stars                                 | 265   | 5           | 16  | 56  | 31         | 14          |
+| 1,000+ stars                               | 214   | 7           | 20  | 70  | 30         | 13          |
+
+New repos (created in the last 14 days): 4 with 25+ stars, 3 with 50+, 1 with 100+ (contrastdata/lakeserve, 159), none with 250+.
+
+**Thresholds chosen.** `MIN_STARS` (1,000) is kept for the data tables: 500 would add 51 repos and one of them gained 50+. The data half has no list of new repos like the agents' Radar: at `NEW_REPO_MIN_STARS` (500) the week had none. So the data topics run the pushed query only, and a new data repo with 1,000+ stars shows in its category table (`isCategoryRepo`).
+
+**Topics chosen** (`DATA_SEARCH_TOPICS`, each with its reason in the code): each adds at least three repos with 1,000+ stars that no topic before it found. Left out: `elt`, `data-orchestration`, `data-lake`, `data-warehouse`, `data-integration`, `data-governance`, `data-catalog` (1) and `data-lineage` (2). The broad topics (`data-engineering`, `big-data`) come last and bring courses and apps tagged with a data tool, which Jev puts out of scope.
+
+**Categories.** The data tables are categories of the same Jev question as the agent tables, so each repo is asked once: `data_pipelines`, `data_engines`, `data_lakehouse`, `data_streaming`, `data_governance`, `other_data` (`DATA_CATEGORIES`). A data repo never goes on the Radar (`onRadar`). "A vector database" left the out-of-scope examples: a database is a data tool, also when it serves AI.
+
+**Saved verdicts.** A verdict saved before the data choices keeps its answer when it named an agent category; an out-of-scope one is asked again once, since a data tool was out of scope then (`withDataChoices`, `src/trending/classify.ts`). On 2026-12-12 that was 191 of the 1,039 saved verdicts, asked only when the item comes back.
+
+### The local run, 2026-12-12
+
+`trends-data-run.ts` ran the weekly ranking (`fetchTrendingData("weekly")`) with live Jev and saved nothing under `digests/`. The data topics found 205 repos no agent topic had found; Jev answered 269 of 269 new items, the history API took 390 calls (no star-history point from a week back locally; in production, the agent repos have one), and every data table filled its 8 rows (`trends-data-run.md`). Most rows are the tools the data pages follow (Airflow, Kestra, Airbyte, DuckDB, ClickHouse, Polars, Spark, DataFusion, Delta, Hudi, Flink, RisingWave, OpenMetadata, DataHub, Great Expectations, Unity Catalog, Superset).
+
+Doubtful rows on that run were a finance terminal, an IoT platform, a stock data lake and a few apps. The out-of-scope examples then got "an application for one field, such as a trading or IoT platform" and "a dataset or a data set collection". Asked again (`classify-check.ts`), Jev put FinceptTerminal, ThingsBoard, a stock panel, the Data Engineering Zoomcamp course and MediaPipe out of scope, and kept all 11 control tools. Still in: CNEquity (a stock data lake, as `data_lakehouse`), PostHog, FiftyOne and GeoLibre (`other_data`).
+
+### Research: cs.DB on equal terms
+
+**Volume, measured before it was added** (the arXiv API, 2026-12-12): from 2026-11-10 to 12-09, cs.DB had 222 papers, 7.4 a day (8.8 on weekdays, 14 at most). 5.0 a day are not cross-listed in cs.AI, cs.CL or cs.LG, so cs.DB adds about five papers a day to a pool of several hundred, all in its first page (noted at `CATEGORIES`, `src/sources/arxiv.ts`).
+
+**The ranking question had an AI-only framing.** Topic fit was `about_llms` (half the weight), so a paper not about LLMs scored at most 0.5 and could never outrank one about LLMs. Now each AI-specific question has a data counterpart at the same weight: `about_data_systems` (score) for `about_llms`, `about_data_engineering` for `about_agents_or_code`, `widely_used_data_systems` for `widely_used_models`. The relevance is the higher of the two halves, plus the shared answers (training-free technique, code released), less the domain penalty (`relevanceOf`). `works_without_training` now reads "existing models or systems", with a query optimization as an example. `domain_application` already excluded data engineering.
+
+**The check, 2026-12-12** (`arxiv-equal-terms.ts`, live Jev, nothing saved). arXiv answered 429 to this machine after the measurement, so the pool was put together from what was saved: the 15 AI papers the research state kept for 2026-12-11 (the daily ranking's top) and the 25 cs.DB papers submitted 2026-12-07 to 12-10. The cs.DB papers rank among the AI ones: 2 of the top 2, 4 of the top 10, 9 of the top 20. A storage paper with no LLM in it (HESTIA, `about_llms` 0) is 9th at 0.762, against 0.811 for the best AI paper. Off-topic cs.DB papers (protein clustering, a privacy theory) fall to the bottom, from 0.10 to 0.45. Some data papers that rank high are also about LLMs (SWAN-AISQL, LLM data agents): they score on the data half, not twice.
+
+### Candidates and the prose: the second local run, 2026-12-12
+
+`trends-data-run.ts` ranked once more (Jev answered every new item, 382 history-API calls, none failed), then composed a second week over the same fetch, with the first pass's rows as last week's page and their gains as star-history points (other rows gain 0, so no further calls). The page is `trends-data-run.md`, and the writer's answer and the facts it was given are in `trends-data-run.prose.md`.
+
+- **Candidates to track** (T-218): 82 🔥 rows, 48 of them data. 39 of those are in no `config.yml` section and are listed under `data_stack.repos` (Kestra, Airbyte, ClickHouse, DataFusion, Flink, RisingWave, lakeFS, Great Expectations, Superset and others); tracked ones such as Airflow and DuckDB are left out. Nearly every row is 🔥 because the "last week" was the same fetch: a real second Monday lists far fewer.
+- **Highlights and Signals** (T-220): one prose call by the writer (Claude Opus, as on Mondays) over the page and `trendsFacts`. One of the three Highlights is a data row (ArcticDB, the largest relative gain across the data tables), and the Signals give the agent tables' and the data tables' gain leaders apart (DuckDB +274, ArcticDB +9.7%). No fact or Signal compared an agent repo with a data repo.
+- **Size**: the Data tools section is about 10 KB with descriptions as summaries. The Trends pages of 2026-11-16 to 12-10 were 31 to 34 KB, so a page with both halves is about 41 to 44 KB, under GitHub's 65,536-character issue limit (a longer body is cut with a notice, `src/core/github.ts`).

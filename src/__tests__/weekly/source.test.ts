@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import type { Candidate } from "../../reports/candidates.ts";
 import { MAX_TEXT_CHARS } from "../../reports/candidates.ts";
 import { buildWeekSource, CUT_MARK, pageRows, type WeekDay } from "../../weekly/source.ts";
+import { TRENDS_REPORT } from "../../core/strings.ts";
 
 const candidate = (over: Partial<Candidate>): Candidate => ({
   page: "ai-agents",
@@ -68,6 +69,37 @@ describe("buildWeekSource", () => {
     );
 
     expect(items).toBe(0);
+  });
+
+  it("reads an 'also on' link as a reference: the row's own story is the one item, with its counts", async () => {
+    const hn = candidate({ discussion: "https://news.ycombinator.com/item?id=1" });
+    const lobsters = candidate({
+      source: "Lobste.rs",
+      title: "A story, again",
+      url: "https://example.com/story-again",
+      discussion: "https://lobste.rs/s/abc",
+    });
+    const page = [
+      "## Spotted",
+      "",
+      "| [A story](https://example.com/story) · also on [Lobste.rs](https://lobste.rs/s/abc) · [900 points, 100 comments](https://news.ycombinator.com/item?id=1) | A summary. |",
+      "",
+      "## Claude Code",
+      "",
+      "- A release.",
+      "",
+      "Also on [Lobste.rs](https://lobste.rs/s/abc).",
+    ].join("\n");
+
+    const { text, items } = await buildWeekSource(
+      [day("2026-11-10", [hn, lobsters], { "ai-agents": page })],
+      [],
+      noGitHub,
+    );
+
+    expect(items).toBe(1);
+    expect(text).toContain("digest: shown under AI Agents › Spotted · 900 points, 100 comments");
+    expect(text).not.toContain("A story, again");
   });
 
   it("lists an item once, on the first day a page showed it", async () => {
@@ -379,5 +411,38 @@ describe("pageRows", () => {
     ].join("\n");
 
     expect(pageRows(page)).toBe("## Skills: PRs and requests this week\n\n### Open\n\n- A pull request.");
+  });
+
+  it("keeps both halves of the Trends tables, the data tools too, and cuts the prose and candidates", () => {
+    const page = [
+      "## Highlights",
+      "",
+      "- A highlight.",
+      "",
+      `## ${TRENDS_REPORT.agentsHeading}`,
+      "",
+      "| [o/agent](https://github.com/o/agent) | Rust | 1,000 (+50) | An agent. |",
+      "",
+      `## ${TRENDS_REPORT.dataHeading}`,
+      "",
+      `### ${TRENDS_REPORT.categoryTitles.data_engines}`,
+      "",
+      "| [d/engine](https://github.com/d/engine) | C++ | 40,000 (+300) | An engine. |",
+      "",
+      `## ${TRENDS_REPORT.candidatesHeading}`,
+      "",
+      "- `data_stack.repos`: [d/engine](https://github.com/d/engine)",
+      "",
+      "## Signals",
+      "",
+      "A signal.",
+    ].join("\n");
+    const rows = pageRows(page);
+    expect(rows).toContain(`## ${TRENDS_REPORT.dataHeading}`);
+    expect(rows).toContain("| [d/engine](https://github.com/d/engine) | C++ | 40,000 (+300) | An engine. |");
+    expect(rows).toContain("| [o/agent]");
+    expect(rows).not.toContain("A highlight.");
+    expect(rows).not.toContain("data_stack.repos");
+    expect(rows).not.toContain("A signal.");
   });
 });

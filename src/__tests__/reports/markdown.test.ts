@@ -775,6 +775,29 @@ describe("renderTrendingTables", () => {
     expect(noCategories).not.toContain(TRENDS_REPORT.categoryTitles.coding_agent);
     expect(renderTrendingTables(trendingReport({ radar: [], categories: [] }), new Map())).toBe("");
   });
+
+  it("splits the halves: the agents' Radar and tables, and the data tables after their legend", () => {
+    const base = trendingReport();
+    const agentRow = base.categories[0]!.rows[0]!;
+    const report = trendingReport({
+      categories: [
+        ...base.categories,
+        {
+          category: "data_engines",
+          rows: [{ ...agentRow, n: 4, key: "github:d/e", fullName: "d/e", url: "" }],
+        },
+      ],
+    });
+    const agents = renderTrendingTables(report, new Map());
+    const data = renderTrendingTables(report, new Map([[4, "An engine."]]), "data");
+    expect(agents).toContain(TRENDS_REPORT.categoryTitles.coding_agent);
+    expect(agents).not.toContain(TRENDS_REPORT.categoryTitles.data_engines);
+    expect(data).toBe(
+      `${TRENDS_REPORT.dataLegend}\n\n## ${TRENDS_REPORT.categoryTitles.data_engines}\n\n` +
+        `${TRENDS_REPORT.categoryHeader}\n| d/e | Rust | 100 (+7) | An engine. |`,
+    );
+    expect(renderTrendingTables(base, new Map(), "data")).toBe("");
+  });
 });
 
 describe("renderCandidates", () => {
@@ -800,6 +823,28 @@ describe("renderCandidates", () => {
         "`agents.repos`:\n\n```yaml\n    - id: fast-agent\n      repo: Org/Fast-Agent\n      name: Fast-Agent\n```\n\n" +
         "`infra.repos`:\n\n```yaml\n    - id: tool\n      repo: o/tool\n      name: tool\n```\n\n</details>",
     );
+  });
+
+  it("files 🔥 data repos under data_stack.repos, after the agent sections, leaving tracked ones out", () => {
+    const md = renderCandidates(
+      [
+        { fullName: "d/engine", category: "data_engines" },
+        { fullName: "o/agent", category: "coding_agent" },
+        { fullName: "d/flow", category: "data_pipelines" },
+        { fullName: "d/bi", category: "other_data" },
+        { fullName: "Apache/Airflow", category: "data_pipelines" },
+      ],
+      [...tracked, { id: "airflow", repo: "apache/airflow", name: "Apache Airflow" }],
+    );
+    expect(md.split("\n").filter((l) => l.startsWith("- "))).toEqual([
+      "- `agents.repos`: [o/agent](https://github.com/o/agent)",
+      "- `data_stack.repos`: [d/engine](https://github.com/d/engine), [d/flow](https://github.com/d/flow), " +
+        "[d/bi](https://github.com/d/bi)",
+    ]);
+    expect(md).toContain(
+      "`data_stack.repos`:\n\n```yaml\n    - id: engine\n      repo: d/engine\n      name: engine\n",
+    );
+    expect(md).not.toContain("Airflow");
   });
 
   it("files the 2026-10-26 harnesses and multi-agent systems under no section, not infra.repos", () => {

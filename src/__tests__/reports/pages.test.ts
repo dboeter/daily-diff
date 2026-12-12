@@ -207,13 +207,42 @@ describe("buildTrendsReport", () => {
     expect(content).not.toContain("<!-- tables -->");
   });
 
+  it("puts the data radar's tables under Data tools, after the agents, and counts them apart", async () => {
+    generateBody.mockReset();
+    generateBody.mockImplementation(async (p: string) => reply(p));
+    const report = {
+      ...data.report!,
+      categories: [
+        ...data.report!.categories,
+        { category: "data_engines" as const, rows: [githubRow(3, "d/engine", false)] },
+      ],
+    };
+    const content = (await build({ trending: { ...data, report } }))!.content;
+    expect(headings(content).slice(0, 4)).toEqual([
+      "Highlights",
+      TRENDS_REPORT.agentsHeading,
+      TRENDS_REPORT.dataHeading,
+      TRENDS_REPORT.candidatesHeading,
+    ]);
+    expect(content).toContain(
+      `## ${TRENDS_REPORT.dataHeading}\n\n${TRENDS_REPORT.dataLegend}\n\n### ${TRENDS_REPORT.categoryTitles.data_engines}`,
+    );
+    expect(content).toContain(`> ${TRENDS_REPORT.counts(2, 1, 2, 1, 1)} |`);
+    // The prose call reads the data tables and their facts.
+    const prose = generateBody.mock.calls.map((c) => c[0] as string).find(isProse)!;
+    expect(prose).toContain(`### ${TRENDS_REPORT.categoryTitles.data_engines}`);
+    expect(prose).toMatch(
+      /- 🗄️ Query engines & databases \(stars gained in the last 7 days\): .*\[d\/engine\]/,
+    );
+  });
+
   it("opens its meta line with the row counts of its table sections, then the sources", async () => {
     generateBody.mockReset();
     generateBody.mockImplementation(async (p: string) => reply(p));
     const content = (await build())!.content;
     const meta = content.split("\n").find((l) => l.startsWith("> "))!;
     expect(meta).toBe(
-      `> ${TRENDS_REPORT.counts(2, 2, 1, 1)} | Sources: ${TRENDS_REPORT.sources} | Generated: 00:00 UTC`,
+      `> ${TRENDS_REPORT.counts(2, 0, 2, 1, 1)} | Sources: ${TRENDS_REPORT.sources} | Generated: 00:00 UTC`,
     );
   });
 

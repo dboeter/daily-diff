@@ -1,13 +1,13 @@
 /**
- * Selection, ranking and numbering for the weekly Trends page's agents tables —
+ * Selection, ranking and numbering for the weekly Trends page's agents and data tables —
  * pure, except for loading and saving the star history (`digests/trending-state.json`).
  *
  * Code decides which items appear, in which order, with which 🆕 and 🔥 flags
  * and which numbers; the LLM only writes the per-row summaries
  * (`buildTrendingSummariesPrompt`) and the page's prose (`buildTrendsProsePrompt`). Two tables:
  * the Agent & coding tool radar (OpenRouter, npm and new GitHub repos) and the
- * GitHub category tables. Scope and category come from a `Classification` per
- * item (`trending/classify.ts`).
+ * GitHub category tables, the agent categories and the data radar's. Scope and
+ * category come from a `Classification` per item (`trending/classify.ts`).
  */
 
 import fs from "node:fs";
@@ -26,14 +26,28 @@ import type { DroppedReason } from "../core/jev.ts";
 // Types
 // ---------------------------------------------------------------------------
 
-export const CATEGORIES = [
+export const AGENT_CATEGORIES = [
   "coding_agent",
   "harness_framework",
   "multi_agent",
   "agent_tooling",
   "other_agent",
 ] as const;
+/** The data radar's tables (`DATA_SEARCH_TOPICS`), in the order they show. */
+export const DATA_CATEGORIES = [
+  "data_pipelines",
+  "data_engines",
+  "data_lakehouse",
+  "data_streaming",
+  "data_governance",
+  "other_data",
+] as const;
+export const CATEGORIES = [...AGENT_CATEGORIES, ...DATA_CATEGORIES] as const;
 export type Category = (typeof CATEGORIES)[number];
+export type DataCategory = (typeof DATA_CATEGORIES)[number];
+
+export const isDataCategory = (c: unknown): c is DataCategory =>
+  (DATA_CATEGORIES as readonly unknown[]).includes(c);
 
 export interface GithubRow {
   /** "github:<fullName>" */
@@ -85,7 +99,7 @@ export interface RadarRow {
 
 export interface TrendingReportData {
   radar: Numbered<RadarRow>[];
-  /** Fixed CATEGORIES order, empty ones omitted. */
+  /** Fixed CATEGORIES order (the agent categories, then the data radar's), empty ones omitted. */
   categories: { category: Category; rows: Numbered<GithubRow>[] }[];
   /**
    * The 🔥 GitHub repos with their category: category-table rows and Radar
@@ -135,7 +149,8 @@ const NEW_LISTING_DAYS = 14;
  * `pushed:` search asks for no fewer. Raised from 100 on 2026-10-20: the report
  * should follow established projects, and on 2026-10-19 most rows were
  * few-hundred-star repos with one good week. 0 (a trending scrape miss) is
- * unknown and does not pass.
+ * unknown and does not pass. Kept for the data tables: in the week measured on
+ * 2026-12-12, 500 instead of 1,000 added 51 data repos but one with 50+ new stars.
  */
 export const MIN_STARS = 1000;
 /**
@@ -675,7 +690,8 @@ export function radarPool(
   const eligible = radarCandidates.filter((r) => {
     const c = classifications.get(r.keys[0]!);
     const ok = c !== undefined && onRadar(c);
-    if (!ok) dropAll(dropped, r.keys, "routing");
+    // A data repo's reason is its table's (`selectTrendingReport`): it was never a Radar item.
+    if (!ok && !isDataCategory(c?.category)) dropAll(dropped, r.keys, "routing");
     return ok;
   });
   const fresh = eligible.filter((r) => r.isNew);
@@ -723,12 +739,12 @@ export function isRadarRepo(r: GithubRow): boolean {
 
 /**
  * Whether `selectTrendingReport` can show the row: a Radar repo that passes
- * `onRadar`, or an established repo in scope (the category tables).
+ * `onRadar`, or a repo in a category table (`isCategoryRepo`).
  * `fetchMissingGains` asks the history API only about these.
  */
 export function reachesReport(r: GithubRow, c: Classification | undefined): boolean {
   if (c === undefined) return false;
-  return r.isNew ? isRadarRepo(r) && onRadar(c) : isCategoryRepo(r) && inScope(c);
+  return (isRadarRepo(r) && onRadar(c)) || (isCategoryRepo(r, c.category) && inScope(c));
 }
 
 /**
@@ -738,13 +754,18 @@ export function reachesReport(r: GithubRow, c: Classification | undefined): bool
  */
 const hasDescription = (r: GithubRow): boolean => r.description.trim() !== "";
 
-/** An established repo the category tables can list, before scope. */
-const isCategoryRepo = (r: GithubRow): boolean => !r.isNew && r.totalStars >= MIN_STARS && hasDescription(r);
+/**
+ * A repo the category tables can list, before scope: an established one, or in
+ * a data category a new one too, since the data half has no Radar for new
+ * repos (none reached NEW_REPO_MIN_STARS in the week measured on 2026-12-12).
+ */
+const isCategoryRepo = (r: GithubRow, category: Classification["category"] | undefined): boolean =>
+  (!r.isNew || isDataCategory(category)) && r.totalStars >= MIN_STARS && hasDescription(r);
 
 /**
- * Apply scope, merge, cap and number the rows. New repos are Radar-only: the
- * category tables are the established projects, ranked by this week's stars,
- * so the two tables never share an item. `links` are the saved cross-source
+ * Apply scope, merge, cap and number the rows. New agent repos are Radar-only:
+ * the agent category tables are the established projects, ranked by this week's
+ * stars, so the two never share an item; the Radar takes no data repo. `links` are the saved cross-source
  * matches (`matchLinks`), applied after the URL merge.
  */
 export function selectTrendingReport(
@@ -777,16 +798,17 @@ export function selectTrendingReport(
   }
 
   for (const r of githubRows) {
-    if (r.isNew) continue;
     const category = classifications.get(r.key)?.category;
-    if (!isCategoryRepo(r)) dropAll(dropped, [r.key], "threshold");
+    // A new agent repo's reason is the Radar's (`radarPool`, `isRadarRepo`).
+    if (r.isNew && !isDataCategory(category)) continue;
+    if (!isCategoryRepo(r, category)) dropAll(dropped, [r.key], "threshold");
     else if (!(CATEGORIES as readonly unknown[]).includes(category)) {
       dropAll(dropped, [r.key], "routing");
     }
   }
   const categories = CATEGORIES.map((category) => {
     const eligible = githubRows.filter(
-      (r) => isCategoryRepo(r) && classifications.get(r.key)?.category === category,
+      (r) => isCategoryRepo(r, category) && classifications.get(r.key)?.category === category,
     );
     // Picked by absolute and relative gain, shown by the gain the row displays.
     const rows = interleaveGains(eligible).sort((a, b) => (b.gain ?? -1) - (a.gain ?? -1));

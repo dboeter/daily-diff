@@ -22,7 +22,7 @@ import {
   type SourceCounts,
   type VerdictCache,
 } from "../core/jev.ts";
-import type { Category, GithubRow, TrendingReportData } from "./rank.ts";
+import { isDataCategory, type Category, type GithubRow, type TrendingReportData } from "./rank.ts";
 import type { SearchTopic } from "./compose.ts";
 import type { OpenRouterApp } from "../sources/openrouter.ts";
 import type { NpmPackage } from "./npm.ts";
@@ -67,9 +67,16 @@ export function inScope(c: Classification): boolean {
   return c.category !== "out_of_scope";
 }
 
-/** Unknown standalone-ness keeps an item on the Radar: the fallback cannot tell, and dropping would empty it. */
+/**
+ * Unknown standalone-ness keeps an item on the Radar: the fallback cannot tell, and dropping would empty it.
+ * A data tool never is: the Radar is the agents half's, and data repos show in the data tables.
+ */
 export function onRadar(c: Classification): boolean {
-  return inScope(c) && (c.standalone === null || c.standalone >= STANDALONE_MIN_NOUL);
+  return (
+    inScope(c) &&
+    !isDataCategory(c.category) &&
+    (c.standalone === null || c.standalone >= STANDALONE_MIN_NOUL)
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -77,10 +84,11 @@ export function onRadar(c: Classification): boolean {
 // ---------------------------------------------------------------------------
 
 /**
- * Search topic → category, for every `SEARCH_TOPICS` entry in `compose.ts`
- * (tsc checks both ways); each topic was chosen for one kind of project, so it
- * is a fair first guess at the category. Typed by string for the lookup: a
- * test row can carry any topic, which reads as out of scope.
+ * Search topic → category, for every `SEARCH_TOPICS` and `DATA_SEARCH_TOPICS`
+ * entry in `compose.ts` (tsc checks both ways); each topic was chosen for one
+ * kind of project, so it is a fair first guess at the category. The broad data
+ * topics (`data-engineering`, `big-data`) take `other_data`. Typed by string
+ * for the lookup: a test row can carry any topic, which reads as out of scope.
  */
 const TOPIC_CATEGORIES: Record<string, Category> = {
   "coding-agent": "coding_agent",
@@ -89,6 +97,21 @@ const TOPIC_CATEGORIES: Record<string, Category> = {
   "agent-harness": "harness_framework",
   harness: "harness_framework",
   "agent-orchestration": "multi_agent",
+  "change-data-capture": "data_pipelines",
+  dbt: "data_pipelines",
+  etl: "data_pipelines",
+  "data-pipeline": "data_pipelines",
+  "workflow-orchestration": "data_pipelines",
+  "stream-processing": "data_streaming",
+  "apache-iceberg": "data_lakehouse",
+  lakehouse: "data_lakehouse",
+  olap: "data_engines",
+  dataframe: "data_engines",
+  "apache-spark": "data_engines",
+  duckdb: "data_engines",
+  "data-quality": "data_governance",
+  "data-engineering": "other_data",
+  "big-data": "other_data",
 } satisfies Record<SearchTopic, Category>;
 
 /** Deterministic classification from what the fetch already knows, used when Jev is unavailable. */
@@ -115,7 +138,7 @@ const CLASSIFY_QUESTIONS = {
   category: {
     type: "choice",
     instructions:
-      "Which kind of project is the item described by `name` and `description` (and `topic` when present)?",
+      "Which kind of project is the item described by `name` and `description` (and `topic` when present): an AI agent, tooling for agents, or a data engineering tool?",
     criteria: {
       coding_agent: {
         what: "An agent that writes code",
@@ -144,19 +167,62 @@ const CLASSIFY_QUESTIONS = {
         what: "Any other agent",
         examples: ["a personal assistant", "a research agent", "a browser agent", "a vertical agent"],
       },
+      // The data radar's tables (DATA_CATEGORIES): open-source data engineering tools.
+      data_pipelines: {
+        what: "A data pipeline, integration or orchestration tool",
+        examples: [
+          "an ETL or ELT tool",
+          "change data capture",
+          "a data transformation tool like dbt",
+          "a workflow orchestrator for data pipelines",
+        ],
+      },
+      data_engines: {
+        what: "A database, query engine or dataframe library for analytics",
+        examples: [
+          "an OLAP database",
+          "a SQL query engine",
+          "a dataframe library",
+          "a distributed compute engine",
+        ],
+      },
+      data_lakehouse: {
+        what: "A lakehouse, open table format or lake storage layer",
+        examples: ["an open table format", "a lakehouse catalog", "a lakehouse platform", "lake storage"],
+      },
+      data_streaming: {
+        what: "A streaming platform or stream processor",
+        examples: ["an event streaming platform", "a stream processing engine", "a streaming database"],
+      },
+      data_governance: {
+        what: "Data quality, catalog, lineage or governance tooling",
+        examples: ["data quality tests", "a data catalog", "data lineage", "data observability"],
+      },
+      other_data: {
+        what: "Any other data engineering or analytics tool",
+        examples: [
+          "a BI or dashboard tool",
+          "a semantic layer",
+          "a data app framework",
+          "a data format library",
+        ],
+      },
       // The no-match outcome the Jev docs recommend. General AI/ML counts only
-      // when it is built specifically for agents.
+      // when it is built specifically for agents. An app that only stores its own
+      // data in a database is not a data tool.
       out_of_scope: {
-        what: "Not an agent or tooling built for agents",
+        what: "Not an agent, tooling built for agents, or a data engineering tool",
         examples: [
           "model weights",
           "training or fine-tuning",
           "an inference engine",
           "a RAG pipeline",
-          "a vector database",
           "a chat frontend",
-          "a project unrelated to AI",
-          "an awesome-list or tutorial",
+          "an app that uses a database",
+          "an application for one field, such as a trading or IoT platform",
+          "a dataset or a data set collection",
+          "a project unrelated to AI or data",
+          "an awesome-list, course or tutorial",
         ],
       },
     },
@@ -278,6 +344,7 @@ export async function classifyTrendingItems(
       .map((item) => ({ id: normKey(item.key), title: itemText(item)[0], item })),
     {
       ...opts,
+      cache: opts.cache && withDataChoices(opts.cache),
       tag: "trending",
       request: ({ item }) => ({ state: classifyState(item), questions: CLASSIFY_QUESTIONS }),
       decide: (a: ClassifyAnswers) => classificationOf(a),
@@ -337,6 +404,12 @@ export const TRENDING_VERDICTS_FILE = path.join("digests", "trending-verdicts.js
 export const CLASSIFY_UNSEEN_DAYS = 180;
 
 /**
+ * Ends the fingerprint of a verdict asked with the data choices (M-25, 2026-12):
+ * `withDataChoices` tells the answers saved before them by its absence.
+ */
+const DATA_CHOICES = "+data";
+
+/**
  * Letters and digits only: the trending page scrape keeps HTML entities and
  * line breaks the search API does not, and a repo moving between the two
  * must not count as a changed description.
@@ -350,7 +423,27 @@ const descHash = (item: ClassifyItem): string =>
         .replace(/[^\p{L}\p{N}]+/gu, ""),
     )
     .digest("hex")
-    .slice(0, 8);
+    .slice(0, 8) + DATA_CHOICES;
+
+/**
+ * The saved verdicts under today's question. One asked before the data choices
+ * keeps its answer when it named an agent category, which a data choice would
+ * not have changed: its fingerprint gets DATA_CHOICES. An `out_of_scope` one
+ * keeps its old fingerprint, so `judgeItems` asks it again (a data tool was out
+ * of scope then); a pinned one is kept whatever its fingerprint.
+ */
+export function withDataChoices(cache: TrendingVerdicts): TrendingVerdicts {
+  const items = Object.fromEntries(
+    Object.entries(cache.items).map(([id, e]) =>
+      e.fingerprint === undefined ||
+      e.fingerprint.endsWith(DATA_CHOICES) ||
+      e.answers?.category?.choice === "out_of_scope"
+        ? [id, e]
+        : [id, { ...e, fingerprint: e.fingerprint + DATA_CHOICES }],
+    ),
+  );
+  return { ...cache, items };
+}
 
 /** Missing file → empty cache. Unreadable or malformed → null: every item is asked and nothing is saved. */
 export function loadTrendingVerdicts(file = TRENDING_VERDICTS_FILE): TrendingVerdicts | null {

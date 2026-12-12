@@ -131,11 +131,11 @@ An item that first appeared in the ecosystem recently, marked 🆕.
 _Avoid_: Fresh, hot (for an item that was already around)
 
 **Rising**:
-An existing item whose usage jumped recently; not New, however steep the jump. Not marked: everything in the Trends page's agents tables is supposed to be rising.
+An existing item whose usage jumped recently; not New, however steep the jump. Not marked: everything in the Trends page's agents and data tables is supposed to be rising.
 _Avoid_: New, trending (for momentum alone)
 
 **Trending**:
-An item in the weekly Trends page's agents tables or Hugging Face table two weeks in a row or more, marked 🔥.
+An item in the weekly Trends page's agents tables, data tables or Hugging Face table two weeks in a row or more, marked 🔥.
 _Avoid_: Hot, popular (for a first appearance or a one-week jump)
 
 **Security Marker**:
@@ -143,7 +143,7 @@ _Avoid_: Hot, popular (for a first appearance or a one-week jump)
 _Avoid_: Alert, warning (the banner for severe incidents is a separate thing)
 
 **Established Repo**:
-A repo that is not New; only Established Repos appear in the category tables.
+A repo that is not New; only Established Repos appear in the agent category tables. The data tables, which have no Radar beside them, also take a New repo with as many stars.
 
 **Star Gain**:
 The stars a repo gained in the last 7 days.
@@ -157,7 +157,7 @@ A trending item that belongs in one of the Categories; any other item is Out of 
 _Avoid_: Relevant, irrelevant
 
 **Category**:
-The kind of project an In Scope item is, which decides its table on the Trends page. There are five:
+The kind of project an In Scope item is, which decides its table on the Trends page. There are five agent categories, under Agents & coding tools:
 
 - **Coding Agent**: an agent that writes code.
 - **Agent Harness & Framework**: a harness, SDK, framework or runtime for building agents.
@@ -165,13 +165,26 @@ The kind of project an In Scope item is, which decides its table on the Trends p
 - **Agent Tooling**: tooling built for agents, such as memory, context, skills, MCP servers or sandboxes.
 - **Other Agent**: any other agent, such as a personal, research or browser agent.
 
+And six data categories, under Data tools (the Data Radar):
+
+- **Pipelines & Orchestration**: ETL and ELT, change data capture, transformation (dbt) and data workflow orchestrators.
+- **Query Engines & Databases**: analytical databases, SQL engines, dataframe libraries and distributed compute.
+- **Lakehouse & Table Formats**: open table formats, lakehouse catalogs and platforms, lake storage.
+- **Streaming**: event streaming platforms and stream processors.
+- **Quality, Catalogs & Lineage**: data quality tests, catalogs, lineage and observability.
+- **Other Data Tool**: any other data engineering or analytics tool, such as BI or a semantic layer.
+
 **Standalone Tool**:
 A product someone runs on its own: a CLI, IDE, app or cloud agent; plugins, MCP servers and proxies are not.
 _Avoid_: Product, app (for this distinction)
 
 **Radar**:
-The Trends page's list of Standalone Tools worth watching this week, New or not, drawn from GitHub, OpenRouter and npm.
+The Trends page's list of Standalone Tools worth watching this week, New or not, drawn from GitHub, OpenRouter and npm. Agents only: a data tool is never on it.
 _Avoid_: New-agents list, watchlist
+
+**Data Radar**:
+The Trends page's Data tools section: the data category tables, open-source data repos with 1,000+ stars ranked by Star Gain, from a weekly GitHub search over data topics.
+_Avoid_: Data trends, data watchlist
 
 **Cross-source Match**:
 The judgement that an OpenRouter app, an npm package and a repo are the same product.

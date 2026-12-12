@@ -20,7 +20,7 @@ import {
   type OpenRouterStealthModel,
 } from "../sources/openrouter.ts";
 import type { LabPost } from "../sources/labs.ts";
-import type { TrendingReportData } from "../trending/rank.ts";
+import { DATA_CATEGORIES, isDataCategory, type TrendingReportData } from "../trending/rank.ts";
 import type { NoHighlightRow } from "./prompts-pages.ts";
 import { hfDescription, hfKeys, type HfRow } from "../sources/huggingface.ts";
 import type { PolicyItem } from "../policy/items.ts";
@@ -33,13 +33,7 @@ import type { ResearchPaper } from "../trending/research.ts";
 import type { Category } from "../trending/rank.ts";
 import type { RepoConfig } from "../core/github.ts";
 import { type HotIssue } from "../core/hot-issues.ts";
-import {
-  AGENT_SECTION_KEYS,
-  VENDOR_SECTIONS,
-  vendorSection,
-  type AgentSectionKey,
-  type VendorSection,
-} from "../core/config.ts";
+import { AGENT_SECTION_KEYS, VENDOR_SECTIONS, vendorSection, type VendorSection } from "../core/config.ts";
 import { checkCodeTokens, summaryText, TABLES_MARKER, type Numbered } from "./summarized-table.ts";
 import {
   GOING_AWAY,
@@ -739,8 +733,13 @@ export function titleOnlyNews(groups: ProjectGroup[]): NoHighlightRow[] {
     .map((n) => ({ name: n.title, url: n.url, story: true }));
 }
 
-/** The Radar and category tables, a `##` heading each; "" when both are empty. */
-export function renderTrendingTables(report: TrendingReportData, summaries: Map<number, string>): string {
+/** One half's tables, a `##` heading each; "" when it has none. */
+export function renderTrendingTables(
+  report: TrendingReportData,
+  summaries: Map<number, string>,
+  /** "agents": the Radar and the agent category tables; "data": the data radar's tables, after its legend. */
+  half: "agents" | "data" = "agents",
+): string {
   const T = TRENDS_REPORT;
   const summary = (row: { n: number; description: string }) => cell(summaryText(summaries, row));
   const link = (name: string, url: string) => (url ? `[${cell(name)}](${cell(url)})` : cell(name));
@@ -748,7 +747,9 @@ export function renderTrendingTables(report: TrendingReportData, summaries: Map<
   const fire = (r: { onFire?: boolean }) => (r.onFire ? "🔥 " : "");
   const blocks: string[] = [];
 
-  if (report.radar.length > 0) {
+  const categories = report.categories.filter((c) => isDataCategory(c.category) === (half === "data"));
+  if (half === "data" && categories.length > 0) blocks.push(T.dataLegend);
+  if (half === "agents" && report.radar.length > 0) {
     const rows = report.radar.map(
       (r) =>
         `| ${fire(r)}${link(r.name, r.url)} | ${cell(r.sources.join("; "))} | ${cell(r.signals.join("; "))} | ` +
@@ -757,7 +758,7 @@ export function renderTrendingTables(report: TrendingReportData, summaries: Map<
     blocks.push(`## ${T.radarHeading}`, T.radarLegend, `${T.radarHeader}\n${rows.join("\n")}`);
   }
 
-  for (const { category, rows } of report.categories) {
+  for (const { category, rows } of categories) {
     const lines = rows.map(
       (r) =>
         `| ${fire(r)}${link(r.fullName, r.url)} | ${cell(r.language || "—")} | ${cell(r.starsCell)} | ${summary(r)} |`,
@@ -983,12 +984,18 @@ export function renderResearchTable(
  * The config.yml section a trending category fits. `infra` is sandboxes,
  * session multiplexers and context tools, so harnesses, frameworks and
  * multi-agent systems (ruflo, paperclip on 2026-10-26) fit none, nor do Other
- * Agents (a job-search bot, a vulnerability scanner on 2026-10-19).
+ * Agents (a job-search bot, a vulnerability scanner on 2026-10-19). Every data
+ * category fits `data_stack`, the open-source data tools; `databricks` and
+ * `snowflake` hold each vendor's own repos.
  */
-const CANDIDATE_SECTION: Partial<Record<Category, AgentSectionKey>> = {
+const CANDIDATE_SECTION: Partial<Record<Category, CandidateSection>> = {
   coding_agent: "agents",
   agent_tooling: "infra",
+  ...Object.fromEntries(DATA_CATEGORIES.map((c) => [c, "data_stack"])),
 };
+/** The sections Candidates to track lists, in this order. */
+const CANDIDATE_SECTIONS = [...AGENT_SECTION_KEYS, "data_stack"] as const;
+type CandidateSection = (typeof CANDIDATE_SECTIONS)[number];
 
 /**
  * Trends' Candidates to track: the 🔥 GitHub repos in no config.yml section
@@ -1003,11 +1010,11 @@ export function renderCandidates(
   const T = TRENDS_REPORT;
   const known = new Set(tracked.map((r) => r.repo.toLowerCase()));
   const fresh = candidates.filter((c) => !known.has(c.fullName.toLowerCase()));
-  const reposOf = (key: AgentSectionKey | undefined) => [
+  const reposOf = (key: CandidateSection | undefined) => [
     ...new Set(fresh.filter((c) => CANDIDATE_SECTION[c.category] === key).map((c) => c.fullName)),
   ];
   const links = (repos: string[]) => repos.map((r) => `[${r}](https://github.com/${r})`).join(", ");
-  const groups = AGENT_SECTION_KEYS.map((key) => ({ key, repos: reposOf(key) })).filter(
+  const groups = CANDIDATE_SECTIONS.map((key) => ({ key, repos: reposOf(key) })).filter(
     (g) => g.repos.length,
   );
   const unmatched = reposOf(undefined);

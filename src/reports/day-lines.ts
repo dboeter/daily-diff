@@ -15,6 +15,7 @@ import type { PolicyData } from "../policy/items.ts";
 import { asStateItem, type VendorData } from "../data/vendors.ts";
 import type { GitHubRelease } from "../core/github.ts";
 import type { HotIssue } from "../core/hot-issues.ts";
+import type { CandidateSources } from "./candidates.ts";
 import { nextReportedState, type ReportedState, type StateItem } from "../core/report-state.ts";
 import { numberRows } from "./summarized-table.ts";
 import type { AlsoLink, Line } from "../core/lines.ts";
@@ -148,6 +149,19 @@ export function trackedLines(t: Tracked, modelsState: ReportedState | null, date
 /** `state` with `items` marked reported on `dateStr`, its other fields kept. */
 const withReported = <S extends ReportedState>(state: S, items: StateItem[], dateStr: string): S =>
   items.length ? { ...state, ...nextReportedState(state, items, dateStr) } : state;
+
+/**
+ * candidates.json's projects, from the Tracked before `applyLineCheck` (after the shown-releases
+ * filter): a line the same-event check drops is still fetched, and the nightly review checks it.
+ */
+export function candidateProjects(
+  t: Pick<Tracked, "agents" | "infra" | "data">,
+): Pick<CandidateSources, "agents" | "data"> {
+  return {
+    agents: [...t.agents, ...t.infra],
+    data: t.data.flatMap((section, i) => section.map((p) => ({ ...p, page: dataPageAt(i) }))),
+  };
+}
 
 /** The day's data without the lines of `drop` (ids). */
 export function applyLineCheck(t: Tracked, drop: ReadonlySet<string>, dateStr: string): Tracked {
