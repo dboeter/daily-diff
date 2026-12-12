@@ -1,21 +1,226 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Daily Diff: Data Engineering</title>
+    <title>Daily Diff: Data Platforms</title>
     <link>https://dboeter.github.io/daily-diff</link>
     <description>Daily AI ecosystem digest</description>
     <language>en</language>
     <image>
       <url>https://dboeter.github.io/daily-diff/feed-icon.png</url>
-      <title>Daily Diff: Data Engineering</title>
+      <title>Daily Diff: Data Platforms</title>
       <link>https://dboeter.github.io/daily-diff</link>
       <width>144</width>
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-data.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 11 Dec 2026 14:57:46 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 14:45:18 +0000</lastBuildDate>
     <item>
-      <title>Data Engineering 2026-12-11</title>
+      <title>Data Platforms 2026-12-12</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-data</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-12/ai-data</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Data Platforms 2026-12-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy · 🟨 Data Platforms · 🟡 Data Stack Vendor items: 12 | Also new: 2 | Projects: 11 | Active today: 2 | Stable releases: 1 | Prereleases skipped: 0 | Spotted: 0 | Generated: 2026-12-12 14:40 UTC Highlights − Azure Databricks workspaces using Genie with a specific model: from 15 December 2026, those requests stop being covered by the free monthly Genie allowance; only requests using Auto, Cost op...</description>
+      <content:encoded><![CDATA[<h1>Data Platforms 2026-12-12</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-12">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy">🟧 Data &amp; AI Policy</a> · <strong>🟨 Data Platforms</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/data-stack">🟡 Data Stack</a></p>
+<blockquote>
+<p>Vendor items: 12 | Also new: 2 | Projects: 11 | Active today: 2 | Stable releases: 1 | Prereleases skipped: 0 | Spotted: 0 | Generated: 2026-12-12 14:40 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>− Azure Databricks workspaces using Genie with a specific model: from 15 December 2026, those requests stop being covered by the free monthly Genie allowance; only requests using Auto, Cost optimized, or Flash remain covered. Current promotions continue through 31 January 2027.</li>
+<li>− Delta Lake users on Apache Spark 4.0: version 4.5.0 removes support for Spark 4.0; the release adds support for Spark 4.3.0.</li>
+<li>− Azure Databricks classic compute users on Databricks Runtime 14.3 LTS or later: starting 15 March 2027, Spark event logs will no longer record SQL configuration properties and custom local properties set via setLocalProperty; the note recommends adding Spark configuration to test log-analysis tools.</li>
+</ul>
+<hr>
+<h2>Action required</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Platform</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-for-genie-model-selection">Upcoming change for Genie model selection</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">From December 15, 2026, requests that use a specific model stop being covered by the free monthly Genie allowance; only requests using <code>Auto</code>, <code>Cost optimized</code>, or <code>Flash</code> remain covered. Current Genie promotions continue to apply to all requests through January 31, 2027.</td>
+</tr>
+<tr>
+<td align="left">2027-01-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-breaking-change-array_contains-with-a-constant-empty-array-will-return-null-for-a-null-value">Upcoming breaking change: array_contains with a constant empty array will return NULL for a NULL value</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Use <code>size(arr) &gt; 0 AND array_contains(arr, value)</code> to keep prior results: starting on or after January 15, 2027, with ANSI mode enabled in Databricks Runtime 19 and above, <code>array_contains(arr, value)</code> returns NULL instead of false when arr is a constant empty array and value is NULL. <code>map_contains_key(map, key)</code> with a constant empty map changes the same way, so <code>NOT array_contains(arr, value)</code> no longer matches rows where value is NULL.</td>
+</tr>
+<tr>
+<td align="left">2027-01-31</td>
+<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_06_2026">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will no longer support the following fields</a></td>
+<td align="left">BigQuery</td>
+<td align="left">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will drop support for the <code>legacyMode</code> field in the DeliveryProfile dataset schema and the <code>permitSkuSharing</code> field in the FulfillmentService dataset schema.</td>
+</tr>
+<tr>
+<td align="left">2027-02-04</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#zhipu-ai-glm-52-is-scheduled-for-retirement">Zhipu AI GLM 5.2 is scheduled for retirement</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Zhipu AI GLM 5.2 is deprecated and will be retired on February 4, 2027, requiring migration to GLM 5.3 per the Legacy, deprecated, and retired models guidance.</td>
+</tr>
+<tr>
+<td align="left">2027-02-25</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#latest-automatic-expiration-date-for-legacy-opensharing-open-recipient-tokens-moved-to-february-25-2027">Latest automatic expiration date for legacy OpenSharing open recipient tokens moved to February 25, 2027</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Recommended: rotate these tokens before February 25, 2027: OpenSharing open recipient tokens issued before February 25, 2026, with expiration dates after February 25, 2027, or with no expiration now auto-expire on February 25, 2027 (previously December 8, 2026), and rotated tokens use the new recipient-specific URL format.</td>
+</tr>
+<tr>
+<td align="left">2027-03-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#delivered-spark-event-logs-will-soon-record-fewer-job-and-stage-properties">Delivered Spark event logs will soon record fewer job and stage properties</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Recommended: add Spark configuration to test log-analysis tools: Starting March 15, 2027, Spark event logs from classic compute on Databricks Runtime 14.3 LTS+ will no longer record SQL configuration properties and custom local properties set via setLocalProperty in SparkListenerJobStart and SparkListenerStageSubmitted events.</td>
+</tr>
+<tr>
+<td align="left">2027-08-19</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#all-unity-catalog-managed-tables-will-be-upgraded-to-catalog-commits">All Unity Catalog managed tables will be upgraded to catalog commits</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">After Databricks Runtime 15.4 LTS end of support on August 19, 2027, all Unity Catalog managed tables will be automatically upgraded to <code>catalog commits</code>, making Unity Catalog the system of coordination and enabling multi-statement transactions, external engine writes, and consistent governance; clients must plan for this breaking change before the 2027 deadline.</td>
+</tr>
+<tr>
+<td align="left">2027-08-31</td>
+<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026">The BigQuery Storage API v1beta1 is deprecated and will be shut down on August 31, 2027</a></td>
+<td align="left">BigQuery</td>
+<td align="left">Migrate workloads from <code>v1beta1</code> to <code>v1</code> by August 31, 2027: after that date calls to the <code>v1beta1</code> endpoint fail with a <code>NOT_FOUND</code> error, so update connectors and client libraries to versions that default to the <code>v1</code> API.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Databricks</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left">⚠️ <a href="https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#set-parameters-for-lakewatch-content-library-rules">Set parameters for Lakewatch Content library rules</a></td>
+<td align="left">Clone rule as custom rule to edit SQL: Content library rule SQL is now read-only; parameters such as table or threshold can be set when installing a rule.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left">⚠️ <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#delivered-spark-event-logs-will-soon-record-fewer-job-and-stage-properties">Delivered Spark event logs will soon record fewer job and stage properties</a></td>
+<td align="left">Recommended: add Spark configuration to test log-analysis tools: Starting March 15, 2027, Spark event logs from classic compute on Databricks Runtime 14.3 LTS+ will no longer record SQL configuration properties and custom local properties set via setLocalProperty in SparkListenerJobStart and SparkListenerStageSubmitted events.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#flash-in-genie-agents-is-generally-available">Flash in Genie Agents is generally available</a></td>
+<td align="left">Flash provides a faster Agent mode option in Genie Agents.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#serverless-private-git-is-now-generally-available">Serverless Private Git is now generally available</a></td>
+<td align="left">Serverless Private Git connects Git folders to a private Git server using serverless compute and private connectivity, eliminating the need for a Git proxy cluster; a workspace admin must enable it as it is off by default.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#genie-one-enhancements">Genie One enhancements</a></td>
+<td align="left">Genie One adds beta features: consumers can upload files when admin enables Expanded Consumer Entitlement Policy For Workspace preview; users can start new threads from artifacts; and artifact refreshes and email notifications can be scheduled.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#send-lakewatch-alerts-to-slack">Send Lakewatch alerts to Slack</a></td>
+<td align="left">Lakewatch can post alerts and system errors to Slack via a workspace notification destination by setting Alert destination to Databricks notification destination and selecting a Slack or Genie app for Slack.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#genie-agents-enhancements">Genie Agents enhancements</a></td>
+<td align="left">Genie Agents now allow selecting a specific model per conversation and use an LLM judge to rate benchmark responses holistically.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#shared-serverless-will-soon-be-available-by-default-for-workspaces-with-the-compliance-security-profile-enabled">Shared Serverless will soon be available by default for workspaces with the compliance security profile enabled</a></td>
+<td align="left">Shared Serverless will become default for workspaces with compliance security profile, allowing notebooks and files in the same Git folder or bundle to share serverless compute and a Python environment defined by an optional pyproject.toml.</td>
+</tr>
+</tbody></table>
+<p><em>Also new:</em> <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#a-managed-abac-policy-will-grant-default-access-to-azure-databricks-provided-mcps">A managed ABAC policy will grant default access to Azure Databricks-provided MCPs</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#limit-genie-search-to-specific-users-and-groups">Limit Genie Search to specific users and groups</a></p>
+<h3>Delta Lake</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/delta-io/delta/releases/tag/v4.5.0">v4.5.0</a> removes support for Apache Spark 4.0 and adds support for Apache Spark 4.3.0 alongside native Amazon S3 conditional writes for multi-driver concurrent commits.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/delta-io/delta-rs">delta-rs</a>, <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/mlflow/mlflow">MLflow</a>, <a href="https://github.com/databricks/cli">Databricks CLI</a>, <a href="https://github.com/databricks/dbt-databricks">dbt-databricks</a>, <a href="https://github.com/databricks/terraform-provider-databricks">Terraform provider for Databricks</a></p>
+<hr>
+<h2>Snowflake</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-11-hybrid-tables-china-ga">Hybrid tables in China (General availability)</a></td>
+<td align="left">Hybrid tables are now generally available in the China region, in addition to AWS, Azure, and GCP commercial regions.</td>
+</tr>
+</tbody></table>
+<h3>Snowflake Connector for Python</h3>
+<ul>
+<li><strong>News:</strong> <a href="https://medium.com/snowflake/faster-fetches-and-cold-starts-universal-core-driver-benchmarks-ed7618004424">Faster Fetches and Cold Starts: Universal Core Driver Benchmarks</a> — Snowflake says moving the Python, JDBC, and ODBC drivers onto a shared Rust core cuts 1M-row fetch time by 62% for Python and cold-start time by 21%, with gains in the other drivers as well. The post notes the improvements arrive in snowflake-connector-python&gt;=5.0.0.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/snowflakedb/snowpark-python">Snowpark Python</a>, <a href="https://github.com/apache/polaris">Apache Polaris</a>, <a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a></p>
+<hr>
+<h2>Azure / Fabric, AWS &amp; GCP</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-10</td>
+<td align="left">🤖 <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3">Amazon OpenSearch Service supports intelligent ingestion of structured data from Amazon S3</a></td>
+<td align="left">Amazon OpenSearch Service adds intelligent ingestion for structured data from S3, reading JSON, NDJSON, and JSON array objects, applying transformations, generating sparse vector embeddings for semantic search, and supporting ingestion jobs for backfill or streams for continuous sync from same or cross-account buckets.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-federated-permissions-multi-warehouse">Amazon Redshift simplifies federated permissions setup across multiple warehouses</a></td>
+<td align="left">Amazon Redshift simplifies federated permissions with trusted identity propagation across warehouses: register a warehouse, define permissions once, and they are enforced across all warehouses; also supports Redshift Serverless express configuration for quick SQL access.</td>
+</tr>
+<tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/msk-express-deleterecords-api/">Amazon MSK Express brokers now support Apache Kafka DeleteRecords API</a></td>
+<td align="left">Amazon MSK Express brokers now support DeleteRecords API, allowing applications to delete records before a specified offset in a topic partition to reduce storage costs, available in all AWS Regions where Express brokers run.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>EU data law</h2>
+<ul>
+<li><a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act">Frequently asked questions on the implementation of the conformity assessment regime under the Cyber Resilience Act</a> — Data &amp; AI Policy</li>
+<li><a href="https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act">Commission designates Amazon&#39;s and Microsoft&#39;s cloud services under the Digital Markets Act</a> — Data &amp; AI Policy</li>
+<li><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en">European Health Data Space – Data Quality and Utility Label</a> — Data &amp; AI Policy, Draft act</li>
+<li><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en">European Health Data Space – European Electronic Health Exchange Format specifications</a> — Data &amp; AI Policy, Draft act</li>
+<li><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en">European Health Data Space - Requirements for Secure Processing Environments</a> — Data &amp; AI Policy, Draft act</li>
+<li><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en">Common incident reporting templates under the NIS2 Directive</a> — Data &amp; AI Policy, Draft act</li>
+<li><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18579_en">European Health Data Space – common specifications for the harmonised software components of EHR systems</a> — Data &amp; AI Policy, Draft act</li>
+<li><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en">European Health Data Space – common specifications for the European digital testing environment</a> — Data &amp; AI Policy, Draft act</li>
+<li><a href="https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1">Wet verwerking persoonsgegevens COA</a> — Data &amp; AI Policy, Open for consultation</li>
+<li><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28216&did=2026D65338">Beantwoording vragen commissie over de basisbescherming van persoonsgegevens in het Koninkrijk n.a.v. Interparlementair Koninkrijksoverleg (IPKO) juni 2026</a> — Data &amp; AI Policy</li>
+<li><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28193&did=2026D65275">Motie van het lid Dassen over digitale soevereiniteit voor het ICC door volledig gebruik van Europese digitale dienstverlening</a> — Data &amp; AI Policy</li>
+<li><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27880&did=2026D64633">Motie van het lid Martens-America over de persoonsgegevens van winkeldieven door een onafhankelijke organisatie laten verstrekken aan ondernemers</a> — Data &amp; AI Policy</li>
+<li><a href="https://www.binnenlandsbestuur.nl/digitaal/burgers-krijgen-vaak-geen-antwoord-op-verzoek-inzage">Burgers krijgen vaak geen antwoord op verzoek inzage, klaagt AP</a> — Data &amp; AI Policy</li>
+<li><a href="https://www.politico.eu/article/un-warns-big-tech-influence-over-ireland-regulators/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">UN expert warns about risks of Big Tech’s ‘undue influence’ on Irish regulators</a> — Data &amp; AI Policy</li>
+<li><a href="https://www.politico.eu/article/microsoft-israel-palestinian-surveillance-data-netherlands/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Microsoft enabling ‘large-scale’ surveillance of Palestinians via Dutch data center, complaint claims</a> — Data &amp; AI Policy</li>
+</ul>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data Platforms 2026-12-11</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-11/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-11/ai-data</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
@@ -281,7 +486,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-12-10</title>
+      <title>Data Platforms 2026-12-10</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-10/ai-data</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
@@ -530,7 +735,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-12-09</title>
+      <title>Data Platforms 2026-12-09</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-09/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-09/ai-data</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
@@ -767,7 +972,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-12-08</title>
+      <title>Data Platforms 2026-12-08</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-08/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-08/ai-data</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
@@ -1027,7 +1232,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-12-06</title>
+      <title>Data Platforms 2026-12-06</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-06/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-06/ai-data</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
@@ -1140,7 +1345,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-12-05</title>
+      <title>Data Platforms 2026-12-05</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-05/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-05/ai-data</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
@@ -1351,7 +1556,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-12-04</title>
+      <title>Data Platforms 2026-12-04</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-04/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-04/ai-data</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
@@ -1596,7 +1801,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-12-03</title>
+      <title>Data Platforms 2026-12-03</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-03/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-03/ai-data</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
@@ -1879,7 +2084,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-29</title>
+      <title>Data Platforms 2026-11-29</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-29/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-29/ai-data</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
@@ -1998,7 +2203,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-28</title>
+      <title>Data Platforms 2026-11-28</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-28/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-28/ai-data</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
@@ -2093,7 +2298,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-27</title>
+      <title>Data Platforms 2026-11-27</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-27/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-27/ai-data</guid>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
@@ -2212,7 +2417,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-26</title>
+      <title>Data Platforms 2026-11-26</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-26/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-26/ai-data</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
@@ -2419,7 +2624,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-25</title>
+      <title>Data Platforms 2026-11-25</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-25/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-25/ai-data</guid>
       <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
@@ -2677,7 +2882,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-24</title>
+      <title>Data Platforms 2026-11-24</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-24/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-24/ai-data</guid>
       <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
@@ -2880,7 +3085,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-23</title>
+      <title>Data Platforms 2026-11-23</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-23/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-23/ai-data</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
@@ -2975,7 +3180,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-22</title>
+      <title>Data Platforms 2026-11-22</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-22/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-22/ai-data</guid>
       <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
@@ -3079,7 +3284,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-21</title>
+      <title>Data Platforms 2026-11-21</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-21/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-21/ai-data</guid>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
@@ -3264,7 +3469,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-20</title>
+      <title>Data Platforms 2026-11-20</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-20/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-20/ai-data</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
@@ -3502,7 +3707,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-19</title>
+      <title>Data Platforms 2026-11-19</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-19/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-19/ai-data</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
@@ -3695,7 +3900,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-18</title>
+      <title>Data Platforms 2026-11-18</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-18/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-18/ai-data</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
@@ -3931,7 +4136,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-17</title>
+      <title>Data Platforms 2026-11-17</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-17/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-17/ai-data</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
@@ -4128,7 +4333,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-16</title>
+      <title>Data Platforms 2026-11-16</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-16/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-16/ai-data</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
@@ -4237,7 +4442,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-15</title>
+      <title>Data Platforms 2026-11-15</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-15/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-15/ai-data</guid>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
@@ -4378,7 +4583,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-14</title>
+      <title>Data Platforms 2026-11-14</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-14/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-14/ai-data</guid>
       <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
@@ -4576,7 +4781,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-13</title>
+      <title>Data Platforms 2026-11-13</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-13/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-13/ai-data</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
@@ -4830,7 +5035,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-12</title>
+      <title>Data Platforms 2026-11-12</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-12/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-12/ai-data</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
@@ -5052,7 +5257,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-11</title>
+      <title>Data Platforms 2026-11-11</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-11/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-11/ai-data</guid>
       <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
@@ -5225,7 +5430,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-10</title>
+      <title>Data Platforms 2026-11-10</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-10/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-10/ai-data</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
@@ -5450,7 +5655,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-11-09</title>
+      <title>Data Platforms 2026-11-09</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-09/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-09/ai-data</guid>
       <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
@@ -5507,120 +5712,6 @@
 </tbody></table>
 <hr>
 <p>Nothing new from Databricks (<a href="https://github.com/delta-io/delta">Delta Lake</a>, <a href="https://github.com/delta-io/delta-rs">delta-rs</a>, <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/mlflow/mlflow">MLflow</a>, <a href="https://github.com/databricks/cli">Databricks CLI</a>, <a href="https://github.com/databricks/dbt-databricks">dbt-databricks</a>, <a href="https://github.com/databricks/terraform-provider-databricks">Terraform provider for Databricks</a>), Snowflake (<a href="https://github.com/snowflakedb/snowpark-python">Snowpark Python</a>, <a href="https://github.com/snowflakedb/snowflake-connector-python">Snowflake Connector for Python</a>, <a href="https://github.com/apache/polaris">Apache Polaris</a>, <a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a>) or Open-source stack (<a href="https://github.com/dbt-labs/dbt">dbt Core</a>, <a href="https://github.com/SQLMesh/sqlmesh">SQLMesh</a>, <a href="https://github.com/apache/airflow">Apache Airflow</a>, <a href="https://github.com/dagster-io/dagster">Dagster</a>, <a href="https://github.com/PrefectHQ/prefect">Prefect</a>, <a href="https://github.com/dlt-hub/dlt">dlt</a>, <a href="https://github.com/apache/iceberg">Apache Iceberg</a>, <a href="https://github.com/apache/iceberg-python">PyIceberg</a>, <a href="https://github.com/duckdb/duckdb">DuckDB</a>, <a href="https://github.com/pola-rs/polars">Polars</a>, <a href="https://github.com/trinodb/trino">Trino</a>, <a href="https://github.com/great-expectations/great_expectations">Great Expectations</a>, <a href="https://github.com/sodadata/soda-core">Soda Core</a>, <a href="https://github.com/OpenLineage/OpenLineage">OpenLineage</a>, <a href="https://github.com/open-metadata/OpenMetadata">OpenMetadata</a>) today.</p>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Data Engineering 2026-11-08</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-08/ai-data</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-08/ai-data</guid>
-      <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Data Engineering 2026-11-08 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟨 Data Engineering Vendor items: 2 | Projects: 26 | Active today: 0 | Stable releases: 0 | Prereleases (not covered): 0 | Generated: 2026-11-08 05:50 UTC Highlights No item stands out today. Action required Date Platform Item What to do 2026-11-30 Azure Databricks Upcoming end of life for the Genie One MCP Beta endpoint The Genie One MCP Beta endpoint at https://&amp;lt;workspace-hostname&amp;gt;/api/2.0/mcp/genie reaches...</description>
-      <content:encoded><![CDATA[<h1>Data Engineering 2026-11-08</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-08">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-08/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-08/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟨 Data Engineering</strong></p>
-<blockquote>
-<p>Vendor items: 2 | Projects: 26 | Active today: 0 | Stable releases: 0 | Prereleases (not covered): 0 | Generated: 2026-11-08 05:50 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>No item stands out today.</li>
-</ul>
-<hr>
-<h2>Action required</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Platform</th>
-<th align="left">Item</th>
-<th align="left">What to do</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-30</td>
-<td align="left">Azure Databricks</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-end-of-life-for-the-genie-one-mcp-beta-endpoint">Upcoming end of life for the Genie One MCP Beta endpoint</a></td>
-<td align="left">The Genie One MCP Beta endpoint at <code>https://&lt;workspace-hostname&gt;/api/2.0/mcp/genie</code> reaches end of life on November 30, 2026, after which requests fail; migrate all workloads to the <code>system.ai.genie_one_mcp</code> MCP in Unity Gateway.</td>
-</tr>
-<tr>
-<td align="left">2027-01-31</td>
-<td align="left">BigQuery</td>
-<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_06_2026">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will no longer support the following fields</a></td>
-<td align="left">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will drop support for the <code>legacyMode</code> field in the DeliveryProfile dataset schema and the <code>permitSkuSharing</code> field in the FulfillmentService dataset schema.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Snowflake</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-02</td>
-<td align="left">🤖 <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-02-cortex-code-automations-ga">CoCo automations (General availability)</a></td>
-<td align="left">CoCo automations enable scheduling recurring, unattended CoCo runs in a Snowflake-managed sandbox, with each run creating a Cortex thread to inspect the agent&#39;s messages, tool calls, and results.</td>
-</tr>
-</tbody></table>
-<p><strong>Quiet today:</strong> <a href="https://github.com/snowflakedb/snowpark-python">Snowpark Python</a>, <a href="https://github.com/snowflakedb/snowflake-connector-python">Snowflake Connector for Python</a>, <a href="https://github.com/apache/polaris">Apache Polaris</a>, <a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a></p>
-<hr>
-<h2>Azure / Fabric &amp; GCP</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-02</td>
-<td align="left">🤖 <a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/From-a-prompt-to-an-operational-dashboard-Generate-Real-Time/ba-p/5380258">From a prompt to an operational dashboard: Generate Real-Time Dashboards with Copilot (Preview)</a></td>
-<td align="left">Copilot in Microsoft Fabric can generate a Real-Time Dashboard from a natural-language description using tables from a selected Eventhouse database.</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from Databricks (<a href="https://github.com/delta-io/delta">Delta Lake</a>, <a href="https://github.com/delta-io/delta-rs">delta-rs</a>, <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/mlflow/mlflow">MLflow</a>, <a href="https://github.com/databricks/cli">Databricks CLI</a>, <a href="https://github.com/databricks/dbt-databricks">dbt-databricks</a>, <a href="https://github.com/databricks/terraform-provider-databricks">Terraform provider for Databricks</a>) or Open-source stack (<a href="https://github.com/dbt-labs/dbt">dbt Core</a>, <a href="https://github.com/SQLMesh/sqlmesh">SQLMesh</a>, <a href="https://github.com/apache/airflow">Apache Airflow</a>, <a href="https://github.com/dagster-io/dagster">Dagster</a>, <a href="https://github.com/PrefectHQ/prefect">Prefect</a>, <a href="https://github.com/dlt-hub/dlt">dlt</a>, <a href="https://github.com/apache/iceberg">Apache Iceberg</a>, <a href="https://github.com/apache/iceberg-python">PyIceberg</a>, <a href="https://github.com/duckdb/duckdb">DuckDB</a>, <a href="https://github.com/pola-rs/polars">Polars</a>, <a href="https://github.com/trinodb/trino">Trino</a>, <a href="https://github.com/great-expectations/great_expectations">Great Expectations</a>, <a href="https://github.com/sodadata/soda-core">Soda Core</a>, <a href="https://github.com/OpenLineage/OpenLineage">OpenLineage</a>, <a href="https://github.com/open-metadata/OpenMetadata">OpenMetadata</a>) today.</p>
-<hr>
-<h2>Across platforms</h2>
-<ul>
-<li>AI-assisted authoring appears on both Snowflake and Fabric: Snowflake&#39;s CoCo automations (GA) schedule unattended agent runs in a managed sandbox, while Fabric&#39;s Copilot (Preview) generates Real-Time Dashboards from natural-language prompts against Eventhouse tables.</li>
-</ul>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://edu.postgrespro.com/postgresql_internals-14_en.pdf">PostgreSQL Internals [pdf] (2023)</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50361765">87 points, 7 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">ZeBridge – PostgreSQL replicas on devices, synchronized over NATS (<a href="https://github.com/ndrean/ZeBridge">ndrean/ZeBridge</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50354763">27 points, 3 comments</a></td>
-<td align="left">ZeBridge enables bidirectional local-first synchronization between PostgreSQL and edge clients like SQLite, PGLite, Postgres, or DuckDB over NATS.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://garbagecollected.io/posts/postgres-task-queue-where-it-breaks/">Just how far can the FOR UPDATE SKIP LOCKED Postgres queue go?</a></td>
-<td align="left">Lobste.rs</td>
-<td align="left"><a href="https://lobste.rs/s/y8i714/just_how_far_can_for_update_skip_locked">1 point, 1 comment</a></td>
-<td align="left">The author analyzes the scaling limits of FOR UPDATE SKIP LOCKED PostgreSQL queues and mitigation strategies.</td>
-</tr>
-</tbody></table>
 <hr>
 <p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
 ]]></content:encoded>

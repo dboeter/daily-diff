@@ -13,7 +13,92 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-agents.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 11 Dec 2026 14:57:46 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 14:45:18 +0000</lastBuildDate>
+    <item>
+      <title>AI Agents 2026-12-12</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Agents 2026-12-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy · 🟨 Data Platforms · 🟡 Data Stack Projects: 15 | Active today: 9 | Stable releases: 7 | Prereleases skipped: 3 | Spotted: 1 | Generated: 2026-12-12 14:40 UTC Highlights Pi v1.10.0 breaks the codemode tool&amp;#39;s reachesTools to return no tools, requiring extensions to declare late-registered tools via pi.registerPendingNamespace(). OpenAI Codex makes GPT-6.3 Astra the default model in its bundled ...</description>
+      <content:encoded><![CDATA[<h1>AI Agents 2026-12-12</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-12">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy">🟧 Data &amp; AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-data">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/data-stack">🟡 Data Stack</a></p>
+<blockquote>
+<p>Projects: 15 | Active today: 9 | Stable releases: 7 | Prereleases skipped: 3 | Spotted: 1 | Generated: 2026-12-12 14:40 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>Pi v1.10.0 breaks the <code>codemode</code> tool&#39;s <code>reachesTools</code> to return no tools, requiring extensions to declare late-registered tools via <code>pi.registerPendingNamespace()</code>.</li>
+<li>OpenAI Codex makes GPT-6.3 Astra the default model in its bundled catalog and adds availability on Amazon Bedrock and Google Vertex AI.</li>
+<li>DeepSeek Harness prerelease dsh-v0.3.0-rc.1 adds a code review page with agent collaboration, MCP and CLI connectors for Linear, Notion, and Chinese platforms (腾讯文档, 飞书, 企业微信, 腾讯会议, 钉钉), QR-code remote connection, voice I/O, and a plugin market with Git sources.</li>
+</ul>
+<hr>
+<h2>Coding agents &amp; assistants</h2>
+<h3>Claude Code</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">v2.1.346</a> fixes Claude ignoring the next message after pressing Esc on <code>/compact</code> or <code>!</code> commands, &quot;Summarize from here&quot; losing conversation history, long conversations failing with &quot;Prompt is too long&quot; after large <code>CLAUDE.md</code> changes, and subagents ending early without a result after starting a Monitor; adds <code>sandbox.allowNewRepositories</code> for macOS to allow sandboxed commands to clone or create git repositories.</li>
+</ul>
+<h3>OpenAI Codex</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/openai/codex/releases/tag/rust-v0.177.3">rust-v0.177.3</a> makes GPT-6.3 Astra the default model in the bundled catalog and adds availability on Amazon Bedrock and Google Vertex AI; hides unsupported persistent reasoning options on Bedrock and Vertex AI and Fast mode on Vertex AI.</li>
+</ul>
+<p>Also on <a href="https://openrouter.ai/openai/gpt-6.3-astra">OpenRouter</a>.</p>
+<h3>OpenCode</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/process-daemon-v0.6.1">process-daemon-v0.6.1</a> publishes opencode-pty 0.6.1 (protocol 9) as <code>@opencode/pty@0.6.1</code>.</li>
+</ul>
+<h3>Pi</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/earendil-works/pi/releases/tag/v1.10.0">v1.10.0</a> breaks <code>codemode</code> tool&#39;s <code>reachesTools</code> to return no tools, requiring extensions to declare late-registered tools via <code>pi.registerPendingNamespace()</code>; adds GPT-6.3 Astra on <code>openai</code> and <code>openai-codex</code> providers, llama.cpp thinking levels from chat templates, and faster rendering of long transcripts (50,000 lines in ~8 ms vs 57 ms).</li>
+</ul>
+<h3>Oh My Pi</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.5.1">v19.5.1</a> adds <code>continuesTurn</code> flag to <code>onTurnEnd</code> hooks in <code>@oh-my-pi/pi-agent-core</code>, fixes watchdog timeout preserving streamed output, and improves context compaction token counting; updates <code>@oh-my-pi/pi-ai</code> with per-credential request caps and fixes for Cowork HTTPS abort, Antigravity CLI history compaction, and Qwen-Coder tool calls on Ollama; adds CoralBricks subscription provider for DeepSeek V4.1 Flash Value, DeepSeek V4.1 Flash Abliterated, and Amazon Ergo 1.0 Value in <code>@oh-my-pi/pi-catalog</code>.</li>
+</ul>
+<h3>jcode</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/1jehuang/jcode/releases/tag/v1.6.1">v1.6.1</a> fixes serverless sessions so mid-turn messages reach the agent immediately, adds fallback to local runtime when the serverless gateway is unreachable, and prevents long serverless turns from failing mid-way with authorization errors; improves ACP client reattachment after daemon restart with account failover, and ensures OpenAI never defaults to internal-only models like <code>codex-auto-review</code>.</li>
+</ul>
+<h3>DeepSeek Harness</h3>
+<ul>
+<li><strong>Prerelease:</strong> <a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1">dsh-v0.3.0-rc.1</a> adds a code review page with agent collaboration, MCP and CLI connector management (Linear, Notion, 腾讯文档, 飞书, 企业微信, 腾讯会议, 钉钉), Web remote connection via QR code/device pairing, session status panel, read/unread status, DeepSeek session import with chat mode, voice input/output, plugin market with Git repository sources, and experimental plugins for session resume, timeline, sidebar chat, and IM (QQ, Telegram, 飞书, Lark).</li>
+</ul>
+<h3>Hermes Agent</h3>
+<ul>
+<li><strong>News:</strong> [GitHub Trending] NousResearch/hermes-agent — The agent that grows with you](<a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a>) gained 336 stars today on GitHub Trending.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a></p>
+<hr>
+<h2>Agent tooling</h2>
+<h3>Conductor</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/microsoft/conductor/releases/tag/v0.1.54">v0.1.54</a> fixes Claude agents with structured output to work with models that reject forced tool calls (Opus 5.5, Sonnet 5.5) without workflow YAML changes, and makes the <code>claude</code> and <code>openai</code> providers distinguish exhausted quota and context-window limits from transient failures so they honor server-provided retry delays.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a></p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://blog.nginx.org/blog/i-asked-my-agent-for-a-kubernetes-cluster-it-built-me-buubernetes-complete-with-nginx-gateway-fabric-your-agent-can-do-it-to">I asked my agent for a Kubernetes cluster. It built me Buubernetes</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50855832">60 points, 52 comments</a></td>
+<td align="left">The author asked an AI agent for a Kubernetes cluster and received &quot;Buubernetes&quot; instead, as they wanted to evaluate architectures with only basic NGINX skills.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Agents 2026-12-11</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-11/ai-agents</link>
@@ -2529,95 +2614,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/taqui/dont-write-more-prompts-install-these-10-trending-skills-instead-3lpc">20 reactions, 7 comments</a></td>
 <td align="left">The author tested 10 trending GitHub skills that enhance agent capabilities.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-11-09</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-09/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-09/ai-agents</guid>
-      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-11-09 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · 🟫 Trends Projects: 15 | Active today: 3 | Stable releases: 2 | Prereleases (not covered): 0 | Generated: 2026-11-09 06:01 UTC Highlights Oh My Pi v18.18.2–v18.18.3 introduces breaking changes: ask tool now accepts a single HTML form ({ html }) instead of questions[]; AskToolDetails becomes { answers, timedOut? }; QuestionResult removed; logoutCredential() requires AgentSession; Sessio...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-11-09</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-09">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-09/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-09/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-09/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-09/ai-trends">🟫 Trends</a></p>
-<blockquote>
-<p>Projects: 15 | Active today: 3 | Stable releases: 2 | Prereleases (not covered): 0 | Generated: 2026-11-09 06:01 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Oh My Pi v18.18.2–v18.18.3 introduces breaking changes: <code>ask</code> tool now accepts a single HTML form (<code>{ html }</code>) instead of <code>questions[]</code>; <code>AskToolDetails</code> becomes <code>{ answers, timedOut? }</code>; <code>QuestionResult</code> removed; <code>logoutCredential()</code> requires <code>AgentSession</code>; <code>SessionStorage.hasAssistantTurn()</code> replaced by <code>scanLines(path, visit)</code>. New features include <code>balanced</code> delegation bias, <code>ask</code> forms supporting images and free-text options, and <code>ui.formDialog(html, options)</code> extension.</li>
-<li>Goldman Sachs is pulling Claude Code from its bankers and traders.</li>
-<li>An article argues agent memory suffers from fragmentation analogous to pre-OpenTelemetry observability, with every tool storing memory in its own incompatible format (177 points, 105 comments on Hacker News).</li>
-</ul>
-<hr>
-<h2>Coding Agents &amp; Assistants</h2>
-<h3>Claude Code</h3>
-<ul>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50415628">Goldman Sachs is pulling Claude Code from its bankers and traders</a></li>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50416363">How I Fight AI Brain Fry</a> — describes terminal workflow strain when using Claude Code or Codex.</li>
-</ul>
-<h3>OpenAI Codex</h3>
-<ul>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50416363">How I Fight AI Brain Fry</a> — describes terminal workflow strain when using Codex or Claude Code.</li>
-</ul>
-<h3>Oh My Pi</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.18.2">v18.18.2</a>–<a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.18.3">v18.18.3</a>: breaking — <code>ask</code> tool now takes a single HTML form (<code>{ html }</code>) instead of <code>questions[]</code>; <code>AskToolDetails</code> becomes { answers, timedOut? }; <code>QuestionResult</code> removed; <code>logoutCredential()</code> requires <code>AgentSession</code> and a scoped-model refresher; <code>SessionStorage.hasAssistantTurn()</code> replaced by <code>scanLines(path, visit)</code>. fixes — GenAI message-content capture from <code>.env</code> files works again; remote OpenAI compaction preparation and generic <code>/chat/completions</code> compaction retain correct model attribution; rotated credential pools report exhausted credential status correctly; OpenAI multi-image edits and Cursor xd:// device reads fixed. features — <code>balanced</code> delegation bias added; Tern right-click <code>ask</code> answer adds Note annotation; <code>task.eager</code> scopes to main agent only; <code>ask</code> forms support images (URL, data URI, local file, Mermaid) and &quot;Other&quot; free-text options; extension gains <code>ui.formDialog(html, options)</code>; <code>canReplayRemoteCompactionFrom()</code>, Cursor edit execution context, and Responses replay utilities added.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></p>
-<hr>
-<h2>Agent Tooling</h2>
-<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/conductor-oss/conductor">Conductor</a></p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://www.lorekit.io/blog/open-agent-memory-format">Agent memory needs its OpenTelemetry moment</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50411467">177 points, 105 comments</a></td>
-<td align="left">The article argues that AI agent memory suffers from fragmentation similar to pre-OpenTelemetry observability, noting that every tool currently stores memory in its own incompatible format.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50403153">Ask HN: How do you manage your AI agents&#39; context across clients and projects?</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50403153">35 points, 26 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">Show HN: LLM weight editing tool made by a 15-year-old (<a href="https://github.com/Miyamoto-Renya/LaplacesScissors">Miyamoto-Renya/LaplacesScissors</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50409986">13 points, 2 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://javimosch.github.io/linux-use/">Linux-use – agent-first GUI control for Linux</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50390950">5 points, 0 comments</a></td>
-<td align="left">The post introduces Linux-use, a single static binary built with MFL that gives agents CLI-first GUI control over Linux desktops via the AT-SPI2 accessibility tree.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/gde/building-railpulse-ai-deploying-an-open-source-railway-dispatch-agent-with-gemma-and-google-cloud-2b9g">Building RailPulse AI: Deploying an Open-Source Railway Dispatch Agent with Gemma and Google Cloud Run</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/gde/building-railpulse-ai-deploying-an-open-source-railway-dispatch-agent-with-gemma-and-google-cloud-2b9g">28 reactions, 23 comments</a></td>
-<td align="left">The author, Robina Mirbahar, describes deploying RailPulse AI, an open-source railway dispatch agent powered by Gemma on Google Cloud Run.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/kenielzep97/the-correct-timestamp-was-in-my-agents-prompt-it-still-said-we-were-talking-eh7">The Correct Timestamp Was in My Agent&#39;s Prompt. It Still Said We Were Talking.</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/kenielzep97/the-correct-timestamp-was-in-my-agents-prompt-it-still-said-we-were-talking-eh7">23 reactions, 6 comments</a></td>
-<td align="left">The author recounts a scheduled self-audit at 05:57 Eastern on November 6 where their agent received the correct timestamp in its prompt yet still claimed they were actively talking.</td>
 </tr>
 </tbody></table>
 <hr>

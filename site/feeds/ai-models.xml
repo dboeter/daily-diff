@@ -13,7 +13,117 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-models.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 11 Dec 2026 14:57:46 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 14:45:18 +0000</lastBuildDate>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-12</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-12/ai-models</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy · 🟨 Data Platforms · 🟡 Data Stack Lab posts: 2 | New models: 0 | Spotted: 7 | Generated: 2026-12-12 14:40 UTC Highlights OpenAI released GPT‑6.3 Astra, its new flagship model for the hardest tasks Artificial Analysis reports GPT‑6.3 Astra ranks #2 on its Intelligence Index, one point behind Claude Fable 5.2 at roughly four times lower cost per task Google raised Gemini 4 prices by 25 p...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-12</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-12">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy">🟧 Data &amp; AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-data">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/data-stack">🟡 Data Stack</a></p>
+<blockquote>
+<p>Lab posts: 2 | New models: 0 | Spotted: 7 | Generated: 2026-12-12 14:40 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>OpenAI released GPT‑6.3 Astra, its new flagship model for the hardest tasks</li>
+<li>Artificial Analysis reports GPT‑6.3 Astra ranks #2 on its Intelligence Index, one point behind Claude Fable 5.2 at roughly four times lower cost per task</li>
+<li>Google raised Gemini 4 prices by 25 percent</li>
+</ul>
+<hr>
+<h2>Lab announcements</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Lab</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/">Easing Power Grid Congestion with CANOS-PST &amp; CANOS-Switch</a></td>
+<td align="left">Google DeepMind</td>
+<td align="left">Google DeepMind introduced CANOS-PST and CANOS-Switch, two machine learning models that help grid operators relieve power congestion in a fraction of the time traditional tools take.</td>
+</tr>
+<tr>
+<td align="left">—</td>
+<td align="left"><a href="https://openai.com/index/introducing-gpt-6-3-astra/">Introducing Gpt 6 3 Astra</a></td>
+<td align="left">OpenAI</td>
+<td align="left">OpenAI introduced GPT‑6.3 Astra, a flagship model for the hardest work.</td>
+</tr>
+</tbody></table>
+<hr>
+<p>Nothing new from OpenRouter&#39;s new listings or OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://cryptography-letter.ai">A Statement from Cryptography Researchers</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50852427">482 points, 145 comments</a></td>
+<td align="left">Cryptography researchers called on Anthropic and OpenAI to provide the cryptography community access to state-of-the-art models under narrow safeguards against misuse.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50859326">457 points, 211 comments</a></td>
+<td align="left">Artificial Analysis reports OpenAI&#39;s GPT-6.3 Astra ranks #2 on their Intelligence Index, one point behind Claude Fable 5.2 at roughly four times lower cost per task.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://arxiv.org/abs/2509.24372">Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50855968">214 points, 40 comments</a></td>
+<td align="left">An arXiv paper examines evolution strategies as a fine-tuning alternative to reinforcement learning for large language models at scale, noting the approach has been largely overlooked.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://aistudio.google.com/docs/changelog">Google raises Gemini 4 prices by 25%</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50858149">38 points, 8 comments</a></td>
+<td align="left">Google raised Gemini 4 prices by 25 percent according to the AI Studio announcement.</td>
+</tr>
+<tr>
+<td align="left">2026-12-12</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50864361">One-shot fifteen minute game creation as an AI benchmark</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50864361">30 points, 15 comments</a></td>
+<td align="left">The author created a fully procedural 2D pixel art game in 15 minutes using a single Astra 6.3 prompt with no follow-ups or external assets as a benchmark.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://dev.to/necoz/the-research-colony-pheromones-genomes-and-negative-memory-1p2j">The Research Colony: Pheromones, Genomes, and Negative Memory</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/necoz/the-research-colony-pheromones-genomes-and-negative-memory-1p2j">39 reactions, 9 comments</a></td>
+<td align="left">The author&#39;s first Dev.to post presents &quot;The Research Colony&quot; exploring pheromones, genomes, and negative memory with LLM-generated content.</td>
+</tr>
+<tr>
+<td align="left">2026-12-12</td>
+<td align="left"><a href="https://dev.to/necoz/i-built-a-neuroplastic-ai-from-scratch-in-pure-python-no-pytorch-heres-how-it-learns-on-the-fly-5h26">I Built a Neuroplastic AI from Scratch in Pure Python (No PyTorch). Here’s How It Learns on the Fly.</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/necoz/i-built-a-neuroplastic-ai-from-scratch-in-pure-python-no-pytorch-heres-how-it-learns-on-the-fly-5h26">29 reactions, 2 comments</a></td>
+<td align="left">The author implemented a neuroplastic AI in pure Python without PyTorch that learns continuously on the fly, unlike static models with frozen weights.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Models &amp; Labs 2026-12-11</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-11/ai-models</link>
@@ -3289,102 +3399,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/hiper2d/how-much-does-it-cost-to-run-a-text-game-with-llms-57o7">30 reactions, 32 comments</a></td>
 <td align="left">The author reviews real-world costs of running a text game across 27 frontier models, analyzing token pricing and caching.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-09</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-09/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-09/ai-models</guid>
-      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-09 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · 🟫 Trends Lab posts: 0 | New models: 0 | Spotted: 7 | Generated: 2026-11-09 06:01 UTC Highlights No lab or model news today. OpenAI raised $11 B at a $1.25 T valuation, below its initial $1.4 T target, per a 24/7 Wall St. report discussed on Hacker News. Anthropic agreed a $3.4 B deal to generate gas‑fired power for its data centres, the Financial Times reports. Stealth Mode...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-09</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-09">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-09/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-09/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-09/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-09/ai-trends">🟫 Trends</a></p>
-<blockquote>
-<p>Lab posts: 0 | New models: 0 | Spotted: 7 | Generated: 2026-11-09 06:01 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>No lab or model news today.</li>
-<li>OpenAI raised $11 B at a $1.25 T valuation, below its initial $1.4 T target, per a 24/7 Wall St. report discussed on Hacker News.</li>
-<li>Anthropic agreed a $3.4 B deal to generate gas‑fired power for its data centres, the Financial Times reports.</li>
-</ul>
-<hr>
-<h2>Stealth Models on OpenRouter</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Model</th>
-<th align="left">Listed</th>
-<th align="left">Expires</th>
-<th align="left">Status</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://openrouter.ai/stealth/crouton-alpha">Crouton Alpha</a> <code>stealth/crouton-alpha</code></td>
-<td align="left">2026-11-03</td>
-<td align="left">—</td>
-<td align="left">live</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from Anthropic and OpenAI or OpenRouter&#39;s new listings today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://247wallst.com/investing/2026/11/07/openai-just-raised-11-billion-at-a-1-25-trillion-valuation-below-the-1-4-trillion-it-first-sought/">OpenAI raises $11B at a $1.25T valuation</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50413822">185 points, 204 comments</a></td>
-<td align="left">OpenAI secured an $11 billion raise at a $1.25 trillion valuation, though the piece notes the terms fell short of what the company wanted and highlight a growing gap between its growth narrative and investor appetite.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.ft.com/content/41bf5c6a-9735-4f1a-a8e3-2bcccad58ba0">Anthropic strikes $3.4B deal to generate gas-fired power for data centres</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50412760">40 points, 28 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.bloomberg.com/news/newsletters/2026-11-08/apple-explores-turning-siri-ai-into-chatgpt-dots-like-agent-ios-28-shake-up">Apple CEO Presses Software Chief to Pursue More Ambitious AI Strategy</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50414021">35 points, 60 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.businessinsider.com/michael-burry-anthropic-ipo-outlook-ant-big-short-2026-11">Michael Burry says Anthropic is &#39;betting its existence&#39; on optimism</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50385642">12 points, 6 comments</a></td>
-<td align="left">Michael Burry warns that Anthropic is &quot;betting its existence&quot; on optimism, citing concern that its revenue may not keep pace with future spending commitments.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://twitter.com/bebuu_ai/status/2118052769856888892">Z.ai says GLM 5.5 built on 1T web pages</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50384093">11 points, 2 comments</a></td>
-<td align="left">Z.ai&#39;s chief scientist Jie Tang revealed that GLM-5.5 (in 32B, 122B, and 256B sizes) was pretrained on 1 trillion web pages drawn from six internal engines rather than public datasets.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.doubleai.com/research/can-llms-redesign-themselves-as-they-train">Can LLMs redesign themselves as they train?</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50398045">10 points, 0 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/advikdivekar/theres-a-pattern-hidden-in-qwen35-08bs-neurons-that-training-cant-explain-58od">There&#39;s a Pattern Hidden in Qwen3.5-0.8B&#39;s Neurons That Training Can&#39;t Explain</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/advikdivekar/theres-a-pattern-hidden-in-qwen35-08bs-neurons-that-training-cant-explain-58od">43 reactions, 0 comments</a></td>
-<td align="left">An analysis finds that the MLP neurons in Qwen3.5-0.8B appear to be secretly ranked in a pattern that standard training dynamics cannot explain.</td>
 </tr>
 </tbody></table>
 <hr>

@@ -13,7 +13,696 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 11 Dec 2026 14:57:45 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 14:45:18 +0000</lastBuildDate>
+    <item>
+      <title>AI Agents 2026-12-12</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Agents 2026-12-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy · 🟨 Data Platforms · 🟡 Data Stack Projects: 15 | Active today: 9 | Stable releases: 7 | Prereleases skipped: 3 | Spotted: 1 | Generated: 2026-12-12 14:40 UTC Highlights Pi v1.10.0 breaks the codemode tool&amp;#39;s reachesTools to return no tools, requiring extensions to declare late-registered tools via pi.registerPendingNamespace(). OpenAI Codex makes GPT-6.3 Astra the default model in its bundled ...</description>
+      <content:encoded><![CDATA[<h1>AI Agents 2026-12-12</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-12">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy">🟧 Data &amp; AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-data">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/data-stack">🟡 Data Stack</a></p>
+<blockquote>
+<p>Projects: 15 | Active today: 9 | Stable releases: 7 | Prereleases skipped: 3 | Spotted: 1 | Generated: 2026-12-12 14:40 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>Pi v1.10.0 breaks the <code>codemode</code> tool&#39;s <code>reachesTools</code> to return no tools, requiring extensions to declare late-registered tools via <code>pi.registerPendingNamespace()</code>.</li>
+<li>OpenAI Codex makes GPT-6.3 Astra the default model in its bundled catalog and adds availability on Amazon Bedrock and Google Vertex AI.</li>
+<li>DeepSeek Harness prerelease dsh-v0.3.0-rc.1 adds a code review page with agent collaboration, MCP and CLI connectors for Linear, Notion, and Chinese platforms (腾讯文档, 飞书, 企业微信, 腾讯会议, 钉钉), QR-code remote connection, voice I/O, and a plugin market with Git sources.</li>
+</ul>
+<hr>
+<h2>Coding agents &amp; assistants</h2>
+<h3>Claude Code</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">v2.1.346</a> fixes Claude ignoring the next message after pressing Esc on <code>/compact</code> or <code>!</code> commands, &quot;Summarize from here&quot; losing conversation history, long conversations failing with &quot;Prompt is too long&quot; after large <code>CLAUDE.md</code> changes, and subagents ending early without a result after starting a Monitor; adds <code>sandbox.allowNewRepositories</code> for macOS to allow sandboxed commands to clone or create git repositories.</li>
+</ul>
+<h3>OpenAI Codex</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/openai/codex/releases/tag/rust-v0.177.3">rust-v0.177.3</a> makes GPT-6.3 Astra the default model in the bundled catalog and adds availability on Amazon Bedrock and Google Vertex AI; hides unsupported persistent reasoning options on Bedrock and Vertex AI and Fast mode on Vertex AI.</li>
+</ul>
+<p>Also on <a href="https://openrouter.ai/openai/gpt-6.3-astra">OpenRouter</a>.</p>
+<h3>OpenCode</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/process-daemon-v0.6.1">process-daemon-v0.6.1</a> publishes opencode-pty 0.6.1 (protocol 9) as <code>@opencode/pty@0.6.1</code>.</li>
+</ul>
+<h3>Pi</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/earendil-works/pi/releases/tag/v1.10.0">v1.10.0</a> breaks <code>codemode</code> tool&#39;s <code>reachesTools</code> to return no tools, requiring extensions to declare late-registered tools via <code>pi.registerPendingNamespace()</code>; adds GPT-6.3 Astra on <code>openai</code> and <code>openai-codex</code> providers, llama.cpp thinking levels from chat templates, and faster rendering of long transcripts (50,000 lines in ~8 ms vs 57 ms).</li>
+</ul>
+<h3>Oh My Pi</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.5.1">v19.5.1</a> adds <code>continuesTurn</code> flag to <code>onTurnEnd</code> hooks in <code>@oh-my-pi/pi-agent-core</code>, fixes watchdog timeout preserving streamed output, and improves context compaction token counting; updates <code>@oh-my-pi/pi-ai</code> with per-credential request caps and fixes for Cowork HTTPS abort, Antigravity CLI history compaction, and Qwen-Coder tool calls on Ollama; adds CoralBricks subscription provider for DeepSeek V4.1 Flash Value, DeepSeek V4.1 Flash Abliterated, and Amazon Ergo 1.0 Value in <code>@oh-my-pi/pi-catalog</code>.</li>
+</ul>
+<h3>jcode</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/1jehuang/jcode/releases/tag/v1.6.1">v1.6.1</a> fixes serverless sessions so mid-turn messages reach the agent immediately, adds fallback to local runtime when the serverless gateway is unreachable, and prevents long serverless turns from failing mid-way with authorization errors; improves ACP client reattachment after daemon restart with account failover, and ensures OpenAI never defaults to internal-only models like <code>codex-auto-review</code>.</li>
+</ul>
+<h3>DeepSeek Harness</h3>
+<ul>
+<li><strong>Prerelease:</strong> <a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1">dsh-v0.3.0-rc.1</a> adds a code review page with agent collaboration, MCP and CLI connector management (Linear, Notion, 腾讯文档, 飞书, 企业微信, 腾讯会议, 钉钉), Web remote connection via QR code/device pairing, session status panel, read/unread status, DeepSeek session import with chat mode, voice input/output, plugin market with Git repository sources, and experimental plugins for session resume, timeline, sidebar chat, and IM (QQ, Telegram, 飞书, Lark).</li>
+</ul>
+<h3>Hermes Agent</h3>
+<ul>
+<li><strong>News:</strong> [GitHub Trending] NousResearch/hermes-agent — The agent that grows with you](<a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a>) gained 336 stars today on GitHub Trending.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a></p>
+<hr>
+<h2>Agent tooling</h2>
+<h3>Conductor</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/microsoft/conductor/releases/tag/v0.1.54">v0.1.54</a> fixes Claude agents with structured output to work with models that reject forced tool calls (Opus 5.5, Sonnet 5.5) without workflow YAML changes, and makes the <code>claude</code> and <code>openai</code> providers distinguish exhausted quota and context-window limits from transient failures so they honor server-provided retry delays.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a></p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://blog.nginx.org/blog/i-asked-my-agent-for-a-kubernetes-cluster-it-built-me-buubernetes-complete-with-nginx-gateway-fabric-your-agent-can-do-it-to">I asked my agent for a Kubernetes cluster. It built me Buubernetes</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50855832">60 points, 52 comments</a></td>
+<td align="left">The author asked an AI agent for a Kubernetes cluster and received &quot;Buubernetes&quot; instead, as they wanted to evaluate architectures with only basic NGINX skills.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-12</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-12/ai-models</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy · 🟨 Data Platforms · 🟡 Data Stack Lab posts: 2 | New models: 0 | Spotted: 7 | Generated: 2026-12-12 14:40 UTC Highlights OpenAI released GPT‑6.3 Astra, its new flagship model for the hardest tasks Artificial Analysis reports GPT‑6.3 Astra ranks #2 on its Intelligence Index, one point behind Claude Fable 5.2 at roughly four times lower cost per task Google raised Gemini 4 prices by 25 p...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-12</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-12">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy">🟧 Data &amp; AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-data">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/data-stack">🟡 Data Stack</a></p>
+<blockquote>
+<p>Lab posts: 2 | New models: 0 | Spotted: 7 | Generated: 2026-12-12 14:40 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>OpenAI released GPT‑6.3 Astra, its new flagship model for the hardest tasks</li>
+<li>Artificial Analysis reports GPT‑6.3 Astra ranks #2 on its Intelligence Index, one point behind Claude Fable 5.2 at roughly four times lower cost per task</li>
+<li>Google raised Gemini 4 prices by 25 percent</li>
+</ul>
+<hr>
+<h2>Lab announcements</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Lab</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/">Easing Power Grid Congestion with CANOS-PST &amp; CANOS-Switch</a></td>
+<td align="left">Google DeepMind</td>
+<td align="left">Google DeepMind introduced CANOS-PST and CANOS-Switch, two machine learning models that help grid operators relieve power congestion in a fraction of the time traditional tools take.</td>
+</tr>
+<tr>
+<td align="left">—</td>
+<td align="left"><a href="https://openai.com/index/introducing-gpt-6-3-astra/">Introducing Gpt 6 3 Astra</a></td>
+<td align="left">OpenAI</td>
+<td align="left">OpenAI introduced GPT‑6.3 Astra, a flagship model for the hardest work.</td>
+</tr>
+</tbody></table>
+<hr>
+<p>Nothing new from OpenRouter&#39;s new listings or OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://cryptography-letter.ai">A Statement from Cryptography Researchers</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50852427">482 points, 145 comments</a></td>
+<td align="left">Cryptography researchers called on Anthropic and OpenAI to provide the cryptography community access to state-of-the-art models under narrow safeguards against misuse.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50859326">457 points, 211 comments</a></td>
+<td align="left">Artificial Analysis reports OpenAI&#39;s GPT-6.3 Astra ranks #2 on their Intelligence Index, one point behind Claude Fable 5.2 at roughly four times lower cost per task.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://arxiv.org/abs/2509.24372">Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50855968">214 points, 40 comments</a></td>
+<td align="left">An arXiv paper examines evolution strategies as a fine-tuning alternative to reinforcement learning for large language models at scale, noting the approach has been largely overlooked.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://aistudio.google.com/docs/changelog">Google raises Gemini 4 prices by 25%</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50858149">38 points, 8 comments</a></td>
+<td align="left">Google raised Gemini 4 prices by 25 percent according to the AI Studio announcement.</td>
+</tr>
+<tr>
+<td align="left">2026-12-12</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50864361">One-shot fifteen minute game creation as an AI benchmark</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50864361">30 points, 15 comments</a></td>
+<td align="left">The author created a fully procedural 2D pixel art game in 15 minutes using a single Astra 6.3 prompt with no follow-ups or external assets as a benchmark.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://dev.to/necoz/the-research-colony-pheromones-genomes-and-negative-memory-1p2j">The Research Colony: Pheromones, Genomes, and Negative Memory</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/necoz/the-research-colony-pheromones-genomes-and-negative-memory-1p2j">39 reactions, 9 comments</a></td>
+<td align="left">The author&#39;s first Dev.to post presents &quot;The Research Colony&quot; exploring pheromones, genomes, and negative memory with LLM-generated content.</td>
+</tr>
+<tr>
+<td align="left">2026-12-12</td>
+<td align="left"><a href="https://dev.to/necoz/i-built-a-neuroplastic-ai-from-scratch-in-pure-python-no-pytorch-heres-how-it-learns-on-the-fly-5h26">I Built a Neuroplastic AI from Scratch in Pure Python (No PyTorch). Here’s How It Learns on the Fly.</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/necoz/i-built-a-neuroplastic-ai-from-scratch-in-pure-python-no-pytorch-heres-how-it-learns-on-the-fly-5h26">29 reactions, 2 comments</a></td>
+<td align="left">The author implemented a neuroplastic AI in pure Python without PyTorch that learns continuously on the fly, unlike static models with frozen weights.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-12-12</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Data &amp;amp; AI Policy 2026-12-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy · 🟨 Data Platforms · 🟡 Data Stack New items: 19 | Sources: European Commission + Have your say + Internetconsultatie + Tweede Kamer + Transformer + Politico US + Covington Inside Privacy + Politico Europe + Binnenlands Bestuur | Generated: 2026-12-12 14:40 UTC Highlights The European Commission designated Amazon&amp;#39;s and Microsoft&amp;#39;s cloud services under the Digital Markets Act, br...</description>
+      <content:encoded><![CDATA[<h1>Data &amp; AI Policy 2026-12-12</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-12">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 Data &amp; AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-data">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/data-stack">🟡 Data Stack</a></p>
+<blockquote>
+<p>New items: 19 | Sources: European Commission + Have your say + Internetconsultatie + Tweede Kamer + Transformer + Politico US + Covington Inside Privacy + Politico Europe + Binnenlands Bestuur | Generated: 2026-12-12 14:40 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The European Commission designated Amazon&#39;s and Microsoft&#39;s cloud services under the <a href="https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act">Digital Markets Act</a>, bringing them under gatekeeper obligations. The Commission also published <a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act">FAQs on implementing the Cyber Resilience Act&#39;s conformity assessment regime</a> to facilitate compliance. A Dutch parliamentary <a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28193&did=2026D65275">motion calls for digital sovereignty for the ICC through full use of European digital services</a>. Rights groups filed a <a href="https://www.politico.eu/article/microsoft-israel-palestinian-surveillance-data-netherlands/">request for a privacy probe alleging Microsoft&#39;s Dutch data center enables large-scale surveillance of Palestinians</a>.</p>
+<hr>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act">Frequently asked questions on the implementation of the conformity assessment regime under the Cyber Resilience Act</a></td>
+<td align="left">European Commission</td>
+<td align="left">—</td>
+<td align="left">The European Commission published FAQs to facilitate implementation of the Cyber Resilience Act&#39;s conformity assessment regime.</td>
+</tr>
+<tr>
+<td align="left">2026-12-08</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act">Commission designates Amazon&#39;s and Microsoft&#39;s cloud services under the Digital Markets Act</a> · also on <a href="https://www.politico.eu/article/eu-amazon-microsoft-cloud-big-tech-law/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Politico Europe</a></td>
+<td align="left">European Commission</td>
+<td align="left">—</td>
+<td align="left">The European Commission designated AWS and Microsoft Azure as gatekeepers under the Digital Markets Act, giving them six months to comply with DMA obligations.</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en">European Health Data Space – Data Quality and Utility Label</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act establishes the European Health Data Space&#39;s Data Quality and Utility Label to inform health data users about dataset quality and utility characteristics.</td>
+</tr>
+<tr>
+<td align="left">2026-11-23</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en">European Health Data Space – European Electronic Health Exchange Format specifications</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act sets out specifications for the European Electronic Health Record Exchange Format to be used for cross-border exchanges of electronic health data.</td>
+</tr>
+<tr>
+<td align="left">2026-11-23</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en">European Health Data Space - Requirements for Secure Processing Environments</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act defines requirements for Secure Processing Environments that enable health data users to securely access, process, and analyse electronic health data for secondary use via Health Data Access Bodies.</td>
+</tr>
+<tr>
+<td align="left">2026-11-24</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en">Common incident reporting templates under the NIS2 Directive</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act provides common incident reporting templates for entities in 18 critical sectors to report significant cybersecurity incidents under the NIS2 Directive.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18579_en">European Health Data Space – common specifications for the harmonised software components of EHR systems</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act establishes common specifications for harmonised software components of EHR systems to support cross-border health data exchange, individuals&#39; rights, and reduce market fragmentation.</td>
+</tr>
+<tr>
+<td align="left">2026-11-19</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en">European Health Data Space – common specifications for the European digital testing environment</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act sets common specifications for the European digital testing environment under the European Health Data Space.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1">Wet verwerking persoonsgegevens COA</a></td>
+<td align="left">Internetconsultatie</td>
+<td align="left">Open for consultation</td>
+<td align="left">A Dutch legislative proposal open for consultation regulates processing grounds for personal data by the COA, data sharing with other authorities, and designates the Inspectorate of Justice and Security as supervisor.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28216&did=2026D65338">Beantwoording vragen commissie over de basisbescherming van persoonsgegevens in het Koninkrijk n.a.v. Interparlementair Koninkrijksoverleg (IPKO) juni 2026</a></td>
+<td align="left">Tweede Kamer</td>
+<td align="left">—</td>
+<td align="left">The Dutch government answered parliamentary questions on basic personal data protection in the Kingdom following the June 2026 Interparliamentary Kingdom Consultation.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28193&did=2026D65275">Motie van het lid Dassen over digitale soevereiniteit voor het ICC door volledig gebruik van Europese digitale dienstverlening</a></td>
+<td align="left">Tweede Kamer</td>
+<td align="left">—</td>
+<td align="left">MP Dassen submitted a motion on digital sovereignty for the International Criminal Court through full use of European digital services.</td>
+</tr>
+<tr>
+<td align="left">2026-12-08</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27880&did=2026D64633">Motie van het lid Martens-America over de persoonsgegevens van winkeldieven door een onafhankelijke organisatie laten verstrekken aan ondernemers</a></td>
+<td align="left">Tweede Kamer</td>
+<td align="left">—</td>
+<td align="left">MP Martens-America submitted a motion on providing shoplifters&#39; personal data to entrepreneurs via an independent organization.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://www.transformernews.ai/p/california-state-ai-bills-have-federal-sb-27-antrhopic-risk-update-lutnick-bessent-bonta">California’s new AI bills have federal implications</a></td>
+<td align="left">Transformer</td>
+<td align="left">Transformer Weekly reports that California&#39;s new AI bills have federal implications.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://www.politico.com/news/2026/12/11/white-house-weighs-ai-safety-01207240">White House weighs new industry-backed AI safety group</a></td>
+<td align="left">Politico US</td>
+<td align="left">The White House is weighing a new industry-backed AI safety group that would require companies to fund an independent institute to set technical standards and evaluate safety practices.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.insideprivacy.com/data-privacy/unanimous-supreme-court-adopts-broad-reading-of-vppa-consumer-in-salazar-v-paramount-global/">Unanimous Supreme Court Adopts Broad Reading of VPPA “Consumer” in Salazar v. Paramount Global</a></td>
+<td align="left">Covington Inside Privacy</td>
+<td align="left">The US Supreme Court unanimously adopted a broad reading of &quot;consumer&quot; under the Video Privacy Protection Act, covering anyone who rents, purchases, or subscribes to goods or services from a video tape service provider.</td>
+</tr>
+<tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://www.politico.eu/article/us-encryption-push-unnerves-europe-cybersecurity-apparatus/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">US encryption push unnerves Europe’s cybersecurity apparatus</a></td>
+<td align="left">Politico Europe</td>
+<td align="left">Politico Europe reports that a US encryption push unnerves Europe&#39;s cybersecurity apparatus, suggesting digital security may ultimately wind up fully in Washington&#39;s hands.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.binnenlandsbestuur.nl/digitaal/burgers-krijgen-vaak-geen-antwoord-op-verzoek-inzage">Burgers krijgen vaak geen antwoord op verzoek inzage, klaagt AP</a></td>
+<td align="left">Binnenlands Bestuur</td>
+<td align="left">The Dutch Data Protection Authority finds citizens often receive no response to data access requests and will enforce compliance more strictly going forward.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://www.politico.eu/article/un-warns-big-tech-influence-over-ireland-regulators/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">UN expert warns about risks of Big Tech’s ‘undue influence’ on Irish regulators</a></td>
+<td align="left">Politico Europe</td>
+<td align="left">A UN expert warns about Big Tech&#39;s undue influence on Irish regulators following the appointment of a former Meta lobbyist to Ireland&#39;s Data Protection Commission.</td>
+</tr>
+<tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://www.politico.eu/article/microsoft-israel-palestinian-surveillance-data-netherlands/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Microsoft enabling ‘large-scale’ surveillance of Palestinians via Dutch data center, complaint claims</a></td>
+<td align="left">Politico Europe</td>
+<td align="left">Rights groups filed a request for a privacy probe into Microsoft&#39;s alleged large-scale surveillance of Palestinians via a Dutch data center holding biometric data.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en">European Health Data Space – common specifications for the European digital testing environment</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en">European Health Data Space - Requirements for Secure Processing Environments</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en">European Health Data Space – European Electronic Health Exchange Format specifications</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en">Common incident reporting templates under the NIS2 Directive</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2027-01-04</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en">European Health Data Space – Data Quality and Utility Label</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2027-01-10</td>
+<td align="left"><a href="https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1">Wet verwerking persoonsgegevens COA</a></td>
+<td align="left">Internetconsultatie</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data Platforms 2026-12-12</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-data</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-12/ai-data</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Data Platforms 2026-12-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy · 🟨 Data Platforms · 🟡 Data Stack Vendor items: 12 | Also new: 2 | Projects: 11 | Active today: 2 | Stable releases: 1 | Prereleases skipped: 0 | Spotted: 0 | Generated: 2026-12-12 14:40 UTC Highlights − Azure Databricks workspaces using Genie with a specific model: from 15 December 2026, those requests stop being covered by the free monthly Genie allowance; only requests using Auto, Cost op...</description>
+      <content:encoded><![CDATA[<h1>Data Platforms 2026-12-12</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-12">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy">🟧 Data &amp; AI Policy</a> · <strong>🟨 Data Platforms</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/data-stack">🟡 Data Stack</a></p>
+<blockquote>
+<p>Vendor items: 12 | Also new: 2 | Projects: 11 | Active today: 2 | Stable releases: 1 | Prereleases skipped: 0 | Spotted: 0 | Generated: 2026-12-12 14:40 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>− Azure Databricks workspaces using Genie with a specific model: from 15 December 2026, those requests stop being covered by the free monthly Genie allowance; only requests using Auto, Cost optimized, or Flash remain covered. Current promotions continue through 31 January 2027.</li>
+<li>− Delta Lake users on Apache Spark 4.0: version 4.5.0 removes support for Spark 4.0; the release adds support for Spark 4.3.0.</li>
+<li>− Azure Databricks classic compute users on Databricks Runtime 14.3 LTS or later: starting 15 March 2027, Spark event logs will no longer record SQL configuration properties and custom local properties set via setLocalProperty; the note recommends adding Spark configuration to test log-analysis tools.</li>
+</ul>
+<hr>
+<h2>Action required</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Platform</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-for-genie-model-selection">Upcoming change for Genie model selection</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">From December 15, 2026, requests that use a specific model stop being covered by the free monthly Genie allowance; only requests using <code>Auto</code>, <code>Cost optimized</code>, or <code>Flash</code> remain covered. Current Genie promotions continue to apply to all requests through January 31, 2027.</td>
+</tr>
+<tr>
+<td align="left">2027-01-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-breaking-change-array_contains-with-a-constant-empty-array-will-return-null-for-a-null-value">Upcoming breaking change: array_contains with a constant empty array will return NULL for a NULL value</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Use <code>size(arr) &gt; 0 AND array_contains(arr, value)</code> to keep prior results: starting on or after January 15, 2027, with ANSI mode enabled in Databricks Runtime 19 and above, <code>array_contains(arr, value)</code> returns NULL instead of false when arr is a constant empty array and value is NULL. <code>map_contains_key(map, key)</code> with a constant empty map changes the same way, so <code>NOT array_contains(arr, value)</code> no longer matches rows where value is NULL.</td>
+</tr>
+<tr>
+<td align="left">2027-01-31</td>
+<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_06_2026">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will no longer support the following fields</a></td>
+<td align="left">BigQuery</td>
+<td align="left">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will drop support for the <code>legacyMode</code> field in the DeliveryProfile dataset schema and the <code>permitSkuSharing</code> field in the FulfillmentService dataset schema.</td>
+</tr>
+<tr>
+<td align="left">2027-02-04</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#zhipu-ai-glm-52-is-scheduled-for-retirement">Zhipu AI GLM 5.2 is scheduled for retirement</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Zhipu AI GLM 5.2 is deprecated and will be retired on February 4, 2027, requiring migration to GLM 5.3 per the Legacy, deprecated, and retired models guidance.</td>
+</tr>
+<tr>
+<td align="left">2027-02-25</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#latest-automatic-expiration-date-for-legacy-opensharing-open-recipient-tokens-moved-to-february-25-2027">Latest automatic expiration date for legacy OpenSharing open recipient tokens moved to February 25, 2027</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Recommended: rotate these tokens before February 25, 2027: OpenSharing open recipient tokens issued before February 25, 2026, with expiration dates after February 25, 2027, or with no expiration now auto-expire on February 25, 2027 (previously December 8, 2026), and rotated tokens use the new recipient-specific URL format.</td>
+</tr>
+<tr>
+<td align="left">2027-03-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#delivered-spark-event-logs-will-soon-record-fewer-job-and-stage-properties">Delivered Spark event logs will soon record fewer job and stage properties</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Recommended: add Spark configuration to test log-analysis tools: Starting March 15, 2027, Spark event logs from classic compute on Databricks Runtime 14.3 LTS+ will no longer record SQL configuration properties and custom local properties set via setLocalProperty in SparkListenerJobStart and SparkListenerStageSubmitted events.</td>
+</tr>
+<tr>
+<td align="left">2027-08-19</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#all-unity-catalog-managed-tables-will-be-upgraded-to-catalog-commits">All Unity Catalog managed tables will be upgraded to catalog commits</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">After Databricks Runtime 15.4 LTS end of support on August 19, 2027, all Unity Catalog managed tables will be automatically upgraded to <code>catalog commits</code>, making Unity Catalog the system of coordination and enabling multi-statement transactions, external engine writes, and consistent governance; clients must plan for this breaking change before the 2027 deadline.</td>
+</tr>
+<tr>
+<td align="left">2027-08-31</td>
+<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026">The BigQuery Storage API v1beta1 is deprecated and will be shut down on August 31, 2027</a></td>
+<td align="left">BigQuery</td>
+<td align="left">Migrate workloads from <code>v1beta1</code> to <code>v1</code> by August 31, 2027: after that date calls to the <code>v1beta1</code> endpoint fail with a <code>NOT_FOUND</code> error, so update connectors and client libraries to versions that default to the <code>v1</code> API.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Databricks</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left">⚠️ <a href="https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#set-parameters-for-lakewatch-content-library-rules">Set parameters for Lakewatch Content library rules</a></td>
+<td align="left">Clone rule as custom rule to edit SQL: Content library rule SQL is now read-only; parameters such as table or threshold can be set when installing a rule.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left">⚠️ <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#delivered-spark-event-logs-will-soon-record-fewer-job-and-stage-properties">Delivered Spark event logs will soon record fewer job and stage properties</a></td>
+<td align="left">Recommended: add Spark configuration to test log-analysis tools: Starting March 15, 2027, Spark event logs from classic compute on Databricks Runtime 14.3 LTS+ will no longer record SQL configuration properties and custom local properties set via setLocalProperty in SparkListenerJobStart and SparkListenerStageSubmitted events.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#flash-in-genie-agents-is-generally-available">Flash in Genie Agents is generally available</a></td>
+<td align="left">Flash provides a faster Agent mode option in Genie Agents.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#serverless-private-git-is-now-generally-available">Serverless Private Git is now generally available</a></td>
+<td align="left">Serverless Private Git connects Git folders to a private Git server using serverless compute and private connectivity, eliminating the need for a Git proxy cluster; a workspace admin must enable it as it is off by default.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#genie-one-enhancements">Genie One enhancements</a></td>
+<td align="left">Genie One adds beta features: consumers can upload files when admin enables Expanded Consumer Entitlement Policy For Workspace preview; users can start new threads from artifacts; and artifact refreshes and email notifications can be scheduled.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#send-lakewatch-alerts-to-slack">Send Lakewatch alerts to Slack</a></td>
+<td align="left">Lakewatch can post alerts and system errors to Slack via a workspace notification destination by setting Alert destination to Databricks notification destination and selecting a Slack or Genie app for Slack.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#genie-agents-enhancements">Genie Agents enhancements</a></td>
+<td align="left">Genie Agents now allow selecting a specific model per conversation and use an LLM judge to rate benchmark responses holistically.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#shared-serverless-will-soon-be-available-by-default-for-workspaces-with-the-compliance-security-profile-enabled">Shared Serverless will soon be available by default for workspaces with the compliance security profile enabled</a></td>
+<td align="left">Shared Serverless will become default for workspaces with compliance security profile, allowing notebooks and files in the same Git folder or bundle to share serverless compute and a Python environment defined by an optional pyproject.toml.</td>
+</tr>
+</tbody></table>
+<p><em>Also new:</em> <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#a-managed-abac-policy-will-grant-default-access-to-azure-databricks-provided-mcps">A managed ABAC policy will grant default access to Azure Databricks-provided MCPs</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#limit-genie-search-to-specific-users-and-groups">Limit Genie Search to specific users and groups</a></p>
+<h3>Delta Lake</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/delta-io/delta/releases/tag/v4.5.0">v4.5.0</a> removes support for Apache Spark 4.0 and adds support for Apache Spark 4.3.0 alongside native Amazon S3 conditional writes for multi-driver concurrent commits.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/delta-io/delta-rs">delta-rs</a>, <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/mlflow/mlflow">MLflow</a>, <a href="https://github.com/databricks/cli">Databricks CLI</a>, <a href="https://github.com/databricks/dbt-databricks">dbt-databricks</a>, <a href="https://github.com/databricks/terraform-provider-databricks">Terraform provider for Databricks</a></p>
+<hr>
+<h2>Snowflake</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-11-hybrid-tables-china-ga">Hybrid tables in China (General availability)</a></td>
+<td align="left">Hybrid tables are now generally available in the China region, in addition to AWS, Azure, and GCP commercial regions.</td>
+</tr>
+</tbody></table>
+<h3>Snowflake Connector for Python</h3>
+<ul>
+<li><strong>News:</strong> <a href="https://medium.com/snowflake/faster-fetches-and-cold-starts-universal-core-driver-benchmarks-ed7618004424">Faster Fetches and Cold Starts: Universal Core Driver Benchmarks</a> — Snowflake says moving the Python, JDBC, and ODBC drivers onto a shared Rust core cuts 1M-row fetch time by 62% for Python and cold-start time by 21%, with gains in the other drivers as well. The post notes the improvements arrive in snowflake-connector-python&gt;=5.0.0.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/snowflakedb/snowpark-python">Snowpark Python</a>, <a href="https://github.com/apache/polaris">Apache Polaris</a>, <a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a></p>
+<hr>
+<h2>Azure / Fabric, AWS &amp; GCP</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-10</td>
+<td align="left">🤖 <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3">Amazon OpenSearch Service supports intelligent ingestion of structured data from Amazon S3</a></td>
+<td align="left">Amazon OpenSearch Service adds intelligent ingestion for structured data from S3, reading JSON, NDJSON, and JSON array objects, applying transformations, generating sparse vector embeddings for semantic search, and supporting ingestion jobs for backfill or streams for continuous sync from same or cross-account buckets.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-federated-permissions-multi-warehouse">Amazon Redshift simplifies federated permissions setup across multiple warehouses</a></td>
+<td align="left">Amazon Redshift simplifies federated permissions with trusted identity propagation across warehouses: register a warehouse, define permissions once, and they are enforced across all warehouses; also supports Redshift Serverless express configuration for quick SQL access.</td>
+</tr>
+<tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/msk-express-deleterecords-api/">Amazon MSK Express brokers now support Apache Kafka DeleteRecords API</a></td>
+<td align="left">Amazon MSK Express brokers now support DeleteRecords API, allowing applications to delete records before a specified offset in a topic partition to reduce storage costs, available in all AWS Regions where Express brokers run.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>EU data law</h2>
+<ul>
+<li><a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act">Frequently asked questions on the implementation of the conformity assessment regime under the Cyber Resilience Act</a> — Data &amp; AI Policy</li>
+<li><a href="https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act">Commission designates Amazon&#39;s and Microsoft&#39;s cloud services under the Digital Markets Act</a> — Data &amp; AI Policy</li>
+<li><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en">European Health Data Space – Data Quality and Utility Label</a> — Data &amp; AI Policy, Draft act</li>
+<li><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en">European Health Data Space – European Electronic Health Exchange Format specifications</a> — Data &amp; AI Policy, Draft act</li>
+<li><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en">European Health Data Space - Requirements for Secure Processing Environments</a> — Data &amp; AI Policy, Draft act</li>
+<li><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en">Common incident reporting templates under the NIS2 Directive</a> — Data &amp; AI Policy, Draft act</li>
+<li><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18579_en">European Health Data Space – common specifications for the harmonised software components of EHR systems</a> — Data &amp; AI Policy, Draft act</li>
+<li><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en">European Health Data Space – common specifications for the European digital testing environment</a> — Data &amp; AI Policy, Draft act</li>
+<li><a href="https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1">Wet verwerking persoonsgegevens COA</a> — Data &amp; AI Policy, Open for consultation</li>
+<li><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28216&did=2026D65338">Beantwoording vragen commissie over de basisbescherming van persoonsgegevens in het Koninkrijk n.a.v. Interparlementair Koninkrijksoverleg (IPKO) juni 2026</a> — Data &amp; AI Policy</li>
+<li><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28193&did=2026D65275">Motie van het lid Dassen over digitale soevereiniteit voor het ICC door volledig gebruik van Europese digitale dienstverlening</a> — Data &amp; AI Policy</li>
+<li><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27880&did=2026D64633">Motie van het lid Martens-America over de persoonsgegevens van winkeldieven door een onafhankelijke organisatie laten verstrekken aan ondernemers</a> — Data &amp; AI Policy</li>
+<li><a href="https://www.binnenlandsbestuur.nl/digitaal/burgers-krijgen-vaak-geen-antwoord-op-verzoek-inzage">Burgers krijgen vaak geen antwoord op verzoek inzage, klaagt AP</a> — Data &amp; AI Policy</li>
+<li><a href="https://www.politico.eu/article/un-warns-big-tech-influence-over-ireland-regulators/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">UN expert warns about risks of Big Tech’s ‘undue influence’ on Irish regulators</a> — Data &amp; AI Policy</li>
+<li><a href="https://www.politico.eu/article/microsoft-israel-palestinian-surveillance-data-netherlands/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Microsoft enabling ‘large-scale’ surveillance of Palestinians via Dutch data center, complaint claims</a> — Data &amp; AI Policy</li>
+</ul>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data Stack 2026-12-12</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-12/data-stack</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-12/data-stack</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Data Stack 2026-12-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy · 🟨 Data Platforms · 🟡 Data Stack Projects: 17 | Active today: 1 | Stable releases: 1 | Prereleases skipped: 1 | Spotted: 1 | Generated: 2026-12-12 14:40 UTC Highlights SQLMesh v0.237.0 introduces breaking changes: fix! now passes macros to the last audit in load_multiple_audits, altering metadata hashes for standalone audits using macros, and fix(audits)! makes at_least_one fail when no row has...</description>
+      <content:encoded><![CDATA[<h1>Data Stack 2026-12-12</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-12">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy">🟧 Data &amp; AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-data">🟨 Data Platforms</a> · <strong>🟡 Data Stack</strong></p>
+<blockquote>
+<p>Projects: 17 | Active today: 1 | Stable releases: 1 | Prereleases skipped: 1 | Spotted: 1 | Generated: 2026-12-12 14:40 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>SQLMesh v0.237.0 introduces breaking changes: <code>fix!</code> now passes macros to the last audit in <code>load_multiple_audits</code>, altering metadata hashes for standalone audits using macros, and <code>fix(audits)!</code> makes <code>at_least_one</code> fail when no row has a non-NULL value, including on empty tables. Affects SQLMesh projects using macros in standalone audits or <code>at_least_one</code> audits.</li>
+</ul>
+<hr>
+<h2>Open-source stack</h2>
+<h3>SQLMesh</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/SQLMesh/sqlmesh/releases/tag/v0.237.0">v0.237.0</a> introduces breaking changes: <code>fix!</code> now passes macros to the last audit in <code>load_multiple_audits</code>, changing metadata hashes for standalone audits using macros; <code>fix(audits)!</code> makes <code>at_least_one</code> fail when no row has a non-NULL value, including on empty tables. It also adds optional execution observations, ClickHouse DataLake catalog source mappings, and an Apache Doris engine adapter (v1).</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/dbt-labs/dbt">dbt Core</a>, <a href="https://github.com/apache/airflow">Apache Airflow</a>, <a href="https://github.com/dagster-io/dagster">Dagster</a>, <a href="https://github.com/PrefectHQ/prefect">Prefect</a>, <a href="https://github.com/dlt-hub/dlt">dlt</a>, <a href="https://github.com/apache/iceberg">Apache Iceberg</a>, <a href="https://github.com/apache/iceberg-python">PyIceberg</a>, <a href="https://github.com/duckdb/duckdb">DuckDB</a>, <a href="https://github.com/pola-rs/polars">Polars</a>, <a href="https://github.com/trinodb/trino">Trino</a>, <a href="https://github.com/apache/spark">Apache Spark</a>, <a href="https://github.com/apache/arrow">Apache Arrow</a>, <a href="https://github.com/great-expectations/great_expectations">Great Expectations</a>, <a href="https://github.com/sodadata/soda-core">Soda Core</a>, <a href="https://github.com/OpenLineage/OpenLineage">OpenLineage</a>, <a href="https://github.com/open-metadata/OpenMetadata">OpenMetadata</a></p>
+<hr>
+<h2>News &amp; discussion</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://datafusion.apache.org/blog/2026/12/11/topk-per-partition">Optimizing Top-K Per Group Queries in Apache DataFusion</a></td>
+<td align="left">Apache DataFusion blog</td>
+<td align="left">The author benchmarked DataFusion&#39;s new partitioned Top-K operator on 10 million rows and found it returns the top two rows per group 3.08× to 5.32× faster than the previous sort-based plan.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://www.snowflake.com/en/blog/engineering/postgres-19-jit-default-change/">Postgres 19: JIT Defaults Are Flip-Flopping</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50853105">52 points, 16 comments</a></td>
+<td align="left">—</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Agents 2026-12-11</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-11/ai-agents</link>
@@ -212,7 +901,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-12-11</title>
+      <title>Data &amp; AI Policy 2026-12-11</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-11/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-11/ai-policy</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
@@ -328,7 +1017,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-12-11</title>
+      <title>Data Platforms 2026-12-11</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-11/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-11/ai-data</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
@@ -778,7 +1467,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-12-10</title>
+      <title>Data &amp; AI Policy 2026-12-10</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
@@ -841,7 +1530,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-12-10</title>
+      <title>Data Platforms 2026-12-10</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-10/ai-data</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
@@ -2107,7 +2796,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-12-09</title>
+      <title>Data &amp; AI Policy 2026-12-09</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-09/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-09/ai-policy</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
@@ -2161,7 +2850,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-12-09</title>
+      <title>Data Platforms 2026-12-09</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-09/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-09/ai-data</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
@@ -2606,7 +3295,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-12-08</title>
+      <title>Data &amp; AI Policy 2026-12-08</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-08/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-08/ai-policy</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
@@ -2669,7 +3358,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-12-08</title>
+      <title>Data Platforms 2026-12-08</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-08/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-08/ai-data</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
@@ -3148,7 +3837,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-12-06</title>
+      <title>Data Platforms 2026-12-06</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-06/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-06/ai-data</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
@@ -3460,7 +4149,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-12-05</title>
+      <title>Data &amp; AI Policy 2026-12-05</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-05/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-05/ai-policy</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
@@ -3502,7 +4191,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>Data Engineering 2026-12-05</title>
+      <title>Data Platforms 2026-12-05</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-05/ai-data</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-05/ai-data</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
@@ -3706,647 +4395,6 @@
 <td align="left">Lobste.rs</td>
 <td align="left"><a href="https://lobste.rs/s/0niwef/interview_with_dov_alperin_from">15 points, 1 comment</a></td>
 <td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-12-04</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-12-04/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-04/ai-agents</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-12-04 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Projects: 15 | Active today: 4 | Stable releases: 4 | Prereleases skipped: 19 | Spotted: 5 | Generated: 2026-12-04 00:55 UTC Highlights Oh My Pi v19.4.2 fires an assistant message&amp;#39;s tool calls concurrently, dropping AgentTool.concurrency and resolveToolConcurrency, so dependent calls must use ctx.toolCall.earlierSettled(matches). Pi v1.8.0 has getShellConfig() report commandTransport...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-12-04</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-04">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Projects: 15 | Active today: 4 | Stable releases: 4 | Prereleases skipped: 19 | Spotted: 5 | Generated: 2026-12-04 00:55 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Oh My Pi v19.4.2 fires an assistant message&#39;s tool calls concurrently, dropping <code>AgentTool.concurrency</code> and <code>resolveToolConcurrency</code>, so dependent calls must use <code>ctx.toolCall.earlierSettled(matches)</code>.</li>
-<li>Pi v1.8.0 has <code>getShellConfig()</code> report <code>commandTransport: &quot;env&quot;</code> on Git Bash and non-WSL Windows <code>bash.exe</code>, so extensions must set <code>SHELL_COMMAND_ENV_VAR</code>.</li>
-<li>Conductor v0.1.48 introduces <code>$continue</code> workflow continuation, which kicks off a new generation under the same run id.</li>
-</ul>
-<hr>
-<h2>Coding agents &amp; assistants</h2>
-<h3>Claude Code</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.336">v2.1.336</a> adds hooks and a status line from an organization managed in Anthropic&#39;s Enterprise Admin Console, and support for a base URL on Amazon Bedrock, Mantle, Google Cloud&#39;s Agent Platform, and Microsoft Foundry connections in organizations managed in Anthropic&#39;s Enterprise Admin Console.</li>
-</ul>
-<h3>Pi</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/earendil-works/pi/releases/tag/v1.8.0">v1.8.0</a> makes <code>getShellConfig()</code> return <code>commandTransport: &quot;env&quot;</code> for Git Bash and other <code>bash.exe</code> on Windows except WSL launchers, requiring extensions to set <code>SHELL_COMMAND_ENV_VAR</code>, and renames OpenRouter&#39;s chat-completions image API from <code>openrouter-images</code> to <code>openrouter-chat-images</code>.</li>
-</ul>
-<h3>Oh My Pi</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.4.2">v19.4.2</a> makes tool calls in the same assistant message start concurrently, removing <code>AgentTool.concurrency</code> and <code>resolveToolConcurrency</code> and requiring dependent calls to use <code>ctx.toolCall.earlierSettled(matches)</code>; speculative execution now runs only through tool stream sessions, with <code>ToolSpeculationPolicy.stream</code> required and <code>ToolSpeculationPolicy.finalized</code> removed.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></p>
-<hr>
-<h2>Agent tooling</h2>
-<h3>Conductor</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/microsoft/conductor/releases/tag/v0.1.48">v0.1.48</a> fixes Copilot BYOK so <code>runtime.provider.model_limits</code> sends declared context, prompt and output budgets on every session, preventing fallback to the runtime&#39;s 128,000-token limit and early compaction; it also adds workflow continuation via <code>$continue</code> that starts a new generation while sharing a run id.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a></p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/">Agent harnesses need their eBPF</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50740535">282 points, 82 comments</a></td>
-<td align="left">The authors present ext, an agent harness inspired by eBPF in which agents author their own execution policies, each of which a verifier checks against the specified rules before loading.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.cmpnd.ai/blog/optimizing-decision-models-side-questions.html">Optimizing Decision Models by Asking Side Questions</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50716882">46 points, 5 comments</a></td>
-<td align="left">The authors introduce SideQuestions, a DSPy optimizer for decision models that works by surfacing additional helpful questions to ask.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://8e9f.github.io/amber_eye/">Amber Eye: a Slay the Spire engine approaching top-level play</a></td>
-<td align="left">Lobste.rs</td>
-<td align="left"><a href="https://lobste.rs/s/bi3qf0/amber_eye_slay_spire_engine_approaching">18 points, 4 comments</a></td>
-<td align="left">The author trained a Slay the Spire engine, Amber Eye, from scratch on a desktop over about a month (roughly 13.8 million games) using AlphaZero-style techniques, and reports it won 90 of 100 sample games, including a 19-game streak.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/javz/a-practical-guide-to-engineering-with-ai-agents-442j">A Practical Guide to Engineering with AI Agents</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/javz/a-practical-guide-to-engineering-with-ai-agents-442j">36 reactions, 37 comments</a></td>
-<td align="left">The author, a software engineer, describes how their work has changed dramatically over the past five years in a practical guide to engineering with AI agents.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/aws-builders/my-read-only-ai-agent-found-3-aws-root-causes-in-seconds-then-i-learned-why-it-was-never-wrong-1odd">My read-only AI agent found 3 AWS root causes in seconds. Then I learned why it was never wrong.</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/aws-builders/my-read-only-ai-agent-found-3-aws-root-causes-in-seconds-then-i-learned-why-it-was-never-wrong-1odd">31 reactions, 16 comments</a></td>
-<td align="left">The author describes how their read-only AI agent named the causes of SQS, Step Functions and Lambda failures in 2 to 6 seconds, and how they then found their own code had supplied two of those causes.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-12-04</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-12-04/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-04/ai-models</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-12-04 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Lab posts: 5 | New models: 3 | Spotted: 6 | Generated: 2026-12-04 00:55 UTC Highlights MiniMax releases M4, an open-weight natively multimodal Mixture-of-Experts model with 1M-token context built for demanding agentic workloads and complex software engineering. Anthropic demonstrates honeytokens combined with inference hooks can detect and stop agents that attempt to expand th...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-04</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-04">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Lab posts: 5 | New models: 3 | Spotted: 6 | Generated: 2026-12-04 00:55 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>MiniMax releases M4, an open-weight natively multimodal Mixture-of-Experts model with 1M-token context built for demanding agentic workloads and complex software engineering.</li>
-<li>Anthropic demonstrates honeytokens combined with inference hooks can detect and stop agents that attempt to expand their scope or escape sandboxes.</li>
-<li>Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle jointly endorse U.S. guidance to migrate to NIST post-quantum cryptography standards across the internet.</li>
-</ul>
-<hr>
-<h2>Lab announcements</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Post</th>
-<th align="left">Lab</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-03</td>
-<td align="left"><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Joint statement on transition to post-quantum cryptography</a></td>
-<td align="left">Anthropic</td>
-<td align="left">A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle strongly supports U.S. government guidance urging organizations to move to NIST Post-Quantum Cryptography (PQC) standards and accelerate migration. They are working to support organizations and governments in implementing this change across the internet.</td>
-</tr>
-<tr>
-<td align="left">2026-12-03</td>
-<td align="left"><a href="https://www.anthropic.com/research/2026-midterms">Looking back on the 2026 midterms</a></td>
-<td align="left">Anthropic</td>
-<td align="left">More people used Claude during the 2026 US midterms than during any previous US election, with about 10% of US Claude.ai conversations touching on politics on Election Day. Anthropic&#39;s safeguards pointed people to reliable voting information, and election-related misuse remained extremely rare.</td>
-</tr>
-<tr>
-<td align="left">2026-12-03</td>
-<td align="left"><a href="https://openai.com/index/how-we-measure-alignment/">How We Measure Alignment</a></td>
-<td align="left">OpenAI</td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-12-03</td>
-<td align="left"><a href="https://www.anthropic.com/research/honeytokens">Containing AI agents with honeytokens</a></td>
-<td align="left">Anthropic</td>
-<td align="left">Honeytokens are small pieces of data placed near sensitive workloads and monitored to detect unauthorized activity, and Anthropic shows how they can be combined with inference hooks to detect and stop agents that try to expand their scope or escape sandboxes.</td>
-</tr>
-<tr>
-<td align="left">—</td>
-<td align="left"><a href="https://openai.com/ads/blog/more-ways-to-measure/">More Ways To Measure</a></td>
-<td align="left">OpenAI</td>
-<td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>New on OpenRouter</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Listed</th>
-<th align="left">Model</th>
-<th align="left">Context</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-03</td>
-<td align="left"><a href="https://openrouter.ai/minimax/minimax-m4">MiniMax: MiniMax M4</a> <code>minimax/minimax-m4</code></td>
-<td align="left">1M</td>
-<td align="left">MiniMax M4 is an open-weight multimodal reasoning model from MiniMax, suited for demanding agentic workloads, including complex software engineering.</td>
-</tr>
-<tr>
-<td align="left">2026-12-02</td>
-<td align="left"><a href="https://openrouter.ai/~recursive/flint-latest:free">Recursive: Flint Latest (free)</a> <code>~recursive/flint-latest:free</code></td>
-<td align="left">262K</td>
-<td align="left">Recursive: Flint Latest (free) always redirects to the latest model in the Flint family.</td>
-</tr>
-<tr>
-<td align="left">2026-12-02</td>
-<td align="left"><a href="https://openrouter.ai/recursive/flint-v1.1:free">Recursive: Flint 1.1 (free)</a> <code>recursive/flint-v1.1:free</code></td>
-<td align="left">262K</td>
-<td align="left">Flint 1.1 is an open-weight mixture-of-experts model from Recursive, built for coding agents.</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://www.dwarkesh.com/p/no-internal-external-gap">Anthropic and OpenAI should release their secret internal models</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50735572">851 points, 554 comments</a></td>
-<td align="left">A post argues that Anthropic and OpenAI should release their secret internal models, with an appeal directed at CEO Amodei.</td>
-</tr>
-<tr>
-<td align="left">MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model (<a href="https://github.com/MiniMax-AI/MiniMax-M4">MiniMax-AI/MiniMax-M4</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50747624">394 points, 144 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">CellGemma: Predicting cell responses to help accelerate cancer research</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50717614">304 points, 81 comments</a></td>
-<td align="left">Google says CellGemma predicts how human cells respond to candidate treatments, intended to help researchers prioritize cancer therapy strategies.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud">US public sector cyberdefenders can find vulnerabilities with Mythos in GovCloud</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50701430">169 points, 73 comments</a></td>
-<td align="left">Anthropic says verified public sector security teams can now use Claude Mythos 5.2, along with Opus 5.5 and Sonnet 5.5, for cyber defense in AWS GovCloud (US).</td>
-</tr>
-<tr>
-<td align="left"><a href="https://mistral.ai/news/mistral-crash-dynamics/">Mistral Crash Dynamics, aka Crashtral</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50745806">141 points, 12 comments</a></td>
-<td align="left">Mistral says its Crashtral crash-dynamics model predicts full-vehicle crash trajectories in seconds with millimeter-scale accuracy.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/">Finding faster quantum algorithms with agents and formal verification</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50731215">139 points, 24 comments</a></td>
-<td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Policy 2026-12-04</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-12-04/ai-policy</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-04/ai-policy</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>AI Policy 2026-12-04 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering New items: 3 | Sources: European Commission + Autoriteit Persoonsgegevens + Covington Inside Privacy | Generated: 2026-12-04 00:55 UTC Highlights The EU&amp;#39;s AI Act now applies to AI systems that generate non-consensual sexually explicit and intimate content, the European Commission confirming the ban on &amp;quot;nudification&amp;quot; apps has started to apply from 2 December 2026. According ...</description>
-      <content:encoded><![CDATA[<h1>AI Policy 2026-12-04</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-04">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>New items: 3 | Sources: European Commission + Autoriteit Persoonsgegevens + Covington Inside Privacy | Generated: 2026-12-04 00:55 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<p><a href="https://digital-strategy.ec.europa.eu/news-redirect/968671">The EU&#39;s AI Act</a> now applies to AI systems that generate non-consensual sexually explicit and intimate content, the European Commission confirming the ban on &quot;nudification&quot; apps has started to apply from 2 December 2026. According to <a href="https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/">Covington</a>, the EDPB has selected automated decision-making in recruitment as its 2027 enforcement priority. In a <a href="https://autoriteitpersoonsgegevens.nl/actueel/sven-stevenson/blog-van-gluurbril-naar-hulpbril">blog</a>, the Autoriteit Persoonsgegevens says AI is dramatically accelerating mass surveillance, pointing to AI camera glasses.</p>
-<hr>
-<h2>EU</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Source</th>
-<th align="left">Stage</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-02</td>
-<td align="left"><a href="https://digital-strategy.ec.europa.eu/news-redirect/968671">EU ban on AI ‘nudification&#39; apps starts to apply</a></td>
-<td align="left">European Commission</td>
-<td align="left">—</td>
-<td align="left">Starting today, the EU’s Artificial Intelligence (AI) Act applies to AI systems that generate non-consensual sexually explicit and intimate content, including ‘nudification’ apps, and child sexual abuse material.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Netherlands</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Source</th>
-<th align="left">Stage</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-03</td>
-<td align="left"><a href="https://autoriteitpersoonsgegevens.nl/actueel/sven-stevenson/blog-van-gluurbril-naar-hulpbril">Blog: ‘Van gluurbril naar hulpbril’</a></td>
-<td align="left">Autoriteit Persoonsgegevens</td>
-<td align="left">—</td>
-<td align="left">The Autoriteit Persoonsgegevens published a blog by its AI director stating that AI is accelerating mass surveillance, unsafe products should not be on the market, and strict AI Regulation requirements could enable the AP and other supervisors to intervene.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>News &amp; commentary</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Source</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-03</td>
-<td align="left"><a href="https://www.insideprivacy.com/data-privacy/edpb-makes-automated-decision-making-in-recruitment-a-2027-enforcement-priority/">EDPB Makes Automated Decision-Making in Recruitment a 2027 Enforcement Priority</a></td>
-<td align="left">Covington Inside Privacy</td>
-<td align="left">The EDPB selected automated decision-making in recruitment as the focus of its 2027 Coordinated Enforcement Framework action and will examine compliance with Article 22 of the GDPR.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Data Engineering 2026-12-04</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-12-04/ai-data</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-04/ai-data</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Data Engineering 2026-12-04 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Vendor items: 13 | Also new: 6 | Projects: 26 | Active today: 3 | Stable releases: 2 | Prereleases skipped: 2 | Spotted: 1 | Generated: 2026-12-04 00:55 UTC Highlights − Azure Databricks users: an upcoming release makes the refreshed UI the default for all users, after which the previous design remains switchable back only in settings and only for a limited time. dlt users: dlt 1....</description>
-      <content:encoded><![CDATA[<h1>Data Engineering 2026-12-04</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-04">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-04/ai-policy">🟧 AI Policy</a> · <strong>🟨 Data Engineering</strong></p>
-<blockquote>
-<p>Vendor items: 13 | Also new: 6 | Projects: 26 | Active today: 3 | Stable releases: 2 | Prereleases skipped: 2 | Spotted: 1 | Generated: 2026-12-04 00:55 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>− Azure Databricks users: an upcoming release makes the refreshed UI the default for all users, after which the previous design remains switchable back only in settings and only for a limited time.</li>
-<li>dlt users: dlt 1.33.0 ships breaking changes—follow-up SQL jobs (merge, scd2, upsert, replace from staging) now run in a transaction on duckdb, motherduck, ducklake, snowflake, and bigquery (disable via use_transactions_for_sql_jobs=False), plus behavior-changing fixes for qdrant, decimal columns, and empty snowflake results.</li>
-<li>dbt Core users: v2.0.15 masks DBT_ENV_SECRET_* values as ***** in command output and telemetry and fixes CVEs in the zip crate.</li>
-</ul>
-<hr>
-<h2>Action required</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Platform</th>
-<th align="left">What to do</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-10</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-behavior-changes-for-delta-table-writes">Upcoming behavior changes for Delta table writes</a></td>
-<td align="left">Azure Databricks</td>
-<td align="left">Rebuild source structs so their field names, order, and values match the intended target schema before December 10, 2026: on Databricks Runtime 19 and above and on serverless, <code>INSERT... BY NAME</code> matches nested struct fields by name while positional inserts match by position and <code>MERGE</code>/<code>UPDATE</code> match struct fields by name inside maps and nested arrays, so writes that rely on legacy matching can be rejected.</td>
-</tr>
-<tr>
-<td align="left">2026-12-11</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gpt-5-and-gpt-5-mini-will-be-retired-on-december-11-2026">GPT-5 and GPT-5 mini will be retired on December 11, 2026</a></td>
-<td align="left">Azure Databricks</td>
-<td align="left">Recommended: migrate GPT-5 to OpenAI GPT-6.1 Sol and GPT-5 mini to OpenAI GPT-6.1 Terra by December 11, 2026, when both models are retired.</td>
-</tr>
-<tr>
-<td align="left">2026-12-11</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gpt-5-nano-will-be-retired-on-december-11-2026">GPT-5 nano will be retired on December 11, 2026</a></td>
-<td align="left">Azure Databricks</td>
-<td align="left">Migrate to GPT-6 Luna (the recommended replacement) before December 11, 2026: GPT-5 nano is retired on that date and API calls to it are not redirected afterward.</td>
-</tr>
-<tr>
-<td align="left">2027-01-15</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-breaking-change-array_contains-with-a-constant-empty-array-will-return-null-for-a-null-value">Upcoming breaking change: array_contains with a constant empty array will return NULL for a NULL value</a></td>
-<td align="left">Azure Databricks</td>
-<td align="left">Use <code>size(arr) &gt; 0 AND array_contains(arr, value)</code> to keep prior results: starting on or after January 15, 2027, with ANSI mode enabled in Databricks Runtime 19 and above, <code>array_contains(arr, value)</code> returns NULL instead of false when arr is a constant empty array and value is NULL. <code>map_contains_key(map, key)</code> with a constant empty map changes the same way, so <code>NOT array_contains(arr, value)</code> no longer matches rows where value is NULL.</td>
-</tr>
-<tr>
-<td align="left">2027-01-31</td>
-<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_06_2026">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will no longer support the following fields</a></td>
-<td align="left">BigQuery</td>
-<td align="left">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will drop support for the <code>legacyMode</code> field in the DeliveryProfile dataset schema and the <code>permitSkuSharing</code> field in the FulfillmentService dataset schema.</td>
-</tr>
-<tr>
-<td align="left">2027-02-04</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#zhipu-ai-glm-52-is-scheduled-for-retirement">Zhipu AI GLM 5.2 is scheduled for retirement</a></td>
-<td align="left">Azure Databricks</td>
-<td align="left">Zhipu AI GLM 5.2 is deprecated and will be retired on February 4, 2027, requiring migration to GLM 5.3 per the Legacy, deprecated, and retired models guidance.</td>
-</tr>
-<tr>
-<td align="left">2027-02-25</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#latest-automatic-expiration-date-for-legacy-opensharing-open-recipient-tokens-moved-to-february-25-2027">Latest automatic expiration date for legacy OpenSharing open recipient tokens moved to February 25, 2027</a></td>
-<td align="left">Azure Databricks</td>
-<td align="left">Recommended: rotate these tokens before February 25, 2027: OpenSharing open recipient tokens issued before February 25, 2026, with expiration dates after February 25, 2027, or with no expiration now auto-expire on February 25, 2027 (previously December 8, 2026), and rotated tokens use the new recipient-specific URL format.</td>
-</tr>
-<tr>
-<td align="left">2027-08-19</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#all-unity-catalog-managed-tables-will-be-upgraded-to-catalog-commits">All Unity Catalog managed tables will be upgraded to catalog commits</a></td>
-<td align="left">Azure Databricks</td>
-<td align="left">After Databricks Runtime 15.4 LTS end of support on August 19, 2027, all Unity Catalog managed tables will be automatically upgraded to <code>catalog commits</code>, making Unity Catalog the system of coordination and enabling multi-statement transactions, external engine writes, and consistent governance; clients must plan for this breaking change before the 2027 deadline.</td>
-</tr>
-<tr>
-<td align="left">2027-08-31</td>
-<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026">The BigQuery Storage API v1beta1 is deprecated and will be shut down on August 31, 2027</a></td>
-<td align="left">BigQuery</td>
-<td align="left">Migrate workloads from <code>v1beta1</code> to <code>v1</code> by August 31, 2027: after that date calls to the <code>v1beta1</code> endpoint fail with a <code>NOT_FOUND</code> error, so update connectors and client libraries to versions that default to the <code>v1</code> API.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Databricks</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-02</td>
-<td align="left">⚠️ <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#a-refreshed-look-for-the-azure-databricks-ui-is-coming-soon">A refreshed look for the Azure Databricks UI is coming soon</a></td>
-<td align="left">After the refreshed UI becomes the default for all users in an upcoming release, the previous design remains switchable back only in settings and only for a limited time.</td>
-</tr>
-<tr>
-<td align="left">2026-12-04</td>
-<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/ai-bi/release-notes/2026#analyze-files-in-volumes-with-genie-agents-is-generally-available">Analyze files in volumes with Genie Agents is generally available</a></td>
-<td align="left">Genie Agent authors can attach Unity Catalog volumes containing PDFs, Word documents, slide decks, and images, so business users can query across those files and the agent&#39;s structured data in Agent mode, with files parsed and indexed automatically and kept in sync as they change.</td>
-</tr>
-<tr>
-<td align="left">2026-12-03</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#external-knowledge-sources-are-now-generally-available">External knowledge sources are now generally available</a></td>
-<td align="left">Power BI connections now support lineage, and ontology and lineage are configured per connection instead of from the Previews page.</td>
-</tr>
-<tr>
-<td align="left">2026-12-02</td>
-<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#partner-powered-ai-features-can-now-use-models-hosted-by-databricks-inc">Partner-powered AI features can now use models hosted by Databricks, Inc.</a></td>
-<td align="left">Features using the partner-powered AI features setting can now be powered by the Azure OpenAI service or by models hosted by Databricks, Inc. and its subprocessors, with usage subject to the Microsoft agreement or the Databricks MCSA, DPA, and, where applicable, BAA; no action is required, and an admin can disable the setting to stop using these models.</td>
-</tr>
-<tr>
-<td align="left">2026-12-02</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#data-storage-in-governance-hub-beta">Data Storage in Governance Hub (Beta)</a></td>
-<td align="left">The Data page in Governance Hub adds a Data Storage view showing Unity Catalog table storage across the account, with drill-down from metastores to catalogs, schemas, and tables, 30-day growth, and flagging of large, low-usage tables as cleanup candidates.</td>
-</tr>
-<tr>
-<td align="left">2026-12-02</td>
-<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#genie-agents-can-now-use-other-genie-agents-as-subagents-beta">Genie Agents can now use other Genie Agents as subagents (Beta)</a></td>
-<td align="left">A Genie Agent can attach other Genie Agents as subagents so the parent decides which to consult and folds their answers, tables, and charts into its response across several data domains in Agent mode; a workspace admin must turn on the <code>Subagents in Genie Agents</code> preview from the Previews page.</td>
-</tr>
-<tr>
-<td align="left">2026-11-30</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#genie-migrate-can-validate-migrated-data-beta">Genie Migrate can validate migrated data (Beta)</a></td>
-<td align="left">Genie Migrate can validate data migrated from SQL Server or Azure Synapse against the migrated Unity Catalog tables, running a schema check then a row-count or count-plus-data diff; a workspace admin must turn on <code>Migration Projects Experimental Features</code> from the Previews page to use Data Validation.</td>
-</tr>
-</tbody></table>
-<p><em>Also new:</em> <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#log-in-with-the-databricks-cli-from-a-machine-without-a-browser-beta">Log in with the Databricks CLI from a machine without a browser (Beta)</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#unwrap-cribl-records-in-lakewatch-cloud-storage-datasources">Unwrap Cribl records in Lakewatch cloud storage datasources</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#configure-native-claude-code-and-codex-settings-beta">Configure native Claude Code and Codex settings (Beta)</a></p>
-<h3>Databricks CLI</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/databricks/cli/releases/tag/v1.30.0">v1.30.0</a> fixes <code>databricks sync</code> and bundle file sync reporting a remote directory as deleted when it stays because it holds files that sync does not track, and prints a warning instead.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/delta-io/delta">Delta Lake</a>, <a href="https://github.com/delta-io/delta-rs">delta-rs</a>, <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/mlflow/mlflow">MLflow</a>, <a href="https://github.com/databricks/dbt-databricks">dbt-databricks</a>, <a href="https://github.com/databricks/terraform-provider-databricks">Terraform provider for Databricks</a></p>
-<hr>
-<h2>Snowflake</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-04</td>
-<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-04-postgres-read-replica-authentication">Snowflake Postgres read replicas follow authentication changes on the leader</a></td>
-<td align="left">Changes to <code>AUTHENTICATIONAUTHORITY</code> or <code>AUTHENTICATIONPROPERTIES</code> on a Snowflake Postgres leader instance now propagate to each read replica, so you no longer reapply them on each replica.</td>
-</tr>
-<tr>
-<td align="left">2026-12-04</td>
-<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-04-optima-clustering-key-selection-ga">Optima Clustering automatic clustering key selection (General availability)</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-12-03</td>
-<td align="left">🤖 <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga">CREATE OR ALTER and DCM Projects DEFINE for AI functions (General availability)</a></td>
-<td align="left"><code>DEFINE AI FUNCTION</code> in DCM Projects definition files lets you declaratively manage user-defined AI functions, which DCM Projects then manages across their deployment lifecycle.</td>
-</tr>
-</tbody></table>
-<p><em>Also new:</em> <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-data-quality-violation-actions">Violation actions for data quality checks (Preview)</a> · <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-dashboards-connected-bi-migration-azure-preview">Migrate Tableau and Power BI dashboards from Horizon Catalog connectors on Azure (Preview)</a> · <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-dcr">Snowflake Data Clean Rooms updates</a></p>
-<p><strong>Quiet today:</strong> <a href="https://github.com/snowflakedb/snowpark-python">Snowpark Python</a>, <a href="https://github.com/snowflakedb/snowflake-connector-python">Snowflake Connector for Python</a>, <a href="https://github.com/apache/polaris">Apache Polaris</a>, <a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a></p>
-<hr>
-<h2>Azure / Fabric &amp; GCP</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Source</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-03</td>
-<td align="left"><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/New-metadata-sync-on-SQL-analytics-endpoint-Generally-Available/ba-p/5446933">New metadata sync on SQL analytics endpoint (Generally Available)</a></td>
-<td align="left">Microsoft Fabric</td>
-<td align="left">New metadata sync makes data newly landed in a lakehouse table queryable via T-SQL within seconds and checks freshness when a query arrives, removing pipeline steps that only refresh metadata and avoiding reports that show stale numbers after a load finishes.</td>
-</tr>
-<tr>
-<td align="left">2026-12-03</td>
-<td align="left"><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Upgrade-existing-SQL-analytics-endpoints-with-the-new-metadata/ba-p/5446936">Upgrade existing SQL analytics endpoints with the new metadata sync upgrade APIs (Preview)</a></td>
-<td align="left">Microsoft Fabric</td>
-<td align="left">Existing SQL analytics endpoints can be upgraded to new metadata sync, with a read-only assessment of table readiness before anything changes, a result reported for every table, and user-controlled upgrade timing.</td>
-</tr>
-<tr>
-<td align="left">2026-12-03</td>
-<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#December_03_2026">The BigQuery Migration Service interactive SQL translator provides query optimization suggestions in the Google Cloud console to help reduce slot consumption and bytes scanned (Preview)</a></td>
-<td align="left">BigQuery</td>
-<td align="left">The BigQuery Migration Service interactive SQL translator offers query optimization suggestions in the Google Cloud console to help reduce slot consumption and bytes scanned.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Open-source stack</h2>
-<h3>dbt Core</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/dbt-labs/dbt/releases/tag/v2.0.15">v2.0.15</a> fixes exposure of <code>DBT_ENV_SECRET_*</code> values in command output and telemetry by showing them as <code>*****</code>, and fixes CVEs in the <code>zip</code> crate.</li>
-</ul>
-<h3>dlt</h3>
-<ul>
-<li><strong>News:</strong> <a href="https://dlthub.com/blog/dlthub-ai-harness-for-cortex-code">dltHub AI Harness for Cortex Code: new sources ready for Cortex Analyst</a> says dltHub AI Harness now works with Snowflake Cortex Code and can load a new source into Snowflake with a semantic view for Cortex Analyst; dltHub says it is in private preview.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/SQLMesh/sqlmesh">SQLMesh</a>, <a href="https://github.com/apache/airflow">Apache Airflow</a>, <a href="https://github.com/dagster-io/dagster">Dagster</a>, <a href="https://github.com/PrefectHQ/prefect">Prefect</a>, <a href="https://github.com/apache/iceberg">Apache Iceberg</a>, <a href="https://github.com/apache/iceberg-python">PyIceberg</a>, <a href="https://github.com/duckdb/duckdb">DuckDB</a>, <a href="https://github.com/pola-rs/polars">Polars</a>, <a href="https://github.com/trinodb/trino">Trino</a>, <a href="https://github.com/great-expectations/great_expectations">Great Expectations</a>, <a href="https://github.com/sodadata/soda-core">Soda Core</a>, <a href="https://github.com/OpenLineage/OpenLineage">OpenLineage</a>, <a href="https://github.com/open-metadata/OpenMetadata">OpenMetadata</a></p>
-<hr>
-<h2>Releases this week</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Project</th>
-<th align="left">Version</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-02</td>
-<td align="left"><a href="https://github.com/dlt-hub/dlt">dlt</a></td>
-<td align="left"><a href="https://github.com/dlt-hub/dlt/releases/tag/1.33.0">1.33.0</a></td>
-<td align="left">Follow-up SQL jobs (merge, <code>scd2</code>, <code>upsert</code>, and replace from staging) now run in a transaction — atomically on <code>duckdb</code>, <code>motherduck</code>, <code>ducklake</code>, <code>snowflake</code>, and <code>bigquery</code>, with BigQuery concurrent loads retried after 5 s instead of queued and the behavior disabled via <code>use_transactions_for_sql_jobs=False</code> — a nested table whose write disposition does not match its root now raises <code>SchemaCorruptedException</code> (decouple it with a primary key), and <code>dlt init</code> no longer updates a verified source already in the project, failing and pointing to dlt init --update / <code>dlthub pipeline update</code>. Behavior-changing fixes include <code>qdrant</code> without a dataset name now truncating on <code>replace</code> and <code>refresh=&quot;drop_data&quot;</code>, a <code>decimal</code> column with <code>precision</code> and no <code>scale</code> getting scale 0, and <code>snowflake</code> returning an empty arrow table for empty results, while the headline feature lets <code>dlthub pipeline update</code> / dlt init --update update only a source&#39;s files, merging local edits three-way and leaving config, secrets, and pipeline scripts untouched.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://circleback.ai/blog/moving-meeting-search-off-postgres-and-pgvector">We moved 1.7 TB off pgvector to our own Rust search engine</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50731995">55 points, 25 comments</a></td>
-<td align="left">The author moved 1.7 TB of vectors off pgvector into their own Rust search engine, Orion (backed by blob storage), which they say made search faster, more accurate, and a tenth the cost.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-12-03</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-12-03/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-03/ai-agents</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-12-03 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Projects: 15 | Active today: 5 | Stable releases: 9 | Prereleases skipped: 15 | Spotted: 5 | Generated: 2026-12-02 21:34 UTC Highlights OpenAI Codex rust-v0.173.0 adds synchronous PreToolUse hooks that can block a tool&amp;#39;s execution when they fail. GoModel, an open-source AI gateway written in Go, provides one OpenAI- and Anthropic-compatible endpoint for 39 providers, with caching, fa...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-12-03</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-03">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-03/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Projects: 15 | Active today: 5 | Stable releases: 9 | Prereleases skipped: 15 | Spotted: 5 | Generated: 2026-12-02 21:34 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>OpenAI Codex rust-v0.173.0 adds synchronous PreToolUse hooks that can block a tool&#39;s execution when they fail.</li>
-<li>GoModel, an open-source AI gateway written in Go, provides one OpenAI- and Anthropic-compatible endpoint for 39 providers, with caching, failover, and usage tracking.</li>
-<li>− Hermes Agent v0.23.6 removes the ByteRover and RetainDB memory providers.</li>
-</ul>
-<hr>
-<h2>Coding agents &amp; assistants</h2>
-<h3>Claude Code</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.334">v2.1.334</a> fixes requests failing when thinking is turned off on models that don&#39;t support disabling it, and fixes mTLS certificate sessions switching to expired files after a temporary HTTP 400 error.</li>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50713581">Show HN: A GUI for polishing the text your coding agent writes</a> presents an editor for iterating on messages with Claude Code or pi, with live preview before handing back.</li>
-</ul>
-<h3>OpenAI Codex</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/openai/codex/releases/tag/rust-v0.173.0">rust-v0.173.0</a> shares MCP connections by default and adds synchronous <code>PreToolUse</code> hooks that can block tool execution on failure.</li>
-</ul>
-<h3>Gemini CLI</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0">v0.72.0</a> fixes resuming the most recently active session instead of the most recently started, expands Windows home-relative paths, and handles nested <code>.gitignore</code> negations under <code>dir/**</code> patterns.</li>
-</ul>
-<h3>jcode</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/1jehuang/jcode/releases/tag/v1.2.5">v1.2.5</a>–<a href="https://github.com/1jehuang/jcode/releases/tag/v1.4.0">v1.4.0</a> adds ACP integration with image attachments and durable session restoration in v1.4.0, and introduces a serverless HTTPS TUI with BYOK Vault in v1.3.0.</li>
-</ul>
-<h3>Hermes Agent</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/nousresearch/hermes-agent/releases/tag/v0.23.6">v0.23.6</a> moves Feishu, QQ Bot, DingTalk, and Weixin to plugins (auto-installed for existing setups) and removes the ByteRover and RetainDB memory providers.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/can1357/oh-my-pi">Oh My Pi</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></p>
-<hr>
-<p>Nothing new from Agent tooling (<a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/microsoft/conductor">Conductor</a>) today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://homes.cs.washington.edu/~reshabh/posts/exponential-rise-of-agent-instruction-files.html">The Exponential Rise of Agent Instruction Files</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50688056">78 points, 57 comments</a></td>
-<td align="left">The number of AGENTS.md files on GitHub grew about 70-fold in fifteen months, though nothing currently ensures coding agents follow the rules written in them.</td>
-</tr>
-<tr>
-<td align="left">Truss: A programming language optimized for agent-written software (<a href="https://github.com/finiteloop/truss">finiteloop/truss</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50733838">67 points, 37 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://gomodel.enterpilot.io/">Show HN: GoModel – an open-source AI gateway – LiteLLM alternative</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50715415">65 points, 36 comments</a></td>
-<td align="left">GoModel is an open-source AI gateway written in Go providing one OpenAI- and Anthropic-compatible endpoint for 39 providers with features like caching, failover, and usage tracking.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/anis_meziani_52aab42304a8/how-we-made-an-ai-workflow-100x-cheaper-and-27-faster-we-stopped-asking-an-llm-to-decide-k7i">How we made an AI workflow 100x cheaper and 27% faster: we stopped asking an LLM to decide</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/anis_meziani_52aab42304a8/how-we-made-an-ai-workflow-100x-cheaper-and-27-faster-we-stopped-asking-an-llm-to-decide-k7i">38 reactions, 61 comments</a></td>
-<td align="left">The author replaced LLMs in a workflow processing 3,500 supplier emails and 800 order acknowledgements weekly, achieving 100x cost reduction and 27% speed improvement by stopping LLM-based decisions.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/necoz/what-if-developers-could-bring-their-own-ai-models-to-a-cursor-like-ide-1gb2">What If Developers Could Bring Their Own AI Models to a Cursor-Like IDE?</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/necoz/what-if-developers-could-bring-their-own-ai-models-to-a-cursor-like-ide-1gb2">38 reactions, 5 comments</a></td>
-<td align="left">The author explores the idea of developers bringing their own AI models to a Cursor-like IDE.</td>
 </tr>
 </tbody></table>
 <hr>

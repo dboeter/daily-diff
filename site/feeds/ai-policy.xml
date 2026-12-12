@@ -1,21 +1,245 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Daily Diff: AI Policy</title>
+    <title>Daily Diff: Data &amp; AI Policy</title>
     <link>https://dboeter.github.io/daily-diff</link>
     <description>Daily AI ecosystem digest</description>
     <language>en</language>
     <image>
       <url>https://dboeter.github.io/daily-diff/feed-icon.png</url>
-      <title>Daily Diff: AI Policy</title>
+      <title>Daily Diff: Data &amp; AI Policy</title>
       <link>https://dboeter.github.io/daily-diff</link>
       <width>144</width>
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-policy.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 11 Dec 2026 14:57:46 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 14:45:18 +0000</lastBuildDate>
     <item>
-      <title>AI Policy 2026-12-11</title>
+      <title>Data &amp; AI Policy 2026-12-12</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Data &amp;amp; AI Policy 2026-12-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy · 🟨 Data Platforms · 🟡 Data Stack New items: 19 | Sources: European Commission + Have your say + Internetconsultatie + Tweede Kamer + Transformer + Politico US + Covington Inside Privacy + Politico Europe + Binnenlands Bestuur | Generated: 2026-12-12 14:40 UTC Highlights The European Commission designated Amazon&amp;#39;s and Microsoft&amp;#39;s cloud services under the Digital Markets Act, br...</description>
+      <content:encoded><![CDATA[<h1>Data &amp; AI Policy 2026-12-12</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-12">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 Data &amp; AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-data">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/data-stack">🟡 Data Stack</a></p>
+<blockquote>
+<p>New items: 19 | Sources: European Commission + Have your say + Internetconsultatie + Tweede Kamer + Transformer + Politico US + Covington Inside Privacy + Politico Europe + Binnenlands Bestuur | Generated: 2026-12-12 14:40 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<p>The European Commission designated Amazon&#39;s and Microsoft&#39;s cloud services under the <a href="https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act">Digital Markets Act</a>, bringing them under gatekeeper obligations. The Commission also published <a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act">FAQs on implementing the Cyber Resilience Act&#39;s conformity assessment regime</a> to facilitate compliance. A Dutch parliamentary <a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28193&did=2026D65275">motion calls for digital sovereignty for the ICC through full use of European digital services</a>. Rights groups filed a <a href="https://www.politico.eu/article/microsoft-israel-palestinian-surveillance-data-netherlands/">request for a privacy probe alleging Microsoft&#39;s Dutch data center enables large-scale surveillance of Palestinians</a>.</p>
+<hr>
+<h2>EU</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act">Frequently asked questions on the implementation of the conformity assessment regime under the Cyber Resilience Act</a></td>
+<td align="left">European Commission</td>
+<td align="left">—</td>
+<td align="left">The European Commission published FAQs to facilitate implementation of the Cyber Resilience Act&#39;s conformity assessment regime.</td>
+</tr>
+<tr>
+<td align="left">2026-12-08</td>
+<td align="left"><a href="https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act">Commission designates Amazon&#39;s and Microsoft&#39;s cloud services under the Digital Markets Act</a> · also on <a href="https://www.politico.eu/article/eu-amazon-microsoft-cloud-big-tech-law/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Politico Europe</a></td>
+<td align="left">European Commission</td>
+<td align="left">—</td>
+<td align="left">The European Commission designated AWS and Microsoft Azure as gatekeepers under the Digital Markets Act, giving them six months to comply with DMA obligations.</td>
+</tr>
+<tr>
+<td align="left">2026-12-02</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en">European Health Data Space – Data Quality and Utility Label</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act establishes the European Health Data Space&#39;s Data Quality and Utility Label to inform health data users about dataset quality and utility characteristics.</td>
+</tr>
+<tr>
+<td align="left">2026-11-23</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en">European Health Data Space – European Electronic Health Exchange Format specifications</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act sets out specifications for the European Electronic Health Record Exchange Format to be used for cross-border exchanges of electronic health data.</td>
+</tr>
+<tr>
+<td align="left">2026-11-23</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en">European Health Data Space - Requirements for Secure Processing Environments</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act defines requirements for Secure Processing Environments that enable health data users to securely access, process, and analyse electronic health data for secondary use via Health Data Access Bodies.</td>
+</tr>
+<tr>
+<td align="left">2026-11-24</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en">Common incident reporting templates under the NIS2 Directive</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act provides common incident reporting templates for entities in 18 critical sectors to report significant cybersecurity incidents under the NIS2 Directive.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18579_en">European Health Data Space – common specifications for the harmonised software components of EHR systems</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act establishes common specifications for harmonised software components of EHR systems to support cross-border health data exchange, individuals&#39; rights, and reduce market fragmentation.</td>
+</tr>
+<tr>
+<td align="left">2026-11-19</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en">European Health Data Space – common specifications for the European digital testing environment</a></td>
+<td align="left">Have your say</td>
+<td align="left">Draft act</td>
+<td align="left">A draft act sets common specifications for the European digital testing environment under the European Health Data Space.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-11-30</td>
+<td align="left"><a href="https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1">Wet verwerking persoonsgegevens COA</a></td>
+<td align="left">Internetconsultatie</td>
+<td align="left">Open for consultation</td>
+<td align="left">A Dutch legislative proposal open for consultation regulates processing grounds for personal data by the COA, data sharing with other authorities, and designates the Inspectorate of Justice and Security as supervisor.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28216&did=2026D65338">Beantwoording vragen commissie over de basisbescherming van persoonsgegevens in het Koninkrijk n.a.v. Interparlementair Koninkrijksoverleg (IPKO) juni 2026</a></td>
+<td align="left">Tweede Kamer</td>
+<td align="left">—</td>
+<td align="left">The Dutch government answered parliamentary questions on basic personal data protection in the Kingdom following the June 2026 Interparliamentary Kingdom Consultation.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28193&did=2026D65275">Motie van het lid Dassen over digitale soevereiniteit voor het ICC door volledig gebruik van Europese digitale dienstverlening</a></td>
+<td align="left">Tweede Kamer</td>
+<td align="left">—</td>
+<td align="left">MP Dassen submitted a motion on digital sovereignty for the International Criminal Court through full use of European digital services.</td>
+</tr>
+<tr>
+<td align="left">2026-12-08</td>
+<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27880&did=2026D64633">Motie van het lid Martens-America over de persoonsgegevens van winkeldieven door een onafhankelijke organisatie laten verstrekken aan ondernemers</a></td>
+<td align="left">Tweede Kamer</td>
+<td align="left">—</td>
+<td align="left">MP Martens-America submitted a motion on providing shoplifters&#39; personal data to entrepreneurs via an independent organization.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://www.transformernews.ai/p/california-state-ai-bills-have-federal-sb-27-antrhopic-risk-update-lutnick-bessent-bonta">California’s new AI bills have federal implications</a></td>
+<td align="left">Transformer</td>
+<td align="left">Transformer Weekly reports that California&#39;s new AI bills have federal implications.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left"><a href="https://www.politico.com/news/2026/12/11/white-house-weighs-ai-safety-01207240">White House weighs new industry-backed AI safety group</a></td>
+<td align="left">Politico US</td>
+<td align="left">The White House is weighing a new industry-backed AI safety group that would require companies to fund an independent institute to set technical standards and evaluate safety practices.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.insideprivacy.com/data-privacy/unanimous-supreme-court-adopts-broad-reading-of-vppa-consumer-in-salazar-v-paramount-global/">Unanimous Supreme Court Adopts Broad Reading of VPPA “Consumer” in Salazar v. Paramount Global</a></td>
+<td align="left">Covington Inside Privacy</td>
+<td align="left">The US Supreme Court unanimously adopted a broad reading of &quot;consumer&quot; under the Video Privacy Protection Act, covering anyone who rents, purchases, or subscribes to goods or services from a video tape service provider.</td>
+</tr>
+<tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://www.politico.eu/article/us-encryption-push-unnerves-europe-cybersecurity-apparatus/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">US encryption push unnerves Europe’s cybersecurity apparatus</a></td>
+<td align="left">Politico Europe</td>
+<td align="left">Politico Europe reports that a US encryption push unnerves Europe&#39;s cybersecurity apparatus, suggesting digital security may ultimately wind up fully in Washington&#39;s hands.</td>
+</tr>
+<tr>
+<td align="left">2026-12-10</td>
+<td align="left"><a href="https://www.binnenlandsbestuur.nl/digitaal/burgers-krijgen-vaak-geen-antwoord-op-verzoek-inzage">Burgers krijgen vaak geen antwoord op verzoek inzage, klaagt AP</a></td>
+<td align="left">Binnenlands Bestuur</td>
+<td align="left">The Dutch Data Protection Authority finds citizens often receive no response to data access requests and will enforce compliance more strictly going forward.</td>
+</tr>
+<tr>
+<td align="left">2026-12-09</td>
+<td align="left"><a href="https://www.politico.eu/article/un-warns-big-tech-influence-over-ireland-regulators/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">UN expert warns about risks of Big Tech’s ‘undue influence’ on Irish regulators</a></td>
+<td align="left">Politico Europe</td>
+<td align="left">A UN expert warns about Big Tech&#39;s undue influence on Irish regulators following the appointment of a former Meta lobbyist to Ireland&#39;s Data Protection Commission.</td>
+</tr>
+<tr>
+<td align="left">2026-12-07</td>
+<td align="left"><a href="https://www.politico.eu/article/microsoft-israel-palestinian-surveillance-data-netherlands/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Microsoft enabling ‘large-scale’ surveillance of Palestinians via Dutch data center, complaint claims</a></td>
+<td align="left">Politico Europe</td>
+<td align="left">Rights groups filed a request for a privacy probe into Microsoft&#39;s alleged large-scale surveillance of Palestinians via a Dutch data center holding biometric data.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en">European Health Data Space – common specifications for the European digital testing environment</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en">European Health Data Space - Requirements for Secure Processing Environments</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en">European Health Data Space – European Electronic Health Exchange Format specifications</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en">Common incident reporting templates under the NIS2 Directive</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2027-01-04</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en">European Health Data Space – Data Quality and Utility Label</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2027-01-10</td>
+<td align="left"><a href="https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1">Wet verwerking persoonsgegevens COA</a></td>
+<td align="left">Internetconsultatie</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Data &amp; AI Policy 2026-12-11</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-11/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-11/ai-policy</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
@@ -131,7 +355,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-12-10</title>
+      <title>Data &amp; AI Policy 2026-12-10</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-10/ai-policy</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
@@ -194,7 +418,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-12-09</title>
+      <title>Data &amp; AI Policy 2026-12-09</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-09/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-09/ai-policy</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
@@ -248,7 +472,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-12-08</title>
+      <title>Data &amp; AI Policy 2026-12-08</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-08/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-08/ai-policy</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
@@ -311,7 +535,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-12-05</title>
+      <title>Data &amp; AI Policy 2026-12-05</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-05/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-05/ai-policy</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
@@ -353,7 +577,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-12-04</title>
+      <title>Data &amp; AI Policy 2026-12-04</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-04/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-04/ai-policy</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
@@ -429,7 +653,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-12-03</title>
+      <title>Data &amp; AI Policy 2026-12-03</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-03/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-03/ai-policy</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
@@ -543,7 +767,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-26</title>
+      <title>Data &amp; AI Policy 2026-11-26</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-26/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-26/ai-policy</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
@@ -598,7 +822,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-25</title>
+      <title>Data &amp; AI Policy 2026-11-25</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-25/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-25/ai-policy</guid>
       <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
@@ -653,7 +877,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-23</title>
+      <title>Data &amp; AI Policy 2026-11-23</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-23/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-23/ai-policy</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
@@ -708,7 +932,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-22</title>
+      <title>Data &amp; AI Policy 2026-11-22</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-22/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-22/ai-policy</guid>
       <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
@@ -767,7 +991,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-21</title>
+      <title>Data &amp; AI Policy 2026-11-21</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-21/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-21/ai-policy</guid>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
@@ -820,7 +1044,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-20</title>
+      <title>Data &amp; AI Policy 2026-11-20</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-20/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-20/ai-policy</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
@@ -902,7 +1126,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-19</title>
+      <title>Data &amp; AI Policy 2026-11-19</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-19/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-19/ai-policy</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
@@ -957,7 +1181,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-18</title>
+      <title>Data &amp; AI Policy 2026-11-18</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-18/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-18/ai-policy</guid>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
@@ -1046,7 +1270,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-17</title>
+      <title>Data &amp; AI Policy 2026-11-17</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-17/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-17/ai-policy</guid>
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
@@ -1135,7 +1359,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-16</title>
+      <title>Data &amp; AI Policy 2026-11-16</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-16/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-16/ai-policy</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
@@ -1188,7 +1412,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-15</title>
+      <title>Data &amp; AI Policy 2026-11-15</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-15/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-15/ai-policy</guid>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
@@ -1239,7 +1463,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-13</title>
+      <title>Data &amp; AI Policy 2026-11-13</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-13/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-13/ai-policy</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
@@ -1334,7 +1558,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-12</title>
+      <title>Data &amp; AI Policy 2026-11-12</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-12/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-12/ai-policy</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
@@ -1423,7 +1647,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-11</title>
+      <title>Data &amp; AI Policy 2026-11-11</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-11/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-11/ai-policy</guid>
       <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
@@ -1564,7 +1788,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-10</title>
+      <title>Data &amp; AI Policy 2026-11-10</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-10/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-10/ai-policy</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
@@ -1639,7 +1863,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-09</title>
+      <title>Data &amp; AI Policy 2026-11-09</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-09/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-09/ai-policy</guid>
       <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
@@ -1700,7 +1924,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-07</title>
+      <title>Data &amp; AI Policy 2026-11-07</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-07/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-07/ai-policy</guid>
       <pubDate>Sat, 07 Nov 2026 00:00:00 +0000</pubDate>
@@ -1832,7 +2056,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-06</title>
+      <title>Data &amp; AI Policy 2026-11-06</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-06/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-06/ai-policy</guid>
       <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
@@ -1912,7 +2136,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-05</title>
+      <title>Data &amp; AI Policy 2026-11-05</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-05/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-05/ai-policy</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
@@ -1979,7 +2203,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-11-03</title>
+      <title>Data &amp; AI Policy 2026-11-03</title>
       <link>https://dboeter.github.io/daily-diff/#2026-11-03/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-03/ai-policy</guid>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
@@ -2040,7 +2264,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-10-31</title>
+      <title>Data &amp; AI Policy 2026-10-31</title>
       <link>https://dboeter.github.io/daily-diff/#2026-10-31/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-10-31/ai-policy</guid>
       <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
@@ -2135,7 +2359,7 @@
 ]]></content:encoded>
     </item>
     <item>
-      <title>AI Policy 2026-10-30</title>
+      <title>Data &amp; AI Policy 2026-10-30</title>
       <link>https://dboeter.github.io/daily-diff/#2026-10-30/ai-policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-10-30/ai-policy</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
@@ -2172,81 +2396,6 @@
 <td align="left"><a href="https://autoriteitpersoonsgegevens.nl/actueel/ap-informeert-incassobureaus-over-verantwoorde-inzet-ai">AP informeert incassobureaus over verantwoorde inzet AI</a></td>
 <td align="left">—</td>
 <td align="left">The Dutch Data Protection Authority (AP) informed debt collection agencies about responsible AI use after a survey revealed risks of incorrect decisions, discrimination, and unequal treatment. The AP issued recommendations to the sector to help prevent misuse of algorithmic systems.</td>
-</tr>
-</tbody></table>
-<h2>Coming up</h2>
-<p>Deadlines and dates in the next 30 days.</p>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Source</th>
-<th align="left">Item</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-09</td>
-<td align="left">Have your say</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292_en">Articles 75c – 75d AI Act Implementing Act</a></td>
-</tr>
-<tr>
-<td align="left">2026-11-11</td>
-<td align="left">Have your say</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14628_en">Cloud and AI Development Act</a></td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Policy 2026-10-29</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-10-29/ai-policy</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-10-29/ai-policy</guid>
-      <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
-      <description>AI Policy 2026-10-29 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: Open States + Binnenlands Bestuur | 2 new items ranked by Jev relevance | Generated: 2026-10-29 05:34 UTC Highlights New York has enacted Senate Bill 9051, prohibiting AI companions from using features deemed unsafe for minors, marking a new state-level restriction on specific AI product designs. In the Netherlands, a new government handreiking published by Binnenlands Bestuur a...</description>
-      <content:encoded><![CDATA[<h1>AI Policy 2026-10-29</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-10-29">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-10-29/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-10-29/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-10-29/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Sources: Open States + Binnenlands Bestuur | 2 new items ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-10-29 05:34 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<p>New York has enacted Senate Bill 9051, prohibiting AI companions from using features deemed unsafe for minors, marking a new state-level restriction on specific AI product designs. In the Netherlands, a new government handreiking published by Binnenlands Bestuur aims to help municipalities jointly scale successful AI applications, signaling a push for standardized public-sector AI deployment that may shape broader governance expectations.</p>
-<h2>US states</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Source</th>
-<th align="left">Title</th>
-<th align="left">Stage</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-10-28</td>
-<td align="left">Open States</td>
-<td align="left"><a href="https://openstates.org/ny/bills/2025-2026/S9051/">New York S 9051: Prohibits artificial intelligence companions from using features which are considered unsafe for minors</a></td>
-<td align="left">Enacted</td>
-<td align="left">New York bill S 9051 has been enacted, prohibiting AI companions from using features considered unsafe for minors. Organisations deploying AI companions in New York must avoid such features to comply.</td>
-</tr>
-</tbody></table>
-<h2>News &amp; commentary</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Source</th>
-<th align="left">Title</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-10-28</td>
-<td align="left">Binnenlands Bestuur</td>
-<td align="left"><a href="https://www.binnenlandsbestuur.nl/digitaal/handreiking-moet-gemeenten-helpen-met-ai-toepassingen">Nieuwe handreiking moet gemeenten helpen AI-toepassingen op te schalen</a></td>
-<td align="left">A new guideline offers a step-by-step plan for scaling AI applications and identifies obstacles, aimed at municipalities and government bodies. Organisations deploying AI can use this guidance to inform their own scaling efforts.</td>
 </tr>
 </tbody></table>
 <h2>Coming up</h2>
