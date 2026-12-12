@@ -55,25 +55,6 @@ Requirements:
 - [ ] T-219 Data papers in Research (to do)
 - [ ] T-220 Trends prose and the Weekly Diff read both halves (to do)
 
-### M-24 Data & AI 3: Data & AI Policy (active, 0 of 4 tickets done)
-
-Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Policy covers data law as a first-class subject, for data & AI practitioners. Milestone 3 of 6, see the spec. T-158 (M-17, AI Policy items near the keep bar) touches the same bar: finish it first or fold it in.
-
-Requirements:
-
-- [ ] R1 Policy's keep judgment covers data & AI policy: AI; data protection and privacy; data sharing and access (Data Act, Data Governance Act, EHDS); cloud and data sovereignty; the cybersecurity rules that bind data platforms (NIS2, CRA). The Jev question, its examples and the keyword fallback all cover this scope (open)
-- [ ] R2 Before it ships, the new judgment runs over at least seven recorded days of policy items (scripts/jev-lab.ts or the replay), and the kept items per day, old against new, are recorded in the spec with a sample of the newly kept items (open)
-- [ ] R3 Verdicts saved under the old question are re-asked or kept by a rule written in the code, and no saved verdict makes a run fail (open)
-- [ ] R4 The watchlist and the calendar add the EU data law files and dates in scope, including the Digital Omnibus that amends the GDPR and the data acquis; each procedure number, act number and date is checked against its official source, which a config.yml comment names (open)
-- [ ] R5 reader_profile describes data & AI practitioners, and the policy prompts say they cover data and AI legislation, regulation and guidance (open)
-- [ ] R6 The page is named Data & AI Policy, and the EU data law links on Data Platforms are fed by the broader page, so a data law item shows there whether or not it names AI (open)
-- [ ] R7 REPORT_ABOUT/llms.txt, docs/reports.md, README and AGENTS.md describe the page, and pnpm test, lint and typecheck pass (open)
-- [ ] R8 T-158 (folded in from M-17 on 2026-12-11) is settled under the new judgment: the four US and Dutch items under the keep bar from the 2026-11-10 review (ticket 10) are replayed in scripts/jev-lab.ts, and whether an empty jurisdiction takes its best item near the bar is decided with the maintainer and built with tests, or recorded (open)
-
-- [ ] T-158 AI Policy items near the keep bar (to do)
-- [ ] T-214 Ask Jev about data & AI policy (to do)
-- [ ] T-215 Data law files on the watchlist and calendar (to do)
-- [ ] T-216 Name the page Data & AI Policy and rewrite the reader profile (to do)
 
 ### M-23 Data & AI 2: split the data page into Data Platforms and Data Stack (active, 0 of 4 tickets done)
 
@@ -116,13 +97,6 @@ Requirements:
 - [ ] T-208 AWS analytics release notes (to do)
 - [ ] T-209 Measure the data half two weeks later (to do)
 
-### M-20 One event, one line (active, 1 of 2 tickets done)
-
-Request: Duplicate events check should apply to ALL content. I often notice duplicates, so we should do that.
-
-- [x] T-167 Count same-event duplicates across all content (done)
-- [ ] T-168 One same-event check over all content (to do)
-
 ### M-16 Replay goes live (active, 0 of 2 tickets done)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/replay/spec.md, status ready-for-human: the first CI recording and a dispatch of the replay workflow are left.)
@@ -139,6 +113,33 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 - [ ] T-152 Show the banner on the pages and the Overview (to do)
 - [ ] T-153 Carry the banner in Telegram and Teams (to do)
 - [x] T-172 Keep saved security verdicts that predate the about question (done)
+
+### M-24 Data & AI 3: Data & AI Policy (done on 2026-12-12)
+
+Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Policy covers data law as a first-class subject, for data & AI practitioners. Milestone 3 of 6, see the spec. T-158 (M-17, AI Policy items near the keep bar) touches the same bar: finish it first or fold it in.
+
+Requirements:
+
+- [x] R1 Policy's keep judgment covers data & AI policy: AI; data protection and privacy; data sharing and access (Data Act, Data Governance Act, EHDS); cloud and data sovereignty; the cybersecurity rules that bind data platforms (NIS2, CRA). The Jev question, its examples and the keyword fallback all cover this scope (met)
+- [x] R2 Before it ships, the new judgment runs over at least seven recorded days of policy items (scripts/jev-lab.ts or the replay), and the kept items per day, old against new, are recorded in the spec with a sample of the newly kept items (met)
+- [x] R3 Verdicts saved under the old question are re-asked or kept by a rule written in the code, and no saved verdict makes a run fail (met)
+- [x] R4 The watchlist and the calendar add the EU data law files and dates in scope, including the Digital Omnibus that amends the GDPR and the data acquis; each procedure number, act number and date is checked against its official source, which a config.yml comment names (met)
+- [x] R5 reader_profile describes data & AI practitioners, and the policy prompts say they cover data and AI legislation, regulation and guidance (met)
+- [x] R6 The page is named Data & AI Policy, and the EU data law links on Data Platforms are fed by the broader page, so a data law item shows there whether or not it names AI (met)
+- [x] R7 REPORT_ABOUT/llms.txt, docs/reports.md, README and AGENTS.md describe the page, and pnpm test, lint and typecheck pass (met)
+- [x] R8 T-158 (folded in from M-17 on 2026-12-11) is settled under the new judgment: the four US and Dutch items under the keep bar from the 2026-11-10 review (ticket 10) are replayed in scripts/jev-lab.ts, and whether an empty jurisdiction takes its best item near the bar is decided with the maintainer and built with tests, or recorded (met)
+
+- [x] T-158 AI Policy items near the keep bar (done)
+- [x] T-214 Ask Jev about data & AI policy (done)
+- [x] T-215 Data law files on the watchlist and calendar (done)
+- [x] T-216 Name the page Data & AI Policy and rewrite the reader profile (done)
+
+### M-20 One event, one line (done on 2026-12-12)
+
+Request: Duplicate events check should apply to ALL content. I often notice duplicates, so we should do that.
+
+- [x] T-167 Count same-event duplicates across all content (done)
+- [x] T-168 One same-event check over all content (done)
 
 ### M-17 Highlights and selection: 2026-11-10 review leftovers (done on 2026-12-12)
 
