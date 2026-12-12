@@ -825,6 +825,28 @@ describe("renderCandidates", () => {
     );
   });
 
+  it("files 🔥 data repos under data_stack.repos, after the agent sections, leaving tracked ones out", () => {
+    const md = renderCandidates(
+      [
+        { fullName: "d/engine", category: "data_engines" },
+        { fullName: "o/agent", category: "coding_agent" },
+        { fullName: "d/flow", category: "data_pipelines" },
+        { fullName: "d/bi", category: "other_data" },
+        { fullName: "Apache/Airflow", category: "data_pipelines" },
+      ],
+      [...tracked, { id: "airflow", repo: "apache/airflow", name: "Apache Airflow" }],
+    );
+    expect(md.split("\n").filter((l) => l.startsWith("- "))).toEqual([
+      "- `agents.repos`: [o/agent](https://github.com/o/agent)",
+      "- `data_stack.repos`: [d/engine](https://github.com/d/engine), [d/flow](https://github.com/d/flow), " +
+        "[d/bi](https://github.com/d/bi)",
+    ]);
+    expect(md).toContain(
+      "`data_stack.repos`:\n\n```yaml\n    - id: engine\n      repo: d/engine\n      name: engine\n",
+    );
+    expect(md).not.toContain("Airflow");
+  });
+
   it("files the 2026-10-26 harnesses and multi-agent systems under no section, not infra.repos", () => {
     const candidates = JSON.parse(
       fs.readFileSync(new URL("../fixtures/candidates-2026-10-26.json", import.meta.url), "utf-8"),

@@ -20,7 +20,7 @@ import {
   type OpenRouterStealthModel,
 } from "../sources/openrouter.ts";
 import type { LabPost } from "../sources/labs.ts";
-import { isDataCategory, type TrendingReportData } from "../trending/rank.ts";
+import { DATA_CATEGORIES, isDataCategory, type TrendingReportData } from "../trending/rank.ts";
 import type { NoHighlightRow } from "./prompts-pages.ts";
 import { hfDescription, hfKeys, type HfRow } from "../sources/huggingface.ts";
 import type { PolicyItem } from "../policy/items.ts";
@@ -33,13 +33,7 @@ import type { ResearchPaper } from "../trending/research.ts";
 import type { Category } from "../trending/rank.ts";
 import type { RepoConfig } from "../core/github.ts";
 import { type HotIssue } from "../core/hot-issues.ts";
-import {
-  AGENT_SECTION_KEYS,
-  VENDOR_SECTIONS,
-  vendorSection,
-  type AgentSectionKey,
-  type VendorSection,
-} from "../core/config.ts";
+import { AGENT_SECTION_KEYS, VENDOR_SECTIONS, vendorSection, type VendorSection } from "../core/config.ts";
 import { checkCodeTokens, summaryText, TABLES_MARKER, type Numbered } from "./summarized-table.ts";
 import {
   GOING_AWAY,
@@ -990,12 +984,18 @@ export function renderResearchTable(
  * The config.yml section a trending category fits. `infra` is sandboxes,
  * session multiplexers and context tools, so harnesses, frameworks and
  * multi-agent systems (ruflo, paperclip on 2026-10-26) fit none, nor do Other
- * Agents (a job-search bot, a vulnerability scanner on 2026-10-19).
+ * Agents (a job-search bot, a vulnerability scanner on 2026-10-19). Every data
+ * category fits `data_stack`, the open-source data tools; `databricks` and
+ * `snowflake` hold each vendor's own repos.
  */
-const CANDIDATE_SECTION: Partial<Record<Category, AgentSectionKey>> = {
+const CANDIDATE_SECTION: Partial<Record<Category, CandidateSection>> = {
   coding_agent: "agents",
   agent_tooling: "infra",
+  ...Object.fromEntries(DATA_CATEGORIES.map((c) => [c, "data_stack"])),
 };
+/** The sections Candidates to track lists, in this order. */
+const CANDIDATE_SECTIONS = [...AGENT_SECTION_KEYS, "data_stack"] as const;
+type CandidateSection = (typeof CANDIDATE_SECTIONS)[number];
 
 /**
  * Trends' Candidates to track: the 🔥 GitHub repos in no config.yml section
@@ -1010,11 +1010,11 @@ export function renderCandidates(
   const T = TRENDS_REPORT;
   const known = new Set(tracked.map((r) => r.repo.toLowerCase()));
   const fresh = candidates.filter((c) => !known.has(c.fullName.toLowerCase()));
-  const reposOf = (key: AgentSectionKey | undefined) => [
+  const reposOf = (key: CandidateSection | undefined) => [
     ...new Set(fresh.filter((c) => CANDIDATE_SECTION[c.category] === key).map((c) => c.fullName)),
   ];
   const links = (repos: string[]) => repos.map((r) => `[${r}](https://github.com/${r})`).join(", ");
-  const groups = AGENT_SECTION_KEYS.map((key) => ({ key, repos: reposOf(key) })).filter(
+  const groups = CANDIDATE_SECTIONS.map((key) => ({ key, repos: reposOf(key) })).filter(
     (g) => g.repos.length,
   );
   const unmatched = reposOf(undefined);
