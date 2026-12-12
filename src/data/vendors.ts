@@ -60,25 +60,24 @@ export interface VendorItem {
 /** An item as a parser returns it, before the feed's vendor and name are added. */
 export type VendorNote = Omit<VendorItem, "vendor" | "source" | "stableId">;
 
+/** AWS What's New joins its values in one <category> ("marketing:marchitecture/analytics,general:products/amazon-redshift"). */
+const categoryValues = (categories: string[] = []): string[] =>
+  categories.flatMap((c) => c.split(",").map((v) => v.trim()));
+
 async function fetchRssNotes(feed: DataFeed): Promise<VendorNote[]> {
   const items = await fetchRssFeed(feed.url, vendorText);
   const wanted = feed.categories;
-  return (
-    items
-      // AWS What's New joins its values in one <category> ("marketing:marchitecture/analytics,general:products/amazon-redshift").
-      .filter(
-        (i) => !wanted || i.categories?.some((c) => c.split(",").some((v) => wanted.includes(v.trim()))),
-      )
-      .map((i) => ({
-        id: i.id,
-        title: i.title,
-        link: i.link,
-        // pubDate is a UTC date (Databricks: 00:00:00 GMT), so the ISO date part is the day.
-        date: i.published.slice(0, 10),
-        description: i.description,
-        ...(i.categories ? { categories: i.categories } : {}),
-      }))
-  );
+  return items
+    .filter((i) => !wanted || categoryValues(i.categories).some((c) => wanted.includes(c)))
+    .map((i) => ({
+      id: i.id,
+      title: i.title,
+      link: i.link,
+      // pubDate is a UTC date (Databricks: 00:00:00 GMT), so the ISO date part is the day.
+      date: i.published.slice(0, 10),
+      description: i.description,
+      ...(i.categories ? { categories: i.categories } : {}),
+    }));
 }
 
 const PARSERS: Record<DataFeed["parser"], (feed: DataFeed) => Promise<VendorNote[]>> = {
