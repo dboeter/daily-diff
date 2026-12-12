@@ -37,12 +37,12 @@ export const NO_HIGHLIGHT_NOTE = "No item stands out today.";
 // the Overview's. Every other square is taken, so Data Stack's mark is a circle, in its square's
 // neighbour's color (`.scratch/data-and-ai/spec.md`, Defaults).
 export const REPORTS = {
-  "ai-agents": { emoji: "🟪", color: "#9D7BDB", name: "AI Agents", label: "agents" },
-  "ai-models": { emoji: "🟦", color: "#55ACEE", name: "AI Models & Labs", label: "models" },
-  "ai-policy": { emoji: "🟧", color: "#F4900C", name: "Data & AI Policy", label: "policy" },
   // Id ai-data until the page ids migrate (spec, milestone 6).
   "ai-data": { emoji: "🟨", color: "#FDCB58", name: "Data Platforms", label: "data" },
   "data-stack": { emoji: "🟡", color: "#FDCB58", name: "Data Stack", label: "data-stack" },
+  "ai-agents": { emoji: "🟪", color: "#9D7BDB", name: "AI Agents", label: "agents" },
+  "ai-models": { emoji: "🟦", color: "#55ACEE", name: "AI Models & Labs", label: "models" },
+  "ai-policy": { emoji: "🟧", color: "#F4900C", name: "Data & AI Policy", label: "policy" },
   // Weekly Diff is the article's own name, the maintainer's choice of 2026-11-16: the one name
   // with a cadence word, on a page that has no daily edition.
   "ai-weekly": { emoji: "⬜", color: "#B0B7BF", name: "Weekly Diff", label: "weekly" },
@@ -63,17 +63,17 @@ export const WEEKLY_REPORT_IDS: ReportId[] = ["ai-weekly", "ai-trends"];
 
 /** Each live report in one line, for `llms.txt` (`pnpm manifest`); README's page table says the same. */
 export const REPORT_ABOUT: Record<ReportId, string> = {
+  "ai-data":
+    "Databricks, Snowflake, Azure / Fabric, AWS and GCP: vendor changes that need action, release notes and the vendors' open-source repos",
+  "data-stack":
+    "Releases, hot issues and news of the open-source data stack it tracks, and posts from its blogs",
   "ai-agents": "Releases, hot issues and news of the coding agents and agent tooling it tracks",
   "ai-models":
     "New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models",
   "ai-policy":
     "New data and AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates",
-  "ai-data":
-    "Databricks, Snowflake, Azure / Fabric, AWS and GCP: vendor changes that need action, release notes and the vendors' open-source repos",
-  "data-stack":
-    "Releases, hot issues and news of the open-source data stack it tracks, and posts from its blogs",
   "ai-weekly": "One article on what changed in the week and what it means",
-  "ai-trends": "What is rising: tools, models, papers and the week's most discussed stories",
+  "ai-trends": "What is rising: data and AI tools, models, papers and the week's most discussed stories",
 };
 
 /** A report file's H1. */

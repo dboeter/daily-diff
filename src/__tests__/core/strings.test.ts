@@ -32,6 +32,18 @@ describe("report names", () => {
       expect(REPORTS[id].name).not.toMatch(/daily|weekly|today/i);
   });
 
+  it("reads the data half first, then the AI half, then the shared weekly pages", () => {
+    expect(LIVE_REPORT_IDS).toEqual([
+      "ai-data",
+      "data-stack",
+      "ai-agents",
+      "ai-models",
+      "ai-policy",
+      "ai-weekly",
+      "ai-trends",
+    ]);
+  });
+
   it("gives every report its own square, none the Overview's", () => {
     const marks = [OVERVIEW.emoji, ...LIVE_REPORT_IDS.map((id) => REPORTS[id].emoji)];
     expect(new Set(marks).size).toBe(marks.length);

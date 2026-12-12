@@ -1,5 +1,6 @@
 /**
- * Daily Diff: daily digest for AI agents, data & AI policy and the data engineering stack.
+ * Daily Diff: daily digest of what changed in data & AI: the data platforms and the open-source data
+ * stack, AI agents and models, and data & AI policy.
  *
  * Env vars:
  *   LLM_PROVIDER        - "anthropic" | "openai" | "github-copilot" | "openrouter" (default: anthropic)

@@ -76,18 +76,25 @@ const TOPIC_QUESTIONS = {
           "a dataframe library",
         ],
       },
+      // Data and AI law since 2026-12 (M-26), the scope of the Data & AI Policy page.
       policy: {
-        what: "AI law, regulation, government action and court cases",
-        examples: ["an AI bill or regulation", "a government ban or order", "an AI court case"],
+        what: "Data and AI law, regulation, government action and court cases",
+        examples: [
+          "an AI or data protection bill or regulation",
+          "a privacy fine or ruling",
+          "a government ban or order",
+          "a court case on AI or data",
+        ],
       },
-      // The no-match outcome the Jev docs recommend.
+      // The no-match outcome the Jev docs recommend. Until 2026-12 (M-26) its examples assumed a
+      // story about AI; data and AI have equal standing now.
       other: {
         what: "None of the above",
         examples: [
-          "an opinion essay on AI",
-          "AI's effect on jobs or culture",
+          "an opinion essay on AI or on data work",
+          "the effect of AI or data on jobs or culture",
           "AI-generated content",
-          "a story only loosely about AI",
+          "a story only loosely about data or AI",
         ],
       },
     },

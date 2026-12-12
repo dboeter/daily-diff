@@ -1087,6 +1087,17 @@ describe("report bar", () => {
     expect(bar.indexOf("AI Agents")).toBeLessThan(bar.indexOf("Trends"));
   });
 
+  it("puts the data pages before the AI pages", () => {
+    const bar = renderReportBar(
+      "ai-agents",
+      ["ai-agents", "ai-models", "ai-data", "data-stack"],
+      "2026-12-14",
+      url,
+    );
+    expect(bar.indexOf("Data Platforms")).toBeLessThan(bar.indexOf("Data Stack"));
+    expect(bar.indexOf("Data Stack")).toBeLessThan(bar.indexOf("AI Agents"));
+  });
+
   it("goes under the H1", () => {
     expect(withReportBar("# T 2026-10-12\n\n> meta\n\nbody", "BAR")).toBe(
       "# T 2026-10-12\n\nBAR\n\n> meta\n\nbody",

@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-12T14:45:18.061Z",
+  "generated": "2026-12-12T19:30:03.039Z",
   "labels": {
+    "ai-data": "Data Platforms",
+    "data-stack": "Data Stack",
     "ai-agents": "AI Agents",
     "ai-models": "AI Models & Labs",
     "ai-policy": "Data & AI Policy",
-    "ai-data": "Data Platforms",
-    "data-stack": "Data Stack",
     "ai-weekly": "Weekly Diff",
     "ai-trends": "Trends",
     "ai-hn": "AI Discussions",
@@ -24,20 +24,20 @@
     "ai-trends"
   ],
   "feeds": {
+    "ai-data": "feeds/ai-data.xml",
+    "data-stack": "feeds/data-stack.xml",
     "ai-agents": "feeds/ai-agents.xml",
     "ai-models": "feeds/ai-models.xml",
     "ai-policy": "feeds/ai-policy.xml",
-    "ai-data": "feeds/ai-data.xml",
-    "data-stack": "feeds/data-stack.xml",
     "ai-weekly": "feeds/ai-weekly.xml",
     "ai-trends": "feeds/ai-trends.xml"
   },
   "colors": {
+    "ai-data": "#FDCB58",
+    "data-stack": "#FDCB58",
     "ai-agents": "#9D7BDB",
     "ai-models": "#55ACEE",
     "ai-policy": "#F4900C",
-    "ai-data": "#FDCB58",
-    "data-stack": "#FDCB58",
     "ai-weekly": "#B0B7BF",
     "ai-trends": "#C1694F"
   },
@@ -55,29 +55,29 @@
     {
       "date": "2026-12-12",
       "reports": [
+        "ai-data",
+        "data-stack",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data",
-        "data-stack"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-12-11",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-12-10",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
         "ai-policy",
-        "ai-data",
         "ai-weekly",
         "ai-trends"
       ]
@@ -85,54 +85,54 @@
     {
       "date": "2026-12-09",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-12-08",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-12-06",
       "reports": [
+        "ai-data",
         "ai-agents",
-        "ai-models",
-        "ai-data"
+        "ai-models"
       ]
     },
     {
       "date": "2026-12-05",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-12-04",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-12-03",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
@@ -146,60 +146,60 @@
     {
       "date": "2026-11-29",
       "reports": [
+        "ai-data",
         "ai-agents",
-        "ai-models",
-        "ai-data"
+        "ai-models"
       ]
     },
     {
       "date": "2026-11-28",
       "reports": [
+        "ai-data",
         "ai-agents",
-        "ai-models",
-        "ai-data"
+        "ai-models"
       ]
     },
     {
       "date": "2026-11-27",
       "reports": [
+        "ai-data",
         "ai-agents",
-        "ai-models",
-        "ai-data"
+        "ai-models"
       ]
     },
     {
       "date": "2026-11-26",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-25",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-24",
       "reports": [
+        "ai-data",
         "ai-agents",
-        "ai-models",
-        "ai-data"
+        "ai-models"
       ]
     },
     {
       "date": "2026-11-23",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
         "ai-policy",
-        "ai-data",
         "ai-weekly",
         "ai-trends"
       ]
@@ -207,64 +207,64 @@
     {
       "date": "2026-11-22",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-21",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-20",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-19",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-18",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-17",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-16",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
         "ai-policy",
-        "ai-data",
         "ai-weekly",
         "ai-trends"
       ]
@@ -272,221 +272,221 @@
     {
       "date": "2026-11-15",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-14",
       "reports": [
+        "ai-data",
         "ai-agents",
-        "ai-models",
-        "ai-data"
+        "ai-models"
       ]
     },
     {
       "date": "2026-11-13",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-12",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-11",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-10",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-09",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
         "ai-policy",
-        "ai-data",
         "ai-trends"
       ]
     },
     {
       "date": "2026-11-08",
       "reports": [
+        "ai-data",
         "ai-agents",
-        "ai-models",
-        "ai-data"
+        "ai-models"
       ]
     },
     {
       "date": "2026-11-07",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-06",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-05",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-04",
       "reports": [
+        "ai-data",
         "ai-agents",
-        "ai-models",
-        "ai-data"
+        "ai-models"
       ]
     },
     {
       "date": "2026-11-03",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-11-02",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-data",
         "ai-trends"
       ]
     },
     {
       "date": "2026-11-01",
       "reports": [
+        "ai-data",
         "ai-agents",
-        "ai-models",
-        "ai-data"
+        "ai-models"
       ]
     },
     {
       "date": "2026-10-31",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-10-30",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-10-29",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-10-28",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-10-27",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-10-26",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-data",
         "ai-trends"
       ]
     },
     {
       "date": "2026-10-25",
       "reports": [
+        "ai-data",
         "ai-agents",
-        "ai-models",
-        "ai-data"
+        "ai-models"
       ]
     },
     {
       "date": "2026-10-24",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-10-23",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-models",
-        "ai-policy",
-        "ai-data"
+        "ai-policy"
       ]
     },
     {
       "date": "2026-10-22",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-policy",
-        "ai-data",
         "ai-hn",
         "ai-web",
         "ai-arxiv"
@@ -495,9 +495,9 @@
     {
       "date": "2026-10-21",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-policy",
-        "ai-data",
         "ai-hn",
         "ai-web",
         "ai-arxiv"
@@ -506,9 +506,9 @@
     {
       "date": "2026-10-20",
       "reports": [
+        "ai-data",
         "ai-agents",
         "ai-policy",
-        "ai-data",
         "ai-hn",
         "ai-web",
         "ai-arxiv"
@@ -517,8 +517,8 @@
     {
       "date": "2026-10-19",
       "reports": [
-        "ai-agents",
         "ai-data",
+        "ai-agents",
         "ai-hn",
         "ai-web",
         "ai-trending",

@@ -117,6 +117,21 @@ describe("routeStories", () => {
     expect(judgment.nextCache?.items[s.id]).toMatchObject({ answers: answers("models"), decided: DATE });
   });
 
+  // Data and AI have equal standing (M-26): the off-page topics do not assume a story is about AI.
+  it("asks the policy and other topics for data and AI alike", async () => {
+    const ask = vi.fn(answer("other"));
+    await routeStories([story("q", "Anything")], { apiKey: "k", cache: { items: {} }, dateStr: DATE, ask });
+    const { criteria } = (
+      ask.mock.calls[0]![1] as {
+        topic: { criteria: Record<string, { what: string; examples: string[] }> };
+      }
+    ).topic;
+    const text = (key: string) => [criteria[key]!.what, ...criteria[key]!.examples].join(" | ");
+    expect(text("policy")).toMatch(/data/i);
+    expect(text("other")).toMatch(/data/i);
+    expect(criteria["other"]!.examples).toContain("a story only loosely about data or AI");
+  });
+
   // An opening names tools in passing; the topic is the story's, from its title and description.
   it("does not send a story's article opening", async () => {
     const ask = vi.fn(answer("agents"));

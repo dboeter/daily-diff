@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Social preview (og:image), rendered to site/og-image.png by scripts/render-brand.sh; the Gutter look (AGENTS.md). -->
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&amp;display=block");
+    .title { font: 500 112px "IBM Plex Sans"; fill: #DCE3DE; letter-spacing: -1px; }
+    .tagline { font: 400 31px "IBM Plex Sans"; fill: #8C968F; }
+  </style>
+  <rect width="1200" height="630" fill="#0E1110"/>
+  <g transform="translate(112 195) scale(3.75)">
+    <rect width="64" height="64" rx="14" fill="#1A1F1C"/>
+    <g stroke-width="7" stroke-linecap="round">
+      <path d="M13.5 25.5h15M21 18v15M39.5 25.5h11" stroke="#4CC38A"/>
+      <path d="M13.5 45.5h15M39.5 45.5h4" stroke="#F0716A"/>
+    </g>
+  </g>
+  <text class="title" x="404" y="298">daily diff</text>
+  <text class="tagline" x="409" y="366">What changed overnight in data &amp; AI:</text>
+  <text class="tagline" x="409" y="414">platforms, the data stack, agents, models</text>
+  <text class="tagline" x="409" y="462">and policy, every morning.</text>
+</svg>
