@@ -386,6 +386,19 @@ describe("isDataLaw", () => {
     expect(isDataLaw(item("Data Actions in the cloud"), tokens)).toBe(false);
   });
 
+  it("matches an EU or Dutch item on a data subject of the scope without a data_law entry", () => {
+    expect(isDataLaw(item("EDPB guidelines on pseudonymisation of personal data"), tokens)).toBe(true);
+    expect(
+      isDataLaw(item("AP legt boete op wegens schending van de AVG", "https://ap.nl/", "nl"), tokens),
+    ).toBe(true);
+    expect(isDataLaw(item("Guidelines for general-purpose AI models"), tokens)).toBe(false);
+    // A US news piece on US privacy law is no EU data law, nor an item from elsewhere.
+    expect(
+      isDataLaw(item("New state privacy laws in 2027", "https://cov.com/", "us_federal", true), tokens),
+    ).toBe(false);
+    expect(isDataLaw(item("UK data protection reform", "https://gov.uk/", "other"), tokens)).toBe(false);
+  });
+
   it("skips US government sources but not US news feeds", () => {
     expect(isDataLaw(item("Protecting Kids' Data Act", "https://congress.gov/", "us_federal"), tokens)).toBe(
       false,

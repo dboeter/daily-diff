@@ -301,13 +301,19 @@ const AI_KEYWORD_RE =
 const DATA_KEYWORD_RE =
   /personal data|personal information|data protection|\bprivacy\b(?! Act of 1974)|\bGDPR\b|e-?Privacy|persoonsgegevens|gegevensbescherming|data (?:sharing|access|broker|space|sovereignty|transfer|retention|localization|localisation)|health data|\bEHDS\b|\bData (?:Governance |Union )?Act\b|Dataverordening|datadeling|gegevensdeling|digital sovereignty|digitale soevereiniteit|sovereign cloud|cloud (?:computing|service|provider|sovereignty|switching)|cloudaanbieder|clouddienst|\bNIS ?2\b|Cyber Resilience Act|Cyberbeveiligingswet|cyberweerbaarheid|Digital Omnibus/i;
 
+/** Names a data subject of the policy scope (DATA_KEYWORD_RE, or the Dutch AVG). */
+export const dataKeywordHit = (i: Pick<PolicyItem, "title" | "description">): boolean => {
+  const text = `${i.title} ${i.description}`;
+  return AVG_RE.test(text) || DATA_KEYWORD_RE.test(text);
+};
+
 /**
  * Names AI or a data subject of the scope: the source-side filter (`federalregister.ts`, `congress.ts`,
  * `tweedekamer.ts`, `internetconsultatie.ts`) and, without Jev, the fallback's keyword step.
  */
 export const keywordHit = (i: Pick<PolicyItem, "title" | "description">): boolean => {
   const text = `${i.title} ${i.description}`;
-  return [AI_ACRONYM_RE, AI_KEYWORD_RE, AVG_RE, DATA_KEYWORD_RE].some((re) => re.test(text));
+  return AI_ACRONYM_RE.test(text) || AI_KEYWORD_RE.test(text) || dataKeywordHit(i);
 };
 
 /**
@@ -329,13 +335,20 @@ export const watchlisted = (
 };
 
 /**
- * EU data law (config.yml `policy.data_law`): linked from the data report's EU data law section. Not from a US
- * government source: a US bill can be called "... Data Act". US news feeds still count (Covington on the EU Data Act).
+ * EU data law, linked from the data report's EU data law section: a policy page item that names a
+ * config.yml `policy.data_law` entry, or an EU or Dutch item that names a data subject of the policy scope
+ * (`dataKeywordHit`), whether or not it also names AI. Not from a US government source: a US bill can be
+ * called "... Data Act". US news feeds count only by a `data_law` entry (Covington on the EU Data Act), not
+ * by a keyword: their privacy pieces are mostly US state law.
  */
 export const isDataLaw = (
   i: Pick<PolicyItem, "title" | "description" | "link" | "jurisdiction" | "news">,
   tokens: string[],
-): boolean => !(i.jurisdiction.startsWith("us_") && !i.news) && watchlisted(i, tokens);
+): boolean => {
+  const us = i.jurisdiction.startsWith("us_");
+  if (us && !i.news) return false;
+  return watchlisted(i, tokens) || (!us && i.jurisdiction !== "other" && dataKeywordHit(i));
+};
 
 /** The watchlist of an item's own jurisdiction; Elsewhere has none. */
 const WATCHLIST_OF: Record<Jurisdiction, keyof PolicyConfig["watchlist"] | null> = {
