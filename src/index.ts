@@ -578,21 +578,16 @@ async function main(): Promise<void> {
   // The community feeds' posts no earlier report showed (`unshownPosts`: a post stays in its feed for
   // 7 days, and is news once) are judged before news matching: the release and technical ones are
   // data news candidates (a DuckDB blog post is DuckDB news; a vendor's customer story is not).
-  // Each data page keeps its own state: a post is unshown on its feed's page (config `page`).
+  // Each data page keeps its own state. A post is recorded on the page that showed it: its feed's
+  // (config `page`), or the page of the project that took it as news, which can be the other one. So
+  // a post is unshown only when neither page's state has it from an earlier day.
   const feedPage = new Map(CONFIG.data.community.map((f) => [f.name, f.page]));
   const pageOfPost = (p: CommunityPost): DataPageId => feedPage.get(p.source) ?? "data-stack";
-  const posts = [
-    ...unshownPosts(
-      communityData.posts.filter((p) => pageOfPost(p) === "ai-data"),
-      vendorData.nextState.reported,
-      dateStr,
-    ),
-    ...unshownPosts(
-      communityData.posts.filter((p) => pageOfPost(p) === "data-stack"),
-      dataStackState.reported,
-      dateStr,
-    ),
-  ];
+  const posts = unshownPosts(
+    unshownPosts(communityData.posts, vendorData.nextState.reported, dateStr),
+    dataStackState.reported,
+    dateStr,
+  );
   const communityJudgment = await judgeCommunityPosts(posts, {
     apiKey: process.env["TYPESAFE_API_KEY"],
     cache: loadCommunityVerdicts(),
