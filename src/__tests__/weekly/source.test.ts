@@ -71,6 +71,37 @@ describe("buildWeekSource", () => {
     expect(items).toBe(0);
   });
 
+  it("reads an 'also on' link as a reference: the row's own story is the one item, with its counts", async () => {
+    const hn = candidate({ discussion: "https://news.ycombinator.com/item?id=1" });
+    const lobsters = candidate({
+      source: "Lobste.rs",
+      title: "A story, again",
+      url: "https://example.com/story-again",
+      discussion: "https://lobste.rs/s/abc",
+    });
+    const page = [
+      "## Spotted",
+      "",
+      "| [A story](https://example.com/story) · also on [Lobste.rs](https://lobste.rs/s/abc) · [900 points, 100 comments](https://news.ycombinator.com/item?id=1) | A summary. |",
+      "",
+      "## Claude Code",
+      "",
+      "- A release.",
+      "",
+      "Also on [Lobste.rs](https://lobste.rs/s/abc).",
+    ].join("\n");
+
+    const { text, items } = await buildWeekSource(
+      [day("2026-11-10", [hn, lobsters], { "ai-agents": page })],
+      [],
+      noGitHub,
+    );
+
+    expect(items).toBe(1);
+    expect(text).toContain("digest: shown under AI Agents › Spotted · 900 points, 100 comments");
+    expect(text).not.toContain("A story, again");
+  });
+
   it("lists an item once, on the first day a page showed it", async () => {
     const story = candidate({});
     const page = "## Spotted\n\n| [A story](https://example.com/story) |";

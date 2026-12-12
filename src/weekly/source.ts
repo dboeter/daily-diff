@@ -15,6 +15,7 @@ import {
   OVERVIEW,
   POLICY_REPORT,
   REPORTS,
+  SAME_EVENT,
   SECTIONS,
   SECURITY,
   TRENDS_REPORT,
@@ -80,7 +81,17 @@ const CUT_SUBSECTIONS = new Set(["Takeaway"]);
 /** Row markers the digest's code sets: a security event, a deprecation or behavior change, an AI feature in a data platform. */
 const MARKERS = [SECURITY.marker.trim(), DATA_REPORT.deprecationMarker, DATA_REPORT.aiMarker];
 
-/** A line of a day's pages outside the cut sections, with the headings it stands under. */
+/**
+ * The "also on" links to the lines the same-event check dropped (`alsoText`, `withAlsoLinks`): a
+ * reference, not an item the line shows, so its story would otherwise get the row's counts.
+ */
+const ALSO_TAIL = new RegExp(
+  ` · ${SAME_EVENT.alsoOn} \\[[^\\]]*\\]\\([^)\\s]*\\)(?:, \\[[^\\]]*\\]\\([^)\\s]*\\))*`,
+  "g",
+);
+const isAlsoLine = (line: string): boolean => line.startsWith(`${SAME_EVENT.projectAlsoOn} [`);
+
+/** A line of a day's pages outside the cut sections, with the headings it stands under, without its "also on" links. */
 interface PageLine {
   page: string;
   h2: string;
@@ -127,7 +138,8 @@ function pageLines(day: WeekDay): PageLine[] {
       const subheading = /^### (.+)$/.exec(line)?.[1];
       if (heading !== undefined) [h2, h3] = [heading.trim(), ""];
       else if (subheading !== undefined) h3 = subheading.trim();
-      else if (!CUT_SECTIONS.has(h2)) lines.push({ page: id, h2, h3, line });
+      else if (!CUT_SECTIONS.has(h2) && !isAlsoLine(line))
+        lines.push({ page: id, h2, h3, line: line.replace(ALSO_TAIL, "") });
     }
   }
   return lines;
