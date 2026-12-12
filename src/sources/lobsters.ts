@@ -1,5 +1,5 @@
 /**
- * Lobste.rs AI and database stories fetched via tag-based JSON endpoints (e.g., /t/ai.json),
+ * Lobste.rs AI and data stories fetched via tag-based JSON endpoints (e.g., /t/ai.json),
  * each with the submitter's text or its page's meta description.
  */
 
@@ -45,11 +45,15 @@ const LOBSTERS_DAYS = 2;
  * "MetaLanguage, OCaml programming". `vibecoding` ("Using AI/LLM, coding tools.
  * Don't also tag with `ai`") holds the AI coding stories.
  */
-const TAG_URLS = [
-  "https://lobste.rs/t/ai.json",
-  "https://lobste.rs/t/vibecoding.json",
-  "https://lobste.rs/t/databases.json",
-];
+const AI_TAG_URLS = ["https://lobste.rs/t/ai.json", "https://lobste.rs/t/vibecoding.json"];
+/**
+ * The data half, each with its own `LOBSTERS_TOP`, so a day of high-scoring AI stories does not crowd
+ * it out. Measured 2026-12-12 over the 28 days before: `databases` 23 stories (17 at 5 points, 7 at
+ * 15); `distributed` 16 (13 at 5, 8 at 15; 3 also `databases`), about a third on storage and
+ * databases, the rest (outages, email, networking) left to Jev's topic routing. Left out: `scaling`
+ * (1 story) and `visualization` (3).
+ */
+const DATA_TAG_URLS = ["https://lobste.rs/t/databases.json", "https://lobste.rs/t/distributed.json"];
 
 // ---------------------------------------------------------------------------
 // Response type
@@ -93,10 +97,11 @@ async function withDescription(story: LobstersStory): Promise<LobstersStory> {
 
 export async function fetchLobstersData(): Promise<LobstersData> {
   const seen = new Map<string, LobstersStory>();
+  const dataIds = new Set<string>();
 
   try {
     await Promise.all(
-      TAG_URLS.map(async (tagUrl) => {
+      [...AI_TAG_URLS, ...DATA_TAG_URLS].map(async (tagUrl) => {
         try {
           const resp = await fetch(tagUrl, {
             headers: { "User-Agent": "daily-diff/1.0" },
@@ -109,9 +114,9 @@ export async function fetchLobstersData(): Promise<LobstersData> {
 
           const raw = (await resp.json()) as LobstersApiStory[];
           for (const s of raw) {
-            if (!seen.has(s.short_id)) {
-              seen.set(s.short_id, toLobstersStory(s));
-            }
+            if (!seen.has(s.short_id)) seen.set(s.short_id, toLobstersStory(s));
+            // A story under both halves' tags (`databases` and `ai`) is data's: the AI half has more.
+            if (DATA_TAG_URLS.includes(tagUrl)) dataIds.add(s.short_id);
           }
         } catch (err) {
           console.error(`  [lobsters] ${tagUrl}: ${err}`);
@@ -120,11 +125,15 @@ export async function fetchLobstersData(): Promise<LobstersData> {
     );
 
     const since = nowMs() - LOBSTERS_DAYS * 24 * 60 * 60 * 1000;
-    const stories = await Promise.all(
-      [...seen.values()]
+    const top = (half: LobstersStory[]) =>
+      half
         .filter((s) => new Date(s.publishedAt).getTime() > since)
         .sort((a, b) => b.score - a.score)
-        .slice(0, LOBSTERS_TOP)
+        .slice(0, LOBSTERS_TOP);
+    const all = [...seen.values()];
+    const stories = await Promise.all(
+      [...top(all.filter((s) => !dataIds.has(s.id))), ...top(all.filter((s) => dataIds.has(s.id)))]
+        .sort((a, b) => b.score - a.score)
         .map(withDescription),
     );
 
