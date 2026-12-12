@@ -14,6 +14,7 @@ import {
   nextLog,
   selectSpotted,
   selectTalkedAbout,
+  showingRows,
   splitPool,
   storiesFrom,
 } from "../../spotted/pool.ts";
@@ -855,5 +856,18 @@ describe("flagged stories take their own slot", () => {
       new Set(),
     );
     expect(rows.map((r) => r.id).sort()).toEqual(["hn:o0", "hn:o1", "hn:o2", "hn:sec"]);
+  });
+});
+
+describe("showingRows", () => {
+  it("leaves out the rows of a skipped data page, so they suppress nothing elsewhere", () => {
+    const rows = [
+      { ...story("a"), page: "agents" as const },
+      { ...story("p"), page: "data" as const },
+      { ...story("s"), page: "stack" as const },
+    ];
+    // Data Stack is skipped (no news), Data Platforms publishes.
+    const shown = showingRows(rows, { "ai-data": true, "data-stack": false });
+    expect(shown.map((r) => r.id)).toEqual(["hn:a", "hn:p"]);
   });
 });

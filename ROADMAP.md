@@ -38,17 +38,17 @@ Requirements:
 - [ ] T-223 Banner and social image for Data & AI (to do)
 - [ ] T-224 The digest-wide prompts give data and AI equal standing (to do)
 
-### M-25 Data & AI 4: Trends gets a data half (in review, 4 of 4 tickets done)
+### M-25 Data & AI 4: Trends gets a data half (active, 4 of 4 tickets done)
 
 Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Equal halves: Trends shows what is rising in data as well as in AI. Milestone 4 of 6, see the spec.
 
 Requirements:
 
-- [ ] R1 Trends has a data radar beside the agents radar: a weekly GitHub search over data tool topics, each topic listed in code with the reason it is there, with star thresholds kept or set from a measured week, grouped into categories like the agents radar (open)
-- [ ] R2 Candidates to track suggests data repos too, from the data radar, leaving out repos already in config.yml (open)
-- [ ] R3 Research reads arXiv cs.DB beside cs.AI, cs.CL and cs.LG, and the daily paper ranking judges data papers on equal terms with AI papers; the cs.DB volume per day is measured before it is added and noted in a comment (open)
-- [ ] R4 The Trends Highlights and Signals prompts, trendsFacts and the Weekly Diff's source read the data half as well as the AI half (open)
-- [ ] R5 docs/reports.md, README and AGENTS.md describe the data half, tests cover the new search and section, and pnpm test, lint and typecheck pass (open)
+- [x] R1 Trends has a data radar beside the agents radar: a weekly GitHub search over data tool topics, each topic listed in code with the reason it is there, with star thresholds kept or set from a measured week, grouped into categories like the agents radar (met)
+- [x] R2 Candidates to track suggests data repos too, from the data radar, leaving out repos already in config.yml (met)
+- [x] R3 Research reads arXiv cs.DB beside cs.AI, cs.CL and cs.LG, and the daily paper ranking judges data papers on equal terms with AI papers; the cs.DB volume per day is measured before it is added and noted in a comment (met)
+- [x] R4 The Trends Highlights and Signals prompts, trendsFacts and the Weekly Diff's source read the data half as well as the AI half (met)
+- [x] R5 docs/reports.md, README and AGENTS.md describe the data half, tests cover the new search and section, and pnpm test, lint and typecheck pass (met)
 
 - [x] T-217 A data radar on Trends (done)
 - [x] T-218 Data candidates to track (done)
@@ -152,6 +152,9 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 
 Tickets that are part of no milestone.
 
+- [ ] T-235 Skipped data pages' Spotted rows suppress nothing (in progress)
+- [ ] T-236 candidates.json keeps the lines the same-event check dropped (to do)
+- [ ] T-237 Weekly Diff source reads an 'also on' link as a reference, not an item (to do)
 - [x] T-201 PR review uses the OAuth token, not the new API key (done on 2026-12-10)
 - [x] T-199 Issue bodies: a bare #N rank does not link an old issue (done on 2026-12-10)
 - [x] T-198 Weekly Diff meta line like the other pages; replay childEnv test (done on 2026-12-10)

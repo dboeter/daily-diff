@@ -13,6 +13,7 @@ import type { HnData } from "../sources/hn.ts";
 import type { LobstersData } from "../sources/lobsters.ts";
 import type { DevtoData } from "../sources/devto.ts";
 import type { AlsoLink } from "../core/lines.ts";
+import type { DataPageId } from "../core/config.ts";
 
 export type StorySource = "hn" | "lobsters" | "devto";
 
@@ -332,6 +333,21 @@ export function nextLog(
 /** The pages with a Spotted section, in row-numbering order: `data` is Data Platforms (ai-data), `stack` Data Stack. */
 export const SPOTTED_PAGES = ["agents", "models", "data", "stack"] as const;
 export type SpottedPage = (typeof SPOTTED_PAGES)[number];
+
+/**
+ * The rows that show: a skipped data page (`hasDataNews` false) shows no Spotted rows, so its rows
+ * are neither repeat context nor claimed links for another page's lines.
+ */
+export function showingRows<T extends { page: SpottedPage }>(
+  rows: T[],
+  dataPageHasNews: Record<DataPageId, boolean>,
+): T[] {
+  return rows.filter(
+    (r) =>
+      (r.page !== "data" || dataPageHasNews["ai-data"]) &&
+      (r.page !== "stack" || dataPageHasNews["data-stack"]),
+  );
+}
 
 /**
  * Stories per page and source, sources in this order. No combined score:

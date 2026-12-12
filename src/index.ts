@@ -163,6 +163,7 @@ import {
   saveSpottedLog,
   selectSpotted,
   selectTalkedAbout,
+  showingRows,
   splitPool,
   storiesFrom,
   type SpottedPage,
@@ -775,7 +776,8 @@ async function main(): Promise<void> {
       const talkedIds = new Set(talked.map((t) => t.id));
       return {
         selection: { rows, talked, dropped },
-        shown: [...rows, ...candidates.filter((s) => talkedIds.has(s.id))],
+        // A skipped data page's rows do not show, so they are no line above another row.
+        shown: [...showingRows(rows, dataPageHasNews), ...candidates.filter((s) => talkedIds.has(s.id))],
       };
     },
     {
@@ -789,22 +791,15 @@ async function main(): Promise<void> {
   const { rows: spottedRows, talked: talkedAbout, dropped: spottedDropped } = sameDay.selection;
   for (const s of sameDay.repeats) spottedDropped.set(s.id, "repeat");
   const spottedOf = (page: SpottedPage) => spottedRows.filter((r) => r.page === page);
+  // The rows that suppress other lines and claim links: none of a skipped data page.
+  const shownSpotted = showingRows(spottedRows, dataPageHasNews);
   // Trends' Most discussed leaves out what today's pages show: a skipped data page shows no Spotted
   // rows (a data page with project news is never skipped, nor a models page with a lab post).
   const weekDiscussed = weekly
     ? mostDiscussed(
         spottedLog,
         dateStr,
-        [
-          ...shownNews,
-          ...pool.lab,
-          ...talkedAbout,
-          ...spottedRows.filter(
-            (r) =>
-              (r.page !== "data" || dataPageHasNews["ai-data"]) &&
-              (r.page !== "stack" || dataPageHasNews["data-stack"]),
-          ),
-        ],
+        [...shownNews, ...pool.lab, ...talkedAbout, ...shownSpotted],
         (id) => spottedVerdicts?.items[id]?.answers.topic.choice,
         since,
       )
@@ -821,7 +816,7 @@ async function main(): Promise<void> {
       ...trackedAbove,
       ...keptNewsPosts,
       ...shownNews.map((s) => storyLine(s, "project_news")),
-      ...spottedRows.map((s) => storyLine(s)),
+      ...shownSpotted.map((s) => storyLine(s)),
       ...talkedAbout.map((t): Earlier => ({ id: t.id, kind: "talked_about", title: t.title, url: t.url })),
     ],
     earlierLines: linesSince(shownLines, since, dateStr).map(shownEarlier),
@@ -890,7 +885,7 @@ async function main(): Promise<void> {
             ...trackedAbove,
             ...keptNewsPosts,
             ...shownNews.map((s) => storyLine(s, "project_news")),
-            ...spottedRows.map((s) => storyLine(s)),
+            ...shownSpotted.map((s) => storyLine(s)),
             ...talkedAbout.map((t): Earlier => ({
               id: t.id,
               kind: "talked_about",
@@ -957,10 +952,10 @@ async function main(): Promise<void> {
     ),
     judgment: communityJudgment,
     dropRepeats: dropDiscussionRepeats(page),
-    // Every page's Spotted rows: a post whose link a story on any page shows is a repeat. And a
-    // news post the same-event check dropped: left out of its section, it is no candidate either.
+    // Every shown page's Spotted rows: a post whose link a story on any page shows is a repeat. And
+    // a news post the same-event check dropped: left out of its section, it is no candidate either.
     taken: new Set([
-      ...spottedRows.map((r) => linkKey(r.url)),
+      ...shownSpotted.map((r) => linkKey(r.url)),
       ...dataNewsRepeats.postRepeats.flatMap((id) => {
         const p = postById.get(id);
         return p ? [linkKey(p.url)] : [];
