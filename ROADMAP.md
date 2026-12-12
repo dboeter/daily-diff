@@ -21,7 +21,7 @@ Requirements:
 - [ ] T-226 Old links keep working (to do)
 - [ ] T-227 Check the switch day with a replay (to do)
 
-### M-26 Data & AI 5: the front door says Data & AI (active, 3 of 4 tickets done)
+### M-26 Data & AI 5: the front door says Data & AI (in review, 4 of 4 tickets done)
 
 Request: Refocus the whole daily diff on "Data & AI" (2026-12-11), equal halves, for data & AI practitioners. Milestone 5 of 6, after milestones 2 to 4, see the spec.
 
@@ -36,7 +36,7 @@ Requirements:
 - [x] T-221 Data first in the reading order (done)
 - [x] T-222 README, docs and site copy for Data & AI (done)
 - [x] T-223 Banner and social image for Data & AI (done)
-- [ ] T-224 The digest-wide prompts give data and AI equal standing (in progress)
+- [x] T-224 The digest-wide prompts give data and AI equal standing (done)
 
 ### M-23 Data & AI 2: split the data page into Data Platforms and Data Stack (active, 3 of 4 tickets done)
 
