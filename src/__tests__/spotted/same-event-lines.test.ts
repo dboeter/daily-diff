@@ -505,3 +505,69 @@ describe("review fixes", () => {
     expect(next.items["p"]).toMatchObject({ title: "New stage", shown: DATE });
   });
 });
+
+describe("review round 2", () => {
+  it("compares notes of one kind sharing a link: a same-day BigQuery repeat goes", async () => {
+    const link = "https://cloud.google.com/bigquery/docs/release-notes";
+    const a = line("vendor:a", "vendor_note", "Feature: TabFM 1.1 default model in AI.PREDICT", {
+      url: link,
+    });
+    const b = line("vendor:b", "vendor_note", "Feature: AI.PREDICT now uses TabFM 1.1 by default", {
+      url: link,
+    });
+    const check = await dropLineRepeats([a, b], {
+      ...opts(truth([{ titles: [a.title, b.title], development: "no" }])),
+      earlierDays: [],
+    });
+    expect(check.repeats.map((l) => l.id)).toEqual([b.id]);
+  });
+
+  it("compares only the lab posts the page lists; a dropped one lets the next one in, checked too", async () => {
+    const posts = Array.from({ length: 4 }, (_, i) =>
+      line(`lab:${i}`, "lab_post", `Lab post ${i} about agents ${i === 3 ? "and Hermes v0.23.4" : ""}`, {
+        page: "ai-models",
+      }),
+    );
+    const release = line("release:h@v0.23.4", "release", "Hermes Agent v0.23.4 and agents");
+    const ask = vi.fn(
+      truth([
+        { titles: [release.title, posts[0]!.title], development: "no" },
+        { titles: [release.title, posts[3]!.title], development: "no" },
+      ]),
+    );
+    const check = await dropLineRepeats([release, ...posts], {
+      ...opts(ask),
+      earlierDays: [],
+      caps: { lab_post: 2 },
+    });
+    // Post 0 goes, so post 2 shows; post 3 stays past the cap: never asked, not kept, no context.
+    expect(check.repeats.map((l) => l.id)).toEqual(["lab:0"]);
+    expect(check.kept.map((l) => l.id)).toEqual([release.id, "lab:1", "lab:2"]);
+    const asked = ask.mock.calls.map(([state]) => (state as { title: string }).title);
+    expect(asked).not.toContain(posts[3]!.title);
+  });
+
+  it("checks a list's rows among themselves and against what shows (Most discussed, News & discussion)", async () => {
+    const shown = lineEarlier(line("release:x@v1", "release", "Xtool v1 ships offline mode"));
+    const rows = [
+      { id: "hn:1", title: "Xtool v1 is out with an offline mode", url: "https://a" },
+      { id: "hn:2", title: "Ytool raises funding", url: "https://b" },
+      { id: "hn:3", title: "Ytool funding round closes", url: "https://c" },
+    ];
+    const check = await dropPostRepeats(rows, {
+      ...opts(
+        truth([
+          { titles: [shown.title, rows[0]!.title], development: "no" },
+          { titles: [rows[1]!.title, rows[2]!.title], development: "no" },
+        ]),
+      ),
+      kind: "spotted_story",
+      key: "#discussed",
+      above: [shown],
+      earlierLines: [],
+    });
+    expect(check.repeats).toEqual(["hn:1", "hn:3"]);
+    expect(check.of.get("hn:3")?.id).toBe("hn:2");
+    expect(Object.keys(check.nextCache!.items).every((k) => k.endsWith("#discussed"))).toBe(true);
+  });
+});

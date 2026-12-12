@@ -101,7 +101,7 @@ A line that reports an event another line shows, today or on the last two publis
 _Avoid_: Duplicate (for two lines on one event; a duplicate is one item listed twice)
 
 **Same-event Check**:
-The check that keeps one line per event across every page and kind of content: in code for the same item (a release shown before, a mailed copy of an AI Policy item, a reworded vendor note), by Jev for the same event. A primary source stays over a Hot Issue, and a Hot Issue over a community story; the line that stays links each Repeat it replaced ("also on Hacker News").
+The check that keeps one line per event across the pages' rows and bullets of every kind (not the prose, the standing tables or Trends' ranking tables): in code for the same item (a release shown before, a mailed copy of an AI Policy item, a reworded vendor note), by Jev for the same event. A primary source stays over a Hot Issue, and a Hot Issue over a community story; the line that stays links each Repeat it replaced ("also on Hacker News").
 _Avoid_: Dedup
 
 **Vendor Feed**:

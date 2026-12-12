@@ -211,6 +211,17 @@ export function earlierDayLines(
     .sort((a, b) => b.shown.localeCompare(a.shown) || a.id.localeCompare(b.id));
 }
 
+/** The lines shown from `since` to the day before `dateStr`: Trends' week. */
+export function linesSince(
+  log: ShownLinesLog | null,
+  since: string,
+  dateStr: string,
+): (ShownLine & { id: string })[] {
+  return Object.entries(log?.items ?? {})
+    .filter(([, l]) => l.shown >= since && l.shown < dateStr)
+    .map(([id, l]) => ({ ...l, id }));
+}
+
 /**
  * The log after `dateStr` showed `lines`: today's entries are replaced (a same-day re-run may show
  * other lines), older ones kept SHOWN_LINES_KEEP_DAYS.

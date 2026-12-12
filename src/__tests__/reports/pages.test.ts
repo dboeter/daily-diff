@@ -1818,6 +1818,39 @@ describe("buildDataReport", () => {
       expect(state.reported["post:example.com/passing"]).toBe("2026-10-17");
     });
 
+    it("leaves out a selected row the same-event check drops, renumbers the rest and records it as shown", async () => {
+      generateBody.mockReset();
+      generateBody.mockImplementation(async (prompt: string) => {
+        if (prompt.startsWith("You summarize data platform")) {
+          // Row b is number 1 once row a is dropped.
+          expect(prompt).toContain("1. Snowpark to_polars");
+          expect(prompt).not.toContain("Iceberg table");
+          return "1: Native Polars conversion.";
+        }
+        if (prompt.startsWith("You are the editor")) return PROSE;
+        return reply(prompt);
+      });
+      const seen: string[][] = [];
+      const report = await withCommunity(
+        sections(false),
+        vendorOf([]),
+        community({
+          dropRepeats: async (rows) => {
+            seen.push(rows.map((r) => r.id));
+            return new Set(["post:example.com/a"]);
+          },
+        }),
+      );
+      // Only the selected rows are checked (the recap never was a row).
+      expect(seen).toEqual([["post:example.com/a", "post:example.com/b"]]);
+      expect(report!.content).not.toContain("Iceberg table");
+      expect(report!.content).toContain(
+        "| [Snowpark to_polars](https://example.com/b) | Snowflake on Medium | Native Polars conversion. |",
+      );
+      const state = JSON.parse(fs.readFileSync(stateFile, "utf-8")) as DataState;
+      expect(state.reported["post:example.com/a"]).toBe("2026-10-17");
+    });
+
     it("skips posts an earlier report showed and never makes a report on its own", async () => {
       generateBody.mockReset();
       generateBody.mockImplementation(async (prompt: string) => reply(prompt));

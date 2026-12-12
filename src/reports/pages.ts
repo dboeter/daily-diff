@@ -127,6 +127,7 @@ import {
   type CommunityJudgment,
   type CommunityPost,
   type CommunityVerdicts,
+  type CommunityRow,
 } from "../data/community.ts";
 import type { CommunityFeed } from "../core/config.ts";
 import { saveItemsFile, type AskJev } from "../core/jev.ts";
@@ -850,6 +851,11 @@ export interface CommunityInput {
    * engineering), so a post an agents project shows as news can still be a data row.
    */
   taken: Set<string>;
+  /**
+   * The same-event check over the selected rows (main()'s `dropPostRepeats`): the ids it drops are
+   * not listed, and are recorded as shown with the rest, since their event showed.
+   */
+  dropRepeats?: (rows: CommunityRow[]) => Promise<ReadonlySet<string>>;
   /** main()'s verdicts on every unshown post, made before news matching; without it the builder judges `posts`, with `jev`. */
   judgment?: CommunityJudgment;
   jev?: { apiKey?: string; cache: CommunityVerdicts | null; ask?: AskJev };
@@ -996,7 +1002,12 @@ export async function buildDataReport(
     console.log(`  [data] ${DATA_REPORT.noNewItems}`);
     return null;
   }
-  const posts = selection.rows;
+  const repeated = community.dropRepeats ? await community.dropRepeats(selection.rows) : new Set<string>();
+  // Renumbered: the summaries call and the table read each row's number.
+  const posts = numberRows(
+    selection.rows.filter((r) => !repeated.has(r.id)),
+    items.length + releases.length,
+  );
   const H = DATA_REPORT.headings;
   const rowSummaries =
     items.length + releases.length + posts.length > 0
@@ -1124,7 +1135,7 @@ export async function buildDataReport(
         // The state keys a shown post on its id (`post:<linkKey>`).
         // Every matched post, linked or left out: one left out had its News & discussion chance
         // today, and is not matched as news again on the next days.
-        [...posts, ...community.matchedPosts].map((p) => [p.id, dateStr]),
+        [...selection.rows, ...community.matchedPosts].map((p) => [p.id, dateStr]),
       ),
     },
   };

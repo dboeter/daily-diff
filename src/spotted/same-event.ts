@@ -145,32 +145,32 @@ export const storyLine = (s: Story, kind: LineKind = "spotted_story"): Earlier =
 /** What Jev reads of an earlier line. */
 const sent = (e: Earlier) => ({ title: e.title, site: siteOf(e.url), kind: KIND_LABEL[e.kind] });
 
-const STORY_KINDS: ReadonlySet<LineKind> = new Set([
-  "project_news",
-  "spotted_story",
-  "talked_about",
-  "feed_post",
-]);
+/** Community stories: two sharing a link are copies, which the selection shows once. */
+const STORY_KINDS: ReadonlySet<LineKind> = new Set(["project_news", "spotted_story", "talked_about"]);
+
+const areCopies = (a: Pick<Earlier, "kind">, b: Pick<Earlier, "kind">): boolean =>
+  STORY_KINDS.has(a.kind) && STORY_KINDS.has(b.kind);
 
 /**
  * A line of another kind linking what `item` links: the same item, whatever its title (an HN story
- * on a release or a lab post). Two stories sharing a link are copies the selection shows once, and
- * notes of one kind may share a link (every BigQuery note of a day has one), so neither counts.
+ * on a release or a lab post, a feed post a story took as news). Notes of one kind may share a link
+ * (every BigQuery note of a day has one): they are compared by Jev like any other line.
  */
 const isSameLink = (item: Pick<Earlier, "kind" | "url">, e: Pick<Earlier, "kind" | "url">): boolean =>
-  e.kind !== item.kind &&
-  !(STORY_KINDS.has(e.kind) && STORY_KINDS.has(item.kind)) &&
-  linkKey(e.url) === linkKey(item.url);
+  e.kind !== item.kind && !areCopies(item, e) && linkKey(e.url) === linkKey(item.url);
 
 /**
- * `item`'s `earlier` list: the candidates that are no copy of it (its id or its link), trimmed to
- * the SAME_EVENT_MAX_EARLIER most similar (`mostSimilar`, rarity over `corpus`), most similar first;
- * a line of another kind with its link (`isSameLink`) heads it, and makes it a repeat unasked.
+ * `item`'s `earlier` list: the candidates that are no copy of it (its id, or a story on its link),
+ * trimmed to the SAME_EVENT_MAX_EARLIER most similar (`mostSimilar`, rarity over `corpus`), most
+ * similar first; a line of another kind on its link (`isSameLink`) heads it, and makes it a repeat
+ * unasked.
  */
 function earlierFor(item: Judged, candidates: Earlier[], corpus: string[]): Earlier[] {
   const own = linkKey(item.url);
   const linked = candidates.find((e) => e.id !== item.id && isSameLink(item, e));
-  const others = candidates.filter((e) => e.id !== item.id && linkKey(e.url) !== own);
+  const others = candidates.filter(
+    (e) => e.id !== item.id && e !== linked && !(areCopies(item, e) && linkKey(e.url) === own),
+  );
   const similar = mostSimilar(prefilterText(item), others, prefilterText, corpus).map((c) => c.item);
   return linked ? [linked, ...similar].slice(0, SAME_EVENT_MAX_EARLIER) : similar;
 }
@@ -462,21 +462,21 @@ export async function dropSameDayRepeats<T>(
 }
 
 /**
- * The data report's News & discussion candidates (the feed posts no project took as news), after
- * Spotted selection: each against `above`, what shows today (the Tracked lines, project news, the
- * Spotted and talked-about rows), the candidates before it, and `earlierLines`. A repeat is no
- * candidate (main() adds its link to `taken`); the selection's caps take the next post.
+ * A listed section's rows after its selection, each against `above` (what shows today), the rows
+ * before it and `earlierLines`: the data report's News & discussion rows (`kind` feed_post, under
+ * `<id>#post`), and on a weekly run Trends' Most discussed (community stories, under
+ * `<id>#discussed`, against the lines shown since the last Trends page). A repeat is not listed.
  */
 export async function dropPostRepeats(
   posts: NewsPost[],
-  opts: JudgeOpts & { above: Earlier[]; earlierLines: Earlier[] },
+  opts: JudgeOpts & { above: Earlier[]; earlierLines: Earlier[]; kind?: LineKind; key?: string },
 ): Promise<{
   repeats: string[];
   of: Map<string, Earlier>;
   trace: Map<string, Record<string, unknown>>;
   nextCache: SameEventVerdicts | null;
 }> {
-  const order = posts.map((p): Earlier => ({ ...p, kind: "feed_post" }));
+  const order = posts.map((p): Earlier => ({ ...p, kind: opts.kind ?? "feed_post" }));
   const corpus = corpusOf([...opts.above, ...order, ...opts.earlierLines]);
   const asked = order
     .map((line, i) => ({
@@ -485,7 +485,7 @@ export async function dropPostRepeats(
     }))
     .filter((a) => a.earlier.length > 0);
   if (!asked.length) return { repeats: [], of: new Map(), trace: new Map(), nextCache: opts.cache };
-  const judged = await judgeAgainst(asked, opts, "#post");
+  const judged = await judgeAgainst(asked, opts, opts.key ?? "#post");
   const repeated = asked.filter((a) => judged.isRepeat(a.line));
   console.log(
     `  [same-event] Removed ${repeated.length} of ${posts.length} News & discussion candidates as repeats`,
@@ -513,6 +513,7 @@ export interface LineTraceRow {
 }
 
 export interface LineCheck {
+  /** The lines that show: not dropped, and within their kind's cap. */
   kept: Line[];
   repeats: Line[];
   /** A repeat's line shown today (by the repeat's id). */
@@ -538,51 +539,87 @@ export const lineEarlier = (l: Line): Earlier => ({
  */
 export async function dropLineRepeats(
   lines: Line[],
-  opts: JudgeOpts & { earlierDays: Earlier[] },
+  /**
+   * `caps`: per kind, the lines its section lists (the lab posts: LAB_POSTS_MAX). Only those are
+   * compared, and context for the rest: one past the cap does not show. A dropped one lets the next
+   * in, which is checked in another pass (saved verdicts make the rest of the pass free).
+   */
+  opts: JudgeOpts & { earlierDays: Earlier[]; caps?: Partial<Record<LineKind, number>> },
 ): Promise<LineCheck> {
   const order = lines
     .map((l, i) => ({ l, i }))
     .sort((a, b) => KIND_RANK[a.l.kind] - KIND_RANK[b.l.kind] || a.i - b.i)
     .map(({ l }) => l);
-  const today = order.map(lineEarlier);
-  const corpus = corpusOf([...today, ...opts.earlierDays]);
-  const lists = order.map((l, i) =>
-    earlierFor(today[i]!, [...today.slice(0, i), ...opts.earlierDays], corpus),
-  );
-  const asked = order.flatMap((l, i) => (lists[i]!.length ? [{ line: today[i]!, earlier: lists[i]! }] : []));
-  const judged = await judgeAgainst(asked, opts);
-  const repeatIds = new Set(asked.filter((a) => judged.isRepeat(a.line)).map((a) => a.line.id));
-  // A repeat's today match must itself be kept, else its "also on" link would go nowhere.
-  const of = new Map(
-    [...matchesOf(asked.filter((a) => repeatIds.has(a.line.id)))].filter(([, m]) => !repeatIds.has(m.id)),
-  );
-  const trace = order.map((l, i): LineTraceRow => {
-    const best = lists[i]![0];
-    const repeat = repeatIds.has(l.id);
+  const caps = opts.caps ?? {};
+  let cache = opts.cache;
+  let extra = new Map<LineKind, number>();
+  for (;;) {
+    // The lines that can show: per capped kind, its cap plus one per line of it dropped so far.
+    const seen = new Map<LineKind, number>();
+    const active = order.filter((l) => {
+      const cap = caps[l.kind];
+      if (cap === undefined) return true;
+      const n = (seen.get(l.kind) ?? 0) + 1;
+      seen.set(l.kind, n);
+      return n <= cap + (extra.get(l.kind) ?? 0);
+    });
+    const today = active.map(lineEarlier);
+    const corpus = corpusOf([...today, ...opts.earlierDays]);
+    const lists = active.map((l, i) =>
+      earlierFor(today[i]!, [...today.slice(0, i), ...opts.earlierDays], corpus),
+    );
+    const asked = active.flatMap((l, i) =>
+      lists[i]!.length ? [{ line: today[i]!, earlier: lists[i]! }] : [],
+    );
+    const judged = await judgeAgainst(asked, { ...opts, cache });
+    if (cache) cache = judged.nextCache;
+    const repeatIds = new Set(asked.filter((a) => judged.isRepeat(a.line)).map((a) => a.line.id));
+    const dropped = new Map<LineKind, number>();
+    for (const l of active)
+      if (caps[l.kind] !== undefined && repeatIds.has(l.id))
+        dropped.set(l.kind, (dropped.get(l.kind) ?? 0) + 1);
+    const activeOf = (kind: LineKind) => active.filter((l) => l.kind === kind).length;
+    const more = [...dropped].some(
+      ([kind, n]) =>
+        n > (extra.get(kind) ?? 0) && order.filter((l) => l.kind === kind).length > activeOf(kind),
+    );
+    if (more) {
+      extra = dropped;
+      continue;
+    }
+    // A repeat's today match must itself be kept, else its "also on" link would go nowhere.
+    const of = new Map(
+      [...matchesOf(asked.filter((a) => repeatIds.has(a.line.id)))].filter(([, m]) => !repeatIds.has(m.id)),
+    );
+    const trace = active.map((l, i): LineTraceRow => {
+      const best = lists[i]![0];
+      const repeat = repeatIds.has(l.id);
+      return {
+        id: l.id,
+        kind: l.kind,
+        page: l.page,
+        title: l.title,
+        earlier: lists[i]!.map((e) => `${e.title} (${e.kind}, ${e.day ?? opts.dateStr})`),
+        ...(lists[i]!.length ? judged.traceFields(today[i]!) : {}),
+        repeat,
+        ...(repeat && best ? { of: { id: best.id, title: best.title, day: best.day ?? opts.dateStr } } : {}),
+      };
+    });
+    const activeIds = new Set(active.map((l) => l.id));
+    console.log(`  [same-event] Dropped ${repeatIds.size} of ${active.length} Tracked lines as repeats`);
     return {
-      id: l.id,
-      kind: l.kind,
-      page: l.page,
-      title: l.title,
-      earlier: lists[i]!.map((e) => `${e.title} (${e.kind}, ${e.day ?? opts.dateStr})`),
-      ...(lists[i]!.length ? judged.traceFields(today[i]!) : {}),
-      repeat,
-      ...(repeat && best ? { of: { id: best.id, title: best.title, day: best.day ?? opts.dateStr } } : {}),
+      kept: lines.filter((l) => activeIds.has(l.id) && !repeatIds.has(l.id)),
+      repeats: lines.filter((l) => repeatIds.has(l.id)),
+      of,
+      trace,
+      nextCache: opts.cache ? cache : null,
     };
-  });
-  console.log(`  [same-event] Dropped ${repeatIds.size} of ${lines.length} Tracked lines as repeats`);
-  return {
-    kept: lines.filter((l) => !repeatIds.has(l.id)),
-    repeats: lines.filter((l) => repeatIds.has(l.id)),
-    of,
-    trace,
-    nextCache: judged.nextCache,
-  };
+  }
 }
 
 /** A story a step dropped, with the line it repeats when that line shows today. */
 export interface StoryDrop {
-  step: "earlier_days" | "news" | "same_day" | "discussion";
+  step: "earlier_days" | "news" | "same_day" | "discussion" | "discussed";
   /** A story, or a feed post the news step dropped. */
   story: Pick<Story, "id" | "title">;
   of?: Earlier;

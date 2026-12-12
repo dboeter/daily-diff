@@ -52,10 +52,10 @@ Two layers: code for the same item, Jev for the same event.
 
 ## As built (T-168), where it differs from the design
 
-- **Five steps, not one pass.** Stories are dropped and refilled at three points of the pipeline already (before news matching, in the news pools, after Spotted selection), so the check runs where each kind is decided: the Tracked lines after the fetch, then those steps with the Tracked lines as context, then the News & discussion candidates. The order is the design's "which line stays".
+- **Six steps, not one pass.** Stories are dropped and refilled at three points of the pipeline already (before news matching, in the news pools, after Spotted selection), so the check runs where each kind is decided: the Tracked lines after the fetch, then those steps with the Tracked lines as context, then Trends' Most discussed (weekly) and News & discussion (in the data report's builder, after its selection). The order is the design's "which line stays".
 - **No refill of a Tracked section**, except the lab posts (every new post is checked, so the next one takes a dropped one's row): the others list everything new, with no cap to fill.
 - **Same link**: a line of another kind on the same link is the same item, dropped without a call (a story on a release; the review of round 1 found these passed unchecked).
-- **Not compared**: Trends (rankings, pair 6), a project's own repo on GitHub Trending as News, and the security banner until it is built (T-152).
+- **Not compared**: the prose (Highlights, Signals, the Weekly Diff article), the standing tables, Trends' ranking tables (Radar, OpenRouter usage, Hugging Face, Research, Candidates to track; pair 6), a project's own repo on GitHub Trending as News, and the security banner until it is built (T-152). Trends' Most discussed is compared.
 - **Cost**: about 2.2 times the estimate (below): about 67,000 Jev tokens on a night with nothing saved.
 
 ## Lab run (T-168, 2026-12-12)
