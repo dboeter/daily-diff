@@ -180,6 +180,8 @@ The projects Daily Diff follows by name. The lists live in `config.yml`, and a p
 | DuckDB             | [duckdb/duckdb](https://github.com/duckdb/duckdb)                                                 |
 | Polars             | [pola-rs/polars](https://github.com/pola-rs/polars)                                               |
 | Trino              | [trinodb/trino](https://github.com/trinodb/trino)                                                 |
+| Apache Spark       | [apache/spark](https://github.com/apache/spark)                                                   |
+| Apache Arrow       | [apache/arrow](https://github.com/apache/arrow)                                                   |
 | Great Expectations | [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations) |
 | Soda Core          | [sodadata/soda-core](https://github.com/sodadata/soda-core)                                       |
 | OpenLineage        | [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage)                             |

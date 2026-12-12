@@ -88,6 +88,12 @@ Checked live on 2026-12-12 with the digest's own fetcher and parser (`fetchOk`, 
 | Uber Engineering                    | Its feed answers 406                                                           |
 | Data Elixir                         | 1 item in its feed, none in 60 days                                            |
 
+## Data projects to track (milestone 1)
+
+Shown to the maintainer on 2026-12-12 with their stable GitHub releases from 2026-09-12 to 2026-12-12. Approved: **Apache Spark** (required) and **Apache Arrow** (apache/arrow, 2). Not picked: the AI data tools LanceDB (5), Qdrant (5), Milvus (13) and Unstructured (19), since the maintainer does not know them; Apache Hudi (2), Apache Paimon (2) and Apache Superset (2). Left out before the list: ClickHouse (100 releases in 90 days, too noisy), Chroma (none since 2026-05), Airbyte (none since 2025-10).
+
+Spark publishes no GitHub releases, only tags, and a final tag points at its last rc commit. The maintainer chose tag-based releases now over news only: a repo with `releases: tags` reads its stable tags and dates each the day a run first sees it (`src/core/tag-releases.ts`). DataFusion, Flink, pgvector and sqlglot are tags-only too, so they could be tracked the same way later.
+
 ## Defaults
 
 The maintainer did not decide these. Each can be overruled at its milestone.

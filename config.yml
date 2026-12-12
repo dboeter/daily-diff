@@ -21,6 +21,9 @@
 # Optional keywords: terms to match in news items. They replace the display
 # name and repo name (the full owner/repo always matches). Set them when the
 # name is a common word.
+# Optional releases: tags, for a repo that publishes no GitHub releases: its
+# stable tags stand in, each dated the day a run first sees it
+# (digests/tag-releases-state.json; adding a repo reports none of its history).
 
 agents:
   title: Coding agents & assistants
@@ -236,6 +239,22 @@ data_stack:
     - id: trino
       repo: trinodb/trino
       name: Trino
+    # The engine under Databricks. It publishes no GitHub releases, only tags
+    # (v4.3.0, v4.2.1 in the 90 days to 2026-12-12, plus -rc and -preview
+    # tags the tag filter drops), and its issues live in JIRA: releases: tags.
+    # Bare "spark" is an ordinary word, an email app and a payments brand.
+    - id: spark
+      repo: apache/spark
+      name: Apache Spark
+      releases: tags
+      keywords: [apache spark, pyspark, spark sql, spark connect, spark structured streaming]
+    # The columnar format under Polars, DuckDB and Spark: 2 stable releases in
+    # the 90 days to 2026-12-12 (Java, Go and JS release from their own repos).
+    # Bare "arrow" is an ordinary word.
+    - id: arrow
+      repo: apache/arrow
+      name: Apache Arrow
+      keywords: [apache arrow, pyarrow, arrow flight]
     # Data quality, lineage and catalogs (platform engineering & governance).
     - id: great-expectations
       repo: great-expectations/great_expectations

@@ -18,6 +18,7 @@ interface RawRepoEntry {
   repo: string;
   name: string;
   keywords?: string[];
+  releases?: unknown;
 }
 
 interface RawSection {
@@ -157,11 +158,17 @@ export interface RadarConfig extends Record<SectionKey, SectionConfig> {
 // ---------------------------------------------------------------------------
 
 export function toRepoConfig(e: RawRepoEntry): RepoConfig {
+  if (e.releases !== undefined && e.releases !== "tags") {
+    throw new Error(
+      `config.yml: ${e.id}.releases must be "tags" or absent, not ${JSON.stringify(e.releases)}`,
+    );
+  }
   return {
     id: e.id,
     repo: e.repo,
     name: e.name,
     ...(e.keywords?.length ? { keywords: e.keywords.map(String) } : {}),
+    ...(e.releases === "tags" ? { releases: "tags" as const } : {}),
   };
 }
 
