@@ -1299,14 +1299,16 @@ async function main(): Promise<void> {
     counts: SPOTTED.counts(t.source, t.points, t.comments),
   }));
   console.log(`  Saved ${saveFile(JSON.stringify(talkedFile, null, 2), dateStr, "talked-about.json")}`);
+  // Every fetched item, shown or not: the releases, hot issues and lab posts as fetched, before the
+  // same-event check dropped its repeats.
   const candidates = buildCandidates({
-    agents: [...agentFetches, ...infraFetches],
+    agents: [...fetchedAgents, ...fetchedInfra],
     data: DATA_SECTION_KEYS.flatMap((key, i) =>
-      dataFetches[i]!.map((p) => ({ ...p, page: DATA_PAGE_OF_SECTION[key] })),
+      fetchedData[i]!.map((p) => ({ ...p, page: DATA_PAGE_OF_SECTION[key] })),
     ),
     // Yesterday's stories the cap alone cut are in today's Spotted pool too.
     stories: [...stories, ...carried],
-    labs: shownLabs,
+    labs: labPostsWithStoryText(fetchedLabs, [...stories, ...carried]),
     catalog: modelCatalog,
     // Read after buildModelsPage saved it, so today's rows count as new.
     modelsState: loadReportedState(MODELS_STATE_FILE),
