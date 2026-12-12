@@ -1,6 +1,6 @@
 /**
  * Notifications — reads manifest.json and sends a Telegram message with links
- * to the latest reports, and a Teams card with the data report's highlights.
+ * to the latest reports, and a Teams card with the two data pages' highlights.
  * Each channel skips silently if its secrets are not set.
  *
  * Env vars:
@@ -13,7 +13,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { COMING_UP, GOING_AWAY, isReportId, REPORT_LABELS, REPORTS, WORDMARK } from "../core/strings.ts";
+import {
+  COMING_UP,
+  GOING_AWAY,
+  isReportId,
+  REPORT_LABELS,
+  REPORTS,
+  WORDMARK,
+  type ReportId,
+} from "../core/strings.ts";
 import type { ComingUpEntry } from "../reports/coming-up.ts";
 import type { ReportHighlights } from "../reports/prompts-pages.ts";
 import { MANIFEST_FILE } from "./manifest.ts";
@@ -103,17 +111,19 @@ export function buildMessage(
   return lines.join("\n");
 }
 
-const TEAMS_REPORT_ID = "ai-data";
+/** The Teams post's pages: both data pages, Data Platforms first (`.scratch/data-and-ai/spec.md`). */
+const TEAMS_REPORT_IDS = ["ai-data", "data-stack"] as const satisfies ReportId[];
 
 /**
  * The webhook body for a Teams Workflows trigger: a `message` envelope around
  * one Adaptive Card (connectors/teams, "Microsoft Teams - Webhook": contentUrl
  * must be null). Version 1.2 matches Microsoft's webhook samples and is the
- * first with RichTextBlock.
+ * first with RichTextBlock. Each data page with Highlights gets its name, its Highlights and an
+ * action that opens it; a page without Highlights (skipped, or none) is left out.
  */
-export function buildTeamsCard(date: string, highlights: string[], pagesUrl?: string) {
+export function buildTeamsCard(date: string, highlights: ReportHighlights, pagesUrl?: string) {
   const PAGES_URL = resolvePagesUrl(pagesUrl);
-  const { emoji, name } = REPORTS[TEAMS_REPORT_ID];
+  const pages = TEAMS_REPORT_IDS.filter((id) => highlights[id]?.length);
   return {
     type: "message",
     attachments: [
@@ -126,26 +136,30 @@ export function buildTeamsCard(date: string, highlights: string[], pagesUrl?: st
           version: "1.2",
           body: [
             { type: "TextBlock", text: WORDMARK, isSubtle: true, size: "Small", wrap: true },
-            {
-              type: "TextBlock",
-              text: `${emoji} ${name}`,
-              weight: "Bolder",
-              size: "Medium",
-              spacing: "Small",
-              wrap: true,
-            },
             { type: "TextBlock", text: date, isSubtle: true, spacing: "None", wrap: true },
-            // A TextBlock parses Markdown (`*`, `_`, `[x](y)`, a leading `- `), which
-            // LLM-written highlights can contain by accident; a TextRun is plain
-            // text, so the highlight needs no escaping.
-            ...highlights.map((h) => ({
-              type: "RichTextBlock",
-              inlines: [{ type: "TextRun", text: gutterLine(h) }],
-            })),
+            ...pages.flatMap((id) => [
+              {
+                type: "TextBlock",
+                text: `${REPORTS[id].emoji} ${REPORTS[id].name}`,
+                weight: "Bolder",
+                size: "Medium",
+                spacing: "Medium",
+                wrap: true,
+              },
+              // A TextBlock parses Markdown (`*`, `_`, `[x](y)`, a leading `- `), which
+              // LLM-written highlights can contain by accident; a TextRun is plain
+              // text, so the highlight needs no escaping.
+              ...highlights[id]!.map((h) => ({
+                type: "RichTextBlock",
+                inlines: [{ type: "TextRun", text: gutterLine(h) }],
+              })),
+            ]),
           ],
-          actions: [
-            { type: "Action.OpenUrl", title: "Open report", url: `${PAGES_URL}/#${date}/${TEAMS_REPORT_ID}` },
-          ],
+          actions: pages.map((id) => ({
+            type: "Action.OpenUrl",
+            title: `Open ${REPORTS[id].name}`,
+            url: `${PAGES_URL}/#${date}/${id}`,
+          })),
         },
       },
     ],
@@ -153,15 +167,14 @@ export function buildTeamsCard(date: string, highlights: string[], pagesUrl?: st
 }
 
 /**
- * Posts the data report's card. Never throws: the report is already published,
+ * Posts the data pages' card. Never throws: the reports are already published,
  * so a Teams failure is logged and noted in the step summary, not a failed run.
  */
 export async function sendTeams(date: string, highlights: ReportHighlights | null): Promise<void> {
   const webhookUrl = process.env["TEAMS_WEBHOOK_URL"] ?? "";
   if (!webhookUrl) return;
-  const items = highlights?.[TEAMS_REPORT_ID];
-  if (!items?.length) {
-    console.log(`[notify] No ${TEAMS_REPORT_ID} highlights for ${date} — skipping Teams.`);
+  if (!TEAMS_REPORT_IDS.some((id) => highlights?.[id]?.length)) {
+    console.log(`[notify] No data page highlights for ${date} — skipping Teams.`);
     return;
   }
   let error: string | null = null;
@@ -169,7 +182,7 @@ export async function sendTeams(date: string, highlights: ReportHighlights | nul
     const res = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(buildTeamsCard(date, items)),
+      body: JSON.stringify(buildTeamsCard(date, highlights ?? {})),
     });
     // Microsoft documents no success status for the Workflows trigger, so any 2xx
     // counts. The body is cut: an error page can be kilobytes of HTML.

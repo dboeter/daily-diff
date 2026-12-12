@@ -14,10 +14,11 @@ import type { ReportedState } from "../core/report-state.ts";
 import type { TrendingRepo } from "../trending/compose.ts";
 import type { Story } from "../spotted/pool.ts";
 import { SPOTTED } from "../core/strings.ts";
+import type { DataPageId } from "../core/config.ts";
 import { labPosts } from "./pages.ts";
 
 export interface Candidate {
-  page: "ai-agents" | "ai-models" | "ai-data" | "ai-policy" | "spotted";
+  page: "ai-agents" | "ai-models" | DataPageId | "ai-policy" | "spotted";
   kind:
     | "release"
     | "hot-issue"
@@ -66,8 +67,8 @@ export type ProjectItems = Pick<
 export interface CandidateSources {
   /** The agents and infra projects: page ai-agents. */
   agents: ProjectItems[];
-  /** Every data project of every section: page ai-data. */
-  data: ProjectItems[];
+  /** Every data project of every section, with its section's data page. */
+  data: (ProjectItems & { page: DataPageId })[];
   stories: Story[];
   labs: LabsFetchResult[];
   catalog: ModelCatalog | null;
@@ -75,6 +76,8 @@ export interface CandidateSources {
   modelsState: ReportedState | null;
   trending: TrendingRepo[];
   posts: CommunityPost[];
+  /** A community post's data page: its feed's (config `page`). */
+  pageOfPost: (post: CommunityPost) => DataPageId;
   /** Every new policy item before selection (`NewItems.candidates`). */
   policy: PolicyItem[];
   /** Every new vendor note before selection (`NewItems.candidates`). */
@@ -102,7 +105,7 @@ const modelCandidate = (m: { id: string; name: string; created: string }, text: 
 });
 
 function projectCandidates(
-  page: "ai-agents" | "ai-data",
+  page: "ai-agents" | DataPageId,
   { config, releases, previews, hotIssues, weekReleases = [] }: ProjectItems,
 ): Candidate[] {
   return [
@@ -140,7 +143,7 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
   const fetchedToday = new Set(s.vendor.map((i) => i.id));
   return [
     ...s.agents.flatMap((p) => projectCandidates("ai-agents", p)),
-    ...s.data.flatMap((p) => projectCandidates("ai-data", p)),
+    ...s.data.flatMap((p) => projectCandidates(p.page, p)),
     ...s.stories.map((story): Candidate => ({
       page: "spotted",
       kind: "story",
@@ -178,7 +181,7 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
       text: textOf(r.description),
     })),
     ...s.posts.map((p): Candidate => ({
-      page: "ai-data",
+      page: s.pageOfPost(p),
       kind: "community-post",
       source: p.source,
       title: p.title,

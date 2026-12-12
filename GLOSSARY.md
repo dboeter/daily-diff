@@ -18,7 +18,7 @@ The set of reports of one cadence published for one day; there is a Daily Digest
 _Avoid_: Edition, run output
 
 **Daily Digest**:
-The digest published every day: AI Agents, AI Models & Labs, AI Policy and Data Engineering.
+The digest published every day: AI Agents, AI Models & Labs, AI Policy, Data Platforms and Data Stack.
 
 **Weekly Digest**:
 The digest published once a week, alongside that day's Daily Digest: the Trends page.
@@ -65,12 +65,12 @@ The Overview's list of the day's most-discussed community stories that no page s
 The Overview's list of the day's most-discussed policy-topic community stories, beside Also talked about and not competing with it for slots.
 
 **Coming up**:
-The dated items of the next 30 days: AI Policy's deadlines and calendar dates, the data page's Action required dates, Stealth Model expiries. All pages' items are listed on the Overview and in the Telegram message; AI Policy also ends with its own.
+The dated items of the next 30 days: AI Policy's deadlines and calendar dates, Data Platforms' Action required dates, Stealth Model expiries. All pages' items are listed on the Overview and in the Telegram message; AI Policy also ends with its own.
 
 ### Tracking
 
 **Tracked Project**:
-One named entry on a repo list in `config.yml` (Agents and Infra on the AI Agents page; Databricks, Snowflake and the open-source stack on Data Engineering), followed for its releases, hot issues and news whether or not its repo has any.
+One named entry on a repo list in `config.yml` (Agents and Infra on the AI Agents page; Databricks and Snowflake on Data Platforms; the open-source stack on Data Stack), followed for its releases, hot issues and news whether or not its repo has any.
 _Avoid_: Repo, agent (for a list entry)
 
 **Repo**:
@@ -105,15 +105,15 @@ The check that keeps one line per event across the pages' rows and bullets of ev
 _Avoid_: Dedup
 
 **Vendor Feed**:
-A data platform's release notes (Databricks, Snowflake, Azure / Fabric, BigQuery) read by the data report, one item per note; a Snowflake behavior-change bundle is one item that returns when its status moves.
+A data platform's release notes (Databricks, Snowflake, Azure / Fabric, BigQuery) read by Data Platforms, one item per note; a Snowflake behavior-change bundle is one item that returns when its status moves.
 _Avoid_: Blog, vendor news
 
 **Community Feed**:
-An engineering blog or newsletter (RSS or Atom) the data report reads; a post about a Tracked Project is its News Item, the rest Jev judges for News & discussion. Not a Vendor Feed: it carries no release notes.
+An engineering blog or newsletter (RSS or Atom) a data page reads, the one its `page` in `config.yml` names; a post about a Tracked Project is its News Item, the rest Jev judges for News & discussion. Not a Vendor Feed: it carries no release notes.
 _Avoid_: Blog feed, source
 
 **News & discussion**:
-The data report's section of Community Feed posts Jev kept that are no Tracked Project's News Item, one row per post, each shown once. Not Spotted, which holds community stories from Hacker News, Lobste.rs and Dev.to.
+A data page's section of Community Feed posts Jev kept that are no Tracked Project's News Item, one row per post, each shown once. Not Spotted, which holds community stories from Hacker News, Lobste.rs and Dev.to.
 _Avoid_: Blogs, Reading list
 
 **Quiet**:

@@ -49,7 +49,7 @@ import { newItems } from "../src/core/report-state.ts";
 const LAB_DIR = path.join(".scratch", "same-event-all", "lab");
 const VERDICTS_FILE = path.join(LAB_DIR, "verdicts.json");
 const REPORT_FILE = path.join(LAB_DIR, "report.md");
-const PAGES = ["ai-agents", "ai-models", "ai-policy", "ai-data", "ai-trends"];
+const PAGES = ["ai-agents", "ai-models", "ai-policy", "ai-data", "data-stack", "ai-trends"];
 
 interface Candidate {
   page: string;
@@ -321,9 +321,19 @@ async function main(): Promise<void> {
     );
     cache = shown.nextCache;
     const kept = new Set(shown.kept.map((s) => s.id));
+    // The data news pool spans both data pages (one pool, split onto two pages in 2026-12).
+    const poolPages: Record<string, string[]> = {
+      "ai-agents": ["ai-agents"],
+      "ai-data": ["ai-data", "data-stack"],
+    };
     const keptOf = (kind: LineKind, page?: string) =>
       stories
-        .filter((s) => s.kind === kind && kept.has(s.story.id) && (!page || s.page === page))
+        .filter(
+          (s) =>
+            s.kind === kind &&
+            kept.has(s.story.id) &&
+            (!page || (poolPages[page] ?? [page]).includes(s.page)),
+        )
         .map((s) => s.story);
     const newsDrops: { story: Story; of?: Earlier }[] = [];
     const news: Story[] = [];

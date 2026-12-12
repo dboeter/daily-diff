@@ -1019,7 +1019,7 @@ async function fetchReport(date, report) {
 }
 
 // The phone's page list uses short names; any other report keeps its label without a leading "AI ".
-const SHORT_LABELS = { 'ai-agents': 'Agents', 'ai-models': 'Models', 'ai-policy': 'Policy', 'ai-data': 'Data' };
+const SHORT_LABELS = { 'ai-agents': 'Agents', 'ai-models': 'Models', 'ai-policy': 'Policy', 'ai-data': 'Platforms', 'data-stack': 'Stack' };
 const shortLabel = (id) => SHORT_LABELS[id] ?? (LABELS[id] || id).replace(/^AI /, '');
 
 // A day's JSON file (highlights.json, talked-about.json, coming-up.json), fetched once. A missing

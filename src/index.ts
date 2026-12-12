@@ -176,6 +176,7 @@ import {
   saveSpottedVerdicts,
   spottedTraceFile,
   PAGE_OF_TOPIC,
+  topicProbability,
 } from "./spotted/topics.ts";
 import {
   judgeSecurityStories,
@@ -735,7 +736,8 @@ async function main(): Promise<void> {
   };
   const probabilityOf = (s: Story): number | undefined => {
     const topic = routing.topics.get(s.id);
-    return topic ? routing.judgment.verdicts.get(s.id)?.answers.topic.probabilities?.[topic] : undefined;
+    const answers = routing.judgment.verdicts.get(s.id)?.answers;
+    return topic && answers ? topicProbability(answers, topic) : undefined;
   };
   // Spotted rows and the Overview's policy list and "Also talked about" (stories routed to a topic
   // with no page); a row that repeats an event shown above it today (project news first) is removed
@@ -1288,7 +1290,9 @@ async function main(): Promise<void> {
   console.log(`  Saved ${saveFile(JSON.stringify(talkedFile, null, 2), dateStr, "talked-about.json")}`);
   const candidates = buildCandidates({
     agents: [...agentFetches, ...infraFetches],
-    data: dataFetches.flat(),
+    data: DATA_SECTION_KEYS.flatMap((key, i) =>
+      dataFetches[i]!.map((p) => ({ ...p, page: DATA_PAGE_OF_SECTION[key] })),
+    ),
     // Yesterday's stories the cap alone cut are in today's Spotted pool too.
     stories: [...stories, ...carried],
     labs: shownLabs,
@@ -1297,6 +1301,7 @@ async function main(): Promise<void> {
     modelsState: loadReportedState(MODELS_STATE_FILE),
     trending: trendingData.trendingRepos,
     posts: communityData.posts,
+    pageOfPost,
     policy: policyData.candidates ?? [],
     vendor: vendorData.candidates ?? [],
     actions: vendorData.nextState.actions ?? {},

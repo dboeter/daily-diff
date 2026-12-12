@@ -322,6 +322,7 @@ const LABEL_COLORS: Record<string, string> = {
   models: "7c3aed",
   policy: "1d4ed8",
   data: "0d9488",
+  "data-stack": "14b8a6",
   trends: "f9a825",
   weekly: "6b7280",
 };
