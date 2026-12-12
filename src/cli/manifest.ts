@@ -140,6 +140,15 @@ export function escapeXml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+/**
+ * Each invisible format character (Unicode Cf: the emoji joiner U+200D, bidi controls, U+FEFF) as a
+ * character reference. A reader decodes it to the same text: the XML parser outside CDATA, the HTML
+ * renderer inside it. The committed feed then holds no raw invisible character, which Gate 0 refuses.
+ */
+export function escapeFormatChars(s: string): string {
+  return s.replace(/\p{Cf}/gu, (c) => `&#x${c.codePointAt(0)!.toString(16).toUpperCase()};`);
+}
+
 async function getReportContent(date: string, report: string): Promise<ReportContent> {
   const filePath = path.join(DIGESTS_DIR, date, `${report}.md`);
 
@@ -221,27 +230,27 @@ async function buildFeedXml(
   }
   const itemsXml = itemXmlChunks.join("\n");
 
-  return (
+  return escapeFormatChars(
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n` +
-    `  <channel>\n` +
-    `    <title>${escapeXml(title)}</title>\n` +
-    `    <link>${SITE_URL}</link>\n` +
-    `    <description>${escapeXml(FEED_DESCRIPTION)}</description>\n` +
-    `    <language>en</language>\n` +
-    // RSS 2.0 caps a channel image at 144 px wide and takes no SVG: feed-icon.png is favicon.svg rendered at 144.
-    `    <image>\n` +
-    `      <url>${SITE_URL}/feed-icon.png</url>\n` +
-    `      <title>${escapeXml(title)}</title>\n` +
-    `      <link>${SITE_URL}</link>\n` +
-    `      <width>144</width>\n` +
-    `      <height>144</height>\n` +
-    `    </image>\n` +
-    `    <atom:link href="${SITE_URL}/${feedPath}" rel="self" type="application/rss+xml"/>\n` +
-    `    <lastBuildDate>${buildDate}</lastBuildDate>\n` +
-    itemsXml +
-    `\n  </channel>\n` +
-    `</rss>\n`
+      `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n` +
+      `  <channel>\n` +
+      `    <title>${escapeXml(title)}</title>\n` +
+      `    <link>${SITE_URL}</link>\n` +
+      `    <description>${escapeXml(FEED_DESCRIPTION)}</description>\n` +
+      `    <language>en</language>\n` +
+      // RSS 2.0 caps a channel image at 144 px wide and takes no SVG: feed-icon.png is favicon.svg rendered at 144.
+      `    <image>\n` +
+      `      <url>${SITE_URL}/feed-icon.png</url>\n` +
+      `      <title>${escapeXml(title)}</title>\n` +
+      `      <link>${SITE_URL}</link>\n` +
+      `      <width>144</width>\n` +
+      `      <height>144</height>\n` +
+      `    </image>\n` +
+      `    <atom:link href="${SITE_URL}/${feedPath}" rel="self" type="application/rss+xml"/>\n` +
+      `    <lastBuildDate>${buildDate}</lastBuildDate>\n` +
+      itemsXml +
+      `\n  </channel>\n` +
+      `</rss>\n`,
   );
 }
 

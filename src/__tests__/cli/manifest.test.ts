@@ -1,6 +1,13 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
-import { toRfc822, escapeXml, selectFeedItems, buildLlmsTxt, FEED_DESCRIPTION } from "../../cli/manifest.ts";
+import {
+  toRfc822,
+  escapeXml,
+  escapeFormatChars,
+  selectFeedItems,
+  buildLlmsTxt,
+  FEED_DESCRIPTION,
+} from "../../cli/manifest.ts";
 import { LIVE_REPORT_IDS } from "../../core/strings.ts";
 
 // ---------------------------------------------------------------------------
@@ -68,6 +75,15 @@ describe("escapeXml", () => {
 // ---------------------------------------------------------------------------
 // selectFeedItems
 // ---------------------------------------------------------------------------
+
+describe("escapeFormatChars", () => {
+  it("writes an invisible format character as a character reference, which a reader decodes", () => {
+    // The technologist emoji is two emoji joined by U+200D; an archived Trends heading has it.
+    expect(escapeFormatChars("<h3>🧑\u200d💻 Coding</h3>")).toBe("<h3>🧑&#x200D;💻 Coding</h3>");
+    expect(escapeFormatChars("a\u202eb\ufeffc")).toBe("a&#x202E;b&#xFEFF;c");
+    expect(escapeFormatChars("plain — text ✓")).toBe("plain — text ✓");
+  });
+});
 
 describe("selectFeedItems", () => {
   const entries = [

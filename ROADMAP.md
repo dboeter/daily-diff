@@ -5,17 +5,17 @@
 
 ## Milestones
 
-### M-27 Data & AI 6: migrate the page ids (in review, 3 of 3 tickets done)
+### M-27 Data & AI 6: migrate the page ids (active, 3 of 3 tickets done)
 
 Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Migrate the ai-* page ids, last, low priority. The id names its half; the shared pages drop the prefix. Milestone 6 of 6, see the spec.
 
 Requirements:
 
-- [ ] R1 Four page ids change: ai-data to data-platforms, ai-policy to policy, ai-trends to trends, ai-weekly to weekly; ai-agents, ai-models and data-stack stay. From the switch day, new days write the new file names (open)
-- [ ] R2 Old links keep working: web UI routes (#<date>/ai-data), latest/<old id>.md, feeds/<old id>.xml and the MCP server's report type argument accept the old ids, by alias or redirect (open)
-- [ ] R3 The archive's days before the switch keep their files as they are and stay readable in the web UI and through the MCP server (open)
-- [ ] R4 State, issue retention, highlights.json, coming-up.json, Telegram and the Teams post carry over the switch day: no item is lost or shown twice because of the rename, checked by a replay of a recorded day under the new ids (open)
-- [ ] R5 A grep for the four old ids finds them only in the alias and archive code, their tests, docs/reports.md's archive section (which names the switch date) and dated history; pnpm test, lint and typecheck pass (open)
+- [x] R1 Four page ids change: ai-data to data-platforms, ai-policy to policy, ai-trends to trends, ai-weekly to weekly; ai-agents, ai-models and data-stack stay. From the switch day, new days write the new file names (met)
+- [x] R2 Old links keep working: web UI routes (#<date>/ai-data), latest/<old id>.md, feeds/<old id>.xml and the MCP server's report type argument accept the old ids, by alias or redirect (met)
+- [x] R3 The archive's days before the switch keep their files as they are and stay readable in the web UI and through the MCP server (met)
+- [x] R4 State, issue retention, highlights.json, coming-up.json, Telegram and the Teams post carry over the switch day: no item is lost or shown twice because of the rename, checked by a replay of a recorded day under the new ids (met)
+- [x] R5 A grep for the four old ids finds them only in the alias and archive code, their tests, docs/reports.md's archive section (which names the switch date) and dated history; pnpm test, lint and typecheck pass (met)
 
 - [x] T-225 Rename the four page ids (done)
 - [x] T-226 Old links keep working (done)

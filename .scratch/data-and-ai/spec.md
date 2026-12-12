@@ -1,6 +1,6 @@
 # Data & AI: one digest, two equal halves
 
-Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed in Roadbook, M-22 to M-27, one per milestone below. Milestones 1 (M-22, the sources), 2 (M-23, the split), 3 (M-24, Data & AI Policy), 4 (M-25, Trends' data half) and 5 (M-26, the front door) were built on 2026-12-12; the page-id migration (M-27) is not built.
+Status: direction decided on 2026-12-11 (brainstorm with the maintainer). Six milestones are filed in Roadbook, M-22 to M-27, one per milestone below. All six were built on 2026-12-12: 1 (M-22, the sources), 2 (M-23, the split), 3 (M-24, Data & AI Policy), 4 (M-25, Trends' data half), 5 (M-26, the front door) and 6 (M-27, the page-id migration, live from 2026-12-13).
 
 ## Why
 
