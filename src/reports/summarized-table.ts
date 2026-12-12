@@ -1,5 +1,5 @@
 /**
- * Code-rendered tables with LLM row summaries (trending, AI Policy, the
+ * Code-rendered tables with LLM row summaries (trending, Data & AI Policy, the
  * data report's vendor tables). A row's number is set once, when the report's
  * final order is chosen (`numberRows`, or trending's `selectTrendingReport`);
  * the summaries prompt lists the rows by that number, the model answers
@@ -98,7 +98,7 @@ const INPUT_TALK_RE =
 
 /**
  * The summaries without their sentences about the model's input, each one logged. On 2026-10-28
- * the only AI Policy row ended "The provided text does not specify any direct implications for
+ * the only Data & AI Policy row ended "The provided text does not specify any direct implications for
  * organisations that deploy AI." A summary left with no sentence is dropped, so its row shows
  * the description.
  */

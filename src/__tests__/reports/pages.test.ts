@@ -945,7 +945,7 @@ describe("buildPolicyReport", () => {
     const file = path.join(dir, "state.json");
     const report = await buildPolicyReport(data([item]), "00:00", "2026-10-14", file);
     expect(report?.id).toBe("ai-policy");
-    expect(report?.content).toContain("# AI Policy 2026-10-14");
+    expect(report?.content).toContain("# Data & AI Policy 2026-10-14");
     expect(report?.content).toContain(
       "H.\n\n---\n\n## EU\n\n| Date | Item | Source | Stage | Summary |\n| :--- | :--- | :--- | :--- | :--- |\n" +
         "| 2026-10-09 | [AI Act guidelines](https://example.eu/a) | European Commission | — | The AI Office published guidelines. |",
@@ -1627,7 +1627,7 @@ describe("buildDataReport", () => {
     ];
     const content = (await build(sections(false), vendorOf([]), dataLawOf(policy)))!.content;
     expect(content).toContain(
-      "## EU data law\n\n- [Data Act: guidance on smart contracts](https://example.eu/data-act) — AI Policy, Guidance",
+      "## EU data law\n\n- [Data Act: guidance on smart contracts](https://example.eu/data-act) — Data & AI Policy, Guidance",
     );
     expect(content).not.toContain("https://example.eu/ai-act");
   });
@@ -1641,7 +1641,7 @@ describe("buildDataReport", () => {
     const policy = [policyItem("nis2", "NIS2 implementing act adopted")];
     const content = (await build(sections(false), vendorOf([]), dataLawOf(policy)))!.content;
     expect(content).toContain(
-      "## EU data law\n\n- [NIS2 implementing act adopted](https://example.eu/nis2) — AI Policy",
+      "## EU data law\n\n- [NIS2 implementing act adopted](https://example.eu/nis2) — Data & AI Policy",
     );
   });
 

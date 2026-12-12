@@ -38,7 +38,7 @@ export const NO_HIGHLIGHT_NOTE = "No item stands out today.";
 export const REPORTS = {
   "ai-agents": { emoji: "🟪", color: "#9D7BDB", name: "AI Agents", label: "agents" },
   "ai-models": { emoji: "🟦", color: "#55ACEE", name: "AI Models & Labs", label: "models" },
-  "ai-policy": { emoji: "🟧", color: "#F4900C", name: "AI Policy", label: "policy" },
+  "ai-policy": { emoji: "🟧", color: "#F4900C", name: "Data & AI Policy", label: "policy" },
   "ai-data": { emoji: "🟨", color: "#FDCB58", name: "Data Engineering", label: "data" },
   // Weekly Diff is the article's own name, the maintainer's choice of 2026-11-16: the one name
   // with a cadence word, on a page that has no daily edition.
@@ -64,7 +64,7 @@ export const REPORT_ABOUT: Record<ReportId, string> = {
   "ai-models":
     "New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models",
   "ai-policy":
-    "New AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates",
+    "New data and AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates",
   "ai-data": "Vendor changes that need action, release notes and the open-source data stack",
   "ai-weekly": "One article on what changed in the week and what it means",
   "ai-trends": "What is rising: tools, models, papers and the week's most discussed stories",
@@ -307,7 +307,7 @@ export const DATA_REPORT = {
   actionTableHeader: "| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |",
   /** Marks an AI feature in a data platform (`aiInData`) in the Item cell. */
   aiMarker: "🤖",
-  /** The last section, code only: links to today's AI Policy items that are EU data law. */
+  /** The last section, code only: links to today's Data & AI Policy items that are EU data law. */
   dataLawHeading: "EU data law",
   noNewItems: "No vendor items, releases, hot issues or news in the tracked data projects, skipping report.",
 } as const;

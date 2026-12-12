@@ -298,7 +298,7 @@ describe("buildWeekSource", () => {
     expect(text).toContain("text: (the source gave no text)");
   });
 
-  it("ends with the Trends tables and AI Policy's latest Coming up, without the model's prose", async () => {
+  it("ends with the Trends tables and Data & AI Policy's latest Coming up, without the model's prose", async () => {
     const trends = [
       "# Trends 2026-11-16",
       "",
@@ -342,7 +342,7 @@ describe("buildWeekSource", () => {
         "| # | Model | Tokens |",
         "| 1 | [a/model](https://openrouter.ai/a/model) | 2.55T |",
         "",
-        "===== 2026-11-16 · AI Policy: dates (code-rendered) =====",
+        "===== 2026-11-16 · Data & AI Policy: dates (code-rendered) =====",
         "",
         "## Coming up",
         "",

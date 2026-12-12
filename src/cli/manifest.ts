@@ -85,7 +85,7 @@ export function buildLlmsTxt(): string {
   );
   return `# Daily Diff
 
-> A digest of AI coding agents, AI models and labs, AI policy (EU, the Netherlands, the US) and the data engineering stack, as plain Markdown. The daily pages appear by about 05:00 Amsterdam time, the weekly ones on Mondays.
+> A digest of AI coding agents, AI models and labs, data & AI policy (EU, the Netherlands, the US) and the data engineering stack, as plain Markdown. The daily pages appear by about 05:00 Amsterdam time, the weekly ones on Mondays.
 
 Every page is a Markdown file. A day's pages are at \`${SITE_URL}/digests/YYYY-MM-DD/<id>.md\`, with the day in China Standard Time. Some pages skip a day with nothing new; manifest.json lists the pages each day has. Code renders the tables, dates, statuses and counts; a model writes the prose.
 

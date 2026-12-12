@@ -368,8 +368,10 @@ data:
       cap: 2
 
 # ── Policy ────────────────────────────────────────────────────────────────────
-# The daily AI Policy report (ai-policy): AI legislation, regulation and
-# official guidance in the EU, the Netherlands and the US.
+# The daily Data & AI Policy report (ai-policy): data and AI legislation, regulation
+# and official guidance in the EU, the Netherlands and the US. In scope: AI; data
+# protection and privacy; data sharing and access; cloud and data sovereignty; the
+# cybersecurity rules that bind data platforms (NIS2, the CRA).
 #   reader_profile  who the report is for; Jev's US impact question reads it
 #   watchlist       files that always appear when they move, per jurisdiction;
 #                   an item naming an entry skips the Jev drop (lists may be empty)
@@ -387,12 +389,12 @@ data:
 #                   Rijksoverheid platform's feeds take their search as JSON)
 
 policy:
-  # The sector examples are illustrations only: clients span many sectors.
+  # Read by the policy prompts and by Jev's US impact question.
   reader_profile: >-
-    An AI practitioner based in the Netherlands, advising commercial companies of
-    roughly 500–1,500 employees across many sectors (e.g. retail, insurance,
-    banking), mostly serving the Dutch market. They deploy and integrate AI built
-    by others, largely from US vendors.
+    A data and AI practitioner in the Netherlands: a data engineer, data scientist
+    or AI engineer who builds data platforms and deploys AI in EU organisations,
+    on US clouds and data platforms (Databricks, Snowflake, Azure, AWS, Google
+    Cloud) and with models largely from US vendors.
   # Watchlisted items are always kept. Text is matched against each item's title,
   # description and link.
   watchlist:

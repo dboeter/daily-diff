@@ -49,7 +49,7 @@ export const CUT_MARK = " […cut]";
  * day differ in their first sentence, well within them.
  */
 const TITLE_KEY_CHARS = 30;
-/** An AI Policy jurisdiction row: Date, Item, Source, Stage, Summary (an archived page: Date, Source, Title, Stage, Summary, the stage in the same cell). Its other tables have fewer cells and no stage. */
+/** A Data & AI Policy jurisdiction row: Date, Item, Source, Stage, Summary (an archived page: Date, Source, Title, Stage, Summary, the stage in the same cell). Its other tables have fewer cells and no stage. */
 const POLICY_ROW_CELLS = 5;
 const POLICY_STAGE_CELL = 3;
 /** A row's markers stand right before its link text: two markers with their spaces take 6 characters. */
@@ -157,7 +157,7 @@ function shownOn(lines: PageLine[], c: Candidate, byTitle: boolean): PageLine | 
   );
 }
 
-/** The Stage cell of an AI Policy row: code-rendered, and not in `candidates.json`. */
+/** The Stage cell of a Data & AI Policy row: code-rendered, and not in `candidates.json`. */
 function policyStage(row: string): string {
   const cells = row.replace(/^\|\s*|\s*\|$/g, "").split(/\s+\|\s+/);
   const stage = (cells.length === POLICY_ROW_CELLS ? cells[POLICY_STAGE_CELL] : undefined) ?? "";
@@ -313,19 +313,19 @@ async function itemBlock(
 const dayBlock = (date: string, name: string, body: string): string =>
   `===== ${date} · ${name} =====\n\n${body}`;
 
-/** AI Policy's Coming up table of the last day that has one; "" when no day does. */
+/** Data & AI Policy's Coming up table of the last day that has one; "" when no day does. */
 function latestComingUp(days: WeekDay[]): string {
   let block = "";
   for (const day of days) {
     const upcoming = section(day.pages["ai-policy"] ?? "", POLICY_REPORT.deadlinesHeading);
-    if (upcoming) block = dayBlock(day.date, "AI Policy: dates (code-rendered)", upcoming);
+    if (upcoming) block = dayBlock(day.date, "Data & AI Policy: dates (code-rendered)", upcoming);
   }
   return block;
 }
 
 /**
  * The items the week's pages showed, each once, on the first day it was shown, with its source
- * text and the digest's code-written facts; then the weekly Trends tables and AI Policy's latest
+ * text and the digest's code-written facts; then the weekly Trends tables and Data & AI Policy's latest
  * Coming up, which code renders. A vendor note that is also an open Action required row is
  * listed once, as the note, with the row's end date.
  *

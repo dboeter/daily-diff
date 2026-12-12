@@ -1,5 +1,5 @@
 /**
- * AI Policy relevance: Jev scores each new item, code weighs the answers
+ * Data & AI Policy relevance: Jev scores each new item, code weighs the answers
  * into keep/drop and an order (the ArXiv `relevanceOf` pattern), and the
  * answers are cached per item id in `digests/policy-verdicts.json` so an item
  * is asked once (a stage item once per stage). Without Jev, watchlisted items and keyword hits are kept.
@@ -126,7 +126,7 @@ const BASE_QUESTIONS = {
  * US items only; `reader` (config.yml `policy.reader_profile`) is in `state`
  * only for them, since unused state costs accuracy. A score of magnitude, not
  * kind: a direct or an indirect impact can be either level. Examples name no
- * sector: the reader's clients span many.
+ * sector: the organisations the reader works in span many.
  */
 const IMPACT_CRITERIA = [
   {
@@ -159,14 +159,14 @@ const IMPACT_CRITERIA = [
 const IMPACT_QUESTION = {
   type: "score",
   instructions:
-    "How much is the US measure in `title` and `description` expected to affect `reader`, their clients and colleagues, directly or indirectly?",
+    "How much is the US measure in `title` and `description` expected to affect `reader` and the organisations they work in, directly or indirectly?",
   criteria: IMPACT_CRITERIA,
 };
 /** A news or commentary piece reports on a development rather than being a measure itself. */
 const NEWS_IMPACT_QUESTION = {
   ...IMPACT_QUESTION,
   instructions:
-    "How much is the US development reported in `title` and `description` expected to affect `reader`, their clients and colleagues, directly or indirectly?",
+    "How much is the US development reported in `title` and `description` expected to affect `reader` and the organisations they work in, directly or indirectly?",
 };
 
 /** The Jev request for one item; also the baseline of `scripts/jev-lab.ts`. */

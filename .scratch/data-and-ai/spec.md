@@ -23,14 +23,14 @@ Daily Diff reads as an AI digest with data engineering tacked on, though its mai
 
 ## The pages
 
-| Half   | Page             | Id now      | Id after the migration | Cadence                   |
-| ------ | ---------------- | ----------- | ---------------------- | ------------------------- |
-| Data   | Data Platforms   | `ai-data`   | `data-platforms`       | daily                     |
-| Data   | Data Stack (new) | –           | `data-stack`           | daily; Mondays if thin    |
-| AI     | AI Agents        | `ai-agents` | `ai-agents`            | daily                     |
-| AI     | AI Models & Labs | `ai-models` | `ai-models`            | daily                     |
-| Shared | Data & AI Policy | `ai-policy` | `policy`               | daily                     |
-| Shared | Weekly Diff      | `ai-weekly` | `weekly`               | Mondays                   |
+| Half   | Page             | Id now      | Id after the migration | Cadence                        |
+| ------ | ---------------- | ----------- | ---------------------- | ------------------------------ |
+| Data   | Data Platforms   | `ai-data`   | `data-platforms`       | daily                          |
+| Data   | Data Stack (new) | –           | `data-stack`           | daily; Mondays if thin         |
+| AI     | AI Agents        | `ai-agents` | `ai-agents`            | daily                          |
+| AI     | AI Models & Labs | `ai-models` | `ai-models`            | daily                          |
+| Shared | Data & AI Policy | `ai-policy` | `policy`               | daily                          |
+| Shared | Weekly Diff      | `ai-weekly` | `weekly`               | Mondays                        |
 | Shared | Trends           | `ai-trends` | `trends`               | Mondays, a data and an AI half |
 
 **Data Platforms**: Highlights, Action required, the Databricks, Snowflake and cloud (Azure / Fabric, AWS, GCP) vendor tables with the vendor-owned repos (`databricks`, `snowflake` in `config.yml`), their releases this week, platform stories in Spotted and the EU data law links.
@@ -60,37 +60,37 @@ The maintainer did not decide these. Each can be overruled at its milestone.
 
 ## Milestone 3: the Jev lab, AI only against data & AI (2026-12-12)
 
-Before the new keep question shipped, `scripts/jev-lab.ts` judged the policy items of seven publication days both ways. The old judgment is the AI-only question over the items the old sources fetch (`pool-before.json`, fetched by the code of `main` at `a2a8129`). The new judgment is the data & AI question over the items the widened sources fetch (`pool.json`, this branch). Both pools were fetched on 2026-12-12, as a first run sees them. The old answers came from the saved production verdicts where the item was at the same stage (140 items), and Jev answered the rest (17 old, 174 new). The counts are Jev keeps; watchlisted items are kept whatever Jev says and are counted apart.
+Before the new keep question shipped, `scripts/jev-lab.ts` judged the policy items of seven publication days both ways. The old judgment is the AI-only question over the items the old sources fetch (`pool-before.json`, fetched by the code of `main` at `a2a8129`). The new judgment is the data & AI question over the items the widened sources fetch (`pool.json`, this branch). Both pools were fetched on 2026-12-12, as a first run sees them. The old answers came from the saved production verdicts where the item was at the same stage (140 items), and Jev answered the rest (17 old, 174 new). The new answers for the 35 US items were asked again once the new `reader_profile` was written, since Jev's US impact question reads it; the table holds those. The counts are Jev keeps; watchlisted items are kept whatever Jev says and are counted apart.
 
-| Published | Old: items | Old: kept | New: items | New: kept | Watchlisted | Kept only new | Kept only old |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-11 | 30 | 2 | 31 | 4 | 0 | 2 | 0 |
-| 2026-12-10 | 35 | 3 | 37 | 6 | 1 | 4 | 1 |
-| 2026-12-09 | 26 | 4 | 28 | 7 | 0 | 3 | 0 |
-| 2026-12-08 | 24 | 3 | 27 | 8 | 0 | 5 | 0 |
-| 2026-12-07 | 26 | 3 | 27 | 5 | 0 | 2 | 0 |
-| 2026-12-06 | 3 | 0 | 3 | 0 | 0 | 0 | 0 |
-| 2026-12-05 | 7 | 0 | 7 | 0 | 0 | 0 | 0 |
-| **7 days** | **151** | **15** | **160** | **30** | **1** | **16** | **1** |
+| Published  | Old: items | Old: kept | New: items | New: kept | Watchlisted | Kept only new | Kept only old |
+| ---------- | ---------- | --------- | ---------- | --------- | ----------- | ------------- | ------------- |
+| 2026-12-11 | 30         | 2         | 31         | 4         | 0           | 2             | 0             |
+| 2026-12-10 | 35         | 3         | 37         | 7         | 1           | 4             | 0             |
+| 2026-12-09 | 26         | 4         | 28         | 7         | 0           | 3             | 0             |
+| 2026-12-08 | 24         | 3         | 27         | 8         | 0           | 5             | 0             |
+| 2026-12-07 | 26         | 3         | 27         | 5         | 0           | 2             | 0             |
+| 2026-12-06 | 3          | 0         | 3          | 0         | 0           | 0             | 0             |
+| 2026-12-05 | 7          | 0         | 7          | 0         | 0           | 0             | 0             |
+| **7 days** | **151**    | **15**    | **160**    | **31**    | **1**       | **16**        | **0**         |
 
 Older stage items in the new pool, still open or recently moved, add 7 more keeps: five Have your say initiatives on the European Health Data Space and NIS2 (2026-11-19 … 12-02) and the internetconsultatie on "Wet verwerking persoonsgegevens COA" (2026-11-30). The old searches did not find them.
 
-So the page keeps about twice as many items: 6 a weekday instead of 3, on these days. The one item only the old judgment kept is a Politico US piece on Nvidia and Microsoft lobbying against open-weight AI rules (relevance 0.53 under the old question, just under the bar under the new one).
+So the page keeps about twice as many items: 6 a weekday instead of 3, on these days. No item the old judgment kept is lost. Under the old reader profile one was: a Politico US piece on Nvidia and Microsoft lobbying against open-weight AI rules, which sat at the bar (0.53) both times and is kept under the final profile.
 
 A sample of the items only the new judgment keeps:
 
-| Published | Item | Source | Relevance |
-| --- | --- | --- | --- |
-| 2026-12-11 | Frequently asked questions on the implementation of the conformity assessment regime under the Cyber Resilience Act | European Commission | 0.74 |
-| 2026-12-10 | Burgers krijgen vaak geen antwoord op verzoek inzage, klaagt AP | Binnenlands Bestuur | 0.62 |
-| 2026-12-10 | Unanimous Supreme Court Adopts Broad Reading of VPPA "Consumer" in Salazar v. Paramount Global | Covington Inside Privacy | 0.65 |
-| 2026-12-10 | Motie van het lid Dassen over digitale soevereiniteit voor het ICC door volledig gebruik van Europese digitale dienstverleners | Tweede Kamer | 0.56 |
-| 2026-12-09 | Hawley introduces AI data center moratorium bill | Politico US | 0.56 |
-| 2026-12-09 | European Health Data Space – common specifications for the harmonised software components of EHR systems | Have your say | 0.74 |
-| 2026-12-08 | Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act | European Commission | 0.87 |
-| 2026-12-08 | Motie van het lid Martens-America over de persoonsgegevens van winkeldieven | Tweede Kamer | 0.53 |
-| 2026-12-07 | US encryption push unnerves Europe's cybersecurity apparatus | Politico Europe | 0.61 |
-| 2026-11-24 | Common incident reporting templates under the NIS2 Directive | Have your say | 0.75 |
+| Published  | Item                                                                                                                           | Source                   | Relevance |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------ | --------- |
+| 2026-12-11 | Frequently asked questions on the implementation of the conformity assessment regime under the Cyber Resilience Act            | European Commission      | 0.74      |
+| 2026-12-10 | Burgers krijgen vaak geen antwoord op verzoek inzage, klaagt AP                                                                | Binnenlands Bestuur      | 0.62      |
+| 2026-12-10 | Unanimous Supreme Court Adopts Broad Reading of VPPA "Consumer" in Salazar v. Paramount Global                                 | Covington Inside Privacy | 0.66      |
+| 2026-12-10 | Motie van het lid Dassen over digitale soevereiniteit voor het ICC door volledig gebruik van Europese digitale dienstverleners | Tweede Kamer             | 0.56      |
+| 2026-12-09 | Hawley introduces AI data center moratorium bill                                                                               | Politico US              | 0.59      |
+| 2026-12-09 | European Health Data Space – common specifications for the harmonised software components of EHR systems                       | Have your say            | 0.74      |
+| 2026-12-08 | Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act                                    | European Commission      | 0.87      |
+| 2026-12-08 | Motie van het lid Martens-America over de persoonsgegevens van winkeldieven                                                    | Tweede Kamer             | 0.53      |
+| 2026-12-07 | US encryption push unnerves Europe's cybersecurity apparatus                                                                   | Politico Europe          | 0.61      |
+| 2026-11-24 | Common incident reporting templates under the NIS2 Directive                                                                   | Have your say            | 0.75      |
 
 Limits of the comparison:
 

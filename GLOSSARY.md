@@ -18,7 +18,7 @@ The set of reports of one cadence published for one day; there is a Daily Digest
 _Avoid_: Edition, run output
 
 **Daily Digest**:
-The digest published every day: AI Agents, AI Models & Labs, AI Policy and Data Engineering.
+The digest published every day: AI Agents, AI Models & Labs, Data & AI Policy and Data Engineering.
 
 **Weekly Digest**:
 The digest published once a week, alongside that day's Daily Digest: the Trends page.
@@ -65,7 +65,7 @@ The Overview's list of the day's most-discussed community stories that no page s
 The Overview's list of the day's most-discussed policy-topic community stories, beside Also talked about and not competing with it for slots.
 
 **Coming up**:
-The dated items of the next 30 days: AI Policy's deadlines and calendar dates, the data page's Action required dates, Stealth Model expiries. All pages' items are listed on the Overview and in the Telegram message; AI Policy also ends with its own.
+The dated items of the next 30 days: Data & AI Policy's deadlines and calendar dates, the data page's Action required dates, Stealth Model expiries. All pages' items are listed on the Overview and in the Telegram message; Data & AI Policy also ends with its own.
 
 ### Tracking
 

@@ -1278,7 +1278,7 @@ async function renderOverview(date) {
     next = `<p class="next-date">${escapeHtml(COMING_UP_HEADING)}: ${when(ups[0])}${link(ups[0].link, ups[0].title)}${more}</p>`;
   }
 
-  // Policy stories first; each keeps "Policy" in its meta line, for the AI Policy reader.
+  // Policy stories first; each keeps "Policy" in its meta line, for the Data & AI Policy reader.
   const talked = Array.isArray(talkedFile) ? talkedFile : [];
   const rows = [...talked.filter((t) => t.topic === 'policy'), ...talked.filter((t) => t.topic !== 'policy')];
   const talk = rows.length
@@ -1354,7 +1354,7 @@ const SIGNED_SINCE = '2026-10-24';
 const GOING_AWAY = '−';
 
 /**
- * The list right under a report's Highlights heading; null for none, a prose section (AI Policy)
+ * The list right under a report's Highlights heading; null for none, a prose section (Data & AI Policy)
  * or the one bullet saying nothing stands out, which is no highlight to sign or count.
  */
 function highlightsList(root) {

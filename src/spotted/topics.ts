@@ -92,7 +92,7 @@ export interface TopicAnswers {
 
 /**
  * The page each topic lands on. Research stays a topic of its own so later
- * work can tell it from model news. Policy and other have no page: AI Policy
+ * work can tell it from model news. Policy and other have no page: Data & AI Policy
  * has its own sources (the HN-to-policy routing was reverted on 2026-10-20), so
  * their best stories go on the Overview's "Policy talk" and "Also talked about" lists (`selectTalkedAbout`).
  */

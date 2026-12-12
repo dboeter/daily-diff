@@ -31,29 +31,29 @@ Related: issue 08 covers news no source fetches, and its last item asks the same
   - Still open: the Hacker News cap on a launch day, and the AI Policy replay in the Jev lab (it spends TypeSafe credits: needs the balance first).
 - 2026-12-11, the row cap counted from `spotted-trace.json` (every day with a trace, 10-28 … 12-11; `cap` is set only after the topic bar, the age rule and the points floor pass, so every `cap` story was over the topic bar). A story the cap cuts is carried and comes back the next day, so the drops repeat; the unique stories and the ones no day showed (not a row, not talked about) are the counts that matter.
 
-  | Period | Source, page | Cap drops | Unique stories | Never shown |
-  | --- | --- | --- | --- | --- |
-  | 10-28 … 11-18 (22 days, HN floor 5 points) | HN, models | 154 | 55 | 26 |
-  |  | HN, agents | 4 | 4 | 0 |
-  |  | Dev.to, agents | 61 | 27 | 15 |
-  |  | Dev.to, models | 1 | 1 | 0 |
-  | 11-19 … 12-11 (20 days, HN floor 30 points) | HN, models | 27 | 17 | 4 |
-  |  | Dev.to, agents | 9 | 6 | 1 |
-
+  | Period                                      | Source, page   | Cap drops | Unique stories | Never shown |
+  | ------------------------------------------- | -------------- | --------- | -------------- | ----------- |
+  | 10-28 … 11-18 (22 days, HN floor 5 points)  | HN, models     | 154       | 55             | 26          |
+  |                                             | HN, agents     | 4         | 4              | 0           |
+  |                                             | Dev.to, agents | 61        | 27             | 15          |
+  |                                             | Dev.to, models | 1         | 1              | 0           |
+  | 11-19 … 12-11 (20 days, HN floor 30 points) | HN, models     | 27        | 17             | 4           |
+  |                                             | Dev.to, agents | 9         | 6              | 1           |
   - The cap cut no story on data or policy, and Lobste.rs never hit its cap. Only the models page fills its 6 HN rows.
   - The 11-18 points floor (`SPOTTED_MIN_POINTS`, HN 5 → 30) did most of what a bigger cap would have done: HN models cap drops went from about 7 a day to about 1.4, on 10 of 20 days, at most 7 (12-03). Of the 17 stories cut since, 13 showed the next day as carried rows.
   - The 4 never shown: SubQSavant (4M context), Gemini 4 Live, Neural Amp Modeler A2 (all cut 12-03 … 12-06, four days each) and the MiniMax M4 benchmarks (12-05, 12-06). A carried story never counts as in the day's window, so it ranks below every fresh story and can be cut for days in a row until it ages out.
   - The 11-10 launch day itself: 11 HN models stories cut (8 at 0.66 or more), under the old 5-point floor. The trace keeps no points, so how many would pass the 30-point floor cannot be counted.
   - Decision (maintainer, 2026-12-11): keep the cap of 6. The points floor already keeps the models page to stories with real discussion, and most stories the cap cuts show the next day.
-- 2026-12-11: the AI Policy replay, the one open box, moved to roadbook T-158 (milestone M-24, Data & AI Policy).
-- 2026-12-12, T-158 (M-24): the four policy items replayed in the Jev lab (`scripts/jev-lab.ts add 10-policy-items.json`, the items as `candidates.json` of 11-09 and 11-10 holds them), under the old AI-only question and the new data & AI question:
 
-  | Item | Old: keep, relevance | New: keep, relevance | New: topic, significance, US impact |
-  | --- | --- | --- | --- |
-  | FDA: classification of the digital cervical cytology slide imaging system with AI (Federal Register) | drop, 0.753 | drop, 0.717 | 0.81, 0.73, 0.34 |
-  | "GOP bucks Trump on Nvidia" (Politico US) | drop, 0.344 | drop, 0.379 | 0.40, 0.73, 1.78 |
-  | "Local data center fights are fueling a wider backlash" (Politico US) | drop, 0.144 | drop, 0.283 | 0.34, 0.49, 0.75 |
-  | "Mooi dat onze overheid achterloopt met AI" (Binnenlands Bestuur) | drop, 0.371 | drop, 0.298 | 0.52, 0.30, — |
+- 2026-12-11: the AI Policy replay, the one open box, moved to roadbook T-158 (milestone M-24, Data & AI Policy).
+- 2026-12-12, T-158 (M-24): the four policy items replayed in the Jev lab (`scripts/jev-lab.ts add 10-policy-items.json`, the items as `candidates.json` of 11-09 and 11-10 holds them), under the old AI-only question and the new data & AI question with the new reader profile:
+
+  | Item                                                                                                 | Old: keep, relevance | New: keep, relevance | New: topic, significance, US impact |
+  | ---------------------------------------------------------------------------------------------------- | -------------------- | -------------------- | ----------------------------------- |
+  | FDA: classification of the digital cervical cytology slide imaging system with AI (Federal Register) | drop, 0.753          | drop, 0.752          | 0.88, 0.75, 0.25                    |
+  | "GOP bucks Trump on Nvidia" (Politico US)                                                            | drop, 0.344          | drop, 0.452          | 0.56, 0.76, 1.71                    |
+  | "Local data center fights are fueling a wider backlash" (Politico US)                                | drop, 0.144          | drop, 0.300          | 0.42, 0.44, 0.43                    |
+  | "Mooi dat onze overheid achterloopt met AI" (Binnenlands Bestuur)                                    | drop, 0.371          | drop, 0.298          | 0.52, 0.30, —                       |
 
   The FDA rule fails only the US impact gate; the other three fail the topic or the relevance bar. On the seven lab days (2026-12-05 … 12-11, `../../data-and-ai/spec.md`), a jurisdiction left empty would have taken mostly US notices Jev judged of no effect outside the US, an off-topic EU proposal and a Dutch education paper.
   - Decision (maintainer, 2026-12-12): no fill rule. A jurisdiction with no kept item stays empty. The last box is closed.
