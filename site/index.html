@@ -1405,19 +1405,27 @@ function highlightLinks(file, page) {
     : [];
 }
 
+// A link whose text is a URL is no key: marked also links a bare URL in a summary (GFM autolink).
+const BARE_URL = /^(https?:\/\/|www\.)/i;
+
 /**
- * An entry's anchor: "e" and an FNV-1a hash of its first link, decoded, and that link's text.
- * entryAnchor in src/reports/entries.ts computes the same when the Highlights call numbers the
- * entries: keep the two identical (src/__tests__/reports/entries.test.ts runs this one).
+ * An entry's anchor: "e" and an FNV-1a hash of its links (`{ url, text }`), each decoded and with
+ * its text. entryAnchor in src/reports/entries.ts computes the same when the Highlights call
+ * numbers the entries: keep the two identical (src/__tests__/reports/entries.test.ts runs this one).
  */
-function entryAnchor(url, text) {
-  let key = url.trim();
-  try {
-    key = decodeURI(key);
-  } catch {
-    // A malformed escape: the link as written, on both sides.
-  }
-  key += `\n${text.replace(/\s+/g, ' ').trim()}`;
+function entryAnchor(links) {
+  const key = links
+    .map(({ url, text }) => ({ url: url.trim(), text: text.replace(/\s+/g, ' ').trim() }))
+    .filter(({ text }) => !BARE_URL.test(text))
+    .map(({ url, text }) => {
+      try {
+        return `${decodeURI(url)}\n${text}`;
+      } catch {
+        // A malformed escape: the link as written, on both sides.
+        return `${url}\n${text}`;
+      }
+    })
+    .join('\n\n');
   let h = 0x811c9dc5;
   for (let i = 0; i < key.length; i++) {
     h ^= key.charCodeAt(i);
@@ -1427,17 +1435,18 @@ function entryAnchor(url, text) {
 }
 
 /**
- * Gives each entry of a report its anchor (data-entry): each list item and table row, from its
- * own first link (a nested list's are its items'), as numberEntries in src/reports/entries.ts
- * numbers them. The Highlights list is no entry.
+ * Gives each entry of a report its anchor (data-entry): each list item and table row with a link,
+ * from its own links, as numberEntries in src/reports/entries.ts numbers them. The Highlights list is no entry.
  */
 function markEntries(root) {
   const hl = highlightsSection(root);
   for (const el of root.querySelectorAll('li, tbody tr')) {
     if (hl && hl.includes(el.closest('ul, ol, p'))) continue;
-    const link = [...el.querySelectorAll('a[href]')].find((a) => a.closest('li, tr') === el);
-    // A row sharing its anchor with one above (the same link and text) is that entry again.
-    if (link) el.dataset.entry = entryAnchor(link.getAttribute('href'), link.textContent);
+    // Its own links: a nested list's are its items'. A row with the same links as one above is that entry again.
+    const links = [...el.querySelectorAll('a[href]')]
+      .filter((a) => a.closest('li, tr') === el)
+      .map((a) => ({ url: a.getAttribute('href'), text: a.textContent }));
+    if (links.length) el.dataset.entry = entryAnchor(links);
   }
 }
 

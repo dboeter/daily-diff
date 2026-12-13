@@ -17,11 +17,18 @@ const MARKER = new RegExp(MARKER_SRC, "g");
 const LIST_ITEM = /^(\s*(?:[-*+]|\d+[.)])\s+)/;
 const TABLE_ROW = /^(\s*\|)/;
 const TABLE_SEPARATOR = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
+/** One link of an entry: its target and its text. */
+export interface EntryLink {
+  url: string;
+  text: string;
+}
+
 /**
- * A line's first Markdown link, not an image: its label (brackets balanced, as the renderer reads
- * "[Θ(n^2.25) [pdf]](…)") and its target (parentheses balanced). Null for none.
+ * A line's Markdown links, not images, in order: each label with its brackets balanced, as the
+ * renderer reads "[Θ(n^2.25) [pdf]](…)", and its target with its parentheses balanced.
  */
-export function firstLink(line: string): { label: string; url: string } | null {
+export function lineLinks(line: string): { label: string; url: string }[] {
+  const out: { label: string; url: string }[] = [];
   for (let i = line.indexOf("["); i !== -1; i = line.indexOf("[", i + 1)) {
     if (line[i - 1] === "!" || line[i - 1] === "\\") continue;
     let depth = 0;
@@ -47,9 +54,11 @@ export function firstLink(line: string): { label: string; url: string } | null {
       else if (c === ")" && parens-- === 0) break;
     }
     const url = line.slice(start, end);
-    if (url) return { label: line.slice(i + 1, j), url };
+    if (!url) continue;
+    out.push({ label: line.slice(i + 1, j), url });
+    i = end;
   }
-  return null;
+  return out;
 }
 
 /** A link label as the rendered link's text reads: no code ticks, escapes, emphasis or entities. */
@@ -57,6 +66,7 @@ function plainLabel(label: string): string {
   return label
     .replace(/`([^`]*)`/g, "$1")
     .replace(/\*\*|__/g, "")
+    .replace(/(^|[\s(])[*_]([^*_]+)[*_](?=[\s.,;:!?)]|$)/g, "$1$2")
     .replace(/\\([!-/:-@[-`{-~])/g, "$1")
     .replace(
       /&(amp|lt|gt|quot|#39);/g,
@@ -66,20 +76,29 @@ function plainLabel(label: string): string {
     .trim();
 }
 
+// A link whose text is a URL is no key: the renderer also links a bare URL in a summary (GFM autolink).
+const BARE_URL = /^(https?:\/\/|www\.)/i;
+
 /**
- * An entry's anchor on the page: "e" and an FNV-1a hash of its first link, decoded, and that
- * link's text: BigQuery lists several notes under one daily URL, each its own entry. The web UI
- * (site/index.html, `entryAnchor`) computes the same from each entry's first link, so an entry
- * keeps its anchor however the page around it changes. Keep the two identical.
+ * An entry's anchor on the page: "e" and an FNV-1a hash of its links, each decoded and with its
+ * text. All of them, not the first: BigQuery lists several notes under one daily URL, and a
+ * release row opens with its project's link. The web UI (site/index.html, `entryAnchor`) computes
+ * the same from each entry's own links, so an entry keeps its anchor however the page around it
+ * changes. Keep the two identical.
  */
-export function entryAnchor(url: string, text: string): string {
-  let key = url.trim();
-  try {
-    key = decodeURI(key);
-  } catch {
-    // A malformed escape: the link as written, on both sides.
-  }
-  key += `\n${text.replace(/\s+/g, " ").trim()}`;
+export function entryAnchor(links: readonly EntryLink[]): string {
+  const key = links
+    .map(({ url, text }) => ({ url: url.trim(), text: text.replace(/\s+/g, " ").trim() }))
+    .filter(({ text }) => !BARE_URL.test(text))
+    .map(({ url, text }) => {
+      try {
+        return `${decodeURI(url)}\n${text}`;
+      } catch {
+        // A malformed escape: the link as written, on both sides.
+        return `${url}\n${text}`;
+      }
+    })
+    .join("\n\n");
   let h = 0x811c9dc5;
   for (let i = 0; i < key.length; i++) {
     h ^= key.charCodeAt(i);
@@ -88,9 +107,9 @@ export function entryAnchor(url: string, text: string): string {
   return `e${h.toString(36)}`;
 }
 
-/** Numbers the entry whose first link is `[label](url)` as the next of `index`; the same anchor keeps its first number. */
-export function addEntry(index: EntryIndex, url: string, label: string): number {
-  const anchor = entryAnchor(url, plainLabel(label));
+/** Numbers the entry with these Markdown links as the next of `index`; the same anchor keeps its first number. */
+export function addEntry(index: EntryIndex, links: readonly { label: string; url: string }[]): number {
+  const anchor = entryAnchor(links.map((l) => ({ url: l.url, text: plainLabel(l.label) })));
   for (const [n, a] of index) if (a === anchor) return n;
   const n = index.size + 1;
   index.set(n, anchor);
@@ -109,13 +128,13 @@ export function numberEntries(md: string, index: EntryIndex): string {
     .map((line, i) => {
       if (/^\s*```/.test(line)) fence = !fence;
       if (fence) return line;
-      const link = firstLink(line);
-      if (!link) return line;
+      const links = lineLinks(line);
+      if (!links.length) return line;
       const row = TABLE_ROW.test(line);
       if (row && (TABLE_SEPARATOR.test(line) || TABLE_SEPARATOR.test(lines[i + 1] ?? ""))) return line;
       const lead = (row ? TABLE_ROW : LIST_ITEM).exec(line)?.[1];
       if (lead === undefined) return line;
-      return `${lead.trimEnd()} ${entryMarker(addEntry(index, link.url, link.label))} ${line.slice(lead.length).trimStart()}`;
+      return `${lead.trimEnd()} ${entryMarker(addEntry(index, links))} ${line.slice(lead.length).trimStart()}`;
     })
     .join("\n");
 }

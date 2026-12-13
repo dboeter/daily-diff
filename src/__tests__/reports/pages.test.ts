@@ -1,4 +1,4 @@
-import { entryAnchor } from "../../reports/entries.ts";
+import { entryAnchor, numberEntries, type EntryIndex } from "../../reports/entries.ts";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -535,13 +535,20 @@ describe("buildAgentsReport", () => {
       return `## Highlights\n\n- Codex shipped v1. [E99]\n- A spotted tool. [E${n}]\n- Something else.`;
     });
     const report = await build();
+    // The Spotted row's anchor, from its line in the prompt (its story and discussion links).
+    const prompt = generateBody.mock.calls[0]?.[0] ?? "";
+    const anchorOf = (row: RegExp) => {
+      const index: EntryIndex = new Map();
+      numberEntries((row.exec(prompt)?.[0] ?? "").replace(/\[E\d+\] /, ""), index);
+      return index.get(1);
+    };
     expect(report.content).toContain(
       "## Highlights\n\n- Codex shipped v1.\n- A spotted tool.\n- Something else.\n",
     );
     expect(report.content).not.toMatch(/\[E\d+\]/);
     expect(report.highlightLinks).toEqual([
       { text: "Codex shipped v1.", entry: null },
-      { text: "A spotted tool.", entry: entryAnchor("https://example.com/1", "Story 1") },
+      { text: "A spotted tool.", entry: anchorOf(/^\| \[E\d+\] .*\[Story 1\].*$/m) },
       { text: "Something else.", entry: null },
     ]);
   });
@@ -1023,7 +1030,7 @@ describe("buildPolicyReport", () => {
     expect(report?.highlightLinks).toEqual([
       {
         text: "The AI Office published guidelines.",
-        entry: entryAnchor("https://example.eu/a", "AI Act guidelines"),
+        entry: entryAnchor([{ url: "https://example.eu/a", text: "AI Act guidelines" }]),
       },
       { text: "More soon.", entry: null },
     ]);

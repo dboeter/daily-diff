@@ -6,7 +6,7 @@ import {
   addEntry,
   entryAnchor,
   entryOf,
-  firstLink,
+  lineLinks,
   numberEntries,
   proseSegments,
   stripEntryMarkers,
@@ -57,9 +57,9 @@ describe("numberEntries", () => {
     expect(numbered).toContain("- [E2] **Hot issue:** [#12](https://github.com/o/codex/issues/12): a crash.");
     expect(numbered).toContain("| [E3] 2026-12-11 | [A tool](https://example.com/tool) | Hacker News |");
     expect([...index.values()]).toEqual([
-      entryAnchor("https://github.com/o/codex/releases/tag/v1", "v1"),
-      entryAnchor("https://github.com/o/codex/issues/12", "#12"),
-      entryAnchor("https://example.com/tool", "A tool"),
+      entryAnchor([{ url: "https://github.com/o/codex/releases/tag/v1", text: "v1" }]),
+      entryAnchor([{ url: "https://github.com/o/codex/issues/12", text: "#12" }]),
+      entryAnchor([{ url: "https://example.com/tool", text: "A tool" }]),
     ]);
   });
 
@@ -79,8 +79,8 @@ describe("numberEntries", () => {
   it("gives a link already numbered its first number", () => {
     const again: EntryIndex = new Map();
     numberEntries("- [A](https://a.example)\n- [B](https://b.example)", again);
-    expect(addEntry(again, "https://a.example", "A")).toBe(1);
-    expect(addEntry(again, "https://c.example", "C")).toBe(3);
+    expect(addEntry(again, [{ url: "https://a.example", label: "A" }])).toBe(1);
+    expect(addEntry(again, [{ url: "https://c.example", label: "C" }])).toBe(3);
   });
 
   it("numbers rows sharing a URL apart, by their link's text", () => {
@@ -93,36 +93,57 @@ describe("numberEntries", () => {
     expect(new Set(shared.values()).size).toBe(2);
   });
 
-  it("takes a label with brackets in it whole, as the renderer does", () => {
+  it("takes a label with brackets in it whole, as the renderer does, and every link of the line", () => {
     expect(
-      firstLink("| [Θ(n^2.25) [pdf]](https://x.example/p.pdf) | [9 points](https://hn.example/1) |"),
-    ).toEqual({
-      label: "Θ(n^2.25) [pdf]",
-      url: "https://x.example/p.pdf",
-    });
-    expect(firstLink("- ![img](https://i.example) [A (b)](https://a.example/x_(y))")).toEqual({
-      label: "A (b)",
-      url: "https://a.example/x_(y)",
-    });
-    expect(firstLink("[not a link] and text")).toBeNull();
+      lineLinks("| [Θ(n^2.25) [pdf]](https://x.example/p.pdf) | [9 points](https://hn.example/1) |"),
+    ).toEqual([
+      { label: "Θ(n^2.25) [pdf]", url: "https://x.example/p.pdf" },
+      { label: "9 points", url: "https://hn.example/1" },
+    ]);
+    expect(lineLinks("- ![img](https://i.example) [A (b)](https://a.example/x_(y))")).toEqual([
+      { label: "A (b)", url: "https://a.example/x_(y)" },
+    ]);
+    expect(lineLinks("[not a link] and text")).toEqual([]);
+  });
+
+  it("numbers apart the releases of one project, whose rows open with its link", () => {
+    const releases: EntryIndex = new Map();
+    numberEntries(
+      [
+        "| Date | Project | Release | Summary |",
+        "| :--- | :--- | :--- | :--- |",
+        "| 2026-11-25 | [OpenMetadata](https://github.com/o/om) | [1.12.15](https://github.com/o/om/releases/tag/1.12.15) | — |",
+        "| 2026-11-25 | [OpenMetadata](https://github.com/o/om) | [1.13.7](https://github.com/o/om/releases/tag/1.13.7) | Fixes. |",
+      ].join("\n"),
+      releases,
+    );
+    expect(new Set(releases.values()).size).toBe(2);
   });
 });
 
 describe("entryAnchor", () => {
   it("is the same for a link and its encoded form, and differs between links and between texts", () => {
-    expect(entryAnchor("https://example.com/a b", "A")).toBe(entryAnchor("https://example.com/a%20b", "A"));
-    expect(entryAnchor(" https://example.com/x ", " A  b ")).toBe(
-      entryAnchor("https://example.com/x", "A b"),
+    expect(entryAnchor([{ url: "https://example.com/a b", text: "A" }])).toBe(
+      entryAnchor([{ url: "https://example.com/a%20b", text: "A" }]),
     );
-    expect(entryAnchor("https://example.com/x", "A")).not.toBe(entryAnchor("https://example.com/y", "A"));
-    expect(entryAnchor("https://example.com/x", "A")).not.toBe(entryAnchor("https://example.com/x", "B"));
-    expect(entryAnchor("https://example.com/x", "A")).toMatch(/^e[0-9a-z]+$/);
+    expect(entryAnchor([{ url: " https://example.com/x ", text: " A  b " }])).toBe(
+      entryAnchor([{ url: "https://example.com/x", text: "A b" }]),
+    );
+    expect(entryAnchor([{ url: "https://example.com/x", text: "A" }])).not.toBe(
+      entryAnchor([{ url: "https://example.com/y", text: "A" }]),
+    );
+    expect(entryAnchor([{ url: "https://example.com/x", text: "A" }])).not.toBe(
+      entryAnchor([{ url: "https://example.com/x", text: "B" }]),
+    );
+    expect(entryAnchor([{ url: "https://example.com/x", text: "A" }])).toMatch(/^e[0-9a-z]+$/);
   });
 
   // The web UI's anchor of an entry, from marked's HTML of its line: its first link's href and text.
   const html = fs.readFileSync("site/index.html", "utf8");
-  const source = /\nfunction entryAnchor\(url, text\) \{[\s\S]*?\n\}\n/.exec(html)?.[0];
-  const context: { anchor?: (url: string, text: string) => string } = {};
+  const source = /\nconst BARE_URL = [\s\S]*?\nfunction entryAnchor\(links\) \{[\s\S]*?\n\}\n/.exec(
+    html,
+  )?.[0];
+  const context: { anchor?: (links: { url: string; text: string }[]) => string } = {};
   vm.runInNewContext(`${source ?? ""}\nanchor = entryAnchor;`, context);
   const decode = (s: string) =>
     s.replace(
@@ -130,8 +151,15 @@ describe("entryAnchor", () => {
       (_, e: string) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" })[e] ?? "",
     );
   const webAnchor = (line: string) => {
-    const a = /<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/.exec(marked.parse(line, { async: false, gfm: true }));
-    return a && context.anchor?.(decode(a[1] ?? ""), decode((a[2] ?? "").replace(/<[^>]+>/g, "")));
+    const html = marked.parse(line.startsWith("|") ? `| a | b | c | d |\n| - | - | - | - |\n${line}` : line, {
+      async: false,
+      gfm: true,
+    });
+    const links = [...html.matchAll(/<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((a) => ({
+      url: decode(a[1] ?? ""),
+      text: decode((a[2] ?? "").replace(/<[^>]+>/g, "")),
+    }));
+    return context.anchor?.(links);
   };
 
   it("is what the web UI computes from the rendered entry", () => {
@@ -144,6 +172,8 @@ describe("entryAnchor", () => {
       "- [Bad escape](https://example.com/%E0%A4%A)",
       "- [Matrix Multiplication is Θ(n^2.25) [pdf]](https://x.example/p.pdf) · [539 points](https://hn.example/1)",
       "- 🤖 [BigQuery **generative** AI functions](https://bq.example/notes#November_10_2026)",
+      "- [An *emphasized* _word_](https://e.example/1) — see https://bare.example/x or www.bare.example",
+      "| 2026-11-25 | [OpenMetadata](https://github.com/o/om) | [1.13.7](https://github.com/o/om/releases/tag/1.13.7) | — |",
     ]) {
       const index: EntryIndex = new Map();
       numberEntries(line, index);
@@ -308,7 +338,7 @@ describe("the Highlights prompts", () => {
     );
     expect(prompt).toContain("| [E1] 2026-12-12 | [Note](https://v.example/n) |");
     expect(prompt).toContain('  - [E2] 2026-12-20, Snowflake: "Ends" (https://v.example/end): Migrate.');
-    expect(entries.get(2)).toBe(entryAnchor("https://v.example/end", "Ends"));
+    expect(entries.get(2)).toBe(entryAnchor([{ url: "https://v.example/end", text: "Ends" }]));
   });
 
   it("ask the policy call for the number per sentence", () => {
