@@ -54,7 +54,7 @@ Selection runs inside the fetchers: `fetchHotIssues` returns `selectHotIssues`' 
 
 ## Done when
 
-- With unchanged code and the network blocked, a replay of a recorded day has no misses, and its `candidates.json` and Jev traces are byte-identical to the published ones.
+- With unchanged code and the network blocked, a replay of a recorded day has no misses but the AgentMail inbox and the Jev questions that compare against its items (accepted 2026-12-13), and its `candidates.json` and Jev traces are byte-identical to the published ones.
 - With the 2026-11-20 hot-issue changes applied to such a day, the replayed agents page shows no counts and only issues over the new bar.
 - The replay workflow, dispatched without `publish` for a recorded day, uploads the replayed folder and a diff and commits nothing; with `publish` on an older day, it fails before any commit.
 - The recording's size is measured on the first CI run (a local `pnpm start` spends Jev credits and moves state), so 90 days of artifacts can be checked against it.

@@ -63,13 +63,6 @@ Requirements:
 - [x] T-208 AWS analytics release notes (done)
 - [ ] T-209 Measure the data half two weeks later (to do)
 
-### M-16 Replay goes live (in review, 2 of 2 tickets done)
-
-Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/replay/spec.md, status ready-for-human: the first CI recording and a dispatch of the replay workflow are left.)
-
-- [x] T-154 Verify the first CI recording with a local replay (done)
-- [x] T-155 Dispatch the replay workflow once (done)
-
 ### M-15 Security banner (active, 3 of 5 tickets done)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/security-section/spec.md, Order of work steps 5 and 6.)
@@ -164,6 +157,13 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 - [x] T-156 Measure overstated Highlights since the prompt changes (done)
 - [x] T-157 Hacker News row cap on a launch day (done)
 - [x] T-159 Check the urgent-deadline Highlight on a recorded day (done)
+
+### M-16 Replay goes live (done on 2026-12-13)
+
+Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/replay/spec.md, status ready-for-human: the first CI recording and a dispatch of the replay workflow are left.)
+
+- [x] T-154 Verify the first CI recording with a local replay (done)
+- [x] T-155 Dispatch the replay workflow once (done)
 
 ## Other work
 
