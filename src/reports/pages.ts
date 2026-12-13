@@ -38,7 +38,10 @@ import {
   type NoHighlightRow,
   isGroupOrAbsenceBullet,
   buildWeeklyArticlePrompt,
+  takeEntryMarkers,
+  type HighlightLink,
 } from "./prompts-pages.ts";
+import type { EntryIndex } from "./entries.ts";
 import {
   generateBody,
   generateOr,
@@ -152,6 +155,8 @@ import { linkKey, type SpottedSection, type Story, type StoryRow } from "../spot
 export interface SavedReport {
   id: ReportId;
   content: string;
+  /** Each Highlight's entry (`takeEntryMarkers`), for highlight-entries.json; a page without numbered Highlights has none. */
+  highlightLinks?: HighlightLink[];
 }
 
 /**
@@ -184,16 +189,22 @@ export interface TrendsInput {
 
 /**
  * A daily page's Highlights section from its prose call: only that section, without the bullets
- * about rows that make no Highlight, tidied (tidyHighlights). A failed call leaves the failure notice.
+ * about rows that make no Highlight, tidied (tidyHighlights), and without the entry markers, whose
+ * entries are the bullets' links (`takeEntryMarkers`). A failed call leaves the failure notice.
  */
 function pageHighlights(
   prose: string | null,
   noHighlight: readonly NoHighlightRow[],
   tag: string,
+  entries: EntryIndex,
   alsoDrop?: (bullet: string) => boolean,
-): string {
-  return tidyHighlights(
-    dropNoHighlightRows(highlightsOnly(prose ?? MSG.summaryFailed), noHighlight, tag, alsoDrop),
+): { section: string; links: HighlightLink[] } {
+  return takeEntryMarkers(
+    tidyHighlights(
+      dropNoHighlightRows(highlightsOnly(prose ?? MSG.summaryFailed), noHighlight, tag, alsoDrop),
+      tag,
+    ),
+    entries,
     tag,
   );
 }
@@ -529,8 +540,10 @@ export async function buildAgentsReport(
   const titleOnly = [...titleOnlyStories(spotted.rows, spotted.summaries), ...titleOnlyNews(groups)];
   const claims = unconfirmedClaims(spotted.rows, groups);
   let highlights = "";
+  let highlightLinks: HighlightLink[] = [];
   if (groups.some((g) => g.activities.some(hasActivity)) || spottedMd) {
     const bodyMd = [...groupsMarkdown(groups), spottedMd].filter(Boolean).join("\n\n");
+    const entries: EntryIndex = new Map();
     const prose = await generateOr(
       "agents-highlights",
       buildPageHighlightsPrompt(
@@ -542,11 +555,17 @@ export async function buildAgentsReport(
           titleOnly.map((r) => r.name),
           claims.map((r) => r.name),
         ),
+        entries,
       ),
       null,
       LLM_TOKENS_LISTING,
     );
-    highlights = pageHighlights(prose, [...titleOnly, ...claims], "agents");
+    ({ section: highlights, links: highlightLinks } = pageHighlights(
+      prose,
+      [...titleOnly, ...claims],
+      "agents",
+      entries,
+    ));
   }
   const content = buildProjectReportContent({
     heading: reportHeading("ai-agents", dateStr),
@@ -558,7 +577,7 @@ export async function buildAgentsReport(
     ...(spottedMd ? { epilogue: `\n\n---\n\n${spottedMd}` } : {}),
     footer: autoGenFooter(),
   });
-  return { id: "ai-agents", content };
+  return { id: "ai-agents", content, highlightLinks };
 }
 
 // ---------------------------------------------------------------------------
@@ -720,6 +739,7 @@ export async function buildModelsPage(
   const claims = unconfirmedClaims(spotted.rows, []);
   // The Highlights call reads everything below Highlights: a 🆕 stealth model is this page's news too.
   const bodyMd = [...tracked, spottedMd].filter(Boolean).join("\n\n");
+  const entries: EntryIndex = new Map();
   const prose = await generateOr(
     "models-highlights",
     buildPageHighlightsPrompt(
@@ -739,14 +759,16 @@ export async function buildModelsPage(
       ]
         .filter(Boolean)
         .join("\n- ") || undefined,
+      entries,
     ),
     null,
     LLM_TOKENS_LISTING,
   );
-  const highlights = pageHighlights(
+  const { section: highlights, links: highlightLinks } = pageHighlights(
     prose,
     [...noText.map((p) => ({ name: p.title, url: p.url })), ...titleOnly, ...claims],
     "models",
+    entries,
   );
 
   const meta = REPORT_META.line(
@@ -758,6 +780,7 @@ export async function buildModelsPage(
   return {
     id: "ai-models",
     content: assembleReport("ai-models", dateStr, meta, body),
+    highlightLinks,
   };
 }
 
@@ -790,6 +813,7 @@ export async function buildPolicyReport(
   const { items } = policyData;
   const tables = (summaries: Map<number, string>) =>
     renderPolicyTable(items, summaries, renderDeadlines(policyData.deadlines));
+  const entries: EntryIndex = new Map();
   const [summaries, prose] = await Promise.all([
     generateOr(
       "policy-summaries",
@@ -804,6 +828,7 @@ export async function buildPolicyReport(
         dateStr,
         policyData.readerProfile,
         nearPolicyDeadlines(policyData.deadlines, items, dateStr),
+        entries,
       ),
       null,
       LLM_TOKENS_LISTING,
@@ -816,8 +841,13 @@ export async function buildPolicyReport(
     [POLICY_REPORT.newItemsCount(items.length), REPORT_META.sources(sources)],
     utcStr,
   );
-  const body = spliceTables(
+  const { section: highlights, links: highlightLinks } = takeEntryMarkers(
     highlightsOnly(prose),
+    entries,
+    "policy",
+  );
+  const body = spliceTables(
+    highlights,
     "---\n\n" +
       tables(
         checkCodeTokens(
@@ -829,7 +859,7 @@ export async function buildPolicyReport(
   );
   // Only once the report exists.
   commitWrites(writes.onReported, files, dateStr);
-  return { id: "policy", content: assembleReport("policy", dateStr, meta, body) };
+  return { id: "policy", content: assembleReport("policy", dateStr, meta, body), highlightLinks };
 }
 
 // ---------------------------------------------------------------------------
@@ -1172,6 +1202,7 @@ async function buildDataPage(
   const minor = items.filter((i) => i.minor).map((i) => ({ name: i.title, url: i.link }));
   const titleOnly = [...titleOnlyStories(spotted.rows, spotted.summaries), ...titleOnlyNews(groups)];
   const claims = unconfirmedClaims(spotted.rows, groups);
+  const entries: EntryIndex = new Map();
   const prose = await generateOr(
     P.highlightsLabel,
     buildDataProsePrompt(
@@ -1182,6 +1213,7 @@ async function buildDataPage(
       claims.map((r) => r.name),
       urgent,
       page,
+      entries,
     ),
     null,
     LLM_TOKENS_LISTING,
@@ -1193,10 +1225,11 @@ async function buildDataPage(
   if (prose !== null && nearest && nearest.urgentNamed === undefined)
     for (const [id, a] of Object.entries(actions))
       if (a === nearest) actions[id] = { ...a, urgentNamed: dateStr };
-  const highlights = pageHighlights(
+  const { section: highlights, links: highlightLinks } = pageHighlights(
     prose,
     [...minor, ...titleOnly, ...claims],
     P.tag,
+    entries,
     isGroupOrAbsenceBullet,
   );
   const lawLinks = dataLaw
@@ -1244,5 +1277,5 @@ async function buildDataPage(
   };
   // The reported state as the report left it: today's action summaries and shown releases added.
   commitWrites(planWrites({ ...vendor, nextState }).onReported, files, dateStr);
-  return { id: page, content };
+  return { id: page, content, highlightLinks };
 }

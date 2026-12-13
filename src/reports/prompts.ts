@@ -7,6 +7,7 @@ import type { HotIssue } from "../core/hot-issues.ts";
 import type { NewsItem } from "./project-news.ts";
 import { GOING_AWAY, HOT_ISSUE, SECTIONS } from "../core/strings.ts";
 import type { AlsoLink } from "../core/lines.ts";
+import { entryMarker, numberEntries, type EntryIndex } from "./entries.ts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -466,6 +467,16 @@ export const ownWordsRule = (unit: "bullet" | "item") => {
   return `One sentence per ${unit}: the item and the one fact about it that matters most to the reader, in your own words. State the fact itself: never write that or why an item matters, and nothing about the page ("the day's only EU item"). Never copy a ${copied}: the reader sees ${shown} right below. Add a consequence only when ${states} one.`;
 };
 
+/**
+ * How a Highlight names the entry it is based on: the number code wrote before each entry
+ * (`numberEntries`), at its end. Code links the entry from it and removes it from the page.
+ */
+/** The sentence after a Highlights prompt's sections that `entryNumberRule` refers to. */
+export const ENTRY_NUMBERS_NOTE = `Each entry opens with its number (${entryMarker(1)}).`;
+
+export const entryNumberRule = (unit: "bullet" | "sentence") =>
+  `End each ${unit} with the number of the entry it is based on, as written before that entry: ${entryMarker(3)}. One number, of the entry the ${unit} is about; none when that has no number.`;
+
 /** How every page's Highlights bullets are cut: one subject each, with its window. */
 export const HIGHLIGHTS_PICK_RULE =
   "One subject per bullet. Keep an item's window as the sections give it ('this week', 'in 7 days'): never present a weekly figure as today's.";
@@ -498,10 +509,12 @@ export function buildPageHighlightsPrompt(
   dateStr: string,
   /** An extra rule for today's page, e.g. the models page with no lab post or new model, or its lab posts without page text. */
   note?: string,
+  /** Filled with the entries of `bodyMd`, numbered for the reply (`numberEntries`). */
+  entries: EntryIndex = new Map(),
 ): string {
-  return `You are the editor of ${page}, a daily report. Below are today's report sections, ${dateStr}.
+  return `You are the editor of ${page}, a daily report. Below are today's report sections, ${dateStr}. ${ENTRY_NUMBERS_NOTE}
 
-${bodyMd}
+${numberEntries(bodyMd, entries)}
 
 ---
 
@@ -514,6 +527,7 @@ Rules:
 - ${ownWordsRule("bullet")}
 - About 100 words in total. Write no other sections.
 - Name each item in at most one bullet. Write no links or URLs: the sections below link every item.
+- ${entryNumberRule("bullet")}
 - Base every claim on the sections. Do not invent versions, dates or features.
 ${sourceFidelityRules()}
 - English, concise and concrete.

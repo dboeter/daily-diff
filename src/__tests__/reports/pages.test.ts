@@ -1,3 +1,4 @@
+import { entryAnchor } from "../../reports/entries.ts";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -525,6 +526,26 @@ describe("buildAgentsReport", () => {
     expect(report.content).not.toContain("- Five.");
   });
 
+  it("links each Highlight to the entry its number names, and shows no number", async () => {
+    generateBody.mockReset();
+    generateBody.mockImplementation(async (prompt: string) => {
+      // The Spotted row's number, as the prompt gives it.
+      const n = /\| \[E(\d+)\] [^|]+\| \[Story 1\]/.exec(prompt)?.[1];
+      // The Codex section here has no link, so no number: E99 is unknown.
+      return `## Highlights\n\n- Codex shipped v1. [E99]\n- A spotted tool. [E${n}]\n- Something else.`;
+    });
+    const report = await build();
+    expect(report.content).toContain(
+      "## Highlights\n\n- Codex shipped v1.\n- A spotted tool.\n- Something else.\n",
+    );
+    expect(report.content).not.toMatch(/\[E\d+\]/);
+    expect(report.highlightLinks).toEqual([
+      { text: "Codex shipped v1.", entry: null },
+      { text: "A spotted tool.", entry: entryAnchor("https://example.com/1") },
+      { text: "Something else.", entry: null },
+    ]);
+  });
+
   it("writes Highlights for Spotted alone", async () => {
     generateBody.mockReset();
     generateBody.mockImplementation(async () => "## Highlights\n\n- A spotted tool.");
@@ -981,6 +1002,28 @@ describe("buildPolicyReport", () => {
         "| 2026-10-09 | [AI Act guidelines](https://example.eu/a) | European Commission | — | The AI Office published guidelines. |",
     );
     expect(JSON.parse(fs.readFileSync(file, "utf-8"))).toEqual({ reported: { g1: "2026-10-14" } });
+  });
+
+  it("links each Highlights sentence to its item, and shows no number", async () => {
+    generateBody.mockImplementation(async (prompt: string) =>
+      prompt.includes("`N: <1-2 sentences>`")
+        ? "1: The AI Office published guidelines."
+        : "## Highlights\n\nThe AI Office published [guidelines](https://example.eu/a) [E1]. More soon.",
+    );
+    const report = await buildPolicyReport(
+      data([item]),
+      "00:00",
+      "2026-10-14",
+      path.join(dir, "linked.json"),
+    );
+    expect(report?.content).toContain(
+      "## Highlights\n\nThe AI Office published [guidelines](https://example.eu/a). More soon.",
+    );
+    expect(report?.content).not.toMatch(/\[E\d+\]/);
+    expect(report?.highlightLinks).toEqual([
+      { text: "The AI Office published guidelines.", entry: entryAnchor("https://example.eu/a") },
+      { text: "More soon.", entry: null },
+    ]);
   });
 
   it("reads Highlights, the jurisdictions, News & commentary, then Coming up with its window line", async () => {

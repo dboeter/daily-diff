@@ -1,0 +1,107 @@
+/**
+ * The entries a Highlight can link: each list item and table row of a page's sections that links
+ * its subject (a release, lab post, model, vendor item, policy item, news item, Spotted row). The
+ * Highlights call sees each entry numbered ([E3]) and ends each bullet with the number it is based
+ * on; code maps the number to the entry's anchor, so the link never comes from a URL the model writes.
+ */
+
+/** Entry number → the entry's anchor (`entryAnchor` of its link). */
+export type EntryIndex = Map<number, string>;
+
+/** How an entry number is written in the Highlights prompt and in its reply. */
+export const entryMarker = (n: number): string => `[E${n}]`;
+
+// Also a list ([E2, E5]: the first counts). Not a link text: a model may echo one.
+const MARKER_SRC = String.raw`\[E(\d+)(?:\s*[,;]\s*E?\d+)*\](?!\()`;
+const MARKER = new RegExp(MARKER_SRC, "g");
+const LIST_ITEM = /^(\s*(?:[-*+]|\d+[.)])\s+)/;
+const TABLE_ROW = /^(\s*\|)/;
+const TABLE_SEPARATOR = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
+// A Markdown link's target, not an image's: the entry's first one is its subject.
+const FIRST_LINK = /(?<!!)\[(?:[^\]\\]|\\.)*\]\(\s*<?([^)\s>]+)>?/;
+
+/**
+ * An entry's anchor on the page: "e" and an FNV-1a hash of its link, decoded. The web UI
+ * (site/index.html, `entryAnchor`) computes the same from each entry's first link, so an entry
+ * keeps its anchor however the page around it changes. Keep the two identical.
+ */
+export function entryAnchor(url: string): string {
+  let key = url.trim();
+  try {
+    key = decodeURI(key);
+  } catch {
+    // A malformed escape: the link as written, on both sides.
+  }
+  let h = 0x811c9dc5;
+  for (let i = 0; i < key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return `e${h.toString(36)}`;
+}
+
+/** Numbers `url` as the next entry of `index`; the same anchor keeps its first number. */
+export function addEntry(index: EntryIndex, url: string): number {
+  const anchor = entryAnchor(url);
+  for (const [n, a] of index) if (a === anchor) return n;
+  const n = index.size + 1;
+  index.set(n, anchor);
+  return n;
+}
+
+/**
+ * `md` with each entry's marker after its list marker or its row's first `|`: every list item and
+ * table body row (not a header or separator row, not in a code fence) with a Markdown link. Each
+ * is added to `index`.
+ */
+export function numberEntries(md: string, index: EntryIndex): string {
+  const lines = md.split("\n");
+  let fence = false;
+  return lines
+    .map((line, i) => {
+      if (/^\s*```/.test(line)) fence = !fence;
+      if (fence) return line;
+      const url = FIRST_LINK.exec(line)?.[1];
+      if (!url) return line;
+      const row = TABLE_ROW.test(line);
+      if (row && (TABLE_SEPARATOR.test(line) || TABLE_SEPARATOR.test(lines[i + 1] ?? ""))) return line;
+      const lead = (row ? TABLE_ROW : LIST_ITEM).exec(line)?.[1];
+      if (lead === undefined) return line;
+      return `${lead.trimEnd()} ${entryMarker(addEntry(index, url))} ${line.slice(lead.length).trimStart()}`;
+    })
+    .join("\n");
+}
+
+/** `text` without its entry markers, and a marker alone on its line without that line. */
+export function stripEntryMarkers(text: string): string {
+  return text
+    .replace(new RegExp(String.raw`^[ \t]*(?:${MARKER_SRC}[ \t]*)+\n`, "gm"), "")
+    .replace(new RegExp(String.raw`[ \t]*${MARKER_SRC}`, "g"), "");
+}
+
+/** What a reply's text says of its entry: the anchor, or why it has none. */
+export type EntryRef = { anchor: string } | { missing: true } | { unknown: number };
+
+/** The entry `text` names: its first marker's, looked up in `index`. */
+export function entryOf(text: string, index: EntryIndex): EntryRef {
+  const n = [...text.matchAll(MARKER)][0]?.[1];
+  if (n === undefined) return { missing: true };
+  const anchor = index.get(Number(n));
+  return anchor ? { anchor } : { unknown: Number(n) };
+}
+
+/**
+ * The prose cut after each marker: each sentence group with the marker that ends it (and the
+ * punctuation right after it: "the Act [E2]."), the rest without one.
+ */
+export function proseSegments(text: string): string[] {
+  const out: string[] = [];
+  let from = 0;
+  for (const m of text.matchAll(new RegExp(String.raw`(?:[ \t]*${MARKER_SRC})+[.!?;:,)]*`, "g"))) {
+    const end = (m.index ?? 0) + m[0].length;
+    out.push(text.slice(from, end));
+    from = end;
+  }
+  if (text.slice(from).trim()) out.push(text.slice(from));
+  return out.map((s) => s.trim()).filter(Boolean);
+}

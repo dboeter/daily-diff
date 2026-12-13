@@ -30,6 +30,8 @@ import {
 } from "./summarized-table.ts";
 import {
   goingAwayRule,
+  ENTRY_NUMBERS_NOTE,
+  entryNumberRule,
   HIGHLIGHTS_PICK_RULE,
   ownWordsRule,
   IDENTIFIER_RULE,
@@ -54,6 +56,15 @@ import { signHighlight, URGENT_ACTION_DAYS } from "./markdown.ts";
 import type { VendorAction } from "../data/vendors.ts";
 import { escapeRegex } from "../core/regex.ts";
 import { siteOf, type StoryRow } from "../spotted/pool.ts";
+import {
+  addEntry,
+  entryMarker,
+  entryOf,
+  numberEntries,
+  proseSegments,
+  stripEntryMarkers,
+  type EntryIndex,
+} from "./entries.ts";
 
 /** Which sources Trends' Models section covers: no call when neither has data. */
 export function modelSources(hf: HfData, openrouter: OpenRouterData) {
@@ -175,15 +186,18 @@ export function buildPolicyProsePrompt(
    * 2026-10-22 the model opened Highlights with two consultations reported a week earlier.
    */
   nearDeadlines: Deadline[] = [],
+  /** Filled with the table's and the deadlines' entries, numbered for the reply (`numberEntries`). */
+  entries: EntryIndex = new Map(),
 ): string {
+  const table = numberEntries(tableMd, entries);
   const deadlineBlock = nearDeadlines.length
-    ? `\nOpen deadlines of items reported on earlier days (not new today; you may mention one in a sentence, not as a highlight of its own):\n${nearDeadlines.map((d) => `- ${d.date}: [${d.title}](${d.link}) (${d.source})`).join("\n")}\n`
+    ? `\nOpen deadlines of items reported on earlier days (not new today; you may mention one in a sentence, not as a highlight of its own):\n${numberEntries(nearDeadlines.map((d) => `- ${d.date}: [${d.title}](${d.link}) (${d.source})`).join("\n"), entries)}\n`
     : "";
   return `You are a policy analyst covering data and AI legislation, regulation and official guidance in the EU, the Netherlands and the US. The reader: ${readerProfile}
 
-Below is today's table of new items from official sources and news & commentary outlets, ${dateStr}; the Summary column holds summaries of each item.
+Below is today's table of new items from official sources and news & commentary outlets, ${dateStr}; the Summary column holds summaries of each item. ${ENTRY_NUMBERS_NOTE}
 
-${tableMd}
+${table}
 ${deadlineBlock}
 ---
 
@@ -195,6 +209,7 @@ Rules:
 - ${ownWordsRule("item")}
 - Base every claim on the table${nearDeadlines.length ? " or the open deadlines" : ""}. Do not invent obligations, dates, stages or legal status: a wrong legal status is worse than none.
 - Mention only items that appear in the table${nearDeadlines.length ? " or the open deadlines" : ""}, and link every item you mention.
+- ${entryNumberRule("sentence")}
 ${sourceFidelityRules()}
 - English, professional and concise.
 `;
@@ -421,17 +436,20 @@ export function buildDataProsePrompt(
   /** Action required rows ending soon (`urgentActions`): the table is not in `sectionsMd`, so they are given here. */
   urgent: VendorAction[] = [],
   page: DataPageId = "data-platforms",
+  /** Filled with the sections' and the urgent rows' entries, numbered for the reply (`numberEntries`). */
+  entries: EntryIndex = new Map(),
 ): string {
+  const numbered = numberEntries(sectionsMd, entries);
   const storiesNote = storiesNoHighlightNote(titleOnlyTitles, unconfirmedTitles);
   const platforms = page === "data-platforms";
   const urgentRule = urgent.length
-    ? `\n- The Action required table is not shown here, so these of its rows are given to you: each ends within ${URGENT_ACTION_DAYS} days. Such a near date ranks above a new feature: give the nearest one a bullet, even when an earlier report opened it, with its date as the "by when". Say who is affected and what to do by then; that bullet is not a restated row:\n${urgent.map((a) => `  - ${a.date}, ${a.source}: "${a.title}" (${a.link}): ${a.summary ?? "—"}`).join("\n")}`
+    ? `\n- The Action required table is not shown here, so these of its rows are given to you: each ends within ${URGENT_ACTION_DAYS} days. Such a near date ranks above a new feature: give the nearest one a bullet, even when an earlier report opened it, with its date as the "by when". Say who is affected and what to do by then; that bullet is not a restated row:\n${urgent.map((a) => `  - ${entryMarker(addEntry(entries, a.link))} ${a.date}, ${a.source}: "${a.title}" (${a.link}): ${a.summary ?? "—"}`).join("\n")}`
     : "";
   return `You are the editor of a daily ${platforms ? "data platforms" : "open-source data stack"} report for ${DATA_READERS[page]}.
 
-Below are today's report sections, ${dateStr}: ${platforms ? "vendor release-note tables (⚠️ marks a deprecation, retirement or breaking change; 🤖 an AI feature in a data platform), the releases and hot issues of the open-source projects the vendors maintain" : "the releases and hot issues of tracked open-source data projects"}, under ${DATA_REPORT.communityHeading} posts from engineering blogs and newsletters, and, under Spotted, community stories about ${platforms ? "data platforms" : "data engineering"}.
+Below are today's report sections, ${dateStr}: ${platforms ? "vendor release-note tables (⚠️ marks a deprecation, retirement or breaking change; 🤖 an AI feature in a data platform), the releases and hot issues of the open-source projects the vendors maintain" : "the releases and hot issues of tracked open-source data projects"}, under ${DATA_REPORT.communityHeading} posts from engineering blogs and newsletters, and, under Spotted, community stories about ${platforms ? "data platforms" : "data engineering"}. ${ENTRY_NUMBERS_NOTE}
 
-${sectionsMd}
+${numbered}
 
 ---
 
@@ -440,6 +458,7 @@ Write only \`## ${SECTIONS.highlights}\`: 1-3 bullets, the most consequential ch
 Rules:
 - ${NO_TITLE_RULE}
 - In ${SECTIONS.highlights}: ${goingAwayRule("bullet")} ${HIGHLIGHTS_PICK_RULE}
+- ${entryNumberRule("bullet")}
 - When no item qualifies, ${SECTIONS.highlights} is the one bullet "- ${NO_HIGHLIGHT_NOTE}". Never a bullet about the rows as a group or about what is absent ("all notes are minor", "no deprecations"): the Action required table above the sections is not shown here.${minorTitles.length ? `\n- These rows are minor: no Highlight for them. ${minorTitles.map((t) => `"${t}"`).join(", ")}` : ""}${storiesNote ? `\n- ${storiesNote}` : ""}${urgentRule}
 - Length: at most ~150 words.
 - A major release in ${DATA_REPORT.releasesHeading} (a version x.0.0, or one whose summary names breaking changes) is a Highlights candidate: say who it affects, and a test or migration step only when its summary gives one.
@@ -668,6 +687,21 @@ const UNCONFIRMED = plainText(SECURITY.unconfirmed);
 function highlightItems(md: string): string[] {
   const section = highlightsSection(md);
   if (!section) return [];
+  // Checked on the Markdown: the notices and the claim's marker carry ⚠️ and emphasis.
+  return sectionItems(section)
+    .map((item) => item.md)
+    .filter(
+      (md) => md !== NO_HIGHLIGHT_NOTE && !FAILURE_NOTICES.has(md) && !plainText(md).includes(UNCONFIRMED),
+    )
+    .map((md) => signHighlight(plainText(md)))
+    .filter((text) => text !== "");
+}
+
+/**
+ * A Highlights section's items (its heading line first): each bullet or paragraph as one line of
+ * Markdown, without its list marker, and whether it is a bullet.
+ */
+function sectionItems(section: string): { md: string; bullet: boolean }[] {
   const items: string[][] = [];
   let open: string[] | null = null;
   for (const raw of section.split("\n").slice(1)) {
@@ -678,14 +712,63 @@ function highlightItems(md: string): string[] {
       open.push(line.replace(/^([-*]|\d+[.)])\s+/, ""));
     else items.push((open = [line]));
   }
-  // Checked on the Markdown: the notices and the claim's marker carry ⚠️ and emphasis.
-  return items
-    .map((lines) => lines.join(" ").replace(/^([-*]|\d+[.)])\s+/, ""))
-    .filter(
-      (md) => md !== NO_HIGHLIGHT_NOTE && !FAILURE_NOTICES.has(md) && !plainText(md).includes(UNCONFIRMED),
-    )
-    .map((md) => signHighlight(plainText(md)))
-    .filter((text) => text !== "");
+  return items.map((lines) => {
+    const md = lines.join(" ");
+    const bullet = /^([-*]|\d+[.)])\s/.test(md);
+    return { md: bullet ? md.replace(/^([-*]|\d+[.)])\s+/, "") : md, bullet };
+  });
+}
+
+/**
+ * One Highlight's link (highlight-entries.json): its text as highlights.json has it (a prose
+ * section's: one sentence group, as `proseSegments` cut it) and the anchor of the entry it is
+ * based on; null without one.
+ */
+export interface HighlightLink {
+  text: string;
+  entry: string | null;
+}
+
+/**
+ * highlight-entries.json: each page's Highlight links (`takeEntryMarkers`) by page id, the keys of
+ * highlights.json; a page without them is left out. One Highlight per line, so a diff stays readable.
+ */
+export function highlightEntriesFile(
+  pages: readonly { id: string; highlightLinks?: HighlightLink[] }[],
+): string {
+  const withLinks = pages.filter((p) => p.highlightLinks?.length);
+  if (!withLinks.length) return "{}\n";
+  const page = (p: (typeof withLinks)[number]) =>
+    `  ${JSON.stringify(p.id)}: [\n${(p.highlightLinks ?? []).map((l) => `    ${JSON.stringify(l)}`).join(",\n")}\n  ]`;
+  return `{\n${withLinks.map(page).join(",\n")}\n}\n`;
+}
+
+/**
+ * A Highlights section (heading first) without its entry markers, and the link of each bullet in
+ * order; of a prose section (Data & AI Policy), of each sentence group ending in a marker. A bullet
+ * or group with no number or one `index` lacks gets no link and is logged; NO_HIGHLIGHT_NOTE and a
+ * failure notice are no Highlight to link.
+ */
+export function takeEntryMarkers(
+  section: string,
+  index: EntryIndex,
+  tag: string,
+): { section: string; links: HighlightLink[] } {
+  const clean = stripEntryMarkers(section);
+  const links: HighlightLink[] = [];
+  for (const { md, bullet } of sectionItems(section)) {
+    for (const part of bullet ? [md] : proseSegments(md)) {
+      const shown = stripEntryMarkers(part).trim();
+      const text = signHighlight(plainText(shown));
+      if (!text || shown === NO_HIGHLIGHT_NOTE || FAILURE_NOTICES.has(shown)) continue;
+      const ref = entryOf(part, index);
+      if ("missing" in ref) console.log(`  [${tag}] Highlight without an entry number: ${text.slice(0, 80)}`);
+      if ("unknown" in ref)
+        console.log(`  [${tag}] Highlight with an unknown entry number ${ref.unknown}: ${text.slice(0, 80)}`);
+      links.push({ text, entry: "anchor" in ref ? ref.anchor : null });
+    }
+  }
+  return { section: clean, links };
 }
 
 /**

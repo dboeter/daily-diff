@@ -89,7 +89,11 @@ import {
   RELEASES_STATE_FILE,
   withoutShownReleases,
 } from "./core/shown-releases.ts";
-import { buildSpottedSummariesPrompt, pageHighlights } from "./reports/prompts-pages.ts";
+import {
+  buildSpottedSummariesPrompt,
+  highlightEntriesFile,
+  pageHighlights,
+} from "./reports/prompts-pages.ts";
 import {
   generateOr,
   llmTraceFile,
@@ -1366,6 +1370,8 @@ async function main(): Promise<void> {
 
   const highlightsPath = saveFile(JSON.stringify(highlights, null, 2), dateStr, "highlights.json");
   console.log(`  Saved ${highlightsPath}`);
+  // highlight-entries.json: the entry each page's Highlight links on the web UI and the Overview.
+  console.log(`  Saved ${saveFile(highlightEntriesFile(pages), dateStr, "highlight-entries.json")}`);
   console.log(`  Saved ${saveFile(llmTraceFile(), dateStr, "llm-trace.json")}`);
 
   // 5. Create the GitHub issues

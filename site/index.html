@@ -251,8 +251,11 @@
     ul.hl.gutter > li.gone::before { content: '−'; color: var(--removed); background: var(--removed-gutter); }
     /* On the overview a highlight is a link to its report as a whole row: underlined only on
        hover or focus, so a column of highlights does not read as a wall of underlines. */
-    ul.hl > li > a[data-jump] { text-decoration: none; }
-    ul.hl > li > a[data-jump]:hover, ul.hl > li > a[data-jump]:focus-visible { text-decoration: underline; text-decoration-color: var(--link); }
+    ul.hl > li > a[data-jump], ul.hl a.hl-link { text-decoration: none; color: inherit; }
+    ul.hl > li > a[data-jump]:hover, ul.hl > li > a[data-jump]:focus-visible,
+    ul.hl a.hl-link:hover, ul.hl a.hl-link:focus-visible { text-decoration: underline; text-decoration-color: var(--link); }
+    /* A Highlight with links of its own, or a sentence of a prose Highlights: a small link after it. */
+    a.hl-jump { margin-left: 4px; text-decoration: none; font-family: var(--mono); }
     /* Days before the signs: a plain list, no gutter. */
     ul.hl:not(.gutter) > li { padding-left: 0; }
 
@@ -351,6 +354,9 @@
     .md details.toc li.sub { margin-left: 16px; list-style: circle; }
     .md details.toc a { text-decoration: none; }
     .md mark, .hit mark { background: var(--found); color: inherit; border-radius: 2px; }
+    /* The entry a Highlight opened, marked for a moment (showEntry). */
+    .md [data-entry] { transition: background-color 0.6s, outline-color 0.6s; outline: 2px solid transparent; outline-offset: 2px; border-radius: 4px; }
+    .md [data-entry].entry-hit { background-color: var(--found); outline-color: var(--link); }
 
     /* Weekly Diff is an article: the serif, at the same measure. Its italics are the writer's
        interpretation. */
@@ -626,14 +632,22 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
 });
 
 // ── Routing ──
-// #YYYY-MM-DD/report is a report, #YYYY-MM-DD the day's overview. Every published report bar,
-// issue and feed links these, so nothing else may use the hash: a heading is scrolled to.
+// #YYYY-MM-DD/report is a report, #YYYY-MM-DD the day's overview, #YYYY-MM-DD/report/entry an
+// entry of a report (entryAnchor), which a Highlight links. Every published report bar, issue and
+// feed links these, so nothing else may use the hash: a heading is scrolled to.
 function getHash() {
-  const [date, report] = location.hash.slice(1).split('/');
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? { date, report: report ? currentId(report) : null } : null;
+  const [date, report, entry] = location.hash.slice(1).split('/');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  return {
+    date,
+    report: report ? currentId(report) : null,
+    entry: report && ENTRY_ID.test(entry ?? '') ? entry : null,
+  };
 }
 
 const pageKey = (date, report) => (report ? `${date}/${report}` : date);
+const ENTRY_ID = /^e[0-9a-z]+$/;
+const entryHref = (date, report, entry) => `#${pageKey(date, report)}${report && entry ? `/${entry}` : ''}`;
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -1250,8 +1264,8 @@ const STORY_SOURCES = { hn: 'Hacker News', lobsters: 'Lobste.rs', devto: 'Dev.to
 async function renderOverview(date) {
   const entry = DATES.find((d) => d.date === date);
   if (!entry) throw new Error('unknown date');
-  const [highlights, talkedFile, comingUp] = await Promise.all(
-    ['highlights.json', 'talked-about.json', 'coming-up.json'].map((name) => dayFile(date, name)),
+  const [highlights, talkedFile, comingUp, entriesFile] = await Promise.all(
+    ['highlights.json', 'talked-about.json', 'coming-up.json', HIGHLIGHT_ENTRIES].map((name) => dayFile(date, name)),
   );
   // Links from the JSON files reach this HTML without DOMPurify: only http(s) becomes a link.
   const link = (url, text) => /^https?:\/\//i.test(url) ? `<a href="${escapeHtml(url)}">${escapeHtml(text)}</a>` : escapeHtml(text);
@@ -1261,11 +1275,18 @@ async function renderOverview(date) {
     // A day before the page-id rename keys its highlights by the old file names.
     const own = highlights?.[entry.files[id]];
     const items = Array.isArray(own) ? own.filter((h) => typeof h === 'string') : [];
-    // From SIGNED_SINCE a highlight that opens with the going-away sign is −, the rest +.
+    const links = highlightLinks(entriesFile, entry.files[id]);
+    // From SIGNED_SINCE a highlight that opens with the going-away sign is −, the rest +. One with
+    // its entry (highlight-entries.json) links that entry; one without opens the report at the
+    // section it names (jumpTarget). A prose Highlights item holds sentences: its first entry.
     const line = (h) => {
       const gone = signed && h.startsWith(`${GOING_AWAY} `);
       const text = gone ? h.slice(GOING_AWAY.length + 1) : h;
-      return `<li${gone ? ' class="gone"' : ''}><a href="${href}" data-jump>${escapeHtml(text)}</a></li>`;
+      const at = links.find((l) => l.entry && (l.text === h || h.includes(l.text)))?.entry;
+      const a = at
+        ? `<a href="${entryHref(date, id, at)}" class="hl-link">`
+        : `<a href="${href}" data-jump>`;
+      return `<li${gone ? ' class="gone"' : ''}>${a}${escapeHtml(text)}</a></li>`;
     };
     const lines = items.length
       ? `<ul class="hl${signed ? ' gutter' : ''}">${items.map(line).join('')}</ul>`
@@ -1335,6 +1356,15 @@ document.getElementById('content').addEventListener('click', (e) => {
   const jump = e.target.closest('a[data-jump]');
   // Not a click that opens another tab or window: this page stays, and a later visit must not jump.
   if (jump && !e.ctrlKey && !e.metaKey && !e.shiftKey) pendingJump = { key: jump.getAttribute('href').slice(1), text: jump.textContent };
+  // A Highlight's link to an entry of the page shown: the hash changes, or stays when it is the
+  // last one followed, which fires no hashchange. So it is shown here, and its address pushed.
+  const toEntry = e.target.closest('.md a.hl-link, .md a.hl-jump');
+  if (toEntry && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+    e.preventDefault();
+    const href = toEntry.getAttribute('href');
+    if (location.hash !== href) history.pushState(null, '', href);
+    showEntry(href.split('/')[2]);
+  }
   if (e.target.closest('.nd-more')) {
     const h = document.getElementById('comingUp');
     h.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
@@ -1363,6 +1393,141 @@ const ARTICLE_REPORT = 'weekly';
 // one going away, the rest are additions. Earlier days have no signs, so no gutter.
 const SIGNED_SINCE = '2026-10-24';
 const GOING_AWAY = '−';
+
+// The entry each Highlight is based on, by page (src/reports/prompts-pages.ts, highlightEntriesFile).
+const HIGHLIGHT_ENTRIES = 'highlight-entries.json';
+
+/** A page's Highlight links from highlight-entries.json: `{ text, entry }` each, in the page's order. */
+function highlightLinks(file, page) {
+  const list = file?.[page];
+  return Array.isArray(list)
+    ? list.filter((l) => l && typeof l.text === 'string').map((l) => ({ text: l.text, entry: typeof l.entry === 'string' && ENTRY_ID.test(l.entry) ? l.entry : null }))
+    : [];
+}
+
+/**
+ * An entry's anchor: "e" and an FNV-1a hash of its link, decoded. entryAnchor in
+ * src/reports/entries.ts computes the same when the Highlights call numbers the entries: keep the
+ * two identical (src/__tests__/reports/entries.test.ts runs this one).
+ */
+function entryAnchor(url) {
+  let key = url.trim();
+  try {
+    key = decodeURI(key);
+  } catch {
+    // A malformed escape: the link as written, on both sides.
+  }
+  let h = 0x811c9dc5;
+  for (let i = 0; i < key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return `e${h.toString(36)}`;
+}
+
+/**
+ * Gives each entry of a report its anchor (data-entry): each list item and table row, from its
+ * own first link (a nested list's are its items'), as numberEntries in src/reports/entries.ts
+ * numbers them. The Highlights list is no entry.
+ */
+function markEntries(root) {
+  const hl = highlightsSection(root);
+  for (const el of root.querySelectorAll('li, tbody tr')) {
+    if (hl && hl.includes(el.closest('ul, ol, p'))) continue;
+    const link = [...el.querySelectorAll('a[href]')].find((a) => a.closest('li, tr') === el);
+    if (link) el.dataset.entry = entryAnchor(link.getAttribute('href'));
+  }
+}
+
+/** The blocks under a report's Highlights heading, up to the next heading or rule; null for none. */
+function highlightsSection(root) {
+  const heading = [...root.querySelectorAll(':scope > h2')].find((h) => h.textContent.trim() === HIGHLIGHTS_HEADING);
+  if (!heading) return null;
+  const blocks = [];
+  for (let el = heading.nextElementSibling; el && !/^(H[1-6]|HR)$/.test(el.tagName); el = el.nextElementSibling) blocks.push(el);
+  return blocks;
+}
+
+/**
+ * Links each Highlight to its entry (`links`, highlightLinks): a bullet without links of its own
+ * becomes the link, one with links (and each sentence of a prose Highlights) gets a small link
+ * after it. A Highlight without an entry, or whose entry the page lacks, stays as it is.
+ */
+function linkHighlights(root, date, report, links) {
+  const blocks = highlightsSection(root);
+  if (!blocks || !links.length) return;
+  const known = (entry) => entry && root.querySelector(`[data-entry="${entry}"]`);
+  const jumpLink = (entry) => {
+    const a = document.createElement('a');
+    a.href = entryHref(date, report, entry);
+    a.className = 'hl-jump';
+    a.textContent = '↓';
+    a.setAttribute('aria-label', 'Go to its entry');
+    a.title = 'Go to its entry';
+    return a;
+  };
+  const list = blocks.find((el) => el.tagName === 'UL');
+  if (list) {
+    [...list.children].forEach((li, i) => {
+      const entry = links[i]?.entry;
+      if (!known(entry)) return;
+      // A loose list (blank lines between items) wraps each item's text in a <p>.
+      const box = li.firstElementChild?.tagName === 'P' ? li.firstElementChild : li;
+      if (box.querySelector('a')) {
+        box.append(jumpLink(entry));
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = entryHref(date, report, entry);
+      a.className = 'hl-link';
+      a.append(...box.childNodes);
+      box.append(a);
+    });
+    return;
+  }
+  // Prose: each link's text is a stretch of the paragraph; the link goes after its end.
+  for (const p of blocks.filter((el) => el.tagName === 'P')) {
+    for (const { text, entry } of links) {
+      if (!known(entry)) continue;
+      const at = p.textContent.indexOf(text);
+      if (at >= 0) insertAt(p, at + text.length, jumpLink(entry));
+    }
+  }
+}
+
+/** Inserts `node` in `root` after its `offset`th character of text, after a link that holds it. */
+function insertAt(root, offset, node) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let seen = 0;
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    if (seen + t.length < offset) {
+      seen += t.length;
+      continue;
+    }
+    const inLink = t.parentElement.closest('a');
+    if (inLink && root.contains(inLink)) inLink.after(node);
+    else t.splitText(offset - seen).before(node);
+    return;
+  }
+}
+
+/** Scrolls a report's entry into view and marks it for a moment; false when the page has no such entry. */
+let entryHitTimer = 0;
+function showEntry(entry) {
+  const el = document.querySelector(`#content .md [data-entry="${entry}"]`);
+  if (!el) return false;
+  // An entry in a collapsed block: the block opens.
+  for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+  el.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  el.tabIndex = -1;
+  el.focus({ preventScroll: true });
+  pinToc(el);
+  document.querySelectorAll('#content .entry-hit').forEach((x) => x.classList.remove('entry-hit'));
+  clearTimeout(entryHitTimer);
+  el.classList.add('entry-hit');
+  entryHitTimer = setTimeout(() => el.classList.remove('entry-hit'), 2000);
+  return true;
+}
 
 /**
  * The list right under a report's Highlights heading; null for none, a prose section (Data & AI Policy)
@@ -1689,14 +1854,26 @@ document.getElementById('skipBtn').onclick = () => {
   focusHeading(document.querySelector('#content h1'));
 };
 
-async function loadReport(date, report, push = true) {
+// The entry a route names (#date/report/entry), for the report it opens: shown once it is on screen.
+let pendingEntry = null;
+
+async function loadReport(date, report, push = true, entry = null) {
   const key = pageKey(date, report);
-  if (key === currentKey) return;
+  pendingEntry = report && entry ? { key, entry } : null;
+  if (key === currentKey) {
+    // The page shown, another entry of it: no reload. Still loading: shown when it arrives.
+    if (pendingEntry && shownKey === key) {
+      showEntry(entry);
+      pendingEntry = null;
+    }
+    return;
+  }
   currentKey = key;
 
   // Retry of the same report (e.g. after a failed load) already has this
   // hash in session history — pushing again would need a second back-press.
-  if (push && location.hash !== `#${key}`) history.pushState(null, '', `#${key}`);
+  const own = entryHref(date, report, entry);
+  if (push && location.hash !== own) history.pushState(null, '', own);
 
   // This load's number. A reply is used only while it is the newest load: the key alone cannot
   // tell two loads of one page apart (open A, open B, open A again while the first A is slow).
@@ -1711,7 +1888,10 @@ async function loadReport(date, report, push = true) {
   }, 300);
 
   try {
-    const page = report ? { html: renderMarkdown(await reportText(date, report)) } : await renderOverview(date);
+    const [page, entriesFile] = await Promise.all([
+      report ? reportText(date, report).then((md) => ({ html: renderMarkdown(md) })) : renderOverview(date),
+      report ? dayFile(date, HIGHLIGHT_ENTRIES) : null,
+    ]);
     clearTimeout(slow);
     // Drop the response if the user has navigated to another page while
     // this fetch was in flight, so a slow stale reply can't overwrite it.
@@ -1723,14 +1903,17 @@ async function loadReport(date, report, push = true) {
     if (report) {
       const md = document.querySelector('#content .md');
       decorateReport(md, date, report);
+      markEntries(md);
+      linkHighlights(md, date, report, highlightLinks(entriesFile, fileOf(date, report)));
       addToc(md);
     }
     if (moveFocus) focusHeading(document.querySelector('#content h1'));
     // Read before findOnPage clears it: a search match on this page keeps the focus.
     const finding = pendingFind?.key === key;
     if (report) findOnPage();
-    // A highlight opened this report: go to the section it is about, if one is named in it.
-    const jump = pendingJump?.key === key && !finding && jumpTarget(document.querySelector('#content .md'), pendingJump.text);
+    // A route to an entry: that entry. A highlight without one: the section it is about, if one is named in it.
+    const toEntry = pendingEntry?.key === key && !finding && showEntry(pendingEntry.entry);
+    const jump = !toEntry && pendingJump?.key === key && !finding && jumpTarget(document.querySelector('#content .md'), pendingJump.text);
     if (jump) {
       jump.scrollIntoView();
       focusHeading(jump);
@@ -1738,6 +1921,7 @@ async function loadReport(date, report, push = true) {
     }
     pendingFind = null;
     pendingJump = null;
+    pendingEntry = null;
   } catch (e) {
     clearTimeout(slow);
     // The user has already switched to another report — don't overwrite its
@@ -1751,6 +1935,7 @@ async function loadReport(date, report, push = true) {
     tocSpy = null;
     pendingFind = null;
     pendingJump = null;
+    pendingEntry = null;
     document.getElementById('rail').innerHTML = '';
     setContent(
       `<div class="note"><p>This page did not load (${escapeHtml(e.message)}).</p>` +
@@ -1771,7 +1956,7 @@ const followHash = () => {
     return;
   }
   const page = knownPage(hash);
-  if (page) loadReport(page.date, page.report, false);
+  if (page) loadReport(page.date, page.report, false, page.entry);
 };
 
 /**
@@ -1782,10 +1967,11 @@ function knownPage(hash) {
   if (!DATES.length) return null;
   const day = hash && DATES.find((d) => d.date === hash.date);
   const page = day && (!hash.report || day.reports.includes(hash.report))
-    ? { date: hash.date, report: hash.report }
-    : { date: day ? day.date : DATES[0].date, report: null };
-  // Also a route with something after it (#date/report/more): the address is the page's own.
-  const own = `#${pageKey(page.date, page.report)}`;
+    ? { date: hash.date, report: hash.report, entry: hash.report ? hash.entry : null }
+    : { date: day ? day.date : DATES[0].date, report: null, entry: null };
+  // Also a route with something else after it (#date/report/more), or an old page id: the address
+  // is the page's own, its entry kept.
+  const own = entryHref(page.date, page.report, page.entry);
   if (location.hash !== own) history.replaceState(null, '', own);
   return page;
 }
@@ -1840,7 +2026,7 @@ document.addEventListener('keydown', (e) => {
 
     // A known report or day from the hash, else that day's or the latest day's overview.
     const page = knownPage(getHash());
-    await loadReport(page.date, page.report, false);
+    await loadReport(page.date, page.report, false, page.entry);
   } catch (e) {
     manifestFailed = true;
     if (searchDlg.open) ensureSearchIndex();
