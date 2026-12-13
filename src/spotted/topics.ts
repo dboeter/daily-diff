@@ -140,10 +140,20 @@ export function topicOf(answers: TopicAnswers, story?: Pick<Story, "title" | "de
   return choice as Topic;
 }
 
-/** The probability Jev gave a story's topic; a former `data` verdict's is its `data` probability. */
+/**
+ * The probability Jev gave a story's topic, plus that of every other topic on the same page: the
+ * topic bar asks whether a story belongs on its page, and on 2026-12-13 a 120-point story split
+ * research 0.56, models 0.04 fell under it. A former `data` verdict's is its `data` probability.
+ */
 export function topicProbability(answers: TopicAnswers, topic: Topic): number | undefined {
   const p = answers.topic.probabilities;
-  return p?.[topic] ?? (answers.topic.choice === FORMER_DATA_TOPIC ? p?.[FORMER_DATA_TOPIC] : undefined);
+  const own = p?.[topic] ?? (answers.topic.choice === FORMER_DATA_TOPIC ? p?.[FORMER_DATA_TOPIC] : undefined);
+  const page = PAGE_OF_TOPIC[topic];
+  if (own === undefined || page === null) return own;
+  const siblings = (Object.keys(PAGE_OF_TOPIC) as Topic[]).filter(
+    (t) => t !== topic && PAGE_OF_TOPIC[t] === page,
+  );
+  return siblings.reduce((sum, t) => sum + (p?.[t] ?? 0), own);
 }
 
 function topicState(story: Story): object {

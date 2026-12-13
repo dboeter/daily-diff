@@ -91,6 +91,39 @@ describe("fetchLobstersData", () => {
     expect(pages).toEqual(["https://example.com/post"]);
   });
 
+  // A project's own post links its home page and has no Show HN title to tell it by.
+  it("gives a story linking a pricing or docs page no description, and one linking a home page its own", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const now = new Date().toISOString();
+    const api = (id: string, url: string): LobstersApiStory => ({
+      short_id: id,
+      title: id,
+      url,
+      comments_url: `https://lobste.rs/s/${id}`,
+      score: 5,
+      comment_count: 1,
+      created_at: now,
+    });
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url === "https://lobste.rs/t/ai.json") {
+        return Response.json([
+          api("pricing", "https://example.com/pricing"),
+          api("home", "https://tool.dev/"),
+        ]);
+      }
+      if (url.endsWith(".json")) return Response.json([]);
+      return new Response('<meta property="og:description" content="The site says.">', {
+        headers: { "content-type": "text/html" },
+      });
+    });
+    const { stories } = await fetchLobstersData();
+    expect(stories.map((s) => [s.id, s.description])).toEqual([
+      ["pricing", undefined],
+      ["home", "The site says."],
+    ]);
+  });
+
   it("gives a link story whose page has no meta description the opening of its article", async () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     const opening = "The first paragraph of the post, long enough to be its text and not a byline. ".repeat(
