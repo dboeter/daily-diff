@@ -1,8 +1,8 @@
 # Replay a digest day
 
-Status: ready-for-human
+Status: resolved
 
-Built 2026-11-21 (branch `feat/replay-recorder`): recorder, clock, script and both workflows. The first CI recording was read back on 2026-12-11 (below). Left: a dispatch of the replay workflow.
+Built 2026-11-21 (branch `feat/replay-recorder`): recorder, clock, script and both workflows. The first CI recording was read back on 2026-12-11, and the replay workflow was dispatched on 2026-12-13 (below).
 
 ## Goal
 
@@ -41,6 +41,11 @@ Selection runs inside the fetchers: `fetchHotIssues` returns `selectHotIssues`' 
 - **First recording after both fixes, 2026-12-12** (replayed at its commit `4a9aa1d`, no live Jev, LLM calls on Anthropic; checked 2026-12-13). The secret net let 2026-12-12 and 2026-12-13 through. The only source miss is the AgentMail inbox. It causes 13 same-event Jev misses: each of those questions lists the day's two Commission mail items among the lines it is compared with, so without the mail it is asked in other words. The about, arxiv, community, data, data-stack-community, security and spotted traces, `coming-up.json` and `talked-about.json` are byte-identical. `candidates.json`, `policy-trace.json` and `same-event-trace.json` differ only by the 6 Commission items from the mail (2 `news-redirect`, 4 by node id; none is in a recorded response). The pages differ in LLM prose. No request failed before a response that day.
 - **What a replay can match.** While the inbox is unrecorded (a privacy choice, Design 2), a day with Commission mail replays without its mail items and without the Jev answers that compare against them; the maintainer accepted this as the done-when check on 2026-12-13.
 - **Replay with the code of 2026-12-11** (`72d67f0`): 18 same-event and 1 security Jev question are new, because their code changed since 2026-12-06, and they take the keyword fallback without `--live-jev`; Have your say asks the same timed-out search. A replay of an older day with much later code is expected to miss on changed Jev questions.
+
+## The replay workflow's first runs (2026-12-13)
+
+- **Without publish**, 2026-12-12 at `37e37b59` ([run 49169917791](https://github.com/dboeter/daily-diff/actions/runs/49169917791)): succeeded, uploaded `replay-2026-12-12-49169917791` (the day folder, the diff and the log, 243 KB) and committed nothing. 66 misses, all from code newer than the recording: the AgentMail inbox, the arXiv `cs.DB` search (added after 2026-12-12) and 64 Jev questions whose code changed.
+- **With publish**, 2026-12-10 ([run 49170445801](https://github.com/dboeter/daily-diff/actions/runs/49170445801)): the Replay step failed before any commit ("--publish replays the latest digest day only (2026-12-13)"), and `main` stayed at `37e37b59`. The Deploy the site step still ran, as its condition allows, and redeployed `main` unchanged.
 
 ## Out of scope (first version)
 

@@ -117,7 +117,8 @@ describe("saveFile", () => {
 
   // Postgres Weekly's "#\u200B677" (2026-12-12) and an emoji's joiner (2026-11-22) reached candidates.json.
   it("drops zero-width and bidi control characters and keeps the rest of the text", () => {
-    const invisible = "\u200B\u200C\u200D\u200E\u200F\u061C\u202A\u202B\u202C\u202D\u202E\u2066\u2067\u2068\u2069\uFEFF";
+    const invisible =
+      "\u200B\u200C\u200D\u200E\u200F\u061C\u202A\u202B\u202C\u202D\u202E\u2066\u2067\u2068\u2069\uFEFF";
     saveFile(`#${invisible}677 — Lauren 👩🏼\u200D💻 é`, "2026-03-09", "candidates.json");
     expect(fs.writeFileSync).toHaveBeenCalledWith(
       "digests/2026-03-09/candidates.json",

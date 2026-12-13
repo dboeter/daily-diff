@@ -5,7 +5,7 @@
 
 ## Milestones
 
-### M-37 Highlights jump to their entry (waiting for human, 3 of 3 tickets done)
+### M-37 Highlights jump to their entry (active, 3 of 3 tickets done)
 
 Request: The highlight doesn't link what it references. It could jump to the entry within the daily diff.
 
@@ -63,12 +63,12 @@ Requirements:
 - [x] T-208 AWS analytics release notes (done)
 - [ ] T-209 Measure the data half two weeks later (to do)
 
-### M-16 Replay goes live (active, 0 of 2 tickets done)
+### M-16 Replay goes live (in review, 2 of 2 tickets done)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/replay/spec.md, status ready-for-human: the first CI recording and a dispatch of the replay workflow are left.)
 
-- [ ] T-154 Verify the first CI recording with a local replay (in progress)
-- [ ] T-155 Dispatch the replay workflow once (to do)
+- [x] T-154 Verify the first CI recording with a local replay (done)
+- [x] T-155 Dispatch the replay workflow once (done)
 
 ### M-15 Security banner (active, 3 of 5 tickets done)
 
