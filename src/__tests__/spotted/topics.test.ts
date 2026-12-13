@@ -56,6 +56,23 @@ describe("topicProbability", () => {
     expect(topicProbability(answers("data"), "data_platforms")).toBe(0.9);
     expect(topicProbability(answers("models"), "data_stack")).toBeUndefined();
   });
+
+  // 2026-12-13: Schanuel's conjecture (120 points) had research 0.56 and models 0.04, both the
+  // models page, and fell under the topic bar.
+  it("adds the topics that share the chosen topic's page", () => {
+    const split: TopicAnswers = {
+      topic: {
+        choice: "research",
+        confidence: 0.49,
+        probabilities: { research: 0.56, models: 0.04, other: 0.39 },
+      },
+    };
+    expect(topicProbability(split, "research")).toBeCloseTo(0.6);
+    const off: TopicAnswers = {
+      topic: { choice: "other", confidence: 0.5, probabilities: { other: 0.5, policy: 0.45 } },
+    };
+    expect(topicProbability(off, "other")).toBe(0.5);
+  });
 });
 
 describe("PAGE_OF_TOPIC", () => {
