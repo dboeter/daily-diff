@@ -264,7 +264,7 @@ describe("buildCandidates", () => {
         text: "A post about a thing.",
       },
       {
-        page: "ai-policy",
+        page: "policy",
         kind: "policy-item",
         source: "European Commission",
         title: "Guidelines on AI",
@@ -273,7 +273,7 @@ describe("buildCandidates", () => {
         text: "The guidelines.",
       },
       {
-        page: "ai-data",
+        page: "data-platforms",
         kind: "vendor-note",
         source: "Databricks release notes",
         title: "Genie file upload",
@@ -381,7 +381,7 @@ describe("buildCandidates", () => {
     });
     expect(out.filter((c) => c.kind === "open-action")).toEqual([
       {
-        page: "ai-data",
+        page: "data-platforms",
         kind: "open-action",
         source: "Databricks release notes",
         title: "End of life for the Genie MCP endpoint",

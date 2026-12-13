@@ -119,7 +119,7 @@ data:
       page: data-stack
     - name: Snowflake on Medium
       url: https://example.com/medium/snowflake
-      page: ai-data
+      page: data-platforms
       kind: blog
       cap: 2
 `;
@@ -203,7 +203,7 @@ data:
             url: "https://example.com/medium/snowflake",
             kind: "blog",
             cap: 2,
-            page: "ai-data",
+            page: "data-platforms",
           },
         ],
       },
@@ -224,11 +224,11 @@ data:
       "data.community[0] needs name and url",
     );
     // Each feed names its data page.
-    expect(() => load(VALID.replace("      page: ai-data\n", ""))).toThrow(
-      "data.community[1].page must be one of ai-data, data-stack",
+    expect(() => load(VALID.replace("      page: data-platforms\n", ""))).toThrow(
+      "data.community[1].page must be one of data-platforms, data-stack",
     );
     expect(() => load(VALID.replace("      page: data-stack\n", "      page: ai-agents\n"))).toThrow(
-      "data.community[0].page must be one of ai-data, data-stack",
+      "data.community[0].page must be one of data-platforms, data-stack",
     );
   });
 

@@ -13,7 +13,7 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 12 Dec 2026 19:30:03 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 21:49:25 +0000</lastBuildDate>
     <item>
       <title>Data Platforms 2026-12-12</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-data</link>
@@ -1929,7 +1929,7 @@
 <td align="left">Strix is a set of open-source AI hackers that find and validate vulnerabilities in your code, APIs and infrastructure. It also opens fix PRs.</td>
 </tr>
 </tbody></table>
-<h3>🧑‍💻 Coding agents</h3>
+<h3>🧑&#x200D;💻 Coding agents</h3>
 <table>
 <thead>
 <tr>

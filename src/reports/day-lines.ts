@@ -89,7 +89,7 @@ const modelId = (id: string) => `openrouter:${id}`;
 const weekRows = (t: Tracked, page: DataPageId, dateStr: string) =>
   newReleases(
     t.data.filter((_, i) => dataPageAt(i) === page).map((activities) => ({ activities })),
-    page === "ai-data" ? t.vendor.nextState.reported : (t.dataStack?.reported ?? {}),
+    page === "data-platforms" ? t.vendor.nextState.reported : (t.dataStack?.reported ?? {}),
     dateStr,
   ).filter((r) => !r.inSection);
 
@@ -125,7 +125,7 @@ export function trackedLines(t: Tracked, modelsState: ReportedState | null, date
     ...t.policy.items.map((i): Line => ({
       id: policyId(i.id),
       kind: "policy_item",
-      page: "ai-policy",
+      page: "policy",
       title: i.title,
       url: i.link,
       ...(i.description ? { description: i.description.slice(0, DESCRIPTION_CHARS) } : {}),
@@ -135,7 +135,7 @@ export function trackedLines(t: Tracked, modelsState: ReportedState | null, date
     ...[...t.vendor.items, ...(t.vendor.alsoNew ?? [])].map((i): Line => ({
       id: vendorId(i.id),
       kind: "vendor_note",
-      page: "ai-data",
+      page: "data-platforms",
       title: i.title,
       url: i.link,
       ...(i.description ? { description: i.description.slice(0, DESCRIPTION_CHARS) } : {}),

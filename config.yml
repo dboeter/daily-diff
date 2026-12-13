@@ -96,7 +96,7 @@ infra:
       keywords: [microsoft conductor]
 
 # ── Data engineering ──────────────────────────────────────────────────────────
-# The repo sections of the daily data report (ai-data), for Digital Power's data
+# The repo sections of the daily data report (data-platforms), for Digital Power's data
 # engineers, same pipeline as the agents: stable releases, hot issues and news
 # (matched in a pool of their own, with no names-per-item limit: a story naming
 # DuckDB, Polars and Iceberg is stack news). A name or repo name that is an
@@ -284,7 +284,7 @@ data_stack:
       name: OpenMetadata
 
 # ── Data: vendor and community feeds ──────────────────────────────────────────
-# Vendor release notes for the Data Platforms page (ai-data), from the 2026-10-17 feed
+# Vendor release notes for the Data Platforms page (data-platforms), from the 2026-10-17 feed
 # spike (.scratch/data-watch/issues/01-feed-spike.md); the vendor blogs repeat them.
 #   feeds   name, vendor (databricks | snowflake | azure | aws | gcp), url and parser:
 #           rss (RSS 2.0), snowflake (release-notes page), snowflake-bcr
@@ -297,7 +297,7 @@ data_stack:
 # table (insight and audience). Substack and Reddit are out: Substack answers
 # 403 to GitHub Actions (spec.md).
 #   community   name, url; page: the data page whose News & discussion takes its
-#               posts, ai-data (Data Platforms: a vendor's platform) or
+#               posts, data-platforms (Data Platforms: a vendor's platform) or
 #               data-stack (Data Stack: the open-source stack); kind: blog
 #               (default) | newsletter (one row per issue); cap: rows the
 #               feed may take in one report (default 1)
@@ -418,7 +418,7 @@ data:
     # Community-written, ~5 a week, variable quality: 2 rows at most.
     - name: Snowflake on Medium
       url: https://medium.com/feed/snowflake
-      page: ai-data
+      page: data-platforms
       cap: 2
     # Independent and project writing, checked live on 2026-12-12 (candidates
     # that failed: .scratch/data-and-ai/spec.md). Weekly, Cooperpress, not a
@@ -449,7 +449,7 @@ data:
       page: data-stack
 
 # ── Policy ────────────────────────────────────────────────────────────────────
-# The daily Data & AI Policy report (ai-policy): data and AI legislation, regulation
+# The daily Data & AI Policy report (policy): data and AI legislation, regulation
 # and official guidance in the EU, the Netherlands and the US. In scope: AI; data
 # protection and privacy; data sharing and access; cloud and data sovereignty; the
 # cybersecurity rules that bind data platforms (NIS2, the CRA).

@@ -630,7 +630,7 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
 // issue and feed links these, so nothing else may use the hash: a heading is scrolled to.
 function getHash() {
   const [date, report] = location.hash.slice(1).split('/');
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? { date, report: report || null } : null;
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? { date, report: report ? currentId(report) : null } : null;
 }
 
 const pageKey = (date, report) => (report ? `${date}/${report}` : date);
@@ -643,6 +643,13 @@ function escapeHtml(s) {
 // label (OVERVIEW in src/core/strings.ts), its Coming up heading (COMING_UP) and the
 // Highlights heading (SECTIONS).
 let DATES = [];
+// A page id from before the 2026-12-13 rename → its id now (manifest `aliases`). A day's entry in
+// DATES lists its pages by their id now and keeps each page's file name in `files`: a day before
+// the rename has its files under the old ids. So an old link and a new one
+// reach the same page on every day.
+let ALIASES = {};
+const currentId = (id) => (Object.hasOwn(ALIASES, id) ? ALIASES[id] : id);
+const fileOf = (date, report) => DATES.find((d) => d.date === date)?.files[report] ?? report;
 let WEEKLY = [];
 let FEEDS = {};
 let OVERVIEW_LABEL = 'Overview';
@@ -831,7 +838,7 @@ async function readReports(tasks, index) {
     while (cursor < tasks.length) {
       const task = tasks[cursor++];
       try {
-        const res = await fetch(`./digests/${task.date}/${task.report}.md`);
+        const res = await fetch(`./digests/${task.date}/${fileOf(task.date, task.report)}.md`);
         // Whatever the status, a report not read is counted and tried again: a 404 can be a
         // deploy in progress, and a reader must know the search is not the whole archive.
         if (res.ok) index.set(pageKey(task.date, task.report), searchLines(await res.text()));
@@ -1007,7 +1014,7 @@ async function fetchReport(date, report) {
   // stalling the error behind three retries and backoff.
   for (let attempt = 0; ; attempt++) {
     try {
-      res = await fetch(`./digests/${date}/${report}.md`);
+      res = await fetch(`./digests/${date}/${fileOf(date, report)}.md`);
       if (res.ok || (res.status < 500 && res.status !== 429) || attempt >= 2) break;
     } catch (netErr) {
       if (attempt >= 2) throw netErr;
@@ -1019,7 +1026,7 @@ async function fetchReport(date, report) {
 }
 
 // The phone's page list uses short names; any other report keeps its label without a leading "AI ".
-const SHORT_LABELS = { 'ai-agents': 'Agents', 'ai-models': 'Models', 'ai-policy': 'Policy', 'ai-data': 'Platforms', 'data-stack': 'Stack' };
+const SHORT_LABELS = { 'ai-agents': 'Agents', 'ai-models': 'Models', 'policy': 'Policy', 'data-platforms': 'Platforms', 'data-stack': 'Stack' };
 const shortLabel = (id) => SHORT_LABELS[id] ?? (LABELS[id] || id).replace(/^AI /, '');
 
 // A day's JSON file (highlights.json, talked-about.json, coming-up.json), fetched once. A missing
@@ -1251,7 +1258,9 @@ async function renderOverview(date) {
   const signed = date >= SIGNED_SINCE;
   const groups = entry.reports.map((id) => {
     const href = `#${pageKey(date, id)}`;
-    const items = highlights && Array.isArray(highlights[id]) ? highlights[id].filter((h) => typeof h === 'string') : [];
+    // A day before the page-id rename keys its highlights by the old file names.
+    const own = highlights?.[entry.files[id]];
+    const items = Array.isArray(own) ? own.filter((h) => typeof h === 'string') : [];
     // From SIGNED_SINCE a highlight that opens with the going-away sign is −, the rest +.
     const line = (h) => {
       const gone = signed && h.startsWith(`${GOING_AWAY} `);
@@ -1348,7 +1357,7 @@ function pagerHtml(date, report) {
 }
 
 // Weekly Diff: the one report that is an article (REPORTS in src/core/strings.ts), set as one.
-const ARTICLE_REPORT = 'ai-weekly';
+const ARTICLE_REPORT = 'weekly';
 
 // Highlights carry the gutter sign (GOING_AWAY in src/core/strings.ts) from this date on: it opens
 // one going away, the rest are additions. Earlier days have no signs, so no gutter.
@@ -1804,10 +1813,15 @@ document.addEventListener('keydown', (e) => {
   try {
     const res = await fetch('./manifest.json');
     if (!res.ok) throw new Error('manifest.json not found');
-    const { dates, labels, weekly, feeds, overview, comingUp, talkedAbout, highlights, noHighlight, proseColumns } = await res.json();
+    const { dates, labels, aliases, weekly, feeds, overview, comingUp, talkedAbout, highlights, noHighlight, proseColumns } = await res.json();
     if (!dates?.length) throw new Error('manifest is empty');
     LABELS = labels ?? {};
-    DATES = dates;
+    ALIASES = aliases ?? {};
+    DATES = dates.map(({ date, reports }) => ({
+      date,
+      reports: reports.map(currentId),
+      files: Object.fromEntries(reports.map((r) => [currentId(r), r])),
+    }));
     WEEKLY = weekly ?? [];
     FEEDS = feeds ?? {};
     OVERVIEW_LABEL = overview ?? 'Overview';
@@ -1817,10 +1831,10 @@ document.addEventListener('keydown', (e) => {
     NO_HIGHLIGHT = noHighlight ?? NO_HIGHLIGHT;
     PROSE_COLUMNS = proseColumns ?? PROSE_COLUMNS;
 
-    allDates = dates;
+    allDates = DATES;
     // Search opened before the manifest arrived: it had nothing to read yet.
     if (searchDlg.open) ensureSearchIndex();
-    buildCalendar(dates);
+    buildCalendar(DATES);
     document.getElementById('brand').href = `#${dates[0].date}`;
     document.getElementById('latestLink').href = `#${dates[0].date}`;
 

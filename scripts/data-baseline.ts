@@ -8,16 +8,17 @@
  * Per week means per 7 digest days: the count over the digest days in range (days with a
  * digest folder, a data page or not), times 7. Rows are table rows under the data page's
  * `## Spotted` and `## News & discussion`. Since the split (M-23, 2026-12) the data half is two pages,
- * Data Platforms (`ai-data`) and Data Stack (`data-stack`): every measure sums both. A tracked project is "quiet" when the page names it
+ * Data Platforms (`data-platforms`) and Data Stack (`data-stack`): every measure sums both. A tracked project is "quiet" when the page names it
  * in a "Quiet today" line or in the brackets of a "Nothing new from …" line; it is tracked that
  * day when it is quiet or has its own `###` section, so a day without a data page counts neither.
  */
 
 import fs from "node:fs";
 import path from "node:path";
+import { reportFileIds, type ReportId } from "../src/core/strings.ts";
 
 const DIGESTS = "digests";
-const DATA_PAGES = ["ai-data", "data-stack"];
+const DATA_PAGES: ReportId[] = ["data-platforms", "data-stack"];
 const STACK_HEADING = "Open-source stack";
 
 export interface DayMeasure {
@@ -77,9 +78,12 @@ export function quietCounts(md: string): Map<string, [number, number]> {
 }
 
 export function measureDay(dir: string, date: string): DayMeasure {
+  // A day before the page-id rename has Data Platforms under its old id, its highlights too.
   const pages = DATA_PAGES.flatMap((id) => {
-    const pagePath = path.join(dir, date, `${id}.md`);
-    return fs.existsSync(pagePath) ? [fs.readFileSync(pagePath, "utf8")] : [];
+    const pagePath = reportFileIds(id)
+      .map((name) => path.join(dir, date, `${name}.md`))
+      .find((f) => fs.existsSync(f));
+    return pagePath ? [fs.readFileSync(pagePath, "utf8")] : [];
   });
   const hlPath = path.join(dir, date, "highlights.json");
   const hl: Record<string, string[]> = fs.existsSync(hlPath)
@@ -96,7 +100,7 @@ export function measureDay(dir: string, date: string): DayMeasure {
     spotted: pages.reduce((n, md) => n + sectionRows(md, "Spotted"), 0),
     news: pages.reduce((n, md) => n + sectionRows(md, "News & discussion"), 0),
     quiet,
-    dataHighlights: DATA_PAGES.reduce((n, id) => n + (hl[id]?.length ?? 0), 0),
+    dataHighlights: DATA_PAGES.flatMap(reportFileIds).reduce((n, id) => n + (hl[id]?.length ?? 0), 0),
     allHighlights: Object.values(hl).reduce((n, list) => n + list.length, 0),
   };
 }

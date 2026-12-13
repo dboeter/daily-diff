@@ -35,16 +35,15 @@ export const DATA_SECTION_KEYS = ["databricks", "snowflake", "data_stack"] as co
 export type DataSectionKey = (typeof DATA_SECTION_KEYS)[number];
 
 /**
- * The two data pages (`.scratch/data-and-ai/spec.md`): Data Platforms (id `ai-data` until the
- * page ids migrate) and Data Stack. Each config.yml data section and community feed names one.
+ * The two data pages (`.scratch/data-and-ai/spec.md`): Data Platforms and Data Stack. Each config.yml data section and community feed names one.
  */
-export const DATA_PAGE_IDS = ["ai-data", "data-stack"] as const;
+export const DATA_PAGE_IDS = ["data-platforms", "data-stack"] as const;
 export type DataPageId = (typeof DATA_PAGE_IDS)[number];
 
 /** The page each repo section is on: the vendor-owned repos on Data Platforms, the open-source stack on Data Stack. */
 export const DATA_PAGE_OF_SECTION: Record<DataSectionKey, DataPageId> = {
-  databricks: "ai-data",
-  snowflake: "ai-data",
+  databricks: "data-platforms",
+  snowflake: "data-platforms",
   data_stack: "data-stack",
 };
 

@@ -1,8 +1,12 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import type { AskJev } from "../../core/jev.ts";
 import {
   distinctiveWords,
   earlierDayLines,
+  loadShownLines,
   mostSimilar,
   nextShownLines,
   type Line,
@@ -118,6 +122,31 @@ describe("the shown-lines log", () => {
     expect(earlierDayLines(log, DATE).map((l) => l.id)).toEqual(["a", "b"]);
   });
 
+  it("reads a line saved before the page-id rename (2026-12-13) under its page's id now", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "shown-lines-"));
+    const file = path.join(dir, "shown-lines.json");
+    const saved: ShownLinesLog = {
+      items: {
+        p: { kind: "policy_item", page: "ai-policy", title: "P", url: "https://p", shown: "2026-12-12" },
+        d: { kind: "vendor_note", page: "ai-data", title: "D", url: "https://d", shown: "2026-12-12" },
+        a: { kind: "release", page: "ai-agents", title: "A", url: "https://a", shown: "2026-12-12" },
+      },
+    };
+    fs.writeFileSync(file, JSON.stringify(saved));
+    const loaded = loadShownLines(file);
+    fs.rmSync(dir, { recursive: true, force: true });
+    expect(Object.values(loaded?.items ?? {}).map((l) => l.page)).toEqual([
+      "policy",
+      "data-platforms",
+      "ai-agents",
+    ]);
+    // The next save writes the new ids, the rest of each line unchanged.
+    expect(nextShownLines(loaded, [], "2026-12-13").items["p"]).toEqual({
+      ...saved.items["p"],
+      page: "policy",
+    });
+  });
+
   it("replaces today's lines on a re-run and prunes after 14 days", () => {
     const next = nextShownLines(log, [line("n", "hot_issue", "New")], DATE);
     expect(Object.keys(next.items).sort()).toEqual(["a", "b", "c", "n"]);
@@ -179,19 +208,19 @@ describe("dropLineRepeats: the Tracked lines", () => {
       "vendor:ga",
       "vendor_note",
       "CREATE OR REPLACE VIEW now preserves grants, comments, and tags by default",
-      { page: "ai-data" },
+      { page: "data-platforms" },
     );
     const soon = line(
       "vendor:soon",
       "vendor_note",
       "CREATE OR REPLACE VIEW will soon preserve grants, comments, and tags by default",
-      { page: "ai-data" },
+      { page: "data-platforms" },
     );
     const runtime = line(
       "vendor:dbr",
       "vendor_note",
       "Databricks Runtime 19: preserve grants and tags on CREATE OR REPLACE VIEW",
-      { page: "ai-data" },
+      { page: "data-platforms" },
     );
     const check = await dropLineRepeats([soon, ga, runtime], {
       ...opts(
@@ -211,22 +240,22 @@ describe("dropLineRepeats: the Tracked lines", () => {
       "policy:ap",
       "policy_item",
       "Chatbot moet klanten en burgers helpen, niet van het kastje naar de muur sturen",
-      { page: "ai-policy" },
+      { page: "policy" },
     );
     const news = line(
       "policy:bb",
       "policy_item",
       "Leidraad ACM en AP: Chatbot is geen vervanging voor een medewerker, klanten helpen",
-      { page: "ai-policy" },
+      { page: "policy" },
     );
     const ban = line("policy:ban", "policy_item", "EU ban on AI nudification apps starts to apply", {
-      page: "ai-policy",
+      page: "policy",
     });
     const politico = line(
       "policy:politico",
       "policy_item",
       "Europe's nudification ban tests limits of policing AI apps",
-      { page: "ai-policy" },
+      { page: "policy" },
     );
     const check = await dropLineRepeats([official, news, ban, politico], {
       ...opts(
@@ -292,7 +321,7 @@ describe("the story steps against the Tracked lines", () => {
         "release:pola-rs/polars@polars-cli-0.10.0",
         "release",
         "Polars polars-cli-0.10.0: Polars SQL CLI",
-        { page: "ai-data" },
+        { page: "data-platforms" },
       ),
     );
     const news = story("lobsters:abc", "Introducing Polars CLI: Polars SQL is available as a CLI", {
@@ -309,7 +338,7 @@ describe("the story steps against the Tracked lines", () => {
   it("release × a feed post matched as project news: the post leaves the News (Polars CLI, 12-03)", async () => {
     const release = lineEarlier(
       line("release:pola-rs/polars@polars-cli-0.10.0", "release", "Polars polars-cli-0.10.0", {
-        page: "ai-data",
+        page: "data-platforms",
       }),
     );
     const post = {
@@ -469,10 +498,10 @@ describe("review fixes", () => {
 
   it("asks again when the line's own text changes, even with the same list", async () => {
     const earlier = line("policy:a", "policy_item", "AI Act omnibus: Council position", {
-      page: "ai-policy",
+      page: "policy",
     });
     const item = line("policy:b", "policy_item", "AI Act omnibus: Parliament vote", {
-      page: "ai-policy",
+      page: "policy",
       description: "First reading",
     });
     const first = await dropLineRepeats([earlier, item], {
@@ -495,7 +524,7 @@ describe("review fixes", () => {
       items: {
         p: {
           kind: "policy_item",
-          page: "ai-policy",
+          page: "policy",
           title: "Old stage",
           url: "https://p",
           shown: "2026-12-01",

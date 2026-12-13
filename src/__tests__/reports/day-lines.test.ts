@@ -163,10 +163,10 @@ describe("trackedLines", () => {
       ["release:1jehuang/jcode@v1.1.7", "release", "ai-agents"],
       ["lab:anthropic.com/news/chrome", "lab_post", "ai-models"],
       ["openrouter:minimax/minimax-m4", "openrouter_model", "ai-models"],
-      ["policy:a", "policy_item", "ai-policy"],
-      ["policy:b", "policy_item", "ai-policy"],
-      ["vendor:v1", "vendor_note", "ai-data"],
-      ["release:pola-rs/polars@polars-cli-0.10.0", "release", "ai-data"],
+      ["policy:a", "policy_item", "policy"],
+      ["policy:b", "policy_item", "policy"],
+      ["vendor:v1", "vendor_note", "data-platforms"],
+      ["release:pola-rs/polars@polars-cli-0.10.0", "release", "data-platforms"],
     ]);
     expect(lines[0]).toMatchObject({
       title: "Claude Code: Claude in Chrome has blocked all amazon.com URLs since 2026-12-05",
@@ -212,7 +212,7 @@ describe("candidateProjects", () => {
     expect(projects.agents.map((p) => p.config.repo)).toEqual(["anthropics/claude-code", "1jehuang/jcode"]);
     expect(projects.agents[1]!.releases.map((r) => r.tag_name)).toEqual(["v1.1.7"]);
     expect(projects.agents[0]!.hotIssues.map((i) => i.number)).toContain(114273);
-    expect(projects.data.map((p) => [p.config.repo, p.page])).toEqual([["pola-rs/polars", "ai-data"]]);
+    expect(projects.data.map((p) => [p.config.repo, p.page])).toEqual([["pola-rs/polars", "data-platforms"]]);
   });
 });
 

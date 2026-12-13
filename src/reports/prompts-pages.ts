@@ -18,6 +18,7 @@ import {
   SECURITY,
   SPOTTED,
   TRENDS_REPORT,
+  currentReportId,
 } from "../core/strings.ts";
 import {
   TABLES_MARKER,
@@ -335,7 +336,7 @@ export function storiesNoHighlightNote(titles: string[], unconfirmed: string[] =
 
 /** Each data page's reader, shared by its summaries and Highlights calls. */
 const DATA_READERS: Record<DataPageId, string> = {
-  "ai-data":
+  "data-platforms":
     "a data engineer at a consultancy whose clients run Databricks, Snowflake, Azure / Microsoft Fabric and GCP / BigQuery",
   "data-stack":
     "a data engineer who runs the open-source data stack: transformation, orchestration, ingestion, table formats, query engines, data quality and metadata tools",
@@ -354,7 +355,7 @@ export function buildDataSummariesPrompt(
   releases: Numbered<ReleaseRow>[] = [],
   /** News & discussion rows: community feed posts, numbered after the releases. */
   posts: CommunityRow[] = [],
-  page: DataPageId = "ai-data",
+  page: DataPageId = "data-platforms",
 ): string {
   const list = [
     rowList(
@@ -383,7 +384,7 @@ export function buildDataSummariesPrompt(
       ? "the ones marked (blog post) or (newsletter issue) are community posts, with the feed's text, which may be cut"
       : "",
   ].filter(Boolean);
-  const platforms = page === "ai-data";
+  const platforms = page === "data-platforms";
   return `You summarize ${platforms ? "data platform release notes" : "open-source data stack releases and posts"} for ${DATA_READERS[page]}.
 
 Below are ${count} numbered release notes and updates, new as of ${dateStr}, each with its source and text${kinds.length ? `; ${kinds.join("; ")}` : ""}.
@@ -419,10 +420,10 @@ export function buildDataProsePrompt(
   unconfirmedTitles: string[] = [],
   /** Action required rows ending soon (`urgentActions`): the table is not in `sectionsMd`, so they are given here. */
   urgent: VendorAction[] = [],
-  page: DataPageId = "ai-data",
+  page: DataPageId = "data-platforms",
 ): string {
   const storiesNote = storiesNoHighlightNote(titleOnlyTitles, unconfirmedTitles);
-  const platforms = page === "ai-data";
+  const platforms = page === "data-platforms";
   const urgentRule = urgent.length
     ? `\n- The Action required table is not shown here, so these of its rows are given to you: each ends within ${URGENT_ACTION_DAYS} days. Such a near date ranks above a new feature: give the nearest one a bullet, even when an earlier report opened it, with its date as the "by when". Say who is affected and what to do by then; that bullet is not a restated row:\n${urgent.map((a) => `  - ${a.date}, ${a.source}: "${a.title}" (${a.link}): ${a.summary ?? "—"}`).join("\n")}`
     : "";
@@ -462,7 +463,7 @@ export interface ReportHighlights {
 const HIGHLIGHTS_MAX_PER_REPORT = 2;
 
 /** The reports whose highlight is their lede's first sentence: Weekly Diff, an article with no Highlights section. */
-const LEDE_HIGHLIGHT_REPORTS = new Set<string>(["ai-weekly"]);
+const LEDE_HIGHLIGHT_REPORTS = new Set<string>(["weekly"]);
 
 /**
  * A report's `## Highlights` section (heading included), up to the next heading, `---` rule or
@@ -697,7 +698,8 @@ function highlightItems(md: string): string[] {
 export function pageHighlights(reportContents: Record<string, string>): ReportHighlights {
   const out: ReportHighlights = {};
   for (const [id, content] of Object.entries(reportContents)) {
-    const items = LEDE_HIGHLIGHT_REPORTS.has(id)
+    // A day before the page-id rename (scripts/regen-highlights.ts) names Weekly Diff by its old id.
+    const items = LEDE_HIGHLIGHT_REPORTS.has(currentReportId(id))
       ? [ledeHighlight(content)].filter((h): h is string => h !== null)
       : highlightItems(content).slice(0, HIGHLIGHTS_MAX_PER_REPORT);
     if (items.length) out[id] = items;

@@ -19,6 +19,7 @@ import {
   SECTIONS,
   SECURITY,
   TRENDS_REPORT,
+  type ReportId,
 } from "../core/strings.ts";
 import { type Candidate, MAX_TEXT_CHARS } from "../reports/candidates.ts";
 import { issueBody, releaseNotes } from "../reports/prompts.ts";
@@ -56,18 +57,18 @@ const POLICY_STAGE_CELL = 3;
 /** A row's markers stand right before its link text: two markers with their spaces take 6 characters. */
 const MARKER_LEAD_CHARS = 8;
 
-const TRENDS_TABLES = `${REPORTS["ai-trends"].name} (weekly tables)`;
+const TRENDS_TABLES = `${REPORTS["trends"].name} (weekly tables)`;
 /** The pages whose rows show the week's items, with the name each has in the source. */
 const PAGES: Record<string, string> = {
   "ai-agents": REPORTS["ai-agents"].name,
   "ai-models": REPORTS["ai-models"].name,
-  "ai-policy": REPORTS["ai-policy"].name,
-  "ai-data": REPORTS["ai-data"].name,
+  policy: REPORTS["policy"].name,
+  "data-platforms": REPORTS["data-platforms"].name,
   "data-stack": REPORTS["data-stack"].name,
-  "ai-trends": TRENDS_TABLES,
+  trends: TRENDS_TABLES,
 };
 /** The reports the source is read from. */
-export const WEEK_PAGE_IDS = Object.keys(PAGES);
+export const WEEK_PAGE_IDS = Object.keys(PAGES) as ReportId[];
 const CANDIDATE_PAGES: Record<string, string> = { ...PAGES, spotted: "Community stories" };
 /** Model-written prose over the rows, and the maintainer's config list: not a source. "Across platforms" is in the pages up to 2026-11-15. */
 const CUT_SECTIONS = new Set<string>([
@@ -330,7 +331,7 @@ const dayBlock = (date: string, name: string, body: string): string =>
 function latestComingUp(days: WeekDay[]): string {
   let block = "";
   for (const day of days) {
-    const upcoming = section(day.pages["ai-policy"] ?? "", POLICY_REPORT.deadlinesHeading);
+    const upcoming = section(day.pages["policy"] ?? "", POLICY_REPORT.deadlinesHeading);
     if (upcoming) block = dayBlock(day.date, "Data & AI Policy: dates (code-rendered)", upcoming);
   }
   return block;
@@ -369,7 +370,7 @@ export async function buildWeekSource(
       items += texts.length;
       if (texts.length) blocks.push(dayBlock(day.date, name, texts.join("\n\n")));
     }
-    const trends = day.pages["ai-trends"];
+    const trends = day.pages["trends"];
     if (trends) blocks.push(dayBlock(day.date, TRENDS_TABLES, pageRows(trends)));
   }
   const comingUp = latestComingUp(days);

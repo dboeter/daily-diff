@@ -8,6 +8,9 @@ import {
   LIVE_REPORT_IDS,
   REPORT_LABELS,
   WEEKLY_REPORT_IDS,
+  OLD_REPORT_IDS,
+  currentReportId,
+  reportFileIds,
   reportHeading,
   reportIssueTitle,
 } from "../../core/strings.ts";
@@ -28,19 +31,19 @@ describe("report names", () => {
 
   it("keeps cadence words out of the names: the archive holds daily and weekly editions", () => {
     // Weekly Diff is the article's own name, on a page with no daily edition.
-    for (const id of LIVE_REPORT_IDS.filter((id) => id !== "ai-weekly"))
+    for (const id of LIVE_REPORT_IDS.filter((id) => id !== "weekly"))
       expect(REPORTS[id].name).not.toMatch(/daily|weekly|today/i);
   });
 
   it("reads the data half first, then the AI half, then the shared weekly pages", () => {
     expect(LIVE_REPORT_IDS).toEqual([
-      "ai-data",
+      "data-platforms",
       "data-stack",
       "ai-agents",
       "ai-models",
-      "ai-policy",
-      "ai-weekly",
-      "ai-trends",
+      "policy",
+      "weekly",
+      "trends",
     ]);
   });
 
@@ -75,6 +78,37 @@ describe("REPORT_LABELS", () => {
   it("keeps the retired reports for archived days", () => {
     for (const id of ["ai-cli", "ai-ph", "ai-monthly", "ai-trending", "ai-hf", "ai-arxiv"])
       expect(REPORT_LABELS[id]).toBeTruthy();
+  });
+});
+
+describe("the page-id rename of 2026-12-13", () => {
+  it("gives an old id its page's id now, and any other id itself", () => {
+    expect(currentReportId("ai-data")).toBe("data-platforms");
+    expect(currentReportId("ai-policy")).toBe("policy");
+    expect(currentReportId("ai-trends")).toBe("trends");
+    expect(currentReportId("ai-weekly")).toBe("weekly");
+    expect(currentReportId("ai-agents")).toBe("ai-agents");
+    expect(currentReportId("data-stack")).toBe("data-stack");
+    expect(currentReportId("ai-hn")).toBe("ai-hn");
+    // Not an own property: an id is never looked up on the object's prototype.
+    expect(currentReportId("toString")).toBe("toString");
+  });
+
+  it("renames four live pages and keeps the other three", () => {
+    expect(Object.values(OLD_REPORT_IDS).sort()).toEqual(["data-platforms", "policy", "trends", "weekly"]);
+    for (const id of Object.values(OLD_REPORT_IDS)) expect(LIVE_REPORT_IDS).toContain(id);
+    for (const old of Object.keys(OLD_REPORT_IDS)) expect(LIVE_REPORT_IDS).not.toContain(old);
+    expect(LIVE_REPORT_IDS).toEqual(expect.arrayContaining(["ai-agents", "ai-models", "data-stack"]));
+  });
+
+  it("lists a page's file names, its id first", () => {
+    expect(reportFileIds("data-platforms")).toEqual(["data-platforms", "ai-data"]);
+    expect(reportFileIds("trends")).toEqual(["trends", "ai-trends"]);
+    expect(reportFileIds("ai-agents")).toEqual(["ai-agents"]);
+  });
+
+  it("labels an archived file under an old id with its page's name", () => {
+    for (const [old, id] of Object.entries(OLD_REPORT_IDS)) expect(REPORT_LABELS[old]).toBe(REPORTS[id].name);
   });
 });
 

@@ -29,7 +29,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { type Recording, readRecording, SOURCE_KEYS } from "../src/core/recording.ts";
 import { editGitHubIssue } from "../src/core/github.ts";
-import { LIVE_REPORT_IDS, REPORTS, reportIssueTitle } from "../src/core/strings.ts";
+import { currentReportId, LIVE_REPORT_IDS, REPORTS, reportIssueTitle } from "../src/core/strings.ts";
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 /** Never sent: the replay serves these sources from the recording; set so the code still asks them. */
@@ -201,8 +201,13 @@ function commitStaged(root: string, message: string, ...paths: string[]): void {
 async function publish(root: string, date: string, day: string, push: boolean): Promise<void> {
   const target = path.join(root, "digests", date);
   // A replay cannot rebuild everything (the Commission mail is not recorded): never drop a published page.
+  // A page published under its id from before the 2026-12-13 rename is rebuilt under its id now.
+  const rebuilt = (f: string) =>
+    [f, `${currentReportId(f.slice(0, -".md".length))}.md`].some((name) =>
+      fs.existsSync(path.join(day, name)),
+    );
   const lost = fs.existsSync(target)
-    ? fs.readdirSync(target).filter((f) => f.endsWith(".md") && !fs.existsSync(path.join(day, f)))
+    ? fs.readdirSync(target).filter((f) => f.endsWith(".md") && !rebuilt(f))
     : [];
   if (lost.length)
     throw new Error(`the replay lacks published page(s) ${lost.join(", ")}: nothing published`);
