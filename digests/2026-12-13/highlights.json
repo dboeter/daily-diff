@@ -1,0 +1,9 @@
+{
+  "ai-agents": [
+    "Oh My Pi v19.6.0 removes deprecated OpenRouter models and the read tool's rev parameter while adding ThinkingLevel.Persistent for long-running reasoning.",
+    "jcode v1.7.0 introduces persistent reasoning via /effort persistent for GPT-6.3 Astra, timed follow-up loops with /loop, and serverless sessions using local model providers."
+  ],
+  "ai-models": [
+    "Anthropic prices Claude Ultra at 10× the Pro tier, alongside Free, Pro, Max, Team, and Enterprise plans plus API access."
+  ]
+}

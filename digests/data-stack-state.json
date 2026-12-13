@@ -1,8 +1,5 @@
 {
   "reported": {
-    "release:databricks/cli@v1.26.0": "2026-11-12",
-    "post:medium.com/snowflake/agents-are-code-too-what-i-learned-shipping-a-cortex-agent-through-azure-devops-fab3adae29e8": "2026-11-12",
-    "post:duckdb.org/2026/11/12/local-analytics-without-a-database-server.html": "2026-11-12",
     "release:snowflakedb/snowpark-python@v1.57.0": "2026-11-13",
     "release:dagster-io/dagster@1.13.30": "2026-11-13",
     "release:great-expectations/great_expectations@1.25.0": "2026-11-13",

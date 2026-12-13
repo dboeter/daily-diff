@@ -1,0 +1,9 @@
+{
+"models": [],
+"rankedBy": "jev",
+"about_min": 0.65,
+"not_about": 1,
+"items": [
+{"id":"hn:50859956#claude-code","title":"Ask HN: Why doesn't Anthropic ship a software factory?","project":"Claude Code","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.31},"decided":"2026-12-12"}
+]
+}

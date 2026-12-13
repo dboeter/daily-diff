@@ -9,7 +9,11 @@
     "release:deepseek-ai/deepseek-harness@dsh-v0.3.0-rc.1": "2026-12-12",
     "release:microsoft/conductor@v0.1.54": "2026-12-12",
     "release:delta-io/delta@v4.5.0": "2026-12-12",
-    "release:SQLMesh/sqlmesh@v0.237.0": "2026-12-12"
+    "release:SQLMesh/sqlmesh@v0.237.0": "2026-12-12",
+    "release:openai/codex@rust-v0.177.4": "2026-12-13",
+    "release:can1357/oh-my-pi@v19.6.0": "2026-12-13",
+    "release:1jehuang/jcode@v1.7.0": "2026-12-13",
+    "release:nousresearch/hermes-agent@v1.0.3": "2026-12-13"
   },
   "stages": {}
 }
