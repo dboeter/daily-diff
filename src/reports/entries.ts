@@ -12,7 +12,7 @@ export type EntryIndex = Map<number, string>;
 export const entryMarker = (n: number): string => `[E${n}]`;
 
 // Also a list ([E2, E5]: the first counts). Not a link text: a model may echo one.
-const MARKER_SRC = String.raw`\[E(\d+)(?:\s*[,;]\s*E?\d+)*\](?!\()`;
+const MARKER_SRC = String.raw`\[E(\d+)(?:\s*[,;]\s*E?\d+)*\](?:\([^()\s]*\))?`;
 const MARKER = new RegExp(MARKER_SRC, "g");
 const LIST_ITEM = /^(\s*(?:[-*+]|\d+[.)])\s+)/;
 const TABLE_ROW = /^(\s*\|)/;

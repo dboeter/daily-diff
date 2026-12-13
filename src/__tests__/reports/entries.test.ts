@@ -21,6 +21,7 @@ import {
 } from "../../reports/prompts-pages.ts";
 import { buildPageHighlightsPrompt } from "../../reports/prompts.ts";
 import { NO_HIGHLIGHT_NOTE } from "../../core/strings.ts";
+import { renderDeadlines } from "../../policy/deadlines.ts";
 
 const BODY = [
   "## Coding agents",
@@ -194,8 +195,9 @@ describe("entry markers in a reply", () => {
     expect(entryOf("- Both. [E1, E2]", index)).toEqual({ anchor: "eaaa" });
     expect(entryOf("- Codex shipped v1.", index)).toEqual({ missing: true });
     expect(entryOf("- Codex shipped v1. [E9]", index)).toEqual({ unknown: 9 });
-    // A link's text is no marker.
-    expect(entryOf("- See [E1](https://x).", index)).toEqual({ missing: true });
+    // Written as a link, against the rule, it still names its entry, and goes with its target.
+    expect(entryOf("- See this. [E1](https://x)", index)).toEqual({ anchor: "eaaa" });
+    expect(stripEntryMarkers("- See this. [E1](https://x)")).toBe("- See this.");
   });
 
   it("are removed, a line of only markers too, and links stay", () => {
@@ -340,6 +342,26 @@ describe("the Highlights prompts", () => {
     expect(prompt).toContain("| [E1] 2026-12-12 | [Note](https://v.example/n) |");
     expect(prompt).toContain('  - [E2] 2026-12-20, Snowflake: "Ends" (https://v.example/end): Migrate.');
     expect(entries.get(2)).toBe(entryAnchor([{ url: "https://v.example/end", text: "Ends" }]));
+  });
+
+  it("number an open deadline with the title the Coming up table shows, so a long one links too", () => {
+    const entries: EntryIndex = new Map();
+    const title = `Commission Implementing Regulation ${"on detailed rules ".repeat(20)}`;
+    buildPolicyProsePrompt(
+      "| Date |",
+      "2026-12-13",
+      "A reader.",
+      [{ date: "2026-12-20", title, link: "https://d.example/1", source: "EUR-Lex" }],
+      entries,
+    );
+    const pageRow = renderDeadlines([
+      { date: "2026-12-20", title, link: "https://d.example/1", source: "EUR-Lex" },
+    ])
+      .split("\n")
+      .find((l) => l.includes("https://d.example/1"));
+    const page: EntryIndex = new Map();
+    numberEntries(pageRow ?? "", page);
+    expect(entries.get(1)).toBe(page.get(1));
   });
 
   it("ask the policy call for the number per sentence", () => {

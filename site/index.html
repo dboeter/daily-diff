@@ -1497,14 +1497,79 @@ function linkHighlights(root, date, report, links) {
     });
     return;
   }
-  // Prose: each link's text is a stretch of the paragraph; the link goes after its end.
+  // Prose: each link's text is a stretch of the paragraph; the link goes after its end. Compared
+  // as plainText (src/reports/prompts-pages.ts) writes it: no ⚠️, one space for any run of white
+  // space. A text the page renders otherwise mid-sentence (a label with brackets, an escape) is
+  // still found by its last 30 characters, the sentence's end.
   for (const p of blocks.filter((el) => el.tagName === 'P')) {
+    const { text: raw, offsets } = paragraphText(p);
+    const plain = plainOf(raw);
+    const shown = plain.text;
+    const origin = plain.at.map((i) => offsets[i]);
+    const found = [];
     for (const { text, entry } of links) {
       if (!known(entry)) continue;
-      const at = p.textContent.indexOf(text);
-      if (at >= 0) insertAt(p, at + text.length, jumpLink(entry));
+      const want = plainOf(text).text;
+      let end = shown.indexOf(want);
+      if (end >= 0) end += want.length;
+      else {
+        const tail = want.slice(-30);
+        const i = tail.length === 30 ? shown.indexOf(tail) : -1;
+        end = i >= 0 ? i + tail.length : -1;
+      }
+      if (end > 0) found.push({ at: origin[end - 1] + 1, entry });
+    }
+    // Last first: each inserted ↓ shifts the text after it.
+    found.sort((a, b) => b.at - a.at).forEach(({ at, entry }) => insertAt(p, at, jumpLink(entry)));
+  }
+}
+
+/**
+ * A paragraph's text with a line break for each <br> (marked's form of a wrapped line, which
+ * textContent drops), and for each character its offset in the text nodes alone (insertAt's).
+ */
+function paragraphText(p) {
+  let text = '';
+  const offsets = [];
+  let n = 0;
+  const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      // By UTF-16 unit, as insertAt counts: an emoji is two.
+      for (let i = 0; i < node.data.length; i++) {
+        text += node.data[i];
+        offsets.push(n++);
+      }
+    } else if (node.tagName === 'BR') {
+      text += '\n';
+      offsets.push(n - 1);
     }
   }
+  return { text, offsets };
+}
+
+/** `s` without ⚠️ (and the space after it), each run of white space one space, trimmed; `at[i]`: the index in `s` of its i-th character. */
+function plainOf(s) {
+  let text = '';
+  const at = [];
+  for (let i = 0; i < s.length; i++) {
+    if (s.startsWith('⚠️', i)) {
+      i += '⚠️'.length;
+      while (/\s/.test(s[i] ?? '')) i++;
+      i--;
+      continue;
+    }
+    if (/\s/.test(s[i])) {
+      if (!text || text.endsWith(' ')) continue;
+      text += ' ';
+    } else text += s[i];
+    at.push(i);
+  }
+  if (text.endsWith(' ')) {
+    text = text.slice(0, -1);
+    at.pop();
+  }
+  return { text, at };
 }
 
 /** Inserts `node` in `root` after its `offset`th character of text, after a link that holds it. */
@@ -1954,7 +2019,7 @@ async function loadReport(date, report, push = true, entry = null) {
       '<p><button type="button" id="retryBtn">Try again</button></p>' +
       '<p>Or pick another day: the date opens the archive.</p></div>',
     );
-    document.getElementById('retryBtn').onclick = () => loadReport(date, report);
+    document.getElementById('retryBtn').onclick = () => loadReport(date, report, true, entry);
   }
 }
 

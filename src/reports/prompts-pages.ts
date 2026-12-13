@@ -52,7 +52,8 @@ import { formatParameters, type HfData, type HfRow } from "../sources/huggingfac
 import type { ResearchPaper } from "../trending/research.ts";
 import type { PolicyItem } from "../policy/items.ts";
 import type { KeptVendorItem } from "../data/relevance.ts";
-import { signHighlight, URGENT_ACTION_DAYS, vendorTitleLabel } from "./markdown.ts";
+// The deadline lines carry the Coming up table's own link labels (renderDeadlines), so their anchors are the page's.
+import { cell, policyTitleLabel, signHighlight, URGENT_ACTION_DAYS, vendorTitleLabel } from "./markdown.ts";
 import type { VendorAction } from "../data/vendors.ts";
 import { escapeRegex } from "../core/regex.ts";
 import { siteOf, type StoryRow } from "../spotted/pool.ts";
@@ -191,7 +192,7 @@ export function buildPolicyProsePrompt(
 ): string {
   const table = numberEntries(tableMd, entries);
   const deadlineBlock = nearDeadlines.length
-    ? `\nOpen deadlines of items reported on earlier days (not new today; you may mention one in a sentence, not as a highlight of its own):\n${numberEntries(nearDeadlines.map((d) => `- ${d.date}: [${d.title}](${d.link}) (${d.source})`).join("\n"), entries)}\n`
+    ? `\nOpen deadlines of items reported on earlier days (not new today; you may mention one in a sentence, not as a highlight of its own):\n${numberEntries(nearDeadlines.map((d) => `- ${d.date}: [${policyTitleLabel(d.title)}](${cell(d.link)}) (${d.source})`).join("\n"), entries)}\n`
     : "";
   return `You are a policy analyst covering data and AI legislation, regulation and official guidance in the EU, the Netherlands and the US. The reader: ${readerProfile}
 
