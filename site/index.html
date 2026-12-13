@@ -1278,11 +1278,11 @@ async function renderOverview(date) {
     const links = highlightLinks(entriesFile, entry.files[id]);
     // From SIGNED_SINCE a highlight that opens with the going-away sign is −, the rest +. One with
     // its entry (highlight-entries.json) links that entry; one without opens the report at the
-    // section it names (jumpTarget). A prose Highlights item holds sentences: its first entry.
+    // section it names (jumpTarget). A prose Highlights item holds sentences: its first one's entry.
     const line = (h) => {
       const gone = signed && h.startsWith(`${GOING_AWAY} `);
       const text = gone ? h.slice(GOING_AWAY.length + 1) : h;
-      const at = links.find((l) => l.entry && (l.text === h || h.includes(l.text)))?.entry;
+      const at = (links.find((l) => l.text === h) ?? links.find((l) => h.startsWith(l.text)))?.entry;
       const a = at
         ? `<a href="${entryHref(date, id, at)}" class="hl-link">`
         : `<a href="${href}" data-jump>`;
@@ -1406,17 +1406,18 @@ function highlightLinks(file, page) {
 }
 
 /**
- * An entry's anchor: "e" and an FNV-1a hash of its link, decoded. entryAnchor in
- * src/reports/entries.ts computes the same when the Highlights call numbers the entries: keep the
- * two identical (src/__tests__/reports/entries.test.ts runs this one).
+ * An entry's anchor: "e" and an FNV-1a hash of its first link, decoded, and that link's text.
+ * entryAnchor in src/reports/entries.ts computes the same when the Highlights call numbers the
+ * entries: keep the two identical (src/__tests__/reports/entries.test.ts runs this one).
  */
-function entryAnchor(url) {
+function entryAnchor(url, text) {
   let key = url.trim();
   try {
     key = decodeURI(key);
   } catch {
     // A malformed escape: the link as written, on both sides.
   }
+  key += `\n${text.replace(/\s+/g, ' ').trim()}`;
   let h = 0x811c9dc5;
   for (let i = 0; i < key.length; i++) {
     h ^= key.charCodeAt(i);
@@ -1435,7 +1436,8 @@ function markEntries(root) {
   for (const el of root.querySelectorAll('li, tbody tr')) {
     if (hl && hl.includes(el.closest('ul, ol, p'))) continue;
     const link = [...el.querySelectorAll('a[href]')].find((a) => a.closest('li, tr') === el);
-    if (link) el.dataset.entry = entryAnchor(link.getAttribute('href'));
+    // A row sharing its anchor with one above (the same link and text) is that entry again.
+    if (link) el.dataset.entry = entryAnchor(link.getAttribute('href'), link.textContent);
   }
 }
 

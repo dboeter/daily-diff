@@ -52,7 +52,7 @@ import { formatParameters, type HfData, type HfRow } from "../sources/huggingfac
 import type { ResearchPaper } from "../trending/research.ts";
 import type { PolicyItem } from "../policy/items.ts";
 import type { KeptVendorItem } from "../data/relevance.ts";
-import { signHighlight, URGENT_ACTION_DAYS } from "./markdown.ts";
+import { signHighlight, URGENT_ACTION_DAYS, vendorTitleLabel } from "./markdown.ts";
 import type { VendorAction } from "../data/vendors.ts";
 import { escapeRegex } from "../core/regex.ts";
 import { siteOf, type StoryRow } from "../spotted/pool.ts";
@@ -443,7 +443,7 @@ export function buildDataProsePrompt(
   const storiesNote = storiesNoHighlightNote(titleOnlyTitles, unconfirmedTitles);
   const platforms = page === "data-platforms";
   const urgentRule = urgent.length
-    ? `\n- The Action required table is not shown here, so these of its rows are given to you: each ends within ${URGENT_ACTION_DAYS} days. Such a near date ranks above a new feature: give the nearest one a bullet, even when an earlier report opened it, with its date as the "by when". Say who is affected and what to do by then; that bullet is not a restated row:\n${urgent.map((a) => `  - ${entryMarker(addEntry(entries, a.link))} ${a.date}, ${a.source}: "${a.title}" (${a.link}): ${a.summary ?? "—"}`).join("\n")}`
+    ? `\n- The Action required table is not shown here, so these of its rows are given to you: each ends within ${URGENT_ACTION_DAYS} days. Such a near date ranks above a new feature: give the nearest one a bullet, even when an earlier report opened it, with its date as the "by when". Say who is affected and what to do by then; that bullet is not a restated row:\n${urgent.map((a) => `  - ${entryMarker(addEntry(entries, a.link, vendorTitleLabel(a.title)))} ${a.date}, ${a.source}: "${a.title}" (${a.link}): ${a.summary ?? "—"}`).join("\n")}`
     : "";
   return `You are the editor of a daily ${platforms ? "data platforms" : "open-source data stack"} report for ${DATA_READERS[page]}.
 

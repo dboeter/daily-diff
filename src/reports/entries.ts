@@ -17,21 +17,69 @@ const MARKER = new RegExp(MARKER_SRC, "g");
 const LIST_ITEM = /^(\s*(?:[-*+]|\d+[.)])\s+)/;
 const TABLE_ROW = /^(\s*\|)/;
 const TABLE_SEPARATOR = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
-// A Markdown link's target, not an image's: the entry's first one is its subject.
-const FIRST_LINK = /(?<!!)\[(?:[^\]\\]|\\.)*\]\(\s*<?([^)\s>]+)>?/;
+/**
+ * A line's first Markdown link, not an image: its label (brackets balanced, as the renderer reads
+ * "[Θ(n^2.25) [pdf]](…)") and its target (parentheses balanced). Null for none.
+ */
+export function firstLink(line: string): { label: string; url: string } | null {
+  for (let i = line.indexOf("["); i !== -1; i = line.indexOf("[", i + 1)) {
+    if (line[i - 1] === "!" || line[i - 1] === "\\") continue;
+    let depth = 0;
+    let j = i;
+    for (; j < line.length; j++) {
+      const c = line[j];
+      if (c === "\\") j++;
+      else if (c === "`") j = Math.max(j, line.indexOf("`", j + 1));
+      else if (c === "[") depth++;
+      else if (c === "]" && --depth === 0) break;
+    }
+    if (depth !== 0 || line[j + 1] !== "(") continue;
+    let k = j + 2;
+    while (line[k] === " ") k++;
+    const angled = line[k] === "<";
+    const start = angled ? k + 1 : k;
+    let parens = 0;
+    let end = start;
+    for (; end < line.length; end++) {
+      const c = line[end];
+      if (angled ? c === ">" : /\s/.test(c ?? "")) break;
+      if (c === "(") parens++;
+      else if (c === ")" && parens-- === 0) break;
+    }
+    const url = line.slice(start, end);
+    if (url) return { label: line.slice(i + 1, j), url };
+  }
+  return null;
+}
+
+/** A link label as the rendered link's text reads: no code ticks, escapes, emphasis or entities. */
+function plainLabel(label: string): string {
+  return label
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/\*\*|__/g, "")
+    .replace(/\\([!-/:-@[-`{-~])/g, "$1")
+    .replace(
+      /&(amp|lt|gt|quot|#39);/g,
+      (_, e: string) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" })[e] ?? "",
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 /**
- * An entry's anchor on the page: "e" and an FNV-1a hash of its link, decoded. The web UI
+ * An entry's anchor on the page: "e" and an FNV-1a hash of its first link, decoded, and that
+ * link's text: BigQuery lists several notes under one daily URL, each its own entry. The web UI
  * (site/index.html, `entryAnchor`) computes the same from each entry's first link, so an entry
  * keeps its anchor however the page around it changes. Keep the two identical.
  */
-export function entryAnchor(url: string): string {
+export function entryAnchor(url: string, text: string): string {
   let key = url.trim();
   try {
     key = decodeURI(key);
   } catch {
     // A malformed escape: the link as written, on both sides.
   }
+  key += `\n${text.replace(/\s+/g, " ").trim()}`;
   let h = 0x811c9dc5;
   for (let i = 0; i < key.length; i++) {
     h ^= key.charCodeAt(i);
@@ -40,9 +88,9 @@ export function entryAnchor(url: string): string {
   return `e${h.toString(36)}`;
 }
 
-/** Numbers `url` as the next entry of `index`; the same anchor keeps its first number. */
-export function addEntry(index: EntryIndex, url: string): number {
-  const anchor = entryAnchor(url);
+/** Numbers the entry whose first link is `[label](url)` as the next of `index`; the same anchor keeps its first number. */
+export function addEntry(index: EntryIndex, url: string, label: string): number {
+  const anchor = entryAnchor(url, plainLabel(label));
   for (const [n, a] of index) if (a === anchor) return n;
   const n = index.size + 1;
   index.set(n, anchor);
@@ -61,13 +109,13 @@ export function numberEntries(md: string, index: EntryIndex): string {
     .map((line, i) => {
       if (/^\s*```/.test(line)) fence = !fence;
       if (fence) return line;
-      const url = FIRST_LINK.exec(line)?.[1];
-      if (!url) return line;
+      const link = firstLink(line);
+      if (!link) return line;
       const row = TABLE_ROW.test(line);
       if (row && (TABLE_SEPARATOR.test(line) || TABLE_SEPARATOR.test(lines[i + 1] ?? ""))) return line;
       const lead = (row ? TABLE_ROW : LIST_ITEM).exec(line)?.[1];
       if (lead === undefined) return line;
-      return `${lead.trimEnd()} ${entryMarker(addEntry(index, url))} ${line.slice(lead.length).trimStart()}`;
+      return `${lead.trimEnd()} ${entryMarker(addEntry(index, link.url, link.label))} ${line.slice(lead.length).trimStart()}`;
     })
     .join("\n");
 }

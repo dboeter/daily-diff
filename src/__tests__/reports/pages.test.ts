@@ -541,7 +541,7 @@ describe("buildAgentsReport", () => {
     expect(report.content).not.toMatch(/\[E\d+\]/);
     expect(report.highlightLinks).toEqual([
       { text: "Codex shipped v1.", entry: null },
-      { text: "A spotted tool.", entry: entryAnchor("https://example.com/1") },
+      { text: "A spotted tool.", entry: entryAnchor("https://example.com/1", "Story 1") },
       { text: "Something else.", entry: null },
     ]);
   });
@@ -1021,7 +1021,10 @@ describe("buildPolicyReport", () => {
     );
     expect(report?.content).not.toMatch(/\[E\d+\]/);
     expect(report?.highlightLinks).toEqual([
-      { text: "The AI Office published guidelines.", entry: entryAnchor("https://example.eu/a") },
+      {
+        text: "The AI Office published guidelines.",
+        entry: entryAnchor("https://example.eu/a", "AI Act guidelines"),
+      },
       { text: "More soon.", entry: null },
     ]);
   });
