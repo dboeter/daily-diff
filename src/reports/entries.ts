@@ -76,7 +76,8 @@ function plainLabel(label: string): string {
     .trim();
 }
 
-// A link whose text is a URL is no key: the renderer also links a bare URL in a summary (GFM autolink).
+// A link the renderer made of bare text (GFM autolink: a URL, www., an e-mail address such as the
+// "pty@0.4.0" in "@opencode/pty@0.4.0") is no key: the Markdown has no such link.
 const BARE_URL = /^(https?:\/\/|www\.)/i;
 
 /**
@@ -89,7 +90,7 @@ const BARE_URL = /^(https?:\/\/|www\.)/i;
 export function entryAnchor(links: readonly EntryLink[]): string {
   const key = links
     .map(({ url, text }) => ({ url: url.trim(), text: text.replace(/\s+/g, " ").trim() }))
-    .filter(({ text }) => !BARE_URL.test(text))
+    .filter(({ url, text }) => !BARE_URL.test(text) && url !== `mailto:${text}`)
     .map(({ url, text }) => {
       try {
         return `${decodeURI(url)}\n${text}`;

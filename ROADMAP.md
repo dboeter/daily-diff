@@ -5,7 +5,7 @@
 
 ## Milestones
 
-### M-37 Highlights jump to their entry (active, 3 of 3 tickets done)
+### M-37 Highlights jump to their entry (waiting for human, 3 of 3 tickets done)
 
 Request: The highlight doesn't link what it references. It could jump to the entry within the daily diff.
 
@@ -67,7 +67,7 @@ Requirements:
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/replay/spec.md, status ready-for-human: the first CI recording and a dispatch of the replay workflow are left.)
 
-- [ ] T-154 Verify the first CI recording with a local replay (waiting for human)
+- [ ] T-154 Verify the first CI recording with a local replay (in progress)
 - [ ] T-155 Dispatch the replay workflow once (to do)
 
 ### M-15 Security banner (active, 3 of 5 tickets done)

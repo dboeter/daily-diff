@@ -173,6 +173,7 @@ describe("entryAnchor", () => {
       "- [Matrix Multiplication is Θ(n^2.25) [pdf]](https://x.example/p.pdf) · [539 points](https://hn.example/1)",
       "- 🤖 [BigQuery **generative** AI functions](https://bq.example/notes#November_10_2026)",
       "- [An *emphasized* _word_](https://e.example/1) — see https://bare.example/x or www.bare.example",
+      "- **Release:** [process-daemon-v0.4.0](https://github.com/o/opencode/releases/tag/pd-v0.4.0) publishes it as @opencode/pty@0.4.0, mail dev@example.com.",
       "| 2026-11-25 | [OpenMetadata](https://github.com/o/om) | [1.13.7](https://github.com/o/om/releases/tag/1.13.7) | — |",
     ]) {
       const index: EntryIndex = new Map();
