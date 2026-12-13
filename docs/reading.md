@@ -4,7 +4,7 @@ The reports are Markdown files in [`digests/`](../digests/). The same files are 
 
 ## Web UI
 
-**[dboeter.github.io/daily-diff](https://dboeter.github.io/daily-diff)** renders the Markdown files through GitHub Pages, in dark or light. Each day opens on an overview: the day's highlights, each linking its report, and the dates coming up in the next 30 days. The pages of the day keep one fixed place in the page list (beside the page on a wide screen, under the day's bar on a phone), and the latest Weekly Diff and Trends pages are listed as their own group, **Latest weekly**.
+**[dboeter.github.io/daily-diff](https://dboeter.github.io/daily-diff)** renders the Markdown files through GitHub Pages, in dark or light. Each day opens on an overview: the day's highlights, each linking the entry of its report it is based on (a release, lab post, model, vendor item, policy item, news item or Spotted row), and the dates coming up in the next 30 days. On a page, each Highlight links its entry the same way: a click scrolls the entry into view and marks it for a moment. An entry has its own address, `#<date>/<page>/<entry>`, to share; one with a page id from before the 2026-12-13 rename (`ai-data`, `ai-policy`) still opens it. A Highlight the code could not tie to an entry shows without a link. The pages of the day keep one fixed place in the page list (beside the page on a wide screen, under the day's bar on a phone), and the latest Weekly Diff and Trends pages are listed as their own group, **Latest weekly**.
 
 ## RSS feed
 

@@ -45,7 +45,7 @@ The few items from a digest picked for the notification message and the web UI's
 _Avoid_: Summary, brief
 
 **Overview**:
-The web UI page for one day: each report's Highlights under a link to the report.
+The web UI page for one day: each report's Highlights under a link to the report, each Highlight linking the entry it is based on.
 
 **Report Bar**:
 The line under a report's title linking the day's Overview and its other reports.
