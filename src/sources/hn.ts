@@ -274,27 +274,37 @@ export async function storyText(url: string): Promise<{ description?: string; op
 }
 
 /**
- * A site's own page (home, pricing, plans, about, features, docs, download), at most behind a locale
- * segment. Its description describes the site, not the story: on 2026-12-13 "Claude Ultra Plan now
- * only 10x Pro" linked claude.com/pricing, and the summary turned the plan list into a price. A Show HN's
- * home page is what it shows, so it keeps its description.
+ * A site's own page: its home (the root only), or its pricing, plans, about, features, docs or download page, at most
+ * behind a locale. Its description describes the site, not the story: on 2026-12-13 "Claude Ultra
+ * Plan now only 10x Pro" linked claude.com/pricing, and the summary turned the plan list into a price.
+ * A query or fragment names something on the page (WordPress's `/?p=4521`), so that is no general page.
  */
-const GENERAL_PATH =
-  /^\/(?:(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:pricing|plans|about|features|docs|download|downloads)(?:\.html?)?\/?)?$/i;
+const LOCALE = String.raw`(?:[a-z]{2}(?:-[a-z]{2})?/)?`;
+// No locale before a home page: `/en/` and a section's `/ai/` look alike.
+const HOME_PATH = /^\/(?:index\.html?)?$/i;
+const NAMED_PATH = new RegExp(
+  String.raw`^/${LOCALE}(?:pricing|plans|about|about-us|features|docs|download|downloads)(?:/index)?(?:\.html?)?/?$`,
+  "i",
+);
 
-export function isGeneralPage(url: string, title: string): boolean {
-  let path: string;
+/** `withHome`: whether a home page counts, false where the caller cannot tell a project's own post. */
+export function isGeneralPage(url: string, withHome: boolean): boolean {
+  let page: URL;
   try {
-    path = new URL(url).pathname;
+    page = new URL(url);
   } catch {
     return false;
   }
-  if (path === "/" && /^Show HN\b/i.test(title)) return false;
-  return GENERAL_PATH.test(path);
+  if (page.search || page.hash) return false;
+  return NAMED_PATH.test(page.pathname) || (withHome && HOME_PATH.test(page.pathname));
 }
 
+/** A project's own post: its site, docs or pricing are what it shows, so they keep their description. */
+const SHOWS_ITS_SITE = /^(?:Show|Launch) HN\b/i;
+
 async function withDescription(story: HnStory): Promise<HnStory> {
-  if (story.url === story.hnUrl || isGeneralPage(story.url, story.title)) return story;
+  if (story.url === story.hnUrl) return story;
+  if (!SHOWS_ITS_SITE.test(story.title) && isGeneralPage(story.url, true)) return story;
   return { ...story, ...(await storyText(story.url)) };
 }
 

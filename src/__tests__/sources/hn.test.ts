@@ -338,6 +338,28 @@ describe("fetchHnData descriptions", () => {
     expect(stories[0]!.opening).toBeUndefined();
   });
 
+  it("keeps the description of the site a Show HN or Launch HN shows", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.endsWith("/topstories.json")) return jsonResponse([6]);
+      if (url === "https://tool.dev/") {
+        return new Response(`<meta name="description" content="A fast query engine for agents.">`, {
+          headers: { "Content-Type": "text/html" },
+        });
+      }
+      return jsonResponse({
+        id: 6,
+        type: "story",
+        title: "Show HN: Tool, an AI query engine",
+        score: 40,
+        url: "https://tool.dev/",
+      });
+    });
+
+    const { stories } = await fetchHnData();
+    expect(stories[0]!.description).toBe("A fast query engine for agents.");
+  });
+
   // A release announcement or a Radar row's site is a landing page: its body is no description.
   it("leaves pageDescription to the meta description", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
@@ -404,20 +426,26 @@ describe("isGeneralPage", () => {
       "https://claude.com/pricing",
       "https://example.com/pricing/",
       "https://example.com/en/plans",
+      "https://example.com/en-US/pricing",
+      "https://example.com/about-us",
+      "https://example.com/about.html",
+      "https://example.com/docs/index.html",
       "https://example.com/",
       "https://example.com",
-      "https://example.com/docs",
-      "https://example.com/about.html",
+      "https://example.com/index.html",
     ]) {
-      expect(isGeneralPage(url, "A story"), url).toBe(true);
+      expect(isGeneralPage(url, true), url).toBe(true);
     }
   });
 
-  it("is not an article, nor the home page a Show HN shows", () => {
-    expect(isGeneralPage("https://example.com/blog/pricing-changes", "A story")).toBe(false);
-    expect(isGeneralPage("https://example.com/docs/getting-started", "A story")).toBe(false);
-    expect(isGeneralPage("https://example.com/", "Show HN: A tool")).toBe(false);
-    expect(isGeneralPage("https://example.com/ai/", "A story")).toBe(false);
-    expect(isGeneralPage("not a url", "A story")).toBe(false);
+  it("is no article, nothing a query or fragment names, and no home page without `withHome`", () => {
+    expect(isGeneralPage("https://example.com/blog/pricing-changes", true)).toBe(false);
+    expect(isGeneralPage("https://example.com/docs/getting-started", true)).toBe(false);
+    expect(isGeneralPage("https://example.com/ai/", true)).toBe(false);
+    expect(isGeneralPage("https://blog.example.com/?p=4521", true)).toBe(false);
+    expect(isGeneralPage("https://example.com/#/post/12", true)).toBe(false);
+    expect(isGeneralPage("https://example.com/", false)).toBe(false);
+    expect(isGeneralPage("https://example.com/pricing", false)).toBe(true);
+    expect(isGeneralPage("not a url", true)).toBe(false);
   });
 });
