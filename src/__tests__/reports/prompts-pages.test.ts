@@ -243,7 +243,7 @@ describe("buildPolicyProsePrompt", () => {
       { date: "2026-10-27", title: "Consultation X", link: "https://x", source: "Have your say" },
     ]);
     expect(result).toContain("Open deadlines of items reported on earlier days (not new today");
-    expect(result).toContain("- 2026-10-27: [Consultation X](https://x) (Have your say)");
+    expect(result).toContain("- [E1] 2026-10-27: [Consultation X](https://x) (Have your say)");
     expect(result).toContain("in the table or the open deadlines");
     expect(result).toContain("Base every claim on the table or the open deadlines.");
   });

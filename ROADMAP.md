@@ -5,22 +5,22 @@
 
 ## Milestones
 
-### M-37 Highlights jump to their entry (active, 0 of 3 tickets done)
+### M-37 Highlights jump to their entry (waiting for human, 3 of 3 tickets done)
 
 Request: The highlight doesn't link what it references. It could jump to the entry within the daily diff.
 
 Requirements:
 
-- [ ] R1 On the web UI, each Highlight bullet of a daily page (AI Agents, AI Models & Labs, Data Platforms, Data Stack, Data & AI Policy) links to the entry it is based on (a release, lab post, model, vendor item, policy item, news item or Spotted row); a click scrolls that entry into view on the same page and marks it briefly (open)
-- [ ] R2 The link is decided in code from the entry number the Highlights call returns per bullet, never from a URL the model writes; a bullet with a missing or unknown number shows without a link and the run logs it (open)
-- [ ] R3 An entry has a shareable route (#<date>/<page>/<entry>) that opens the day, the page and the entry; routes with an old page id (ai-data, ai-policy) still reach it (open)
-- [ ] R4 Each Overview highlight links to its entry on its page instead of only the page (open)
-- [ ] R5 The entry number marker never shows in any output: the committed Markdown, GitHub Issues, highlights.json, the RSS feeds, Telegram and Teams show the bullet text as today (open)
-- [ ] R6 Unit tests cover the number parsing, a missing or unknown number, the marker removal and the entry anchors; docs/reading.md and AGENTS.md describe the links (open)
+- [x] R1 On the web UI, each Highlight bullet of a daily page (AI Agents, AI Models & Labs, Data Platforms, Data Stack, Data & AI Policy) links to the entry it is based on (a release, lab post, model, vendor item, policy item, news item or Spotted row); a click scrolls that entry into view on the same page and marks it briefly (met)
+- [x] R2 The link is decided in code from the entry number the Highlights call returns per bullet, never from a URL the model writes; a bullet with a missing or unknown number shows without a link and the run logs it (met)
+- [x] R3 An entry has a shareable route (#<date>/<page>/<entry>) that opens the day, the page and the entry; routes with an old page id (ai-data, ai-policy) still reach it (met)
+- [x] R4 Each Overview highlight links to its entry on its page instead of only the page (met)
+- [x] R5 The entry number marker never shows in any output: the committed Markdown, GitHub Issues, highlights.json, the RSS feeds, Telegram and Teams show the bullet text as today (met)
+- [x] R6 Unit tests cover the number parsing, a missing or unknown number, the marker removal and the entry anchors; docs/reading.md and AGENTS.md describe the links (met)
 
-- [ ] T-269 Highlights calls return the entry each bullet is based on (to do)
-- [ ] T-270 Entries get anchors and Highlights link to them on the web UI and Overview (to do)
-- [ ] T-271 Document the Highlight links (to do)
+- [x] T-269 Highlights calls return the entry each bullet is based on (done)
+- [x] T-270 Entries get anchors and Highlights link to them on the web UI and Overview (done)
+- [x] T-271 Document the Highlight links (done)
 
 ### M-23 Data & AI 2: split the data page into Data Platforms and Data Stack (active, 3 of 4 tickets done)
 
@@ -67,7 +67,7 @@ Requirements:
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/replay/spec.md, status ready-for-human: the first CI recording and a dispatch of the replay workflow are left.)
 
-- [ ] T-154 Verify the first CI recording with a local replay (waiting for human)
+- [ ] T-154 Verify the first CI recording with a local replay (in progress)
 - [ ] T-155 Dispatch the replay workflow once (to do)
 
 ### M-15 Security banner (active, 3 of 5 tickets done)
