@@ -5,7 +5,7 @@
 
 import { nowMs } from "../core/clock.ts";
 import { plainText } from "../core/rss.ts";
-import { DESCRIPTION_MAX_CHARS, storyText } from "./hn.ts";
+import { DESCRIPTION_MAX_CHARS, isGeneralPage, storyText } from "./hn.ts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -85,9 +85,10 @@ export function toLobstersStory(s: LobstersApiStory): LobstersStory {
   };
 }
 
-/** A link story without the submitter's text gets its page's description or article opening, as an HN story does. */
+/** A link story without the submitter's text gets its page's description or article opening, as an HN story does; a general page (`isGeneralPage`) none. */
 async function withDescription(story: LobstersStory): Promise<LobstersStory> {
-  if (story.description || story.url === story.commentsUrl) return story;
+  if (story.description || story.url === story.commentsUrl || isGeneralPage(story.url, story.title))
+    return story;
   return { ...story, ...(await storyText(story.url)) };
 }
 

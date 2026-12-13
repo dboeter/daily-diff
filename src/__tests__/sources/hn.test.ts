@@ -3,6 +3,7 @@ import {
   articleOpening,
   fetchHnData,
   isAiOrDataRelated,
+  isGeneralPage,
   metaDescription,
   pageDescription,
 } from "../../sources/hn.ts";
@@ -309,6 +310,34 @@ describe("fetchHnData descriptions", () => {
     expect(stories[0]!.description).toBeUndefined();
   });
 
+  // 2026-12-13: "Claude Ultra Plan now only 10x Pro" linked claude.com/pricing, whose description
+  // lists the plans; with it the summary said Ultra is priced at 10× Pro, which the story did not say.
+  it("gives a story linking a general page (pricing, home, docs) no description or opening", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.endsWith("/topstories.json")) return jsonResponse([5]);
+      if (url === "https://claude.com/pricing") {
+        return new Response(
+          `<meta name="description" content="Free, Pro, Max, Ultra plans, plus API pricing.">`,
+          {
+            headers: { "Content-Type": "text/html" },
+          },
+        );
+      }
+      return jsonResponse({
+        id: 5,
+        type: "story",
+        title: "Claude Ultra Plan now only 10x Pro (AI)",
+        score: 64,
+        url: "https://claude.com/pricing",
+      });
+    });
+
+    const { stories } = await fetchHnData();
+    expect(stories[0]!.description).toBeUndefined();
+    expect(stories[0]!.opening).toBeUndefined();
+  });
+
   // A release announcement or a Radar row's site is a landing page: its body is no description.
   it("leaves pageDescription to the meta description", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
@@ -366,5 +395,29 @@ describe("fetchHnData descriptions", () => {
 
     const { stories } = await fetchHnData();
     expect(stories[0]!.description).toBe("Basically the title. We do not train our own models & never did.");
+  });
+});
+
+describe("isGeneralPage", () => {
+  it("is a site's home, pricing, plans, about, features, docs or download page", () => {
+    for (const url of [
+      "https://claude.com/pricing",
+      "https://example.com/pricing/",
+      "https://example.com/en/plans",
+      "https://example.com/",
+      "https://example.com",
+      "https://example.com/docs",
+      "https://example.com/about.html",
+    ]) {
+      expect(isGeneralPage(url, "A story"), url).toBe(true);
+    }
+  });
+
+  it("is not an article, nor the home page a Show HN shows", () => {
+    expect(isGeneralPage("https://example.com/blog/pricing-changes", "A story")).toBe(false);
+    expect(isGeneralPage("https://example.com/docs/getting-started", "A story")).toBe(false);
+    expect(isGeneralPage("https://example.com/", "Show HN: A tool")).toBe(false);
+    expect(isGeneralPage("https://example.com/ai/", "A story")).toBe(false);
+    expect(isGeneralPage("not a url", "A story")).toBe(false);
   });
 });

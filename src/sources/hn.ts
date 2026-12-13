@@ -273,8 +273,28 @@ export async function storyText(url: string): Promise<{ description?: string; op
   }
 }
 
+/**
+ * A site's own page (home, pricing, plans, about, features, docs, download), at most behind a locale
+ * segment. Its description describes the site, not the story: on 2026-12-13 "Claude Ultra Plan now
+ * only 10x Pro" linked claude.com/pricing, and the summary turned the plan list into a price. A Show HN's
+ * home page is what it shows, so it keeps its description.
+ */
+const GENERAL_PATH =
+  /^\/(?:(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:pricing|plans|about|features|docs|download|downloads)(?:\.html?)?\/?)?$/i;
+
+export function isGeneralPage(url: string, title: string): boolean {
+  let path: string;
+  try {
+    path = new URL(url).pathname;
+  } catch {
+    return false;
+  }
+  if (path === "/" && /^Show HN\b/i.test(title)) return false;
+  return GENERAL_PATH.test(path);
+}
+
 async function withDescription(story: HnStory): Promise<HnStory> {
-  if (story.url === story.hnUrl) return story;
+  if (story.url === story.hnUrl || isGeneralPage(story.url, story.title)) return story;
   return { ...story, ...(await storyText(story.url)) };
 }
 
