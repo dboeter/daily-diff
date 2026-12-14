@@ -63,16 +63,6 @@ Requirements:
 - [x] T-208 AWS analytics release notes (done)
 - [ ] T-209 Measure the data half two weeks later (to do)
 
-### M-15 Security banner (waiting for human, 5 of 5 tickets done)
-
-Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/security-section/spec.md, Order of work steps 5 and 6.)
-
-- [x] T-150 Check three weeks of security traces (done)
-- [x] T-151 Ask what a flagged event concerns (done)
-- [x] T-152 Show the banner on the pages and the Overview (done)
-- [x] T-153 Carry the banner in Telegram and Teams (done)
-- [x] T-172 Keep saved security verdicts that predate the about question (done)
-
 ### M-27 Data & AI 6: migrate the page ids (done on 2026-12-12)
 
 Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Migrate the ai-* page ids, last, low priority. The id names its half; the shared pages drop the prefix. Milestone 6 of 6, see the spec.
@@ -164,6 +154,16 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 
 - [x] T-154 Verify the first CI recording with a local replay (done)
 - [x] T-155 Dispatch the replay workflow once (done)
+
+### M-15 Security banner (done on 2026-12-14)
+
+Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/security-section/spec.md, Order of work steps 5 and 6.)
+
+- [x] T-150 Check three weeks of security traces (done)
+- [x] T-151 Ask what a flagged event concerns (done)
+- [x] T-152 Show the banner on the pages and the Overview (done)
+- [x] T-153 Carry the banner in Telegram and Teams (done)
+- [x] T-172 Keep saved security verdicts that predate the about question (done)
 
 ## Other work
 
