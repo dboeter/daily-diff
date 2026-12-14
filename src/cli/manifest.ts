@@ -112,7 +112,7 @@ ${pages.join("\n")}
 The manifest lists every day; the other files are the newest day's, and an earlier day's are at \`${SITE_URL}/digests/YYYY-MM-DD/<file>\`.
 
 - [manifest.json](${SITE_URL}/${MANIFEST_PATH}): every day and the pages it has, each page's label and feed
-- [highlights.json](${SITE_URL}/latest/highlights.json): each page's first two Highlights
+- [highlights.json](${SITE_URL}/latest/highlights.json): each page's first two Highlights, and under \`banner\` the day's security banner lines (objects: id, title, url, source, date, about)
 - [talked-about.json](${SITE_URL}/latest/talked-about.json): the day's most discussed stories that no page showed
 - [coming-up.json](${SITE_URL}/latest/coming-up.json): dated items of the next 30 days (deadlines, end dates)
 
