@@ -189,6 +189,5 @@ Not doing:
 ## Backlog
 
 - B-78 No digest for 2026-12-01 and 2026-12-02: the 12-01 scheduled run was cancelled and the 12-02 run started at 21:21Z and wrote 12-03 (expires 2027-01-05). Reason: Belongs to ticket .scratch/digest-review-2026-11-10/issues/07-late-runs.md, which waits on Daan's choice of option
-- B-81 Three banner-grade stories on 2026-11-22 report one event (prompt leaks at inference providers); the same-event check runs on Spotted rows, not on banner lines, so the banner needs its own dedup (expires 2027-01-05). Reason: Belongs to T-152, which builds the banner lines; recorded in the spec
 - B-82 Releases repeat the next day when a run starts earlier than the previous one: the 24-hour window counts back from each run's start and no state records a shown release (Hermes v0.23.4 on 11-24 and 11-25, jcode v1.1.7 on 11-28 and 11-29) (expires 2027-01-05). Reason: The fix is part of T-168's code layer, as the spec designs it
 - B-83 AI Policy reports a Commission item twice when the website feed gives its node id and the mailing, unresolved on CI, gives its news-redirect fallback id (12-03, 12-04) (expires 2027-01-05). Reason: Part of T-168's code layer: match mailed items on title, as the spec designs
