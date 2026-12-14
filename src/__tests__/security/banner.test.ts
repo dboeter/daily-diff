@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import vm from "node:vm";
 import { describe, expect, it, vi } from "vitest";
 import { SECURITY } from "../../core/strings.ts";
 import type { AskJev } from "../../core/jev.ts";
@@ -210,5 +211,23 @@ describe("the web UI's banner", () => {
     const html = fs.readFileSync("site/index.html", "utf8");
     expect(/\nconst BANNER_MARKER = '([^']*)';/.exec(html)?.[1]).toBe(SECURITY.bannerMarker.trim());
     expect(/\nconst BANNER_KEY = '([^']*)';/.exec(html)?.[1]).toBe(SECURITY.bannerKey);
+  });
+});
+
+describe("the web UI's search", () => {
+  const html = fs.readFileSync("site/index.html", "utf8");
+  const source = /\nfunction searchLines\(md\) \{[\s\S]*?\n\}\n/.exec(html)?.[0];
+  const context: { lines?: (md: string) => { text: string }[] } = {};
+  vm.runInNewContext(`${source ?? ""}\nlines = searchLines;`, context);
+
+  it("finds a banner line, and still skips the meta line", () => {
+    expect(source).toBeDefined();
+    const md = withBanner(
+      page("AI Agents", "## Highlights\n\n- One.\n"),
+      renderBanner([bannerLine(story("hn:1", { title: "Unique security breach" }), "ai_tool")]),
+    );
+    const texts = context.lines!(md).map((l) => l.text);
+    expect(texts.some((t) => t.includes("Unique security breach"))).toBe(true);
+    expect(texts.some((t) => t.includes("Generated"))).toBe(false);
   });
 });

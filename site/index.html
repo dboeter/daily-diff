@@ -761,8 +761,16 @@ function searchLines(md) {
   // name in bold), meta line (a quote) or rule. findOnPage looks in none of those, nor in a later h1.
   const isTitle = (line) => /^# /.test(line);
   const isBar = (line) => /^\s*\[/.test(line) && !line.replace(/\[[^\]]*\]\([^)]*\)|\*\*[^*]*\*\*|[\s·|]/g, '');
+  // A quote after the rule is the body's: the security banner (src/security/banner.ts).
   let start = 0;
-  while (start < lines.length && (!lines[start].trim() || isTitle(lines[start]) || isBar(lines[start]) || /^(>|---\s*$)/.test(lines[start]))) start++;
+  let ruled = false;
+  while (start < lines.length) {
+    const line = lines[start];
+    const rule = /^---\s*$/.test(line);
+    if (!(!line.trim() || rule || (!ruled && (isTitle(line) || isBar(line) || /^>/.test(line))))) break;
+    if (rule) ruled = true;
+    start++;
+  }
   const body = lines.slice(start);
   const isRow = (line) => /^\s*\|/.test(line);
   const isHeaderRule = (line) => isRow(line) && /^[\s|:-]+$/.test(line) && line.includes('-');
