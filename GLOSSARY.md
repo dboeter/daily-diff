@@ -142,6 +142,10 @@ _Avoid_: Hot, popular (for a first appearance or a one-week jump)
 🔓 before a story's title: Jev flagged the story as a security or privacy event in an AI tool, an AI provider or a data tool. When Jev does not find the claim backed by the vendor, a researcher or the press (one person's report, an unclear source, or no answer), the story also reads "Not confirmed by the vendor, a researcher or the press" and makes no Highlight.
 _Avoid_: Alert, warning (the banner for severe incidents is a separate thing)
 
+**Security Banner**:
+🚨 lines above Highlights on every page published that day and at the top of the Overview, one per severe security event: a story Jev flagged with severity 1.15 or more, claimed by the vendor, a researcher or the press, and about an AI lab, another AI tool or service, or a data platform or tool. Written by code: the story's title linked, its source and its date. Shown once, on the day its story is first seen; several stories on one event are one line. The one deliberate exception to one item, one page, once: the story still shows in its own row.
+_Avoid_: Alert, Security section (there is no Security page or table)
+
 **Established Repo**:
 A repo that is not New; only Established Repos appear in the agent category tables. The data tables, which have no Radar beside them, also take a New repo with as many stars.
 

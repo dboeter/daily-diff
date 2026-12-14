@@ -192,6 +192,7 @@ import {
   securityTraceFile,
   type Placement,
 } from "./security/stories.ts";
+import { bannerLines, bannerStories, renderBanner, withBanner } from "./security/banner.ts";
 import {
   DATA_PAGE_IDS,
   DATA_PAGE_OF_SECTION,
@@ -594,8 +595,8 @@ async function main(): Promise<void> {
   });
   const fresh = shownRepeats.kept;
   // Every fresh story, wherever it ends up: the Fireworks breach was lost to cap, threshold and
-  // routing on 2026-11-10. A flagged story carries the 🔓 marker wherever it shows; the banner is
-  // not built yet (.scratch/security-section/spec.md).
+  // routing on 2026-11-10. A flagged story carries the 🔓 marker wherever it shows, and a
+  // banner-grade one is a banner line too (.scratch/security-section/spec.md).
   const security = await judgeSecurityStories(fresh, {
     apiKey: process.env["TYPESAFE_API_KEY"],
     cache: loadSecurityVerdicts(),
@@ -605,6 +606,12 @@ async function main(): Promise<void> {
     const d = security.decisions.get(s.id);
     if (d?.flagged) s.security = { confirmed: d.confirmed === true };
   }
+  // The banner: a line per severe event, on every page published today and the Overview.
+  const banner = await bannerLines(bannerStories(fresh, security.decisions, spottedLog, dateStr), {
+    apiKey: process.env["TYPESAFE_API_KEY"],
+    cache: shownRepeats.nextCache,
+    dateStr,
+  });
 
   // The community feeds' posts no earlier report showed (`unshownPosts`: a post stays in its feed for
   // 7 days, and is news once) are judged before news matching: the release and technical ones are
@@ -656,7 +663,7 @@ async function main(): Promise<void> {
   const agentsNewsRepeats = await dropSameDayNewsRepeats(
     fresh.filter((s) => newsIds(matchedProjectNews).has(s.id)),
     "agents",
-    { ...sameEventOpts, cache: shownRepeats.nextCache },
+    { ...sameEventOpts, cache: banner.nextCache },
   );
   const withoutRepeats = (news: Map<string, NewsItem[]>, repeats: { id: string }[]) => {
     const ids = new Set(repeats.map((s) => s.id));
@@ -1359,16 +1366,24 @@ async function main(): Promise<void> {
   // Each report links the others the day produced, so the bar waits for all of them.
   const pagesUrl = resolvePagesUrl();
   const ids = pages.map((r) => r.id);
+  const bannerMarkdown = renderBanner(banner.lines);
   const published: SavedReport[] = pages.map((r) => ({
     ...r,
-    content: withReportBar(r.content, renderReportBar(r.id, ids, dateStr, pagesUrl)),
+    content: withBanner(
+      withReportBar(r.content, renderReportBar(r.id, ids, dateStr, pagesUrl)),
+      bannerMarkdown,
+    ),
   }));
   for (const r of published) console.log(`  Saved ${saveFile(r.content, dateStr, `${r.id}.md`)}`);
 
   // 4. highlights.json: each page's own Highlights, for Telegram, Teams and the Overview
   const highlights = pageHighlights(reports);
+  // Stored once, beside the pages' ids: the Overview shows them at its top.
+  const highlightsFile = banner.lines.length
+    ? { ...highlights, [SECURITY.bannerKey]: banner.lines }
+    : highlights;
 
-  const highlightsPath = saveFile(JSON.stringify(highlights, null, 2), dateStr, "highlights.json");
+  const highlightsPath = saveFile(JSON.stringify(highlightsFile, null, 2), dateStr, "highlights.json");
   console.log(`  Saved ${highlightsPath}`);
   // highlight-entries.json: the entry each page's Highlight links on the web UI and the Overview.
   console.log(`  Saved ${saveFile(highlightEntriesFile(pages), dateStr, "highlight-entries.json")}`);

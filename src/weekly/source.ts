@@ -134,14 +134,19 @@ function pageLines(day: WeekDay): PageLine[] {
     if (!markdown) continue;
     let h2 = "";
     let h3 = "";
+    // After the page's rows: a story with a row of its own is shown there.
+    const banner: PageLine[] = [];
     for (const line of markdown.split("\n")) {
       const heading = /^## (.+)$/.exec(line)?.[1];
       const subheading = /^### (.+)$/.exec(line)?.[1];
-      if (heading !== undefined) [h2, h3] = [heading.trim(), ""];
+      if (line.startsWith(`> ${SECURITY.bannerMarker}`))
+        banner.push({ page: id, h2: SECURITY.bannerHeading, h3: "", line });
+      else if (heading !== undefined) [h2, h3] = [heading.trim(), ""];
       else if (subheading !== undefined) h3 = subheading.trim();
       else if (!CUT_SECTIONS.has(h2) && !isAlsoLine(line))
         lines.push({ page: id, h2, h3, line: line.replace(ALSO_TAIL, "") });
     }
+    lines.push(...banner);
   }
   return lines;
 }

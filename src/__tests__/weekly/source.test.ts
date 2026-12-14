@@ -56,6 +56,30 @@ describe("buildWeekSource", () => {
     expect(text).not.toContain("A model's summary");
   });
 
+  it("names the banner as what showed a story only it shows, and the row for one with a row", async () => {
+    const breach = candidate({ title: "A breach", url: "https://wiz.io/breach" });
+    const leak = candidate({ title: "A leak", url: "https://example.com/leak" });
+    const page = [
+      "> 🚨 [A breach](https://wiz.io/breach) · wiz.io · 2026-11-10",
+      ">",
+      "> 🚨 [A leak](https://example.com/leak) · example.com · 2026-11-10",
+      "",
+      "## Spotted",
+      "",
+      "| 🔓 [A leak](https://example.com/leak) | A summary. |",
+    ].join("\n");
+
+    const { text, items } = await buildWeekSource(
+      [day("2026-11-10", [breach, leak], { "ai-agents": page })],
+      [],
+      noGitHub,
+    );
+
+    expect(items).toBe(2);
+    expect(text).toContain("digest: shown under AI Agents › Security banner");
+    expect(text).toMatch(/### A leak\n\n[^\n]*\ndigest: shown under AI Agents › Spotted · 🔓/);
+  });
+
   it("leaves out a candidate no page showed, and one only a Highlight links", async () => {
     const unshown = candidate({ title: "Unshown", url: "https://example.com/unshown" });
     const highlighted = candidate({ title: "Highlighted", url: "https://example.com/highlighted" });

@@ -2,8 +2,8 @@
  * The story security question: whether a fresh community story is a security event,
  * and for a flagged one its kind, severity, who makes the claim and what it concerns, through `judgeItems`,
  * cached in `digests/security-verdicts.json` and traced in `security-trace.json`. A flagged
- * story carries the 🔓 marker on the pages; the banner is not built yet
- * (`.scratch/security-section/spec.md`).
+ * story carries the 🔓 marker on the pages, and a banner-grade one is a banner line (`banner.ts`,
+ * `.scratch/security-section/spec.md`).
  *
  * The questions and the bars are the spike's (`spike/results.md`, 2026-11-11):
  * its counts hold only for this wording and this state, so change them together

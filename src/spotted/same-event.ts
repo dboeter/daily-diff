@@ -341,6 +341,31 @@ export async function dropShownRepeats(
   };
 }
 
+/** The banner step's verdicts: its lists hold banner stories only, so its own key, like `#same-day`. */
+const BANNER_KEY = "#banner";
+
+/**
+ * The security banner's stories (`bannerStories`, one per link), ranked (`rankFresh`), each against
+ * every one above it: a story on the same event as a higher one, with no new development, is no line of its own. The
+ * three prompt-leak stories of 2026-11-22 were one event. A fix or postmortem is a new development, so
+ * a line. Today's Spotted and News rows are left out: the banner shows a story they show too.
+ */
+export async function dropBannerRepeats(
+  stories: Story[],
+  opts: JudgeOpts,
+): Promise<{ kept: Story[]; nextCache: SameEventVerdicts | null }> {
+  const ranked = rankFresh(stories, recentIn(opts.dateStr));
+  const lines = ranked.map((s) => storyLine(s));
+  // No prefilter: a few banner stories a day, and the prompt-leak titles of 11-22 share no word.
+  const asked = lines.slice(1).map((line, i) => ({ line, earlier: lines.slice(0, i + 1) }));
+  const judged = await judgeAgainst(asked, opts, BANNER_KEY);
+  const kept = ranked.filter((s) => !judged.isRepeat(s));
+  if (kept.length < ranked.length) {
+    console.log(`  [same-event] ${ranked.length} banner stories are ${kept.length} events`);
+  }
+  return { kept, nextCache: judged.nextCache };
+}
+
 /** A community feed post matched as project news (`CommunityPost`): its id is `post:<linkKey>`. */
 export type NewsPost = Pick<Earlier, "id" | "title" | "url"> & { description?: string };
 

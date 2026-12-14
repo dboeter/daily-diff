@@ -69,7 +69,7 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 
 - [x] T-150 Check three weeks of security traces (done)
 - [x] T-151 Ask what a flagged event concerns (done)
-- [ ] T-152 Show the banner on the pages and the Overview (to do)
+- [ ] T-152 Show the banner on the pages and the Overview (in progress)
 - [ ] T-153 Carry the banner in Telegram and Teams (to do)
 - [x] T-172 Keep saved security verdicts that predate the about question (done)
 

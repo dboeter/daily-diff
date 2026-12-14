@@ -301,6 +301,14 @@
     .md ul.hl { margin-bottom: 12px; }
     .md ul.hl > li { margin-bottom: 0; }
     .md blockquote { border-left: 2px solid var(--rule); padding: 4px 16px; margin: 12px 0; color: var(--muted); }
+    /* The security banner (SECURITY.bannerMarker lines, src/security/banner.ts): read at full contrast,
+       on a raised ground. Not red: red is a diff's going-away side here. */
+    .md blockquote.banner, .ov-banner { border-left: 3px solid var(--text); background: var(--raised); color: var(--text); padding: 8px 16px; border-radius: 0 6px 6px 0; }
+    .md blockquote.banner p { margin-bottom: 4px; }
+    .md blockquote.banner p:last-child { margin-bottom: 0; }
+    .ov-banner { margin-top: 16px; max-width: var(--measure); list-style: none; font-size: 15px; }
+    .ov-banner li + li { margin-top: 4px; }
+    .ov-banner .meta { color: var(--muted); }
     /* The page's footer, from the meta line under the H1 (reportFooter): a label column and its values. */
     .md dl.report-end { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 48px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; }
     .md dl.report-end dd { margin: 0; color: var(--text); }
@@ -1324,7 +1332,15 @@ async function renderOverview(date) {
       '</ol></section>'
     : '';
 
-  const html = `<header class="ov-head"><h1>${escapeHtml(dayLabel(date, true))}</h1>${next}</header>` +
+  // The security banner: a line per severe event, its title linked, its source and its date.
+  const bannerLines = (Array.isArray(highlights?.[BANNER_KEY]) ? highlights[BANNER_KEY] : [])
+    .filter((b) => b && typeof b.title === 'string' && typeof b.url === 'string');
+  const banner = bannerLines.length
+    ? `<ul class="ov-banner" aria-label="Security">${bannerLines.map((b) => `<li>${BANNER_MARKER} ${link(b.url, b.title)}` +
+        `<span class="meta">${[b.source, b.date].filter((v) => typeof v === 'string' && v).map((v) => ` · ${escapeHtml(v)}`).join('')}</span></li>`).join('')}</ul>`
+    : '';
+
+  const html = `<header class="ov-head"><h1>${escapeHtml(dayLabel(date, true))}</h1>${banner}${next}</header>` +
     `<div class="ov"><div class="ov-main">${groups.join('')}</div>${aside}${talk}</div>`;
   return { html };
 }
@@ -1665,8 +1681,15 @@ const TITLE_COLUMNS = ['Item', 'Story', 'Post', 'Paper', 'Model', 'Tool', 'Proje
  * removed: it stays one Markdown line for GitHub Issues, and the page list is its form here. The
  * meta line (sources, the run's time) moves to the page's end, without its pipeline counts.
  */
+// Opens each line of the security banner on a page and in highlights.json's banner key (SECURITY in src/core/strings.ts).
+const BANNER_MARKER = '🚨';
+const BANNER_KEY = 'banner';
+
 function decorateReport(root, date, report) {
   root.classList.add('report');
+  for (const q of root.querySelectorAll(':scope > blockquote')) {
+    if (q.textContent.trim().startsWith(BANNER_MARKER)) q.classList.add('banner');
+  }
   if (report === ARTICLE_REPORT) root.classList.add('article');
   if (date >= SIGNED_SINCE) {
     const list = highlightsList(root);
