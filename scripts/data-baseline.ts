@@ -15,7 +15,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { reportFileIds, type ReportId } from "../src/core/strings.ts";
+import { reportFileIds, SECURITY, type ReportId } from "../src/core/strings.ts";
 
 const DIGESTS = "digests";
 const DATA_PAGES: ReportId[] = ["data-platforms", "data-stack"];
@@ -89,6 +89,8 @@ export function measureDay(dir: string, date: string): DayMeasure {
   const hl: Record<string, string[]> = fs.existsSync(hlPath)
     ? JSON.parse(fs.readFileSync(hlPath, "utf8"))
     : {};
+  // The security banner's lines are no page's highlights.
+  delete hl[SECURITY.bannerKey];
   const quiet = new Map<string, [number, number]>();
   for (const md of pages)
     for (const [h, [q, t]] of quietCounts(md)) {

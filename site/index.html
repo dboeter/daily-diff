@@ -804,7 +804,8 @@ function searchLines(md) {
         // The list marker, and the going-away sign the page moves into the gutter.
         .replace(/^\s*(#{1,6}|[-*>]|\d+\.)\s+(− )?/, '')
         .trim();
-      if (!text || /^[\s:—-]+$/.test(text)) continue;
+      // A bare ">" separates the banner's paragraphs (renderBanner): no text on the page.
+      if (!text || /^[\s:—-]+$/.test(text) || text === '>') continue;
       out.push({ text, lower: text.toLowerCase() });
     }
   });

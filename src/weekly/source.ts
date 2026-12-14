@@ -129,13 +129,12 @@ export function pageRows(markdown: string): string {
 
 function pageLines(day: WeekDay): PageLine[] {
   const lines: PageLine[] = [];
+  const banner: PageLine[] = [];
   for (const id of Object.keys(PAGES)) {
     const markdown = day.pages[id];
     if (!markdown) continue;
     let h2 = "";
     let h3 = "";
-    // After the page's rows: a story with a row of its own is shown there.
-    const banner: PageLine[] = [];
     for (const line of markdown.split("\n")) {
       const heading = /^## (.+)$/.exec(line)?.[1];
       const subheading = /^### (.+)$/.exec(line)?.[1];
@@ -146,9 +145,10 @@ function pageLines(day: WeekDay): PageLine[] {
       else if (!CUT_SECTIONS.has(h2) && !isAlsoLine(line))
         lines.push({ page: id, h2, h3, line: line.replace(ALSO_TAIL, "") });
     }
-    lines.push(...banner);
   }
-  return lines;
+  // After every page's rows: the banner is on each page, and a story with a row of its own on any
+  // page is shown there.
+  return [...lines, ...banner];
 }
 
 const letters = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]+/g, "");

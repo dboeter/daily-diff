@@ -199,6 +199,13 @@ describe("withBanner", () => {
     }
   });
 
+  it("keeps a link whose URL has parentheses whole", () => {
+    const md = renderBanner([
+      bannerLine(story("hn:9", { url: "https://en.wikipedia.org/wiki/XZ_(software)" }), "ai_tool"),
+    ]);
+    expect(md).toContain("](https://en.wikipedia.org/wiki/XZ_%28software%29) · ");
+  });
+
   it("leaves a page as it is without a banner line", () => {
     const p = page("AI Agents", "## Highlights\n\n- One.\n");
     expect(renderBanner([])).toBe("");
@@ -229,5 +236,14 @@ describe("the web UI's search", () => {
     const texts = context.lines!(md).map((l) => l.text);
     expect(texts.some((t) => t.includes("Unique security breach"))).toBe(true);
     expect(texts.some((t) => t.includes("Generated"))).toBe(false);
+    // Two lines: the separator between them is no search line.
+    const two = withBanner(
+      page("AI Agents", "## Highlights\n\n- One.\n"),
+      renderBanner([
+        bannerLine(story("hn:1", { title: "First breach" }), "ai_tool"),
+        bannerLine(story("hn:2", { title: "Second breach" }), "ai_tool"),
+      ]),
+    );
+    expect(context.lines!(two).map((l) => l.text)).not.toContain(">");
   });
 });

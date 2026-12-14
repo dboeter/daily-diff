@@ -93,7 +93,7 @@ export function renderBanner(lines: BannerLine[]): string {
   return lines
     .map(
       (l) =>
-        `> ${SECURITY.bannerMarker}[${cell(l.title).replace(/[[\]]/g, "")}](${cell(l.url)}) · ${cell(l.source)} · ${l.date}`,
+        `> ${SECURITY.bannerMarker}[${cell(l.title).replace(/[[\]]/g, "")}](${cell(l.url).replace(/\(/g, "%28").replace(/\)/g, "%29")}) · ${cell(l.source)} · ${l.date}`,
     )
     .join("\n>\n");
 }

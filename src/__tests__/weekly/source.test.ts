@@ -80,6 +80,29 @@ describe("buildWeekSource", () => {
     expect(text).toMatch(/### A leak\n\n[^\n]*\ndigest: shown under AI Agents › Spotted · 🔓/);
   });
 
+  it("credits a story to its row on a later page, not to the banner on an earlier one", async () => {
+    const breach = candidate({
+      page: "data-platforms",
+      title: "Snowflake breach",
+      url: "https://wiz.io/breach",
+    });
+    const banner = "> 🚨 [Snowflake breach](https://wiz.io/breach) · wiz.io · 2026-11-10";
+
+    const { text } = await buildWeekSource(
+      [
+        day("2026-11-10", [breach], {
+          "ai-agents": `${banner}\n\n## Highlights\n\n- An agents highlight.`,
+          "data-platforms": `${banner}\n\n## Spotted\n\n| 🔓 [Snowflake breach](https://wiz.io/breach) | A summary. |`,
+        }),
+      ],
+      [],
+      noGitHub,
+    );
+
+    expect(text).toContain("digest: shown under Data Platforms › Spotted · 🔓");
+    expect(text).not.toContain("Security banner");
+  });
+
   it("leaves out a candidate no page showed, and one only a Highlight links", async () => {
     const unshown = candidate({ title: "Unshown", url: "https://example.com/unshown" });
     const highlighted = candidate({ title: "Highlighted", url: "https://example.com/highlighted" });
