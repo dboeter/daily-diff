@@ -1346,6 +1346,7 @@ async function main(): Promise<void> {
   });
   console.log(`  Saved ${saveFile(candidatesFile(candidates), dateStr, "candidates.json")}`);
 
+  const bannerMarkdown = renderBanner(banner.lines);
   // Weekly Diff: the week's article, from the saved days since `since` and today's pages and candidates,
   // which are in memory only. After the health gate and by another provider: no outcome of it
   // fails the run or holds back the other pages.
@@ -1356,7 +1357,8 @@ async function main(): Promise<void> {
             {
               date: dateStr,
               candidates,
-              pages: Object.fromEntries(saved.map((r) => [r.id, r.content])),
+              // With the banner: a story only the banner shows is in the week's source too.
+              pages: Object.fromEntries(saved.map((r) => [r.id, withBanner(r.content, bannerMarkdown)])),
             },
             undefined,
             since,
@@ -1375,7 +1377,6 @@ async function main(): Promise<void> {
   // Each report links the others the day produced, so the bar waits for all of them.
   const pagesUrl = resolvePagesUrl();
   const ids = pages.map((r) => r.id);
-  const bannerMarkdown = renderBanner(banner.lines);
   const published: SavedReport[] = pages.map((r) => ({
     ...r,
     content: withBanner(

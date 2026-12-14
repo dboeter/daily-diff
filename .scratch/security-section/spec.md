@@ -172,7 +172,7 @@ All three were taken by the maintainer on 2026-12-06: the fifth question goes in
 1. The story question with its verdict cache and trace. Nothing shows yet.
 1. The marker and the own slot.
 1. A week of runs: the cost in tokens, and every line the banner rule would have shown, checked by hand. Done: "Step 5: three weeks of runs".
-1. The banner on the pages, the Overview and in both messages.
+1. The banner on the pages, the Overview and in both messages. Done: Roadbook T-152 and T-153.
 1. The release-line feed, then the state and the incident-to-fix link.
 
 `GLOSSARY.md` and `AGENTS.md` change with the step that changes what they describe.
