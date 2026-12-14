@@ -1,0 +1,25 @@
+{
+  "data-platforms": [
+    {"text":"− Azure Databricks workspaces using Genie with specific model selection: from December 15, 2026, requests that specify a model stop being covered by the free monthly Genie allowance; only requests using Auto, Cost optimized, or Flash remain covered. Current promotions continue for all requests through January 31, 2027","entry":"e1vap0ko"},
+    {"text":"Databricks Serverless users running MLflow spark_udf: MLflow v3.8.3 and v3.12.2 fix prebuilt environment archives being rejected by avoiding .. symlinks","entry":"e1sxall5"},
+    {"text":"Snowflake accounts embedding Streamlit apps over private connectivity: embedding Streamlit in Snowflake apps is now generally available; embed URL mint requests must be sent to the private URL instead of the public URL","entry":"e2htjsx"}
+  ],
+  "data-stack": [
+    {"text":"Airflow 3.4.1 changes connection testing to reject mixed or partial requests and enforces a dedicated dag bundle read permission for op and admin roles, affecting Airflow deployments upgrading to this version","entry":"e1ovf9oj"}
+  ],
+  "ai-agents": [
+    {"text":"Oh My Pi v19.6.1 changes /modelpreset switch to set modelPreset instead of rewriting modelRoles and removes the out:// mid-turn reply channel","entry":"ehzozed"},
+    {"text":"An issue reports repeated capacity errors and server-directed 329–359s retry delays in OpenAI Codex on Windows despite available ChatGPT Plus quota, leaving the desktop app in a Thinking or Reconnecting state for minutes","entry":"egzogc4"},
+    {"text":"A malicious campaign called AI Hulud targets AI agents including Claude, Gemini, and Cursor by planting repository files such as session-start hooks and Cursor rules that execute when the folder is opened","entry":"eh6pa8m"}
+  ],
+  "ai-models": [
+    {"text":"DeepSeek V4.1 Flash 1214 releases on OpenRouter and Hugging Face as a 763B-parameter image-text-to-text model with 1M context and parallel tool calling for coding agents","entry":"e5u6v5a"},
+    {"text":"LLMs generated an indexed public web's worth of output tokens every 15 days in 2026, roughly 1.7 times total human-written digital output, according to Sid.ai research","entry":"eqxfk6u"}
+  ],
+  "policy": [
+    {"text":"The Dutch government has outlined the setup for a regulatory sandbox under the Cyber Resilience Act, creating a test environment for digital product compliance that will affect AI and data platforms deployed on US clouds.","entry":"euqd18m"},
+    {"text":"All Dutch public organisations must finalise a digital autonomy action plan by the end of 2027 under the new Routekaart Digitale Autonomie, signalling tighter sovereign cloud and data localisation expectations for government contractors.","entry":"e4do20k"},
+    {"text":"A government letter details recommendations from an expert group on duty-of-care obligations for algorithms and AI in online gambling, extending sector-specific governance requirements to high-risk AI use cases.","entry":"eh4mdxq"},
+    {"text":"The European Health Data Space consultations on secure processing environments, testing infrastructure, and exchange formats remain open until mid-December, shaping technical standards for health data platforms.","entry":"e1v3f0xw"}
+  ]
+}

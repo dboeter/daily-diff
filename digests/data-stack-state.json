@@ -1,14 +1,5 @@
 {
   "reported": {
-    "release:snowflakedb/snowpark-python@v1.57.0": "2026-11-13",
-    "release:dagster-io/dagster@1.13.30": "2026-11-13",
-    "release:great-expectations/great_expectations@1.25.0": "2026-11-13",
-    "release:dbt-labs/dbt@v1.12.7": "2026-11-13",
-    "post:medium.com/snowflake/operational-ontology-on-snowflake-from-business-meaning-to-governed-ai-action-6f3ef270d3f2": "2026-11-13",
-    "post:medium.com/snowflake/streamlits-floor-react-s-ceiling-inside-snowflake-c78f90e39dc8": "2026-11-13",
-    "post:pola.rs/posts/polars-nanook-vs-databricks": "2026-11-13",
-    "post:dlthub.com/blog/dlthub-clickhouse-ontology-agents": "2026-11-13",
-    "post:dlthub.com/blog/clickhouse-agent-ontology-walkthrough": "2026-11-13",
     "release:PrefectHQ/prefect@3.9.3": "2026-11-14",
     "release:apache/airflow@go-sdk/v1.0.0": "2026-11-14",
     "release:apache/airflow@ts-sdk/1.0.0": "2026-11-14",
@@ -102,6 +93,7 @@
     "release:databricks/cli@v1.31.0": "2026-12-11",
     "post:duckdb.org/2026/12/09/jooq-duckdb-dynamic-analytical-queries.html": "2026-12-11",
     "release:SQLMesh/sqlmesh@v0.237.0": "2026-12-12",
-    "post:datafusion.apache.org/blog/2026/12/11/topk-per-partition": "2026-12-12"
+    "post:datafusion.apache.org/blog/2026/12/11/topk-per-partition": "2026-12-12",
+    "release:apache/airflow@3.4.1": "2026-12-14"
   }
 }

@@ -1,9 +1,5 @@
 {
   "reported": {
-    "celex:52026XC06005": "2026-11-13",
-    "tk:2026Z24997": "2026-11-13",
-    "https://cset.georgetown.edu/?p=25781": "2026-11-13",
-    "000001a1-d1dd-d0f3-a5f5-dbfd13b20000": "2026-11-13",
     "https://cset.georgetown.edu/?p=25821": "2026-11-15",
     "17693 at https://digital-strategy.ec.europa.eu": "2026-11-16",
     "https://digital-strategy.ec.europa.eu/news-redirect/965945": "2026-11-17",
@@ -72,7 +68,13 @@
     "https://www.politico.eu/?post_type=pro&p=9452124": "2026-12-12",
     "https://www.binnenlandsbestuur.nl/digitaal/burgers-krijgen-vaak-geen-antwoord-op-verzoek-inzage": "2026-12-12",
     "https://www.politico.eu/?post_type=pro&p=9457524": "2026-12-12",
-    "https://www.politico.eu/?post_type=article&p=9442329": "2026-12-12"
+    "https://www.politico.eu/?post_type=article&p=9442329": "2026-12-12",
+    "https://digital-strategy.ec.europa.eu/news-redirect/971261": "2026-12-12",
+    "tk:2026Z28408": "2026-12-14",
+    "tk:2026Z28446": "2026-12-14",
+    "tk:2026Z28434": "2026-12-14",
+    "https://www.binnenlandsbestuur.nl/digitaal/routekaart-digitale-autonomie-niet-vrijblijvend": "2026-12-14",
+    "https://www.politico.eu/?post_type=pro&p=9491322": "2026-12-14"
   },
   "stages": {
     "celex:32026D2274": "2026-10-12 Decision adopted",

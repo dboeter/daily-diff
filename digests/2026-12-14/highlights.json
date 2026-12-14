@@ -1,0 +1,27 @@
+{
+  "data-platforms": [
+    "− Azure Databricks workspaces using Genie with specific model selection: from December 15, 2026, requests that specify a model stop being covered by the free monthly Genie allowance; only requests using Auto, Cost optimized, or Flash remain covered. Current promotions continue for all requests through January 31, 2027",
+    "Databricks Serverless users running MLflow spark_udf: MLflow v3.8.3 and v3.12.2 fix prebuilt environment archives being rejected by avoiding .. symlinks"
+  ],
+  "data-stack": [
+    "Airflow 3.4.1 changes connection testing to reject mixed or partial requests and enforces a dedicated dag bundle read permission for op and admin roles, affecting Airflow deployments upgrading to this version"
+  ],
+  "ai-agents": [
+    "Oh My Pi v19.6.1 changes /modelpreset switch to set modelPreset instead of rewriting modelRoles and removes the out:// mid-turn reply channel",
+    "An issue reports repeated capacity errors and server-directed 329–359s retry delays in OpenAI Codex on Windows despite available ChatGPT Plus quota, leaving the desktop app in a Thinking or Reconnecting state for minutes"
+  ],
+  "ai-models": [
+    "DeepSeek V4.1 Flash 1214 releases on OpenRouter and Hugging Face as a 763B-parameter image-text-to-text model with 1M context and parallel tool calling for coding agents",
+    "LLMs generated an indexed public web's worth of output tokens every 15 days in 2026, roughly 1.7 times total human-written digital output, according to Sid.ai research"
+  ],
+  "policy": [
+    "The Dutch government has outlined the setup for a regulatory sandbox under the Cyber Resilience Act, creating a test environment for digital product compliance that will affect AI and data platforms deployed on US clouds. All Dutch public organisations must finalise a digital autonomy action plan by the end of 2027 under the new Routekaart Digitale Autonomie, signalling tighter sovereign cloud and data localisation expectations for government contractors. A government letter details recommendations from an expert group on duty-of-care obligations for algorithms and AI in online gambling, extending sector-specific governance requirements to high-risk AI use cases. The European Health Data Space consultations on secure processing environments, testing infrastructure, and exchange formats remain open until mid-December, shaping technical standards for health data platforms."
+  ],
+  "weekly": [
+    "Databricks set two deadlines in the week of 2026-12-08: a behavior change for Delta table writes and the retirement of its GPT-5 models."
+  ],
+  "trends": [
+    "microsoft/FreeHand had the largest relative star gain across the 5 agent category tables in the last 7 days: 11,635 stars (+7,594, +188%). It is a minimal agent harness that keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time.",
+    "man-group/ArcticDB had the largest absolute and largest relative star gain across the 6 data tool category tables in the last 7 days: 3,003 stars (+308, +11%). It is a serverless, high-performance DataFrame database built for the Python data science ecosystem."
+  ]
+}

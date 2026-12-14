@@ -1,7 +1,5 @@
 {
   "reported": {
-    "google/gemini-4-hydrogen": "2026-11-13",
-    "google/gemini-4-hydrogen:batch": "2026-11-13",
     "inclusionai/ling-3.2-flash:free": "2026-11-14",
     "qwen/qwen4-max": "2026-11-16",
     "tencent/hy4-flash": "2026-11-17",
@@ -35,7 +33,8 @@
     "google/gemini-nano-banana-3": "2026-12-09",
     "meta/muse-ember-1.1:free": "2026-12-09",
     "openai/gpt-6.3-astra": "2026-12-12",
-    "openai/gpt-6.3-astra:batch": "2026-12-12"
+    "openai/gpt-6.3-astra:batch": "2026-12-12",
+    "deepseek/deepseek-v4.1-flash-1214": "2026-12-14"
   },
   "stages": {}
 }
