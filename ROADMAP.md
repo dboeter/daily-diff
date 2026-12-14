@@ -63,7 +63,7 @@ Requirements:
 - [x] T-208 AWS analytics release notes (done)
 - [ ] T-209 Measure the data half two weeks later (to do)
 
-### M-15 Security banner (in review, 5 of 5 tickets done)
+### M-15 Security banner (waiting for human, 5 of 5 tickets done)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/security-section/spec.md, Order of work steps 5 and 6.)
 
