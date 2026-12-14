@@ -1203,6 +1203,7 @@ async function main(): Promise<void> {
             story: s,
             of: agentsNewsRepeats.of.get(s.id) ?? dataNewsRepeats.of.get(s.id),
           })),
+          ...banner.drops,
           ...sameDay.repeats.map((s) => ({
             step: "same_day" as const,
             story: s,

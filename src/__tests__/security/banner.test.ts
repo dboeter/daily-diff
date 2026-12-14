@@ -136,6 +136,18 @@ describe("bannerLines", () => {
       "CVE-2026-6460 in Postgres",
     ]);
     expect(Object.keys(result.nextCache!.items).every((k) => k.endsWith("#banner"))).toBe(true);
+    // The dropped stories reach the same-event trace, with what each was compared with.
+    expect(result.drops.map((d) => [d.step, d.story.title])).toEqual([
+      ["banner", "Data Processing Incidents on Inference Providers"],
+      ["banner", "Prompt Canaries Detect Prompt Leaks at AI Providers"],
+    ]);
+    expect(result.drops[0]!.fields).toMatchObject({
+      earlier: [
+        `Together.ai: Prompt Leakage for Requests (spotted_story, ${DATE})`,
+        `CVE-2026-6460 in Postgres (spotted_story, ${DATE})`,
+      ],
+      same_event: { choice: "same_event_no_development" },
+    });
   });
 
   it("asks nothing for a single banner story", async () => {

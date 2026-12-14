@@ -353,7 +353,7 @@ const BANNER_KEY = "#banner";
 export async function dropBannerRepeats(
   stories: Story[],
   opts: JudgeOpts,
-): Promise<{ kept: Story[]; nextCache: SameEventVerdicts | null }> {
+): Promise<SameEventCheck & { kept: Story[] }> {
   const ranked = rankFresh(stories, recentIn(opts.dateStr));
   const lines = ranked.map((s) => storyLine(s));
   // No prefilter: a few banner stories a day, and the prompt-leak titles of 11-22 share no word.
@@ -363,7 +363,18 @@ export async function dropBannerRepeats(
   if (kept.length < ranked.length) {
     console.log(`  [same-event] ${ranked.length} banner stories are ${kept.length} events`);
   }
-  return { kept, nextCache: judged.nextCache };
+  const earlierOf = new Map(asked.map((a) => [a.line.id, a.earlier]));
+  return {
+    kept,
+    repeats: ranked.filter((s) => judged.isRepeat(s)),
+    // Jev answers whether a story repeats one above it, not which: the trace lists them all.
+    of: new Map(),
+    traceFields: (s) => ({
+      earlier: (earlierOf.get(s.id) ?? []).map((e) => `${e.title} (${e.kind}, ${opts.dateStr})`),
+      ...judged.traceFields(storyLine(s)),
+    }),
+    nextCache: judged.nextCache,
+  };
 }
 
 /** A community feed post matched as project news (`CommunityPost`): its id is `post:<linkKey>`. */
@@ -648,7 +659,7 @@ export async function dropLineRepeats(
 
 /** A story a step dropped, with the line it repeats when that line shows today. */
 export interface StoryDrop {
-  step: "earlier_days" | "news" | "same_day" | "discussion" | "discussed";
+  step: "earlier_days" | "news" | "same_day" | "discussion" | "discussed" | "banner";
   /** A story, or a feed post the news step dropped. */
   story: Pick<Story, "id" | "title">;
   of?: Earlier;
