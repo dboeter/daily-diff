@@ -22,6 +22,7 @@ import {
   type ReportId,
 } from "../core/strings.ts";
 import { type Candidate, MAX_TEXT_CHARS } from "../reports/candidates.ts";
+import { linkTargets } from "../reports/markdown.ts";
 import { issueBody, releaseNotes } from "../reports/prompts.ts";
 
 /** One day of the week: what it fetched and the pages it published, by report id. */
@@ -167,9 +168,7 @@ const noteKey = (action: Candidate): string => itemKey({ ...action, kind: "vendo
  * candidate's title.
  */
 function shownOn(lines: PageLine[], c: Candidate, byTitle: boolean): PageLine | undefined {
-  const links = [c.url, c.discussion]
-    .filter((url): url is string => url !== undefined)
-    .map((url) => `](${url})`);
+  const links = [c.url, c.discussion].filter((url): url is string => url !== undefined).flatMap(linkTargets);
   const title = titleKey(c);
   return lines.find(
     (l) => links.some((link) => l.line.includes(link)) && (!byTitle || letters(l.line).includes(title)),
@@ -188,9 +187,9 @@ function digestFacts(shown: PageLine, c: Candidate): string {
   const { line } = shown;
   // The first of the item's links on the row: a story's title link comes before its counts link.
   const at = Math.min(
-    ...[c.url, c.discussion].flatMap((url) =>
-      url && line.includes(`](${url})`) ? [line.indexOf(`](${url})`)] : [],
-    ),
+    ...[c.url, c.discussion]
+      .flatMap((url) => (url ? linkTargets(url) : []))
+      .flatMap((link) => (line.includes(link) ? [line.indexOf(link)] : [])),
   );
   const before = line.slice(0, at);
   const linkText = before.lastIndexOf("[");

@@ -3,6 +3,7 @@ import type { Candidate } from "../../reports/candidates.ts";
 import { MAX_TEXT_CHARS } from "../../reports/candidates.ts";
 import { buildWeekSource, CUT_MARK, pageRows, type WeekDay } from "../../weekly/source.ts";
 import { TRENDS_REPORT } from "../../core/strings.ts";
+import { renderBanner } from "../../security/banner.ts";
 
 const candidate = (over: Partial<Candidate>): Candidate => ({
   page: "ai-agents",
@@ -78,6 +79,24 @@ describe("buildWeekSource", () => {
     expect(items).toBe(2);
     expect(text).toContain("digest: shown under AI Agents › Security banner");
     expect(text).toMatch(/### A leak\n\n[^\n]*\ndigest: shown under AI Agents › Spotted · 🔓/);
+  });
+
+  it("finds a banner story whose URL has parentheses, which the banner encodes", async () => {
+    const url = "https://example.com/incident_(report)";
+    const incident = candidate({ title: "An incident", url });
+    const banner = renderBanner([
+      { id: "hn:1", title: "An incident", url, source: "example.com", date: "2026-11-10", about: "ai_tool" },
+    ]);
+
+    const { text, items } = await buildWeekSource(
+      [day("2026-11-10", [incident], { "ai-agents": `${banner}\n\n## Highlights\n\n- A highlight.` })],
+      [],
+      noGitHub,
+    );
+
+    expect(banner).toContain("%28report%29");
+    expect(items).toBe(1);
+    expect(text).toContain("digest: shown under AI Agents › Security banner");
   });
 
   it("credits a story to its row on a later page, not to the banner on an earlier one", async () => {

@@ -6,10 +6,15 @@
  */
 
 import { linkKey, recentIn, siteOf, type SpottedLog, type Story } from "../spotted/pool.ts";
-import { dropBannerRepeats, rankFresh, type SameEventVerdicts } from "../spotted/same-event.ts";
+import {
+  dropBannerRepeats,
+  rankFresh,
+  type SameEventVerdicts,
+  type StoryDrop,
+} from "../spotted/same-event.ts";
 import type { AskJev } from "../core/jev.ts";
 import { SECURITY, SPOTTED } from "../core/strings.ts";
-import { cell } from "../reports/markdown.ts";
+import { cell, linkUrl } from "../reports/markdown.ts";
 import type { About, SecurityDecision } from "./stories.ts";
 
 /** One line of the banner, as `highlights.json` stores it for the Overview and the messages. */
@@ -74,14 +79,23 @@ export async function bannerLines(
   stories: Story[],
   decisions: Map<string, SecurityDecision>,
   opts: { apiKey?: string; cache: SameEventVerdicts | null; dateStr: string; ask?: AskJev },
-): Promise<{ lines: BannerLine[]; nextCache: SameEventVerdicts | null }> {
+): Promise<{
+  lines: BannerLine[];
+  /** The stories dropped as repeats of a higher one, for `same-event-trace.json` (step `banner`). */
+  drops: StoryDrop[];
+  nextCache: SameEventVerdicts | null;
+}> {
   const lineOf = (s: Story): BannerLine[] => {
     const about = decisions.get(s.id)?.about;
     return about ? [bannerLine(s, about)] : [];
   };
-  if (stories.length < 2) return { lines: stories.flatMap(lineOf), nextCache: opts.cache };
-  const { kept, nextCache } = await dropBannerRepeats(stories, opts);
-  return { lines: kept.flatMap(lineOf), nextCache };
+  if (stories.length < 2) return { lines: stories.flatMap(lineOf), drops: [], nextCache: opts.cache };
+  const check = await dropBannerRepeats(stories, opts);
+  return {
+    lines: check.kept.flatMap(lineOf),
+    drops: check.repeats.map((s) => ({ step: "banner", story: s, fields: check.traceFields(s) })),
+    nextCache: check.nextCache,
+  };
 }
 
 /**
@@ -93,7 +107,7 @@ export function renderBanner(lines: BannerLine[]): string {
   return lines
     .map(
       (l) =>
-        `> ${SECURITY.bannerMarker}[${cell(l.title).replace(/[[\]]/g, "")}](${cell(l.url).replace(/\(/g, "%28").replace(/\)/g, "%29")}) · ${cell(l.source)} · ${l.date}`,
+        `> ${SECURITY.bannerMarker}[${cell(l.title).replace(/[[\]]/g, "")}](${linkUrl(l.url)}) · ${cell(l.source)} · ${l.date}`,
     )
     .join("\n>\n");
 }
