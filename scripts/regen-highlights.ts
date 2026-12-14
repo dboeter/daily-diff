@@ -12,7 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pageHighlights } from "../src/reports/prompts-pages.ts";
-import { buildMessage } from "../src/cli/notify.ts";
+import { bannerOf, buildMessage } from "../src/cli/notify.ts";
 import { REPORT_LABELS, SECURITY } from "../src/core/strings.ts";
 
 const DATE = process.argv[2] && !process.argv[2].startsWith("-") ? process.argv[2] : null;
@@ -72,7 +72,7 @@ async function main() {
       process.exit(1);
     }
 
-    const text = buildMessage(dateStr, Object.keys(reports), undefined, highlights);
+    const text = buildMessage(dateStr, Object.keys(reports), undefined, highlights, null, bannerOf(file));
 
     console.log(`  Sending Telegram notification...`);
     const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {

@@ -10,7 +10,7 @@ import { dropBannerRepeats, rankFresh, type SameEventVerdicts } from "../spotted
 import type { AskJev } from "../core/jev.ts";
 import { SECURITY, SPOTTED } from "../core/strings.ts";
 import { cell } from "../reports/markdown.ts";
-import type { SecurityDecision } from "./stories.ts";
+import type { About, SecurityDecision } from "./stories.ts";
 
 /** One line of the banner, as `highlights.json` stores it for the Overview and the messages. */
 export interface BannerLine {
@@ -21,6 +21,8 @@ export interface BannerLine {
   source: string;
   /** The story's publish date, UTC. */
   date: string;
+  /** What the event concerns: the Teams post carries `ai_lab` and `data_tool` (`src/cli/notify.ts`). */
+  about: About;
 }
 
 /**
@@ -52,7 +54,7 @@ export function bannerStories(
   });
 }
 
-export function bannerLine(s: Story): BannerLine {
+export function bannerLine(s: Story, about: About): BannerLine {
   const textPost = linkKey(s.url) === linkKey(s.discussionUrl);
   return {
     id: s.id,
@@ -60,17 +62,26 @@ export function bannerLine(s: Story): BannerLine {
     url: s.url,
     source: textPost ? SECURITY.bannerPost(SPOTTED.sources[s.source]) : siteOf(s.url),
     date: s.published.slice(0, 10),
+    about,
   };
 }
 
-/** Today's banner lines: the banner stories, one per event (`dropBannerRepeats`), the highest-ranked first. */
+/**
+ * Today's banner lines: the banner stories, one per event (`dropBannerRepeats`), the highest-ranked
+ * first. A banner story has an `about` (`detailDecision`); one without is no line.
+ */
 export async function bannerLines(
   stories: Story[],
+  decisions: Map<string, SecurityDecision>,
   opts: { apiKey?: string; cache: SameEventVerdicts | null; dateStr: string; ask?: AskJev },
 ): Promise<{ lines: BannerLine[]; nextCache: SameEventVerdicts | null }> {
-  if (stories.length < 2) return { lines: stories.map(bannerLine), nextCache: opts.cache };
+  const lineOf = (s: Story): BannerLine[] => {
+    const about = decisions.get(s.id)?.about;
+    return about ? [bannerLine(s, about)] : [];
+  };
+  if (stories.length < 2) return { lines: stories.flatMap(lineOf), nextCache: opts.cache };
   const { kept, nextCache } = await dropBannerRepeats(stories, opts);
-  return { lines: kept.map(bannerLine), nextCache };
+  return { lines: kept.flatMap(lineOf), nextCache };
 }
 
 /**

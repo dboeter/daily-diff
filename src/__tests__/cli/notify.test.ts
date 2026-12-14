@@ -2,7 +2,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { buildMessage, buildTeamsCard, resolvePagesUrl, sendTeams } from "../../cli/notify.ts";
+import { bannerOf, buildMessage, buildTeamsCard, resolvePagesUrl, sendTeams } from "../../cli/notify.ts";
+import type { BannerLine } from "../../security/banner.ts";
 import type { ReportHighlights } from "../../reports/prompts-pages.ts";
 import type { ComingUpEntry } from "../../reports/coming-up.ts";
 import { REPORT_LABELS } from "../../core/strings.ts";
@@ -302,5 +303,131 @@ describe("sendTeams with one data page", () => {
     await sendTeams("2026-10-17", { "data-stack": ["DuckDB 2.0."] });
     expect(fetchMock).toHaveBeenCalledOnce();
     expect(String(fetchMock.mock.calls[0]![1].body)).toContain("DuckDB 2.0.");
+  });
+});
+
+const line = (over: Partial<BannerLine>): BannerLine => ({
+  id: "hn:1",
+  title: "CVE-2026-6460 in Postgres",
+  url: "https://postgresql.org/support/security/CVE-2026-6460/",
+  source: "postgresql.org",
+  date: "2026-11-14",
+  about: "data_tool",
+  ...over,
+});
+const postgres = line({});
+const character = line({
+  id: "hn:2",
+  title: "Character.ai auctions <21M> users' conversations",
+  url: "https://chosun.com/x?a=1&b=2",
+  source: "chosun.com",
+  about: "ai_tool",
+});
+const claude = line({
+  id: "hn:3",
+  title: "Claude Code extension backdoored",
+  url: "https://wiz.io/b",
+  source: "wiz.io",
+  about: "ai_lab",
+});
+
+describe("bannerOf", () => {
+  it("reads highlights.json's banner lines and drops a malformed one", () => {
+    expect(bannerOf({ "ai-agents": ["x"], banner: [postgres, { title: 1 }, character] })).toEqual([
+      postgres,
+      character,
+    ]);
+    expect(bannerOf({ "ai-agents": ["x"] })).toEqual([]);
+    expect(bannerOf(null)).toEqual([]);
+    expect(bannerOf({ banner: "nope" })).toEqual([]);
+  });
+});
+
+describe("buildMessage with banner lines", () => {
+  it("shows every banner line once, above the reports, linked and escaped", () => {
+    const lines = buildMessage("2026-11-14", ["ai-agents", "data-stack"], BASE_URL, {}, null, [
+      postgres,
+      character,
+    ]).split("\n");
+    const first = lines.findIndex((l) => l.startsWith("🚨 "));
+    expect(first).toBe(2);
+    expect(lines[first]).toBe(
+      '🚨 <a href="https://postgresql.org/support/security/CVE-2026-6460/">CVE-2026-6460 in Postgres</a> · postgresql.org · 2026-11-14',
+    );
+    expect(lines[first + 1]).toBe(
+      '🚨 <a href="https://chosun.com/x?a=1&amp;b=2">Character.ai auctions &lt;21M&gt; users\' conversations</a> · chosun.com · 2026-11-14',
+    );
+    expect(lines.findIndex((l) => l.includes(`#2026-11-14/ai-agents`))).toBeGreaterThan(first + 1);
+    expect(lines.filter((l) => l.startsWith("🚨 "))).toHaveLength(2);
+  });
+
+  it("is the message it was without banner lines", () => {
+    expect(buildMessage("2026-11-14", ["ai-agents"], BASE_URL, {}, null, [])).toBe(
+      buildMessage("2026-11-14", ["ai-agents"], BASE_URL, {}),
+    );
+  });
+});
+
+describe("buildTeamsCard with banner lines", () => {
+  const content = (banner: BannerLine[], highlights: ReportHighlights = { "data-stack": ["DuckDB 2.0."] }) =>
+    buildTeamsCard("2026-11-14", highlights, BASE_URL, banner).attachments[0]!.content;
+
+  it("shows the lines about an AI lab or a data tool above the pages, each title a link", () => {
+    const c = content([postgres, character, claude]);
+    const banners = c.body.filter((b) => b.type === "RichTextBlock" && JSON.stringify(b).includes("🚨")) as {
+      inlines: { text: string; selectAction?: { type: string; url: string } }[];
+    }[];
+    expect(banners.map((b) => b.inlines[1]!.text)).toEqual([
+      "CVE-2026-6460 in Postgres",
+      "Claude Code extension backdoored",
+    ]);
+    expect(banners[0]!.inlines[1]!.selectAction).toEqual({
+      type: "Action.OpenUrl",
+      url: "https://postgresql.org/support/security/CVE-2026-6460/",
+    });
+    expect(banners[0]!.inlines[2]!.text).toBe(" · postgresql.org · 2026-11-14");
+    const texts = JSON.stringify(c.body);
+    expect(texts).not.toContain("Character.ai");
+    expect(texts.indexOf("🚨")).toBeLessThan(texts.indexOf(REPORT_LABELS["data-stack"]!));
+  });
+
+  it("is the card it was without banner lines", () => {
+    expect(content([])).toEqual(content([character]));
+  });
+
+  it("builds a card on a day without a data report, opening the Overview", () => {
+    const c = content([postgres], {});
+    expect(JSON.stringify(c.body)).toContain("CVE-2026-6460 in Postgres");
+    expect(JSON.stringify(c.body)).not.toContain(REPORT_LABELS["data-platforms"]!);
+    expect(c.actions).toEqual([
+      { type: "Action.OpenUrl", title: "Open the Overview", url: `${BASE_URL}/#2026-11-14` },
+    ]);
+  });
+});
+
+describe("sendTeams with banner lines", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    delete process.env["TEAMS_WEBHOOK_URL"];
+  });
+
+  it("posts a banner on a day without a data report", async () => {
+    process.env["TEAMS_WEBHOOK_URL"] = "https://teams.example.com/hook";
+    const fetchMock = vi.fn().mockResolvedValue(new Response("", { status: 202 }));
+    vi.stubGlobal("fetch", fetchMock);
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    await sendTeams("2026-11-14", { "ai-agents": ["x"] }, [postgres]);
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(String(fetchMock.mock.calls[0]![1].body)).toContain("CVE-2026-6460 in Postgres");
+  });
+
+  it("does not post for a banner line Teams does not carry alone", async () => {
+    process.env["TEAMS_WEBHOOK_URL"] = "https://teams.example.com/hook";
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    await sendTeams("2026-11-14", {}, [character]);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

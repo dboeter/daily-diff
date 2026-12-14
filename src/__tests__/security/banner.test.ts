@@ -24,6 +24,8 @@ const banner: SecurityDecision = { flagged: true, banner: true, confirmed: true,
 const marked: SecurityDecision = { flagged: true, banner: false, confirmed: true, about: "ai_tool" };
 const decisionsOf = (entries: [string, SecurityDecision][]) => new Map(entries);
 const emptyLog: SpottedLog = { items: {} };
+const decisionsFor = (stories: Story[]) =>
+  new Map(stories.map((s): [string, SecurityDecision] => [s.id, banner]));
 
 const page = (title: string, body: string) =>
   `# ${title} ${DATE}\n\n[⬛ Overview](https://x/#${DATE}) · **${title}**\n\n> Generated: ${DATE} 06:00 UTC\n\n---\n\n${body}`;
@@ -122,7 +124,7 @@ describe("bannerLines", () => {
 
   it("makes one line of one event and keeps the highest-ranked story", async () => {
     const ask = vi.fn(truth);
-    const result = await bannerLines([...leak, postgres], {
+    const result = await bannerLines([...leak, postgres], decisionsFor([...leak, postgres]), {
       apiKey: "k",
       cache: { items: {} },
       dateStr: DATE,
@@ -137,8 +139,13 @@ describe("bannerLines", () => {
 
   it("asks nothing for a single banner story", async () => {
     const ask = vi.fn(truth);
-    const result = await bannerLines([postgres], { apiKey: "k", cache: { items: {} }, dateStr: DATE, ask });
-    expect(result.lines).toHaveLength(1);
+    const result = await bannerLines([postgres], decisionsFor([postgres]), {
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask,
+    });
+    expect(result.lines.map((l) => l.about)).toEqual(["ai_tool"]);
     expect(ask).not.toHaveBeenCalled();
   });
 });
@@ -146,25 +153,32 @@ describe("bannerLines", () => {
 describe("bannerLine", () => {
   it("names the article's site, or the post for a text post, and the publish date", () => {
     expect(
-      bannerLine(story("hn:1", { url: "https://www.wiz.io/blog/x", published: "2026-11-18T23:00:00Z" })),
+      bannerLine(
+        story("hn:1", { url: "https://www.wiz.io/blog/x", published: "2026-11-18T23:00:00Z" }),
+        "ai_tool",
+      ),
     ).toEqual({
       id: "hn:1",
       title: "Story hn:1",
       url: "https://www.wiz.io/blog/x",
       source: "wiz.io",
       date: "2026-11-18",
+      about: "ai_tool",
     });
     const text = story("hn:2", {
       url: "https://news.ycombinator.com/item?id=2",
       discussionUrl: "https://news.ycombinator.com/item?id=2",
     });
-    expect(bannerLine(text).source).toBe("a Hacker News post");
+    expect(bannerLine(text, "ai_lab").source).toBe("a Hacker News post");
   });
 });
 
 describe("withBanner", () => {
   const lines = [
-    bannerLine(story("hn:1", { title: "Agent [framework] | backdoored", url: "https://wiz.io/b" })),
+    bannerLine(
+      story("hn:1", { title: "Agent [framework] | backdoored", url: "https://wiz.io/b" }),
+      "ai_tool",
+    ),
   ];
 
   it("puts one banner line above Highlights on every published page", () => {

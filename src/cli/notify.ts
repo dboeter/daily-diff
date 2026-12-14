@@ -1,6 +1,7 @@
 /**
  * Notifications — reads manifest.json and sends a Telegram message with links
- * to the latest reports, and a Teams card with the two data pages' highlights.
+ * to the latest reports, and a Teams card with the two data pages' highlights. Both carry the
+ * day's security banner lines (`highlights.json`'s banner key), Teams only those its readers use.
  * Each channel skips silently if its secrets are not set.
  *
  * Env vars:
@@ -16,6 +17,7 @@ import { pathToFileURL } from "node:url";
 import {
   COMING_UP,
   GOING_AWAY,
+  SECURITY,
   isReportId,
   REPORT_LABELS,
   REPORTS,
@@ -25,6 +27,8 @@ import {
 } from "../core/strings.ts";
 import type { ComingUpEntry } from "../reports/coming-up.ts";
 import type { ReportHighlights } from "../reports/prompts-pages.ts";
+import type { BannerLine } from "../security/banner.ts";
+import type { About } from "../security/stories.ts";
 import { MANIFEST_FILE } from "./manifest.ts";
 
 const PAGES_URL_DEFAULT = "https://dboeter.github.io/daily-diff";
@@ -53,6 +57,27 @@ function gutterLine(h: string, format: (s: string) => string = (s) => s): string
 
 const COMING_UP_MAX = 5;
 
+const isText = (v: unknown): v is string => typeof v === "string";
+
+/** `highlights.json`'s banner lines (`SECURITY.bannerKey`); none when absent, a malformed line left out. */
+export function bannerOf(file: unknown): BannerLine[] {
+  const lines = (file as Record<string, unknown> | null)?.[SECURITY.bannerKey];
+  if (!Array.isArray(lines)) return [];
+  return lines.filter((l): l is BannerLine => {
+    const b = l as Partial<BannerLine> | null;
+    return !!b && [b.id, b.title, b.url, b.source, b.date, b.about].every(isText);
+  });
+}
+
+/**
+ * The banner lines the Teams post carries: about an AI lab (a lab's own product included) or a data
+ * platform or tool (maintainer, 2026-11-13 and 11-14). Its colleagues use those; another AI tool's
+ * incident reaches them only through the pages.
+ */
+const TEAMS_BANNER_ABOUT: ReadonlySet<About> = new Set(["ai_lab", "data_tool"]);
+const teamsBanner = (banner: BannerLine[]): BannerLine[] =>
+  banner.filter((b) => TEAMS_BANNER_ABOUT.has(b.about));
+
 async function sendTelegram(text: string): Promise<void> {
   const BOT_TOKEN = process.env["TELEGRAM_BOT_TOKEN"] ?? "";
   const CHAT_ID = process.env["TELEGRAM_CHAT_ID"] ?? "";
@@ -79,9 +104,17 @@ export function buildMessage(
   pagesUrl?: string,
   highlights?: ReportHighlights | null,
   comingUp?: ComingUpEntry[] | null,
+  banner: BannerLine[] = [],
 ): string {
   const PAGES_URL = resolvePagesUrl(pagesUrl);
   const lines: string[] = [`<b>${WORDMARK}</b> · ${date}`];
+  // Every banner line, once, above the reports: it is on every page.
+  if (banner.length) lines.push("");
+  for (const b of banner) {
+    lines.push(
+      `${SECURITY.bannerMarker}<a href="${escapeHtml(b.url)}">${escapeHtml(b.title)}</a> · ${escapeHtml(b.source)} · ${b.date}`,
+    );
+  }
 
   for (const r of reports) {
     const label = REPORT_LABELS[r] ?? r;
@@ -125,12 +158,25 @@ const highlightsOf = (highlights: ReportHighlights | null, id: ReportId) =>
  * The webhook body for a Teams Workflows trigger: a `message` envelope around
  * one Adaptive Card (connectors/teams, "Microsoft Teams - Webhook": contentUrl
  * must be null). Version 1.2 matches Microsoft's webhook samples and is the
- * first with RichTextBlock. Each data page with Highlights gets its name, its Highlights and an
- * action that opens it; a page without Highlights (skipped, or none) is left out.
+ * first with RichTextBlock. The banner lines it carries (`teamsBanner`) come first, each title a
+ * link (a TextRun's `selectAction`). Each data page with Highlights gets its name, its Highlights and
+ * an action that opens it; a page without Highlights (skipped, or none) is left out. A card with no
+ * page opens the Overview instead: a banner does not publish a skipped page.
  */
-export function buildTeamsCard(date: string, highlights: ReportHighlights, pagesUrl?: string) {
+export function buildTeamsCard(
+  date: string,
+  highlights: ReportHighlights,
+  pagesUrl?: string,
+  banner: BannerLine[] = [],
+) {
   const PAGES_URL = resolvePagesUrl(pagesUrl);
   const pages = TEAMS_REPORT_IDS.filter((id) => highlightsOf(highlights, id));
+  const shown = teamsBanner(banner);
+  const pageActions = pages.map((id) => ({
+    type: "Action.OpenUrl",
+    title: `Open ${REPORTS[id].name}`,
+    url: `${PAGES_URL}/#${date}/${id}`,
+  }));
   return {
     type: "message",
     attachments: [
@@ -144,6 +190,20 @@ export function buildTeamsCard(date: string, highlights: ReportHighlights, pages
           body: [
             { type: "TextBlock", text: WORDMARK, isSubtle: true, size: "Small", wrap: true },
             { type: "TextBlock", text: date, isSubtle: true, spacing: "None", wrap: true },
+            ...shown.map((b, i) => ({
+              type: "RichTextBlock",
+              ...(i === 0 ? { spacing: "Medium" } : {}),
+              inlines: [
+                { type: "TextRun", text: SECURITY.bannerMarker, weight: "Bolder" },
+                {
+                  type: "TextRun",
+                  text: b.title,
+                  weight: "Bolder",
+                  selectAction: { type: "Action.OpenUrl", url: b.url },
+                },
+                { type: "TextRun", text: ` · ${b.source} · ${b.date}`, isSubtle: true },
+              ],
+            })),
             ...pages.flatMap((id) => [
               {
                 type: "TextBlock",
@@ -162,11 +222,9 @@ export function buildTeamsCard(date: string, highlights: ReportHighlights, pages
               })),
             ]),
           ],
-          actions: pages.map((id) => ({
-            type: "Action.OpenUrl",
-            title: `Open ${REPORTS[id].name}`,
-            url: `${PAGES_URL}/#${date}/${id}`,
-          })),
+          actions: pageActions.length
+            ? pageActions
+            : [{ type: "Action.OpenUrl", title: "Open the Overview", url: `${PAGES_URL}/#${date}` }],
         },
       },
     ],
@@ -174,14 +232,20 @@ export function buildTeamsCard(date: string, highlights: ReportHighlights, pages
 }
 
 /**
- * Posts the data pages' card. Never throws: the reports are already published,
- * so a Teams failure is logged and noted in the step summary, not a failed run.
+ * Posts the data pages' card, on a day without data highlights too when it has a banner line to
+ * carry: reaching the colleagues is the banner's reason (spec, decided 2026-11-13). Never throws:
+ * the reports are already published, so a Teams failure is logged and noted in the step summary,
+ * not a failed run.
  */
-export async function sendTeams(date: string, highlights: ReportHighlights | null): Promise<void> {
+export async function sendTeams(
+  date: string,
+  highlights: ReportHighlights | null,
+  banner: BannerLine[] = [],
+): Promise<void> {
   const webhookUrl = process.env["TEAMS_WEBHOOK_URL"] ?? "";
   if (!webhookUrl) return;
-  if (!TEAMS_REPORT_IDS.some((id) => highlightsOf(highlights, id))) {
-    console.log(`[notify] No data page highlights for ${date} — skipping Teams.`);
+  if (!TEAMS_REPORT_IDS.some((id) => highlightsOf(highlights, id)) && !teamsBanner(banner).length) {
+    console.log(`[notify] No data page highlights or banner for ${date} — skipping Teams.`);
     return;
   }
   let error: string | null = null;
@@ -189,7 +253,7 @@ export async function sendTeams(date: string, highlights: ReportHighlights | nul
     const res = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(buildTeamsCard(date, highlights ?? {})),
+      body: JSON.stringify(buildTeamsCard(date, highlights ?? {}, undefined, banner)),
     });
     // Microsoft documents no success status for the Workflows trigger, so any 2xx
     // counts. The body is cut: an error page can be kilobytes of HTML.
@@ -226,11 +290,14 @@ async function main(): Promise<void> {
   const { date, reports } = latest;
 
   // Load highlights if available
+  // The banner key holds objects, not highlights: read apart (`bannerOf`), never under a page id.
   let highlights: ReportHighlights | null = null;
+  let banner: BannerLine[] = [];
   const highlightsPath = path.join("digests", date, "highlights.json");
   if (fs.existsSync(highlightsPath)) {
     try {
       highlights = JSON.parse(fs.readFileSync(highlightsPath, "utf-8")) as ReportHighlights;
+      banner = bannerOf(highlights);
     } catch {
       console.log("[notify] Failed to parse highlights.json — sending without highlights.");
     }
@@ -247,7 +314,7 @@ async function main(): Promise<void> {
   }
 
   // Teams first: it never throws, so a Telegram failure cannot skip it.
-  await sendTeams(date, highlights);
+  await sendTeams(date, highlights, banner);
 
   if (!process.env["TELEGRAM_BOT_TOKEN"]) {
     console.log("[notify] TELEGRAM_BOT_TOKEN not set — skipping.");
@@ -258,7 +325,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  const text = buildMessage(date, reports, undefined, highlights, comingUp);
+  const text = buildMessage(date, reports, undefined, highlights, comingUp, banner);
 
   console.log(`[notify] Sending Telegram message for ${date} (${reports.length} reports)…`);
   await sendTelegram(text);

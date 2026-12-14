@@ -607,11 +607,15 @@ async function main(): Promise<void> {
     if (d?.flagged) s.security = { confirmed: d.confirmed === true };
   }
   // The banner: a line per severe event, on every page published today and the Overview.
-  const banner = await bannerLines(bannerStories(fresh, security.decisions, spottedLog, dateStr), {
-    apiKey: process.env["TYPESAFE_API_KEY"],
-    cache: shownRepeats.nextCache,
-    dateStr,
-  });
+  const banner = await bannerLines(
+    bannerStories(fresh, security.decisions, spottedLog, dateStr),
+    security.decisions,
+    {
+      apiKey: process.env["TYPESAFE_API_KEY"],
+      cache: shownRepeats.nextCache,
+      dateStr,
+    },
+  );
 
   // The community feeds' posts no earlier report showed (`unshownPosts`: a post stays in its feed for
   // 7 days, and is news once) are judged before news matching: the release and technical ones are

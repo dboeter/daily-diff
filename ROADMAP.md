@@ -63,14 +63,14 @@ Requirements:
 - [x] T-208 AWS analytics release notes (done)
 - [ ] T-209 Measure the data half two weeks later (to do)
 
-### M-15 Security banner (active, 3 of 5 tickets done)
+### M-15 Security banner (active, 4 of 5 tickets done)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/security-section/spec.md, Order of work steps 5 and 6.)
 
 - [x] T-150 Check three weeks of security traces (done)
 - [x] T-151 Ask what a flagged event concerns (done)
-- [ ] T-152 Show the banner on the pages and the Overview (in progress)
-- [ ] T-153 Carry the banner in Telegram and Teams (to do)
+- [x] T-152 Show the banner on the pages and the Overview (done)
+- [ ] T-153 Carry the banner in Telegram and Teams (in progress)
 - [x] T-172 Keep saved security verdicts that predate the about question (done)
 
 ### M-27 Data & AI 6: migrate the page ids (done on 2026-12-12)
