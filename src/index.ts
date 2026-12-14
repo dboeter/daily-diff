@@ -1076,7 +1076,12 @@ async function main(): Promise<void> {
     ),
     ...pageActivities.flatMap((a) => a.news.flatMap((n) => (n.id ? [n.id] : []))),
   ]);
-  const shownIds = [...dailyShown, ...(savedIds.has("trends") ? discussed.map((s) => s.id) : [])];
+  // A banner line shows its story on every page: a later story on its event is a repeat (`dropShownRepeats`).
+  const shownIds = [
+    ...dailyShown,
+    ...banner.lines.map((l) => l.id),
+    ...(savedIds.has("trends") ? discussed.map((s) => s.id) : []),
+  ];
   const cutIds = [...spottedDropped].flatMap(([id, reason]) => (reason === "cap" ? [id] : []));
   const repeatIds = [...[...shownRepeats.repeats, ...sameDay.repeats].map((s) => s.id), ...newsRepeatIds];
   saveSpottedLog(nextLog(spottedLog, stories, shownIds, dateStr, cutIds, repeatIds));
@@ -1271,7 +1276,7 @@ async function main(): Promise<void> {
         fresh,
         security,
         placed,
-        dailyShown,
+        new Set([...dailyShown, ...banner.lines.map((l) => l.id)]),
         new Map([
           ...spottedDropped,
           ...[...newsRepeatIds].map((id): [string, DroppedReason] => [id, "repeat"]),
