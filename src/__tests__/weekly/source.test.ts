@@ -3,6 +3,7 @@ import type { Candidate } from "../../reports/candidates.ts";
 import { MAX_TEXT_CHARS } from "../../reports/candidates.ts";
 import { buildWeekSource, CUT_MARK, pageRows, type WeekDay } from "../../weekly/source.ts";
 import { TRENDS_REPORT } from "../../core/strings.ts";
+import { renderBanner } from "../../security/banner.ts";
 
 const candidate = (over: Partial<Candidate>): Candidate => ({
   page: "ai-agents",
@@ -54,6 +55,71 @@ describe("buildWeekSource", () => {
     );
     // The row's summary is a model's text: it never reaches the writer.
     expect(text).not.toContain("A model's summary");
+  });
+
+  it("names the banner as what showed a story only it shows, and the row for one with a row", async () => {
+    const breach = candidate({ title: "A breach", url: "https://wiz.io/breach" });
+    const leak = candidate({ title: "A leak", url: "https://example.com/leak" });
+    const page = [
+      "> 🚨 [A breach](https://wiz.io/breach) · wiz.io · 2026-11-10",
+      ">",
+      "> 🚨 [A leak](https://example.com/leak) · example.com · 2026-11-10",
+      "",
+      "## Spotted",
+      "",
+      "| 🔓 [A leak](https://example.com/leak) | A summary. |",
+    ].join("\n");
+
+    const { text, items } = await buildWeekSource(
+      [day("2026-11-10", [breach, leak], { "ai-agents": page })],
+      [],
+      noGitHub,
+    );
+
+    expect(items).toBe(2);
+    expect(text).toContain("digest: shown under AI Agents › Security banner");
+    expect(text).toMatch(/### A leak\n\n[^\n]*\ndigest: shown under AI Agents › Spotted · 🔓/);
+  });
+
+  it("finds a banner story whose URL has parentheses, which the banner encodes", async () => {
+    const url = "https://example.com/incident_(report)";
+    const incident = candidate({ title: "An incident", url });
+    const banner = renderBanner([
+      { id: "hn:1", title: "An incident", url, source: "example.com", date: "2026-11-10", about: "ai_tool" },
+    ]);
+
+    const { text, items } = await buildWeekSource(
+      [day("2026-11-10", [incident], { "ai-agents": `${banner}\n\n## Highlights\n\n- A highlight.` })],
+      [],
+      noGitHub,
+    );
+
+    expect(banner).toContain("%28report%29");
+    expect(items).toBe(1);
+    expect(text).toContain("digest: shown under AI Agents › Security banner");
+  });
+
+  it("credits a story to its row on a later page, not to the banner on an earlier one", async () => {
+    const breach = candidate({
+      page: "data-platforms",
+      title: "Snowflake breach",
+      url: "https://wiz.io/breach",
+    });
+    const banner = "> 🚨 [Snowflake breach](https://wiz.io/breach) · wiz.io · 2026-11-10";
+
+    const { text } = await buildWeekSource(
+      [
+        day("2026-11-10", [breach], {
+          "ai-agents": `${banner}\n\n## Highlights\n\n- An agents highlight.`,
+          "data-platforms": `${banner}\n\n## Spotted\n\n| 🔓 [Snowflake breach](https://wiz.io/breach) | A summary. |`,
+        }),
+      ],
+      [],
+      noGitHub,
+    );
+
+    expect(text).toContain("digest: shown under Data Platforms › Spotted · 🔓");
+    expect(text).not.toContain("Security banner");
   });
 
   it("leaves out a candidate no page showed, and one only a Highlight links", async () => {

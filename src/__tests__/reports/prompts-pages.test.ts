@@ -376,6 +376,17 @@ describe("Weekly Diff's highlight", () => {
     expect(ledeHighlight("# Weekly Diff 2026-11-16\n\n> meta")).toBeNull();
   });
 
+  it("is still the lede's under the security banner", () => {
+    const page =
+      "# Weekly Diff 2026-11-16\n\n> meta\n\n---\n\n> 🚨 [A breach](https://x.com/b) · x.com · 2026-11-16\n>\n> 🚨 [Another](https://y.com/a) · y.com · 2026-11-16\n\nA lede sentence. And more.\n\n## Next";
+    expect(ledeHighlight(page)).toBe("A lede sentence.");
+  });
+
+  it("keeps a quotation that opens the lede", () => {
+    const page = "# Weekly Diff 2026-11-16\n\n> meta\n\n---\n\n> A quoted opening. More.\n\n## Next";
+    expect(ledeHighlight(page)).toBe("> A quoted opening.");
+  });
+
   it("is still the lede's when the model put a heading above it", () => {
     const page =
       "# Weekly Diff 2026-11-16\n\n> meta\n\n---\n\n## This week\n\nA lede sentence. And more.\n\n## Next\n\nBody.";

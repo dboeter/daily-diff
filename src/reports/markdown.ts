@@ -655,6 +655,15 @@ export function buildStealthSection(models: OpenRouterStealthModel[] | null, now
 /** Table cell text: one line, pipes escaped. */
 export const cell = (s: string) => s.replace(/\r?\n/g, " ").replace(/\|/g, "\\|").trim();
 
+/**
+ * A link target with its parentheses encoded, for a link whose URL may hold an unbalanced one (the
+ * banner's). A reader of a page matches an item's URL in both forms (`linkTargets`).
+ */
+export const linkUrl = (url: string) => cell(url).replace(/\(/g, "%28").replace(/\)/g, "%29");
+
+/** The forms an item's link takes on a page: `](url)`, and `](encoded)` from `linkUrl`. */
+export const linkTargets = (url: string): string[] => [...new Set([`](${url})`, `](${linkUrl(url)})`])];
+
 /** The links to the lines dropped as repeats of a row, after its title: " · also on [Hacker News](…)". */
 export const alsoText = (also: AlsoLink[] | undefined): string =>
   also?.length ? ` · ${SAME_EVENT.alsoOn} ${alsoLinks(also)}` : "";

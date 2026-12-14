@@ -284,6 +284,14 @@ export const SECURITY = {
   unconfirmed: "*Not confirmed by the vendor, a researcher or the press.* ",
   /** Ends such a story's title in `talked-about.json`. */
   unconfirmedTitle: " (not confirmed)",
+  /** Opens each line of the banner above Highlights (`src/security/banner.ts`): not the row's 🔓, nor the Data page's ⚠️. */
+  bannerMarker: "🚨 ",
+  /** What the weekly source calls the banner, as the place that showed a story. */
+  bannerHeading: "Security banner",
+  /** A banner line's source when the story is a text post, with no article of its own. */
+  bannerPost: (source: string) => `a ${source} post`,
+  /** The key of the banner lines in `highlights.json`, beside the pages' ids. */
+  bannerKey: "banner",
 };
 
 export const SPOTTED = {

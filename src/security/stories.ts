@@ -2,8 +2,8 @@
  * The story security question: whether a fresh community story is a security event,
  * and for a flagged one its kind, severity, who makes the claim and what it concerns, through `judgeItems`,
  * cached in `digests/security-verdicts.json` and traced in `security-trace.json`. A flagged
- * story carries the 🔓 marker on the pages; the banner is not built yet
- * (`.scratch/security-section/spec.md`).
+ * story carries the 🔓 marker on the pages, and a banner-grade one is a banner line (`banner.ts`,
+ * `.scratch/security-section/spec.md`).
  *
  * The questions and the bars are the spike's (`spike/results.md`, 2026-11-11):
  * its counts hold only for this wording and this state, so change them together
@@ -381,7 +381,7 @@ export type Placement = "news" | "lab" | "spotted" | "talked_about";
 /**
  * `digests/YYYY-MM-DD/security-trace.json`: every judged story with `flagged`, `banner`, `confirmed`,
  * its answers (a flagged story's `about` among them), where today's selection placed it (`placed`) and whether a published page
- * showed it (`shown`). A story placed nowhere gets the reason (`dropped_reason`: Spotted's
+ * showed it (`shown`; a banner line does). A story placed nowhere gets the reason (`dropped_reason`: Spotted's
  * `cap`, `threshold` or `routing`, or `repeat`; null when it has none), so a flagged story
  * lost to selection reads apart from one a same-event check removed. The header counts the
  * flagged and banner-grade stories.

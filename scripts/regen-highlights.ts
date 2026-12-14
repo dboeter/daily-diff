@@ -12,8 +12,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pageHighlights } from "../src/reports/prompts-pages.ts";
-import { buildMessage } from "../src/cli/notify.ts";
-import { REPORT_LABELS } from "../src/core/strings.ts";
+import { bannerOf, buildMessage } from "../src/cli/notify.ts";
+import { REPORT_LABELS, SECURITY } from "../src/core/strings.ts";
 
 const DATE = process.argv[2] && !process.argv[2].startsWith("-") ? process.argv[2] : null;
 const NOTIFY = process.argv.includes("--notify");
@@ -53,9 +53,15 @@ async function main() {
   const highlights = pageHighlights(reports);
 
   const outPath = path.join(digestsDir, dateStr, "highlights.json");
-  fs.writeFileSync(outPath, JSON.stringify(highlights, null, 2) + "\n");
+  // The banner lines come from the run's security answers, not the pages: they are kept.
+  const saved = fs.existsSync(outPath)
+    ? (JSON.parse(fs.readFileSync(outPath, "utf-8")) as Record<string, unknown>)
+    : {};
+  const banner = saved[SECURITY.bannerKey];
+  const file = banner === undefined ? highlights : { ...highlights, [SECURITY.bannerKey]: banner };
+  fs.writeFileSync(outPath, JSON.stringify(file, null, 2) + "\n");
   console.log(`  Saved ${outPath}`);
-  console.log(`  Keys: ${Object.keys(highlights).join(", ")}`);
+  console.log(`  Keys: ${Object.keys(file).join(", ")}`);
 
   if (NOTIFY) {
     const BOT_TOKEN = process.env["TELEGRAM_BOT_TOKEN"] ?? "";
@@ -66,7 +72,7 @@ async function main() {
       process.exit(1);
     }
 
-    const text = buildMessage(dateStr, Object.keys(reports), undefined, highlights);
+    const text = buildMessage(dateStr, Object.keys(reports), undefined, highlights, null, bannerOf(file));
 
     console.log(`  Sending Telegram notification...`);
     const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {

@@ -22,6 +22,7 @@ import {
   type ReportId,
 } from "../core/strings.ts";
 import { type Candidate, MAX_TEXT_CHARS } from "../reports/candidates.ts";
+import { linkTargets } from "../reports/markdown.ts";
 import { issueBody, releaseNotes } from "../reports/prompts.ts";
 
 /** One day of the week: what it fetched and the pages it published, by report id. */
@@ -129,6 +130,7 @@ export function pageRows(markdown: string): string {
 
 function pageLines(day: WeekDay): PageLine[] {
   const lines: PageLine[] = [];
+  const banner: PageLine[] = [];
   for (const id of Object.keys(PAGES)) {
     const markdown = day.pages[id];
     if (!markdown) continue;
@@ -137,13 +139,17 @@ function pageLines(day: WeekDay): PageLine[] {
     for (const line of markdown.split("\n")) {
       const heading = /^## (.+)$/.exec(line)?.[1];
       const subheading = /^### (.+)$/.exec(line)?.[1];
-      if (heading !== undefined) [h2, h3] = [heading.trim(), ""];
+      if (line.startsWith(`> ${SECURITY.bannerMarker}`))
+        banner.push({ page: id, h2: SECURITY.bannerHeading, h3: "", line });
+      else if (heading !== undefined) [h2, h3] = [heading.trim(), ""];
       else if (subheading !== undefined) h3 = subheading.trim();
       else if (!CUT_SECTIONS.has(h2) && !isAlsoLine(line))
         lines.push({ page: id, h2, h3, line: line.replace(ALSO_TAIL, "") });
     }
   }
-  return lines;
+  // After every page's rows: the banner is on each page, and a story with a row of its own on any
+  // page is shown there.
+  return [...lines, ...banner];
 }
 
 const letters = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -162,9 +168,7 @@ const noteKey = (action: Candidate): string => itemKey({ ...action, kind: "vendo
  * candidate's title.
  */
 function shownOn(lines: PageLine[], c: Candidate, byTitle: boolean): PageLine | undefined {
-  const links = [c.url, c.discussion]
-    .filter((url): url is string => url !== undefined)
-    .map((url) => `](${url})`);
+  const links = [c.url, c.discussion].filter((url): url is string => url !== undefined).flatMap(linkTargets);
   const title = titleKey(c);
   return lines.find(
     (l) => links.some((link) => l.line.includes(link)) && (!byTitle || letters(l.line).includes(title)),
@@ -183,9 +187,9 @@ function digestFacts(shown: PageLine, c: Candidate): string {
   const { line } = shown;
   // The first of the item's links on the row: a story's title link comes before its counts link.
   const at = Math.min(
-    ...[c.url, c.discussion].flatMap((url) =>
-      url && line.includes(`](${url})`) ? [line.indexOf(`](${url})`)] : [],
-    ),
+    ...[c.url, c.discussion]
+      .flatMap((url) => (url ? linkTargets(url) : []))
+      .flatMap((link) => (line.includes(link) ? [line.indexOf(link)] : [])),
   );
   const before = line.slice(0, at);
   const linkText = before.lastIndexOf("[");

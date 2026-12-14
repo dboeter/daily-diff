@@ -1,6 +1,6 @@
 # Security: a banner for severe incidents, marked rows for the rest
 
-Status: placement decided on 2026-11-11. The decisions under "Decided" are the maintainer's. The spike is done (`spike/results.md`). Steps 3 and 4 are built and on `main` (PR #240, merged 2026-11-14); step 5, the check of the nightly runs, is done ("Step 5: three weeks of runs", 2026-12-06), and the fifth question (`about`) and the severity bar of 1.15 decided after it are built ("The fifth question", 2026-12-06): the story question writes `security-verdicts.json` and `security-trace.json`, and a flagged story shows the 🔓 marker (with "Not confirmed by the vendor, a researcher or the press" when no vendor, researcher or press backs it) and takes its own slot. The banner is not built.
+Status: placement decided on 2026-11-11. The decisions under "Decided" are the maintainer's. The spike is done (`spike/results.md`). Steps 3 and 4 are built and on `main` (PR #240, merged 2026-11-14); step 5, the check of the nightly runs, is done ("Step 5: three weeks of runs", 2026-12-06), and the fifth question (`about`) and the severity bar of 1.15 decided after it are built ("The fifth question", 2026-12-06): the story question writes `security-verdicts.json` and `security-trace.json`, and a flagged story shows the 🔓 marker (with "Not confirmed by the vendor, a researcher or the press" when no vendor, researcher or press backs it) and takes its own slot. The banner is built on the pages, the Overview, Telegram and the Teams post (Roadbook T-152 and T-153, `src/security/banner.ts`, `src/cli/notify.ts`).
 
 ## Why
 
@@ -172,7 +172,7 @@ All three were taken by the maintainer on 2026-12-06: the fifth question goes in
 1. The story question with its verdict cache and trace. Nothing shows yet.
 1. The marker and the own slot.
 1. A week of runs: the cost in tokens, and every line the banner rule would have shown, checked by hand. Done: "Step 5: three weeks of runs".
-1. The banner on the pages, the Overview and in both messages.
+1. The banner on the pages, the Overview and in both messages. Done: Roadbook T-152 and T-153.
 1. The release-line feed, then the state and the incident-to-fix link.
 
 `GLOSSARY.md` and `AGENTS.md` change with the step that changes what they describe.
