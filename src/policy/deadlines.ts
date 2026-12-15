@@ -35,6 +35,21 @@ export function upcomingDeadlines(
     .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
 }
 
+/**
+ * A title as Coming up shows it: one that opens with a listed name and a dash
+ * gets its own part first and the name's abbreviation last. Two consultations
+ * on the European Health Data Space closing on 2026-12-21 read as one item
+ * listed twice. The item tables keep the official title.
+ */
+export function comingUpTitle(title: string): string {
+  for (const [name, short] of Object.entries(POLICY_REPORT.deadlinesShortNames)) {
+    if (!title.startsWith(name)) continue;
+    const rest = /^\s+[-–—]\s+(\S.*)$/.exec(title.slice(name.length))?.[1];
+    if (rest) return `${rest.charAt(0).toUpperCase()}${rest.slice(1)} (${short})`;
+  }
+  return title;
+}
+
 const NEAR_DAYS = 7;
 
 /**
@@ -59,7 +74,8 @@ export function nearPolicyDeadlines(
 export function renderDeadlines(deadlines: Deadline[]): string {
   if (deadlines.length === 0) return "";
   const rows = deadlines.map(
-    (d) => `| ${d.date} | [${policyTitleLabel(d.title)}](${cell(d.link)}) | ${cell(d.source)} |`,
+    (d) =>
+      `| ${d.date} | [${policyTitleLabel(comingUpTitle(d.title))}](${cell(d.link)}) | ${cell(d.source)} |`,
   );
   return `## ${POLICY_REPORT.deadlinesHeading}\n\n${POLICY_REPORT.deadlinesWindow}\n\n${POLICY_REPORT.deadlinesHeader}\n${rows.join("\n")}`;
 }

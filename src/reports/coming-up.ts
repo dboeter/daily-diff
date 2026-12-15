@@ -8,7 +8,7 @@ import type { PolicyCalendarEntry } from "../core/config.ts";
 import { COMING_UP, type ReportId } from "../core/strings.ts";
 import type { Deadline } from "../core/report-state.ts";
 import type { DataState } from "../data/vendors.ts";
-import { upcomingDeadlines } from "../policy/deadlines.ts";
+import { comingUpTitle, upcomingDeadlines } from "../policy/deadlines.ts";
 import type { PolicyState } from "../policy/items.ts";
 import type { OpenRouterStealthModel } from "../sources/openrouter.ts";
 
@@ -48,7 +48,9 @@ export function buildComingUp(
     // Field by field: a data action also carries its summary.
     deadlines.map((d) => ({ date: d.date, title: d.title, link: d.link, source: d.source, page }));
   return [
-    ...tag("policy", upcomingDeadlines(sources.policy?.deadlines ?? {}, sources.calendar, dateStr)),
+    ...tag("policy", upcomingDeadlines(sources.policy?.deadlines ?? {}, sources.calendar, dateStr)).map(
+      (d) => ({ ...d, title: comingUpTitle(d.title) }),
+    ),
     ...tag("data-platforms", upcomingDeadlines(sources.data?.actions ?? {}, [], dateStr)),
     ...tag("ai-models", upcomingDeadlines(stealth, [], dateStr)),
   ].sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));

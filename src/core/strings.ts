@@ -319,6 +319,8 @@ export const POLICY_REPORT = {
   tableHeader: "| Date | Item | Source | Stage | Summary |\n| :--- | :--- | :--- | :--- | :--- |",
   /** The last section: open deadlines and calendar dates of the next 30 days (src/policy/deadlines.ts). */
   deadlinesHeading: "Coming up",
+  /** Names that open many titles, with the abbreviation Coming up shows for them (`comingUpTitle`). */
+  deadlinesShortNames: { "European Health Data Space": "EHDS" } as Record<string, string>,
   deadlinesWindow: "Deadlines and dates in the next 30 days.",
   deadlinesHeader: "| Date | Item | Source |\n| :--- | :--- | :--- |",
   /** The source column of a config.yml `policy.calendar` date. */

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { nearPolicyDeadlines, renderDeadlines, upcomingDeadlines } from "../../policy/deadlines.ts";
+import {
+  comingUpTitle,
+  nearPolicyDeadlines,
+  renderDeadlines,
+  upcomingDeadlines,
+} from "../../policy/deadlines.ts";
 import { loadConfig } from "../../core/config.ts";
 
 describe("upcomingDeadlines", () => {
@@ -47,7 +52,42 @@ describe("config.yml policy.calendar", () => {
   });
 });
 
+describe("comingUpTitle", () => {
+  it.each([
+    [
+      "European Health Data Space - Requirements for Secure Processing Environments",
+      "Requirements for Secure Processing Environments (EHDS)",
+    ],
+    [
+      "European Health Data Space – common specifications for the European digital testing environment",
+      "Common specifications for the European digital testing environment (EHDS)",
+    ],
+  ])("puts the title's own part first: %s", (title, short) => {
+    expect(comingUpTitle(title)).toBe(short);
+  });
+
+  it.each([
+    "European Health Data Space: the regulation applies",
+    "European Health Data Space",
+    "Data Act – model contractual terms",
+  ])("keeps a title without a listed name and a dash: %s", (title) => {
+    expect(comingUpTitle(title)).toBe(title);
+  });
+});
+
 describe("renderDeadlines", () => {
+  it("shortens a title that opens with a listed name", () => {
+    const md = renderDeadlines([
+      {
+        date: "2027-01-04",
+        title: "European Health Data Space – Data Quality and Utility Label",
+        link: "https://x.eu",
+        source: "Have your say",
+      },
+    ]);
+    expect(md).toContain("[Data Quality and Utility Label (EHDS)](https://x.eu)");
+  });
+
   it("truncates a long title like the item tables", () => {
     const md = renderDeadlines([
       { date: "2026-11-09", title: "y".repeat(300), link: "https://x.eu", source: "S" },
