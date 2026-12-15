@@ -2,6 +2,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import { marked } from "marked";
 import { describe, expect, it, vi } from "vitest";
+import { dropInvisible } from "../../core/regex.ts";
 import {
   addEntry,
   entryAnchor,
@@ -175,11 +176,13 @@ describe("entryAnchor", () => {
       "- 🤖 [BigQuery **generative** AI functions](https://bq.example/notes#November_10_2026)",
       "- [An *emphasized* _word_](https://e.example/1) — see https://bare.example/x or www.bare.example",
       "- **Release:** [process-daemon-v0.4.0](https://github.com/o/opencode/releases/tag/pd-v0.4.0) publishes it as @opencode/pty@0.4.0, mail dev@example.com.",
+      "- [Postgres Weekly #\u200B677 \u{1F469}\u200D\u{1F4BB}](https://p.example/\u200Bissues/677)",
       "| 2026-11-25 | [OpenMetadata](https://github.com/o/om) | [1.13.7](https://github.com/o/om/releases/tag/1.13.7) | — |",
     ]) {
       const index: EntryIndex = new Map();
       numberEntries(line, index);
-      expect(webAnchor(line), line).toBe(index.get(1));
+      // The web UI reads the saved page, which saveFile writes without invisible characters.
+      expect(webAnchor(dropInvisible(line)), line).toBe(index.get(1));
     }
   });
 });

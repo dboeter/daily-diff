@@ -5,23 +5,6 @@
 
 ## Milestones
 
-### M-37 Highlights jump to their entry (active, 3 of 3 tickets done)
-
-Request: The highlight doesn't link what it references. It could jump to the entry within the daily diff.
-
-Requirements:
-
-- [x] R1 On the web UI, each Highlight bullet of a daily page (AI Agents, AI Models & Labs, Data Platforms, Data Stack, Data & AI Policy) links to the entry it is based on (a release, lab post, model, vendor item, policy item, news item or Spotted row); a click scrolls that entry into view on the same page and marks it briefly (met)
-- [x] R2 The link is decided in code from the entry number the Highlights call returns per bullet, never from a URL the model writes; a bullet with a missing or unknown number shows without a link and the run logs it (met)
-- [x] R3 An entry has a shareable route (#<date>/<page>/<entry>) that opens the day, the page and the entry; routes with an old page id (ai-data, ai-policy) still reach it (met)
-- [x] R4 Each Overview highlight links to its entry on its page instead of only the page (met)
-- [x] R5 The entry number marker never shows in any output: the committed Markdown, GitHub Issues, highlights.json, the RSS feeds, Telegram and Teams show the bullet text as today (met)
-- [x] R6 Unit tests cover the number parsing, a missing or unknown number, the marker removal and the entry anchors; docs/reading.md and AGENTS.md describe the links (met)
-
-- [x] T-269 Highlights calls return the entry each bullet is based on (done)
-- [x] T-270 Entries get anchors and Highlights link to them on the web UI and Overview (done)
-- [x] T-271 Document the Highlight links (done)
-
 ### M-23 Data & AI 2: split the data page into Data Platforms and Data Stack (active, 3 of 4 tickets done)
 
 Request: Refocus the whole daily diff on "Data & AI" (2026-12-11). Equal halves: data gets two daily pages like AI does. Data Stack starts daily and moves to weekly if proven too thin. The Teams post carries both data pages. Milestone 2 of 6, see the spec.
@@ -62,6 +45,23 @@ Requirements:
 - [x] T-207 Track Spark and approved data projects (done)
 - [x] T-208 AWS analytics release notes (done)
 - [ ] T-209 Measure the data half two weeks later (to do)
+
+### M-37 Highlights jump to their entry (done on 2026-12-15)
+
+Request: The highlight doesn't link what it references. It could jump to the entry within the daily diff.
+
+Requirements:
+
+- [x] R1 On the web UI, each Highlight bullet of a daily page (AI Agents, AI Models & Labs, Data Platforms, Data Stack, Data & AI Policy) links to the entry it is based on (a release, lab post, model, vendor item, policy item, news item or Spotted row); a click scrolls that entry into view on the same page and marks it briefly (met)
+- [x] R2 The link is decided in code from the entry number the Highlights call returns per bullet, never from a URL the model writes; a bullet with a missing or unknown number shows without a link and the run logs it (met)
+- [x] R3 An entry has a shareable route (#<date>/<page>/<entry>) that opens the day, the page and the entry; routes with an old page id (ai-data, ai-policy) still reach it (met)
+- [x] R4 Each Overview highlight links to its entry on its page instead of only the page (met)
+- [x] R5 The entry number marker never shows in any output: the committed Markdown, GitHub Issues, highlights.json, the RSS feeds, Telegram and Teams show the bullet text as today (met)
+- [x] R6 Unit tests cover the number parsing, a missing or unknown number, the marker removal and the entry anchors; docs/reading.md and AGENTS.md describe the links (met)
+
+- [x] T-269 Highlights calls return the entry each bullet is based on (done)
+- [x] T-270 Entries get anchors and Highlights link to them on the web UI and Overview (done)
+- [x] T-271 Document the Highlight links (done)
 
 ### M-27 Data & AI 6: migrate the page ids (done on 2026-12-12)
 
@@ -169,6 +169,7 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 
 Tickets that are part of no milestone.
 
+- [x] T-288 Record three leftover experiment files under .scratch (done on 2026-12-15)
 - [x] T-238 A skipped data page claims no Spotted link (done on 2026-12-12)
 - [x] T-236 candidates.json keeps the lines the same-event check dropped (done on 2026-12-12)
 - [x] T-237 Weekly Diff source reads an 'also on' link as a reference, not an item (done on 2026-12-12)
