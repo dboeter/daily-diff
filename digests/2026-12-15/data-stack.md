@@ -2,13 +2,14 @@
 
 [⬛ Overview](https://dboeter.github.io/daily-diff/#2026-12-15) · [🟨 Data Platforms](https://dboeter.github.io/daily-diff/#2026-12-15/data-platforms) · **🟡 Data Stack** · [🟪 AI Agents](https://dboeter.github.io/daily-diff/#2026-12-15/ai-agents) · [🟦 AI Models & Labs](https://dboeter.github.io/daily-diff/#2026-12-15/ai-models) · [🟧 Data & AI Policy](https://dboeter.github.io/daily-diff/#2026-12-15/policy)
 
-> Projects: 17 | Active today: 3 | Stable releases: 1 | Prereleases skipped: 1 | Spotted: 0 | Generated: 2026-12-15 19:25 UTC
+> Projects: 17 | Active today: 3 | Stable releases: 2 | Prereleases skipped: 1 | Spotted: 1 | Generated: 2026-12-15 20:37 UTC
 
 ---
 
 ## Highlights
 
-- No item stands out today.
+- OpenLineage users integrating with Spark, Flink, or Hive can opt into a lineage compatibility layer (`none`, `legacy`, `modern`, or `both`) that translates between `LineageJobFacet` and legacy event-level lineage, configurable via YAML, `OPENLINEAGE__LINEAGE__COMPATIBILITY`, or the client builder.
+- Polars users needing geospatial workloads can use GeoPolars, which stores geometries as GeoArrow, carries CRS in the type, and provides around 80 expressions on Polars' multithreaded, streaming and distributed engine.
 
 ---
 
@@ -16,15 +17,16 @@
 
 ### Dagster
 
-- **News:** [Downstream impact analysis in Dagster](https://dagster.io/blog/asset-lineage-downstream-impact-analysis) describes asset, column and partition-level impact analysis with a runnable example on public NYC data.
+- **Release:** [1.13.34](https://github.com/dagster-io/dagster/releases/tag/1.13.34) uses dedicated request helpers for S3-backed artifact and storage operations, and the Tokens tab and Provisioning page now show when each token was last used.
+- **News:** [Downstream impact analysis in Dagster](https://dagster.io/blog/asset-lineage-downstream-impact-analysis) explains how Dagster answers what else a broken source table affects, at the asset, column and partition level, with a runnable example on public NYC data.
 
 ### Polars
 
-- **News:** [Announcing GeoPolars](https://pola.rs/posts/announcing-geopolars/) adds geospatial support with geometries stored as GeoArrow carrying CRS in their type, around 80 expressions, running on Polars' multithreaded streaming and distributed engine.
+- **News:** [Announcing GeoPolars](https://pola.rs/posts/announcing-geopolars/) describes geospatial support for Polars built on its plugin system, with geometries stored as GeoArrow, CRS carried in the type, and around 80 expressions running on the same multithreaded, streaming and distributed engine.
 
 ### Soda Core
 
-- **Release:** [v4.35.0](https://github.com/sodadata/soda-core/releases/tag/v4.35.0) fixes telemetry to read unrecognised variables as false instead of failing and relocks grpcio to 1.86.0 for a security fix.
+- **Release:** [v4.35.0](https://github.com/sodadata/soda-core/releases/tag/v4.35.0) fixes telemetry so an unrecognised telemetry variable is read as false instead of failing, and syncs the bundled contract JSON schema with Soda Cloud's.
 
 **Quiet today:** [dbt Core](https://github.com/dbt-labs/dbt), [SQLMesh](https://github.com/SQLMesh/sqlmesh), [Apache Airflow](https://github.com/apache/airflow), [Prefect](https://github.com/PrefectHQ/prefect), [dlt](https://github.com/dlt-hub/dlt), [Apache Iceberg](https://github.com/apache/iceberg), [PyIceberg](https://github.com/apache/iceberg-python), [DuckDB](https://github.com/duckdb/duckdb), [Trino](https://github.com/trinodb/trino), [Apache Spark](https://github.com/apache/spark), [Apache Arrow](https://github.com/apache/arrow), [Great Expectations](https://github.com/great-expectations/great_expectations), [OpenLineage](https://github.com/OpenLineage/OpenLineage), [OpenMetadata](https://github.com/open-metadata/OpenMetadata)
 
@@ -34,7 +36,7 @@
 
 | Date | Project | Version | Summary |
 | :--- | :--- | :--- | :--- |
-| 2026-12-14 | [OpenLineage](https://github.com/OpenLineage/OpenLineage) | [1.56.0](https://github.com/OpenLineage/OpenLineage/releases/tag/1.56.0) | OpenLineage 1.56.0 includes an opt-in lineage compatibility converter in Java configurable via `OPENLINEAGE__LINEAGE__COMPATIBILITY`, Python 3.15 support, a dbt-polars Iceberg adapter that names datasets after physical catalogs without credentials, repository-relative `sourceCodeLocation` paths, a Prefect integration emitting lifecycle events with custom facets, and a `fabric_spark` run facet for Microsoft Fabric Spark sessions. |
+| 2026-12-14 | [OpenLineage](https://github.com/OpenLineage/OpenLineage) | [1.56.0](https://github.com/OpenLineage/OpenLineage/releases/tag/1.56.0) | The release provides an opt-in lineage compatibility layer where `none`, `legacy`, `modern`, or `both` translates between `LineageJobFacet` and legacy event-level inputs, outputs, and `ColumnLineageDatasetFacet`, configurable via YAML, `OPENLINEAGE__LINEAGE__COMPATIBILITY`, or the client builder and propagated through Spark, Flink, and Hive; it also brings a Prefect integration, dbt-polars Iceberg adapter support, Python 3.15 support, and a `fabric_spark` run facet for Microsoft Fabric Spark events. |
 
 ---
 
@@ -42,7 +44,15 @@
 
 | Date | Post | Source | Summary |
 | :--- | :--- | :--- | :--- |
-| 2026-12-14 | [Where Apache Spark loses time, and how Apache DataFusion Comet gets it back](https://datafusion.apache.org/blog/2026/12/14/comet-spark-comparison) | Apache DataFusion blog | The post introduces Apache DataFusion Comet as a Spark accelerator that natively reads and writes Iceberg tables and integrates without job changes, built on the Rust-based DataFusion query engine using Apache Arrow. |
+| 2026-12-14 | [Where Apache Spark loses time, and how Apache DataFusion Comet gets it back](https://datafusion.apache.org/blog/2026/12/14/comet-spark-comparison) | Apache DataFusion blog | The post explains that Apache DataFusion Comet accelerates Apache Spark without job changes, is built on the Rust query engine Apache DataFusion over Apache Arrow, and can read and write Apache Iceberg tables natively. |
+
+---
+
+## Spotted
+
+| Date | Story | Source | Discussion | Summary |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-15 | [Kyber – An OSS in-database reactivity engine for live queries in Postgres](https://kybersql.com/whitepaper) | Hacker News | [34 points, 9 comments](https://news.ycombinator.com/item?id=50907117) | Kyber is an open-source in-database reactivity engine for live queries in Postgres, designed as a Postgres extension using index-range invalidation, in-process logical decoding, and executor-backed single-row updates. |
 
 ---
 *This digest is auto-generated by [Daily Diff](https://github.com/dboeter/daily-diff).*

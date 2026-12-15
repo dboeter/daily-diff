@@ -71,6 +71,7 @@
     "582195": "2026-12-03",
     "582247": "2026-12-03",
     "582477": "2026-12-10",
+    "583252": "2026-12-15",
     "databricks runtime 19: november 9, 2026|2026-11-09": "2026-11-15",
     "nov 11, 2026: override per-user quota limits for specific users (general availability)|2026-11-11": "2026-11-15",
     "you can use the json_flatten function to extract all non-array values that are either directly in the input json value or children of one or more consecutively nested arrays in the input json value|2026-11-11": "2026-11-15",
@@ -476,7 +477,9 @@
     "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/One-stream-to-many-tables-Simplifying-event-routing-with-Schema/ba-p/5466591": "2026-12-15",
     "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/OneLake-and-the-Open-Lakehouse-Celebrating-progress-and-what-s/ba-p/5465560": "2026-12-15",
     "post:medium.com/snowflake/i-tested-snowflake-decision-opus-level-accuracy-at-under-1-of-the-cost-a9931c36da4d": "2026-12-15",
-    "post:medium.com/snowflake/one-agent-to-route-them-all-how-i-built-a-multi-domain-orchestrator-agent-on-snowflake-cortex-d82ccc8fa878": "2026-12-15"
+    "post:medium.com/snowflake/one-agent-to-route-them-all-how-i-built-a-multi-domain-orchestrator-agent-on-snowflake-cortex-d82ccc8fa878": "2026-12-15",
+    "dec 15, 2026: deepseek v4.1 flash 1214 model (preview)|2026-12-15": "2026-12-15",
+    "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Bring-your-catalog-not-your-data-How-we-designed-Catalog/ba-p/5464636": "2026-12-15"
   },
   "stages": {
     "snowflake-bcr:2026_08": "2026-10-16 Introduced in the 10.37 release (October 8-16, 2026) as Disabled by Default; account admins can enable for testing."
@@ -544,21 +547,21 @@
       "title": "Upcoming change: 14-day default lifetime for personal access tokens and OAuth secrets",
       "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-14-day-default-lifetime-for-personal-access-tokens-and-oauth-secrets",
       "source": "Azure Databricks",
-      "summary": "Recommended: check scripts, CI/CD pipelines, and Terraform for 14-day default PAT/OAuth secret lifetime (immediate for accounts created on/after Dec 17, 2026; March 15, 2027 for existing accounts) and one-year maximum lifetime (March 15, 2027 for all accounts)"
+      "summary": "Check scripts, CI/CD pipelines, and Terraform for the new token lifetimes: new personal access tokens (PATs) and service principal OAuth secrets created without a lifetime expire after 14 days, with that default applying immediately to accounts created on or after December 17, 2026 and to existing accounts from March 15, 2027; from March 15, 2027 new PATs and OAuth secrets are capped at one year, and OAuth-secret requests longer than one year fail."
     },
     "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-requirement-network-access-controls-for-api-access": {
       "date": "2027-03-15",
       "title": "Upcoming requirement: network access controls for API access",
       "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-requirement-network-access-controls-for-api-access",
       "source": "Azure Databricks",
-      "summary": "API requests without network access controls (context-based ingress, IP access lists, or frontend private connectivity with public access disabled) are denied starting March 15, 2027 for existing accounts (immediate for accounts created on/after Dec 17, 2026)"
+      "summary": "API requests not governed by context-based ingress, IP access lists, or frontend private connectivity with public access disabled will be denied; accounts created on or after December 17, 2026 have default policies that deny API access until an admin adds allow rules, and existing accounts face enforcement starting March 15, 2027 (Premium tier in public regions only)."
     },
     "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#lakewatch-explorations": {
       "date": "2027-01-01",
       "title": "Lakewatch Explorations",
       "link": "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#lakewatch-explorations",
       "source": "Azure Databricks",
-      "summary": "Migrate queries to Lakewatch Explorations by January 1, 2027: the query page is retired and Explorations replace it with saved SQL, results, revisions, sharing, permalinks, and SQL generation from questions"
+      "summary": "Migrate any queries you want to keep before January 1, 2027: the query page is retired then and a new query experience saves SQL with results and a revision for each run so results can be refined, shared, and permalinked."
     }
   }
 }

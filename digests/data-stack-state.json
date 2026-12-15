@@ -95,6 +95,7 @@
     "release:OpenLineage/OpenLineage@1.56.0": "2026-12-15",
     "post:datafusion.apache.org/blog/2026/12/14/comet-spark-comparison": "2026-12-15",
     "post:pola.rs/posts/announcing-geopolars": "2026-12-15",
-    "post:dagster.io/blog/asset-lineage-downstream-impact-analysis": "2026-12-15"
+    "post:dagster.io/blog/asset-lineage-downstream-impact-analysis": "2026-12-15",
+    "release:dagster-io/dagster@1.13.34": "2026-12-15"
   }
 }

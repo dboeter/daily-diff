@@ -5,10 +5,10 @@
     "title": "Ask HN: How do you deal with AI anxiety?",
     "url": "https://news.ycombinator.com/item?id=50890747",
     "discussionUrl": "https://news.ycombinator.com/item?id=50890747",
-    "points": 662,
-    "comments": 739,
+    "points": 665,
+    "comments": 743,
     "topic": "other",
-    "counts": "662 points, 739 comments"
+    "counts": "665 points, 743 comments"
   },
   {
     "id": "hn:50894420",
@@ -16,10 +16,10 @@
     "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
     "url": "https://twitter.com/paulg/status/2132515722815316160",
     "discussionUrl": "https://news.ycombinator.com/item?id=50894420",
-    "points": 315,
-    "comments": 526,
+    "points": 319,
+    "comments": 529,
     "topic": "other",
-    "counts": "315 points, 526 comments"
+    "counts": "319 points, 529 comments"
   },
   {
     "id": "hn:50905666",
@@ -27,10 +27,10 @@
     "title": "Go Contributions in the LLM Era",
     "url": "https://go.dev/blog/llm-era",
     "discussionUrl": "https://news.ycombinator.com/item?id=50905666",
-    "points": 149,
-    "comments": 26,
+    "points": 199,
+    "comments": 43,
     "topic": "other",
-    "counts": "149 points, 26 comments"
+    "counts": "199 points, 43 comments"
   },
   {
     "id": "lobsters:bbxemn",
@@ -38,10 +38,10 @@
     "title": "horb of the mivvel",
     "url": "https://dn42.burble.com/additional/horb/",
     "discussionUrl": "https://lobste.rs/s/bbxemn/horb_mivvel",
-    "points": 51,
+    "points": 52,
     "comments": 7,
     "topic": "other",
-    "counts": "51 points, 7 comments"
+    "counts": "52 points, 7 comments"
   },
   {
     "id": "devto:5229743",
@@ -49,9 +49,20 @@
     "title": "The Third Cup: My AI Fixed the Test by Skipping It",
     "url": "https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5",
     "discussionUrl": "https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5",
-    "points": 56,
+    "points": 61,
     "comments": 48,
     "topic": "other",
-    "counts": "56 reactions, 48 comments"
+    "counts": "61 reactions, 48 comments"
+  },
+  {
+    "id": "devto:5182455",
+    "source": "devto",
+    "title": "🔓 I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It. (not confirmed)",
+    "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
+    "discussionUrl": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
+    "points": 20,
+    "comments": 21,
+    "topic": "agents",
+    "counts": "20 reactions, 21 comments"
   }
 ]
