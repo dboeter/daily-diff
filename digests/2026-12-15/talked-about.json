@@ -1,0 +1,57 @@
+[
+  {
+    "id": "hn:50890747",
+    "source": "hn",
+    "title": "Ask HN: How do you deal with AI anxiety?",
+    "url": "https://news.ycombinator.com/item?id=50890747",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50890747",
+    "points": 662,
+    "comments": 739,
+    "topic": "other",
+    "counts": "662 points, 739 comments"
+  },
+  {
+    "id": "hn:50894420",
+    "source": "hn",
+    "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
+    "url": "https://twitter.com/paulg/status/2132515722815316160",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50894420",
+    "points": 315,
+    "comments": 526,
+    "topic": "other",
+    "counts": "315 points, 526 comments"
+  },
+  {
+    "id": "hn:50905666",
+    "source": "hn",
+    "title": "Go Contributions in the LLM Era",
+    "url": "https://go.dev/blog/llm-era",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50905666",
+    "points": 149,
+    "comments": 26,
+    "topic": "other",
+    "counts": "149 points, 26 comments"
+  },
+  {
+    "id": "lobsters:bbxemn",
+    "source": "lobsters",
+    "title": "horb of the mivvel",
+    "url": "https://dn42.burble.com/additional/horb/",
+    "discussionUrl": "https://lobste.rs/s/bbxemn/horb_mivvel",
+    "points": 51,
+    "comments": 7,
+    "topic": "other",
+    "counts": "51 points, 7 comments"
+  },
+  {
+    "id": "devto:5229743",
+    "source": "devto",
+    "title": "The Third Cup: My AI Fixed the Test by Skipping It",
+    "url": "https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5",
+    "discussionUrl": "https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5",
+    "points": 56,
+    "comments": 48,
+    "topic": "other",
+    "counts": "56 reactions, 48 comments"
+  }
+]

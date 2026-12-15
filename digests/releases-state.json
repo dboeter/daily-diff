@@ -19,7 +19,11 @@
     "release:deepseek-ai/deepseek-harness@dsh-v0.3.0-rc.2": "2026-12-14",
     "release:mlflow/mlflow@v3.12.2": "2026-12-14",
     "release:mlflow/mlflow@v3.8.3": "2026-12-14",
-    "release:apache/airflow@3.4.1": "2026-12-14"
+    "release:apache/airflow@3.4.1": "2026-12-14",
+    "release:anthropics/claude-code@v2.1.347": "2026-12-15",
+    "release:Kilo-Org/kilocode@v7.9.0": "2026-12-15",
+    "release:1jehuang/jcode@v1.9.0": "2026-12-15",
+    "release:sodadata/soda-core@v4.35.0": "2026-12-15"
   },
   "stages": {}
 }

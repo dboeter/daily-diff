@@ -1,0 +1,23 @@
+{
+  "data-platforms": [
+    {"text":"Azure Databricks Genie users: from December 15, 2026, requests using a specific model are no longer covered by the free monthly allowance; only Auto, Cost optimized, or Flash models remain covered","entry":"e1vap0ko"},
+    {"text":"− Azure Databricks users of the Lakewatch query page: migrate queries to Lakewatch Explorations by January 1, 2027, when the query page is retired","entry":"ekw1jw3"},
+    {"text":"− BigQuery users of the Data transfers, Scheduling, and Scheduled queries pages: those pages are permanently replaced by the Pipelines & Connections page, now generally available","entry":"e177gg6o"}
+  ],
+  "ai-agents": [
+    {"text":"An issue reports that Claude Code VS Code extension 2.1.346 on Windows makes Bash tool results 3–7× larger and context grow ~2.4× faster per call; rolling back to 2.1.339 restores normal behavior","entry":"ely8hs8"},
+    {"text":"Claude Code v2.1.347 adds /eval-builder (beta on paid plans) to test /code-review on past PRs and a safety check that refuses rm on home, disk, or top-level system folders","entry":"e2s1wo0"},
+    {"text":"− Kilo Code v7.9.0 removes autocomplete as Mistral retires Codestral on Dec 31","entry":"e1gusf7"}
+  ],
+  "ai-models": [
+    {"text":"OpenAI launches Skydive, letting ChatGPT see and operate a Mac in real time via typed or voice instructions.","entry":"exzcg25"},
+    {"text":"Anthropic opens a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to scientific labs and advanced manufacturers.","entry":"ezsstt0"},
+    {"text":"Anthropic, OpenAI, and Meta jointly disrupted a deceptive recruitment operation that used their services to recruit foreign nationals for Russia’s war in Ukraine.","entry":"eu4yuth"}
+  ],
+  "policy": [
+    {"text":"The Dutch government submitted a letter to parliament on data and AI in healthcare.","entry":"e1u0ndv1"},
+    {"text":"The U.S. House of Representatives passed the CREATE AI Act of 2026.","entry":"ee0r1a7"},
+    {"text":"The U.S. House also passed the LIFT AI Act.","entry":"e45rthd"},
+    {"text":"Colorado adopted rules that clarify requirements for deployers and developers of automated decision-making technology.","entry":"e14r39ma"}
+  ]
+}

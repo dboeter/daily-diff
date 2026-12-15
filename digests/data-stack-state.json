@@ -1,9 +1,5 @@
 {
   "reported": {
-    "release:PrefectHQ/prefect@3.9.3": "2026-11-14",
-    "release:apache/airflow@go-sdk/v1.0.0": "2026-11-14",
-    "release:apache/airflow@ts-sdk/1.0.0": "2026-11-14",
-    "release:apache/airflow@java-sdk/1.0.0": "2026-11-14",
     "release:apache/polaris@apache-polaris-1.9.0": "2026-11-15",
     "release:open-metadata/OpenMetadata@2.0.8-release": "2026-11-15",
     "release:databricks/terraform-provider-databricks@v1.143.0": "2026-11-16",
@@ -94,6 +90,11 @@
     "post:duckdb.org/2026/12/09/jooq-duckdb-dynamic-analytical-queries.html": "2026-12-11",
     "release:SQLMesh/sqlmesh@v0.237.0": "2026-12-12",
     "post:datafusion.apache.org/blog/2026/12/11/topk-per-partition": "2026-12-12",
-    "release:apache/airflow@3.4.1": "2026-12-14"
+    "release:apache/airflow@3.4.1": "2026-12-14",
+    "release:sodadata/soda-core@v4.35.0": "2026-12-15",
+    "release:OpenLineage/OpenLineage@1.56.0": "2026-12-15",
+    "post:datafusion.apache.org/blog/2026/12/14/comet-spark-comparison": "2026-12-15",
+    "post:pola.rs/posts/announcing-geopolars": "2026-12-15",
+    "post:dagster.io/blog/asset-lineage-downstream-impact-analysis": "2026-12-15"
   }
 }
