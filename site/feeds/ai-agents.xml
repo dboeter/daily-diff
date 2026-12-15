@@ -13,7 +13,101 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-agents.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 14 Dec 2026 14:00:32 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 19:34:19 +0000</lastBuildDate>
+    <item>
+      <title>AI Agents 2026-12-15</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-15/ai-agents</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-15/ai-agents</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Agents 2026-12-15 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Projects: 15 | Active today: 4 | Stable releases: 3 | Prereleases skipped: 9 | Spotted: 5 | Generated: 2026-12-15 19:25 UTC Highlights An issue reports that Claude Code VS Code extension 2.1.346 on Windows makes Bash tool results 3–7× larger and context grow ~2.4× faster per call; rolling back to 2.1.339 restores normal behavior Claude Code v2.1.347 adds /eval-bu...</description>
+      <content:encoded><![CDATA[<h1>AI Agents 2026-12-15</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-15">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-15/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-15/data-stack">🟡 Data Stack</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-15/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-15/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Projects: 15 | Active today: 4 | Stable releases: 3 | Prereleases skipped: 9 | Spotted: 5 | Generated: 2026-12-15 19:25 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>An issue reports that Claude Code VS Code extension 2.1.346 on Windows makes Bash tool results 3–7× larger and context grow ~2.4× faster per call; rolling back to 2.1.339 restores normal behavior</li>
+<li>Claude Code v2.1.347 adds /eval-builder (beta on paid plans) to test /code-review on past PRs and a safety check that refuses rm on home, disk, or top-level system folders</li>
+<li>− Kilo Code v7.9.0 removes autocomplete as Mistral retires Codestral on Dec 31</li>
+</ul>
+<hr>
+<h2>Coding agents &amp; assistants</h2>
+<h3>Claude Code</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">v2.1.347</a> adds <code>/eval-builder</code> (beta on paid plans) to test <code>/code-review</code> on past PRs, introduces <code>/desktop</code> and <code>claude --desktop</code> to copy sessions to Claude Desktop, and adds a safety check that refuses <code>rm</code> on home, disk, or top-level system folders on macOS, Linux, and WSL.</li>
+<li><strong>Hot issue:</strong> <a href="https://github.com/anthropics/claude-code/issues/116934">#116934</a>: an issue reports that since VS Code extension 2.1.346 on Windows, Bash tool results are 3–7× larger and context grows ~2.4× faster per call; rolling back to 2.1.339 restores normal behavior.</li>
+<li><strong>Hot issue:</strong> <a href="https://github.com/anthropics/claude-code/issues/116860">#116860</a>: an issue reports the usage ring next to the model picker disappeared from Claude Desktop on Windows after the Dec 13 web update, with no app update or setting to restore it.</li>
+<li><strong>News:</strong> <a href="https://dev.to/playfulprogramming/the-8-claude-code-mods-im-using-right-now-1fg5">The 8 Claude Code mods I&#39;m using right now</a> describes the author&#39;s personal configuration mods for Claude Code.</li>
+</ul>
+<h3>Kilo Code</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/Kilo-Org/kilocode/releases/tag/v7.9.0">v7.9.0</a> removes autocomplete (Mistral retiring Codestral on Dec 31), adds <code>kilo account personal</code> with organization selection in VS Code, and enforces organization policy for managed approvals, telemetry, BYOK credentials, and model visibility.</li>
+</ul>
+<h3>jcode</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/1jehuang/jcode/releases/tag/v1.9.0">v1.9.0</a> adds video attachments and <code>--video</code> flag for supported models, spoken replies via <code>/jarvis</code>, live worker progress in hosted todo lists, and numbered prompt rows above the input box.</li>
+</ul>
+<h3>Hermes Agent</h3>
+<ul>
+<li><strong>News:</strong> <a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent — The agent that grows with you</a> appeared on GitHub Trending with +671 stars.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/can1357/oh-my-pi">Oh My Pi</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></p>
+<hr>
+<p>Nothing new from Agent tooling (<a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/microsoft/conductor">Conductor</a>) today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-14</td>
+<td align="left"><a href="https://gemini.google/overview/agent/">Gemini Agent</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50893169">613 points, 303 comments</a></td>
+<td align="left">Google announces a new Gemini agent that provides personal morning briefs and can delegate tasks.</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://nu-mcp.nubank.com.br/?lang=en">Brazil&#39;s Nubank will provide an MCP server for AI agents</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50899739">117 points, 57 comments</a></td>
+<td align="left">Nubank plans to offer an MCP server letting AI agents pay and manage finances securely.</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://jo3-l.dev/posts/chonky-sdk/">The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50906767">85 points, 27 comments</a></td>
+<td align="left">The author reports that adding the Anthropic and OpenAI SDKs increased their Go binary size by 75 MB, discussing dead‑code elimination.</td>
+</tr>
+<tr>
+<td align="left">2026-12-14</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50891739">Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50891739">78 points, 45 comments</a></td>
+<td align="left">YC W25 startup AgentJam launches a network enabling agents to discover, message, and pay each other for tasks.</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api">Perplexity: The Browser in the Agent API</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50905922">66 points, 38 comments</a></td>
+<td align="left">Perplexity adds a Chromium browser capability to its Agent API so agents can read pages that search and fetch cannot.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Agents 2026-12-14</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-14/ai-agents</link>
@@ -2444,116 +2538,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/necoz/your-mcp-servers-are-silently-draining-your-context-window-the-hidden-cost-of-tool-heavy-ai-agents-fkl">42 reactions, 16 comments</a></td>
 <td align="left">Attaching dozens of MCP tools to agents degrades LLM reasoning and inflates API costs, while small TypeScript micro-tools can mitigate the issue.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-11-12</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-12/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-12/ai-agents</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-11-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Projects: 15 | Active today: 6 | Stable releases: 4 | Prereleases (not covered): 7 | Generated: 2026-11-12 06:59 UTC Highlights Oh My Pi v18.19.0 breaks the browser open API (ignore_https_errors → insecure, allow_file_access removed), changes app option from object to string, removes task.file and blocked todo status, and adds Liquid AI liquid-systemone judgment API with 10,000-patch val...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-11-12</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-12">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-12/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-12/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-12/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Projects: 15 | Active today: 6 | Stable releases: 4 | Prereleases (not covered): 7 | Generated: 2026-11-12 06:59 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Oh My Pi v18.19.0 breaks the browser <code>open</code> API (<code>ignore_https_errors</code> → <code>insecure</code>, <code>allow_file_access</code> removed), changes <code>app</code> option from object to string, removes <code>task.file</code> and <code>blocked</code> todo status, and adds Liquid AI <code>liquid-systemone</code> judgment API with 10,000-patch validation  </li>
-<li>Users report Claude Code iOS app messages sent mid-turn no longer reach Claude until the turn ends, a regression since version 2.1.321 preventing steering of long-running tasks  </li>
-<li>DeepSeek Harness prerelease dsh-v0.2.2-rc.2 adds Git Worktree review by branch/commit/file-type with GitHub review sync, named and multi-layer SubAgent support with AgentTeam session sharing, and desktop update channel switching</li>
-</ul>
-<hr>
-<h2>Coding Agents &amp; Assistants</h2>
-<h3>Claude Code</h3>
-<ul>
-<li><strong>Hot issue:</strong> <a href="https://github.com/anthropics/claude-code/issues/108975">#108975</a>: users report that messages sent from the iOS app mid-turn no longer reach Claude until the turn ends, a regression since version 2.1.321 that prevents steering long-running tasks. (regression; 5 comments, 1 👍; +6 in the last 24h)</li>
-<li><strong>Hot issue:</strong> <a href="https://github.com/anthropics/claude-code/issues/108984">#108984</a>: users report that Claude Code drops text in the middle of scrollback when appending new console output on Linux, making it impossible to read previous output while the agent continues working. (regression; 3 comments, 2 👍; +4 in the last 24h)</li>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50453637">Atuin Threads: All your agent sessions on every machine</a> describes a tool that syncs and searches agent session history across machines, letting users start a task in Claude Code and resume it in Codex.</li>
-</ul>
-<h3>OpenAI Codex</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/openai/codex/releases/tag/rust-v0.167.2">rust-v0.167.2</a> adds incremental tool updates by default on Google Cloud Vertex AI, with an opt-out via <code>incremental_tools_legacy_gcp = false</code> in <code>config.toml</code>.</li>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50453637">Atuin Threads: All your agent sessions on every machine</a> describes a tool that syncs and searches agent session history across machines, letting users start a task in Codex and resume it in Claude Code.</li>
-</ul>
-<h3>OpenCode</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/process-daemon-v0.5.2">process-daemon-v0.5.2</a> publishes opencode-pty 0.5.2 (protocol 8) as <code>@opencode/pty@0.5.2</code> to npm.</li>
-</ul>
-<h3>Oh My Pi</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.19.0">v18.19.0</a> breaks the browser <code>open</code> API (<code>ignore_https_errors</code> → <code>insecure</code>, <code>allow_file_access</code> removed), changes <code>app</code> option from object to string, removes <code>task.file</code> and <code>blocked</code> todo status, adds Liquid AI <code>liquid-systemone</code> judgment API with 10,000-patch validation, and fixes Gemini CLI/Antigravity thought signature ordering and quota bucket handling.</li>
-<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.18.9">v18.18.9</a> removes Devin&#39;s retired SWE-1.6 Fast model, removes Smithery MCP commands (API shut down Oct 31), adds <code>SOFYA_API_KEY</code> for the <code>sofya</code> provider, fixes Devin requests sending <code>temperature: 0</code> (now raised to <code>0.0001</code>), and improves auth-gateway credential rotation.</li>
-</ul>
-<h3>DeepSeek Harness</h3>
-<ul>
-<li><strong>Prerelease:</strong> <a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.2">dsh-v0.2.2-rc.2</a> adds Git Worktree review by branch/commit/file-type with GitHub review sync, named and multi-layer SubAgent support with AgentTeam session sharing, desktop update channel switching, and extensive UI/UX improvements across code review, sidebar, chat history, patch editing, and agent terminal visibility.</li>
-</ul>
-<h3>Hermes Agent</h3>
-<ul>
-<li><strong>Hot issue:</strong> <a href="https://github.com/NousResearch/hermes-agent/issues/153396">#153396</a>: users request the ability to bring their own Slack app per agent on the Team Gateway so each agent keeps its own bot name and avatar while still suspending when idle. (8 comments, 7 👍; +15 in the last 24h)</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a></p>
-<hr>
-<h2>Agent Tooling</h2>
-<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/microsoft/conductor">Conductor</a></p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">Show HN: Klad, a paint app your coding agent can drive (source-available) (<a href="https://github.com/klad-app/klad">klad-app/klad</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50454951">78 points, 31 comments</a></td>
-<td align="left">Klad is a source‑available drawing application designed for collaborative use between coding agents and humans.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50455811">Launch HN: Pomerado (YC F26) – Turn any website into an MCP for agents</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50455811">53 points, 42 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://developer.chrome.com/blog/modern-web-guidance-v1">Modern Web Guidance 1.0: The web platform expertise your coding agent is missing</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50460398">30 points, 7 comments</a></td>
-<td align="left">Modern Web Guidance 1.0 supplies expert‑vetted web platform skills, browser compatibility data, and codebase modernization guidance for AI coding agents.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://nikvdp.com/notes/subagents-considered-harmful/">Subagents Conwidered Harmful</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50450268">24 points, 8 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://jatorre.github.io/garden/">I gave an agent a lakehouse and control of my garden</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50415162">5 points, 0 comments</a></td>
-<td align="left">The author gave an AI agent control of a garden equipped with eleven sensors, a camera, and an old phone, producing a €60 lettuce.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/earlgreyhot1701d/a-small-laptop-is-a-full-build-kit-bootstrapping-with-a-chromebook-claude-and-github-4j16">A Small Laptop Is a Full Build Kit: Bootstrapping with a Chromebook, Claude, and GitHub</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/earlgreyhot1701d/a-small-laptop-is-a-full-build-kit-bootstrapping-with-a-chromebook-claude-and-github-4j16">22 reactions, 7 comments</a></td>
-<td align="left">The author bootstrapped a development environment using a Chromebook, Claude, and GitHub, demonstrating a small laptop can serve as a full build kit.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/aws-builders/the-limits-that-dont-limit-2o4j">The Limits That Don&#39;t Limit</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/aws-builders/the-limits-that-dont-limit-2o4j">19 reactions, 4 comments</a></td>
-<td align="left">The post outlines four guards against runaway agents, noting that a 5‑second deadline actually took 21.9 seconds to enforce.</td>
 </tr>
 </tbody></table>
 <hr>
