@@ -27,6 +27,7 @@ permissions:
   contents: write
   issues: write
   actions: write # downloads the daily run's artifact, starts deploy-site.yml
+  id-token: write # signs in to OpenCode
 
 # The daily workflow's group, queued: a replay never runs beside a daily run that moves the same state.
 # GitHub keeps one pending run per group, so a run queued behind it cancels an older pending one.
@@ -58,6 +59,26 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Trades the job's GitHub identity token for a short-lived OpenCode token, so the repo stores no
+      # OpenCode key. The client_id names the service account; it is no secret. daily-digest.yml has
+      # the same step.
+      - name: Sign in to OpenCode
+        shell: bash # with pipefail, so a failed request fails the step
+        env:
+          AUDIENCE: https://opencode.ai/console
+        run: |
+          oidc=$(curl -sSf --oauth2-bearer "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$AUDIENCE" | jq -er .value)
+          answer=$(curl -sSf https://opencode.ai/console/auth/oauth/token \
+            -d grant_type=urn:ietf:params:oauth:grant-type:token-exchange \
+            -d subject_token_type=urn:ietf:params:oauth:token-type:jwt \
+            -d client_id=sk_d440ed8d-be68-4a86-8ab4-4e598cd0a6b6 \
+            -d subject_token="$oidc")
+          token=$(jq -er .access_token <<< "$answer")
+          echo "::add-mask::$token"
+          echo "OPENCODE_API_KEY=$token" >> "$GITHUB_ENV"
+          echo "Signed in; the token expires in $(jq -r '.expires_in // "an unstated number of"' <<< "$answer") seconds"
+
       - name: Replay
         id: replay
         env:
@@ -67,11 +88,9 @@ jobs:
           DATE: ${{ inputs.date }}
           # The daily workflow's LLM settings: a replay writes every LLM text again.
           # src/__tests__/replay-workflow.test.ts fails when they differ from daily-digest.yml's.
-          LLM_PROVIDER: openrouter
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          OPENROUTER_MODEL: baidu/ernie-5.5-flash-preview:free
-          OPENROUTER_FALLBACK_MODELS: nvidia/nemotron-3-super-120b-a12b:free,nvidia/nemotron-3-ultra-550b-a55b:free
-          OPENROUTER_REASONING_EFFORT: high
+          LLM_PROVIDER: opencode-go
+          OPENCODE_MODEL: deepseek-v4.1-flash
+          OPENCODE_REASONING_EFFORT: high
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
           TYPESAFE_API_KEY: ${{ inputs.live_jev && secrets.TYPESAFE_API_KEY || '' }}

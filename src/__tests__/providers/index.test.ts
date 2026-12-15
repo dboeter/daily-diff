@@ -5,6 +5,7 @@ import {
   GitHubCopilotProvider,
   OpenRouterProvider,
   QwenProvider,
+  OpenCodeGoProvider,
   createProvider,
   VALID_PROVIDER_NAMES,
   TruncatedResponseError,
@@ -27,9 +28,13 @@ vi.mock("@anthropic-ai/sdk", () => {
   };
 });
 
+const clientOptions = vi.hoisted(() => vi.fn());
 vi.mock("openai", () => {
   const create = vi.fn();
   class MockOpenAI {
+    constructor(opts: unknown) {
+      clientOptions(opts);
+    }
     chat = { completions: { create } };
   }
   return {
@@ -128,7 +133,7 @@ describe("LlmProvider interface", () => {
 // ---------------------------------------------------------------------------
 
 describe("VALID_PROVIDER_NAMES", () => {
-  it("contains all six supported providers", () => {
+  it("contains all seven supported providers", () => {
     expect(VALID_PROVIDER_NAMES).toEqual([
       "anthropic",
       "openai",
@@ -136,6 +141,7 @@ describe("VALID_PROVIDER_NAMES", () => {
       "openrouter",
       "deepseek",
       "qwen",
+      "opencode-go",
     ]);
   });
 });
@@ -642,6 +648,33 @@ describe("QwenProvider", () => {
 // createProvider factory
 // ---------------------------------------------------------------------------
 
+describe("OpenCodeGoProvider", () => {
+  it(
+    "sends a session id and its own user agent, which Go requires, and the reasoning effort",
+    withEnv({ OPENCODE_REASONING_EFFORT: "high", OPENCODE_MODEL: undefined }, async () => {
+      const mockCreate = await getOpenAIMockCreate();
+      mockCreate.mockResolvedValueOnce({ choices: [{ message: { content: "ok" } }] });
+      await createProvider("opencode-go").call("p", 100);
+      expect(clientOptions).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          baseURL: "https://opencode.ai/inference/go/openai/v1",
+          defaultHeaders: {
+            "x-opencode-session": expect.stringMatching(/^[0-9a-f-]{36}$/) as string,
+            "User-Agent": "daily-diff/1.0",
+          },
+        }),
+      );
+      expect(mockCreate).toHaveBeenLastCalledWith(
+        expect.objectContaining({ model: "deepseek-v4.1-flash", reasoning_effort: "high" }),
+      );
+    }),
+  );
+
+  it("is made by name", () => {
+    expect(new OpenCodeGoProvider({ apiKey: "k" }).name).toBe("opencode-go");
+  });
+});
+
 describe("createProvider", () => {
   const original = process.env["LLM_PROVIDER"];
 
@@ -695,7 +728,7 @@ describe("createProvider", () => {
 
   it("throws descriptive error for unknown provider", () => {
     expect(() => createProvider("bogus" as never)).toThrow(
-      /Invalid LLM provider: "bogus".*Valid providers are: anthropic, openai, github-copilot, openrouter, deepseek, qwen/,
+      /Invalid LLM provider: "bogus".*Valid providers are: anthropic, openai, github-copilot, openrouter, deepseek, qwen, opencode-go/,
     );
   });
 

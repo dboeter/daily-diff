@@ -25,6 +25,8 @@ import {
   WORDMARK,
   type ReportId,
 } from "../core/strings.ts";
+import { sleep } from "../core/date.ts";
+import { FETCH_TIMEOUT_MS } from "../core/http.ts";
 import type { ComingUpEntry } from "../reports/coming-up.ts";
 import type { ReportHighlights } from "../reports/prompts-pages.ts";
 import type { BannerLine } from "../security/banner.ts";
@@ -78,12 +80,49 @@ const TEAMS_BANNER_ABOUT: ReadonlySet<About> = new Set(["ai_lab", "data_tool"]);
 const teamsBanner = (banner: BannerLine[]): BannerLine[] =>
   banner.filter((b) => TEAMS_BANNER_ABOUT.has(b.about));
 
-async function sendTelegram(text: string): Promise<void> {
+/**
+ * Waits before each retry of the Telegram call. On 2026-12-15 one dropped connection lost the day's
+ * message: the send was tried once.
+ */
+const TELEGRAM_RETRY_DELAYS_MS = [5_000, 15_000, 45_000];
+
+/** `fetch failed` hides its reason in `cause`; only the code is logged, since the URL holds the bot token. */
+function networkReason(err: unknown): string {
+  const { message, cause } = err as { message?: string; cause?: { code?: string } };
+  return [message ?? String(err), cause?.code].filter(Boolean).join(", ");
+}
+
+/**
+ * Sends the message, trying again after a network failure, a 429 or a 5xx; another answer (a bad
+ * token, a malformed message) fails at once. A connection lost after Telegram took the message can
+ * send it twice, which is better than not at all.
+ */
+export async function sendTelegram(text: string, delaysMs = TELEGRAM_RETRY_DELAYS_MS): Promise<void> {
+  for (let attempt = 0; ; attempt++) {
+    let error: string;
+    let retryable = true;
+    try {
+      const res = await postTelegram(text);
+      if (res.ok) return;
+      error = `Telegram API ${res.status}: ${await res.text()}`;
+      retryable = res.status === 429 || res.status >= 500;
+    } catch (err) {
+      error = networkReason(err);
+    }
+    const wait = delaysMs[attempt];
+    if (!retryable || wait === undefined) throw new Error(error);
+    console.error(`[notify] Telegram: ${error}; retry ${attempt + 1}/${delaysMs.length} in ${wait / 1000}s`);
+    await sleep(wait);
+  }
+}
+
+function postTelegram(text: string): Promise<Response> {
   const BOT_TOKEN = process.env["TELEGRAM_BOT_TOKEN"] ?? "";
   const CHAT_ID = process.env["TELEGRAM_CHAT_ID"] ?? "";
   const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-  const res = await fetch(url, {
+  return fetch(url, {
     method: "POST",
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       chat_id: CHAT_ID,
@@ -92,10 +131,6 @@ async function sendTelegram(text: string): Promise<void> {
       disable_web_page_preview: true,
     }),
   });
-  if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`Telegram API ${res.status}: ${body}`);
-  }
 }
 
 export function buildMessage(

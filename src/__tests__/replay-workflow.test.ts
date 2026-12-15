@@ -2,15 +2,24 @@ import fs from "node:fs";
 import yaml from "js-yaml";
 import { describe, expect, it } from "vitest";
 
-/** The `env:` of the step named `stepName` in a workflow's only job. */
-function stepEnv(workflow: string, stepName: string): Record<string, unknown> {
+interface Step {
+  name?: string;
+  env?: Record<string, unknown>;
+  run?: string;
+  if?: string;
+}
+
+/** The step named `stepName` in a workflow's jobs. */
+function stepOf(workflow: string, stepName: string): Step | undefined {
   const doc: unknown = yaml.load(fs.readFileSync(`.github/workflows/${workflow}`, "utf8"));
-  const jobs = (
-    doc as { jobs: Record<string, { steps: { name?: string; env?: Record<string, unknown> }[] }> }
-  ).jobs;
-  const step = Object.values(jobs)
+  return Object.values((doc as { jobs: Record<string, { steps: Step[] }> }).jobs)
     .flatMap((j) => j.steps)
     .find((s) => s.name === stepName);
+}
+
+/** The `env:` of the step named `stepName` in a workflow's only job. */
+function stepEnv(workflow: string, stepName: string): Record<string, unknown> {
+  const step = stepOf(workflow, stepName);
   if (!step?.env) throw new Error(`${workflow} has no step "${stepName}" with an env`);
   return step.env;
 }
@@ -20,9 +29,15 @@ describe("the replay workflow", () => {
   it("sets the daily run's LLM provider, models and reasoning effort", () => {
     const daily = stepEnv("daily-digest.yml", "Run daily digest");
     const replay = stepEnv("replay-digest.yml", "Replay");
-    const llmKeys = Object.keys(daily).filter((k) => k === "LLM_PROVIDER" || k.startsWith("OPENROUTER_"));
-    expect(llmKeys.length).toBeGreaterThan(0);
+    const llmKeys = Object.keys(daily).filter((k) => k === "LLM_PROVIDER" || k.startsWith("OPENCODE_"));
+    expect(llmKeys.length).toBeGreaterThan(1);
     for (const k of llmKeys) expect([k, replay[k]]).toEqual([k, daily[k]]);
+  });
+
+  it("signs in to OpenCode the same way", () => {
+    const daily = stepOf("daily-digest.yml", "Sign in to OpenCode");
+    expect(daily?.run).toBeTruthy();
+    expect(stepOf("replay-digest.yml", "Sign in to OpenCode")).toEqual(daily);
   });
 });
 
@@ -34,5 +49,14 @@ describe("the daily workflow's secret check", () => {
     const env = stepEnv("daily-digest.yml", "Check the network recording for secrets");
     const urls = Object.entries(env).filter(([, v]) => /_BASE_URL\b/.test(String(v)));
     expect(urls).toEqual([]);
+  });
+});
+
+// On 2026-12-15 a failed Telegram send skipped the step, and the day before's issues stayed open.
+describe("the daily workflow's stale issues step", () => {
+  it("runs whenever the push succeeded, a failed notification included", () => {
+    expect(stepOf("daily-digest.yml", "Close stale issues")?.if).toBe(
+      "${{ !cancelled() && steps.push.outcome == 'success' }}",
+    );
   });
 });

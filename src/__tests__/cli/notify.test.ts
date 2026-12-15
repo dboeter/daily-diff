@@ -2,7 +2,14 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { bannerOf, buildMessage, buildTeamsCard, resolvePagesUrl, sendTeams } from "../../cli/notify.ts";
+import {
+  bannerOf,
+  buildMessage,
+  buildTeamsCard,
+  resolvePagesUrl,
+  sendTeams,
+  sendTelegram,
+} from "../../cli/notify.ts";
 import type { BannerLine } from "../../security/banner.ts";
 import type { ReportHighlights } from "../../reports/prompts-pages.ts";
 import type { ComingUpEntry } from "../../reports/coming-up.ts";
@@ -230,6 +237,46 @@ describe("buildTeamsCard", () => {
     const one = buildTeamsCard("2026-10-17", { "data-stack": ["S."] }, BASE_URL).attachments[0]!.content;
     expect(JSON.stringify(one.body)).not.toContain(REPORT_LABELS["data-platforms"]!);
     expect(one.actions.map((a) => a.url)).toEqual([`${BASE_URL}/#2026-10-17/data-stack`]);
+  });
+});
+
+describe("sendTelegram", () => {
+  const dropped = () =>
+    Object.assign(new TypeError("fetch failed"), {
+      cause: Object.assign(new Error(), { code: "ETIMEDOUT" }),
+    });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("sends again after a dropped connection and a 5xx", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValueOnce(dropped())
+      .mockResolvedValueOnce(new Response("bad gateway", { status: 502 }))
+      .mockResolvedValueOnce(new Response("{}"));
+    vi.stubGlobal("fetch", fetchMock);
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    await sendTelegram("hi", [0, 0, 0]);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(log.mock.calls[0]![0]).toContain("fetch failed, ETIMEDOUT");
+  });
+
+  it("fails with the reason once its retries are used up", async () => {
+    const fetchMock = vi.fn().mockImplementation(() => Promise.reject(dropped()));
+    vi.stubGlobal("fetch", fetchMock);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await expect(sendTelegram("hi", [0, 0])).rejects.toThrow("fetch failed, ETIMEDOUT");
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it("does not retry an answer that would fail again", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("chat not found", { status: 400 }));
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(sendTelegram("hi", [0, 0])).rejects.toThrow("Telegram API 400: chat not found");
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 });
 
