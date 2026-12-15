@@ -13,7 +13,164 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-models.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 14 Dec 2026 14:00:32 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 19:34:19 +0000</lastBuildDate>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-15</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-15/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-15/ai-models</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-15 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Lab posts: 8 | New models: 1 | Spotted: 6 | Generated: 2026-12-15 19:25 UTC Highlights OpenAI launches Skydive, letting ChatGPT see and operate a Mac in real time via typed or voice instructions. Anthropic opens a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to scientifi...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-15</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-15">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-15/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-15/data-stack">🟡 Data Stack</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-15/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-15/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Lab posts: 8 | New models: 1 | Spotted: 6 | Generated: 2026-12-15 19:25 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>OpenAI launches Skydive, letting ChatGPT see and operate a Mac in real time via typed or voice instructions.</li>
+<li>Anthropic opens a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to scientific labs and advanced manufacturers.</li>
+<li>Anthropic, OpenAI, and Meta jointly disrupted a deceptive recruitment operation that used their services to recruit foreign nationals for Russia’s war in Ukraine.</li>
+</ul>
+<hr>
+<h2>Lab announcements</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Lab</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://openai.com/index/enterprise-ai-in-2027/">Enterprise Ai In 2027</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://openai.com/index/dynamic-weird-machine-programming/">Dynamic Weird Machine Programming</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia">Disrupting a deceptive recruitment operation</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic, OpenAI, and Meta jointly disrupted a deceptive recruitment operation using their services to recruit foreign nationals for Russia’s war in Ukraine, sharing details to help other platforms recognize similar activity.</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://openai.com/index/meet-skydive/">Meet Skydive</a></td>
+<td align="left">OpenAI</td>
+<td align="left">Skydive lets ChatGPT see and operate your Mac in real time, accepting typed or voice instructions while you guide it.</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://openai.com/index/preserving-human-understanding/">Preserving Human Understanding</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://www.anthropic.com/research/economic-index-data-release-december-2026">Anthropic Economic Index data release: December 2026</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic now publishes Economic Index data monthly, releasing standardized datasets for Chat, Cowork, first-party API, and Claude Code about 45 days after each month ends for researchers and policymakers.</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://www.anthropic.com/research/economic-index-december-2026-report">Anthropic Economic Index report: Undercurrents</a></td>
+<td align="left">Anthropic</td>
+<td align="left">The Anthropic Economic Index report “Undercurrents” finds labor productivity growing faster in AI-exposed industries since 2025, while unemployment and wages remain unaffected, and Claude users report increasing workplace value.</td>
+</tr>
+<tr>
+<td align="left">—</td>
+<td align="left"><a href="https://www.anthropic.com/news/physical-ai">Physical AI</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic opens a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to scientific research labs and advanced manufacturers.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>New on OpenRouter</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Listed</th>
+<th align="left">Model</th>
+<th align="left">Context</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://openrouter.ai/scaledown/toolcall-fast:free">ScaleDown: Toolcall Fast (free)</a> <code>scaledown/toolcall-fast:free</code></td>
+<td align="left">100K</td>
+<td align="left">ScaleDown Toolcall Fast is a Constrained Decoding Model (CDM) with input capped at 100k tokens for lower latency, constrained to the tools you specify.</td>
+</tr>
+</tbody></table>
+<hr>
+<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/">GPT-6.3 Astra is a beast at video creation and 3D modeling</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50899404">878 points, 409 comments</a></td>
+<td align="left">OpenAI’s newly generally available GPT‑6.3 Astra shows strong video creation and 3D modeling abilities within its first 48 hours.</td>
+</tr>
+<tr>
+<td align="left">2026-12-14</td>
+<td align="left"><a href="https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/">LLM Memory Calculator</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50891904">150 points, 28 comments</a></td>
+<td align="left">The author releases an LLM Memory Calculator that estimates model weight, KV‑cache memory, and token‑per‑second speed to fit models into GPU budgets.</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://math.mit.edu/~drew/alpoge-anon-claude/index.html">Verification of the Alpöge–Anonymous–Claude Lean Proofs</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50899093">143 points, 134 comments</a></td>
+<td align="left">MIT researchers independently verify 15 Lean projects totaling 100,327 modules and 14.6 million lines of Lean code against 41 published statements.</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">ChatGPT: Chat, Work and Codex now share usage limits</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50906936">87 points, 64 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-14</td>
+<td align="left"><a href="https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/">Cloudflare Announces $8.6B Agreement with Leading AI Company</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50897446">30 points, 13 comments</a></td>
+<td align="left">Cloudflare signs a seven‑year, $8.6 billion deal with a major U.S. AI firm, including a $7.9 billion CPU compute contract.</td>
+</tr>
+<tr>
+<td align="left">2026-12-14</td>
+<td align="left"><a href="https://dev.to/lovestaco/primary-speaker-isolation-voice-focus-models-for-developers-tested-hands-on-18m1">Primary Speaker Isolation (Voice Focus) Models for Developers, Tested Hands-On</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/lovestaco/primary-speaker-isolation-voice-focus-models-for-developers-tested-hands-on-18m1">30 reactions, 2 comments</a></td>
+<td align="left">The author evaluates primary speaker isolation models by testing a microphone recording that includes the speaker, a colleague, and a fan.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Models &amp; Labs 2026-12-14</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-14/ai-models</link>
@@ -3111,102 +3268,6 @@
 <td align="left">Lobste.rs</td>
 <td align="left"><a href="https://lobste.rs/s/7c4iar/libreagi_save_os_models">12 points, 6 comments</a></td>
 <td align="left">LibreAGI operates a private BitTorrent tracker where members archive open models most at risk of disappearing.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-12</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-12/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-12/ai-models</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Lab posts: 0 | New models: 1 | Spotted: 7 | Generated: 2026-11-12 06:59 UTC Highlights Baidu&amp;#39;s ERNIE-5.5-Flash-Preview is listed free on OpenRouter with a 1 M‑token context window, targeting coding, agentic tasks, knowledge work and deep research. Google launches the Gemini Decisions API, powered by a dedicated Gemini Decision model for fast, calibrated multimodal decision...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-12</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-12">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-12/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-12/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-12/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Lab posts: 0 | New models: 1 | Spotted: 7 | Generated: 2026-11-12 06:59 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Baidu&#39;s ERNIE-5.5-Flash-Preview is listed free on OpenRouter with a 1 M‑token context window, targeting coding, agentic tasks, knowledge work and deep research.</li>
-<li>Google launches the Gemini Decisions API, powered by a dedicated Gemini Decision model for fast, calibrated multimodal decisions.</li>
-<li>Apple researchers describe accelerating retrieval‑augmented generation by applying Maximum Inner Product Search (MIPS) to speed up the retrieval step.</li>
-</ul>
-<hr>
-<h2>New on OpenRouter</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Model</th>
-<th align="left">Listed</th>
-<th align="left">Context</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://openrouter.ai/baidu/ernie-5.5-flash-preview:free">Baidu: ERNIE-5.5-Flash-Preview (free)</a> <code>baidu/ernie-5.5-flash-preview:free</code></td>
-<td align="left">2026-11-10</td>
-<td align="left">1M</td>
-<td align="left">ERNIE 5.5 Flash Preview is the latest foundation model in the ERNIE family with comprehensive improvements in coding, agentic capabilities, knowledge work, and deep research.</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from Anthropic and OpenAI or OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/">Gemini Decisions API</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50456791">375 points, 120 comments</a></td>
-<td align="left">Google launched the Gemini Decisions API, powered by the Gemini Decision model for fast, calibrated multimodal decisions.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://machinelearning.apple.com/research/faster-retrieval">Faster Retrieval for Better, More Efficient RAG</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50455633">190 points, 36 comments</a></td>
-<td align="left">Apple researchers describe accelerating retrieval‑augmented generation by leveraging Maximum Inner Product Search (MIPS).</td>
-</tr>
-<tr>
-<td align="left"><a href="https://oshea00.github.io/posts/tinygpt-visualizer/">Tools for exploring the souls of large language models</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50458434">43 points, 12 comments</a></td>
-<td align="left">The article explores LLM internals using the TinyGPT Visualizer to decode model behavior.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://arxiv.org/abs/2611.10866">The Surprising Effectiveness of Deleting Weights in LLM Post-Training</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50447363">30 points, 0 comments</a></td>
-<td align="left">Research shows zeroing fewer than 0.05 % of an LLM’s weights matches full fine‑tuning performance across three post‑training regimes.</td>
-</tr>
-<tr>
-<td align="left">Compress any LLM 3x in one click, near-lossless, in under 50 MB RAM (<a href="https://github.com/NeuraCryption/SPECTRA">NeuraCryption/SPECTRA</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50450729">24 points, 1 comment</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.bloomberg.com/news/videos/2026-11-10/anthropic-targets-1-4-trillion-valuation-in-ipo-video">Anthropic Targets $1.4T Valuation in IPO</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50445463">16 points, 1 comment</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://alexandergoslin.me/writing-a-siggraph-paper-from-scratch/">Writing a SIGGRAPH paper from scratch</a></td>
-<td align="left">Lobste.rs</td>
-<td align="left"><a href="https://lobste.rs/s/793ecg/writing_siggraph_paper_from_scratch">8 points, 0 comments</a></td>
-<td align="left">The author built a learned procedural terrain generator called Terrain Diffusion using a single RTX 3090 Ti GPU.</td>
 </tr>
 </tbody></table>
 <hr>

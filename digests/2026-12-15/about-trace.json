@@ -1,0 +1,20 @@
+{
+"models": ["jev-1.14.0"],
+"rankedBy": "jev",
+"about_min": 0.65,
+"not_about": 9,
+"items": [
+{"id":"hn:50906936#codex","title":"ChatGPT: Chat, Work and Codex now share usage limits","project":"OpenAI Codex","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.37},"decided":null},
+{"id":"devto:5262767#claude-code","title":"The 8 Claude Code mods I'm using right now","project":"Claude Code","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.85},"decided":null},
+{"id":"devto:5268366#claude-code","title":"Bifrost MCP Server: Managing an AI gateway using Claude","project":"Claude Code","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.45},"decided":null},
+{"id":"post:pola.rs/posts/announcing-geopolars#polars","title":"Announcing GeoPolars","project":"Polars","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.9},"decided":null},
+{"id":"post:dlthub.com/blog/orchestration-on-dlthub#dbt-core","title":"dltHub is now the best way to orchestrate dlt and dbt pipelines","project":"dbt Core","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.07},"decided":null},
+{"id":"post:dlthub.com/blog/orchestration-on-dlthub#dagster","title":"dltHub is now the best way to orchestrate dlt and dbt pipelines","project":"Dagster","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.07},"decided":null},
+{"id":"post:dlthub.com/blog/orchestration-on-dlthub#dlt","title":"dltHub is now the best way to orchestrate dlt and dbt pipelines","project":"dlt","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.61},"decided":null},
+{"id":"post:dagster.io/blog/asset-lineage-downstream-impact-analysis#dagster","title":"Downstream impact analysis in Dagster","project":"Dagster","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.97},"decided":null},
+{"id":"post:medium.com/snowflake/ai-ready-data-starts-with-metadata-automating-dbt-documentation-with-snowflake-cortex-ai-b1eebd0b95a4#dbt-core","title":"AI-Ready Data Starts with Metadata: Automating dbt Documentation with Snowflake Cortex AI","project":"dbt Core","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.48},"decided":null},
+{"id":"post:datafusion.apache.org/blog/2026/12/14/comet-spark-comparison#iceberg","title":"Where Apache Spark loses time, and how Apache DataFusion Comet gets it back","project":"Apache Iceberg","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.16},"decided":null},
+{"id":"post:datafusion.apache.org/blog/2026/12/14/comet-spark-comparison#spark","title":"Where Apache Spark loses time, and how Apache DataFusion Comet gets it back","project":"Apache Spark","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.34},"decided":null},
+{"id":"post:datafusion.apache.org/blog/2026/12/14/comet-spark-comparison#arrow","title":"Where Apache Spark loses time, and how Apache DataFusion Comet gets it back","project":"Apache Arrow","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.23},"decided":null}
+]
+}

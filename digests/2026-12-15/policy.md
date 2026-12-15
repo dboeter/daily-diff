@@ -1,0 +1,58 @@
+# Data & AI Policy 2026-12-15
+
+[⬛ Overview](https://dboeter.github.io/daily-diff/#2026-12-15) · [🟨 Data Platforms](https://dboeter.github.io/daily-diff/#2026-12-15/data-platforms) · [🟡 Data Stack](https://dboeter.github.io/daily-diff/#2026-12-15/data-stack) · [🟪 AI Agents](https://dboeter.github.io/daily-diff/#2026-12-15/ai-agents) · [🟦 AI Models & Labs](https://dboeter.github.io/daily-diff/#2026-12-15/ai-models) · **🟧 Data & AI Policy**
+
+> New items: 7 | Sources: Tweede Kamer + Congress.gov + Covington Inside Privacy + Politico Europe + CSET | Generated: 2026-12-15 19:25 UTC
+
+---
+
+## Highlights
+
+The Dutch government submitted a letter to parliament on data and AI in healthcare. The U.S. House of Representatives passed the CREATE AI Act of 2026. The U.S. House also passed the LIFT AI Act. Colorado adopted rules that clarify requirements for deployers and developers of automated decision-making technology.
+
+---
+
+## Netherlands
+
+| Date | Item | Source | Stage | Summary |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-14 | [Data en AI in de zorg](https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28520&did=2026D66205) | Tweede Kamer | — | The Dutch government sent a letter to the Tweede Kamer on data and AI in healthcare. |
+
+---
+
+## US federal
+
+| Date | Item | Source | Stage | Summary |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-14 | [H.R. 2385: CREATE AI Act of 2026](https://www.congress.gov/bill/119th-congress/house-bill/2385) | Congress.gov | Passed the House | The US House of Representatives passed the CREATE AI Act of 2026 (H.R. 2385). |
+| 2026-12-14 | [H.R. 5584: LIFT AI Act](https://www.congress.gov/bill/119th-congress/house-bill/5584) | Congress.gov | Passed the House | The US House of Representatives passed the LIFT AI Act (H.R. 5584). |
+
+---
+
+## News & commentary
+
+| Date | Item | Source | Summary |
+| :--- | :--- | :--- | :--- |
+| 2026-12-15 | [Colorado Adopts ADMT Rules: Key Requirements for Deployers and Developers of ADMT](https://www.insideprivacy.com/state-privacy/colorado-adopts-admt-rules-key-requirements-for-deployers-and-developers-of-admt/) | Covington Inside Privacy | Colorado adopted rules on November 19, 2026 to implement SB 26-189 governing automated decision-making technology in consequential decisions. The rules establish key requirements for deployers and developers of ADMT. |
+| 2026-12-14 | [EU seeks limits on AI running the workplace](https://www.politico.eu/article/eu-seeks-limits-ai-running-workplace/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication) | Politico Europe | The EU is debating new measures to ensure humans stay in control as AI threatens to radically alter the labor market. |
+| 2026-12-15 | [CISA and FBI Issue Alerts on Malicious Use of Agentic AI Frameworks](https://www.insideprivacy.com/artificial-intelligence/cisa-and-fbi-issue-alerts-on-malicious-use-of-agentic-ai-frameworks/) | Covington Inside Privacy | CISA and the FBI issued alerts warning that threat actors are using AI agents to automate cyberattacks. CISA has updated its guidance to help organizations defend against malicious use of agentic AI frameworks. |
+| 2026-12-13 | [The One-Millisecond Test Designed to Keep Nvidia AI Chips Out of China](https://cset.georgetown.edu/article/the-one-millisecond-test-designed-to-keep-nvidia-ai-chips-out-of-china/) | CSET | A Wall Street Journal article examines congressional efforts to prevent advanced Nvidia AI chips from being smuggled into China through new tracking technology. |
+
+---
+
+## Coming up
+
+Deadlines and dates in the next 30 days.
+
+| Date | Item | Source |
+| :--- | :--- | :--- |
+| 2026-12-17 | [European Health Data Space – common specifications for the European digital testing environment](https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en) | Have your say |
+| 2026-12-21 | [European Health Data Space - Requirements for Secure Processing Environments](https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en) | Have your say |
+| 2026-12-21 | [European Health Data Space – European Electronic Health Exchange Format specifications](https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en) | Have your say |
+| 2026-12-22 | [Common incident reporting templates under the NIS2 Directive](https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en) | Have your say |
+| 2027-01-04 | [European Health Data Space – Data Quality and Utility Label](https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en) | Have your say |
+| 2027-01-10 | [Wet verwerking persoonsgegevens COA](https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1) | Internetconsultatie |
+| 2027-01-12 | [Data Act: cloud and data processing providers may no longer charge for switching](https://eur-lex.europa.eu/eli/reg/2023/2854/oj) | Calendar |
+
+---
+*This digest is auto-generated by [Daily Diff](https://github.com/dboeter/daily-diff).*
