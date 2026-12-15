@@ -39,7 +39,7 @@ A diff shows what changed and leaves the rest alone. The digest does the same: a
 
 **It publishes when the run is sound.** The run builds every page first and publishes only when the language model answered well enough. On a bad night yesterday's digest stays up, and the day can be run again by hand.
 
-**Plain Markdown, open archive.** Every day is a folder of Markdown files in this repository. The web UI, the RSS feeds, the GitHub Issues and the MCP server all serve those same files, and the daily run works on GitHub Actions, its prose written by a free model.
+**Plain Markdown, open archive.** Every day is a folder of Markdown files in this repository. The web UI, the RSS feeds, the GitHub Issues and the MCP server all serve those same files, and the daily run works on GitHub Actions, its prose written by an open-weight model.
 
 ## What you get
 

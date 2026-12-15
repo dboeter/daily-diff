@@ -47,6 +47,7 @@ const DEFAULT_LLM_PREFIXES = [
   "https://api.openai.com/",
   "https://api.deepseek.com/",
   "https://models.github.ai/",
+  "https://opencode.ai/inference/",
   "https://openrouter.ai/api/v1/chat/",
   "https://openrouter.ai/api/v1/completions",
   "https://openrouter.ai/api/v1/responses",

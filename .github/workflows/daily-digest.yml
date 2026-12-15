@@ -23,6 +23,7 @@ permissions:
   contents: write
   issues: write
   actions: write # starts deploy-site.yml
+  id-token: write # signs in to OpenCode
 
 # A late scheduled run must not overlap a manual catch-up run: both would build
 # the same UTC day's digest and open a duplicate set of issues (as happened on
@@ -84,23 +85,37 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Trades the job's GitHub identity token for a short-lived OpenCode token, so the repo stores no
+      # OpenCode key. The client_id names the service account; it is no secret. replay-digest.yml has
+      # the same step.
+      - name: Sign in to OpenCode
+        shell: bash # with pipefail, so a failed request fails the step
+        env:
+          AUDIENCE: https://opencode.ai/console
+        run: |
+          oidc=$(curl -sSf --oauth2-bearer "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$AUDIENCE" | jq -er .value)
+          echo "::add-mask::$oidc"
+          answer=$(curl -sS --fail-with-body https://opencode.ai/console/auth/oauth/token \
+            -d grant_type=urn:ietf:params:oauth:grant-type:token-exchange \
+            -d subject_token_type=urn:ietf:params:oauth:token-type:jwt \
+            -d client_id=sk_d440ed8d-be68-4a86-8ab4-4e598cd0a6b6 \
+            -d subject_token="$oidc") || { echo "::error::OpenCode refused the sign-in: $answer"; exit 1; }
+          token=$(jq -er .access_token <<< "$answer")
+          echo "::add-mask::$token"
+          echo "OPENCODE_API_KEY=$token" >> "$GITHUB_ENV"
+          echo "Signed in; the token expires in $(jq -r '.expires_in // "an unstated number of"' <<< "$answer") seconds"
+
       - name: Run daily digest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LLM_PROVIDER: openrouter
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          # Free model; if OpenRouter retires it, runs abort at the LLM health gate — swap the id here.
-          OPENROUTER_MODEL: baidu/ernie-5.5-flash-preview:free
-          # Tried in order when the model above errors or is down; one free endpoint is no guarantee.
-          # Nemotron 3 Super led until 2026-11-17. Ultra's free endpoint was down on 2026-10-16 (16%
-          # uptime that day), so Super comes first.
-          OPENROUTER_FALLBACK_MODELS: nvidia/nemotron-3-super-120b-a12b:free,nvidia/nemotron-3-ultra-550b-a55b:free
-          # Reasoning counts against a call's token budget. ERNIE at high effort, on five prompts of
-          # 2026-11-16: the daily calls answered within budget; Trends' two largest, which this model
-          # makes only when Claude Opus is missing or fails, spent all 16,384 tokens on reasoning and
-          # answered on callLlm's one retry at double budget. The fallbacks get this effort too, and
-          # Nemotron without a low effort returned empty content.
-          OPENROUTER_REASONING_EFFORT: high
+          # OpenCode Go, signed in above. Its deepseek-v4.1-flash is DeepSeek V4.1 Flash 1214. No
+          # fallback model: when it is down, the run aborts at the LLM health gate.
+          LLM_PROVIDER: opencode-go
+          OPENCODE_MODEL: deepseek-v4.1-flash
+          # Reasoning counts against a call's token budget; callLlm retries a cut-off answer once at
+          # double budget.
+          OPENCODE_REASONING_EFFORT: high
           # Claude Opus on the Anthropic API writes Weekly Diff's article and Trends' own calls
           # (src/weekly/writer.ts); unset, the weekly run publishes no Weekly Diff page and the model
           # above writes Trends. The base URL is for a key that works through a gateway only; unset,
@@ -156,7 +171,7 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           S1: ${{ secrets.GITHUB_TOKEN }}
-          S2: ${{ secrets.OPENROUTER_API_KEY }}
+          S2: ${{ env.OPENCODE_API_KEY }}
           S3: ${{ secrets.ANTHROPIC_API_KEY }}
           S4: ${{ secrets.TYPESAFE_API_KEY }}
           S5: ${{ secrets.PLURAL_API_KEY }}
@@ -221,7 +236,9 @@ jobs:
           # so notify.ts derives the URL from GITHUB_REPOSITORY instead.
         run: pnpm notify
 
+      # Also after a failed notification: the new issues are open once the digest is pushed.
       - name: Close stale issues
+        if: ${{ !cancelled() && steps.push.outcome == 'success' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DIGEST_REPO: ${{ github.repository }}

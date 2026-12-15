@@ -44,12 +44,15 @@ export abstract class OpenAICompatibleProvider implements LlmProvider {
     baseURL?: string;
     model: string;
     extraBody?: Record<string, unknown>;
+    /** Headers sent with every request. */
+    headers?: Record<string, string>;
   }) {
     this.model = opts.model;
     this.extraBody = opts.extraBody ?? {};
     this.client = new OpenAI({
       apiKey: opts.apiKey,
       baseURL: opts.baseURL,
+      ...(opts.headers ? { defaultHeaders: opts.headers } : {}),
       timeout: LLM_REQUEST_TIMEOUT_MS,
       // Retries are callLlm's (llm.ts), with budgets per error class.
       maxRetries: 0,
