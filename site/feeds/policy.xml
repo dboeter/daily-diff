@@ -13,21 +13,21 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/policy.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 15 Dec 2026 19:34:19 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 20:42:50 +0000</lastBuildDate>
     <item>
       <title>Data &amp; AI Policy 2026-12-15</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-15/policy</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-15/policy</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Data &amp;amp; AI Policy 2026-12-15 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy New items: 7 | Sources: Tweede Kamer + Congress.gov + Covington Inside Privacy + Politico Europe + CSET | Generated: 2026-12-15 19:25 UTC Highlights The Dutch government submitted a letter to parliament on data and AI in healthcare. The U.S. House of Representatives passed the CREATE AI Act of 2026. The U.S. House also passed the LIFT AI Act. Colorado ...</description>
+      <description>Data &amp;amp; AI Policy 2026-12-15 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy New items: 7 | Sources: Tweede Kamer + Congress.gov + Covington Inside Privacy + Politico Europe + CSET | Generated: 2026-12-15 20:37 UTC Highlights The Colorado Department of Law adopted rules to clarify and implement SB 26-189, the state’s law governing automated decision-making technologies (ADMT). CISA and the FBI issued alerts on malicious use of ...</description>
       <content:encoded><![CDATA[<h1>Data &amp; AI Policy 2026-12-15</h1>
 <p><a href="https://dboeter.github.io/daily-diff/#2026-12-15">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-15/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-15/data-stack">🟡 Data Stack</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-15/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-15/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 Data &amp; AI Policy</strong></p>
 <blockquote>
-<p>New items: 7 | Sources: Tweede Kamer + Congress.gov + Covington Inside Privacy + Politico Europe + CSET | Generated: 2026-12-15 19:25 UTC</p>
+<p>New items: 7 | Sources: Tweede Kamer + Congress.gov + Covington Inside Privacy + Politico Europe + CSET | Generated: 2026-12-15 20:37 UTC</p>
 </blockquote>
 <hr>
 <h2>Highlights</h2>
-<p>The Dutch government submitted a letter to parliament on data and AI in healthcare. The U.S. House of Representatives passed the CREATE AI Act of 2026. The U.S. House also passed the LIFT AI Act. Colorado adopted rules that clarify requirements for deployers and developers of automated decision-making technology.</p>
+<p>The Colorado Department of Law adopted rules to clarify and implement SB 26-189, the state’s law governing automated decision-making technologies (ADMT). CISA and the FBI issued alerts on malicious use of agentic AI frameworks, warning that threat actors are using AI agents. The House passed <a href="https://www.congress.gov/bill/119th-congress/house-bill/2385">H.R. 2385, the CREATE AI Act of 2026</a>. The House passed <a href="https://www.congress.gov/bill/119th-congress/house-bill/5584">H.R. 5584, the LIFT AI Act</a>.</p>
 <hr>
 <h2>Netherlands</h2>
 <table>
@@ -45,7 +45,7 @@
 <td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28520&did=2026D66205">Data en AI in de zorg</a></td>
 <td align="left">Tweede Kamer</td>
 <td align="left">—</td>
-<td align="left">The Dutch government sent a letter to the Tweede Kamer on data and AI in healthcare.</td>
+<td align="left">A government letter on data and AI in healthcare was sent to the Dutch House of Representatives.</td>
 </tr>
 </tbody></table>
 <hr>
@@ -65,14 +65,14 @@
 <td align="left"><a href="https://www.congress.gov/bill/119th-congress/house-bill/2385">H.R. 2385: CREATE AI Act of 2026</a></td>
 <td align="left">Congress.gov</td>
 <td align="left">Passed the House</td>
-<td align="left">The US House of Representatives passed the CREATE AI Act of 2026 (H.R. 2385).</td>
+<td align="left">The U.S. House passed H.R. 2385, the CREATE AI Act of 2026, and its latest action was a motion to reconsider laid on the table and agreed to without objection.</td>
 </tr>
 <tr>
 <td align="left">2026-12-14</td>
 <td align="left"><a href="https://www.congress.gov/bill/119th-congress/house-bill/5584">H.R. 5584: LIFT AI Act</a></td>
 <td align="left">Congress.gov</td>
 <td align="left">Passed the House</td>
-<td align="left">The US House of Representatives passed the LIFT AI Act (H.R. 5584).</td>
+<td align="left">The U.S. House passed H.R. 5584, the LIFT AI Act, and its latest action was a motion to reconsider laid on the table and agreed to without objection.</td>
 </tr>
 </tbody></table>
 <hr>
@@ -90,25 +90,25 @@
 <td align="left">2026-12-15</td>
 <td align="left"><a href="https://www.insideprivacy.com/state-privacy/colorado-adopts-admt-rules-key-requirements-for-deployers-and-developers-of-admt/">Colorado Adopts ADMT Rules: Key Requirements for Deployers and Developers of ADMT</a></td>
 <td align="left">Covington Inside Privacy</td>
-<td align="left">Colorado adopted rules on November 19, 2026 to implement SB 26-189 governing automated decision-making technology in consequential decisions. The rules establish key requirements for deployers and developers of ADMT.</td>
+<td align="left">On November 19, 2026, the Colorado Department of Law adopted rules to clarify and implement SB 26-189, Colorado’s law governing automated decision-making technology (ADMT) used in consequential decisions, with key requirements for deployers and developers.</td>
 </tr>
 <tr>
 <td align="left">2026-12-14</td>
 <td align="left"><a href="https://www.politico.eu/article/eu-seeks-limits-ai-running-workplace/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">EU seeks limits on AI running the workplace</a></td>
 <td align="left">Politico Europe</td>
-<td align="left">The EU is debating new measures to ensure humans stay in control as AI threatens to radically alter the labor market.</td>
+<td align="left">The EU is debating new measures to ensure humans stay in control as AI threatens to radically alter the labor market or even replace humans altogether.</td>
 </tr>
 <tr>
 <td align="left">2026-12-15</td>
 <td align="left"><a href="https://www.insideprivacy.com/artificial-intelligence/cisa-and-fbi-issue-alerts-on-malicious-use-of-agentic-ai-frameworks/">CISA and FBI Issue Alerts on Malicious Use of Agentic AI Frameworks</a></td>
 <td align="left">Covington Inside Privacy</td>
-<td align="left">CISA and the FBI issued alerts warning that threat actors are using AI agents to automate cyberattacks. CISA has updated its guidance to help organizations defend against malicious use of agentic AI frameworks.</td>
+<td align="left">CISA and the FBI issued alerts warning that threat actors are using AI agents to automate cyberattacks, and CISA has continued to update related guidance, including a November 30, 2026 alert.</td>
 </tr>
 <tr>
 <td align="left">2026-12-13</td>
 <td align="left"><a href="https://cset.georgetown.edu/article/the-one-millisecond-test-designed-to-keep-nvidia-ai-chips-out-of-china/">The One-Millisecond Test Designed to Keep Nvidia AI Chips Out of China</a></td>
 <td align="left">CSET</td>
-<td align="left">A Wall Street Journal article examines congressional efforts to prevent advanced Nvidia AI chips from being smuggled into China through new tracking technology.</td>
+<td align="left">CSET’s Jacob Feldgoise was featured in a Wall Street Journal article examining congressional efforts to prevent advanced Nvidia AI chips from being smuggled into China through new tracking technology.</td>
 </tr>
 </tbody></table>
 <hr>
