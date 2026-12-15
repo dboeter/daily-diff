@@ -5,6 +5,8 @@
  * on; code maps the number to the entry's anchor, so the link never comes from a URL the model writes.
  */
 
+import { dropInvisible } from "../core/regex.ts";
+
 /** Entry number → the entry's anchor (`entryAnchor` of its link). */
 export type EntryIndex = Map<number, string>;
 
@@ -108,9 +110,14 @@ export function entryAnchor(links: readonly EntryLink[]): string {
   return `e${h.toString(36)}`;
 }
 
-/** Numbers the entry with these Markdown links as the next of `index`; the same anchor keeps its first number. */
+/**
+ * Numbers the entry with these Markdown links as the next of `index`; the same anchor keeps its first
+ * number. The anchor is the saved page's, whose links have no invisible characters (`saveFile`).
+ */
 export function addEntry(index: EntryIndex, links: readonly { label: string; url: string }[]): number {
-  const anchor = entryAnchor(links.map((l) => ({ url: l.url, text: plainLabel(l.label) })));
+  const anchor = entryAnchor(
+    links.map((l) => ({ url: dropInvisible(l.url), text: plainLabel(dropInvisible(l.label)) })),
+  );
   for (const [n, a] of index) if (a === anchor) return n;
   const n = index.size + 1;
   index.set(n, anchor);
@@ -129,7 +136,7 @@ export function numberEntries(md: string, index: EntryIndex): string {
     .map((line, i) => {
       if (/^\s*```/.test(line)) fence = !fence;
       if (fence) return line;
-      const links = lineLinks(line);
+      const links = lineLinks(dropInvisible(line));
       if (!links.length) return line;
       const row = TABLE_ROW.test(line);
       if (row && (TABLE_SEPARATOR.test(line) || TABLE_SEPARATOR.test(lines[i + 1] ?? ""))) return line;
