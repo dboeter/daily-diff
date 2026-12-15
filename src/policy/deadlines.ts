@@ -15,6 +15,21 @@ import type { Deadline } from "../core/report-state.ts";
 // POLICY_REPORT.deadlinesWindow states it under the heading.
 const WINDOW_DAYS = 30;
 
+/**
+ * A title as Coming up shows it: one that opens with a listed name and a dash
+ * gets its own part first and the name's abbreviation last. Two consultations
+ * on the European Health Data Space closing on 2026-12-21 read as one item
+ * listed twice. The item tables keep the official title.
+ */
+function comingUpTitle(title: string): string {
+  for (const [name, short] of Object.entries(POLICY_REPORT.deadlinesShortNames)) {
+    if (!title.startsWith(name)) continue;
+    const rest = /^\s+[-–—]\s+(\S.*)$/.exec(title.slice(name.length))?.[1];
+    if (rest) return `${rest.charAt(0).toUpperCase()}${rest.slice(1)} (${short})`;
+  }
+  return title;
+}
+
 /** Deadlines from today through the next 30 days, soonest first. */
 export function upcomingDeadlines(
   open: Record<string, Deadline>,
@@ -22,32 +37,21 @@ export function upcomingDeadlines(
   dateStr: string,
 ): Deadline[] {
   const last = daysBefore(dateStr, -WINDOW_DAYS);
-  return [
-    ...Object.values(open),
-    ...calendar.map((c) => ({
-      date: c.date,
-      title: c.label,
-      link: c.link,
-      source: POLICY_REPORT.calendarSource,
-    })),
-  ]
-    .filter((d) => d.date >= dateStr && d.date <= last)
-    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
-}
-
-/**
- * A title as Coming up shows it: one that opens with a listed name and a dash
- * gets its own part first and the name's abbreviation last. Two consultations
- * on the European Health Data Space closing on 2026-12-21 read as one item
- * listed twice. The item tables keep the official title.
- */
-export function comingUpTitle(title: string): string {
-  for (const [name, short] of Object.entries(POLICY_REPORT.deadlinesShortNames)) {
-    if (!title.startsWith(name)) continue;
-    const rest = /^\s+[-–—]\s+(\S.*)$/.exec(title.slice(name.length))?.[1];
-    if (rest) return `${rest.charAt(0).toUpperCase()}${rest.slice(1)} (${short})`;
-  }
-  return title;
+  return (
+    [
+      ...Object.values(open),
+      ...calendar.map((c) => ({
+        date: c.date,
+        title: c.label,
+        link: c.link,
+        source: POLICY_REPORT.calendarSource,
+      })),
+    ]
+      .filter((d) => d.date >= dateStr && d.date <= last)
+      // Here, not at render: the prose prompt numbers these rows by their label, which must be the page's.
+      .map((d) => ({ ...d, title: comingUpTitle(d.title) }))
+      .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title))
+  );
 }
 
 const NEAR_DAYS = 7;
@@ -74,8 +78,7 @@ export function nearPolicyDeadlines(
 export function renderDeadlines(deadlines: Deadline[]): string {
   if (deadlines.length === 0) return "";
   const rows = deadlines.map(
-    (d) =>
-      `| ${d.date} | [${policyTitleLabel(comingUpTitle(d.title))}](${cell(d.link)}) | ${cell(d.source)} |`,
+    (d) => `| ${d.date} | [${policyTitleLabel(d.title)}](${cell(d.link)}) | ${cell(d.source)} |`,
   );
   return `## ${POLICY_REPORT.deadlinesHeading}\n\n${POLICY_REPORT.deadlinesWindow}\n\n${POLICY_REPORT.deadlinesHeader}\n${rows.join("\n")}`;
 }
