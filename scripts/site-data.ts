@@ -13,8 +13,15 @@ for (const { date, reports, daily } of manifest.dates) {
     const page = manifest.aliases?.[id] ?? id;
     if (id !== "daily" && (!manifest.feeds[page] || manifest.weekly.includes(page))) continue;
     const path = join(root, "digests", date, id);
-    const data = siteData(readFileSync(path + ".md", "utf8"));
-    if (!data.title) continue;
+    // A bad input affects only this page. Keep output failures visible to the deploy job.
+    let data;
+    try {
+      data = siteData(readFileSync(path + ".md", "utf8"));
+      if (!data.title) throw new Error("Missing page title");
+    } catch (error) {
+      console.warn(`Skipping ${date}/${id}.md: ${error instanceof Error ? error.message : error}`);
+      continue;
+    }
     writeFileSync(path + ".page.json", JSON.stringify(data));
     count++;
   }
