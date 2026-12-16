@@ -22,7 +22,7 @@ import {
 } from "../../reports/prompts-pages.ts";
 import { buildPageHighlightsPrompt } from "../../reports/prompts.ts";
 import { NO_HIGHLIGHT_NOTE } from "../../core/strings.ts";
-import { renderDeadlines } from "../../policy/deadlines.ts";
+import { renderDeadlines, upcomingDeadlines } from "../../policy/deadlines.ts";
 
 const BODY = [
   "## Coding agents",
@@ -364,6 +364,30 @@ describe("the Highlights prompts", () => {
       .find((l) => l.includes("https://d.example/1"));
     const page: EntryIndex = new Map();
     numberEntries(pageRow ?? "", page);
+    expect(entries.get(1)).toBe(page.get(1));
+  });
+
+  it("number an open deadline whose title Coming up shortens as the page shows it", () => {
+    const entries: EntryIndex = new Map();
+    const deadlines = upcomingDeadlines(
+      {
+        "hys:1": {
+          date: "2026-12-21",
+          title: "European Health Data Space – Data Quality and Utility Label",
+          link: "https://d.example/1",
+          source: "Have your say",
+        },
+      },
+      [],
+      "2026-12-15",
+    );
+    buildPolicyProsePrompt("| Date |", "2026-12-15", "A reader.", deadlines, entries);
+    const page: EntryIndex = new Map();
+    const pageRow = renderDeadlines(deadlines)
+      .split("\n")
+      .find((l) => l.includes("https://d.example/1"));
+    numberEntries(pageRow ?? "", page);
+    expect(pageRow).toContain("[Data Quality and Utility Label (EHDS)]");
     expect(entries.get(1)).toBe(page.get(1));
   });
 

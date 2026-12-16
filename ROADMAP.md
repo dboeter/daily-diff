@@ -169,6 +169,7 @@ Request: Let's get started on the roadbook tickets. Group them in milestones and
 
 Tickets that are part of no milestone.
 
+- [x] T-289 Shorten European Health Data Space titles in Coming up (done on 2026-12-15)
 - [x] T-288 Record three leftover experiment files under .scratch (done on 2026-12-15)
 - [x] T-238 A skipped data page claims no Spotted link (done on 2026-12-12)
 - [x] T-236 candidates.json keeps the lines the same-event check dropped (done on 2026-12-12)

@@ -47,6 +47,33 @@ describe("config.yml policy.calendar", () => {
   });
 });
 
+describe("upcomingDeadlines titles", () => {
+  const shown = (title: string): string | undefined =>
+    upcomingDeadlines({ a: { date: "2026-12-21", title, link: "l", source: "S" } }, [], "2026-12-15")[0]
+      ?.title;
+
+  it.each([
+    [
+      "European Health Data Space - Requirements for Secure Processing Environments",
+      "Requirements for Secure Processing Environments (EHDS)",
+    ],
+    [
+      "European Health Data Space – common specifications for the European digital testing environment",
+      "Common specifications for the European digital testing environment (EHDS)",
+    ],
+  ])("puts the title's own part first: %s", (title, short) => {
+    expect(shown(title)).toBe(short);
+  });
+
+  it.each([
+    "European Health Data Space: the regulation applies",
+    "European Health Data Space",
+    "Data Act – model contractual terms",
+  ])("keeps a title without a listed name and a dash: %s", (title) => {
+    expect(shown(title)).toBe(title);
+  });
+});
+
 describe("renderDeadlines", () => {
   it("truncates a long title like the item tables", () => {
     const md = renderDeadlines([

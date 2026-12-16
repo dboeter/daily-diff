@@ -40,6 +40,22 @@ const stealth: OpenRouterStealthModel[] = [
 ];
 
 describe("buildComingUp", () => {
+  it("shortens a policy title that opens with a listed name", () => {
+    const ehds = {
+      ...policy,
+      deadlines: {
+        "hys:2": {
+          date: "2026-11-09",
+          title: "European Health Data Space – Data Quality and Utility Label",
+          link: "https://hys/2",
+          source: "Have your say",
+        },
+      },
+    };
+    const entries = buildComingUp({ policy: ehds, calendar: [], data: null, stealth: null }, TODAY);
+    expect(entries.map((e) => e.title)).toEqual(["Data Quality and Utility Label (EHDS)"]);
+  });
+
   it("merges every page's dated items in the 30-day window, nearest first", () => {
     expect(buildComingUp({ policy, calendar, data, stealth }, TODAY)).toEqual([
       {
