@@ -40,9 +40,9 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
   <style>
-    /* Green and red mean added and going away (a Highlight's sign, a page's + and − marks);
-       nothing else uses them: the day shown, the current page and a search match are ink or the
-       link color. --dim is for rules and scrollbars only: it fails contrast as text. --off is
+    /* Color means the same on every page: amber is a date to act on or something going away, red
+       the security banner only. Everything else (Highlights, counts, the day shown, the current
+       page) is ink or the link color. --dim is for rules and scrollbars only: it fails contrast as text. --off is
        for text that is not there to read (a page the day lacks): under 4.5:1 on purpose. */
     :root {
       /* Native controls (the search field's clear button, scrollbars) follow the theme. */
@@ -55,14 +55,10 @@
       --muted:      #8C968F;
       --dim:        #3A423D;
       --off:        #5A635D;
-      --added:      #4CC38A;
-      --removed:    #F0716A;
-      /* A highlight row's faint fill, and the stronger one of its sign's gutter cell. */
-      --added-bg:       rgba(76,195,138,0.07);
-      --added-gutter:   rgba(76,195,138,0.20);
-      --removed-bg:     rgba(240,113,106,0.08);
-      --removed-gutter: rgba(240,113,106,0.22);
+      --alert:      #F0716A;
+      --alert-bg:   rgba(240,113,106,0.12);
       --link:       #8DBBFF;
+      --amber:      #E9B44C;
       --found:      rgba(141,187,255,0.28);
       --backdrop:   rgba(0,0,0,0.6);
       /* The mark stays a dark tile in both themes: its green and red are fixed (logo colors). */
@@ -81,8 +77,6 @@
       --gap:     48px;
       /* The sticky bar below 1100 px. */
       --bar-h:   52px;
-      /* The sign column of a Highlights list. */
-      --gutter:  28px;
     }
     [data-theme="light"] {
       color-scheme: light;
@@ -94,14 +88,10 @@
       --muted:      #59625C;
       --dim:        #C4C8C0;
       --off:        #9DA59F;
-      /* Darker than the mark's green and red: 4.5:1 on the page, on a row's fill and on its gutter cell. */
-      --added:      #146C42;
-      --removed:    #A83028;
-      --added-bg:       #EEF6F0;
-      --added-gutter:   #D5EBDC;
-      --removed-bg:     #FCEFEC;
-      --removed-gutter: #F7D8D2;
+      --alert:      #A83028;
+      --alert-bg:   #FCEFEC;
       --link:       #1F5FBF;
+      --amber:      #855300;
       --found:      rgba(31,95,191,0.16);
       --backdrop:   rgba(21,25,23,0.35);
       --mark-bg:    #151917;
@@ -120,12 +110,12 @@
       -webkit-text-size-adjust: 100%;
     }
     button { font: inherit; color: inherit; }
-    /* One link style everywhere: ink, a thin underline in the link color, solid on hover. */
+    /* The link style: ink, a thin underline in the link color, solid on hover. The daily pages have their own (.md.daily). */
     a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--underline); }
     a:hover { text-decoration-color: var(--link); }
     :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
     /* A heading that code moved the focus to (a new page, a contents jump) shows no ring. */
-    h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus, mark.found:focus { outline: none; }
+    h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus, h4[tabindex="-1"]:focus, mark.found:focus { outline: none; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     /* The first Tab stop: past the navigation, to the page. Shown only while focused. */
     #skipBtn {
@@ -194,11 +184,6 @@
     /* A live page this day has not got: in its place, not a link. */
     .tab.off { color: var(--off); }
     .tab .short { display: none; }
-    .tab .signs { display: flex; gap: 6px; font-family: var(--mono); font-size: 13px; font-weight: 600; }
-    /* No count shown: no empty flex item, which would still take the tab's gap. */
-    .tab .signs:not(:has(> :not([hidden]))) { display: none; }
-    .tab .add { color: var(--added); }
-    .tab .gone { color: var(--removed); }
 
     /* ── The contents of a long report, under the page list ── */
     #rail:empty { display: none; }
@@ -208,6 +193,7 @@
     .toc-rail a:hover { color: var(--text); }
     .toc-rail a.here { color: var(--text); border-left-color: var(--text); }
     .toc-rail li.sub a { padding-left: 24px; font-size: 13px; }
+    .toc-rail li.sub2 a { padding-left: 36px; font-size: 13px; }
 
     #page { min-width: 0; padding: 40px 0 40px; }
     .note { color: var(--muted); font-size: 15px; padding: 48px 0; }
@@ -237,33 +223,31 @@
     .item-title { display: block; font-size: 15px; }
     .hint { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
 
-    /* ── Highlights: a diff hunk, + for what arrived, − for what is going away. Each row has a
-       faint fill in its sign's color; the sign stands in a stronger gutter cell. ── */
-    ul.hl { list-style: none; max-width: var(--measure); }
-    ul.hl > li { position: relative; padding: 5px 10px 5px var(--gutter); border-radius: 4px; }
-    ul.hl > li + li { margin-top: 2px; }
-    ul.hl.gutter > li { padding-left: calc(var(--gutter) + 10px); background: var(--added-bg); }
-    ul.hl.gutter > li::before {
-      content: '+'; position: absolute; left: 0; top: 0; bottom: 0; width: var(--gutter); padding-top: 5px; text-align: center;
-      font-family: var(--mono); font-weight: 600; color: var(--added); background: var(--added-gutter); border-radius: 4px 0 0 4px;
-    }
-    ul.hl.gutter > li.gone { background: var(--removed-bg); }
-    ul.hl.gutter > li.gone::before { content: '−'; color: var(--removed); background: var(--removed-gutter); }
-    /* On the overview a highlight is a link to its report as a whole row: underlined only on
-       hover or focus, so a column of highlights does not read as a wall of underlines. */
-    ul.hl > li > a[data-jump], ul.hl a.hl-link { text-decoration: none; color: inherit; }
-    ul.hl > li > a[data-jump]:hover, ul.hl > li > a[data-jump]:focus-visible,
-    ul.hl a.hl-link:hover, ul.hl a.hl-link:focus-visible { text-decoration: underline; text-decoration-color: var(--link); }
+    /* ── Highlights (editorialList in daily.js): headlines between subtle rules, the same on every
+       report and the overview; one about something going away says so above its text. ── */
+    ul.headlines { list-style: none; padding: 0; max-width: var(--measure); }
+    ul.headlines > li { position: relative; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 17px; font-weight: 500; line-height: 1.45; }
+    ul.headlines > li > p { margin: 0; }
+    ul.headlines > li.gone::before { content: 'Going away'; display: block; font-size: 13px; color: var(--amber); }
+    /* A whole-row link is underlined only on hover or focus, so a column of highlights does not
+       read as a wall of underlines. The arrow: down the page, or to another one. */
+    ul.headlines a.hl-link { display: block; padding-right: 28px; color: var(--text); text-decoration: none; }
+    ul.headlines a.hl-link::after { content: '↓'; position: absolute; right: 4px; top: 12px; color: var(--link); }
+    .overview ul.headlines a.hl-link::after { content: '→'; }
+    ul.headlines a.hl-link:hover, ul.headlines a.hl-link:focus-visible { text-decoration: underline; text-decoration-color: var(--link); }
     /* A Highlight with links of its own, or a sentence of a prose Highlights: a small link after it. */
     a.hl-jump { margin-left: 4px; text-decoration: none; font-family: var(--mono); }
-    /* Days before the signs: a plain list, no gutter. */
-    ul.hl:not(.gutter) > li { padding-left: 0; }
+    ul.headlines > li:has(a.hl-jump) { padding-right: 32px; }
+    ul.headlines a.hl-jump { position: absolute; right: -4px; top: 6px; margin: 0; padding: 6px 8px; font-family: inherit; }
 
     /* ── Overview ── */
+    .overview { overflow-wrap: anywhere; }
     .ov-head h1 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
     /* The nearest dated item, for the widths without Coming up beside the highlights. */
     .next-date { margin-top: 12px; max-width: var(--measure); font-size: 14px; color: var(--muted); }
-    .next-date time { font-family: var(--mono); color: var(--text); margin-right: 6px; }
+    .next-date time { font-family: var(--mono); margin-right: 6px; }
+    /* Coming up's dates are dates to act on, wherever the overview lists them. */
+    .next-date time, .ov-aside time, .more time { color: var(--amber); }
     .next-date a { color: var(--text); }
     .next-date button { margin-left: 6px; min-height: 24px; border: 0; background: none; color: var(--muted); cursor: pointer; text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
     .next-date button:hover { color: var(--text); }
@@ -321,15 +305,13 @@
     .md strong { font-weight: 600; }
     /* The Markdown's rules sit before headings, whose spacing already separates the sections. */
     .md hr { display: none; }
-    .md ul:not(.hl), .md ol { padding-left: 22px; margin-bottom: 12px; }
+    .md ul:not(.headlines), .md ol { padding-left: 22px; margin-bottom: 12px; }
     .md li { margin-bottom: 6px; }
     .md li > ul, .md li > ol { margin-top: 6px; margin-bottom: 0; }
-    .md ul.hl { margin-bottom: 12px; }
-    .md ul.hl > li { margin-bottom: 0; }
     .md blockquote { border-left: 2px solid var(--rule); padding: 4px 16px; margin: 12px 0; color: var(--muted); }
-    /* The security banner (SECURITY.bannerMarker lines, src/security/banner.ts): read at full contrast,
-       on a raised ground. Not red: red is a diff's going-away side here. */
-    .md blockquote.banner, .ov-banner { border-left: 3px solid var(--text); background: var(--raised); color: var(--text); padding: 8px 16px; border-radius: 0 6px 6px 0; }
+    /* The security banner (SECURITY.bannerMarker lines, src/security/banner.ts): the one red block,
+       its text at full contrast. */
+    .md blockquote.banner, .ov-banner { border: 1px solid var(--alert); border-left-width: 4px; background: var(--alert-bg); color: var(--text); padding: 8px 16px; border-radius: 0 6px 6px 0; }
     .md blockquote.banner p { margin-bottom: 4px; }
     .md blockquote.banner p:last-child { margin-bottom: 0; }
     .ov-banner { margin-top: 16px; max-width: var(--measure); list-style: none; font-size: 15px; }
@@ -370,6 +352,8 @@
     .md table.stack td.title { order: 1; flex-basis: 100%; font-size: 15px; color: var(--text); }
     .md table.stack td.prose { order: 2; flex-basis: 100%; margin-top: 2px; font-size: 15px; color: var(--text); }
     .md table.stack td:empty, .md table.stack td.blank { display: none; }
+    /* Action required and Coming up (decorateReport), on every page that has them. */
+    .md table.deadlines td.date { color: var(--amber); }
     .md details { border: 1px solid var(--rule); border-radius: 6px; margin: 10px 0; overflow: hidden; }
     .md summary {
       cursor: pointer; padding: 8px 14px; font-size: 14px; color: var(--muted);
@@ -380,29 +364,81 @@
     .md summary::before { content: '▶'; font-size: 8px; flex-shrink: 0; }
     .md details[open] summary::before { content: '▼'; }
     .md summary:hover { color: var(--text); }
-    .md details:not(.sec) > *:not(summary) { padding: 12px 14px; }
-    /* A section of a daily page's full coverage, folded (foldSections): its heading is the summary. */
-    .md details.sec { border: 0; border-top: 1px solid var(--rule); border-radius: 0; margin: 0; overflow: visible; }
-    .md details.sec[open] { padding-bottom: 20px; }
-    .md details.sec:not(:has(+ hr + details.sec)) { border-bottom: 1px solid var(--rule); margin-bottom: 24px; }
-    .md .sec-bar + details.sec { margin-top: 8px; }
-    .md details.sec > summary { padding: 12px 0; background: none; color: var(--text); }
-    .md details.sec > summary::after { content: attr(data-count); margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--muted); }
-    .md details.sec > summary > h2 { margin: 0; font-size: 18px; }
-    .md details.sec > summary:hover > h2 { text-decoration: underline; text-decoration-color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    .md details.sec > h3:first-of-type { margin-top: 12px; }
-    .md .sec-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 40px; font-size: 14px; color: var(--muted); }
-    .md .sec-bar button { border: 0; background: none; min-height: 24px; cursor: pointer; color: var(--text); text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
+    .md details:not(.fold) > *:not(summary) { padding: 12px 14px; }
     /* The contents list inside the page: for the widths without the page column. */
     .md details.toc { display: none; margin: 20px 0 0; }
     .md details.toc > *:not(summary) { padding: 8px 14px 8px 34px; margin: 0; }
     .md details.toc li { margin-bottom: 2px; }
     .md details.toc li.sub { margin-left: 16px; list-style: circle; }
+    .md details.toc li.sub2 { margin-left: 32px; list-style: circle; }
     .md details.toc a { text-decoration: none; }
+    /* A search can match the original wording of a shortened source title. */
+    .md .sr:has(mark.found) { display: contents; white-space: normal; }
     .md mark, .hit mark { background: var(--found); color: inherit; border-radius: 2px; }
     /* The entry a Highlight opened, marked for a moment (showEntry). */
     .md [data-entry] { transition: background-color 0.6s, outline-color 0.6s; outline: 2px solid transparent; outline-offset: 2px; border-radius: 4px; }
     .md [data-entry].entry-hit { background-color: var(--found); outline-color: var(--link); }
+
+    /* ── A daily page (presentDaily): Highlights, Action required, Updates, Community, About this
+       digest. Scoped to .daily: the weekly pages and the archive keep the styles above. ── */
+    .md.daily { --measure: 45rem; }
+    .md.daily h1 { font-size: 31px; }
+    .md.daily h2 { font-size: 22px; margin: 48px 0 8px; }
+    .md.daily h3 { font-size: 18px; margin: 28px 0 4px; }
+    .md.daily h4 { font-size: 17px; color: var(--text); margin: 20px 0 2px; }
+    /* A heading that only names the group its products or stories are in. */
+    .md.daily h3.kicker { font-size: 14px; font-weight: 500; color: var(--muted); margin-top: 20px; }
+    .md.daily a { color: var(--link); text-decoration: none; }
+    .md.daily a:hover, .md.daily a:focus-visible { text-decoration: underline; text-decoration-color: currentColor; }
+    .md.daily .table-wrap:has(table.stack) { margin: 0; overflow: visible; }
+    .md.daily .table-wrap.wide { overflow-x: auto; }
+    .md.daily p.aside { font-size: 14px; color: var(--muted); }
+    /* A list of updates: headlines between subtle rules, as Highlights are. */
+    .md.daily ul.updates { list-style: none; padding: 0; margin: 0; }
+    .md.daily ul.updates > li { position: relative; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .md.daily ul.updates p { margin: 0; }
+    .md.daily .headline { font-size: 17px; line-height: 1.45; }
+    /* A repo entry's kind ("Release:", "Hot issue: #123:") as a line of its own; a release named
+       by its version alone opens with its project (labelEntry). */
+    .md.daily .entry-label { display: block; font-size: 13px; color: var(--muted); }
+    .md.daily .entry-label strong { font-weight: 500; }
+    .md.daily a[data-project]::before { content: attr(data-project) ' '; }
+    /* A row: its title, its short cells, then its prose. */
+    .md.daily table.stack { border-top: 0; font-size: 16px; }
+    .md.daily table.stack tr { position: relative; gap: 2px 12px; padding: 12px 0; }
+    .md.daily table.stack td { order: 1; font-size: 13px; }
+    .md.daily table.stack td.title { order: 0; font-size: 17px; font-weight: 500; line-height: 1.45; }
+    .md.daily table.stack td.prose { order: 2; margin-top: 0; font-size: 16px; line-height: 1.6; }
+    /* A vague title (foldRow): its summary's first sentence is the headline, and the title stays
+       under it as the source, beside the row's short cells. Too long for a headline, the sentence
+       stands in full under the title. */
+    .md.daily table.stack tr.lead td.prose { order: 0; }
+    .md.daily table.stack tr.lead .headline { font-weight: 500; }
+    .md.daily table.stack tr.lead td.title { order: 1; flex-basis: auto; font-size: 13px; font-weight: 400; line-height: 1.5; }
+    /* Dated reminders: the date leads its row. */
+    .md.daily table.dated tr { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 2px 16px; }
+    .md.daily table.dated td { grid-column: 2; }
+    .md.daily table.dated td.date { grid-column: 1; grid-row: 1 / span 3; font-size: 14px; font-weight: 600; line-height: 1.75; color: var(--amber); }
+    .md.daily .act-now table.dated tr { padding-left: 14px; border-left: 3px solid var(--amber); }
+    .md.daily .act-now table.dated td.date { font-size: 16px; line-height: 1.55; }
+    /* What waits for the reader: the rest of a group, an item's details, About this digest. */
+    .md.daily details.fold { border: 0; border-radius: 0; margin: 0; overflow: visible; }
+    .md.daily details.fold > summary { min-height: 24px; padding: 10px 0; background: none; font-size: 14px; color: var(--link); }
+    .md.daily details.fold > summary:hover { text-decoration: underline; }
+    .md.daily details.fold > summary::before {
+      content: ''; width: 7px; height: 7px; margin: 0 3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg);
+    }
+    .md.daily details.fold[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
+    .md.daily details.fold > p { margin: 12px 0; }
+    /* An item's toggle stands at the end of its title line, so it stays put when it opens. Its
+       label is CSS (and aria-label): search reads the page's text. */
+    .md.daily :is(ul.updates > li, table.stack tr):has(details.detail) { padding-right: 84px; }
+    .md.daily details.detail > summary { position: absolute; top: 10px; right: 0; padding: 2px 0; font-size: 13px; color: var(--muted); }
+    .md.daily details.detail > summary::after { content: 'Details'; }
+    .md.daily details.detail > div { padding-top: 6px; margin-right: -84px; font-size: 16px; line-height: 1.6; }
+    .md.daily details.about { margin-top: 48px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+    .md.daily details.about > summary { color: var(--muted); }
+    .md.daily details.about dl.report-end { margin: 12px 0; padding: 0; border: 0; }
 
     /* Weekly Diff is an article: the serif, at the same measure. Its italics are the writer's
        interpretation. */
@@ -485,13 +521,11 @@
       .tab { padding: 4px 0; margin: 0; border-radius: 0; font-size: 15px; }
       a.tab:hover { background: none; text-decoration: underline; text-decoration-color: var(--link); }
       .tab[aria-current] { background: none; box-shadow: inset 0 -2px 0 var(--text); }
-      .tab .signs { margin-left: -4px; }
       #rail { display: none; }
       .md details.toc { display: block; }
     }
     /* ── Phone ── */
     @media (max-width: 680px) {
-      :root { --gutter: 24px; }
       .brand span, .act-search span, .act-search kbd, #foot .keys, #dayLabel .yr { display: none; }
       .brand { margin-right: 4px; }
       .act-search { border-color: transparent; padding: 0; justify-content: center; }
@@ -506,6 +540,16 @@
       .md { font-size: 15px; }
       .md h2 { font-size: 20px; margin-top: 36px; }
       .md.article { font-size: 17px; }
+      .md.daily { font-size: 16px; }
+      .md.daily h1 { font-size: 30px; }
+      .md.daily h2 { font-size: 21px; margin-top: 40px; }
+      /* The date goes above its item, and an item's toggle is its arrow alone. */
+      .md.daily table.dated tr { display: flex; }
+      .md.daily table.dated td.date { order: -1; flex-basis: 100%; }
+      .md.daily :is(ul.updates > li, table.stack tr):has(details.detail) { padding-right: 36px; }
+      .md.daily details.detail > summary { width: 36px; min-height: 36px; top: 6px; justify-content: center; }
+      .md.daily details.detail > summary::after { content: none; }
+      .md.daily details.detail > div { margin-right: -36px; }
       /* A table that compares numbers stacks too on a phone, every short cell with its column's name. */
       .md table.cmp, .md table.cmp tbody { display: block; }
       .md table.cmp { border-top: 1px solid var(--rule); }
@@ -525,6 +569,10 @@
       #dayBtn { padding: 0 6px; }
       #dayBtn svg { display: none; }
       #latestLink { margin-left: 4px; }
+    }
+    /* The button retains the full date in its accessible name. */
+    @media (max-width: 360px) {
+      #dayLabel .weekday { display: none; }
     }
     /* "Back to latest" in full needs about 430 px of bar; below that, with a margin, "Latest". */
     @media (max-width: 460px) {
@@ -626,6 +674,8 @@
 
   <noscript><p class="wrap note">Daily Diff loads its reports with JavaScript. Without it, read them as <a href="https://github.com/dboeter/daily-diff/tree/main/digests">Markdown files on GitHub</a>.</p></noscript>
 
+<script src="./daily.js"></script>
+<script src="./report-data.js"></script>
 <script>
 marked.use({ breaks: true, gfm: true });
 
@@ -637,7 +687,10 @@ DOMPurify.addHook('uponSanitizeElement', (node, data) => {
 });
 
 function renderMarkdown(raw) {
-  const html = marked.parse(raw);
+  return sanitizeReport(marked.parse(raw));
+}
+
+function sanitizeReport(html) {
   return DOMPurify.sanitize(html, {
     ADD_TAGS: ['details', 'summary'],
     ADD_ATTR: ['open'],
@@ -841,7 +894,7 @@ function searchLines(md) {
         .replace(/(\*{1,3})(?=\S)([^*]*?\S)\1/g, '$2')
         .replace(/\*\*/g, '')
         .replace(/\u0000(\d+)\u0000/g, (_, n) => codes[n])
-        // The list marker, and the going-away sign the page moves into the gutter.
+        // The list marker, and the going-away sign the page shows as a label.
         .replace(/^\s*(#{1,6}|[-*>]|\d+\.)\s+(− )?/, '')
         .trim();
       // A bare ">" separates the banner's paragraphs (renderBanner): no text on the page.
@@ -888,7 +941,7 @@ function applySearch(query) {
   const reportsText = `${hits.length} report${hits.length === 1 ? '' : 's'} on ${days.size} day${days.size === 1 ? '' : 's'}`;
   setSearchStatus(`${reportsText}${hits.length > MAX_HITS ? `; the newest ${MAX_HITS} are listed` : ''}${missing}`);
   searchResults.innerHTML = hits.slice(0, MAX_HITS).map(({ date, report, count, line }) =>
-    `<li class="hit"><a href="#${pageKey(date, report)}">` +
+    `<li class="hit"><a href="#${pageKey(date, report)}" data-line="${escapeHtml(line.text)}">` +
       `<span class="meta"><span class="hit-name">${escapeHtml(LABELS[report] || report)}</span>` +
       `<time datetime="${date}">${dayLabel(date, true)}</time>` +
       `<span>${count} match${count === 1 ? '' : 'es'}</span></span>` +
@@ -992,7 +1045,7 @@ searchInput.addEventListener('keydown', (e) => {
 searchResults.addEventListener('click', (e) => {
   const a = e.target.closest('a[href]');
   if (!a) return;
-  pendingFind = { needle: searchQuery.trim().toLowerCase(), key: a.getAttribute('href').slice(1) };
+  pendingFind = { needle: searchQuery.trim().toLowerCase(), line: a.dataset.line, key: a.getAttribute('href').slice(1) };
   // The page already shown fires no hashchange: find the match in it, once the dialog has
   // closed and given the focus back, so the focus then moves to the match. While a page is
   // loading, the match waits for the load this click starts or joins (loadReport).
@@ -1000,13 +1053,14 @@ searchResults.addEventListener('click', (e) => {
 });
 
 /**
- * Marks the first match of the search a result came from, and scrolls to it. The search index is
+ * Marks the match a search result quotes, else the page's first, and scrolls to it: a daily page
+ * shows its sections in another order than its Markdown (presentDaily). The search index is
  * the Markdown without its markup, so a match may run through a link, bold or code on the page:
  * it is looked for in each block's whole text, and marked in every text node it runs through.
  * A date the page shows as "16 Nov" is found by its ISO form in the <time> element.
  */
 function findOnPage() {
-  const needle = pendingFind?.key === shownKey ? pendingFind.needle : null;
+  const { needle, line } = pendingFind?.key === shownKey ? pendingFind : {};
   pendingFind = null;
   const root = document.querySelector('#content .md');
   if (!needle || !root) return;
@@ -1029,35 +1083,43 @@ function findOnPage() {
     range.surroundContents(mark);
     return mark;
   };
+  const matches = [];
   // No h1: the search index leaves the report's title out, so a match there is never the one listed.
   for (const block of root.querySelectorAll('h2, h3, h4, p, li, td, summary, pre')) {
-    if (block.closest('.toc, .report-end')) continue;
+    // data-ui: a label this page adds, which the Markdown has not.
+    if (block.closest('.toc, .report-end, [data-ui]')) continue;
     // Not shown at this width (a stacked table's empty cell), unless a collapsed block holds it.
     if (!block.getClientRects().length && !block.closest('details:not([open])')) continue;
     // A date cell shows "16 Nov", and the index has its ISO form, which is in the <time>
     // element: that form decides ("17" and "11-16" match, "nov" does not), and the label is marked.
     const time = block.querySelector('time[datetime]');
-    if (time) {
-      if (!time.getAttribute('datetime').includes(needle) || time.firstChild?.nodeType !== Node.TEXT_NODE) continue;
-      show(wrap(time.firstChild, 0, time.firstChild.length));
-      return;
-    }
-    const at = block.textContent.toLowerCase().indexOf(needle);
-    if (at === -1) continue;
-    // The text nodes the match runs through, each with the part of it that is the match.
-    const parts = [];
-    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-    let pos = 0;
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      const from = Math.max(at, pos);
-      const to = Math.min(at + needle.length, pos + node.length);
-      if (from < to) parts.push([node, from - pos, to - pos]);
-      pos += node.length;
-    }
-    const marks = parts.map(([node, from, to]) => wrap(node, from, to));
-    if (marks.length) show(marks[0]);
+    if (time && time.firstChild?.nodeType !== Node.TEXT_NODE) continue;
+    const text = time ? time.getAttribute('datetime') : block.textContent;
+    const at = text.toLowerCase().indexOf(needle);
+    if (at !== -1) matches.push({ block, time, text, at });
+  }
+  const flat = (s) => s.replace(/\s+/g, ' ').trim();
+  const hit = matches.find((m) => line && flat(m.text) === flat(line)) ?? matches[0];
+  if (!hit) return;
+  const { block, time, at } = hit;
+  if (time) {
+    show(wrap(time.firstChild, 0, time.firstChild.length));
     return;
   }
+  // The text nodes the match runs through, each with the part of it that is the match.
+  const parts = [];
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  let pos = 0;
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const from = Math.max(at, pos);
+    const to = Math.min(at + needle.length, pos + node.length);
+    if (from < to) parts.push([node, from - pos, to - pos]);
+    pos += node.length;
+  }
+  const marks = parts.map(([node, from, to]) => wrap(node, from, to));
+  // A match can run from an item's headline into its collapsed details.
+  marks.forEach(reveal);
+  if (marks.length) show(marks[0]);
 }
 
 /** Opens every collapsed block around an element, so it can be scrolled to. */
@@ -1069,8 +1131,7 @@ function setContent(html) {
   document.getElementById('content').innerHTML = html;
 }
 
-// A report's text, fetched once: the page list counts every listed report's highlights on each
-// page change, and opening one reads it again. A failed fetch is not kept, so the next asks again.
+// Cache Markdown for the archive, weekly reports and daily pages without structured data.
 const reportTexts = new Map();
 function reportText(date, report) {
   const key = `${date}/${report}`;
@@ -1187,7 +1248,7 @@ function syncShell(date, report) {
   const isDay = ISO_DATE.test(date);
   // The year is hidden on a phone; the archive and the page title carry it.
   document.getElementById('dayLabel').innerHTML = isDay
-    ? `${escapeHtml(dayLabel(date, false))}<span class="yr"> ${escapeHtml(date.slice(0, 4))}</span>`
+    ? `${escapeHtml(dayLabel(date, false)).replace(/^(\S+ )/, '<span class="weekday">$1</span>')}<span class="yr"> ${escapeHtml(date.slice(0, 4))}</span>`
     : escapeHtml(date);
   document.getElementById('dayBtn').setAttribute('aria-label', `${isDay ? dayLabel(date, true) : date}: open the archive`);
   const latest = document.getElementById('latestLink');
@@ -1208,8 +1269,7 @@ function syncShell(date, report) {
     // A weekly page of another day says which, off screen and on hover: its group's name has no date.
     const from = d === date ? '' : escapeHtml(dayLabel(d, d.slice(0, 4) !== date.slice(0, 4)));
     return `<a class="tab" href="#${pageKey(d, id)}" data-id="${escapeHtml(id ?? '')}"${d === date && id === report ? ' aria-current="page"' : ''}${from ? ` title="${escapeHtml(name)} of ${from}"` : ''}>` +
-      `${labels}${from ? `<span class="sr">, ${from}</span>` : ''}<span class="signs">` +
-      '<span class="add" hidden></span><span class="gone" hidden></span></span></a>';
+      `${labels}${from ? `<span class="sr">, ${from}</span>` : ''}</a>`;
   };
   const live = livePages();
   const own = entry ? entry.reports.filter((id) => !WEEKLY.includes(id) && !live.includes(id)) : [];
@@ -1220,57 +1280,12 @@ function syncShell(date, report) {
     // The group's name has no date, which read as stale by the end of the week: "Weekly" for
     // the day's own pages, "Latest weekly" for another day's.
     (week.length ? `<div class="grp"><p class="grp-name">${week.every((w) => w.date === date) ? 'Weekly' : 'Latest weekly'}</p>${week.map((w) => tab(w.date, w.id, true)).join('')}</div>` : '');
-  markSigns();
 
   calDlg.querySelectorAll('a.cal-day').forEach((a) => {
     if (a.dataset.date === date) a.setAttribute('aria-current', 'date'); else a.removeAttribute('aria-current');
   });
   const name = report ? LABELS[report] || report : OVERVIEW_LABEL;
   document.title = isDay ? `${name}, ${dayLabel(date, true)} | Daily Diff` : 'Daily Diff';
-}
-
-/**
- * Marks each page in the list with the count of its highlights by sign, like a pull request's
- * +x −y (a zero is left out), from the page itself: the signed list under its Highlights heading,
- * counted as the page shows it (highlights.json holds only the first two, and a prose section has
- * no signs). The week group's pages are another day's.
- */
-async function markSigns() {
-  for (const a of document.querySelectorAll('#tabList a.tab')) {
-    const [day, id] = a.getAttribute('href').slice(1).split('/');
-    if (!id || day < SIGNED_SINCE) continue;
-    const { added, going } = await highlightCounts(day, id);
-    const count = (el, n, sign, what) => {
-      el.hidden = n === 0;
-      el.title = `${n} ${what}`;
-      el.innerHTML = `<span aria-hidden="true">${sign}${n}</span><span class="sr">, ${n} ${what}</span>`;
-    };
-    count(a.querySelector('.add'), added, '+', 'new');
-    count(a.querySelector('.gone'), going, '−', 'going away');
-  }
-}
-
-// A report's highlight counts, worked out once: the page list is rebuilt on every page change.
-const highlightCountCache = new Map();
-async function highlightCounts(day, id) {
-  const key = `${day}/${id}`;
-  if (highlightCountCache.has(key)) return highlightCountCache.get(key);
-  let list;
-  try {
-    // A template's content is inert: no image of the report loads for this count.
-    const tpl = document.createElement('template');
-    tpl.innerHTML = `<div>${renderMarkdown(await reportText(day, id))}</div>`;
-    list = highlightsList(tpl.content.firstElementChild);
-  } catch {
-    // No count for a report that did not load, and none kept: the next page change asks again.
-    return { added: 0, going: 0 };
-  }
-  if (list) gutterList(list);
-  const items = list ? [...list.children] : [];
-  const going = items.filter((li) => li.classList.contains('gone')).length;
-  const counts = { added: items.length - going, going };
-  highlightCountCache.set(key, counts);
-  return counts;
 }
 
 /**
@@ -1324,10 +1339,10 @@ const STORY_SOURCES = { hn: 'Hacker News', lobsters: 'Lobste.rs', devto: 'Dev.to
 const EDITION_FILE = 'daily.md';
 
 /** The edition as `{ title, body, hasBanner }`, the body sanitized HTML, the title empty without a headline; null when the file is missing or has no H1. */
-function readEdition(md, date) {
-  if (typeof md !== 'string' || !/^# \S/m.test(md)) return null;
+function readEdition(html, date) {
+  if (!html) return null;
   const tpl = document.createElement('template');
-  tpl.innerHTML = renderMarkdown(md);
+  tpl.innerHTML = html;
   const root = tpl.content;
   const h1 = root.querySelector('h1');
   if (!h1) return null;
@@ -1353,31 +1368,29 @@ async function renderOverview(date) {
   if (!entry) throw new Error('unknown date');
   const [highlights, talkedFile, comingUp, entriesFile, editionFile] = await Promise.all([
     ...['highlights.json', 'talked-about.json', 'coming-up.json', HIGHLIGHT_ENTRIES].map((name) => dayFile(date, name)),
-    entry.daily ? dayFile(date, EDITION_FILE) : null,
+    entry.daily ? editionHtml(date) : null,
   ]);
   // Links from the JSON files reach this HTML without DOMPurify: only http(s) becomes a link.
   const link = (url, text) => /^https?:\/\//i.test(url) ? `<a href="${escapeHtml(url)}">${escapeHtml(text)}</a>` : escapeHtml(text);
-  const signed = date >= SIGNED_SINCE;
   const groups = entry.reports.map((id) => {
     const href = `#${pageKey(date, id)}`;
     // A day before the page-id rename keys its highlights by the old file names.
     const own = highlights?.[entry.files[id]];
     const items = Array.isArray(own) ? own.filter((h) => typeof h === 'string') : [];
     const links = highlightLinks(entriesFile, entry.files[id]);
-    // From SIGNED_SINCE a highlight that opens with the going-away sign is −, the rest +. One with
-    // its entry (highlight-entries.json) links that entry; one without opens the report at the
-    // section it names (jumpTarget). A prose Highlights item holds sentences: its first one's entry.
+    // The list a report's own Highlights use (editorialList). A highlight with its entry
+    // (highlight-entries.json) links that entry; one without opens the report at the section it
+    // names (jumpTarget). A prose Highlights item holds sentences: its first one's entry.
     const line = (h) => {
-      const gone = signed && h.startsWith(`${GOING_AWAY} `);
-      const text = gone ? h.slice(GOING_AWAY.length + 1) : h;
+      const { gone, text } = splitSign(h);
       const at = (links.find((l) => l.text === h) ?? links.find((l) => h.startsWith(l.text)))?.entry;
       const a = at
         ? `<a href="${entryHref(date, id, at)}" class="hl-link">`
-        : `<a href="${href}" data-jump>`;
+        : `<a href="${href}" class="hl-link" data-jump>`;
       return `<li${gone ? ' class="gone"' : ''}>${a}${escapeHtml(text)}</a></li>`;
     };
     const lines = items.length
-      ? `<ul class="hl${signed ? ' gutter' : ''}">${items.map(line).join('')}</ul>`
+      ? `<ul class="headlines">${items.map(line).join('')}</ul>`
       : highlights ? '<p class="none">No highlights picked.</p>' : '';
     return `<section class="group"><h2><a href="${href}">${escapeHtml(LABELS[id] || id)}</a></h2>${lines}</section>`;
   });
@@ -1446,7 +1459,8 @@ async function renderOverview(date) {
 }
 
 /**
- * The section of a report a highlight is about: the `###` heading (a project) whose name appears
+ * The section of a report a highlight is about: the `###` heading (a project, an h4 on a daily
+ * page: presentUpdates) whose name appears
  * whole in the highlight first, the longer name first at one place ("Oh My Pi" before "Pi"); null
  * when none does. On the 14 days to 2026-12-06, 31 of 87 highlights matched a heading, none wrongly.
  */
@@ -1454,8 +1468,8 @@ function jumpTarget(root, text) {
   let best = null;
   let at = Infinity;
   let length = 0;
-  for (const h of root.querySelectorAll('h3')) {
-    if (h.closest('details:not(.sec)')) continue;
+  for (const h of root.querySelectorAll(root.classList.contains('daily') ? 'h4' : 'h3')) {
+    if (h.closest('details:not(.fold)')) continue;
     const name = h.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim();
     const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const m = name && new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=$|[^\\p{L}\\p{N}])`, 'u').exec(text);
@@ -1504,11 +1518,6 @@ function pagerHtml(date, report) {
 
 // Weekly Diff: the one report that is an article (REPORTS in src/core/strings.ts), set as one.
 const ARTICLE_REPORT = 'weekly';
-
-// Highlights carry the gutter sign (GOING_AWAY in src/core/strings.ts) from this date on: it opens
-// one going away, the rest are additions. Earlier days have no signs, so no gutter.
-const SIGNED_SINCE = '2026-10-24';
-const GOING_AWAY = '−';
 
 // The entry each Highlight is based on, by page (src/reports/prompts-pages.ts, highlightEntriesFile).
 const HIGHLIGHT_ENTRIES = 'highlight-entries.json';
@@ -1579,7 +1588,8 @@ function highlightsSection(root) {
 /**
  * Links each Highlight to its entry (`links`, highlightLinks): a bullet without links of its own
  * becomes the link, one with links (and each sentence of a prose Highlights) gets a small link
- * after it. A Highlight without an entry, or whose entry the page lacks, stays as it is.
+ * after it. A Highlight without an entry, or whose entry the page lacks, stays as it is. On a
+ * daily page a prose Highlights becomes a list, one item per text the file has (proseList).
  */
 function linkHighlights(root, date, report, links) {
   const blocks = highlightsSection(root);
@@ -1594,25 +1604,26 @@ function linkHighlights(root, date, report, links) {
     a.title = 'Go to its entry';
     return a;
   };
+  const linkItem = (li, entry) => {
+    if (!known(entry)) return;
+    // A loose list (blank lines between items) wraps each item's text in a <p>.
+    const box = li.firstElementChild?.tagName === 'P' ? li.firstElementChild : li;
+    if (box.querySelector('a')) {
+      box.append(jumpLink(entry));
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = entryHref(date, report, entry);
+    a.className = 'hl-link';
+    a.append(...box.childNodes);
+    box.append(a);
+  };
   const list = blocks.find((el) => el.tagName === 'UL');
   if (list) {
-    [...list.children].forEach((li, i) => {
-      const entry = links[i]?.entry;
-      if (!known(entry)) return;
-      // A loose list (blank lines between items) wraps each item's text in a <p>.
-      const box = li.firstElementChild?.tagName === 'P' ? li.firstElementChild : li;
-      if (box.querySelector('a')) {
-        box.append(jumpLink(entry));
-        return;
-      }
-      const a = document.createElement('a');
-      a.href = entryHref(date, report, entry);
-      a.className = 'hl-link';
-      a.append(...box.childNodes);
-      box.append(a);
-    });
+    [...list.children].forEach((li, i) => linkItem(li, links[i]?.entry));
     return;
   }
+  const asList = root.classList.contains('daily');
   // Prose: each link's text is a stretch of the paragraph; the link goes after its end. Compared
   // as plainText (src/reports/prompts-pages.ts) writes it: no ⚠️, one space for any run of white
   // space. A text the page renders otherwise mid-sentence (a label with brackets, an escape) is
@@ -1624,7 +1635,7 @@ function linkHighlights(root, date, report, links) {
     const origin = plain.at.map((i) => offsets[i]);
     const found = [];
     for (const { text, entry } of links) {
-      if (!known(entry)) continue;
+      if (!asList && !known(entry)) continue;
       const want = plainOf(text).text;
       let end = shown.indexOf(want);
       if (end >= 0) end += want.length;
@@ -1636,8 +1647,43 @@ function linkHighlights(root, date, report, links) {
       if (end > 0) found.push({ at: origin[end - 1] + 1, entry });
     }
     // Last first: each inserted ↓ shifts the text after it.
-    found.sort((a, b) => b.at - a.at).forEach(({ at, entry }) => insertAt(p, at, jumpLink(entry)));
+    found.sort((a, b) => b.at - a.at);
+    if (!asList) found.forEach(({ at, entry }) => insertAt(p, at, jumpLink(entry)));
+    else if (found.length) proseList(p, found).forEach(([li, entry]) => linkItem(li, entry));
   }
+}
+
+/**
+ * Replaces a paragraph with a list: an item up to each of `ends` (`{ at, entry }`, last first) and
+ * one for the text after them. Returns each item with its entry. The nodes move, so links and code stay.
+ */
+function proseList(p, ends) {
+  const entries = new Map();
+  for (const { at, entry } of ends) {
+    const end = document.createElement('i');
+    insertAt(p, at, end);
+    // Inside bold or the like: that sentence stays with the next one.
+    if (end.parentNode === p) entries.set(end, entry);
+    else end.remove();
+  }
+  const ul = document.createElement('ul');
+  const items = [];
+  let li = document.createElement('li');
+  const close = (entry) => {
+    if (!li.textContent.trim()) return;
+    while (!li.firstChild.textContent.trim()) li.firstChild.remove();
+    if (li.firstChild.nodeType === Node.TEXT_NODE) li.firstChild.data = li.firstChild.data.trimStart();
+    ul.append(li);
+    items.push([li, entry]);
+    li = document.createElement('li');
+  };
+  for (const node of [...p.childNodes]) {
+    if (entries.has(node)) close(entries.get(node));
+    else li.append(node);
+  }
+  close(null);
+  p.replaceWith(ul);
+  return items;
 }
 
 /**
@@ -1707,10 +1753,13 @@ function insertAt(root, offset, node) {
 /** Scrolls a report's entry into view and marks it for a moment; false when the page has no such entry. */
 let entryHitTimer = 0;
 function showEntry(entry) {
-  const el = document.querySelector(`#content .md [data-entry="${entry}"]`);
+  // An update may also have a later deadline. Prefer the already visible copy.
+  const copies = [...document.querySelectorAll(`#content .md [data-entry="${entry}"]`)];
+  const el = copies.find((item) => !item.closest('details:not([open])')) ?? copies[0];
   if (!el) return false;
-  // An entry in a collapsed block: the block opens.
+  // An entry in a collapsed block: the block opens, and so do the entry's own details.
   reveal(el);
+  el.querySelectorAll('details.detail').forEach((d) => (d.open = true));
   el.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   el.tabIndex = -1;
   el.focus({ preventScroll: true });
@@ -1724,7 +1773,7 @@ function showEntry(entry) {
 
 /**
  * The list right under a report's Highlights heading; null for none, a prose section (Data & AI Policy)
- * or the one bullet saying nothing stands out, which is no highlight to sign or count.
+ * or the one bullet saying nothing stands out, which is no highlight to style.
  */
 function highlightsList(root) {
   const heading = [...root.querySelectorAll(':scope > h2')].find((h) => h.textContent.trim() === HIGHLIGHTS_HEADING);
@@ -1744,99 +1793,7 @@ function hideEmptyHighlights(root) {
   heading.remove();
 }
 
-// What a daily page shows first, and the community's stories, which stay open after the folded
-// sections. DATA_REPORT.actionHeading, communityHeading and SPOTTED.heading in src/core/strings.ts.
-const ACTION_HEADING = 'Action required';
-const COMMUNITY_HEADINGS = ['News & discussion', 'News & commentary', 'Spotted'];
-// From this date every section ends at a rule or the next `##` (the page grammar); pages before it stay whole.
-const FOLDED_SINCE = '2026-11-18';
-
-// Keep near deadlines visible. Moving later rows preserves the entry anchors,
-// so a highlight or search result can open the corresponding reminder.
-function foldLaterActions(heading, date) {
-  const wrap = heading?.nextElementSibling;
-  const table = wrap?.querySelector('table');
-  if (!table) return;
-  const end = new Date(Date.parse(date) + 30 * 86400000).toISOString().slice(0, 10);
-  const later = [...table.querySelectorAll('tbody tr')].filter((row) =>
-    row.querySelector('td.date time')?.dateTime > end);
-  if (!later.length) return;
-  const details = document.createElement('details');
-  const summary = document.createElement('summary');
-  summary.textContent = `Beyond 30 days (${later.length})`;
-  details.append(summary);
-  wrap.after(details);
-  if (later.length === table.tBodies[0].rows.length) {
-    details.append(wrap);
-  } else {
-    const more = table.cloneNode(false);
-    more.append(table.tHead.cloneNode(true), table.tBodies[0].cloneNode(false));
-    more.tBodies[0].append(...later);
-    const container = wrap.cloneNode(false);
-    container.append(more);
-    details.append(container);
-  }
-}
-
-/**
- * Folds a daily page's full coverage: each `##` section but Highlights, Action required and the
- * community's becomes a collapsed block with its heading as the summary. A page with neither
- * Highlights nor Action required keeps its sections open, or it would show only headings.
- * Runs after addToc, which lists the page's own sections; reveal opens a block something links to.
- */
-function foldSections(root, date, report) {
-  if (date < FOLDED_SINCE || !livePages().includes(report)) return;
-  const name = (h) => h.textContent.trim();
-  const heads = [...root.querySelectorAll(':scope > h2')];
-  const lead = [HIGHLIGHTS_HEADING, ACTION_HEADING];
-  foldLaterActions(heads.find((h) => name(h) === ACTION_HEADING), date);
-  const open = !heads.some((h) => lead.includes(name(h)));
-  const folded = heads.filter((h) => !lead.includes(name(h)) && !COMMUNITY_HEADINGS.includes(name(h))).map((h) => {
-    const sec = document.createElement('details');
-    sec.className = 'sec';
-    sec.open = open;
-    const body = [];
-    for (let el = h.nextElementSibling; el && !el.matches('h2, hr, dl.report-end'); el = el.nextElementSibling) body.push(el);
-    const summary = document.createElement('summary');
-    // As an attribute, shown by CSS: search reads the page's text and must not match the count.
-    const count = body.reduce((n, el) => n + (el.tagName === 'H3' ? 1 : el.querySelectorAll('tbody tr').length), 0);
-    if (count) summary.dataset.count = count;
-    h.before(sec);
-    summary.append(h);
-    sec.append(summary, ...body);
-    return sec;
-  });
-  if (folded.length < 2) return;
-  const bar = document.createElement('div');
-  bar.className = 'sec-bar';
-  const label = document.createElement('span');
-  label.textContent = 'Full coverage';
-  const all = document.createElement('button');
-  all.type = 'button';
-  const sync = () => (all.textContent = folded.every((d) => d.open) ? 'Close all' : 'Open all');
-  all.onclick = () => {
-    const to = !folded.every((d) => d.open);
-    folded.forEach((d) => (d.open = to));
-    sync();
-  };
-  folded.forEach((d) => d.addEventListener('toggle', sync));
-  sync();
-  bar.append(label, all);
-  folded[0].before(bar);
-}
-
-/** A Highlights list as a diff hunk; the sign moves from the text to the gutter. */
-function gutterList(ul) {
-  ul.classList.add('hl', 'gutter');
-  for (const li of ul.children) {
-    // A loose list (blank lines between items) wraps each item's text in a <p>.
-    const first = li.firstElementChild?.tagName === 'P' ? li.firstElementChild.firstChild : li.firstChild;
-    if (first?.nodeType === Node.TEXT_NODE && first.textContent.startsWith(`${GOING_AWAY} `)) {
-      first.textContent = first.textContent.slice(GOING_AWAY.length + 1);
-      li.classList.add('gone');
-    }
-  }
-}
+// The daily pages' layout (presentDaily) and the Highlights list (editorialList) are in daily.js.
 
 /** The report bar line: links (the current report in bold) joined by " · " (renderReportBar). */
 function isReportBar(p) {
@@ -1871,7 +1828,8 @@ const TITLE_COLUMNS = ['Item', 'Story', 'Post', 'Paper', 'Model', 'Tool', 'Proje
 /**
  * A report for the web UI. The H1 loses the date (the bar shows the day). The report bar is
  * removed: it stays one Markdown line for GitHub Issues, and the page list is its form here. The
- * meta line (sources, the run's counts and time) moves to the page's end.
+ * meta line (sources, the run's counts and time) moves to the page's end, on a daily page into
+ * About this digest (presentDaily).
  */
 // Opens each line of the security banner on a page and in highlights.json's banner key (SECURITY in src/core/strings.ts).
 const BANNER_MARKER = '🚨';
@@ -1883,11 +1841,10 @@ function decorateReport(root, date, report) {
     if (q.textContent.trim().startsWith(BANNER_MARKER)) q.classList.add('banner');
   }
   if (report === ARTICLE_REPORT) root.classList.add('article');
+  if (isDailyView(date, report)) root.classList.add('daily');
   hideEmptyHighlights(root);
-  if (date >= SIGNED_SINCE) {
-    const list = highlightsList(root);
-    if (list) gutterList(list);
-  }
+  const highlights = highlightsList(root);
+  if (highlights) editorialList(highlights);
   for (const td of root.querySelectorAll('td')) {
     const iso = td.textContent.trim();
     if (!ISO_DATE.test(iso)) continue;
@@ -1908,6 +1865,10 @@ function decorateReport(root, date, report) {
     const headers = ths.map((th) => th.textContent.trim());
     const prose = headers.map((h) => PROSE_COLUMNS.includes(h));
     const compares = ths.some((th) => th.getAttribute('align') === 'right');
+    // Dates to act on, on every page that lists them: amber.
+    let section = wrap.previousElementSibling;
+    while (section && section.tagName !== 'H2') section = section.previousElementSibling;
+    if ([ACTION_HEADING, COMING_UP_HEADING].includes(section?.textContent.trim())) table.classList.add('deadlines');
     if (!compares && headers.length < 3 && !prose.some(Boolean)) continue;
     table.classList.add(compares ? 'cmp' : 'stack');
     // The CSS lays the rows out as blocks, and a browser may then drop the table's implicit
@@ -2059,15 +2020,18 @@ window.addEventListener('keydown', (e) => {
 
 /**
  * The contents of a long report: its `##` sections and the `###` under them (a repo section's
- * projects are what a reader looks for), when there are 2 or more; past 12, the `##` sections
- * only. A heading inside a collapsed block is not a section of the page and is left out. Twice:
+ * projects are what a reader looks for; h4 on a daily page), when there are 2 or more; past 12,
+ * without the deepest level, down to the `##` sections. A heading inside a collapsed block of the
+ * Markdown is not a section of the page and is left out; one in a block of presentDaily is listed. Twice:
  * a list under the page list and, for the widths without that column, a collapsible one before
  * the first section. An entry drops its heading's leading emoji (the heading keeps it).
  */
 function addToc(root) {
-  const all = [...root.querySelectorAll('h2, h3')].filter((h) => !h.closest('details'));
+  const all = [...root.querySelectorAll(root.classList.contains('daily') ? 'h2, h3, h4' : 'h2, h3')]
+    .filter((h) => !h.closest('details:not(.fold)'));
   if (all.length < 2) return;
-  const listed = all.length > 12 ? all.filter((h) => h.tagName === 'H2') : all;
+  let listed = all;
+  for (const tag of ['H4', 'H3']) if (listed.length > 12) listed = listed.filter((h) => h.tagName !== tag);
   // The hash holds the route, so scroll instead of linking to an anchor. The focus goes with
   // the reader: Tab then continues in the section, not in the list.
   const entry = (h) => {
@@ -2082,7 +2046,7 @@ function addToc(root) {
       pinToc(h);
     };
     const li = document.createElement('li');
-    if (h.tagName === 'H3') li.className = 'sub';
+    if (h.tagName !== 'H2') li.className = h.tagName === 'H3' ? 'sub' : 'sub2';
     li.appendChild(a);
     return { li, a };
   };
@@ -2123,8 +2087,8 @@ function addToc(root) {
       }
     } else {
       for (const h of listed) {
-        // A project inside a folded section has no place on the page.
-        if (h.closest('details:not([open])') && !h.closest('summary')) continue;
+        // A project inside a closed "more" block has no place on the page.
+        if (h.closest('details:not([open])')) continue;
         if (h.getBoundingClientRect().top > 120) break;
         here = h;
       }
@@ -2186,7 +2150,7 @@ async function loadReport(date, report, push = true, entry = null) {
 
   try {
     const [page, entriesFile] = await Promise.all([
-      report ? reportText(date, report).then((md) => ({ html: renderMarkdown(md) })) : renderOverview(date),
+      report ? reportHtml(date, report).then((html) => ({ html })) : renderOverview(date),
       report ? dayFile(date, HIGHLIGHT_ENTRIES) : null,
     ]);
     clearTimeout(slow);
@@ -2202,8 +2166,8 @@ async function loadReport(date, report, push = true, entry = null) {
       decorateReport(md, date, report);
       markEntries(md);
       linkHighlights(md, date, report, highlightLinks(entriesFile, fileOf(date, report)));
+      if (isDailyView(date, report)) presentDaily(md, date);
       addToc(md);
-      foldSections(md, date, report);
     }
     if (moveFocus) focusHeading(document.querySelector('#content h1'));
     // Read before findOnPage clears it: a search match on this page keeps the focus.

@@ -441,6 +441,7 @@ Write the report in English: one section per project above that has something le
 - **${HOT_ISSUE.label}**: one bullet per issue, written "- **${HOT_ISSUE.label}:** #<number>: <description>". The description says what the issue reports and how serious it is, worded as one report ("an issue reports"), never as an established fact, however many comments or 👍 it has. When the body shows a tracking, announcement or FAQ thread rather than a bug report, say so. For a security issue, say where the problem shows and who is affected, as far as the body says. Write no link, label, comment or 👍 count, gain or fix status: code links the issue, and the bullet shows no counts.
 
 Rules:
+- ${ENTRY_LEAD_RULE}
 - Use only the data above. Omit a bullet type that has no data. Never state what did not happen ("no release today", "no breaking issues were reported").
 - A news item may mention a project only in passing: skip it unless the project is its actual subject, judged from its title and description.
 - A project with a stable release always gets its section and a **Release** bullet naming its most user-visible changes, even when they are small.
@@ -476,6 +477,14 @@ export const ENTRY_NUMBERS_NOTE = `Each entry opens with its number (${entryMark
 
 export const entryNumberRule = (unit: "bullet" | "sentence") =>
   `End each ${unit} with the number of the entry it is based on, as written before that entry: ${entryMarker(3)}. One number, of the entry the ${unit} is about; none when that has no number.`;
+
+/** The first sentence can stand alone while a reader has details collapsed. */
+export const ENTRY_LEAD_RULE =
+  "When writing a description, open with one complete sentence that names the change or finding in plain language. Aim for 18 words. Keep any essential scope, attribution and uncertainty in that sentence. Put supporting detail in the next sentence only where allowed. Do not add a separate heading.";
+
+/** Daily reports link to the entry for implementation details. Weekly Trends has its own format. */
+export const DAILY_HEADLINE_RULE =
+  "Write each Highlight as a short headline sentence. Aim for 20 words, excluding links and entry markers. Keep essential dates, scope and qualifications. Leave code examples and step-by-step instructions in the entry.";
 
 /** How every page's Highlights bullets are cut: one subject each, with its window. */
 export const HIGHLIGHTS_PICK_RULE =
@@ -525,7 +534,7 @@ Rules:
 - ${goingAwayRule("bullet")}
 - ${HIGHLIGHTS_PICK_RULE}${note ? `\n- ${note}` : ""}
 - ${ownWordsRule("bullet")}
-- About 100 words in total. Write no other sections.
+- ${DAILY_HEADLINE_RULE} Write no other sections.
 - Name each item in at most one bullet. Write no links or URLs: the sections below link every item.
 - ${entryNumberRule("bullet")}
 - Base every claim on the sections. Do not invent versions, dates or features.

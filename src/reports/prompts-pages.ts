@@ -32,6 +32,8 @@ import {
   goingAwayRule,
   ENTRY_NUMBERS_NOTE,
   entryNumberRule,
+  DAILY_HEADLINE_RULE,
+  ENTRY_LEAD_RULE,
   HIGHLIGHTS_PICK_RULE,
   ownWordsRule,
   IDENTIFIER_RULE,
@@ -165,6 +167,7 @@ Below are ${items.length} numbered items from official sources and news & commen
 ${list}
 
 ${summaryLine("1-2 sentences")} — what was published or decided. Add a second sentence only when the text states what the item means for organisations that work with data or AI; otherwise write one sentence.
+- ${ENTRY_LEAD_RULE}
 - Never write about the text itself ("the provided text", "the text does not specify"): leave out what it does not say.
 - Ground every sentence only in the given text. Do not invent obligations, dates, stages or legal status.
 - If the text is empty, say only what the title shows.
@@ -208,6 +211,7 @@ Rules:
 - ${NO_TITLE_RULE}
 - Do not reproduce or alter the table.
 - ${ownWordsRule("item")}
+- ${DAILY_HEADLINE_RULE}
 - Base every claim on the table${nearDeadlines.length ? " or the open deadlines" : ""}. Do not invent obligations, dates, stages or legal status: a wrong legal status is worse than none.
 - Mention only items that appear in the table${nearDeadlines.length ? " or the open deadlines" : ""}, and link every item you mention.
 - ${entryNumberRule("sentence")}
@@ -251,6 +255,7 @@ Below are ${rows.length} numbered stories as of ${dateStr}, each with its source
 ${rowList(rows, storyLine)}
 
 ${summaryLine("1-2 sentences")} — what the story is about.
+- ${ENTRY_LEAD_RULE}
 ${STORY_RULES}
 ${sourceFidelityRules()}
 ${summaryOutputRule(rows.length)}
@@ -308,6 +313,7 @@ Below are ${count} numbered items, new as of ${dateStr}: posts from Anthropic, O
 ${list}
 
 ${summaryLine("1-2 sentences")}.
+- ${ENTRY_LEAD_RULE}
 - A post with page text: 1-2 sentences taken from it, on what was announced and for whom.
 - A post without page text: write \`N: —\`.
 - A model: 1 sentence from its catalog description: what it is for, and what it takes in and gives back (text, images, audio) when the description says. Not its context length: the row shows it. Leave out its marketing claims (best, leading, state-of-the-art).
@@ -408,6 +414,7 @@ Below are ${count} numbered release notes and updates, new as of ${dateStr}, eac
 ${list}
 
 ${summaryLine("1-2 sentences")} — what the change enables, breaks or requires for ${platforms ? "client data platforms" : "the reader's pipelines"}: a setting that must be on, a migration, a cloud, region or edition limit (for a deprecation or breaking change: what stops working, and by when).
+- For entries other than deprecations and breaking changes, use this opening rule. ${ENTRY_LEAD_RULE}
 - A deprecation or breaking change whose text states an action (migrate, update, switch, turn a setting on): open its summary with that action, verb first ("Migrate to X by <date>: …"). Keep the text's strength: when it only recommends, write "Recommended: migrate to X …". When the text states no action, open with what stops working and when, and never invent an action. Every other row is described, never instructed: no summary of a feature note opens with an action.
 - Do not repeat the title or its status words (generally available, preview, now available): the title is shown next to the summary.
 - Ground every sentence only in the given text. Do not invent dates, versions, regions or availability.
@@ -461,7 +468,7 @@ Rules:
 - In ${SECTIONS.highlights}: ${goingAwayRule("bullet")} ${HIGHLIGHTS_PICK_RULE}
 - ${entryNumberRule("bullet")}
 - When no item qualifies, ${SECTIONS.highlights} is the one bullet "- ${NO_HIGHLIGHT_NOTE}". Never a bullet about the rows as a group or about what is absent ("all notes are minor", "no deprecations"): the Action required table above the sections is not shown here.${minorTitles.length ? `\n- These rows are minor: no Highlight for them. ${minorTitles.map((t) => `"${t}"`).join(", ")}` : ""}${storiesNote ? `\n- ${storiesNote}` : ""}${urgentRule}
-- Length: at most ~150 words.
+- ${DAILY_HEADLINE_RULE}
 - A major release in ${DATA_REPORT.releasesHeading} (a version x.0.0, or one whose summary names breaking changes) is a Highlights candidate: say who it affects, and a test or migration step only when its summary gives one.
 - Never restate a row: the reader sees the tables right below. A bullet that only says what changed, without who is affected, is left out.
 - Write no links, URLs or other sections; name each item as the sections do. Dates only as the "by when" of a row that gives one.
