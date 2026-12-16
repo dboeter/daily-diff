@@ -13,7 +13,134 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-models.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 15 Dec 2026 20:42:50 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 10:54:02 +0000</lastBuildDate>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-16</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-16/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-16/ai-models</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-16 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Lab posts: 1 | New models: 3 | Spotted: 6 | Generated: 2026-12-16 10:48 UTC Highlights Qwen3.8 Flash Next arrives on OpenRouter as Alibaba Qwen&amp;#39;s open-weight multimodal reasoning model, accepting text, image, and video input with a 262K context. Google&amp;#39;s Lyria 4 is listed on OpenRouter for generating full-length songs of 45 seconds to five minu...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-16</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-16">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-16/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-16/data-stack">🟡 Data Stack</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-16/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-16/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Lab posts: 1 | New models: 3 | Spotted: 6 | Generated: 2026-12-16 10:48 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>Qwen3.8 Flash Next arrives on OpenRouter as Alibaba Qwen&#39;s open-weight multimodal reasoning model, accepting text, image, and video input with a 262K context.</li>
+<li>Google&#39;s Lyria 4 is listed on OpenRouter for generating full-length songs of 45 seconds to five minutes via the Gemini API.</li>
+<li>Google says Gemini Decision 2 is a faster upgrade to its Decisions API, claiming substantial gains on long-context, multimodal, and routing tasks.</li>
+</ul>
+<hr>
+<h2>Lab announcements</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Lab</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators">Policy principles for embedding independent evaluators in frontier AI companies</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic published policy principles for embedding independent evaluators in frontier AI companies, aimed at lawmakers and developers, with embedded evaluation focused on a defined set of catastrophic risks and independent evaluators (IVOs) reviewing developers’ safety practices and making their own risk assessments. The principles say governments should be able to act on what IVOs find, IVOs should have roughly the same access as internal safety staff with safeguards for sensitive information, and IVO reports should be public, neutral, and grounded in evidence.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>New on OpenRouter</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Listed</th>
+<th align="left">Model</th>
+<th align="left">Context</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://openrouter.ai/google/lyria-4">Google: Lyria 4</a> <code>google/lyria-4</code> · also on <a href="https://news.ycombinator.com/item?id=50908817">Hacker News</a></td>
+<td align="left">1M</td>
+<td align="left">Lyria 4 (<code>google/lyria-4</code>) is Google&#39;s music generation model, available through the Gemini API, for generating full-length songs (45 seconds to 5 minutes).</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://openrouter.ai/juice/juice-1">MagicPath: Juice 1</a> <code>juice/juice-1</code></td>
+<td align="left">32K</td>
+<td align="left">Juice 1 (<code>juice/juice-1</code>) is a design model from MagicPath that takes a prompt describing a page and optionally up to four reference images such as screenshots or logos, returning one complete…</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://openrouter.ai/qwen/qwen3.8-flash-next">Qwen: Qwen3.8 Flash Next</a> <code>qwen/qwen3.8-flash-next</code></td>
+<td align="left">262K</td>
+<td align="left">Qwen3.8-Flash-Next (<code>qwen/qwen3.8-flash-next</code>) is the open-weight multimodal reasoning model from Alibaba&#39;s Qwen team that the hosted Qwen3.8 Flash is built on, accepting text, image, and video input.</td>
+</tr>
+</tbody></table>
+<hr>
+<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Gemini Decision 2</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50911482">440 points, 129 comments</a></td>
+<td align="left">Google says Gemini Decision 2 is a faster upgrade to its Decisions API, claiming significant improvements on long-context, multimodal, and routing tasks.</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/">AI was cheap until we couldn&#39;t work without it</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50911359">254 points, 290 comments</a></td>
+<td align="left">The article discusses the cost of depending on AI, contrasting ChatGPT&#39;s free launch four years ago with an OpenAI assistant introduced in December 2026 that it says can cost up to $20 per minute at its fastest setting.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left"><a href="https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/">Way faster lossless compression with LLMs</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50913660">136 points, 68 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left"><a href="https://www.simonsfoundation.org/news/can-ai-models-think-creatively-scientists-fed-them-fake-universes-to-find-out/">Can AI models think creatively? Scientists fed them fake universes to find out</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50913292">73 points, 78 comments</a></td>
+<td align="left">The article reports on scientists who fed AI models fake universes to test whether the models can think creatively, in the context of cosmology&#39;s need for creativity alongside data and technology.</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://arxiv.org/abs/2612.19018">HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50906326">55 points, 3 comments</a></td>
+<td align="left">An arXiv paper presents HarnessKG, an evolving hypergraph memory approach for LLM context engineering, aimed at limitations such as LLMs not inherently learning continuously or keeping persistent memory and reasoning that can be limited and hard to audit.</td>
+</tr>
+<tr>
+<td align="left">2026-12-14</td>
+<td align="left"><a href="https://github.com/zach0028/oxil/blob/main/docs/ARCHITECTURE.md">OXIL: Cold-resuming 1M-token LLM context in 24s on a 64GB M1 Max</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50890109">34 points, 2 comments</a></td>
+<td align="left">The GitHub project describes OXIL as a low-level Rust and custom Metal LLM/VLM inference engine for Apple Silicon, with its title claiming cold-resuming a 1M-token context in 24 seconds on a 64GB M1 Max.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Models &amp; Labs 2026-12-15</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-15/ai-models</link>
@@ -3173,108 +3300,6 @@
 <td align="left">Lobste.rs</td>
 <td align="left"><a href="https://lobste.rs/s/rnmylu/e_means_10x_faster_k_means_at_equal_loss">4 points, 0 comments</a></td>
 <td align="left">The e‑means project claims a 10× speedup for k‑means clustering while maintaining the same loss.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-13</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-13/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-13/ai-models</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-13 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Lab posts: 0 | New models: 2 | Spotted: 7 | Generated: 2026-11-13 06:24 UTC Highlights Google&amp;#39;s Gemini 4 Hydrogen is now available on OpenRouter with 1M context, positioned as a high-efficiency model for agentic workflows and coding at lower cost and latency Edge0-145B released as an open-source 145B-parameter model for local coding, reasoning, and agent tasks with no clou...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-13</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-13">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-13/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-13/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-13/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Lab posts: 0 | New models: 2 | Spotted: 7 | Generated: 2026-11-13 06:24 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Google&#39;s Gemini 4 Hydrogen is now available on OpenRouter with 1M context, positioned as a high-efficiency model for agentic workflows and coding at lower cost and latency</li>
-<li>Edge0-145B released as an open-source 145B-parameter model for local coding, reasoning, and agent tasks with no cloud token fees</li>
-<li>Anthropic filed for an initial public offering and published a founders&#39; letter detailing the move</li>
-</ul>
-<hr>
-<h2>New on OpenRouter</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Model</th>
-<th align="left">Listed</th>
-<th align="left">Context</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://openrouter.ai/google/gemini-4-hydrogen">Google: Gemini 4 Hydrogen</a> <code>google/gemini-4-hydrogen</code></td>
-<td align="left">2026-11-12</td>
-<td align="left">1M</td>
-<td align="left">Gemini 4 Hydrogen is a high-efficiency workhorse model of the Gemini 4 family from Google, built for high-throughput agentic workflows, coding, and multi-model routing at lower cost and latency.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://openrouter.ai/google/gemini-4-hydrogen:batch">Google: Gemini 4 Hydrogen (batch)</a> <code>google/gemini-4-hydrogen:batch</code></td>
-<td align="left">2026-11-12</td>
-<td align="left">1M</td>
-<td align="left">Gemini 4 Hydrogen (batch) is a high-efficiency workhorse model of the Gemini 4 family from Google, built for high-throughput agentic workflows, coding, and multi-model routing at lower cost and latency.</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from Anthropic and OpenAI or OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://ipo.anthropic.com/us/">Anthropic IPO</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50465829">887 points, 848 comments</a></td>
-<td align="left">Anthropic has filed for an initial public offering and published a founders’ letter detailing the move.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/">Gemini 4 Hydrogen</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50471431">505 points, 321 comments</a></td>
-<td align="left">Google introduced Gemini 4 Hydrogen, positioning it as a daily driver model for agentic workflows.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/">Gemini 4 Hydrogen and Orchestrator</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50472260">374 points, 101 comments</a></td>
-<td align="left">Google rolled out Gemini 4 Hydrogen inside Google Antigravity alongside a new Orchestrator model dropdown that pairs Hydrogen with another system.</td>
-</tr>
-<tr>
-<td align="left">I&#39;m making LLMs work on small and old devices (<a href="https://github.com/hyperionaidev/smolmaxxing/">hyperionaidev/smolmaxxing</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50468888">327 points, 120 comments</a></td>
-<td align="left">The author is maximizing the ability to run various LLMs on the smallest and oldest devices possible.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://unemploymentlabs.com/checkpoint-forensics">Chinese frontier AI models carry the fingerprint of export-controlled GPUs</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50474883">246 points, 66 comments</a></td>
-<td align="left">Forensic analysis of public model releases found evidence that DeepSeek, Moonshot AI, MiniMax, and Ant Group used NVIDIA Blackwell GPUs despite export restrictions.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://edge0.ai/blog/introducing-edge0-145b-frontier-ai-capabilities-on-your-own-computer">Edge0-145B: Frontier AI Capabilities on Your Own Computer</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50475713">183 points, 44 comments</a></td>
-<td align="left">Edge0-145B is an open-source 145-billion-parameter model for local coding, reasoning, and agent tasks with no cloud token fees.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://libreagi.com/">libreagi - save OS models</a></td>
-<td align="left">Lobste.rs</td>
-<td align="left"><a href="https://lobste.rs/s/7c4iar/libreagi_save_os_models">12 points, 6 comments</a></td>
-<td align="left">LibreAGI operates a private BitTorrent tracker where members archive open models most at risk of disappearing.</td>
 </tr>
 </tbody></table>
 <hr>
