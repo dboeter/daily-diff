@@ -35,4 +35,5 @@ if [ -n "$newest" ]; then
   done
   for file in highlights.json talked-about.json coming-up.json; do copy_latest "digests/$newest/$file" "$file"; done
 fi
+pnpm exec tsx scripts/site-data.ts "$out"
 echo "Site assembled in $out: $(find "$out" -type f | wc -l) files"

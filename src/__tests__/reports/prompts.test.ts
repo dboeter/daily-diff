@@ -519,13 +519,13 @@ describe("buildPageHighlightsPrompt", () => {
     expect(prompt).toContain("2026-10-22");
   });
 
-  it("asks for Highlights only: 1–3 ranked bullets, no links, each item once, ~100 words", () => {
+  it("asks for Highlights only: 1–3 ranked bullets, no links, each item once, short headlines", () => {
     expect(prompt).toContain(`Write only \`## ${SECTIONS.highlights}\`: 1–3 bullets, most consequential`);
     expect(prompt).toContain("do not restate every row");
     expect(prompt).toContain("Write no links");
     expect(prompt).toContain("at most one bullet");
     expect(prompt).toContain(HIGHLIGHTS_PICK_RULE);
-    expect(prompt).toContain("About 100 words");
+    expect(prompt).toContain("short headline sentence");
     expect(prompt).not.toContain(SECTIONS.signals);
     expect(prompt).not.toContain("Worth a Look");
     expect(prompt).not.toContain("Overview");

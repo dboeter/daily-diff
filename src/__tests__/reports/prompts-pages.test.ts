@@ -634,6 +634,24 @@ describe("source fidelity rules", () => {
 
   // "must migrate to GLM 5.3" (a recommendation), "must update" a flag kept as an alias, "must test
   // migration" and "must migrate to Gemini 3.8 Flash" (calls redirected): issue 05, 2026-11-04 … 11-14.
+  it("keeps the qualifications in the visible sentence of an entry", () => {
+    for (const prompt of [
+      prompts.spotted,
+      buildDataSummariesPrompt([], DATE),
+      buildPolicySummariesPrompt([], DATE, "A reader."),
+      buildModelsSummariesPrompt([], [], DATE),
+    ]) {
+      expect(prompt).toContain("Keep any essential scope, attribution and uncertainty in that sentence");
+    }
+  });
+
+  it("asks for short headlines on daily pages only", () => {
+    for (const prompt of [prompts.page, prompts.policy, prompts.data]) {
+      expect(prompt).toContain("short headline sentence");
+    }
+    expect(prompts.trends).not.toContain("short headline sentence");
+  });
+
   it("the data Highlights give an action only when the row states one, in the row's strength", () => {
     expect(prompts.data).toContain("what to do only when the row states it, as strongly as the row does");
     expect(prompts.data).not.toContain("its change requires it");
