@@ -7,7 +7,7 @@ import { marked } from "marked";
 import { daysBetween } from "../core/date.ts";
 import { COMING_UP, DAILY_EDITION } from "../core/strings.ts";
 import { checkCodeTokens } from "../reports/summarized-table.ts";
-import { type Assignment, type EditorialPlan, replyObject } from "./editor.ts";
+import { type Assignment, type EditorialPlan, entryIds, replyObject } from "./editor.ts";
 import {
   DAILY_SECTIONS,
   type DailyEntry,
@@ -72,14 +72,14 @@ const asText = (v: unknown): string => (typeof v === "string" ? v : "");
 
 function modelStory(raw: unknown): ModelStory | null {
   if (!isRecord(raw)) return null;
-  const ids = Array.isArray(raw["ids"]) ? raw["ids"] : [];
-  if (ids.some((id) => typeof id !== "number" && (typeof id !== "string" || !/^E?\d+$/i.test(id))))
-    return null;
+  const values = Array.isArray(raw.ids) ? raw.ids : [];
+  const ids = entryIds(values);
+  if (ids.length !== values.length) return null;
   return {
     section: asText(raw["section"]),
     headline: asText(raw["headline"]),
     text: asText(raw["text"]),
-    ids: ids.map((id) => Number(String(id).replace(/^E/i, ""))),
+    ids,
   };
 }
 

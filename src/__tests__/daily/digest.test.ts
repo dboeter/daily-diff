@@ -494,3 +494,42 @@ it("records why a group was rejected while publishing valid stories", async () =
   );
   expect(result?.plan.excluded.map((e) => e.id)).not.toContain(go);
 });
+
+it("normalizes editor and writer entry labels without accepting a partial or duplicate group", async () => {
+  const go = idOf("Go binaries"),
+    mask = idOf("ai_mask"),
+    lake = idOf("Lakewatch"),
+    tokens = idOf("Old tokens");
+  const task = assignment([go]);
+  callLlm
+    .mockResolvedValueOnce(
+      JSON.stringify({
+        lead: { ...task, ids: [`E${go}`] },
+        stories: [
+          { ...task, ids: [lake, `E${lake}`], connection: "duplicate" },
+          { ...task, ids: [String(tokens), "bad"], connection: "invalid" },
+        ],
+        excluded: [
+          { id: String(mask), reason: "Minor" },
+          { id: `E${idOf("#116934")}`, reason: "Unconfirmed" },
+        ],
+      }),
+    )
+    .mockResolvedValueOnce(
+      JSON.stringify({
+        lead: { headline: "Larger binaries", text: "The author reports larger binaries.", ids: [String(go)] },
+        stories: [],
+      }),
+    );
+  const result = await buildDaily(input());
+  expect(result?.plan.lead?.ids).toEqual([go]);
+  expect(result?.plan.stories).toEqual([]);
+  expect(result?.plan.excluded).toEqual(
+    expect.arrayContaining([
+      { id: mask, reason: "Minor" },
+      { id: idOf("#116934"), reason: "Unconfirmed" },
+      { id: tokens, reason: "unknown or repeated source" },
+    ]),
+  );
+  expect(result?.markdown).toContain("Larger binaries");
+});

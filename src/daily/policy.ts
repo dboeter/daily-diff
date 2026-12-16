@@ -9,21 +9,16 @@ Compare consequences for actual work (30%), audience reach (20%), novelty since 
 
 // A vendor warning is a hint. Dated action rows can supply an imperative without a deprecation keyword.
 const IMPACT =
-  /\b(?:breaking changes?|breaks|deprecat\w*|retire\w*|end of support|removes?|vulnerabilit\w*|CVE-\d+|no longer (?:support\w*|covered|work\w*)|stop(?:s)? working|stop being covered|will (?:be denied|fail|expire|stop|reject)|must (?:upgrade|migrate|rotate|update))\b/i;
+  /\b(?:breaking changes?|breaks|deprecat\w*|retire\w*|end of support|removes?|vulnerabilit\w*|CVE-\d+|no longer (?:record|support\w*|covered|work\w*)|stop(?:s)? working|stop being covered|will (?:be denied|fail|expire|stop|reject)|must (?:upgrade|migrate|rotate|update))\b/i;
+// Remove only the negated phrase. "Retired without a migration path" and
+// "retired with no change to other models" both still announce a retirement.
 const NEGATED =
-  /\b(?:no |without |does not |not (?:a |an )?)(?:[^.;]{0,40}\b)?(?:breaking|deprecat\w*|retire\w*|migration|action|change|required|impact)\b|\b(?:action|migration|changes?) (?:is |are )?not (?:needed|required)\b/i;
+  /\b(?:no|without|not|never) (?:(?:a|an|any|be|being|planned|required|known|longer) )*(?:breaking changes?|deprecat\w*|retire\w*|end of support|removes?|vulnerabilit\w*|migration|action|changes?|need to \w+)\b/gi;
+const DATED_STEP =
+  /\b(?:add|rebuild|migrate|rotate|switch|move|replace|upgrade|update|enable|configure|check|review|use)\b/i;
 
 /** Require affirmative evidence even when a vendor row carries a warning marker. */
 export function actionable(text: string, dated = false): boolean {
-  return text
-    .split(/[.;]|\bbut\b/i)
-    .some(
-      (part) =>
-        !NEGATED.test(part) &&
-        (IMPACT.test(part) ||
-          (dated &&
-            /\b(?:rebuild|migrate|rotate|switch|move|replace|upgrade|update|enable|configure|check|review|use)\b/i.test(
-              part,
-            ))),
-    );
+  const affirmative = text.replace(NEGATED, " ");
+  return IMPACT.test(affirmative) || (dated && DATED_STEP.test(affirmative));
 }

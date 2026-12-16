@@ -23,6 +23,17 @@ const record = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 const field = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
+/** Both calls see E3 in the prompt and can return 3, "3" or "E3". */
+function entryId(value: unknown): number | null {
+  const id = typeof value === "string" && /^E?\d+$/i.test(value) ? Number(value.replace(/^E/i, "")) : value;
+  return typeof id === "number" && Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+
+/** Callers check the length so one malformed ID invalidates the entire group. */
+export function entryIds(values: unknown[]): number[] {
+  return values.map(entryId).filter((id) => id !== null);
+}
+
 /** Read a single JSON object, allowing a Markdown fence. */
 export function replyObject(answer: string) {
   try {
@@ -35,7 +46,7 @@ export function replyObject(answer: string) {
 
 function assignment(raw: unknown, entries: DailyEntry[], used: Set<number>): Assignment | string {
   if (!record(raw) || !Array.isArray(raw.ids)) return "missing sources";
-  const ids = raw.ids.filter((id): id is number => Number.isInteger(id));
+  const ids = entryIds(raw.ids);
   const sources = entries.filter((e) => ids.includes(e.id));
   const first = sources[0];
   if (
@@ -80,7 +91,7 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
     const decision = assignment(candidate, entries, used);
     if (typeof decision !== "string") return decision;
     if (record(candidate) && Array.isArray(candidate.ids)) {
-      for (const id of candidate.ids) if (typeof id === "number") reasons.set(id, decision);
+      for (const id of entryIds(candidate.ids)) reasons.set(id, decision);
     }
     return null;
   }
@@ -102,8 +113,9 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
 
   if (Array.isArray(raw.excluded))
     for (const item of raw.excluded) {
-      if (record(item) && typeof item.id === "number" && !reasons.has(item.id) && field(item.reason))
-        reasons.set(item.id, field(item.reason));
+      if (!record(item)) continue;
+      const id = entryId(item.id);
+      if (id !== null && !reasons.has(id) && field(item.reason)) reasons.set(id, field(item.reason));
     }
   const excluded = entries
     .filter((e) => !used.has(e.id))
