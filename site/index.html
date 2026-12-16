@@ -282,6 +282,32 @@
       .next-date { display: none; }
     }
 
+    /* ── The morning edition (daily.md): the overview as one short article, what is behind it folded under it ── */
+    .dateline { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .ov-head.has-edition h1 { max-width: var(--measure); font-size: 34px; line-height: 1.15; text-wrap: balance; }
+    .edition { max-width: var(--measure); margin-top: 24px; font-size: 18px; line-height: 1.65; overflow-wrap: break-word; }
+    .edition p, .edition ul, .edition ol, .edition blockquote:not(.ov-banner) { margin-bottom: 16px; }
+    .edition ul, .edition ol { padding-left: 22px; }
+    .edition li + li { margin-top: 6px; }
+    .edition h2 { font-size: 21px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; margin: 36px 0 8px; }
+    .edition h3 { font-size: 18px; font-weight: 600; margin: 24px 0 6px; }
+    .edition strong { font-weight: 600; }
+    .edition hr { display: none; }
+    .edition blockquote:not(.ov-banner) { border-left: 2px solid var(--rule); padding-left: 16px; color: var(--muted); }
+    .edition code { font-family: var(--mono); font-size: 0.875em; background: var(--code-bg); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+    .behind { max-width: var(--measure); margin-top: 48px; }
+    .behind h2 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .behind-links { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; font-size: 15px; }
+    .behind-links + .behind-links { margin-top: 8px; }
+    .behind-links .name { color: var(--muted); }
+    .more { border-top: 1px solid var(--rule); }
+    .more:first-of-type { margin-top: 24px; }
+    .more:last-of-type { border-bottom: 1px solid var(--rule); }
+    .more summary { padding: 12px 0; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .more summary span { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--muted); }
+    .more .items { margin-bottom: 16px; }
+    .more .items > li:last-child { border-bottom: 0; }
+
     /* ── A report ── */
     /* A long identifier or URL breaks inside the column rather than widening the page. */
     .md { font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
@@ -354,7 +380,19 @@
     .md summary::before { content: '▶'; font-size: 8px; flex-shrink: 0; }
     .md details[open] summary::before { content: '▼'; }
     .md summary:hover { color: var(--text); }
-    .md details > *:not(summary) { padding: 12px 14px; }
+    .md details:not(.sec) > *:not(summary) { padding: 12px 14px; }
+    /* A section of a daily page's full coverage, folded (foldSections): its heading is the summary. */
+    .md details.sec { border: 0; border-top: 1px solid var(--rule); border-radius: 0; margin: 0; overflow: visible; }
+    .md details.sec[open] { padding-bottom: 20px; }
+    .md details.sec:not(:has(+ hr + details.sec)) { border-bottom: 1px solid var(--rule); margin-bottom: 24px; }
+    .md .sec-bar + details.sec { margin-top: 8px; }
+    .md details.sec > summary { padding: 12px 0; background: none; color: var(--text); }
+    .md details.sec > summary::after { content: attr(data-count); margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .md details.sec > summary > h2 { margin: 0; font-size: 18px; }
+    .md details.sec > summary:hover > h2 { text-decoration: underline; text-decoration-color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .md details.sec > h3:first-of-type { margin-top: 12px; }
+    .md .sec-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 40px; font-size: 14px; color: var(--muted); }
+    .md .sec-bar button { border: 0; background: none; min-height: 24px; cursor: pointer; color: var(--text); text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
     /* The contents list inside the page: for the widths without the page column. */
     .md details.toc { display: none; margin: 20px 0 0; }
     .md details.toc > *:not(summary) { padding: 8px 14px 8px 34px; margin: 0; }
@@ -463,6 +501,8 @@
       .tab .long.has-short { display: none; }
       .tab .short { display: inline; }
       .ov-head h1, .md h1 { font-size: 24px; }
+      .ov-head.has-edition h1 { font-size: 27px; }
+      .edition { font-size: 17px; line-height: 1.6; }
       .md { font-size: 15px; }
       .md h2 { font-size: 20px; margin-top: 36px; }
       .md.article { font-size: 17px; }
@@ -870,9 +910,10 @@ async function readReports(tasks, index) {
       const task = tasks[cursor++];
       try {
         const res = await fetch(`./digests/${task.date}/${fileOf(task.date, task.report)}.md`);
+        // The "nothing stands out" line is left out: the page hides it (hideEmptyHighlights).
         // Whatever the status, a report not read is counted and tried again: a 404 can be a
         // deploy in progress, and a reader must know the search is not the whole archive.
-        if (res.ok) index.set(pageKey(task.date, task.report), searchLines(await res.text()));
+        if (res.ok) index.set(pageKey(task.date, task.report), searchLines(await res.text()).filter((l) => l.text !== NO_HIGHLIGHT));
         else failed.push(task);
       } catch {
         failed.push(task);
@@ -972,7 +1013,7 @@ function findOnPage() {
   root.querySelectorAll('mark.found').forEach((m) => m.replaceWith(...m.childNodes));
   root.normalize();
   const show = (el) => {
-    for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    reveal(el);
     el.scrollIntoView({ block: 'center' });
     pinToc(el);
     // The keyboard goes on from the match, not from the page title.
@@ -1019,6 +1060,11 @@ function findOnPage() {
   }
 }
 
+/** Opens every collapsed block around an element, so it can be scrolled to. */
+function reveal(el) {
+  for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+}
+
 function setContent(html) {
   document.getElementById('content').innerHTML = html;
 }
@@ -1060,7 +1106,7 @@ async function fetchReport(date, report) {
 const SHORT_LABELS = { 'ai-agents': 'Agents', 'ai-models': 'Models', 'policy': 'Policy', 'data-platforms': 'Platforms', 'data-stack': 'Stack' };
 const shortLabel = (id) => SHORT_LABELS[id] ?? (LABELS[id] || id).replace(/^AI /, '');
 
-// A day's JSON file (highlights.json, talked-about.json, coming-up.json), fetched once. A missing
+// A day's optional file (highlights.json, talked-about.json, coming-up.json, daily.md), fetched once. A missing
 // one (404) is null for good: older days have none of them. A failed fetch is null for this
 // render only, so the next visit to the day asks again.
 const dayFiles = new Map();
@@ -1069,7 +1115,7 @@ function dayFile(date, name) {
   if (!dayFiles.has(key)) {
     dayFiles.set(key, fetch(`./digests/${key}`)
       .then((res) => {
-        if (res.ok) return res.json();
+        if (res.ok) return name.endsWith('.md') ? res.text() : res.json();
         if (res.status !== 404) throw new Error(`HTTP ${res.status}`);
         return null;
       })
@@ -1273,17 +1319,42 @@ function buildCalendar(dates) {
 let pendingJump = null;
 const STORY_SOURCES = { hn: 'Hacker News', lobsters: 'Lobste.rs', devto: 'Dev.to' };
 
+// The day's morning edition (src/daily/edition.ts): an H1 title, paragraphs, H2 sections and links.
+// A day without one (the archive, or a run whose edition failed) keeps the overview of highlights.
+const EDITION_FILE = 'daily.md';
+
+/** The edition as `{ title, body, hasBanner }`, the body sanitized HTML, the title empty without a headline; null when the file is missing or has no H1. */
+function readEdition(md, date) {
+  if (typeof md !== 'string' || !/^# \S/m.test(md)) return null;
+  const tpl = document.createElement('template');
+  tpl.innerHTML = renderMarkdown(md);
+  const root = tpl.content;
+  const h1 = root.querySelector('h1');
+  if (!h1) return null;
+  h1.remove();
+  if (!root.querySelector('p, li')) return null;
+  const alert = [...root.querySelectorAll('blockquote')].find((q) => q.textContent.trim().startsWith(BANNER_MARKER));
+  if (alert) alert.classList.add('ov-banner');
+  const headline = h1.textContent.trim();
+  const title = headline === `Daily Diff ${date}` ? '' : headline;
+  const box = document.createElement('div');
+  box.append(root);
+  return { title, body: box.innerHTML, hasBanner: !!alert };
+}
+
 /**
- * The day's page: its highlights (highlights.json, also sent to Telegram) under a link to each
+ * The day's page: its morning edition, with the pages, dates and other stories behind it under it.
+ * A day without an edition has its highlights (highlights.json, also sent to Telegram) under a link to each
  * report, then the stories talked about elsewhere (talked-about.json). Coming up (coming-up.json)
  * goes beside the highlights on a wide screen, else after them, with its nearest date under the day.
  */
 async function renderOverview(date) {
   const entry = DATES.find((d) => d.date === date);
   if (!entry) throw new Error('unknown date');
-  const [highlights, talkedFile, comingUp, entriesFile] = await Promise.all(
-    ['highlights.json', 'talked-about.json', 'coming-up.json', HIGHLIGHT_ENTRIES].map((name) => dayFile(date, name)),
-  );
+  const [highlights, talkedFile, comingUp, entriesFile, editionFile] = await Promise.all([
+    ...['highlights.json', 'talked-about.json', 'coming-up.json', HIGHLIGHT_ENTRIES].map((name) => dayFile(date, name)),
+    entry.daily ? dayFile(date, EDITION_FILE) : null,
+  ]);
   // Links from the JSON files reach this HTML without DOMPurify: only http(s) becomes a link.
   const link = (url, text) => /^https?:\/\//i.test(url) ? `<a href="${escapeHtml(url)}">${escapeHtml(text)}</a>` : escapeHtml(text);
   const signed = date >= SIGNED_SINCE;
@@ -1315,12 +1386,13 @@ async function renderOverview(date) {
   const when = (c) => typeof c.date === 'string' && ISO_DATE.test(c.date) ? timeHtml(c.date, date) : `<span>${escapeHtml(c.date)}</span>`;
   let aside = '';
   let next = '';
+  const upItems = '<ol class="items">' +
+    ups.map((c) => `<li><span class="meta">${when(c)}<span>${escapeHtml(LABELS[c.page] || c.page)}</span></span>` +
+      `<span class="item-title">${link(c.link, c.title)}</span></li>`).join('') +
+    '</ol>';
   if (ups.length) {
     aside = `<aside class="ov-aside" aria-labelledby="comingUp"><h2 id="comingUp">${escapeHtml(COMING_UP_HEADING)}</h2>` +
-      '<p class="hint">Dates in the next 30 days, from every page.</p><ol class="items">' +
-      ups.map((c) => `<li><span class="meta">${when(c)}<span>${escapeHtml(LABELS[c.page] || c.page)}</span></span>` +
-        `<span class="item-title">${link(c.link, c.title)}</span></li>`).join('') +
-      '</ol></aside>';
+      `<p class="hint">Dates in the next 30 days, from every page.</p>${upItems}</aside>`;
     const more = ups.length > 1 ? ` <button type="button" class="nd-more">All ${ups.length} dates</button>` : '';
     next = `<p class="next-date">${escapeHtml(COMING_UP_HEADING)}: ${when(ups[0])}${link(ups[0].link, ups[0].title)}${more}</p>`;
   }
@@ -1328,9 +1400,7 @@ async function renderOverview(date) {
   // Policy stories first; each keeps "Policy" in its meta line, for the Data & AI Policy reader.
   const talked = Array.isArray(talkedFile) ? talkedFile : [];
   const rows = [...talked.filter((t) => t.topic === 'policy'), ...talked.filter((t) => t.topic !== 'policy')];
-  const talk = rows.length
-    ? `<section class="talk"><h2>${escapeHtml(TALKED_ABOUT_HEADING)}</h2>` +
-      '<p class="hint">Popular stories on Hacker News, Lobste.rs and Dev.to that no page of this day shows.</p><ol class="items">' +
+  const talkBody = '<p class="hint">Popular stories on Hacker News, Lobste.rs and Dev.to that no page of this day shows.</p><ol class="items">' +
       rows.map((t) => `<li><span class="meta">${t.topic === 'policy' ? '<span class="tag">Policy</span>' : ''}` +
         // As a report's Spotted rows: the source is text, the counts link the discussion.
         `<span>${escapeHtml(STORY_SOURCES[t.source] ?? t.source ?? '')}</span>` +
@@ -1338,8 +1408,8 @@ async function renderOverview(date) {
         `<span class="item-title">${link(t.url, t.title)}` +
         // The stories the same-event check dropped as repeats of this one (`also` in talked-about.json).
         `${(t.also ?? []).length ? ` · also on ${t.also.map((a) => link(a.url, a.label)).join(', ')}` : ''}</span></li>`).join('') +
-      '</ol></section>'
-    : '';
+      '</ol>';
+  const talk = rows.length ? `<section class="talk"><h2>${escapeHtml(TALKED_ABOUT_HEADING)}</h2>${talkBody}</section>` : '';
 
   // The security banner: a line per severe event, its title linked, its source and its date.
   const bannerLines = (Array.isArray(highlights?.[BANNER_KEY]) ? highlights[BANNER_KEY] : [])
@@ -1348,6 +1418,27 @@ async function renderOverview(date) {
     ? `<ul class="ov-banner" aria-label="Security">${bannerLines.map((b) => `<li>${BANNER_MARKER} ${link(b.url, b.title)}` +
         `<span class="meta">${[b.source, b.date].filter((v) => typeof v === 'string' && v).map((v) => ` · ${escapeHtml(v)}`).join('')}</span></li>`).join('')}</ul>`
     : '';
+
+  const edition = readEdition(editionFile, date);
+  if (edition) {
+    const pageLink = (id) => `<li><a href="#${pageKey(date, id)}">${escapeHtml(LABELS[id] || id)}</a></li>`;
+    const pages = entry.reports.filter((id) => !WEEKLY.includes(id)).map(pageLink).join('');
+    const weekly = entry.reports.filter((id) => WEEKLY.includes(id)).map(pageLink).join('');
+    const more = (heading, note, body) =>
+      `<details class="more"><summary>${escapeHtml(heading)}<span>${note}</span></summary>${body}</details>`;
+    return {
+      html: '<header class="ov-head has-edition">' +
+        (edition.title ? `<p class="dateline"><time datetime="${date}">${escapeHtml(dayLabel(date, true))}</time></p>` : '') +
+        `<h1>${escapeHtml(edition.title || dayLabel(date, true))}</h1>${edition.hasBanner ? '' : banner}</header>` +
+        `<article class="edition">${edition.body}</article>` +
+        '<section class="behind" aria-labelledby="behind"><h2 id="behind">Full coverage</h2>' +
+        (weekly ? `<ul class="behind-links"><li class="name">This week</li>${weekly}</ul>` : '') +
+        (pages ? `<ul class="behind-links">${weekly ? '<li class="name">Today</li>' : ''}${pages}</ul>` : '') +
+        (ups.length ? more('Full calendar', `${ups.length} date${ups.length === 1 ? '' : 's'}, next ${when(ups[0])}`, upItems) : '') +
+        (rows.length ? more(TALKED_ABOUT_HEADING, `${rows.length} stor${rows.length === 1 ? 'y' : 'ies'}`, talkBody) : '') +
+        '</section>',
+    };
+  }
 
   const html = `<header class="ov-head"><h1>${escapeHtml(dayLabel(date, true))}</h1>${banner}${next}</header>` +
     `<div class="ov"><div class="ov-main">${groups.join('')}</div>${aside}${talk}</div>`;
@@ -1364,7 +1455,7 @@ function jumpTarget(root, text) {
   let at = Infinity;
   let length = 0;
   for (const h of root.querySelectorAll('h3')) {
-    if (h.closest('details')) continue;
+    if (h.closest('details:not(.sec)')) continue;
     const name = h.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim();
     const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const m = name && new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=$|[^\\p{L}\\p{N}])`, 'u').exec(text);
@@ -1619,7 +1710,7 @@ function showEntry(entry) {
   const el = document.querySelector(`#content .md [data-entry="${entry}"]`);
   if (!el) return false;
   // An entry in a collapsed block: the block opens.
-  for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+  reveal(el);
   el.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   el.tabIndex = -1;
   el.focus({ preventScroll: true });
@@ -1640,6 +1731,98 @@ function highlightsList(root) {
   const list = heading?.nextElementSibling;
   if (list?.tagName !== 'UL') return null;
   return list.children.length === 1 && list.textContent.trim() === NO_HIGHLIGHT ? null : list;
+}
+
+/** Removes a Highlights section that says nothing: no text, or only the "nothing stands out" line. */
+function hideEmptyHighlights(root) {
+  const blocks = highlightsSection(root);
+  if (!blocks) return;
+  const text = blocks.map((el) => el.textContent.trim()).join('');
+  if (text && text !== NO_HIGHLIGHT) return;
+  const heading = [...root.querySelectorAll(':scope > h2')].find((h) => h.textContent.trim() === HIGHLIGHTS_HEADING);
+  blocks.forEach((el) => el.remove());
+  heading.remove();
+}
+
+// What a daily page shows first, and the community's stories, which stay open after the folded
+// sections. DATA_REPORT.actionHeading, communityHeading and SPOTTED.heading in src/core/strings.ts.
+const ACTION_HEADING = 'Action required';
+const COMMUNITY_HEADINGS = ['News & discussion', 'News & commentary', 'Spotted'];
+// From this date every section ends at a rule or the next `##` (the page grammar); pages before it stay whole.
+const FOLDED_SINCE = '2026-11-18';
+
+// Keep near deadlines visible. Moving later rows preserves the entry anchors,
+// so a highlight or search result can open the corresponding reminder.
+function foldLaterActions(heading, date) {
+  const wrap = heading?.nextElementSibling;
+  const table = wrap?.querySelector('table');
+  if (!table) return;
+  const end = new Date(Date.parse(date) + 30 * 86400000).toISOString().slice(0, 10);
+  const later = [...table.querySelectorAll('tbody tr')].filter((row) =>
+    row.querySelector('td.date time')?.dateTime > end);
+  if (!later.length) return;
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = `Beyond 30 days (${later.length})`;
+  details.append(summary);
+  wrap.after(details);
+  if (later.length === table.tBodies[0].rows.length) {
+    details.append(wrap);
+  } else {
+    const more = table.cloneNode(false);
+    more.append(table.tHead.cloneNode(true), table.tBodies[0].cloneNode(false));
+    more.tBodies[0].append(...later);
+    const container = wrap.cloneNode(false);
+    container.append(more);
+    details.append(container);
+  }
+}
+
+/**
+ * Folds a daily page's full coverage: each `##` section but Highlights, Action required and the
+ * community's becomes a collapsed block with its heading as the summary. A page with neither
+ * Highlights nor Action required keeps its sections open, or it would show only headings.
+ * Runs after addToc, which lists the page's own sections; reveal opens a block something links to.
+ */
+function foldSections(root, date, report) {
+  if (date < FOLDED_SINCE || !livePages().includes(report)) return;
+  const name = (h) => h.textContent.trim();
+  const heads = [...root.querySelectorAll(':scope > h2')];
+  const lead = [HIGHLIGHTS_HEADING, ACTION_HEADING];
+  foldLaterActions(heads.find((h) => name(h) === ACTION_HEADING), date);
+  const open = !heads.some((h) => lead.includes(name(h)));
+  const folded = heads.filter((h) => !lead.includes(name(h)) && !COMMUNITY_HEADINGS.includes(name(h))).map((h) => {
+    const sec = document.createElement('details');
+    sec.className = 'sec';
+    sec.open = open;
+    const body = [];
+    for (let el = h.nextElementSibling; el && !el.matches('h2, hr, dl.report-end'); el = el.nextElementSibling) body.push(el);
+    const summary = document.createElement('summary');
+    // As an attribute, shown by CSS: search reads the page's text and must not match the count.
+    const count = body.reduce((n, el) => n + (el.tagName === 'H3' ? 1 : el.querySelectorAll('tbody tr').length), 0);
+    if (count) summary.dataset.count = count;
+    h.before(sec);
+    summary.append(h);
+    sec.append(summary, ...body);
+    return sec;
+  });
+  if (folded.length < 2) return;
+  const bar = document.createElement('div');
+  bar.className = 'sec-bar';
+  const label = document.createElement('span');
+  label.textContent = 'Full coverage';
+  const all = document.createElement('button');
+  all.type = 'button';
+  const sync = () => (all.textContent = folded.every((d) => d.open) ? 'Close all' : 'Open all');
+  all.onclick = () => {
+    const to = !folded.every((d) => d.open);
+    folded.forEach((d) => (d.open = to));
+    sync();
+  };
+  folded.forEach((d) => d.addEventListener('toggle', sync));
+  sync();
+  bar.append(label, all);
+  folded[0].before(bar);
 }
 
 /** A Highlights list as a diff hunk; the sign moves from the text to the gutter. */
@@ -1688,7 +1871,7 @@ const TITLE_COLUMNS = ['Item', 'Story', 'Post', 'Paper', 'Model', 'Tool', 'Proje
 /**
  * A report for the web UI. The H1 loses the date (the bar shows the day). The report bar is
  * removed: it stays one Markdown line for GitHub Issues, and the page list is its form here. The
- * meta line (sources, the run's time) moves to the page's end, without its pipeline counts.
+ * meta line (sources, the run's counts and time) moves to the page's end.
  */
 // Opens each line of the security banner on a page and in highlights.json's banner key (SECURITY in src/core/strings.ts).
 const BANNER_MARKER = '🚨';
@@ -1700,6 +1883,7 @@ function decorateReport(root, date, report) {
     if (q.textContent.trim().startsWith(BANNER_MARKER)) q.classList.add('banner');
   }
   if (report === ARTICLE_REPORT) root.classList.add('article');
+  hideEmptyHighlights(root);
   if (date >= SIGNED_SINCE) {
     const list = highlightsList(root);
     if (list) gutterList(list);
@@ -1778,25 +1962,26 @@ function dayRange(a, b) {
 // Weekly Diff's meta line named its writer and said "Text in italics is interpretation" until
 // 2026-12-10: left out, so every report's footer has the same rows.
 const ARCHIVE_WEEKLY_PART = /^(Written by .+|Text in italics is interpretation)$/;
-const FOOTER_ROWS = ['Sources', 'Note', 'Generated'];
+const FOOTER_ROWS = ['Sources', 'Note', 'Counts', 'Generated'];
 
 /**
  * The page's footer from its meta line's parts, one row per kind in FOOTER_ROWS order, the same
  * on every report and day: archive pages wrote "Source:" or "Sources:", joined sources with " + "
- * and dated in ISO. A run count ("Vendor items: 12", "30 stories") describes the run, not the
- * news, and is left out; the parts used are emptied. Null when no row is left.
+ * and dated in ISO. The run's counts ("Vendor items: 12", "30 stories") share one row; the parts
+ * used are emptied. Null when no row is left.
  */
 function reportFooter(parts) {
   const rows = new Map();
   for (const part of parts) {
     const text = part.textContent.trim();
-    if (ARCHIVE_WEEKLY_PART.test(text) || /^[^:]{1,40}: [\d,]+( \w+)?$/.test(text) || /^[\d,]+ \w+$/.test(text)) {
+    if (ARCHIVE_WEEKLY_PART.test(text)) {
       part.replaceChildren();
       continue;
     }
     // An early weekly page has the time alone.
     const generated = text.match(/^Generated: (?:(\d{4}-\d\d-\d\d) )?(\d\d:\d\d) UTC$/);
-    const label = generated ? 'Generated' : /^Sources?: /.test(text) ? 'Sources' : 'Note';
+    const isCount = /^[^:]{1,40}: [\d,]+( \w+)?$/.test(text) || /^[\d,]+ \w+$/.test(text);
+    const label = generated ? 'Generated' : isCount ? 'Counts' : /^Sources?: /.test(text) ? 'Sources' : 'Note';
     let nodes;
     if (generated) {
       nodes = [document.createTextNode(`${generated[1] ? `${dayLabel(generated[1], true)}, ` : ''}${generated[2]} UTC`)];
@@ -1891,6 +2076,7 @@ function addToc(root) {
     a.textContent = h.textContent.replace(/^[^\p{L}\p{N}]+/u, '');
     a.onclick = (e) => {
       e.preventDefault();
+      reveal(h);
       h.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       focusHeading(h);
       pinToc(h);
@@ -1937,6 +2123,8 @@ function addToc(root) {
       }
     } else {
       for (const h of listed) {
+        // A project inside a folded section has no place on the page.
+        if (h.closest('details:not([open])') && !h.closest('summary')) continue;
         if (h.getBoundingClientRect().top > 120) break;
         here = h;
       }
@@ -2015,6 +2203,7 @@ async function loadReport(date, report, push = true, entry = null) {
       markEntries(md);
       linkHighlights(md, date, report, highlightLinks(entriesFile, fileOf(date, report)));
       addToc(md);
+      foldSections(md, date, report);
     }
     if (moveFocus) focusHeading(document.querySelector('#content h1'));
     // Read before findOnPage clears it: a search match on this page keeps the focus.
@@ -2024,6 +2213,7 @@ async function loadReport(date, report, push = true, entry = null) {
     const toEntry = pendingEntry?.key === key && !finding && showEntry(pendingEntry.entry);
     const jump = !toEntry && pendingJump?.key === key && !finding && jumpTarget(document.querySelector('#content .md'), pendingJump.text);
     if (jump) {
+      reveal(jump);
       jump.scrollIntoView();
       focusHeading(jump);
       pinToc(jump);
@@ -2112,8 +2302,8 @@ document.addEventListener('keydown', (e) => {
     if (!dates?.length) throw new Error('manifest is empty');
     LABELS = labels ?? {};
     ALIASES = aliases ?? {};
-    DATES = dates.map(({ date, reports }) => ({
-      date,
+    DATES = dates.map(({ date, reports, daily }) => ({
+      date, daily,
       reports: reports.map(currentId),
       files: Object.fromEntries(reports.map((r) => [currentId(r), r])),
     }));

@@ -25,13 +25,15 @@ A diff shows what changed and leaves the rest alone. The digest does the same: a
 
 ## How it thinks
 
+**Start with the morning edition.** The overview brings related developments from across the topic pages into one short article. It leads with the most consequential change, flags actions and deadlines, and links to the sources. A quiet day can be just a few sentences. The topic pages keep the full coverage. If the writer cannot produce a usable article, the overview shows the highlights from each page.
+
 **A page is a topic, in two equal halves.** Data has two daily pages, data platforms and the open-source data stack; AI has two, agents and models. Policy, the Weekly Diff and Trends cover both halves. A story goes to the page of its topic, whether it surfaced in a changelog, on Hacker News or in a government register.
 
 **Tracked first, then Spotted.** A daily page starts with what it follows by name. For a project that is its releases, the issues that drew the most reactions that day and the news about it. For a lab, a vendor or a legislature it is what they published. The two data pages and the agents and models pages then add Spotted, the best community stories on their topic. The tracked list is a deliberate choice. The weekly Trends page, with a data and an AI half, suggests candidates, and a person adds them.
 
 **Every item is news once.** An item a page showed is settled. A bill or a vendor note returns when it reaches its next stage.
 
-**Code states the facts, the model writes the prose.** Code decides what is new, ranks it and renders every table, so a date, a star count or a legal stage in a table comes straight from its source. The language model writes the summaries and the Highlights on top.
+**Code states the facts, the model writes the prose.** Code decides what is new and renders every table, so a date, a star count or a legal stage in a table comes straight from its source. The language model writes the summaries and Highlights, then selects and groups stories for the morning edition.
 
 **Interpretation is marked.** The daily pages report. Interpretation of the week has two places: the Weekly Diff article, where every sentence of interpretation is in italics, and the Signals section of Trends.
 
@@ -53,7 +55,7 @@ A diff shows what changed and leaves the rest alone. The digest does the same: a
 | Weekly Diff      | Mondays | One article on what changed in the week and what it means                                              |
 | Trends           | Mondays | What is rising: data and AI tools, models, papers and the week's most discussed stories                |
 
-Each day also has an overview with every page's highlights and the dated items of the next 30 days. [Reports and sources](docs/reports.md) describes every page and where its data comes from.
+The overview also links to every report and lists dates for the next 30 days. [Reports and sources](docs/reports.md) describes every page and where its data comes from.
 
 ## Quickstart
 

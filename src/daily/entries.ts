@@ -1,0 +1,307 @@
+/**
+ * The entries the morning edition is written from: each row and bullet of the day's full pages that
+ * says something about its subject, with the one link code gives it. Pure: pages in, entries out.
+ */
+
+import { daysBetween } from "../core/date.ts";
+import {
+  COMING_UP,
+  DATA_REPORT,
+  MODELS_PAGE,
+  POLICY_REPORT,
+  SAME_EVENT,
+  SECTIONS,
+  SECURITY,
+  SPOTTED,
+} from "../core/strings.ts";
+import { type EntryIndex, addEntry, lineLinks } from "../reports/entries.ts";
+
+/** The edition's sections a story can stand in, in the order they show. */
+export const DAILY_SECTIONS = ["attention", "data", "ai", "policy"] as const;
+export type DailySection = (typeof DAILY_SECTIONS)[number];
+
+/** What an entry rests on: the prompt words a report as a report. */
+export type Basis = "official notice" | "company announcement" | "user's open issue" | "published report";
+
+export interface DailyEntry {
+  id: number;
+  page: string;
+  /** The section it belongs to: its page's, or `attention` for a security banner line without a row. */
+  section: DailySection;
+  /** The headings it stands under, e.g. "Coding agents & assistants › Claude Code". */
+  place: string;
+  title: string;
+  /** Its text as the model sees it, and the only text a story's figures are checked against. */
+  text: string;
+  /** The source's URL, or the page's route when the line has no link. */
+  url: string;
+  /** Its route on the full page, relative to the site. */
+  coverage: string;
+  source: string;
+  date: string;
+  basis: Basis;
+  /** The end date of its Action required row. */
+  due?: string;
+  /** Code found a reason a reader may have to act: only such an entry can lead to Needs attention. */
+  attention: boolean;
+  /** An earlier edition linked it. */
+  covered: boolean;
+}
+
+/** Read in this order, whatever the order of the input, so the same pages give the same numbers. */
+const PAGE_SECTIONS: readonly (readonly [string, DailySection])[] = [
+  ["data-platforms", "data"],
+  ["data-stack", "data"],
+  ["ai-agents", "ai"],
+  ["ai-models", "ai"],
+  ["policy", "policy"],
+];
+
+/** Bounds the prompt: the busiest pages of December 2026 had about 40 rows. The cut is logged. */
+const MAX_ENTRIES_PER_PAGE = 60;
+/** Two or three sentences: the pages' own row summaries rarely run longer. */
+const ENTRY_MAX_CHARS = 600;
+/**
+ * An action an earlier day opened is news again only just before its date: its row stands on the
+ * page for months. The two earlier editions it is compared with keep it from returning every one of those days.
+ */
+const CARRIED_ACTION_DAYS = 3;
+
+/** Sections that restate other rows, or that the edition renders itself. */
+const SKIPPED_SECTIONS = new Set<string>([
+  SECTIONS.highlights,
+  POLICY_REPORT.deadlinesHeading,
+  DATA_REPORT.dataLawHeading,
+]);
+const REPORT_SECTIONS = new Set<string>([
+  SPOTTED.heading,
+  DATA_REPORT.communityHeading,
+  POLICY_REPORT.newsHeading,
+]);
+const ANNOUNCEMENT_SECTIONS = new Set<string>([MODELS_PAGE.labHeading, MODELS_PAGE.modelsHeading]);
+
+const NO_TEXT = "—";
+const ITEM_COLUMNS = ["Item", "Post", "Story", "Model", "Version"];
+const PROSE = ["Summary", "What to do"];
+const SOURCE_COLUMNS = ["Source", "Platform", "Lab"];
+const DATE_COLUMNS = ["Date", "Listed"];
+const ALSO_TAIL = new RegExp(` · ${SAME_EVENT.alsoOn} \\[.*$`);
+const SEPARATOR_ROW = /^\|[\s:|-]+\|$/;
+/** A change that can break or expose what the reader runs, in the words of an official notice. */
+const ACTIONABLE = /\b(?:breaking|deprecat\w*|retire\w*|end of support|removes|vulnerabilit\w*|CVE-\d+)\b/i;
+
+/** Markdown as text: links as their labels, no emphasis or bare URL; `code` stays. */
+export const plainText = (md: string): string =>
+  md
+    .replace(/!?\[((?:[^[\]]|\[[^[\]]*\])*)\]\((?:[^()\s]|\([^()\s]*\))*\)/g, "$1")
+    .replace(/\*\*|(?<![\w*])\*(?=\S)|(?<=\S)\*(?![\w*])/g, "")
+    .replace(/<?https?:\/\/[^\s)>]+>?/g, "")
+    .replace(/\\\|/g, "|")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const cut = (text: string): string =>
+  text.length > ENTRY_MAX_CHARS ? `${text.slice(0, ENTRY_MAX_CHARS)}…` : text;
+
+const isUnconfirmed = (line: string): boolean =>
+  line.includes(SECURITY.unconfirmed.trim()) || line.includes(SECURITY.unconfirmedTitle.trim());
+
+/** A link as code writes it: the parentheses and pipes that would break the Markdown are encoded. */
+export const linkTarget = (url: string): string =>
+  url.replace(/\\?\|/g, "%7C").replace(/\(/g, "%28").replace(/\)/g, "%29");
+
+const pageRoute = (date: string, page: string): string => `#${date}/${page}`;
+
+function entryRoute(date: string, page: string, line: string): string {
+  const links = lineLinks(line);
+  if (!links.length) return pageRoute(date, page);
+  const index: EntryIndex = new Map();
+  return `${pageRoute(date, page)}/${index.get(addEntry(index, links)) ?? ""}`;
+}
+
+type Draft = Omit<DailyEntry, "id" | "covered"> & { carried?: boolean };
+
+interface Place {
+  date: string;
+  page: string;
+  section: DailySection;
+  h2: string;
+  h3: string;
+}
+
+function basisOf(h2: string, label = ""): Basis {
+  if (/^Hot issue/i.test(label)) return "user's open issue";
+  if (/^News/i.test(label) || REPORT_SECTIONS.has(h2)) return "published report";
+  return ANNOUNCEMENT_SECTIONS.has(h2) ? "company announcement" : "official notice";
+}
+
+function needsAttention(line: string, basis: Basis, text: string): boolean {
+  if (line.includes(DATA_REPORT.deprecationMarker) || line.includes(SECURITY.marker.trim())) return true;
+  return basis === "official notice" && ACTIONABLE.test(text);
+}
+
+const firstUrl = (md: string, fallback: string): string => {
+  const url = lineLinks(md)[0]?.url;
+  return url && /^https?:\/\//.test(url) && URL.canParse(url) ? linkTarget(url) : fallback;
+};
+
+/** A table row's entry, or null for a table without prose and a row without a summary. */
+function rowDraft(line: string, header: string[], at: Place): Draft | null {
+  const cells = rowCells(line);
+  const column = (names: string[]): string => cells[header.findIndex((h) => names.includes(h))]?.trim() ?? "";
+  const text = plainText(column(PROSE));
+  const item = column(ITEM_COLUMNS).replace(ALSO_TAIL, "");
+  if (!item || !text || text === NO_TEXT) return null;
+  const markers = [DATA_REPORT.deprecationMarker, DATA_REPORT.aiMarker, SECURITY.marker.trim()];
+  const name = markers.reduce((t, m) => t.replace(m, ""), plainText(item)).trim();
+  const stage = column(["Stage"]);
+  const basis = basisOf(at.h2);
+  const isAction = at.h2 === DATA_REPORT.actionHeading;
+  return {
+    page: at.page,
+    section: at.section,
+    place: at.h2,
+    title: cut(`${plainText(column(["Project"]))} ${name}`.trim()),
+    text: cut(stage && stage !== NO_TEXT ? `Stage: ${stage}. ${text}` : text),
+    url: firstUrl(item, pageRoute(at.date, at.page)),
+    coverage: entryRoute(at.date, at.page, line),
+    source: plainText(column(SOURCE_COLUMNS)) || at.h2,
+    date: plainText(column(DATE_COLUMNS)).replace(NO_TEXT, ""),
+    basis,
+    attention: isAction || needsAttention(line, basis, text),
+    ...(isAction ? { due: column(DATE_COLUMNS), carried: true } : {}),
+  };
+}
+
+/** A project bullet's entry. */
+function bulletDraft(line: string, at: Place): Draft | null {
+  const body = line.replace(/^[-*]\s+/, "");
+  const label = /\*\*([^*]+?):?\*\*/.exec(body)?.[1] ?? "";
+  const text = plainText(body);
+  if (!text) return null;
+  const basis = basisOf(at.h2, label);
+  return {
+    page: at.page,
+    section: at.section,
+    place: [at.h2, at.h3].filter(Boolean).join(" › "),
+    title: [at.h3, plainText(lineLinks(body)[0]?.label ?? "")].filter(Boolean).join(" "),
+    text: cut(text),
+    url: firstUrl(body, pageRoute(at.date, at.page)),
+    coverage: entryRoute(at.date, at.page, line),
+    source: at.h3 || at.h2,
+    date: "",
+    basis,
+    attention: needsAttention(line, basis, text),
+  };
+}
+
+/** A security banner line's entry; its text is its title. */
+function bannerDraft(line: string, at: Place): Draft | null {
+  const link = lineLinks(line)[0];
+  if (!link) return null;
+  const [source = "", date = ""] = line.split(" · ").slice(-2);
+  return {
+    page: at.page,
+    section: "attention",
+    place: SECURITY.bannerHeading,
+    title: plainText(link.label),
+    text: plainText(link.label),
+    url: firstUrl(line, pageRoute(at.date, at.page)),
+    coverage: pageRoute(at.date, at.page),
+    source,
+    date,
+    basis: "published report",
+    attention: true,
+  };
+}
+
+const rowCells = (line: string): string[] =>
+  line
+    .trim()
+    .replace(/^\||\|$/g, "")
+    .split(/(?<!\\)\|/)
+    .map((c) => c.trim());
+
+function pageDrafts(date: string, page: string, section: DailySection, markdown: string): Draft[] {
+  const drafts: Draft[] = [];
+  let at: Place = { date, page, section, h2: "", h3: "" };
+  let header: string[] | null = null;
+  for (const line of markdown.split("\n")) {
+    const heading = /^(##|###) (.+)$/.exec(line);
+    const name = heading?.[2]?.trim() ?? "";
+    if (heading) at = heading[1] === "##" ? { ...at, h2: name, h3: "" } : { ...at, h3: name };
+    if (!line.startsWith("|")) header = null;
+    if (heading || SKIPPED_SECTIONS.has(at.h2) || isUnconfirmed(line)) continue;
+    let draft: Draft | null = null;
+    if (line.startsWith("|")) {
+      if (!header) header = rowCells(line);
+      else if (!SEPARATOR_ROW.test(line)) draft = rowDraft(line, header, at);
+    } else if (line.startsWith(`> ${SECURITY.bannerMarker}`)) {
+      draft = bannerDraft(line, at);
+    } else if (at.h3 && /^[-*] /.test(line)) {
+      draft = bulletDraft(line, at);
+    }
+    if (draft) drafts.push(draft);
+  }
+  return drafts;
+}
+
+/** The URLs of the security claims no vendor, researcher or outlet backs, on any page. */
+function unconfirmedUrls(markdowns: string[]): Set<string> {
+  return new Set(
+    markdowns
+      .flatMap((md) => md.split("\n"))
+      .filter(isUnconfirmed)
+      .map((line) => firstUrl(line, "")),
+  );
+}
+
+/** Each item once: an action joins the row it came from, and a banner line the story's row. */
+function mergeDrafts(drafts: Draft[], date: string): Draft[] {
+  const key = (d: Draft): string => `${d.url} ${d.title.toLowerCase()}`;
+  const merged = new Map<string, Draft>();
+  for (const d of drafts.filter((x) => !x.carried && x.section !== "attention"))
+    if (!merged.has(key(d))) merged.set(key(d), d);
+  for (const d of drafts.filter((x) => x.carried)) {
+    const row = merged.get(key(d));
+    if (row) merged.set(key(d), { ...row, due: d.due, attention: true });
+    else if (d.due && d.due >= date && daysBetween(date, d.due) <= CARRIED_ACTION_DAYS) merged.set(key(d), d);
+  }
+  for (const d of drafts.filter((x) => x.section === "attention")) {
+    const row = [...merged].find(([, m]) => m.url === d.url);
+    if (row) merged.set(row[0], { ...row[1], attention: true });
+    else merged.set(key(d), d);
+  }
+  return [...merged.values()];
+}
+
+/** URLs of earlier editions, including calendar reminders. */
+export const linkedUrls = (previous: string[]): Set<string> =>
+  new Set(
+    previous.flatMap((md) => md.split("\n").flatMap((line) => lineLinks(line).map((l) => linkTarget(l.url)))),
+  );
+
+/** The day's numbered entries, in page order (then the near actions an earlier day opened), without unconfirmed security claims and rows with no summary. */
+export function dailyEntries(date: string, pages: Record<string, string>, previous: string[]): DailyEntry[] {
+  const present = PAGE_SECTIONS.flatMap(([page, section]) => {
+    const markdown = pages[page];
+    return markdown ? [{ page, section, markdown }] : [];
+  });
+  const unconfirmed = unconfirmedUrls(present.map((p) => p.markdown));
+  const drafts = present.flatMap(({ page, section, markdown }) => {
+    const all = pageDrafts(date, page, section, markdown).filter((d) => !unconfirmed.has(d.url));
+    if (all.length > MAX_ENTRIES_PER_PAGE)
+      console.warn(`  [daily] ${page}: ${all.length - MAX_ENTRIES_PER_PAGE} entries over the cap left out`);
+    return all.slice(0, MAX_ENTRIES_PER_PAGE);
+  });
+  const merged = mergeDrafts(drafts, date);
+  // A date an edition only listed in its calendar has not been a story yet.
+  const linked = linkedUrls(previous.map((md) => md.split(`\n## ${COMING_UP.heading}\n`)[0] ?? ""));
+  // BigQuery's notes of one day share a URL: a link to one says nothing about the others.
+  const isCovered = (d: Draft): boolean =>
+    linked.has(d.url) && merged.filter((m) => m.url === d.url).length === 1;
+  return merged
+    .map((d) => ({ draft: d, covered: isCovered(d) }))
+    .filter(({ draft, covered }) => !(draft.carried && covered))
+    .map(({ draft: { carried: _carried, ...entry }, covered }, i) => ({ ...entry, id: i + 1, covered }));
+}

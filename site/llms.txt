@@ -2,11 +2,11 @@
 
 > What changed overnight in data & AI, in two equal halves: the data platforms and the open-source data stack, AI agents and AI models and labs, with data & AI policy (EU, the Netherlands, the US), as plain Markdown. The daily pages appear by about 05:00 Amsterdam time, the weekly ones on Mondays.
 
-Every page is a Markdown file. A day's pages are at `https://dboeter.github.io/daily-diff/digests/YYYY-MM-DD/<id>.md`, with the day in China Standard Time. Some pages skip a day with nothing new; manifest.json lists the pages each day has. Code renders the tables, dates, statuses and counts; a model writes the prose.
+Every page is a Markdown file. A day's pages are at `https://dboeter.github.io/daily-diff/digests/YYYY-MM-DD/<id>.md`, with the day in UTC. Some pages skip a day with nothing new; manifest.json lists the pages each day has. Code renders the tables, dates, statuses and counts; a model writes the prose.
 
 ## Latest pages
 
-Each link serves the newest edition of that page.
+When the newest day has a morning edition (daily: true in the manifest), [daily.md](https://dboeter.github.io/daily-diff/latest/daily.md) groups the main developments and [daily.json](https://dboeter.github.io/daily-diff/latest/daily.json) records the source entries. Each topic link serves its newest edition.
 
 - [Data Platforms](https://dboeter.github.io/daily-diff/latest/data-platforms.md): Databricks, Snowflake, Azure / Fabric, AWS and GCP: vendor changes that need action, release notes and the vendors' open-source repos (daily)
 - [Data Stack](https://dboeter.github.io/daily-diff/latest/data-stack.md): Releases, hot issues and news of the open-source data stack it tracks, and posts from its blogs (daily)
@@ -27,7 +27,7 @@ The manifest lists every day; the other files are the newest day's, and an earli
 
 ## Feeds and tools
 
-- [Every page](https://dboeter.github.io/daily-diff/feed.xml): RSS, the newest 30 items
+- [Morning editions and weekly reports](https://dboeter.github.io/daily-diff/feed.xml): RSS, the newest 30 items
 - [Data Platforms feed](https://dboeter.github.io/daily-diff/feeds/data-platforms.xml)
 - [Data Stack feed](https://dboeter.github.io/daily-diff/feeds/data-stack.xml)
 - [AI Agents feed](https://dboeter.github.io/daily-diff/feeds/ai-agents.xml)

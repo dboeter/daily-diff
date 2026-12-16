@@ -30,6 +30,9 @@ jq -r '(.feeds | keys) as $live | (.aliases // {}) as $alias
   while read -r file name; do copy_latest "digests/$file.md" "$name.md"; done
 newest=$(jq -r '.dates[0].date // empty' site/manifest.json)
 if [ -n "$newest" ]; then
+  for file in daily.md daily.json; do
+    if [ -f "$out/digests/$newest/$file" ]; then copy_latest "digests/$newest/$file" "$file"; fi
+  done
   for file in highlights.json talked-about.json coming-up.json; do copy_latest "digests/$newest/$file" "$file"; done
 fi
 echo "Site assembled in $out: $(find "$out" -type f | wc -l) files"

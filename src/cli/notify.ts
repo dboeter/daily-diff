@@ -1,7 +1,7 @@
 /**
- * Notifications — reads manifest.json and sends a Telegram message with links
- * to the latest reports, and a Teams card with the two data pages' highlights. Both carry the
- * day's security banner lines (`highlights.json`'s banner key), Teams only those its readers use.
+ * Notifications — reads manifest.json and sends the latest day's edition (daily.md) as a Telegram
+ * message and a Teams card. On a day without an edition, Telegram gets links to the reports with
+ * their highlights, and Teams the two data pages' highlights. Both carry the day's security banner lines (`highlights.json`'s banner key), Teams only those its readers use.
  * Each channel skips silently if its secrets are not set.
  *
  * Env vars:
@@ -14,6 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { marked, type Token } from "marked";
 import {
   COMING_UP,
   GOING_AWAY,
@@ -21,6 +22,8 @@ import {
   isReportId,
   REPORT_LABELS,
   REPORTS,
+  WEEKLY_REPORT_IDS,
+  currentReportId,
   reportFileIds,
   WORDMARK,
   type ReportId,
@@ -31,7 +34,7 @@ import type { ComingUpEntry } from "../reports/coming-up.ts";
 import type { ReportHighlights } from "../reports/prompts-pages.ts";
 import type { BannerLine } from "../security/banner.ts";
 import type { About } from "../security/stories.ts";
-import { MANIFEST_FILE } from "./manifest.ts";
+import { MANIFEST_FILE, absoluteUrl, readDaily } from "./manifest.ts";
 
 const PAGES_URL_DEFAULT = "https://dboeter.github.io/daily-diff";
 
@@ -51,6 +54,9 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+const overviewLabel = (cut: boolean): string =>
+  cut ? "Read the rest and all pages" : "All pages of the day";
+
 /** A highlight behind its gutter sign. An unsigned one is an addition: the model signs only what goes away. */
 function gutterLine(h: string, format: (s: string) => string = (s) => s): string {
   const gone = h.startsWith(`${GOING_AWAY} `);
@@ -60,6 +66,100 @@ function gutterLine(h: string, format: (s: string) => string = (s) => s): string
 const COMING_UP_MAX = 5;
 
 const isText = (v: unknown): v is string => typeof v === "string";
+
+/** A stretch of an edition's text in one style. */
+interface Run {
+  text: string;
+  bold?: boolean;
+  italic?: boolean;
+  url?: string;
+}
+
+/** A heading, a paragraph or a list item of an edition. */
+interface Block {
+  heading: boolean;
+  runs: Run[];
+}
+
+/** Telegram counts 4096 characters after parsing, so a link's URL is free; the rest is a margin. */
+const TELEGRAM_MAX_CHARS = 4000;
+/** Teams refuses a webhook message over about 28 KB; the rest is a margin. */
+const TEAMS_MAX_BYTES = 24_000;
+
+const HTML_ENTITIES: Readonly<Record<string, string>> = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#39;": "'",
+};
+const decodeEntities = (s: string): string =>
+  s.replace(/&(?:amp|lt|gt|quot|#39);/g, (entity) => HTML_ENTITIES[entity] ?? entity);
+
+const childTokens = (token: Token): Token[] => ("tokens" in token && token.tokens) || [];
+
+function inlineRuns(tokens: Token[], pagesUrl: string, style: Omit<Run, "text"> = {}): Run[] {
+  return tokens.flatMap((token): Run[] => {
+    const children = childTokens(token);
+    if (token.type === "link") {
+      const url = absoluteUrl(String(token["href"]), pagesUrl);
+      return inlineRuns(children, pagesUrl, url ? { ...style, url } : style);
+    }
+    if (token.type === "strong") return inlineRuns(children, pagesUrl, { ...style, bold: true });
+    if (token.type === "em") return inlineRuns(children, pagesUrl, { ...style, italic: true });
+    if (token.type === "br") return [{ ...style, text: "\n" }];
+    if (children.length) return inlineRuns(children, pagesUrl, style);
+    const text = "text" in token ? String(token["text"]) : token.raw;
+    // A line break inside a paragraph is a space in Markdown, but a new line in both channels.
+    return [{ ...style, text: decodeEntities(text).replace(/\s*\n\s*/g, " ") }];
+  });
+}
+
+/**
+ * An edition's blocks, without its H1 (the message has its own title line), rules and any security
+ * banner, which each channel adds itself from `highlights.json`.
+ */
+function dailyBlocks(markdown: string, pagesUrl: string): Block[] {
+  const toBlocks = (tokens: Token[]): Block[] =>
+    tokens.flatMap((token): Block[] => {
+      if (token.type === "space" || token.type === "hr") return [];
+      if (token.type === "heading") {
+        return token["depth"] === 1
+          ? []
+          : [{ heading: true, runs: inlineRuns(childTokens(token), pagesUrl) }];
+      }
+      if (token.type === "blockquote") {
+        return token.raw.includes(SECURITY.bannerMarker.trim()) ? [] : toBlocks(childTokens(token));
+      }
+      if (token.type === "list") {
+        const items: Token[] = token["items"];
+        return items.map((item) => ({
+          heading: false,
+          runs: [{ text: "• " }, ...inlineRuns(childTokens(item), pagesUrl)],
+        }));
+      }
+      return [{ heading: false, runs: inlineRuns([token], pagesUrl) }];
+    });
+  return toBlocks(marked.lexer(markdown)).filter((b) => b.runs.some((r) => r.text.trim()));
+}
+
+/** The longest opening of the blocks that fits, cut between blocks and never after a heading. */
+function fitBlocks(blocks: Block[], fits: (shown: Block[]) => boolean): Block[] {
+  let shown = blocks;
+  while (shown.length && (shown.at(-1)?.heading || !fits(shown))) shown = shown.slice(0, -1);
+  return shown;
+}
+
+/** An edition's H1 as plain text, if it has one. */
+function dailyTitle(markdown: string, pagesUrl: string): string | undefined {
+  const heading = marked.lexer(markdown).find((t) => t.type === "heading" && t["depth"] === 1);
+  return (
+    heading &&
+    inlineRuns(childTokens(heading), pagesUrl)
+      .map((r) => r.text)
+      .join("")
+  );
+}
 
 /** `highlights.json`'s banner lines (`SECURITY.bannerKey`); none when absent, a malformed line left out. */
 export function bannerOf(file: unknown): BannerLine[] {
@@ -133,6 +233,57 @@ function postTelegram(text: string): Promise<Response> {
   });
 }
 
+const telegramBannerLine = (b: BannerLine): string =>
+  `${SECURITY.bannerMarker}<a href="${escapeHtml(b.url)}">${escapeHtml(b.title)}</a> · ${escapeHtml(b.source)} · ${b.date}`;
+
+function telegramRun({ text, bold, italic, url }: Run): string {
+  let html = escapeHtml(text);
+  if (italic) html = `<i>${html}</i>`;
+  if (bold) html = `<b>${html}</b>`;
+  return url ? `<a href="${escapeHtml(url)}">${html}</a>` : html;
+}
+
+const telegramBlock = ({ heading, runs }: Block): string =>
+  runs.map((r) => telegramRun(heading ? { ...r, bold: true } : r)).join("");
+
+/** The message's length as Telegram counts it: without tags, an entity as one character. */
+const telegramLength = (html: string): number => decodeEntities(html.replace(/<[^>]+>/g, "")).length;
+
+/**
+ * The day's edition as a Telegram message: every banner line, the edition, then links to the
+ * overview and the day's weekly reports, which the edition does not cover. An edition too long for
+ * one message is cut after a whole paragraph and says so in its overview link. Null when no
+ * paragraph can be shown: the caller sends `buildMessage` instead.
+ */
+export function buildDailyMessage(
+  date: string,
+  daily: string,
+  reports: string[],
+  pagesUrl?: string,
+  banner: BannerLine[] = [],
+): string | null {
+  const PAGES_URL = resolvePagesUrl(pagesUrl);
+  const blocks = dailyBlocks(daily, PAGES_URL);
+  const headline = dailyTitle(daily, PAGES_URL);
+  const title = headline === `Daily Diff ${date}` ? undefined : headline;
+  const weekly = reports
+    .filter((r) => WEEKLY_REPORT_IDS.some((id) => id === currentReportId(r)))
+    .map((r) => `<a href="${PAGES_URL}/#${date}/${r}">${escapeHtml(REPORT_LABELS[r] ?? r)}</a>`);
+  const render = (shown: Block[]): string =>
+    [
+      [`<b>${WORDMARK}</b> · ${date}`, ...(title ? [`<b>${escapeHtml(title)}</b>`] : [])].join("\n"),
+      ...(banner.length ? [banner.map(telegramBannerLine).join("\n")] : []),
+      ...shown.map(telegramBlock),
+      [
+        `<a href="${PAGES_URL}/#${date}">${overviewLabel(shown.length < blocks.length)}</a>`,
+        ...weekly,
+        `<a href="${PAGES_URL}/feed.xml">RSS</a>`,
+      ].join("  ·  "),
+    ].join("\n\n");
+  const shown = fitBlocks(blocks, (b) => telegramLength(render(b)) <= TELEGRAM_MAX_CHARS);
+  return shown.length ? render(shown) : null;
+}
+
 export function buildMessage(
   date: string,
   reports: string[],
@@ -145,11 +296,7 @@ export function buildMessage(
   const lines: string[] = [`<b>${WORDMARK}</b> · ${date}`];
   // Every banner line, once, above the reports: it is on every page.
   if (banner.length) lines.push("");
-  for (const b of banner) {
-    lines.push(
-      `${SECURITY.bannerMarker}<a href="${escapeHtml(b.url)}">${escapeHtml(b.title)}</a> · ${escapeHtml(b.source)} · ${b.date}`,
-    );
-  }
+  lines.push(...banner.map(telegramBannerLine));
 
   for (const r of reports) {
     const label = REPORT_LABELS[r] ?? r;
@@ -193,25 +340,15 @@ const highlightsOf = (highlights: ReportHighlights | null, id: ReportId) =>
  * The webhook body for a Teams Workflows trigger: a `message` envelope around
  * one Adaptive Card (connectors/teams, "Microsoft Teams - Webhook": contentUrl
  * must be null). Version 1.2 matches Microsoft's webhook samples and is the
- * first with RichTextBlock. The banner lines it carries (`teamsBanner`) come first, each title a
- * link (a TextRun's `selectAction`). Each data page with Highlights gets its name, its Highlights and
- * an action that opens it; a page without Highlights (skipped, or none) is left out. A card with no
- * page opens the Overview instead: a banner does not publish a skipped page.
+ * first with RichTextBlock. It opens with the banner lines Teams carries (`teamsBanner`), each title
+ * a link (a TextRun's `selectAction`).
  */
-export function buildTeamsCard(
+function teamsMessage<Content, Action>(
   date: string,
-  highlights: ReportHighlights,
-  pagesUrl?: string,
-  banner: BannerLine[] = [],
+  banner: BannerLine[],
+  content: Content[],
+  actions: Action[],
 ) {
-  const PAGES_URL = resolvePagesUrl(pagesUrl);
-  const pages = TEAMS_REPORT_IDS.filter((id) => highlightsOf(highlights, id));
-  const shown = teamsBanner(banner);
-  const pageActions = pages.map((id) => ({
-    type: "Action.OpenUrl",
-    title: `Open ${REPORTS[id].name}`,
-    url: `${PAGES_URL}/#${date}/${id}`,
-  }));
   return {
     type: "message",
     attachments: [
@@ -225,7 +362,7 @@ export function buildTeamsCard(
           body: [
             { type: "TextBlock", text: WORDMARK, isSubtle: true, size: "Small", wrap: true },
             { type: "TextBlock", text: date, isSubtle: true, spacing: "None", wrap: true },
-            ...shown.map((b, i) => ({
+            ...teamsBanner(banner).map((b, i) => ({
               type: "RichTextBlock",
               ...(i === 0 ? { spacing: "Medium" } : {}),
               inlines: [
@@ -239,35 +376,98 @@ export function buildTeamsCard(
                 { type: "TextRun", text: ` · ${b.source} · ${b.date}`, isSubtle: true },
               ],
             })),
-            ...pages.flatMap((id) => [
-              {
-                type: "TextBlock",
-                text: `${REPORTS[id].emoji} ${REPORTS[id].name}`,
-                weight: "Bolder",
-                size: "Medium",
-                spacing: "Medium",
-                wrap: true,
-              },
-              // A TextBlock parses Markdown (`*`, `_`, `[x](y)`, a leading `- `), which
-              // LLM-written highlights can contain by accident; a TextRun is plain
-              // text, so the highlight needs no escaping.
-              ...highlightsOf(highlights, id)!.map((h) => ({
-                type: "RichTextBlock",
-                inlines: [{ type: "TextRun", text: gutterLine(h) }],
-              })),
-            ]),
+            ...content,
           ],
-          actions: pageActions.length
-            ? pageActions
-            : [{ type: "Action.OpenUrl", title: "Open the Overview", url: `${PAGES_URL}/#${date}` }],
+          actions,
         },
       },
     ],
   };
 }
 
+/** A block in plain-text runs: a TextBlock would parse the text as Markdown again. */
+const teamsBlock = ({ heading, runs }: Block) => ({
+  type: "RichTextBlock",
+  spacing: "Medium",
+  inlines: runs.map(({ text, bold, italic, url }) => ({
+    type: "TextRun",
+    text,
+    ...(heading ? { size: "Medium" } : {}),
+    ...(heading || bold ? { weight: "Bolder" } : {}),
+    ...(italic ? { italic } : {}),
+    ...(url ? { color: "Accent", selectAction: { type: "Action.OpenUrl", url } } : {}),
+  })),
+});
+
 /**
- * Posts the data pages' card, on a day without data highlights too when it has a banner line to
+ * The day's edition as a Teams card that opens the overview, cut after a whole paragraph when it is
+ * too large for the webhook. Null when no paragraph can be shown: the caller sends `buildTeamsCard`.
+ */
+export function buildDailyCard(date: string, daily: string, pagesUrl?: string, banner: BannerLine[] = []) {
+  const PAGES_URL = resolvePagesUrl(pagesUrl);
+  const blocks = dailyBlocks(daily, PAGES_URL);
+  const headline = dailyTitle(daily, PAGES_URL);
+  const title = headline === `Daily Diff ${date}` ? undefined : headline;
+  const titleBlocks: Block[] = title ? [{ heading: true, runs: [{ text: title }] }] : [];
+  const render = (shown: Block[]) =>
+    teamsMessage(date, banner, [...titleBlocks, ...shown].map(teamsBlock), [
+      {
+        type: "Action.OpenUrl",
+        title: overviewLabel(shown.length < blocks.length),
+        url: `${PAGES_URL}/#${date}`,
+      },
+    ]);
+  const shown = fitBlocks(blocks, (b) => Buffer.byteLength(JSON.stringify(render(b))) <= TEAMS_MAX_BYTES);
+  return shown.length ? render(shown) : null;
+}
+
+/**
+ * The card of a day without an edition. Each data page with Highlights gets its name, its Highlights
+ * and an action that opens it; a page without Highlights (skipped, or none) is left out. A card with
+ * no page opens the Overview instead: a banner does not publish a skipped page.
+ */
+export function buildTeamsCard(
+  date: string,
+  highlights: ReportHighlights,
+  pagesUrl?: string,
+  banner: BannerLine[] = [],
+) {
+  const PAGES_URL = resolvePagesUrl(pagesUrl);
+  const pages = TEAMS_REPORT_IDS.filter((id) => highlightsOf(highlights, id));
+  const pageActions = pages.map((id) => ({
+    type: "Action.OpenUrl",
+    title: `Open ${REPORTS[id].name}`,
+    url: `${PAGES_URL}/#${date}/${id}`,
+  }));
+  const content = pages.flatMap((id) => [
+    {
+      type: "TextBlock",
+      text: `${REPORTS[id].emoji} ${REPORTS[id].name}`,
+      weight: "Bolder",
+      size: "Medium",
+      spacing: "Medium",
+      wrap: true,
+    },
+    // A TextBlock parses Markdown (`*`, `_`, `[x](y)`, a leading `- `), which
+    // LLM-written highlights can contain by accident; a TextRun is plain
+    // text, so the highlight needs no escaping.
+    ...(highlightsOf(highlights, id) ?? []).map((h) => ({
+      type: "RichTextBlock",
+      inlines: [{ type: "TextRun", text: gutterLine(h) }],
+    })),
+  ]);
+  return teamsMessage(
+    date,
+    banner,
+    content,
+    pageActions.length
+      ? pageActions
+      : [{ type: "Action.OpenUrl", title: "Open the Overview", url: `${PAGES_URL}/#${date}` }],
+  );
+}
+
+/**
+ * Posts the day's edition, or without one the data pages' card, on a day without data highlights too when it has a banner line to
  * carry: reaching the colleagues is the banner's reason (spec, decided 2026-11-13). Never throws:
  * the reports are already published, so a Teams failure is logged and noted in the step summary,
  * not a failed run.
@@ -276,10 +476,16 @@ export async function sendTeams(
   date: string,
   highlights: ReportHighlights | null,
   banner: BannerLine[] = [],
+  daily: string | null = null,
 ): Promise<void> {
   const webhookUrl = process.env["TEAMS_WEBHOOK_URL"] ?? "";
   if (!webhookUrl) return;
-  if (!TEAMS_REPORT_IDS.some((id) => highlightsOf(highlights, id)) && !teamsBanner(banner).length) {
+  const dailyCard = daily ? buildDailyCard(date, daily, undefined, banner) : null;
+  if (
+    !dailyCard &&
+    !TEAMS_REPORT_IDS.some((id) => highlightsOf(highlights, id)) &&
+    !teamsBanner(banner).length
+  ) {
     console.log(`[notify] No data page highlights or banner for ${date} — skipping Teams.`);
     return;
   }
@@ -288,7 +494,7 @@ export async function sendTeams(
     const res = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(buildTeamsCard(date, highlights ?? {}, undefined, banner)),
+      body: JSON.stringify(dailyCard ?? buildTeamsCard(date, highlights ?? {}, undefined, banner)),
     });
     // Microsoft documents no success status for the Workflows trigger, so any 2xx
     // counts. The body is cut: an error page can be kilobytes of HTML.
@@ -348,8 +554,10 @@ async function main(): Promise<void> {
     }
   }
 
+  const daily = readDaily(date);
+
   // Teams first: it never throws, so a Telegram failure cannot skip it.
-  await sendTeams(date, highlights, banner);
+  await sendTeams(date, highlights, banner, daily);
 
   if (!process.env["TELEGRAM_BOT_TOKEN"]) {
     console.log("[notify] TELEGRAM_BOT_TOKEN not set — skipping.");
@@ -360,7 +568,9 @@ async function main(): Promise<void> {
     return;
   }
 
-  const text = buildMessage(date, reports, undefined, highlights, comingUp, banner);
+  const text =
+    (daily && buildDailyMessage(date, daily, reports, undefined, banner)) ||
+    buildMessage(date, reports, undefined, highlights, comingUp, banner);
 
   console.log(`[notify] Sending Telegram message for ${date} (${reports.length} reports)…`);
   await sendTelegram(text);

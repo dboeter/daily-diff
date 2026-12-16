@@ -154,6 +154,7 @@ import {
 } from "./data/community.ts";
 import { buildComingUp } from "./reports/coming-up.ts";
 import { buildCandidates, candidatesFile } from "./reports/candidates.ts";
+import { publishDaily } from "./daily/edition.ts";
 import { lastTrendsDate, loadWeek } from "./weekly/week.ts";
 import { fetchHfData, type HfData } from "./sources/huggingface.ts";
 import { fetchDevtoData, type DevtoData } from "./sources/devto.ts";
@@ -1398,6 +1399,7 @@ async function main(): Promise<void> {
   console.log(`  Saved ${highlightsPath}`);
   // highlight-entries.json: the entry each page's Highlight links on the web UI and the Overview.
   console.log(`  Saved ${saveFile(highlightEntriesFile(pages), dateStr, "highlight-entries.json")}`);
+  await publishDaily(dateStr, saved, comingUp, bannerMarkdown);
   console.log(`  Saved ${saveFile(llmTraceFile(), dateStr, "llm-trace.json")}`);
 
   // 5. Create the GitHub issues
