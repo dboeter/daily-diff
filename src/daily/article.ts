@@ -5,7 +5,7 @@
 
 import { marked } from "marked";
 import { daysBetween } from "../core/date.ts";
-import { COMING_UP } from "../core/strings.ts";
+import { COMING_UP, DAILY_EDITION } from "../core/strings.ts";
 import { checkCodeTokens } from "../reports/summarized-table.ts";
 import {
   DAILY_SECTIONS,
@@ -20,13 +20,6 @@ import { MAX_ALERTS, MAX_OTHER_STORIES, HEADLINE_MAX_WORDS, MAX_WORDS, STORY_MAX
 /** Further dates are on the overview's own Coming up list. */
 const CALENDAR_DAYS = 7;
 const CALENDAR_MAX_ITEMS = 3;
-
-const HEADINGS: Record<DailySection, string> = {
-  attention: "Needs attention",
-  data: "Data",
-  ai: "AI",
-  policy: "Policy",
-};
 
 interface ModelStory {
   section: string;
@@ -257,10 +250,10 @@ function renderEdition(date: string, stories: Story[], calendar: CalendarItem[])
   const lead = stories.find((s) => s.role === "lead" && s.headline);
   const sections = DAILY_SECTIONS.flatMap((section) => {
     const own = stories.filter((s) => s !== lead && s.section === section);
-    return own.length ? [`## ${HEADINGS[section]}`, ...own.map((s) => s.markdown)] : [];
+    return own.length ? [`## ${DAILY_EDITION.headings[section]}`, ...own.map((s) => s.markdown)] : [];
   });
   return `${[
-    `# ${lead?.headline || `Daily Diff ${date}`}`,
+    `# ${lead?.headline || DAILY_EDITION.fallbackTitle(date)}`,
     ...(lead ? [lead.markdown] : []),
     ...sections,
     ...renderCalendar(calendar),

@@ -17,6 +17,7 @@ import { pathToFileURL } from "node:url";
 import { marked, type Token } from "marked";
 import {
   COMING_UP,
+  DAILY_EDITION,
   GOING_AWAY,
   SECURITY,
   isReportId,
@@ -265,7 +266,7 @@ export function buildDailyMessage(
   const PAGES_URL = resolvePagesUrl(pagesUrl);
   const blocks = dailyBlocks(daily, PAGES_URL);
   const headline = dailyTitle(daily, PAGES_URL);
-  const title = headline === `Daily Diff ${date}` ? undefined : headline;
+  const title = headline === DAILY_EDITION.fallbackTitle(date) ? undefined : headline;
   const weekly = reports
     .filter((r) => WEEKLY_REPORT_IDS.some((id) => id === currentReportId(r)))
     .map((r) => `<a href="${PAGES_URL}/#${date}/${r}">${escapeHtml(REPORT_LABELS[r] ?? r)}</a>`);
@@ -407,7 +408,7 @@ export function buildDailyCard(date: string, daily: string, pagesUrl?: string, b
   const PAGES_URL = resolvePagesUrl(pagesUrl);
   const blocks = dailyBlocks(daily, PAGES_URL);
   const headline = dailyTitle(daily, PAGES_URL);
-  const title = headline === `Daily Diff ${date}` ? undefined : headline;
+  const title = headline === DAILY_EDITION.fallbackTitle(date) ? undefined : headline;
   const titleBlocks: Block[] = title ? [{ heading: true, runs: [{ text: title }] }] : [];
   const render = (shown: Block[]) =>
     teamsMessage(date, banner, [...titleBlocks, ...shown].map(teamsBlock), [

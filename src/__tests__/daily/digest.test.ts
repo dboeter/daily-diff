@@ -96,6 +96,31 @@ beforeEach(() => {
 });
 
 describe("dailyEntries", () => {
+  it("keeps fresh vendor news after a full page of distant actions", () => {
+    const actions = Array.from(
+      { length: 60 },
+      (_, i) => `| 2027-08-31 | [Old ${i}](https://docs.example/old-${i}) | BigQuery | Migrate. |`,
+    );
+    const page = platforms.replace("| 2027-01-01 |", actions.join("\n") + "\n| 2027-01-01 |");
+    expect(entriesOf({ "data-platforms": page }).map((e) => e.title)).toEqual([
+      "Lakewatch Explorations",
+      "ai_mask v2 (Beta)",
+      "Old tokens",
+    ]);
+  });
+
+  it("caps eligible rows per page and numbers the remaining entries without gaps", () => {
+    const rows = Array.from(
+      { length: 61 },
+      (_, i) => `| ${DATE} | [Item ${i}](https://docs.example/${i}) | Fresh news. |`,
+    );
+    const page = `## Databricks\n\n| Date | Item | Summary |\n| :--- | :--- | :--- |\n${rows.join("\n")}`;
+    const entries = entriesOf({ "data-platforms": page, "ai-agents": agents });
+    expect(entries[59]).toMatchObject({ id: 60, title: "Item 59" });
+    expect(entries[60]).toMatchObject({ id: 61, page: "ai-agents" });
+    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("data-platforms: 1 entries"));
+  });
+
   it("keeps the rows and bullets with a summary in page order, then the actions an earlier day opened, whatever the order of the input", () => {
     expect(entriesOf(PAGES).map((e) => e.title)).toEqual([
       "Lakewatch Explorations",

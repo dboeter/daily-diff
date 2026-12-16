@@ -288,20 +288,30 @@ export function dailyEntries(date: string, pages: Record<string, string>, previo
     return markdown ? [{ page, section, markdown }] : [];
   });
   const unconfirmed = unconfirmedUrls(present.map((p) => p.markdown));
-  const drafts = present.flatMap(({ page, section, markdown }) => {
-    const all = pageDrafts(date, page, section, markdown).filter((d) => !unconfirmed.has(d.url));
-    if (all.length > MAX_ENTRIES_PER_PAGE)
-      console.warn(`  [daily] ${page}: ${all.length - MAX_ENTRIES_PER_PAGE} entries over the cap left out`);
-    return all.slice(0, MAX_ENTRIES_PER_PAGE);
-  });
+  const drafts = present.flatMap(({ page, section, markdown }) =>
+    pageDrafts(date, page, section, markdown).filter((d) => !unconfirmed.has(d.url)),
+  );
   const merged = mergeDrafts(drafts, date);
   // A date an edition only listed in its calendar has not been a story yet.
   const linked = linkedUrls(previous.map((md) => md.split(`\n## ${COMING_UP.heading}\n`)[0] ?? ""));
   // BigQuery's notes of one day share a URL: a link to one says nothing about the others.
-  const isCovered = (d: Draft): boolean =>
-    linked.has(d.url) && merged.filter((m) => m.url === d.url).length === 1;
-  return merged
-    .map((d) => ({ draft: d, covered: isCovered(d) }))
-    .filter(({ draft, covered }) => !(draft.carried && covered))
-    .map(({ draft: { carried: _carried, ...entry }, covered }, i) => ({ ...entry, id: i + 1, covered }));
+  const urlCounts = new Map<string, number>();
+  for (const { url } of merged) urlCounts.set(url, (urlCounts.get(url) ?? 0) + 1);
+
+  // Count only eligible entries. Standing actions precede fresh news on the
+  // page, but must not take its slots before we merge or discard them.
+  const counts = new Map<string, number>();
+  const entries: DailyEntry[] = [];
+  for (const { carried, ...entry } of merged) {
+    const covered = linked.has(entry.url) && urlCounts.get(entry.url) === 1;
+    if (carried && covered) continue;
+    const count = (counts.get(entry.page) ?? 0) + 1;
+    counts.set(entry.page, count);
+    if (count <= MAX_ENTRIES_PER_PAGE) entries.push({ ...entry, id: entries.length + 1, covered });
+  }
+  for (const [page, count] of counts) {
+    if (count > MAX_ENTRIES_PER_PAGE)
+      console.warn(`  [daily] ${page}: ${count - MAX_ENTRIES_PER_PAGE} entries over the cap left out`);
+  }
+  return entries;
 }

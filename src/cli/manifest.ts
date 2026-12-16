@@ -4,6 +4,7 @@ import { pathToFileURL } from "url";
 import { marked } from "marked";
 import {
   COMING_UP,
+  DAILY_EDITION,
   TALKED_ABOUT,
   LIVE_REPORT_IDS,
   NO_HIGHLIGHT_NOTE,
@@ -43,7 +44,6 @@ const MAX_FEED_ITEMS = 30;
 const DAILY_ID = "daily";
 /** The day's edition, one short article over all pages. A day without it is shown by its separate reports. */
 export const DAILY_FILE = `${DAILY_ID}.md`;
-const DAILY_FEED_TITLE = "Daily Diff";
 /** Every feed's channel description. */
 export const FEED_DESCRIPTION = "What changed overnight in data & AI, every morning";
 
@@ -207,7 +207,9 @@ export function dailyFeedItem(
     : "";
   return {
     // Marked preserves named HTML entities. XML only defines these five.
-    title: title.replace(/&(?!(?:amp|lt|gt|quot|apos);)/g, "&amp;") || `${DAILY_FEED_TITLE} ${date}`,
+    title:
+      title.replace(/&(?!(?:amp|lt|gt|quot|apos);)/g, "&amp;") ||
+      escapeXml(DAILY_EDITION.fallbackTitle(date)),
     link: `${SITE_URL}/#${date}`,
     ...feedContent(marked.parser(body)),
   };
