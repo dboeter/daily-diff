@@ -35,7 +35,10 @@
     "openai/gpt-6.3-astra:batch": "2026-12-12",
     "deepseek/deepseek-v4.1-flash-1214": "2026-12-14",
     "scaledown/toolcall-fast:free": "2026-12-15",
-    "deepseek/deepseek-v4.1-flash-1214:batch": "2026-12-15"
+    "deepseek/deepseek-v4.1-flash-1214:batch": "2026-12-15",
+    "google/lyria-4": "2026-12-16",
+    "juice/juice-1": "2026-12-16",
+    "qwen/qwen3.8-flash-next": "2026-12-16"
   },
   "stages": {}
 }

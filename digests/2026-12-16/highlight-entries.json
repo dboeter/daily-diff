@@ -1,0 +1,21 @@
+{
+  "data-platforms": [
+    {"text":"− Azure Databricks users of Lakewatch Explorations: migrate any queries you want to keep before January 1, 2027, when the query page is retired.","entry":"ekw1jw3"},
+    {"text":"Azure Databricks workspaces using ANSI mode in Databricks Runtime 19 and above are affected by a breaking change in array_contains and map_contains_key with constant empty collections and NULL values starting on or after January 15, 2027; use size(arr) > 0 AND array_contains(arr, value) to keep prior results.","entry":"eayz5fy"},
+    {"text":"Azure Databricks users of Genie One and Genie Code now have their context layer named Unity Ontology (formerly Genie Ontology), with no stated stop-working date or migration action.","entry":"e1sdvrbt"}
+  ],
+  "ai-agents": [
+    {"text":"− OpenShell v0.1.13 removes its deb, rpm, and snap packages and its Docker, Podman, and VM compute-driver binaries from core releases, so install.sh can no longer install it on Linux.","entry":"e171pkty"},
+    {"text":"Codex rust-v0.178.0 makes GPT-6.3 Astra the default for new chats on eligible consumer and business accounts that have no model configured.","entry":"e6wmpci"},
+    {"text":"The authors of a Dev.to post report that their AI classifier examining agent actions flagged every honest operator alongside every malicious one, while its numbers pleased them for most of the project.","entry":"e14rblwo"}
+  ],
+  "ai-models": [
+    {"text":"Qwen3.8 Flash Next arrives on OpenRouter as Alibaba Qwen's open-weight multimodal reasoning model, accepting text, image, and video input with a 262K context.","entry":"eusyxrf"},
+    {"text":"Google's Lyria 4 is listed on OpenRouter for generating full-length songs of 45 seconds to five minutes via the Gemini API.","entry":"e1f01in8"},
+    {"text":"Google says Gemini Decision 2 is a faster upgrade to its Decisions API, claiming substantial gains on long-context, multimodal, and routing tasks.","entry":"e1b9levg"}
+  ],
+  "policy": [
+    {"text":"The State Secretary Aerdts has launched an investigation into the risks of AI-enabled toys for children amid growing societal concern about their safety.","entry":"e1ueujxp"},
+    {"text":"From the end of 2026, municipalities will be able to receive police data directly to help detect and tackle healthcare fraud and crime.","entry":"e1k6wjhg"}
+  ]
+}

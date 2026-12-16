@@ -1,6 +1,5 @@
 {
   "reported": {
-    "https://cset.georgetown.edu/?p=25821": "2026-11-15",
     "17693 at https://digital-strategy.ec.europa.eu": "2026-11-16",
     "https://digital-strategy.ec.europa.eu/news-redirect/965945": "2026-11-17",
     "https://www.digitaleoverheid.nl/?p=142900": "2026-11-17",
@@ -81,7 +80,9 @@
     "https://www.insideprivacy.com/?p=16523": "2026-12-15",
     "https://www.politico.eu/?post_type=pro&p=9487887": "2026-12-15",
     "https://www.insideprivacy.com/?p=16525": "2026-12-15",
-    "https://cset.georgetown.edu/?p=25937": "2026-12-15"
+    "https://cset.georgetown.edu/?p=25937": "2026-12-15",
+    "doc-6b221ad3e402bfd327e80869": "2026-12-16",
+    "https://www.binnenlandsbestuur.nl/sociaal/gemeenten-krijgen-toegang-politiegegevens-voor-zorgfraude": "2026-12-16"
   },
   "stages": {
     "celex:32026D2274": "2026-10-12 Decision adopted",
@@ -160,7 +161,6 @@
     }
   },
   "zeroSince": {
-    "European Commission": "2026-12-15",
     "EDPB": "2026-12-04"
   },
   "titles": {

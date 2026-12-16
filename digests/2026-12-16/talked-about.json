@@ -1,0 +1,57 @@
+[
+  {
+    "id": "hn:50913048",
+    "source": "hn",
+    "title": "We call upon Congress to protect open source and open-weight A.I.",
+    "url": "https://openintelligence.foundation/protect-open-models/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50913048",
+    "points": 828,
+    "comments": 278,
+    "topic": "policy",
+    "counts": "828 points, 278 comments"
+  },
+  {
+    "id": "hn:50914441",
+    "source": "hn",
+    "title": "AI attack tools are making margin calls on tech debt",
+    "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50914441",
+    "points": 239,
+    "comments": 157,
+    "topic": "other",
+    "counts": "239 points, 157 comments"
+  },
+  {
+    "id": "hn:50902382",
+    "source": "hn",
+    "title": "Beal's Conjecture Solved [pdf]",
+    "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50902382",
+    "points": 169,
+    "comments": 184,
+    "topic": "other",
+    "counts": "169 points, 184 comments"
+  },
+  {
+    "id": "hn:50892628",
+    "source": "hn",
+    "title": "Agent Orange associated with higher myelodysplastic syndromes in Vietnam vets",
+    "url": "https://news.med.miami.edu/agent-orange-exposure-higher-risk-myelodysplastic-syndromes-vietnam-veterans/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50892628",
+    "points": 126,
+    "comments": 104,
+    "topic": "other",
+    "counts": "126 points, 104 comments"
+  },
+  {
+    "id": "devto:5280399",
+    "source": "devto",
+    "title": "Nobody Orders the Documentation ☕",
+    "url": "https://dev.to/thethirdcup/nobody-orders-the-documentation-1m1o",
+    "discussionUrl": "https://dev.to/thethirdcup/nobody-orders-the-documentation-1m1o",
+    "points": 40,
+    "comments": 2,
+    "topic": "other",
+    "counts": "40 reactions, 2 comments"
+  }
+]

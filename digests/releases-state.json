@@ -26,7 +26,11 @@
     "release:sodadata/soda-core@v4.35.0": "2026-12-15",
     "release:anthropics/claude-code@v2.1.348": "2026-12-15",
     "release:can1357/oh-my-pi@v19.7.0": "2026-12-15",
-    "release:dagster-io/dagster@1.13.34": "2026-12-15"
+    "release:dagster-io/dagster@1.13.34": "2026-12-15",
+    "release:openai/codex@rust-v0.178.0": "2026-12-16",
+    "release:google-gemini/gemini-cli@v0.74.0": "2026-12-16",
+    "release:deepseek-ai/deepseek-harness@dsh-v0.3.0-rc.3": "2026-12-16",
+    "release:NVIDIA/OpenShell@v0.1.13": "2026-12-16"
   },
   "stages": {}
 }

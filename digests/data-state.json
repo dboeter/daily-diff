@@ -72,11 +72,6 @@
     "582247": "2026-12-03",
     "582477": "2026-12-10",
     "583252": "2026-12-15",
-    "databricks runtime 19: november 9, 2026|2026-11-09": "2026-11-15",
-    "nov 11, 2026: override per-user quota limits for specific users (general availability)|2026-11-11": "2026-11-15",
-    "you can use the json_flatten function to extract all non-array values that are either directly in the input json value or children of one or more consecutively nested arrays in the input json value|2026-11-11": "2026-11-15",
-    "release:apache/polaris@apache-polaris-1.9.0": "2026-11-15",
-    "release:open-metadata/OpenMetadata@2.0.8-release": "2026-11-15",
     "use genie one as your chrome new tab page (beta)|2026-11-12": "2026-11-16",
     "release:databricks/terraform-provider-databricks@v1.143.0": "2026-11-16",
     "databricks runtime 19: november 16, 2026|2026-11-16": "2026-11-17",
@@ -479,7 +474,22 @@
     "post:medium.com/snowflake/i-tested-snowflake-decision-opus-level-accuracy-at-under-1-of-the-cost-a9931c36da4d": "2026-12-15",
     "post:medium.com/snowflake/one-agent-to-route-them-all-how-i-built-a-multi-domain-orchestrator-agent-on-snowflake-cortex-d82ccc8fa878": "2026-12-15",
     "dec 15, 2026: deepseek v4.1 flash 1214 model (preview)|2026-12-15": "2026-12-15",
-    "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Bring-your-catalog-not-your-data-How-we-designed-Catalog/ba-p/5464636": "2026-12-15"
+    "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Bring-your-catalog-not-your-data-How-we-designed-Catalog/ba-p/5464636": "2026-12-15",
+    "genie ontology is now unity ontology|2026-12-15": "2026-12-16",
+    "private network gateway is generally available|2026-12-15": "2026-12-16",
+    "lakehouse real-time (public preview)|2026-12-16": "2026-12-16",
+    "lakehouse//rt captures table lineage (public preview)|2026-12-17": "2026-12-16",
+    "azure databricks genie plugin for microsoft 365 copilot is generally available|2026-12-15": "2026-12-16",
+    "dashboards in genie one (beta)|2026-12-18": "2026-12-16",
+    "azure databricks genie plugin for microsoft copilot cowork is generally available|2026-12-15": "2026-12-16",
+    "live data in genie one artifacts (beta)|2026-12-18": "2026-12-16",
+    "parse plain-text logs with regular expressions in lakewatch|2026-12-15": "2026-12-16",
+    "lakeflow designer updates|2026-12-14": "2026-12-16",
+    "git cli support for git folders will soon be available by default for workspaces with the compliance security profile enabled|2026-12-15": "2026-12-16",
+    "you can upgrade the edition of your bigquery commitments and reservations in place without having to delete and recreate them (preview)|2026-12-15": "2026-12-16",
+    "gpt, gemini, glm, kimi, and deepseek models support the anthropic messages api|2026-12-15": "2026-12-16",
+    "post:medium.com/snowflake/%EF%B8%8Fdiving-deep-into-the-snowflake-semantic-views-verified-queries-%EF%B8%8F-3376d9ec0c84": "2026-12-16",
+    "post:medium.com/snowflake/do-you-still-need-dbt-snapshots-for-scd-type-2-an-honest-answer-for-snowflake-teams-7e5bdb41a317": "2026-12-16"
   },
   "stages": {
     "snowflake-bcr:2026_08": "2026-10-16 Introduced in the 10.37 release (October 8-16, 2026) as Disabled by Default; account admins can enable for testing."
@@ -527,14 +537,6 @@
       "source": "BigQuery",
       "summary": "Migrate workloads from `v1beta1` to `v1` by August 31, 2027: after that date calls to the `v1beta1` endpoint fail with a `NOT_FOUND` error, so update connectors and client libraries to versions that default to the `v1` API."
     },
-    "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-for-genie-model-selection": {
-      "date": "2026-12-15",
-      "title": "Upcoming change for Genie model selection",
-      "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-for-genie-model-selection",
-      "source": "Azure Databricks",
-      "summary": "From December 15, 2026, requests that use a specific model stop being covered by the free monthly Genie allowance; only requests using `Auto`, `Cost optimized`, or `Flash` remain covered. Current Genie promotions continue to apply to all requests through January 31, 2027.",
-      "urgentNamed": "2026-12-12"
-    },
     "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#delivered-spark-event-logs-will-soon-record-fewer-job-and-stage-properties": {
       "date": "2027-03-15",
       "title": "Delivered Spark event logs will soon record fewer job and stage properties",
@@ -561,7 +563,8 @@
       "title": "Lakewatch Explorations",
       "link": "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#lakewatch-explorations",
       "source": "Azure Databricks",
-      "summary": "Migrate any queries you want to keep before January 1, 2027: the query page is retired then and a new query experience saves SQL with results and a revision for each run so results can be refined, shared, and permalinked."
+      "summary": "Migrate any queries you want to keep before January 1, 2027: the query page is retired then and a new query experience saves SQL with results and a revision for each run so results can be refined, shared, and permalinked.",
+      "urgentNamed": "2026-12-16"
     }
   }
 }
