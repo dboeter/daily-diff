@@ -4,6 +4,8 @@ import path from "node:path";
 import { describe, it, expect, afterEach, vi } from "vitest";
 import {
   bannerOf,
+  buildDailyCard,
+  buildDailyMessage,
   buildMessage,
   buildTeamsCard,
   resolvePagesUrl,
@@ -476,5 +478,110 @@ describe("sendTeams with banner lines", () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     await sendTeams("2026-11-14", {}, [character]);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+const DAILY = `# Spark & friends
+
+Azure [retires **Lakewatch**](https://x.example/a?b=1&c=2) on <date>,
+with a [bad link](javascript:alert).
+
+> 🚨 [Banner copy](https://b.example) · b.example
+
+## Policy
+
+- The *House* passed [a bill](#2026-12-16/policy).
+`;
+/** The text Telegram counts. */
+const visible = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&(amp|lt|gt|quot);/g, "x");
+const paragraphs = (n: number) =>
+  Array.from({ length: n }, (_, i) => `## S${i}\n\nP${i} ${"word & ".repeat(40)}[l](https://x.example/${i})`);
+
+describe("buildDailyMessage", () => {
+  it("shows the edition with its links under the banner, then the overview and the weekly reports", () => {
+    const msg = buildDailyMessage("2026-12-21", DAILY, ["policy", "weekly", "trends"], BASE_URL, [character]);
+    expect(msg?.split("\n\n")).toEqual([
+      "<b>daily diff</b> · 2026-12-21\n<b>Spark &amp; friends</b>",
+      `🚨 <a href="https://chosun.com/x?a=1&amp;b=2">Character.ai auctions &lt;21M&gt; users' conversations</a> · chosun.com · 2026-11-14`,
+      'Azure <a href="https://x.example/a?b=1&amp;c=2">retires </a><a href="https://x.example/a?b=1&amp;c=2"><b>Lakewatch</b></a> on &lt;date&gt;, with a bad link.',
+      "<b>Policy</b>",
+      `• The <i>House</i> passed <a href="${BASE_URL}/#2026-12-16/policy">a bill</a>.`,
+      `<a href="${BASE_URL}/#2026-12-21">All pages of the day</a>  ·  <a href="${BASE_URL}/#2026-12-21/weekly">Weekly Diff</a>  ·  <a href="${BASE_URL}/#2026-12-21/trends">Trends</a>  ·  <a href="${BASE_URL}/feed.xml">RSS</a>`,
+    ]);
+  });
+
+  it("cuts a long edition after a whole paragraph and keeps the banner and the overview link", () => {
+    const msg = buildDailyMessage("2026-12-16", paragraphs(40).join("\n\n"), [], BASE_URL, [postgres]) ?? "";
+    expect(visible(msg).length).toBeLessThanOrEqual(4096);
+    expect(visible(msg).length).toBeGreaterThan(3000);
+    expect(msg).toContain("🚨 ");
+    expect(msg).toContain(`<a href="${BASE_URL}/#2026-12-16">Read the rest and all pages</a>`);
+    expect(msg.match(/<a /g)).toHaveLength(msg.match(/<\/a>/g)?.length ?? 0);
+    expect(msg.split("\n\n").at(-2)).toMatch(/^P\d+ .*<\/a>$/);
+  });
+
+  it("is null without a paragraph that can be shown, so the caller falls back", () => {
+    expect(buildDailyMessage("2026-12-16", "# Only a title\n\n## And a heading", [], BASE_URL)).toBeNull();
+    expect(buildDailyMessage("2026-12-16", "x".repeat(5000), [], BASE_URL)).toBeNull();
+  });
+});
+
+describe("buildDailyCard", () => {
+  it("shows the edition in plain-text runs with links, under the lines Teams carries", () => {
+    const content = buildDailyCard("2026-12-16", DAILY, BASE_URL, [postgres, character])?.attachments[0]
+      ?.content;
+    const body = JSON.stringify(content?.body);
+    expect(body).toContain("CVE-2026-6460 in Postgres");
+    expect(body).not.toContain("Character.ai");
+    expect(body).not.toContain("Banner copy");
+    expect(body).not.toContain("javascript:");
+    expect(body.indexOf("🚨")).toBeLessThan(body.indexOf("Spark & friends"));
+    expect(content?.body).toContainEqual(
+      expect.objectContaining({
+        type: "RichTextBlock",
+        inlines: expect.arrayContaining([
+          expect.objectContaining({
+            text: "a bill",
+            selectAction: { type: "Action.OpenUrl", url: `${BASE_URL}/#2026-12-16/policy` },
+          }),
+        ]),
+      }),
+    );
+    expect(content?.actions).toEqual([
+      { type: "Action.OpenUrl", title: "All pages of the day", url: `${BASE_URL}/#2026-12-16` },
+    ]);
+  });
+
+  it("stays under the webhook's size limit", () => {
+    const card = buildDailyCard("2026-12-16", paragraphs(200).join("\n\n"), BASE_URL, [postgres]);
+    expect(Buffer.byteLength(JSON.stringify(card))).toBeLessThan(28_000);
+    expect(card?.attachments[0]?.content.actions[0]?.title).toBe("Read the rest and all pages");
+  });
+});
+
+describe("sendTeams with a daily edition", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    delete process.env["TEAMS_WEBHOOK_URL"];
+  });
+
+  const sentBody = async (daily: string) => {
+    process.env["TEAMS_WEBHOOK_URL"] = "https://teams.example.com/hook";
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 202 }));
+    vi.stubGlobal("fetch", fetchMock);
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    await sendTeams("2026-12-16", { "data-stack": ["DuckDB 2.0."] }, [], daily);
+    return String(fetchMock.mock.calls[0]?.[1].body);
+  };
+
+  it("posts the edition in place of the data pages' highlights", async () => {
+    const body = await sentBody(DAILY);
+    expect(body).toContain("Lakewatch");
+    expect(body).not.toContain("DuckDB 2.0.");
+  });
+
+  it("posts the highlights when the edition has nothing to show", async () => {
+    expect(await sentBody("# Only a title")).toContain("DuckDB 2.0.");
   });
 });

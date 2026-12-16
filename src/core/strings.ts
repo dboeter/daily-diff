@@ -162,6 +162,17 @@ export const OVERVIEW = { emoji: "⬛", name: "Overview" } as const;
 /** The digest's name as its wordmark writes it, lowercase, where plain text opens a message (Telegram, Teams). */
 export const WORDMARK = "daily diff";
 
+/** The morning edition uses the dated title on days without a lead headline. */
+export const DAILY_EDITION = {
+  fallbackTitle: (date: string) => `Daily Diff ${date}`,
+  headings: {
+    attention: "Needs attention",
+    data: "Data",
+    ai: "AI",
+    policy: "Policy",
+  },
+} as const;
+
 /**
  * The diff gutter's sign on a highlight about something going away (deprecation, retirement,
  * removal, end of support, shutdown), the minus sign U+2212; an unsigned highlight reads as +.

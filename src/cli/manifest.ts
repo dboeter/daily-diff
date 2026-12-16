@@ -4,6 +4,7 @@ import { pathToFileURL } from "url";
 import { marked } from "marked";
 import {
   COMING_UP,
+  DAILY_EDITION,
   TALKED_ABOUT,
   LIVE_REPORT_IDS,
   NO_HIGHLIGHT_NOTE,
@@ -40,12 +41,23 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 // the retired reports: a day's `reports` list in the manifest keeps this order.
 const REPORT_FILES = [...new Set([...LIVE_REPORT_IDS.flatMap(reportFileIds), ...Object.keys(REPORT_LABELS)])];
 const MAX_FEED_ITEMS = 30;
+const DAILY_ID = "daily";
+/** The day's edition, one short article over all pages. A day without it is shown by its separate reports. */
+export const DAILY_FILE = `${DAILY_ID}.md`;
 /** Every feed's channel description. */
 export const FEED_DESCRIPTION = "What changed overnight in data & AI, every morning";
 
 interface DateEntry {
   date: string;
   reports: string[];
+  /** The day has an edition (DAILY_FILE). Not one of `reports`: it has no label, topic feed or issue. */
+  daily?: true;
+}
+
+interface FeedItem {
+  date: string;
+  /** A report's file name without `.md`, or DAILY_ID for the day's edition. */
+  report: string;
 }
 
 interface Manifest {
@@ -99,11 +111,11 @@ export function buildLlmsTxt(): string {
 
 > What changed overnight in data & AI, in two equal halves: the data platforms and the open-source data stack, AI agents and AI models and labs, with data & AI policy (EU, the Netherlands, the US), as plain Markdown. The daily pages appear by about 05:00 Amsterdam time, the weekly ones on Mondays.
 
-Every page is a Markdown file. A day's pages are at \`${SITE_URL}/digests/YYYY-MM-DD/<id>.md\`, with the day in China Standard Time. Some pages skip a day with nothing new; manifest.json lists the pages each day has. Code renders the tables, dates, statuses and counts; a model writes the prose.
+Every page is a Markdown file. A day's pages are at \`${SITE_URL}/digests/YYYY-MM-DD/<id>.md\`, with the day in UTC. Some pages skip a day with nothing new; manifest.json lists the pages each day has. Code renders the tables, dates, statuses and counts; a model writes the prose.
 
 ## Latest pages
 
-Each link serves the newest edition of that page.
+When the newest day has a morning edition (daily: true in the manifest), [daily.md](${SITE_URL}/latest/daily.md) groups the main developments and [daily.json](${SITE_URL}/latest/daily.json) records the source entries. Each topic link serves its newest edition.
 
 ${pages.join("\n")}
 
@@ -118,7 +130,7 @@ The manifest lists every day; the other files are the newest day's, and an earli
 
 ## Feeds and tools
 
-- [Every page](${SITE_URL}/${FEED_PATH}): RSS, the newest 30 items
+- [Morning editions and weekly reports](${SITE_URL}/${FEED_PATH}): RSS, the newest 30 items
 ${feeds.join("\n")}
 - [MCP server](${MCP_URL}): reads the same pages; add it as an HTTP MCP server
 - [Source and docs](https://github.com/dboeter/daily-diff)
@@ -149,27 +161,67 @@ export function escapeFormatChars(s: string): string {
   return s.replace(/\p{Cf}/gu, (c) => `&#x${c.codePointAt(0)!.toString(16).toUpperCase()};`);
 }
 
+/** An edition's link as an absolute http(s) URL on the site at `siteUrl`; null for any other scheme or a malformed link. */
+export function absoluteUrl(href: string, siteUrl: string): string | null {
+  const base = `${siteUrl}/`;
+  if (!URL.canParse(href, base)) return null;
+  const url = new URL(href, base);
+  return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+}
+
+function feedContent(html: string): ReportContent {
+  const textOnly = html
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const summary = textOnly.length > 500 ? textOnly.slice(0, 500) + "..." : textOnly;
+
+  // Escape CDATA end marker to prevent injection
+  const safeHtml = html.replace(/]]>/g, "]]]]><![CDATA[");
+
+  return {
+    summary: escapeXml(summary), // Plain text, XML-escaped, no CDATA
+    fullHtml: `<![CDATA[${safeHtml}]]>`, // HTML in CDATA, no escaping needed
+  };
+}
+
+/**
+ * The edition's feed item: titled by its H1, which the body then leaves out, and linked to the day's
+ * overview. Its links are absolute, since a feed reader has no page to resolve them against.
+ */
+export function dailyFeedItem(
+  date: string,
+  markdown: string,
+): ReportContent & { title: string; link: string } {
+  const tokens = marked.lexer(markdown);
+  const heading = tokens.find((t) => t.type === "heading" && t["depth"] === 1);
+  marked.walkTokens(tokens, (token) => {
+    if (token.type === "link") token["href"] = absoluteUrl(String(token["href"]), SITE_URL) ?? SITE_URL;
+  });
+  const body = tokens.filter((t) => t !== heading);
+  const title = heading
+    ? marked
+        .parser([heading])
+        .replace(/<[^>]+>/g, "")
+        .trim()
+    : "";
+  return {
+    // Marked preserves named HTML entities. XML only defines these five.
+    title:
+      title.replace(/&(?!(?:amp|lt|gt|quot|apos);)/g, "&amp;") ||
+      escapeXml(DAILY_EDITION.fallbackTitle(date)),
+    link: `${SITE_URL}/#${date}`,
+    ...feedContent(marked.parser(body)),
+  };
+}
+
 async function getReportContent(date: string, report: string): Promise<ReportContent> {
   const filePath = path.join(DIGESTS_DIR, date, `${report}.md`);
 
   try {
     const markdown = fs.readFileSync(filePath, "utf-8");
     const html = await marked.parse(markdown, { async: false });
-
-    // Extract summary text from original HTML (before CDATA escape)
-    const textOnly = html
-      .replace(/<[^>]+>/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
-    const summary = textOnly.length > 500 ? textOnly.slice(0, 500) + "..." : textOnly;
-
-    // Escape CDATA end marker to prevent injection
-    const safeHtml = html.replace(/]]>/g, "]]]]><![CDATA[");
-
-    return {
-      summary: escapeXml(summary), // Plain text, XML-escaped, no CDATA
-      fullHtml: `<![CDATA[${safeHtml}]]>`, // HTML in CDATA, no escaping needed
-    };
+    return feedContent(html);
   } catch {
     // Fallback to title-only content on any error
     const label = REPORT_LABELS[report] ?? report;
@@ -183,15 +235,16 @@ async function getReportContent(date: string, report: string): Promise<ReportCon
 
 /**
  * The newest MAX_FEED_ITEMS reports of the entries (newest first), of one report or, without one, of
- * all. A report's feed also has its days from before the page-id rename, under the old id.
+ * all. A report's feed also has its days from before the page-id rename, under the old id. In the
+ * feed of all reports, a day with an edition is that one item in place of its daily reports; its
+ * weekly reports, which the edition does not cover, keep their own items.
  */
-export function selectFeedItems(
-  entries: DateEntry[],
-  report?: string,
-): Array<{ date: string; report: string }> {
-  const items: Array<{ date: string; report: string }> = [];
+export function selectFeedItems(entries: DateEntry[], report?: string): FeedItem[] {
+  const items: FeedItem[] = [];
+  const isWeekly = (r: string) => WEEKLY_REPORT_IDS.some((id) => id === currentReportId(r));
   for (const entry of entries) {
-    for (const r of entry.reports) {
+    const reports = !report && entry.daily ? [DAILY_ID, ...entry.reports.filter(isWeekly)] : entry.reports;
+    for (const r of reports) {
       if (report && currentReportId(r) !== report) continue;
       items.push({ date: entry.date, report: r });
       if (items.length >= MAX_FEED_ITEMS) return items;
@@ -200,27 +253,35 @@ export function selectFeedItems(
   return items;
 }
 
-async function buildFeedXml(
-  items: Array<{ date: string; report: string }>,
-  title: string,
-  feedPath: string,
-): Promise<string> {
+/** One feed item's content, its title already XML-escaped. */
+async function readFeedItem(
+  date: string,
+  report: string,
+): Promise<ReportContent & { title: string; link: string }> {
+  if (report === DAILY_ID) {
+    return dailyFeedItem(date, fs.readFileSync(path.join(DIGESTS_DIR, date, DAILY_FILE), "utf-8"));
+  }
+  return {
+    title: escapeXml(`${REPORT_LABELS[report] ?? report} ${date}`),
+    link: `${SITE_URL}/#${date}/${report}`,
+    ...(await getReportContent(date, report)),
+  };
+}
+
+async function buildFeedXml(items: FeedItem[], title: string, feedPath: string): Promise<string> {
   const buildDate = toRfc822(new Date());
 
   const itemXmlChunks: string[] = [];
   for (const { date, report } of items) {
-    const label = REPORT_LABELS[report] ?? report;
-    const itemTitle = `${label} ${date}`;
-    const link = `${SITE_URL}/#${date}/${report}`;
     const parts = date.split("-").map(Number);
     const pubDate = toRfc822(new Date(Date.UTC(parts[0]!, parts[1]! - 1, parts[2]!)));
-    const content = await getReportContent(date, report);
+    const content = await readFeedItem(date, report);
     itemXmlChunks.push(
       [
         "    <item>",
-        `      <title>${escapeXml(itemTitle)}</title>`,
-        `      <link>${escapeXml(link)}</link>`,
-        `      <guid isPermaLink="true">${escapeXml(link)}</guid>`,
+        `      <title>${content.title}</title>`,
+        `      <link>${escapeXml(content.link)}</link>`,
+        `      <guid isPermaLink="true">${escapeXml(content.link)}</guid>`,
         `      <pubDate>${pubDate}</pubDate>`,
         `      <description>${content.summary}</description>`,
         `      <content:encoded>${content.fullHtml}</content:encoded>`,
@@ -254,17 +315,34 @@ async function buildFeedXml(
   );
 }
 
-async function main(): Promise<void> {
-  const entries = fs
-    .readdirSync(DIGESTS_DIR)
-    .filter((name) => DATE_RE.test(name) && fs.statSync(path.join(DIGESTS_DIR, name)).isDirectory())
+/** A day's edition, or null when the day has none or one without text under its headings. */
+export function readDaily(date: string, digestsDir = DIGESTS_DIR): string | null {
+  const file = path.join(digestsDir, date, DAILY_FILE);
+  if (!fs.existsSync(file)) return null;
+  const markdown = fs.readFileSync(file, "utf-8");
+  const tokens = marked.lexer(markdown);
+  const title = tokens[0];
+  return title?.type === "heading" && title.depth === 1 && tokens.some((t) => t.type === "paragraph")
+    ? markdown
+    : null;
+}
+
+/** Every day with a report, newest first. */
+export function readDateEntries(digestsDir = DIGESTS_DIR): DateEntry[] {
+  return fs
+    .readdirSync(digestsDir)
+    .filter((name) => DATE_RE.test(name) && fs.statSync(path.join(digestsDir, name)).isDirectory())
     .sort()
     .reverse()
-    .map((date) => {
-      const reports = REPORT_FILES.filter((r) => fs.existsSync(path.join(DIGESTS_DIR, date, `${r}.md`)));
-      return { date, reports };
+    .map((date): DateEntry => {
+      const reports = REPORT_FILES.filter((r) => fs.existsSync(path.join(digestsDir, date, `${r}.md`)));
+      return { date, reports, ...(readDaily(date, digestsDir) ? { daily: true } : {}) };
     })
     .filter((e) => e.reports.length > 0);
+}
+
+async function main(): Promise<void> {
+  const entries = readDateEntries();
 
   const manifest: Manifest = {
     generated: new Date().toISOString(),

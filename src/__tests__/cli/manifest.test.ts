@@ -1,11 +1,16 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import {
   toRfc822,
   escapeXml,
   escapeFormatChars,
   selectFeedItems,
+  absoluteUrl,
   buildLlmsTxt,
+  dailyFeedItem,
+  readDateEntries,
   FEED_DESCRIPTION,
 } from "../../cli/manifest.ts";
 import { LIVE_REPORT_IDS } from "../../core/strings.ts";
@@ -125,6 +130,91 @@ describe("selectFeedItems", () => {
       reports: ["data-platforms"],
     }));
     expect(selectFeedItems(days, "data-platforms")).toHaveLength(30);
+  });
+});
+
+describe("selectFeedItems with a daily edition", () => {
+  const entries = [
+    {
+      date: "2026-12-21",
+      reports: ["data-platforms", "ai-agents", "weekly", "trends"],
+      daily: true as const,
+    },
+    { date: "2026-12-15", reports: ["data-platforms", "policy"] },
+  ];
+
+  it("shows the day as one edition and its weekly reports, and a day without one as before", () => {
+    expect(selectFeedItems(entries)).toEqual([
+      { date: "2026-12-21", report: "daily" },
+      { date: "2026-12-21", report: "weekly" },
+      { date: "2026-12-21", report: "trends" },
+      { date: "2026-12-15", report: "data-platforms" },
+      { date: "2026-12-15", report: "policy" },
+    ]);
+  });
+
+  it("keeps the edition out of a report's own feed", () => {
+    expect(selectFeedItems(entries, "data-platforms")).toEqual([
+      { date: "2026-12-21", report: "data-platforms" },
+      { date: "2026-12-15", report: "data-platforms" },
+    ]);
+  });
+});
+
+describe("readDateEntries", () => {
+  it("marks only a day whose edition has text, and never lists it as a report", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "manifest-"));
+    try {
+      const write = (date: string, file: string, text: string) => {
+        fs.mkdirSync(path.join(dir, date), { recursive: true });
+        fs.writeFileSync(path.join(dir, date, file), text);
+      };
+      for (const date of ["2026-12-15", "2026-12-16", "2026-12-17"]) write(date, "policy.md", "# P");
+      write("2026-12-16", "daily.md", "# Only a title\n");
+      write("2026-12-17", "daily.md", "# Edition\n\nText.");
+      expect(readDateEntries(dir)).toEqual([
+        { date: "2026-12-17", reports: ["policy"], daily: true },
+        { date: "2026-12-16", reports: ["policy"] },
+        { date: "2026-12-15", reports: ["policy"] },
+      ]);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("dailyFeedItem", () => {
+  const SITE = "https://dboeter.github.io/daily-diff";
+
+  it("takes its title from the H1, links the day's overview and makes links absolute", () => {
+    const item = dailyFeedItem(
+      "2026-12-16",
+      "# Spark & *friends*\n\nSee [the page](#2026-12-16/policy) and [a source](https://x.example/a?b=1&c=2).\n\n## Data\n\nMore ]]> text.",
+    );
+    expect(item.title).toBe("Spark &amp; friends");
+    expect(item.link).toBe(`${SITE}/#2026-12-16`);
+    expect(item.fullHtml).toContain(`<a href="${SITE}/#2026-12-16/policy">the page</a>`);
+    expect(item.fullHtml).toContain('<a href="https://x.example/a?b=1&c=2">a source</a>');
+    expect(item.fullHtml).toContain("<h2>Data</h2>");
+    expect(item.fullHtml).not.toContain("<h1>");
+    expect(item.summary).toMatch(/^See the page and a source\./);
+  });
+
+  it("keeps named HTML entities from breaking the XML title", () => {
+    expect(dailyFeedItem("2026-12-16", "# Data &nbsp; AI\n\nText.").title).toBe("Data &amp;nbsp; AI");
+  });
+
+  it("is titled by its date without an H1", () => {
+    expect(dailyFeedItem("2026-12-16", "Text.").title).toBe("Daily Diff 2026-12-16");
+  });
+});
+
+describe("absoluteUrl", () => {
+  it("resolves a link on the site and refuses other schemes", () => {
+    expect(absoluteUrl("#2026-12-16", "https://s.example/dd")).toBe("https://s.example/dd/#2026-12-16");
+    expect(absoluteUrl("https://x.example/", "https://s.example/dd")).toBe("https://x.example/");
+    expect(absoluteUrl("javascript:alert(1)", "https://s.example/dd")).toBeNull();
+    expect(absoluteUrl("https://", "https://s.example/dd")).toBeNull();
   });
 });
 
