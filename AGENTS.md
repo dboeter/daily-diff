@@ -264,9 +264,10 @@ Every Jev judgment except ArXiv's goes through `judgeItems` (`src/core/jev.ts`) 
 
 ## Morning edition
 
-After the health gate, `publishDaily` in `src/daily/edition.ts` passes the daily pages without link bars, the last two editions (or page highlights), and Coming up to `buildDaily`. One call through the run provider groups and ranks numbered source entries across pages. Code checks the reply and renders the article with source links. The security banner goes directly below the headline. A failed or empty edition leaves the existing highlights overview and notifications available. Reruns clear both files before writing them.
+After the health gate, `publishDaily` in `src/daily/edition.ts` passes the daily pages without link bars, the last two editions (or page highlights), and Coming up to `buildDaily`. The run provider makes two calls. The editor ranks and groups numbered entries across pages. Code checks each assignment, including verbatim evidence for an action and consequence from the same eligible entry for Needs attention. The writer sees only assigned sources and cannot change the groups, order, lead or sections. Code checks the draft and renders the article with source links. The security banner goes directly below the headline. A failed or empty edition leaves the existing highlights overview and notifications available. Reruns clear all three files before writing them.
 
 - `daily.md` is the overview article. The manifest marks its date with `daily: true`. It has no separate topic feed or GitHub issue.
+- `editorial-plan.json` records the lead, approved groups and exclusion reasons. Run `pnpm editorial:eval` for the offline baseline. See `docs/editorial.md` for candidate generation and comparison.
 - `daily.json` records source entries, story selections, dropped stories and reasons, the word count and the short calendar.
 - The main RSS feed uses one article in place of the day's topic reports and keeps weekly items. Telegram and Teams send the article with their respective security banners. The data-only Teams behavior above applies on fallback days.
 

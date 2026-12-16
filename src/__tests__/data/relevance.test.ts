@@ -470,3 +470,25 @@ describe("selectVendorItems near the cut", () => {
     expect(sel2.items.map((i) => i.id)).toEqual(["near"]);
   });
 });
+
+it("does not promote a rename to a deprecation unless a change affects users", async () => {
+  const rename = item("rename", {
+    title: "Genie Ontology is now Unity Ontology",
+    description: "The Unity Ontology docs have moved to their own section.",
+  });
+  const migration = {
+    ...rename,
+    id: "migration",
+    description: "Clients must migrate before the old API stops working.",
+  };
+  const result = await selectVendorItems([rename, migration], {
+    apiKey: "test",
+    dateStr: DATE,
+    cache: { items: {} },
+    ask: async () => ({ model: "test", answers: answers(0.93, 0.58, 2) }),
+  });
+  expect(result.items.map((i) => [i.id, i.deprecation])).toEqual([
+    ["migration", true],
+    ["rename", false],
+  ]);
+});

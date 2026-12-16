@@ -59,7 +59,12 @@ const QUESTIONS = {
       },
       false: {
         what: "A new feature, an improvement, a fix or anything else",
-        examples: ["a new connector", "a performance improvement", "a region rollout"],
+        examples: [
+          "a new connector",
+          "a performance improvement",
+          "a region rollout",
+          "a product rename or documentation move without a change in behavior or a required migration",
+        ],
       },
     },
   },
@@ -238,6 +243,28 @@ export function dataRelevance(
   return { relevance, keep: deprecation || (real && relevance >= KEEP_MIN_RELEVANCE) || exempt, deprecation };
 }
 
+// "X is now Y" can be a new name. Limit this exception to proper names with
+// a repeated noun so "X is now unavailable" cannot suppress a retirement.
+function renameOnly(item: VendorItem): boolean {
+  const match = /^(.+) is now (.+)$/.exec(item.title);
+  const oldName = match?.[1],
+    newName = match?.[2];
+  const sharedName =
+    oldName &&
+    newName &&
+    oldName.split(" ").some((word) => /^[A-Z][a-z]+$/.test(word) && newName.split(" ").includes(word));
+  if (!sharedName && !/\brenamed? (?:to|as)\b/i.test(item.title)) return false;
+  const text = item.title + " " + item.description;
+  return (
+    !item.endDate &&
+    !item.categories?.includes(RETIREMENTS_CATEGORY) &&
+    !DEPRECATION_RE.test(text) &&
+    !/\b(?:migrat\w*|must|remov\w*|replac\w*|no longer|stop\w*|will|require\w*|disabled|unavailable|unsupported|default)\b/i.test(
+      text,
+    )
+  );
+}
+
 /**
  * Keyword fallback. GA and AI are matched case-sensitively as whole words,
  * so "ga" and "ai" inside other words do not count.
@@ -387,7 +414,8 @@ export async function selectVendorItems(
           questions: dates.length ? { ...QUESTIONS, end_date: endDateQuestion(dates) } : QUESTIONS,
         };
       },
-      decide: (a: DataAnswers, item) => dataRelevance(a, tracked(item)),
+      decide: (a: DataAnswers, item) =>
+        dataRelevance(renameOnly(item) ? { ...a, deprecation: { noul: 0 } } : a, tracked(item)),
       // A verdict saved before the end-date question (or over other dates) is asked again.
       fingerprint: (item) => {
         const dates = datesOf(item);

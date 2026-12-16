@@ -33,7 +33,7 @@ A diff shows what changed and leaves the rest alone. The digest does the same: a
 
 **Every item is news once.** An item a page showed is settled. A bill or a vendor note returns when it reaches its next stage.
 
-**Code states the facts, the model writes the prose.** Code decides what is new and renders every table, so a date, a star count or a legal stage in a table comes straight from its source. The language model writes the summaries and Highlights, then selects and groups stories for the morning edition.
+**Code states the facts, the model writes the prose.** Code decides what is new and renders every table, so a date, a star count or a legal stage in a table comes straight from its source. The language model writes the summaries and Highlights. For the morning edition, an editor selects and groups stories from the full reports. A separate writing pass gets only the selected sources. The [editorial policy and evaluation](docs/editorial.md) explain how to review these decisions.
 
 **Interpretation is marked.** The daily pages report. Interpretation of the week has two places: the Weekly Diff article, where every sentence of interpretation is in italics, and the Signals section of Trends.
 

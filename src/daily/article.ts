@@ -7,6 +7,7 @@ import { marked } from "marked";
 import { daysBetween } from "../core/date.ts";
 import { COMING_UP, DAILY_EDITION } from "../core/strings.ts";
 import { checkCodeTokens } from "../reports/summarized-table.ts";
+import { type Assignment, type EditorialPlan, replyObject } from "./editor.ts";
 import {
   DAILY_SECTIONS,
   type DailyEntry,
@@ -22,6 +23,7 @@ const CALENDAR_DAYS = 7;
 const CALENDAR_MAX_ITEMS = 3;
 
 interface ModelStory {
+  missing?: boolean;
   section: string;
   headline: string;
   text: string;
@@ -36,6 +38,7 @@ interface ModelAnswer {
 type DropReason =
   | "over_story_limit"
   | "invalid_markup"
+  | "unmatched_assignment"
   | "no_entry"
   | "no_text"
   | "repeat"
@@ -70,26 +73,47 @@ const asText = (v: unknown): string => (typeof v === "string" ? v : "");
 function modelStory(raw: unknown): ModelStory | null {
   if (!isRecord(raw)) return null;
   const ids = Array.isArray(raw["ids"]) ? raw["ids"] : [];
+  if (ids.some((id) => typeof id !== "number" && (typeof id !== "string" || !/^E?\d+$/i.test(id))))
+    return null;
   return {
     section: asText(raw["section"]),
     headline: asText(raw["headline"]),
     text: asText(raw["text"]),
-    ids: ids.map((id) => Number(String(id).replace(/^E/i, ""))).filter(Number.isInteger),
+    ids: ids.map((id) => Number(String(id).replace(/^E/i, ""))),
   };
 }
 
 /** The answer's JSON object, also from inside a code fence or prose; null when there is none. */
 export function parseAnswer(answer: string): ModelAnswer | null {
-  try {
-    const raw: unknown = JSON.parse(answer.slice(answer.indexOf("{"), answer.lastIndexOf("}") + 1));
-    if (!isRecord(raw) || !Array.isArray(raw["stories"])) return null;
-    return { lead: modelStory(raw["lead"]), stories: raw["stories"].flatMap((s) => modelStory(s) ?? []) };
-  } catch {
-    return null;
-  }
+  const raw = replyObject(answer);
+  if (!raw || !Array.isArray(raw.stories)) return null;
+  return { lead: modelStory(raw.lead), stories: raw.stories.flatMap((s) => modelStory(s) ?? []) };
 }
 
 const ENTRY_LINK = /\[((?:[^[\]]|\[[^[\]]*\])+)\]\(\s*E(\d+)\s*\)/g;
+
+/** Restore the plan's order and sections. Reject extra sources even in inline links. */
+export function assignedAnswer(answer: ModelAnswer, plan: EditorialPlan): ModelAnswer {
+  function match(group: Assignment, drafts: ModelStory[]) {
+    const draft = drafts.find(
+      (d) =>
+        d.ids.length === group.ids.length &&
+        group.ids.every((id) => d.ids.includes(id)) &&
+        [...d.text.matchAll(ENTRY_LINK)].every((m) => group.ids.includes(Number(m[2]))),
+    );
+    return {
+      ids: group.ids,
+      section: group.section,
+      headline: draft?.headline ?? "",
+      text: draft?.text ?? "",
+      missing: !draft,
+    };
+  }
+  return {
+    lead: plan.lead ? match(plan.lead, answer.lead ? [answer.lead] : []) : null,
+    stories: plan.stories.map((group) => match(group, answer.stories)),
+  };
+}
 
 /** The model's prose on one line: entry links kept, every other link and marker gone. */
 function cleanProse(text: string): string {
@@ -176,6 +200,7 @@ function checkStory(
   };
   const dropped = (dropped_reason: DropReason): StoryTrace => ({ ...trace, dropped_reason });
 
+  if (raw.missing) return dropped("unmatched_assignment");
   if (!entries.length || entries.length !== trace.ids.length) return dropped("no_entry");
   if (!words) return dropped("no_text");
   if (entries.some((e) => used.has(e.id))) return dropped("repeat");

@@ -17,6 +17,7 @@
     "close-stale": "tsx src/cli/close-stale.ts",
     "feeds:check": "tsx src/cli/check-feeds.ts",
     "test": "vitest run",
+    "editorial:eval": "tsx scripts/editorial-eval.ts",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "prepare": "husky"
