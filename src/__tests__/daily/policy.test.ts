@@ -3,6 +3,8 @@ import { actionable } from "../../daily/policy.ts";
 
 it.each([
   "No breaking changes.",
+  "The connector will not drop support for existing fields.",
+  "The endpoint will not be replaced by another service.",
   "The API will not be retired.",
   "The feature no longer requires a migration.",
   "Renamed without a required migration.",
@@ -13,6 +15,10 @@ it.each([
 });
 
 it.each([
+  "Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will drop support for the `legacyMode` field in the DeliveryProfile dataset schema and the `permitSkuSharing` field in the FulfillmentService dataset schema.",
+  "The connector drops the legacy field.",
+  "The service ends support for v1.",
+  "The old API is replaced by the new endpoint.",
   "The old endpoint will stop working.",
   "GPT-5 mini will be retired on 15 January, with no change to other models.",
   "The v1 API will be retired without a migration path.",
