@@ -3,6 +3,7 @@
  * says something about its subject, with the one link code gives it. Pure: pages in, entries out.
  */
 
+import { actionable } from "./policy.ts";
 import { daysBetween } from "../core/date.ts";
 import {
   COMING_UP,
@@ -87,8 +88,6 @@ const SOURCE_COLUMNS = ["Source", "Platform", "Lab"];
 const DATE_COLUMNS = ["Date", "Listed"];
 const ALSO_TAIL = new RegExp(` · ${SAME_EVENT.alsoOn} \\[.*$`);
 const SEPARATOR_ROW = /^\|[\s:|-]+\|$/;
-/** A change that can break or expose what the reader runs, in the words of an official notice. */
-const ACTIONABLE = /\b(?:breaking|deprecat\w*|retire\w*|end of support|removes|vulnerabilit\w*|CVE-\d+)\b/i;
 
 /** Markdown as text: links as their labels, no emphasis or bare URL; `code` stays. */
 export const plainText = (md: string): string =>
@@ -136,8 +135,8 @@ function basisOf(h2: string, label = ""): Basis {
 }
 
 function needsAttention(line: string, basis: Basis, text: string): boolean {
-  if (line.includes(DATA_REPORT.deprecationMarker) || line.includes(SECURITY.marker.trim())) return true;
-  return basis === "official notice" && ACTIONABLE.test(text);
+  if (line.includes(SECURITY.marker.trim())) return true;
+  return basis === "official notice" && actionable(text);
 }
 
 const firstUrl = (md: string, fallback: string): string => {
@@ -168,7 +167,7 @@ function rowDraft(line: string, header: string[], at: Place): Draft | null {
     source: plainText(column(SOURCE_COLUMNS)) || at.h2,
     date: plainText(column(DATE_COLUMNS)).replace(NO_TEXT, ""),
     basis,
-    attention: isAction || needsAttention(line, basis, text),
+    attention: isAction ? actionable(text, true) : needsAttention(line, basis, text),
     ...(isAction ? { due: column(DATE_COLUMNS), carried: true } : {}),
   };
 }
@@ -264,7 +263,13 @@ function mergeDrafts(drafts: Draft[], date: string): Draft[] {
     if (!merged.has(key(d))) merged.set(key(d), d);
   for (const d of drafts.filter((x) => x.carried)) {
     const row = merged.get(key(d));
-    if (row) merged.set(key(d), { ...row, due: d.due, attention: true });
+    if (row)
+      merged.set(key(d), {
+        ...row,
+        due: d.due,
+        attention: row.attention || d.attention,
+        text: row.text.includes(d.text) ? row.text : cut(d.text + " " + row.text),
+      });
     else if (d.due && d.due >= date && daysBetween(date, d.due) <= CARRIED_ACTION_DAYS) merged.set(key(d), d);
   }
   for (const d of drafts.filter((x) => x.section === "attention")) {
