@@ -30,7 +30,21 @@
     "release:openai/codex@rust-v0.178.0": "2026-12-16",
     "release:google-gemini/gemini-cli@v0.74.0": "2026-12-16",
     "release:deepseek-ai/deepseek-harness@dsh-v0.3.0-rc.3": "2026-12-16",
-    "release:NVIDIA/OpenShell@v0.1.13": "2026-12-16"
+    "release:NVIDIA/OpenShell@v0.1.13": "2026-12-16",
+    "release:anthropics/claude-code@v2.1.351": "2026-12-17",
+    "release:anthropics/claude-code@v2.1.350": "2026-12-17",
+    "release:anthropics/claude-code@v2.1.349": "2026-12-17",
+    "release:can1357/oh-my-pi@v19.7.1": "2026-12-17",
+    "release:cline/cline@v4.1.30": "2026-12-17",
+    "release:cline/cline@v4.1.29": "2026-12-17",
+    "release:cline/cline@sdk/sdk/v0.2.3": "2026-12-17",
+    "release:cline/cline@desktop-v0.0.52": "2026-12-17",
+    "release:cline/cline@cli-v3.0.77": "2026-12-17",
+    "release:nousresearch/hermes-agent@v1.0.6": "2026-12-17",
+    "release:nousresearch/hermes-agent@v1.0.5": "2026-12-17",
+    "release:microsoft/conductor@v0.1.56": "2026-12-17",
+    "release:mlflow/mlflow@v3.13.1": "2026-12-17",
+    "release:open-metadata/OpenMetadata@2.1.2-release": "2026-12-17"
   },
   "stages": {}
 }

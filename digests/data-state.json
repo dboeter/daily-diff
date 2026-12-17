@@ -72,8 +72,6 @@
     "582247": "2026-12-03",
     "582477": "2026-12-10",
     "583252": "2026-12-15",
-    "use genie one as your chrome new tab page (beta)|2026-11-12": "2026-11-16",
-    "release:databricks/terraform-provider-databricks@v1.143.0": "2026-11-16",
     "databricks runtime 19: november 16, 2026|2026-11-16": "2026-11-17",
     "genie code cli is now generally available|2026-11-18": "2026-11-17",
     "ip functions will soon be available by default for workspaces with the compliance security profile enabled|2026-11-16": "2026-11-17",
@@ -489,7 +487,25 @@
     "you can upgrade the edition of your bigquery commitments and reservations in place without having to delete and recreate them (preview)|2026-12-15": "2026-12-16",
     "gpt, gemini, glm, kimi, and deepseek models support the anthropic messages api|2026-12-15": "2026-12-16",
     "post:medium.com/snowflake/%EF%B8%8Fdiving-deep-into-the-snowflake-semantic-views-verified-queries-%EF%B8%8F-3376d9ec0c84": "2026-12-16",
-    "post:medium.com/snowflake/do-you-still-need-dbt-snapshots-for-scd-type-2-an-honest-answer-for-snowflake-teams-7e5bdb41a317": "2026-12-16"
+    "post:medium.com/snowflake/do-you-still-need-dbt-snapshots-for-scd-type-2-an-honest-answer-for-snowflake-teams-7e5bdb41a317": "2026-12-16",
+    "lakebase insights inference attribution and budget changes|2026-12-16": "2026-12-17",
+    "web search in genie code and genie one will soon be on by default for hipaa-only workspaces|2026-12-16": "2026-12-17",
+    "search optimization is now generally available|2026-12-17": "2026-12-17",
+    "jar cluster libraries will appear only in list jars in databricks runtime 20|2026-12-15": "2026-12-17",
+    "ontology manager is generally available|2026-12-16": "2026-12-17",
+    "immutable deployments for declarative automation bundles are now in public preview|2026-12-16": "2026-12-17",
+    "ingest anthropic audit activities, chats, and messages into lakewatch (beta)|2026-12-16": "2026-12-17",
+    "pages are now available by default for workspaces with the compliance security profile enabled|2026-12-16": "2026-12-17",
+    "ai_top_drivers will soon be available by default for workspaces with the compliance security profile enabled|2026-12-11": "2026-12-17",
+    "dec 14, 2026: adaptive rss in snowflake coco (preview)|2026-12-14": "2026-12-17",
+    "dec 11, 2026: openai gpt-6.3 astra model (preview)|2026-12-11": "2026-12-17",
+    "you can now use the single query syntax when you call the vector_search function to improve query performance when you search for a single vector (ga)|2026-12-16": "2026-12-17",
+    "conversational analytics now supports the ml.metrics function to compute evaluation metrics for machine learning classification or regression tasks on any table or query that contains actual and predicted values|2026-12-16": "2026-12-17",
+    "you can use the recommendation hub in the conversational analytics agent editor to review and apply system-generated recommendations to improve your data agent's accuracy and coverage (ga)|2026-12-16": "2026-12-17",
+    "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Use-Google-BigQuery-data-with-Power-BI-through-Microsoft-Fabric/ba-p/5449302": "2026-12-17",
+    "release:mlflow/mlflow@v3.13.1": "2026-12-17",
+    "post:medium.com/snowflake/snowflake-http-rules-the-hidden-risk-of-create-or-replace-c86e5b74f4b5": "2026-12-17",
+    "post:medium.com/snowflake/snowflake-cortex-code-and-mcp-for-data-engineering-0ab5e0e7351d": "2026-12-17"
   },
   "stages": {
     "snowflake-bcr:2026_08": "2026-10-16 Introduced in the 10.37 release (October 8-16, 2026) as Disabled by Default; account admins can enable for testing."
@@ -565,6 +581,21 @@
       "source": "Azure Databricks",
       "summary": "Migrate any queries you want to keep before January 1, 2027: the query page is retired then and a new query experience saves SQL with results and a revision for each run so results can be refined, shared, and permalinked.",
       "urgentNamed": "2026-12-16"
+    },
+    "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#lakebase-insights-inference-attribution-and-budget-changes": {
+      "date": "2026-12-17",
+      "title": "Lakebase Insights inference attribution and budget changes",
+      "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#lakebase-insights-inference-attribution-and-budget-changes",
+      "source": "Azure Databricks",
+      "summary": "Update cost reports and alerts by December 17, 2026 to track Lakebase Insights inference under Lakebase instead of Genie: existing Genie budgets, including Block usage actions, will no longer stop that inference and spend may increase. Set `Analysis frequency` to `No schedule` to stop scheduled analyses.",
+      "urgentNamed": "2026-12-17"
+    },
+    "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#web-search-in-genie-code-and-genie-one-will-soon-be-on-by-default-for-hipaa-only-workspaces": {
+      "date": "2027-01-15",
+      "title": "Web search in Genie Code and Genie One will soon be on by default for HIPAA-only workspaces",
+      "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#web-search-in-genie-code-and-genie-one-will-soon-be-on-by-default-for-hipaa-only-workspaces",
+      "source": "Azure Databricks",
+      "summary": "Turn the `Web search in Genie Code and Genie One` setting on and then off before January 15, 2027 to keep web search off, because it will otherwise be on by default for HIPAA-only compliance-security-profile workspaces; other compliance standards still cannot use web search."
     }
   }
 }
