@@ -13,7 +13,255 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-data.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 16 Dec 2026 10:54:02 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 05:48:51 +0000</lastBuildDate>
+    <item>
+      <title>Data Platforms 2026-12-17</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-17/data-platforms</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-17/data-platforms</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Data Platforms 2026-12-17 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Vendor items: 14 | Also new: 1 | Projects: 11 | Active today: 1 | Stable releases: 1 | Prereleases skipped: 0 | Spotted: 0 | Generated: 2026-12-17 05:39 UTC 🚨 Redis confirms breach: 8.4 MB of backups from 26 customer databases taken · redis.io · 2026-12-16 Highlights Azure Databricks Lakebase Insights users must update cost reports and alerts to Lakebase by...</description>
+      <content:encoded><![CDATA[<h1>Data Platforms 2026-12-17</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-17">⬛ Overview</a> · <strong>🟨 Data Platforms</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-17/data-stack">🟡 Data Stack</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-17/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-17/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-17/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Vendor items: 14 | Also new: 1 | Projects: 11 | Active today: 1 | Stable releases: 1 | Prereleases skipped: 0 | Spotted: 0 | Generated: 2026-12-17 05:39 UTC</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>🚨 <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/">Redis confirms breach: 8.4 MB of backups from 26 customer databases taken</a> · redis.io · 2026-12-16</p>
+</blockquote>
+<h2>Highlights</h2>
+<ul>
+<li>Azure Databricks Lakebase Insights users must update cost reports and alerts to Lakebase by December 17, 2026; Genie budgets will no longer stop inference, so spend may increase.</li>
+<li>Azure Databricks Runtime 19+ ANSI users of <code>array_contains</code> with a constant empty array and <code>NULL</code> value should add a size check before January 15, 2027 to keep prior results.</li>
+</ul>
+<hr>
+<h2>Action required</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Platform</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#lakebase-insights-inference-attribution-and-budget-changes">Lakebase Insights inference attribution and budget changes</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Update cost reports and alerts by December 17, 2026 to track Lakebase Insights inference under Lakebase instead of Genie: existing Genie budgets, including Block usage actions, will no longer stop that inference and spend may increase. Set <code>Analysis frequency</code> to <code>No schedule</code> to stop scheduled analyses.</td>
+</tr>
+<tr>
+<td align="left">2027-01-01</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#lakewatch-explorations">Lakewatch Explorations</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Migrate any queries you want to keep before January 1, 2027: the query page is retired then and a new query experience saves SQL with results and a revision for each run so results can be refined, shared, and permalinked.</td>
+</tr>
+<tr>
+<td align="left">2027-01-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-breaking-change-array_contains-with-a-constant-empty-array-will-return-null-for-a-null-value">Upcoming breaking change: array_contains with a constant empty array will return NULL for a NULL value</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Use <code>size(arr) &gt; 0 AND array_contains(arr, value)</code> to keep prior results: starting on or after January 15, 2027, with ANSI mode enabled in Databricks Runtime 19 and above, <code>array_contains(arr, value)</code> returns NULL instead of false when arr is a constant empty array and value is NULL. <code>map_contains_key(map, key)</code> with a constant empty map changes the same way, so <code>NOT array_contains(arr, value)</code> no longer matches rows where value is NULL.</td>
+</tr>
+<tr>
+<td align="left">2027-01-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#web-search-in-genie-code-and-genie-one-will-soon-be-on-by-default-for-hipaa-only-workspaces">Web search in Genie Code and Genie One will soon be on by default for HIPAA-only workspaces</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Turn the <code>Web search in Genie Code and Genie One</code> setting on and then off before January 15, 2027 to keep web search off, because it will otherwise be on by default for HIPAA-only compliance-security-profile workspaces; other compliance standards still cannot use web search.</td>
+</tr>
+<tr>
+<td align="left">2027-01-31</td>
+<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_06_2026">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will no longer support the following fields</a></td>
+<td align="left">BigQuery</td>
+<td align="left">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will drop support for the <code>legacyMode</code> field in the DeliveryProfile dataset schema and the <code>permitSkuSharing</code> field in the FulfillmentService dataset schema.</td>
+</tr>
+<tr>
+<td align="left">2027-02-04</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#zhipu-ai-glm-52-is-scheduled-for-retirement">Zhipu AI GLM 5.2 is scheduled for retirement</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Zhipu AI GLM 5.2 is deprecated and will be retired on February 4, 2027, requiring migration to GLM 5.3 per the Legacy, deprecated, and retired models guidance.</td>
+</tr>
+<tr>
+<td align="left">2027-02-25</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#latest-automatic-expiration-date-for-legacy-opensharing-open-recipient-tokens-moved-to-february-25-2027">Latest automatic expiration date for legacy OpenSharing open recipient tokens moved to February 25, 2027</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Recommended: rotate these tokens before February 25, 2027: OpenSharing open recipient tokens issued before February 25, 2026, with expiration dates after February 25, 2027, or with no expiration now auto-expire on February 25, 2027 (previously December 8, 2026), and rotated tokens use the new recipient-specific URL format.</td>
+</tr>
+<tr>
+<td align="left">2027-03-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#delivered-spark-event-logs-will-soon-record-fewer-job-and-stage-properties">Delivered Spark event logs will soon record fewer job and stage properties</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Recommended: add Spark configuration to test log-analysis tools: Starting March 15, 2027, Spark event logs from classic compute on Databricks Runtime 14.3 LTS+ will no longer record SQL configuration properties and custom local properties set via setLocalProperty in SparkListenerJobStart and SparkListenerStageSubmitted events.</td>
+</tr>
+<tr>
+<td align="left">2027-03-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-14-day-default-lifetime-for-personal-access-tokens-and-oauth-secrets">Upcoming change: 14-day default lifetime for personal access tokens and OAuth secrets</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Check scripts, CI/CD pipelines, and Terraform for the new token lifetimes: new personal access tokens (PATs) and service principal OAuth secrets created without a lifetime expire after 14 days, with that default applying immediately to accounts created on or after December 17, 2026 and to existing accounts from March 15, 2027; from March 15, 2027 new PATs and OAuth secrets are capped at one year, and OAuth-secret requests longer than one year fail.</td>
+</tr>
+<tr>
+<td align="left">2027-03-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-requirement-network-access-controls-for-api-access">Upcoming requirement: network access controls for API access</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">API requests not governed by context-based ingress, IP access lists, or frontend private connectivity with public access disabled will be denied; accounts created on or after December 17, 2026 have default policies that deny API access until an admin adds allow rules, and existing accounts face enforcement starting March 15, 2027 (Premium tier in public regions only).</td>
+</tr>
+<tr>
+<td align="left">2027-08-19</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#all-unity-catalog-managed-tables-will-be-upgraded-to-catalog-commits">All Unity Catalog managed tables will be upgraded to catalog commits</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">After Databricks Runtime 15.4 LTS end of support on August 19, 2027, all Unity Catalog managed tables will be automatically upgraded to <code>catalog commits</code>, making Unity Catalog the system of coordination and enabling multi-statement transactions, external engine writes, and consistent governance; clients must plan for this breaking change before the 2027 deadline.</td>
+</tr>
+<tr>
+<td align="left">2027-08-31</td>
+<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026">The BigQuery Storage API v1beta1 is deprecated and will be shut down on August 31, 2027</a></td>
+<td align="left">BigQuery</td>
+<td align="left">Migrate workloads from <code>v1beta1</code> to <code>v1</code> by August 31, 2027: after that date calls to the <code>v1beta1</code> endpoint fail with a <code>NOT_FOUND</code> error, so update connectors and client libraries to versions that default to the <code>v1</code> API.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Databricks</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-17</td>
+<td align="left">⚠️ <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#search-optimization-is-now-generally-available">Search optimization is now generally available</a></td>
+<td align="left"><code>CREATE SEARCH INDEX</code> and the <code>search</code> and <code>isearch</code> functions are deprecated with no retirement date stated; search optimization speeds up <code>search_substring</code>, <code>search_word</code>, <code>contains</code>, <code>LIKE</code>, and <code>ILIKE</code> on Unity Catalog managed tables on Databricks Runtime 19 and above.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left">⚠️ 🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#lakebase-insights-inference-attribution-and-budget-changes">Lakebase Insights inference attribution and budget changes</a></td>
+<td align="left">Update cost reports and alerts by December 17, 2026 to track Lakebase Insights inference under Lakebase instead of Genie: existing Genie budgets, including Block usage actions, will no longer stop that inference and spend may increase. Set <code>Analysis frequency</code> to <code>No schedule</code> to stop scheduled analyses.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left">⚠️ 🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#web-search-in-genie-code-and-genie-one-will-soon-be-on-by-default-for-hipaa-only-workspaces">Web search in Genie Code and Genie One will soon be on by default for HIPAA-only workspaces</a></td>
+<td align="left">Turn the <code>Web search in Genie Code and Genie One</code> setting on and then off before January 15, 2027 to keep web search off, because it will otherwise be on by default for HIPAA-only compliance-security-profile workspaces; other compliance standards still cannot use web search.</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left">⚠️ <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#jar-cluster-libraries-will-appear-only-in-list-jars-in-databricks-runtime-20">JAR cluster libraries will appear only in LIST JARS in Databricks Runtime 20</a></td>
+<td align="left">Update workloads that inspect attached JAR cluster libraries on classic compute with <code>LIST FILES</code> or <code>sc.listFiles()</code> to use <code>LIST JARS</code> before Databricks Runtime 20, where those libraries will appear only in <code>LIST JARS</code> and <code>sc.listJars()</code>.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#ontology-manager-is-generally-available">Ontology Manager is generally available</a></td>
+<td align="left">Teams can explore their Unity Ontology by domain on the Discover page&#39;s Ontology tab, build domains and Pages directly or with Genie Code, track Genie conversation use, and review suggested improvements.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#immutable-deployments-for-declarative-automation-bundles-are-now-in-public-preview">Immutable deployments for Declarative Automation Bundles are now in Public Preview</a></td>
+<td align="left">Setting <code>workspace.sync_mode</code> to <code>immutable</code> deploys bundle files as a read-only snapshot, so a deployment cannot change files of an in-progress job run.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#ingest-anthropic-audit-activities-chats-and-messages-into-lakewatch-beta">Ingest Anthropic audit activities, chats, and messages into Lakewatch (Beta)</a></td>
+<td align="left">The Anthropic connector can ingest audit activities, chats, and messages from the Anthropic Compliance API into Lakewatch.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#pages-are-now-available-by-default-for-workspaces-with-the-compliance-security-profile-enabled">Pages are now available by default for workspaces with the compliance security profile enabled</a></td>
+<td align="left">Pages are enabled by default for compliance-security-profile workspaces with no compliance standard or with HIPAA, PCI-DSS, C5, TISAX, or HITRUST selected, while workspaces with any other standard cannot use Pages. Pages are governed definitions of business concepts organized by domain, and Genie One prioritizes Page definitions over inferred context and cites the Page in answers.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#ai_top_drivers-will-soon-be-available-by-default-for-workspaces-with-the-compliance-security-profile-enabled">ai_top_drivers will soon be available by default for workspaces with the compliance security profile enabled</a></td>
+<td align="left">Starting in mid-January 2027, <code>ai_top_drivers</code> will be available by default for compliance-security-profile workspaces. It is a table-valued function for contribution analysis that ranks dimension values or pairs contributing most to a change in a metric between control and test groups.</td>
+</tr>
+</tbody></table>
+<h3>MLflow</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/mlflow/mlflow/releases/tag/v3.13.1">v3.13.1</a> fixes <code>mlflow.pyfunc.spark_udf</code> raising <code>InvalidVersion</code> on Databricks Serverless <code>{major}.x</code> runtime image strings; a separate fix handles uncut <code>{major}.x</code> minor versions in <code>DatabricksRuntimeVersion.parse</code>.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/delta-io/delta">Delta Lake</a>, <a href="https://github.com/delta-io/delta-rs">delta-rs</a>, <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/databricks/cli">Databricks CLI</a>, <a href="https://github.com/databricks/dbt-databricks">dbt-databricks</a>, <a href="https://github.com/databricks/terraform-provider-databricks">Terraform provider for Databricks</a></p>
+<hr>
+<h2>Snowflake</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-14</td>
+<td align="left">🤖 <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-14-coco-adaptive-preview">Adaptive RSS in Snowflake CoCo (Preview)</a></td>
+<td align="left">Adaptive RSS is available for CoCo in Snowsight across all accounts, with support for CoCo mode, CoCo Desktop, and CoCo CLI coming soon.</td>
+</tr>
+<tr>
+<td align="left">2026-12-11</td>
+<td align="left">🤖 <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-11-openai-gpt-63-astra-preview">OpenAI GPT-6.3 Astra model (Preview)</a></td>
+<td align="left">Snowflake offers the OpenAI GPT-6.3 Astra model under the identifier <code>openai-gpt-6.3-astra</code>.</td>
+</tr>
+</tbody></table>
+<p><strong>Quiet today:</strong> <a href="https://github.com/snowflakedb/snowpark-python">Snowpark Python</a>, <a href="https://github.com/snowflakedb/snowflake-connector-python">Snowflake Connector for Python</a>, <a href="https://github.com/apache/polaris">Apache Polaris</a>, <a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a></p>
+<hr>
+<h2>Azure / Fabric, AWS &amp; GCP</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-16</td>
+<td align="left">🤖 <a href="https://docs.cloud.google.com/bigquery/docs/release-notes#December_16_2026">You can now use the single query syntax when you call the VECTOR_SEARCH function to improve query performance when you search for a single vector (GA)</a></td>
+<td align="left">BigQuery&#39;s <code>VECTOR_SEARCH</code> supports single query syntax to improve query performance when searching for a single vector.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left">🤖 <a href="https://docs.cloud.google.com/bigquery/docs/release-notes#December_16_2026">Conversational analytics now supports the ML.METRICS function to compute evaluation metrics for machine learning classification or regression tasks on any table or query that contains actual and predi…</a></td>
+<td align="left">Conversational analytics supports <code>ML.METRICS</code> to compute evaluation metrics for machine learning classification or regression tasks on any table or query containing actual and predicted values.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left">🤖 <a href="https://docs.cloud.google.com/bigquery/docs/release-notes#December_16_2026">You can use the recommendation hub in the conversational analytics agent editor to review and apply system-generated recommendations to improve your data agent&#39;s accuracy and coverage (GA)</a></td>
+<td align="left">The recommendation hub in the conversational analytics agent editor lets users review and apply system-generated recommendations to improve an agent&#39;s accuracy and coverage through its instructions, knowledge sources, verified queries, and glossary terms.</td>
+</tr>
+</tbody></table>
+<p><em>Also new:</em> <a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Use-Google-BigQuery-data-with-Power-BI-through-Microsoft-Fabric/ba-p/5449302">Use Google BigQuery data with Power BI through Microsoft Fabric Mirroring</a></p>
+<hr>
+<h2>News &amp; discussion</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-16</td>
+<td align="left"><a href="https://medium.com/snowflake/snowflake-http-rules-the-hidden-risk-of-create-or-replace-c86e5b74f4b5">Snowflake HTTP Rules: The Hidden Risk of CREATE OR REPLACE</a></td>
+<td align="left">Snowflake on Medium</td>
+<td align="left">The author tested 20 HTTP rule specifications against a live Snowflake account and found all 14 deliberately invalid specifications were rejected, while warning that <code>CREATE OR REPLACE HTTP RULE</code> can be a disruptive deployment trap. The post also flags network-rule precedence, disappearing <code>USAGE</code> grants, and missing lifecycle tooling as challenges for Cortex Code sandboxes.</td>
+</tr>
+<tr>
+<td align="left">2026-12-14</td>
+<td align="left"><a href="https://medium.com/snowflake/snowflake-cortex-code-and-mcp-for-data-engineering-0ab5e0e7351d">Snowflake Cortex Code and MCP for Data Engineering</a></td>
+<td align="left">Snowflake on Medium</td>
+<td align="left">The author connected Snowflake Cortex Code (CoCo) to a Jira ticket and surrounding engineering workflow via MCP, including the hosted Atlassian Rovo MCP server, to gather evidence before changing a table. The workflow ends with reviewed SQL and a technical summary while deployment decisions stay with the engineer.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>EU data law</h2>
+<ul>
+<li><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28788&did=2026D66881">Motie van het lid Verkuijlen over het laagdrempelig delen van persoonsgegevens in het kader van bemoeizorg</a> — Data &amp; AI Policy</li>
+<li><a href="https://www.binnenlandsbestuur.nl/digitaal/vng-wil-scherper-digitaal-toezicht-op-eigen-ambtenaren">VNG wil scherper digitaal toezicht op eigen ambtenaren</a> — Data &amp; AI Policy</li>
+</ul>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Data Platforms 2026-12-16</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-16/data-platforms</link>
@@ -5607,228 +5855,6 @@
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50468864">3 points, 5 comments</a></td>
 <td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Data Platforms 2026-11-12</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-12/ai-data</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-12/ai-data</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Data Engineering 2026-11-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Vendor items: 12 | Also new: 5 | Projects: 26 | Active today: 2 | Stable releases: 1 | Prereleases (not covered): 1 | Generated: 2026-11-12 06:59 UTC Highlights Azure Databricks workspaces with the compliance security profile enabled will have external access to Unity Catalog managed Delta tables enabled by default on or after December 10, 2026; plan for external Delta clients to ...</description>
-      <content:encoded><![CDATA[<h1>Data Engineering 2026-11-12</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-12">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-12/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-12/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-12/ai-policy">🟧 AI Policy</a> · <strong>🟨 Data Engineering</strong></p>
-<blockquote>
-<p>Vendor items: 12 | Also new: 5 | Projects: 26 | Active today: 2 | Stable releases: 1 | Prereleases (not covered): 1 | Generated: 2026-11-12 06:59 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Azure Databricks workspaces with the compliance security profile enabled will have external access to Unity Catalog managed Delta tables enabled by default on or after December 10, 2026; plan for external Delta clients to create, read, and write managed tables.</li>
-<li>BigQuery Enterprise and Enterprise Plus users can now specify an optional principal property on reservation assignments (generally available) to route queries by user, service account, or third-party identity.</li>
-<li>Fabric Warehouse CI/CD (preview) adds DacFx schema deployment, pre- and post-deployment scripts, and Warehouse Item Definition APIs for a more complete lifecycle.</li>
-</ul>
-<hr>
-<h2>Action required</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Platform</th>
-<th align="left">Item</th>
-<th align="left">What to do</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-30</td>
-<td align="left">Azure Databricks</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-end-of-life-for-the-genie-one-mcp-beta-endpoint">Upcoming end of life for the Genie One MCP Beta endpoint</a></td>
-<td align="left">The Genie One MCP Beta endpoint at <code>https://&lt;workspace-hostname&gt;/api/2.0/mcp/genie</code> reaches end of life on November 30, 2026, after which requests fail; migrate all workloads to the <code>system.ai.genie_one_mcp</code> MCP in Unity Gateway.</td>
-</tr>
-<tr>
-<td align="left">2027-01-31</td>
-<td align="left">BigQuery</td>
-<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_06_2026">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will no longer support the following fields</a></td>
-<td align="left">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will drop support for the <code>legacyMode</code> field in the DeliveryProfile dataset schema and the <code>permitSkuSharing</code> field in the FulfillmentService dataset schema.</td>
-</tr>
-<tr>
-<td align="left">2027-02-04</td>
-<td align="left">Azure Databricks</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#zhipu-ai-glm-52-is-scheduled-for-retirement">Zhipu AI GLM 5.2 is scheduled for retirement</a></td>
-<td align="left">Zhipu AI GLM 5.2 is deprecated and will be retired on February 4, 2027, requiring migration to GLM 5.3 per the Legacy, deprecated, and retired models guidance.</td>
-</tr>
-<tr>
-<td align="left">2027-08-19</td>
-<td align="left">Azure Databricks</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#all-unity-catalog-managed-tables-will-be-upgraded-to-catalog-commits">All Unity Catalog managed tables will be upgraded to catalog commits</a></td>
-<td align="left">After Databricks Runtime 15.4 LTS end of support on August 19, 2027, all Unity Catalog managed tables will be automatically upgraded to <code>catalog commits</code>, making Unity Catalog the system of coordination and enabling multi-statement transactions, external engine writes, and consistent governance; clients must plan for this breaking change before the 2027 deadline.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Databricks</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-12</td>
-<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#genie-zeroops-is-available-in-beta">Genie ZeroOps is available in Beta</a></td>
-<td align="left">Genie ZeroOps monitors jobs, pipelines, and tables in the background, detects failures and data quality issues, investigates the root cause, and proposes a fix.</td>
-</tr>
-<tr>
-<td align="left">2026-11-11</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#pages-are-generally-available">Pages are generally available</a></td>
-<td align="left">Curators can certify and deprecate Pages, the new MANAGE PAGES permission controls who can publish and manage Pages in a domain, and Pages can be managed via the REST API.</td>
-</tr>
-<tr>
-<td align="left">2026-11-11</td>
-<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#azure-databricks-genie-plugin-for-microsoft-copilot-cowork-public-preview">Azure Databricks Genie plugin for Microsoft Copilot Cowork (Public Preview)</a></td>
-<td align="left">The Azure Databricks Genie plugin connects Microsoft Copilot Cowork to Genie One without creating an OAuth app or editing a plugin manifest; existing Beta manifest-based plugin installations are not migrated automatically and users must add the new plugin in Copilot Cowork.</td>
-</tr>
-<tr>
-<td align="left">2026-11-11</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#write-custom-service-policies-in-python-beta">Write custom service policies in Python (Beta)</a></td>
-<td align="left">Custom service policies can be written as Python functions in Unity Catalog for rules SQL cannot express, such as regular expressions, Python packages, or calls to an external guardrail through a service credential; available in select regions.</td>
-</tr>
-<tr>
-<td align="left">2026-11-11</td>
-<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#the-genie-one-desktop-app-for-windows-is-in-beta">The Genie One desktop app for Windows is in Beta</a></td>
-<td align="left">The Genie One desktop app for Windows in Beta opens Genie One on the desktop instead of a browser tab, letting business users chat with data in natural language, work with threads and documents, and use Genie Agents without a browser.</td>
-</tr>
-<tr>
-<td align="left">2026-11-10</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#external-access-to-unity-catalog-managed-delta-tables-will-soon-be-available-by-default-for-workspaces-with-the-compliance-security-profile-enabled">External access to Unity Catalog managed Delta tables will soon be available by default for workspaces with the compliance security profile enabled</a></td>
-<td align="left">External Delta clients can create, read, and write Unity Catalog managed Delta tables by default for workspaces with the compliance security profile enabled starting on or after December 10, 2026; creating and writing requires catalog commits and access continues to be controlled by metastore external data access settings and Unity Catalog privileges.</td>
-</tr>
-<tr>
-<td align="left">2026-11-10</td>
-<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#text-and-binary-inputs-for-protobuf-requests-to-custom-model-serving-endpoints-public-preview">Text and binary inputs for protobuf requests to custom model serving endpoints (Public Preview)</a></td>
-<td align="left">Protobuf requests to custom model serving endpoints can carry text and binary data as KServe v2 BYTES tensors alongside numeric tensors, with text and binary outputs returned as BYTES tensors; this is only available on endpoints deployed after November 10, 2026.</td>
-</tr>
-<tr>
-<td align="left">2026-11-09</td>
-<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#use-cleaned-ai-answers-in-lakeflow-designer-public-preview">Use cleaned AI answers in Lakeflow Designer (Public Preview)</a></td>
-<td align="left">Supported AI Function outputs in Lakeflow Designer can be cleaned for downstream transformations, with cleaned results including answer values, error messages, and raw responses in separate columns.</td>
-</tr>
-<tr>
-<td align="left">2026-11-06</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#distinguish-lakeflow-designer-python-previews-from-full-runs-public-preview">Distinguish Lakeflow Designer Python previews from full runs (Public Preview)</a></td>
-<td align="left">Python operators in Lakeflow Designer now expose config[&quot;is_preview&quot;] so code can skip side effects during previews.</td>
-</tr>
-</tbody></table>
-<p><em>Also new:</em> <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#azure-databricks-genie-plugin-for-microsoft-365-copilot-public-preview">Azure Databricks Genie plugin for Microsoft 365 Copilot (Public Preview)</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#bring-your-own-chatgpt-subscription-to-codex-with-unity-gateway">Bring your own ChatGPT subscription to Codex with Unity Gateway</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#allow-chatgpt-and-claude-as-partner-platforms-in-context-based-ingress-policies">Allow ChatGPT and Claude as partner platforms in context-based ingress policies</a> · <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#calculate-across-rows-in-lakeflow-designer-public-preview">Calculate across rows in Lakeflow Designer (Public Preview)</a></p>
-<h3>Databricks CLI</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/databricks/cli/releases/tag/v1.26.0">v1.26.0</a> fixes explicit <code>false</code> values on optional boolean bundle fields being dropped, which hid them from <code>bundle validate -o json</code> and prevented targets from overriding <code>true</code> with <code>false</code>; it also stops sending <code>compute_size</code> in the app update mask when undeclared, preventing a deploy from resetting a manually resized app to the default size.</li>
-<li><strong>Release:</strong> Adds the <code>feature_specs</code> resource type with Unity Catalog grants, extends <code>lifecycle.depends_on</code> to target grants or permissions (e.g., <code>schemas.foo.grants</code>), and introduces <code>DATABRICKS_BUNDLE_INIT_WORKSPACE_HOST_PROFILE</code> to control the host returned by the <code>workspace_host</code> template helper.</li>
-<li><strong>Release:</strong> <code>air run</code> now reuses its existing workspace connection for config validation instead of opening a second one, saving a TCP and TLS handshake per submission, and parallelizes archive compression for git-pinned <code>code_source</code> snapshots to speed up packaging on large repositories.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/delta-io/delta">Delta Lake</a>, <a href="https://github.com/delta-io/delta-rs">delta-rs</a>, <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/mlflow/mlflow">MLflow</a>, <a href="https://github.com/databricks/dbt-databricks">dbt-databricks</a>, <a href="https://github.com/databricks/terraform-provider-databricks">Terraform provider for Databricks</a></p>
-<hr>
-<h2>Azure / Fabric &amp; GCP</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Source</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-11</td>
-<td align="left">Microsoft Fabric</td>
-<td align="left"><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Use-OneLake-as-native-storage-for-Azure-Databricks-Preview/ba-p/5377939">Use OneLake as native storage for Azure Databricks (Preview)</a></td>
-<td align="left">OneLake external-location support for Unity Catalog is generally available in Microsoft Fabric with OneLake Security enabled by default for Azure Databricks Storage items, while on the Azure Databricks side the feature is in preview; supported Unity Catalog-managed data can be stored directly in OneLake.</td>
-</tr>
-<tr>
-<td align="left">2026-11-11</td>
-<td align="left">BigQuery</td>
-<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_11_2026">You can specify an optional principal property on BigQuery reservation assignments to route queries to specific reservations based on the identity of the user, service account, or third-party identity…</a></td>
-<td align="left">An optional principal property can be specified on BigQuery reservation assignments to route queries to specific reservations based on the identity of the user, service account, or third-party identity executing the job; supported only in BigQuery Enterprise and Enterprise Plus editions and generally available.</td>
-</tr>
-<tr>
-<td align="left">2026-11-11</td>
-<td align="left">Microsoft Fabric</td>
-<td align="left"><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/The-next-chapter-for-CI-CD-in-Fabric-Warehouse-Preview/ba-p/5401222">The next chapter for CI/CD in Fabric Warehouse (Preview)</a></td>
-<td align="left">CI/CD in Fabric Warehouse now includes DacFx for a common schema deployment foundation, pre- and post-deployment scripts for changes beyond schema, and Warehouse Item Definition APIs for automation, creating a more complete CI/CD lifecycle.</td>
-</tr>
-</tbody></table>
-<p><em>Also new:</em> <a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_11_2026">Project caps (also known as scheduling policies) let you limit maximum slots and concurrency per project within a BigQuery reservation (GA)</a></p>
-<hr>
-<h2>Open-source stack</h2>
-<h3>DuckDB</h3>
-<ul>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50452389">Show HN: NoDOM high performance WASM UI kit for DuckDB-WASM</a></li>
-<li><strong>News:</strong> <a href="https://duckdb.org/2026/11/12/local-analytics-without-a-database-server.html">Local Analytics Doesn&#39;t Need a Database Server</a> describes how DuckDB enables serverless local analytics, powering SQLRooms for interactive data, visualizations, and AI-assisted analysis on the user&#39;s machine.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/dbt-labs/dbt">dbt Core</a>, <a href="https://github.com/SQLMesh/sqlmesh">SQLMesh</a>, <a href="https://github.com/apache/airflow">Apache Airflow</a>, <a href="https://github.com/dagster-io/dagster">Dagster</a>, <a href="https://github.com/PrefectHQ/prefect">Prefect</a>, <a href="https://github.com/dlt-hub/dlt">dlt</a>, <a href="https://github.com/apache/iceberg">Apache Iceberg</a>, <a href="https://github.com/apache/iceberg-python">PyIceberg</a>, <a href="https://github.com/pola-rs/polars">Polars</a>, <a href="https://github.com/trinodb/trino">Trino</a>, <a href="https://github.com/great-expectations/great_expectations">Great Expectations</a>, <a href="https://github.com/sodadata/soda-core">Soda Core</a>, <a href="https://github.com/OpenLineage/OpenLineage">OpenLineage</a>, <a href="https://github.com/open-metadata/OpenMetadata">OpenMetadata</a></p>
-<hr>
-<p>Nothing new from Snowflake (<a href="https://github.com/snowflakedb/snowpark-python">Snowpark Python</a>, <a href="https://github.com/snowflakedb/snowflake-connector-python">Snowflake Connector for Python</a>, <a href="https://github.com/apache/polaris">Apache Polaris</a>, <a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a>) today.</p>
-<hr>
-<h2>Across platforms</h2>
-<ul>
-<li>OneLake as native storage for Unity Catalog: in Microsoft Fabric the external-location support is generally available with OneLake Security enabled by default; on Azure Databricks the same capability is in preview.</li>
-</ul>
-<hr>
-<h2>News &amp; discussion</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Post</th>
-<th align="left">Source</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-11</td>
-<td align="left"><a href="https://medium.com/snowflake/agents-are-code-too-what-i-learned-shipping-a-cortex-agent-through-azure-devops-fab3adae29e8">Agents Are Code Too: What I Learned Shipping a Cortex Agent Through Azure DevOps</a></td>
-<td align="left">Snowflake on Medium</td>
-<td align="left">The author built a Cortex Agent for the finance domain and moved it through sbx, dev, uat, and prod with the same discipline applied to other Snowflake objects, learning that an agent you cannot rebuild from Git is a prototype regardless of answer quality.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">TimeNet: Open-source data infrastructure for Temporal Foundation Models (<a href="https://github.com/OpenTSLM/TimeNet">OpenTSLM/TimeNet</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50443264">49 points, 8 comments</a></td>
-<td align="left">TimeNet offers open‑source infrastructure to download and explore time‑series datasets in a unified format.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://now-next.nl/en/insights/postgresql-json-vs-jsonb-measured/">JSON vs. jsonb in Postgres: size and speed, measured</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50452394">29 points, 0 comments</a></td>
-<td align="left">Benchmarks of JSON versus jsonb in PostgreSQL 17/18 reveal jsonb can be 23 % smaller or 41 % larger depending on document shape.</td>
-</tr>
-<tr>
-<td align="left">Show HN: I created a library for correctly using SQLite in Go programs (<a href="https://github.com/cattlecloud/litesql">cattlecloud/litesql</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50453176">21 points, 1 comment</a></td>
-<td align="left">The author released litesql, a Go library for convenient and performant SQLite3 database access.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/ndcodes/part-5-the-control-that-protected-an-empty-bucket-e1j">Part 5: The Control That Protected an Empty Bucket</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/ndcodes/part-5-the-control-that-protected-an-empty-bucket-e1j">18 reactions, 4 comments</a></td>
-<td align="left">This installment continues a public series building an HL7 v2 to FHIR R4 interoperability service.</td>
 </tr>
 </tbody></table>
 <hr>

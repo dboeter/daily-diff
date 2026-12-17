@@ -1,0 +1,79 @@
+[
+  {
+    "date": "2026-12-17",
+    "title": "Common specifications for the European digital testing environment (EHDS)",
+    "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en",
+    "source": "Have your say",
+    "page": "policy"
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Lakebase Insights inference attribution and budget changes",
+    "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#lakebase-insights-inference-attribution-and-budget-changes",
+    "source": "Azure Databricks",
+    "page": "data-platforms"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "European Electronic Health Exchange Format specifications (EHDS)",
+    "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en",
+    "source": "Have your say",
+    "page": "policy"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Requirements for Secure Processing Environments (EHDS)",
+    "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en",
+    "source": "Have your say",
+    "page": "policy"
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Common incident reporting templates under the NIS2 Directive",
+    "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en",
+    "source": "Have your say",
+    "page": "policy"
+  },
+  {
+    "date": "2027-01-01",
+    "title": "Lakewatch Explorations",
+    "link": "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#lakewatch-explorations",
+    "source": "Azure Databricks",
+    "page": "data-platforms"
+  },
+  {
+    "date": "2027-01-04",
+    "title": "Data Quality and Utility Label (EHDS)",
+    "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en",
+    "source": "Have your say",
+    "page": "policy"
+  },
+  {
+    "date": "2027-01-10",
+    "title": "Wet verwerking persoonsgegevens COA",
+    "link": "https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1",
+    "source": "Internetconsultatie",
+    "page": "policy"
+  },
+  {
+    "date": "2027-01-12",
+    "title": "Data Act: cloud and data processing providers may no longer charge for switching",
+    "link": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj",
+    "source": "Calendar",
+    "page": "policy"
+  },
+  {
+    "date": "2027-01-15",
+    "title": "Upcoming breaking change: array_contains with a constant empty array will return NULL for a NULL value",
+    "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-breaking-change-array_contains-with-a-constant-empty-array-will-return-null-for-a-null-value",
+    "source": "Azure Databricks",
+    "page": "data-platforms"
+  },
+  {
+    "date": "2027-01-15",
+    "title": "Web search in Genie Code and Genie One will soon be on by default for HIPAA-only workspaces",
+    "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#web-search-in-genie-code-and-genie-one-will-soon-be-on-by-default-for-hipaa-only-workspaces",
+    "source": "Azure Databricks",
+    "page": "data-platforms"
+  }
+]

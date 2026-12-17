@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hn:50921426",
+    "source": "hn",
+    "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+    "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50921426",
+    "points": 582,
+    "comments": 227,
+    "topic": "policy",
+    "counts": "582 points, 227 comments"
+  },
+  {
+    "id": "hn:50927814",
+    "source": "hn",
+    "title": "I don't want your goddamn Claude output",
+    "url": "https://news.ycombinator.com/item?id=50927814",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50927814",
+    "points": 1294,
+    "comments": 588,
+    "topic": "other",
+    "counts": "1294 points, 588 comments"
+  },
+  {
+    "id": "hn:50921788",
+    "source": "hn",
+    "title": "Allstate has been attacked almost continuously by AI tools",
+    "url": "https://www.allstate.com/serviceupdate",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50921788",
+    "points": 469,
+    "comments": 351,
+    "topic": "other",
+    "counts": "469 points, 351 comments"
+  },
+  {
+    "id": "hn:50921804",
+    "source": "hn",
+    "title": "AI undermines decades of research on effective problem solving",
+    "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50921804",
+    "points": 435,
+    "comments": 193,
+    "topic": "other",
+    "counts": "435 points, 193 comments"
+  },
+  {
+    "id": "lobsters:e4plbx",
+    "source": "lobsters",
+    "title": "Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms",
+    "url": "https://hexagonmath.org/pdf/2612.02490v1",
+    "discussionUrl": "https://lobste.rs/s/e4plbx/subexponential_l_1_2_sqrt_12_elliptic",
+    "points": 14,
+    "comments": 4,
+    "topic": "other",
+    "counts": "14 points, 4 comments"
+  },
+  {
+    "id": "devto:5270911",
+    "source": "devto",
+    "title": "How to Check Ansible Playbooks Safely Before Production with the Exastro Dry Run",
+    "url": "https://dev.to/exastro_comm/how-to-check-ansible-playbooks-safely-before-production-with-the-exastro-dry-run-n5c",
+    "discussionUrl": "https://dev.to/exastro_comm/how-to-check-ansible-playbooks-safely-before-production-with-the-exastro-dry-run-n5c",
+    "points": 45,
+    "comments": 5,
+    "topic": "other",
+    "counts": "45 reactions, 5 comments"
+  }
+]

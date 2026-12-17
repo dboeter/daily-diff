@@ -72,7 +72,10 @@
     "issue:openai/codex#66659": "2026-12-11",
     "issue:openai/codex#64618": "2026-12-14",
     "issue:anthropics/claude-code#116934": "2026-12-15",
-    "issue:anthropics/claude-code#116860": "2026-12-15"
+    "issue:anthropics/claude-code#116860": "2026-12-15",
+    "issue:anthropics/claude-code#117799": "2026-12-17",
+    "issue:anthropics/claude-code#117861": "2026-12-17",
+    "issue:openai/codex#68137": "2026-12-17"
   },
   "stages": {}
 }

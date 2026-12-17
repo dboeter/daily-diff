@@ -1,0 +1,27 @@
+{
+  "data-platforms": [
+    "Azure Databricks Lakebase Insights users must update cost reports and alerts to Lakebase by December 17, 2026; Genie budgets will no longer stop inference, so spend may increase.",
+    "Azure Databricks Runtime 19+ ANSI users of array_contains with a constant empty array and NULL value should add a size check before January 15, 2027 to keep prior results."
+  ],
+  "ai-agents": [
+    "Claude Code releases fix resumed sessions that could re-run a command or edit after the program was killed or crashed.",
+    "Cline adds a Local Models tab for running models on the local machine through Ollama or LM Studio."
+  ],
+  "ai-models": [
+    "Google says Gemini Titanium is a frontier cybersecurity model with state-of-the-art cyber-defense performance.",
+    "Requesty reports DeepSeek V4.1 Flash 1214 solved 113 of 129 Go backend tasks on its coding benchmark, tying for fourth among 36 models at $14.86 total."
+  ],
+  "policy": [
+    "House Democrats have released AI regulation principles that could serve as a foundation for the new majority's AI agenda next year. A Tweede Kamer motion by Verkuijlen calls for low-threshold sharing of personal data in bemoeizorg. Covington's surveillance-pricing toolkit covers algorithmic, personalised and AI-enabled pricing as scrutiny intensifies. VNG wants municipalities to sharpen digital supervision of their own civil servants, beyond guarding against external hackers."
+  ],
+  "banner": [
+    {
+      "id": "hn:50923985",
+      "title": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
+      "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+      "source": "redis.io",
+      "date": "2026-12-16",
+      "about": "data_tool"
+    }
+  ]
+}

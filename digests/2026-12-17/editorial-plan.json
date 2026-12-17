@@ -1,0 +1,229 @@
+{
+  "lead": null,
+  "stories": [
+    {
+      "ids": [
+        2
+      ],
+      "subject": "Lakebase Insights inference attribution and budget cutoff today",
+      "audience": "Databricks Lakebase Insights users relying on Genie budgets or alerts",
+      "reason": "Action is due today; existing Genie budgets stop constraining Lakebase inference and spend can rise.",
+      "section": "attention",
+      "action": "Update cost reports and alerts by December 17, 2026 to track Lakebase Insights inference under Lakebase instead of Genie",
+      "consequence": "existing Genie budgets, including Block usage actions, will no longer stop that inference and spend may increase."
+    },
+    {
+      "ids": [
+        3
+      ],
+      "subject": "Web search becomes default for HIPAA-only workspaces",
+      "audience": "Workspace admins for HIPAA-only compliance-security-profile Databricks workspaces",
+      "reason": "Concrete pre-default action with a January 15 deadline; inaction can enable web search in HIPAA-only workspaces.",
+      "section": "attention",
+      "action": "Turn the `Web search in Genie Code and Genie One` setting on and then off before January 15, 2027 to keep web search off",
+      "consequence": "it will otherwise be on by default for HIPAA-only compliance-security-profile workspaces"
+    },
+    {
+      "ids": [
+        21
+      ],
+      "subject": "Claude Code crash-resume fix prevents repeated commands or edits",
+      "audience": "Claude Code users resuming sessions after a crash or kill",
+      "reason": "A broadly used coding agent could re-run a command or edit after a crash; this release fixes a damaging consequence.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        39
+      ],
+      "subject": "Meta Muse Ember 1.1 for high-volume agentic workflows",
+      "audience": "AI engineers building coding, tool-call and extraction agents",
+      "reason": "New model targets high-volume agentic execution and is directly relevant to model selection.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        38,
+        41
+      ],
+      "subject": "DeepSeek V4.1 Flash 1214 coding-agent performance and pricing",
+      "audience": "Teams evaluating low-cost models for coding agents and computer use",
+      "reason": "Novel coding and computer-use model combines low pricing with a reported benchmark result.",
+      "connection": "Both entries concern DeepSeek V4.1 Flash 1214: one reports a coding benchmark and the other identifies its coding-agent and computer-use purpose, pricing and early use.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        1
+      ],
+      "subject": "Databricks search optimization GA and search syntax deprecations",
+      "audience": "Databricks SQL and Unity Catalog managed-table users",
+      "reason": "Broad GA performance capability arrives while old search-index syntax and functions are deprecated without a retirement date.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        15
+      ],
+      "subject": "BigQuery recommendation hub for conversational analytics agents",
+      "audience": "BigQuery conversational analytics and data-agent builders",
+      "reason": "GA recommendations can be applied to agent instructions, knowledge sources, verified queries and glossary terms.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        35
+      ],
+      "subject": "Anthropic and Arm expand Model Hardware Standard for agents",
+      "audience": "AI-agent, robotics and device-integration engineers",
+      "reason": "A new research-preview standard could change how authorized agents discover and control networked physical devices.",
+      "section": "ai"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 4,
+      "reason": "Narrow classic-compute migration tied to future Databricks Runtime 20 with no near date."
+    },
+    {
+      "id": 5,
+      "reason": "Ontology Manager GA is narrower than selected Databricks and BigQuery changes."
+    },
+    {
+      "id": 6,
+      "reason": "Optional preview with no default change or deadline."
+    },
+    {
+      "id": 7,
+      "reason": "Beta connector is a niche integration."
+    },
+    {
+      "id": 8,
+      "reason": "Default rollout affects narrow compliance subsets and requires no action."
+    },
+    {
+      "id": 9,
+      "reason": "Distant default availability for a narrow table-valued function."
+    },
+    {
+      "id": 10,
+      "reason": "Routine bug fix."
+    },
+    {
+      "id": 11,
+      "reason": "Preview feature with supporting modes still coming."
+    },
+    {
+      "id": 12,
+      "reason": "Preview provider availability for an already-announced model is narrow."
+    },
+    {
+      "id": 13,
+      "reason": "Incremental GA query-performance syntax for a narrow vector-search mode."
+    },
+    {
+      "id": 14,
+      "reason": "Narrow analytics-function addition."
+    },
+    {
+      "id": 16,
+      "reason": "Community deployment warning rather than a verified platform change or migration."
+    },
+    {
+      "id": 17,
+      "reason": "Tutorial workflow report, not a product change."
+    },
+    {
+      "id": 18,
+      "reason": "Narrow preview desktop application."
+    },
+    {
+      "id": 19,
+      "reason": "Routine fixes."
+    },
+    {
+      "id": 20,
+      "reason": "Niche table engine and function."
+    },
+    {
+      "id": 22,
+      "reason": "Feature-request issue, not a delivered change."
+    },
+    {
+      "id": 23,
+      "reason": "Accessibility-request issue, not a delivered change."
+    },
+    {
+      "id": 24,
+      "reason": "Unconfirmed usage-accounting anomaly report."
+    },
+    {
+      "id": 25,
+      "reason": "Status or incident item lacks a concrete new constraint."
+    },
+    {
+      "id": 26,
+      "reason": "Internal command and API change in a narrow tool."
+    },
+    {
+      "id": 27,
+      "reason": "Useful local-model and trust changes, but narrower than selected assistant and model developments."
+    },
+    {
+      "id": 28,
+      "reason": "Niche notification fixes and SSH-device addition."
+    },
+    {
+      "id": 29,
+      "reason": "Narrow workflow validation and Windows fix."
+    },
+    {
+      "id": 30,
+      "reason": "Early alternative project without broad immediate work consequence."
+    },
+    {
+      "id": 31,
+      "reason": "Niche self-hosted mobile client."
+    },
+    {
+      "id": 32,
+      "reason": "Early open-source project overlapping other desktop-agent alternatives."
+    },
+    {
+      "id": 33,
+      "reason": "Tutorial guide, no new capability."
+    },
+    {
+      "id": 34,
+      "reason": "List article, not a change."
+    },
+    {
+      "id": 36,
+      "reason": "Specialized cybersecurity model item lacks availability or actionable practitioner detail."
+    },
+    {
+      "id": 37,
+      "reason": "Vague real-time voice announcement without a concrete API or workflow constraint."
+    },
+    {
+      "id": 40,
+      "reason": "Educational tiny-transformer project."
+    },
+    {
+      "id": 42,
+      "reason": "Tabled motion only, with no enacted data-sharing rule."
+    },
+    {
+      "id": 43,
+      "reason": "US principles have no direct EU or Dutch operational consequence yet."
+    },
+    {
+      "id": 44,
+      "reason": "Commentary and toolkit rather than a regulatory or platform change."
+    },
+    {
+      "id": 45,
+      "reason": "Non-binding municipal guide without a concrete system requirement yet."
+    }
+  ]
+}
