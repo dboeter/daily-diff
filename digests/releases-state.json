@@ -44,7 +44,19 @@
     "release:nousresearch/hermes-agent@v1.0.5": "2026-12-17",
     "release:microsoft/conductor@v0.1.56": "2026-12-17",
     "release:mlflow/mlflow@v3.13.1": "2026-12-17",
-    "release:open-metadata/OpenMetadata@2.1.2-release": "2026-12-17"
+    "release:open-metadata/OpenMetadata@2.1.2-release": "2026-12-17",
+    "release:anthropics/claude-code@v2.1.352": "2026-12-18",
+    "release:openai/codex@rust-v0.179.0": "2026-12-18",
+    "release:google-gemini/gemini-cli@v0.74.1": "2026-12-18",
+    "release:anomalyco/opencode@v2.6.3": "2026-12-18",
+    "release:anomalyco/opencode@v2.6.1": "2026-12-18",
+    "release:anomalyco/opencode@v2.6.0": "2026-12-18",
+    "release:can1357/oh-my-pi@v19.8.1": "2026-12-18",
+    "release:can1357/oh-my-pi@v19.8.0": "2026-12-18",
+    "release:1jehuang/jcode@v1.10.0": "2026-12-18",
+    "release:mlflow/mlflow@v3.18.2": "2026-12-18",
+    "release:databricks/cli@v1.32.0": "2026-12-18",
+    "release:PrefectHQ/prefect@3.8.9": "2026-12-18"
   },
   "stages": {}
 }

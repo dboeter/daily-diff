@@ -1,8 +1,5 @@
 {
   "reported": {
-    "https://digital-strategy.ec.europa.eu/news-redirect/965945": "2026-11-17",
-    "https://www.digitaleoverheid.nl/?p=142900": "2026-11-17",
-    "000001a1-e5ab-d833-a1a3-e5ab09710000": "2026-11-17",
     "celex:52026XC06013": "2026-11-18",
     "tk:2026Z25300": "2026-11-18",
     "https://www.politico.eu/?post_type=pro&p=9338217": "2026-11-18",
@@ -86,7 +83,14 @@
     "tk:2026Z28788": "2026-12-17",
     "000001a2-7fec-d657-abae-7ffc8c8d0000": "2026-12-17",
     "https://www.insideprivacy.com/?p=16527": "2026-12-17",
-    "https://www.binnenlandsbestuur.nl/digitaal/vng-wil-scherper-digitaal-toezicht-op-eigen-ambtenaren": "2026-12-17"
+    "https://www.binnenlandsbestuur.nl/digitaal/vng-wil-scherper-digitaal-toezicht-op-eigen-ambtenaren": "2026-12-17",
+    "https://ec.europa.eu/newsroom/dae/redirection/item/972532/en/2549": "2026-12-18",
+    "https://digital-strategy.ec.europa.eu/news-redirect/971819": "2026-12-18",
+    "openstates:ocd-bill/4c8f8567-62ce-49d9-91e8-f1c77fcab387": "2026-12-18",
+    "openstates:ocd-bill/3d2d1521-a0e9-48c7-8206-98493c8ef304": "2026-12-18",
+    "openstates:ocd-bill/a591b0e6-3608-4842-b5b5-c0c1e01b0076": "2026-12-18",
+    "https://www.insideprivacy.com/?p=16529": "2026-12-18",
+    "https://www.politico.eu/?post_type=pro&p=9512832": "2026-12-18"
   },
   "stages": {
     "celex:32026D2274": "2026-10-12 Decision adopted",
@@ -112,7 +116,10 @@
     "ep:2025/0360(COD)": "2026-01-19 Referred to committee",
     "ep:2026/0138(COD)": "2026-09-17 Referred to committee",
     "congress:hr2385-119": "2026-12-14 Passed the House",
-    "congress:hr5584-119": "2026-12-14 Passed the House"
+    "congress:hr5584-119": "2026-12-14 Passed the House",
+    "openstates:ocd-bill/4c8f8567-62ce-49d9-91e8-f1c77fcab387": "2026-12-17 Passed both chambers",
+    "openstates:ocd-bill/3d2d1521-a0e9-48c7-8206-98493c8ef304": "2026-12-17 Passed the Assembly",
+    "openstates:ocd-bill/a591b0e6-3608-4842-b5b5-c0c1e01b0076": "2026-12-17 Passed the Assembly"
   },
   "deadlines": {
     "us-fr:2026-23529": {
@@ -151,12 +158,6 @@
       "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18579_en",
       "source": "Have your say"
     },
-    "hys:17513": {
-      "date": "2026-12-17",
-      "title": "European Health Data Space – common specifications for the European digital testing environment",
-      "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en",
-      "source": "Have your say"
-    },
     "internetconsultatie:verwerkingpersoonsgegevenscoa": {
       "date": "2027-01-10",
       "title": "Wet verwerking persoonsgegevens COA",
@@ -169,6 +170,8 @@
   },
   "titles": {
     "frequently asked questions on the implementation of the conformity assessment regime under the cyber resilience act": "17872 at https://digital-strategy.ec.europa.eu",
-    "commission designates amazon s and microsoft s cloud services under the digital markets act": "17848 at https://digital-strategy.ec.europa.eu"
+    "commission designates amazon s and microsoft s cloud services under the digital markets act": "17848 at https://digital-strategy.ec.europa.eu",
+    "commission fines tiktok 1 91 billion for breaching the digital services act": "https://ec.europa.eu/newsroom/dae/redirection/item/972532/en/2549",
+    "eu ai scientific panel publishes opinion on ai r d automation and recursive self improvement": "https://digital-strategy.ec.europa.eu/news-redirect/971819"
   }
 }

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "hn:50936753",
+    "source": "hn",
+    "title": "Goodbye Electron: Native desktop and web on Rune",
+    "url": "https://opencode.ai/changelog/v2.6.0",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50936753",
+    "points": 868,
+    "comments": 501,
+    "topic": "other",
+    "counts": "868 points, 501 comments"
+  },
+  {
+    "id": "hn:50938868",
+    "source": "hn",
+    "title": "Claude Conjectures",
+    "url": "https://www.anthropic.com/conjectures",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50938868",
+    "points": 540,
+    "comments": 316,
+    "topic": "other",
+    "counts": "540 points, 316 comments"
+  },
+  {
+    "id": "hn:50927560",
+    "source": "hn",
+    "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+    "url": "https://wisdomtable.ai/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50927560",
+    "points": 484,
+    "comments": 145,
+    "topic": "other",
+    "counts": "484 points, 145 comments"
+  },
+  {
+    "id": "hn:50919046",
+    "source": "hn",
+    "title": "🔓 Dynamic Weird Machine Programming",
+    "url": "https://openai.com/index/dynamic-weird-machine-programming/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50919046",
+    "points": 109,
+    "comments": 60,
+    "topic": "research",
+    "counts": "109 points, 60 comments"
+  },
+  {
+    "id": "devto:5288180",
+    "source": "devto",
+    "title": "The Third Cup: Less Is More",
+    "url": "https://dev.to/thethirdcup/the-third-cup-less-is-more-2005",
+    "discussionUrl": "https://dev.to/thethirdcup/the-third-cup-less-is-more-2005",
+    "points": 97,
+    "comments": 49,
+    "topic": "other",
+    "counts": "97 reactions, 49 comments"
+  }
+]

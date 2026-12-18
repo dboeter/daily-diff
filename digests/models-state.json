@@ -1,6 +1,5 @@
 {
   "reported": {
-    "tencent/hy4-flash": "2026-11-17",
     "openai/gpt-6.2-astra-pro": "2026-11-18",
     "openai/gpt-6.2-astra-pro:batch": "2026-11-18",
     "openai/gpt-6.2-astra": "2026-11-18",
@@ -37,7 +36,9 @@
     "deepseek/deepseek-v4.1-flash-1214:batch": "2026-12-15",
     "google/lyria-4": "2026-12-16",
     "juice/juice-1": "2026-12-16",
-    "qwen/qwen3.8-flash-next": "2026-12-16"
+    "qwen/qwen3.8-flash-next": "2026-12-16",
+    "mistralai/mistral-5-flash": "2026-12-18",
+    "mistralai/mistral-5-nano": "2026-12-18"
   },
   "stages": {}
 }

@@ -1,7 +1,5 @@
 {
   "reported": {
-    "post:medium.com/snowflake/from-streamlit-to-snowflake-app-runtime-a-demo-migration-19e6e81d9873": "2026-11-17",
-    "post:medium.com/snowflake/i-benchmarked-snowflake-postgres-mirroring-for-two-days-here-are-the-numbers-b50eba22b8de": "2026-11-17",
     "release:sodadata/soda-core@v4.31.0": "2026-11-18",
     "post:medium.com/snowflake/building-an-agent-factory-for-data-migrations-a-small-test-with-snowflake-9d4622c8f2c7": "2026-11-18",
     "post:medium.com/snowflake/treat-llm-output-as-evidence-not-truth-a-production-pattern-for-sentiment-and-ner-43bdbd4bed6e": "2026-11-18",
@@ -96,6 +94,10 @@
     "release:dagster-io/dagster@1.13.34": "2026-12-15",
     "post:dagster.io/blog/testing-airflow-2-to-dagster-migration": "2026-12-16",
     "release:open-metadata/OpenMetadata@2.1.2-release": "2026-12-17",
-    "post:duckdb.org/2026/12/16/dux-preview.html": "2026-12-17"
+    "post:duckdb.org/2026/12/16/dux-preview.html": "2026-12-17",
+    "release:PrefectHQ/prefect@3.8.9": "2026-12-18",
+    "post:hudi.apache.org/blog/2026/12/17/variant-in-hudi-rs": "2026-12-18",
+    "post:dlthub.com/blog/2027-wrapped": "2026-12-18",
+    "post:dagster.io/blog/dbt-v2-dagster-update": "2026-12-18"
   }
 }
