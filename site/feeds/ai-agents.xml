@@ -13,7 +13,88 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-agents.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 17 Dec 2026 05:48:51 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 05:12:25 +0000</lastBuildDate>
+    <item>
+      <title>AI Agents 2026-12-18</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-18/ai-agents</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-18/ai-agents</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Agents 2026-12-18 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Projects: 15 | Active today: 6 | Stable releases: 9 | Prereleases skipped: 11 | Spotted: 2 | Generated: 2026-12-18 05:03 UTC Highlights OpenCode v2.6.0–v2.6.3 moves Desktop GUI plugins to Psychoscript, requiring imports to change from the old GUI paths. An issue reports that Claude Code&amp;#39;s Windows desktop app crashes on startup with 2.1.347 on Ivy Bridge CPUs ...</description>
+      <content:encoded><![CDATA[<h1>AI Agents 2026-12-18</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-18">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-18/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-18/data-stack">🟡 Data Stack</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-18/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-18/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Projects: 15 | Active today: 6 | Stable releases: 9 | Prereleases skipped: 11 | Spotted: 2 | Generated: 2026-12-18 05:03 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>OpenCode v2.6.0–v2.6.3 moves Desktop GUI plugins to Psychoscript, requiring imports to change from the old GUI paths.</li>
+<li>An issue reports that Claude Code&#39;s Windows desktop app crashes on startup with 2.1.347 on Ivy Bridge CPUs lacking AVX2.</li>
+<li>Claude Code adds <code>/code-review --stack</code> to review a branch and its stacked branches in one run, with findings grouped by branch.</li>
+</ul>
+<hr>
+<h2>Coding agents &amp; assistants</h2>
+<h3>Claude Code</h3>
+<ul>
+<li><strong>Release:</strong> The <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352">v2.1.352</a> release fixes a 2.1.349 regression that caused Claude in Chrome to replace a page being filled in more often when requesting another website after <code>/compact</code>. It adds <code>/code-review --stack</code> to review a branch and the branches it is stacked on in one run, with findings grouped by branch.</li>
+<li><strong>Hot issue:</strong> <a href="https://github.com/anthropics/claude-code/issues/117863">#117863</a>: An issue reports that the Windows desktop app crashes on startup with Claude Code 2.1.347 on Ivy Bridge CPUs lacking AVX2, citing a Bun 1.5.0 segfault. The report says version 2.1.345 worked on the same machine.</li>
+</ul>
+<h3>OpenAI Codex</h3>
+<ul>
+<li><strong>Release:</strong> The <a href="https://github.com/openai/codex/releases/tag/rust-v0.179.0">rust-v0.179.0</a> release fixes sandbox approval so retrying a sandboxed command without sandbox restrictions requires separate approval. Another fix preserves read-only sandbox restrictions when accessing directories through symlinks.</li>
+</ul>
+<h3>Gemini CLI</h3>
+<ul>
+<li><strong>Release:</strong> The <a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.1">v0.74.1</a> release is a patch that cherry-picks commit <code>34a994f</code> to the <code>release/v0.74.0-pr-30864</code> branch to create version 0.74.1.</li>
+</ul>
+<h3>OpenCode</h3>
+<ul>
+<li><strong>Release:</strong> The <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.0">v2.6.0</a>–<a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.3">v2.6.3</a> range moves Desktop GUI plugins to Psychoscript, requiring imports to change from <code>@opencode/plugin/gui*</code> to <code>@opencode/plugin/gui-experimental/*</code>. It removes the legacy sidebar, Inbox layout, old tab groups, and old organize/tab-grouping settings.</li>
+<li><strong>Hot issue:</strong> <a href="https://github.com/anomalyco/opencode/issues/55446">#55446</a>: An issue reports that the desktop and web sidebar show a flat recent-session list and requests collapsible per-project groups like Codex&#39;s Projects view.</li>
+<li><strong>Hot issue:</strong> <a href="https://github.com/anomalyco/opencode/issues/72299">#72299</a>: An issue reports that OpenCode Desktop 2.6&#39;s Rune rewrite breaks Windows screen-reader access, leaving NVDA unable to read assistant replies or switch browse mode. The report says the custom <code>RuneWindow</code> UIA tree has no Document control and assistant replies are non-focusable leaf text nodes.</li>
+</ul>
+<h3>Oh My Pi</h3>
+<ul>
+<li><strong>Release:</strong> The <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.8.0">v19.8.0</a>–<a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.8.1">v19.8.1</a> range removes <code>DEFAULT_SPOTLIGHT_URL</code>, deriving the Spotlight endpoint from <code>STENCIL_CLOUD_URL</code> instead. It adds the <code>stencil-systemone</code> API for Stencil Cloud judgments with image inputs sent as OpenRouter media parts.</li>
+</ul>
+<h3>jcode</h3>
+<ul>
+<li><strong>Release:</strong> The <a href="https://github.com/1jehuang/jcode/releases/tag/v1.10.0">v1.10.0</a> release fixes background build failures so they show the compiler error or failing test instead of just the final exit message. Hosted API-key turns now show live costs based on the model that answered instead of staying at $0.0000.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></p>
+<hr>
+<p>Nothing new from Agent tooling (<a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/microsoft/conductor">Conductor</a>) today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://dev.to/nathan_tarbert/i-ran-an-ai-support-bot-on-a-local-model-heres-what-broke-2j91">I ran an AI support bot on a local model (here&#39;s what broke)</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/nathan_tarbert/i-ran-an-ai-support-bot-on-a-local-model-heres-what-broke-2j91">47 reactions, 22 comments</a></td>
+<td align="left">The author ran an AI support bot on a local model and reports what broke while testing the open-source answerLoops.</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://dev.to/studio1hq/building-a-software-factory-full-tutorial-36kd">Building a Software Factory: Full Tutorial</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/studio1hq/building-a-software-factory-full-tutorial-36kd">28 reactions, 4 comments</a></td>
+<td align="left">The author provides a full tutorial for an AI software factory in which multiple coding agents process a queue of tickets.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Agents 2026-12-17</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-17/ai-agents</link>
@@ -2444,101 +2525,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/kenielzep97/i-told-my-agent-who-sent-the-message-it-mostly-stopped-saying-we-were-talking-12o8">22 reactions, 12 comments</a></td>
 <td align="left">The author found that informing their AI agent about the message sender (e.g., &quot;sender=scheduler, not Keniel&quot;) largely stopped the agent from incorrectly claiming they were conversing.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-11-15</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-15/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-15/ai-agents</guid>
-      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-11-15 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Projects: 15 | Active today: 3 | Stable releases: 2 | Prereleases (not covered): 1 | Generated: 2026-11-15 06:12 UTC Highlights Oh My Pi v18.20.1–v18.20.2 changes lsTree() to return { path, mode } objects, a breaking API change. OpenAI Codex issue #61489: users report that with request compression enabled, highly compressible bodies receive HTTP 400 instead of documented 413 and Codex do...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-11-15</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-15">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-15/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-15/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-15/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Projects: 15 | Active today: 3 | Stable releases: 2 | Prereleases (not covered): 1 | Generated: 2026-11-15 06:12 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Oh My Pi v18.20.1–v18.20.2 changes <code>lsTree()</code> to return <code>{ path, mode }</code> objects, a breaking API change.</li>
-<li>OpenAI Codex issue #61489: users report that with request compression enabled, highly compressible bodies receive HTTP 400 instead of documented 413 and Codex does not fall back to uncompressed requests.</li>
-<li>Shotoku introduces local-first governance for AI agents with budget caps, spending limits, human approval gates, and a tamper-evident audit trail enforced before payment.</li>
-</ul>
-<hr>
-<h2>Coding Agents &amp; Assistants</h2>
-<h3>Claude Code</h3>
-<ul>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50503241">What a task costs on Opus 5.5</a> breaks down per-task token costs on Opus 5.5 and shows which settings affect the bill.</li>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50496642">Show HN: Cyberviber – a $15 touch screen to show which Claude session needs you</a> describes a 2.4″ ESP32 display that lists running Claude Code sessions and focuses a terminal on tap.</li>
-</ul>
-<h3>OpenAI Codex</h3>
-<ul>
-<li><strong>Hot issue:</strong> <a href="https://github.com/openai/codex/issues/61489">#61489</a>: users report that with <code>features.enable_request_compression</code> on, highly compressible request bodies receive a bare HTTP 400 instead of the documented 413, and Codex never falls back to uncompressed requests. (12 comments, 0 👍; +11 in the last 24h)</li>
-</ul>
-<h3>Oh My Pi</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.20.1">v18.20.1</a>–<a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.20.2">v18.20.2</a> changes <code>lsTree()</code> to return <code>{ path, mode }</code> objects (breaking), fixes context cost estimates, Vertex AI Gemini v1beta1 support, Amazon Bedrock region selection, Gemini 4 long responses, Cursor conversation context, Bedrock streaming retries, Claude account recovery, OpenRouter reasoning preservation, Xiaomi MiMo auth, and Perplexity sign-in; adds Antigravity CLI ACP provider with managed install, Google sign-in, host tools, and retained conversations, plus Antigravity models for Gemini, Claude, and GPT-OSS with selectable thinking levels.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></p>
-<hr>
-<h2>Agent Tooling</h2>
-<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/microsoft/conductor">Conductor</a></p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">Show HN: Agweb – a browser for agents that stays out of your way (<a href="https://github.com/paul-nameless/agweb">paul-nameless/agweb</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50497147">92 points, 27 comments</a></td>
-<td align="left">Agweb is a browser designed for AI agents that avoids focus stealing, has a minimal footprint, and displays all tabs in a single view.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/rogue-claude-ai-tasked-with-renumbering-pages-accidentally-deletes-law-professors-entire-syllabus-one-year-of-lecture-notes-youre-right-to-be-angry-i-deleted-your-files-through-my-own-carelessness-humbled-agent-admits">Claude asked to renumber pages deletes professor&#39;s syllabus, year of notes</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50499114">45 points, 63 comments</a></td>
-<td align="left">A University of Chicago lecturer reported that a Claude AI agent accidentally deleted his entire syllabus and a year of lecture notes.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://debarshibasak.github.io/readables/blogs/agent-first-development">Agile Manifesto for Agents</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50496562">28 points, 6 comments</a></td>
-<td align="left">The &quot;Agile Manifesto for Agents&quot; proposes twelve commandments for coordinating AI agents in teams, emphasizing scope understanding and bounded work delivery.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.shotoku.dev/">Show HN: Shotoku – Local-first action governance and budget caps for AI agents</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50496705">9 points, 1 comment</a></td>
-<td align="left">Shotoku provides local-first governance for AI agents with budget caps, spending limits, human approval requirements, and a tamper-evident audit trail enforced before any payment.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://opencyclone.vercel.app/">Show HN: Open-Source Version of Cyclon: Phone where AI is the interface?</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50493213">8 points, 1 comment</a></td>
-<td align="left">An open-source Cyclon alternative lets users turn their existing phone into an AI interface without purchasing dedicated hardware.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/therealmrmumba/composio-vs-nango-vs-scalekit-what-changes-when-your-agent-goes-to-production-4fl2">Composio vs Nango vs Scalekit: What Changes When Your Agent Goes to Production</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/therealmrmumba/composio-vs-nango-vs-scalekit-what-changes-when-your-agent-goes-to-production-4fl2">29 reactions, 3 comments</a></td>
-<td align="left">The author compares Composio, Nango, and Scalekit for taking AI agents to production, highlighting security review challenges after successful demos.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/dailycontext/your-agent-needs-a-schema-not-a-better-prompt-53bm">Your Agent Needs a Schema, Not a Better Prompt</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/dailycontext/your-agent-needs-a-schema-not-a-better-prompt-53bm">22 reactions, 9 comments</a></td>
-<td align="left">The author argues that AI agents require structured schemas rather than improved prompts to function reliably in production.</td>
 </tr>
 </tbody></table>
 <hr>
