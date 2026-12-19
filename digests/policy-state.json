@@ -1,8 +1,5 @@
 {
   "reported": {
-    "celex:52026XC06013": "2026-11-18",
-    "tk:2026Z25300": "2026-11-18",
-    "https://www.politico.eu/?post_type=pro&p=9338217": "2026-11-18",
     "47a9ebcc-265c-4e58-8e39-36750bdaa3af": "2026-11-19",
     "tk:2026Z25670": "2026-11-20",
     "tk:2026Z25596": "2026-11-20",
@@ -90,7 +87,11 @@
     "openstates:ocd-bill/3d2d1521-a0e9-48c7-8206-98493c8ef304": "2026-12-18",
     "openstates:ocd-bill/a591b0e6-3608-4842-b5b5-c0c1e01b0076": "2026-12-18",
     "https://www.insideprivacy.com/?p=16529": "2026-12-18",
-    "https://www.politico.eu/?post_type=pro&p=9512832": "2026-12-18"
+    "https://www.politico.eu/?post_type=pro&p=9512832": "2026-12-18",
+    "https://digital-strategy.ec.europa.eu/news-redirect/972532": "2026-12-18",
+    "celex:52026DC0685": "2026-12-19",
+    "tk:2026Z29108": "2026-12-19",
+    "https://www.binnenlandsbestuur.nl/digitaal/overheden-in-2027-aan-de-slag-met-digitale-deals": "2026-12-19"
   },
   "stages": {
     "celex:32026D2274": "2026-10-12 Decision adopted",
@@ -119,7 +120,8 @@
     "congress:hr5584-119": "2026-12-14 Passed the House",
     "openstates:ocd-bill/4c8f8567-62ce-49d9-91e8-f1c77fcab387": "2026-12-17 Passed both chambers",
     "openstates:ocd-bill/3d2d1521-a0e9-48c7-8206-98493c8ef304": "2026-12-17 Passed the Assembly",
-    "openstates:ocd-bill/a591b0e6-3608-4842-b5b5-c0c1e01b0076": "2026-12-17 Passed the Assembly"
+    "openstates:ocd-bill/a591b0e6-3608-4842-b5b5-c0c1e01b0076": "2026-12-17 Passed the Assembly",
+    "celex:52026DC0685": "2026-12-16 Commission communication"
   },
   "deadlines": {
     "us-fr:2026-23529": {
@@ -166,7 +168,9 @@
     }
   },
   "zeroSince": {
-    "EDPB": "2026-12-04"
+    "EDPB": "2026-12-04",
+    "Autoriteit Persoonsgegevens": "2026-12-19",
+    "Digitale Overheid": "2026-12-19"
   },
   "titles": {
     "frequently asked questions on the implementation of the conformity assessment regime under the cyber resilience act": "17872 at https://digital-strategy.ec.europa.eu",

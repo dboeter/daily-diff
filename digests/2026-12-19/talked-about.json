@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hn:50954030",
+    "source": "hn",
+    "title": "Ask HN: What is the point of LICENCE in the AI age?",
+    "url": "https://news.ycombinator.com/item?id=50954030",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50954030",
+    "points": 157,
+    "comments": 232,
+    "topic": "policy",
+    "counts": "157 points, 232 comments"
+  },
+  {
+    "id": "hn:50953345",
+    "source": "hn",
+    "title": "Anthropic's Rattle Language",
+    "url": "https://github.com/anthropics/rattle",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50953345",
+    "points": 609,
+    "comments": 370,
+    "topic": "agents",
+    "counts": "609 points, 370 comments"
+  },
+  {
+    "id": "hn:50958822",
+    "source": "hn",
+    "title": "Three bugs in Anthropic's verified Rattle parser",
+    "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50958822",
+    "points": 379,
+    "comments": 90,
+    "topic": "research",
+    "counts": "379 points, 90 comments"
+  },
+  {
+    "id": "hn:50921838",
+    "source": "hn",
+    "title": "$799-a-month water heater uses two RTX 4090s to heat your shower and run AI",
+    "url": "https://www.techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50921838",
+    "points": 222,
+    "comments": 231,
+    "topic": "other",
+    "counts": "222 points, 231 comments"
+  },
+  {
+    "id": "lobsters:fqd4br",
+    "source": "lobsters",
+    "title": "Shed the Load: How Discord Sheds the Right Traffic When Things Go Wrong",
+    "url": "https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong",
+    "discussionUrl": "https://lobste.rs/s/fqd4br/shed_load_how_discord_sheds_right_traffic",
+    "points": 10,
+    "comments": 2,
+    "topic": "other",
+    "counts": "10 points, 2 comments"
+  },
+  {
+    "id": "devto:5302440",
+    "source": "devto",
+    "title": "Execution Is Cheap Now. Attention Isn't.",
+    "url": "https://dev.to/dannwaneri/execution-is-cheap-now-attention-isnt-5dgl",
+    "discussionUrl": "https://dev.to/dannwaneri/execution-is-cheap-now-attention-isnt-5dgl",
+    "points": 56,
+    "comments": 23,
+    "topic": "other",
+    "counts": "56 reactions, 23 comments"
+  }
+]

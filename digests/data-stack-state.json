@@ -1,11 +1,5 @@
 {
   "reported": {
-    "release:sodadata/soda-core@v4.31.0": "2026-11-18",
-    "post:medium.com/snowflake/building-an-agent-factory-for-data-migrations-a-small-test-with-snowflake-9d4622c8f2c7": "2026-11-18",
-    "post:medium.com/snowflake/treat-llm-output-as-evidence-not-truth-a-production-pattern-for-sentiment-and-ner-43bdbd4bed6e": "2026-11-18",
-    "post:getdbt.com/blog/whats-new-in-dbt-november-2026": "2026-11-18",
-    "post:dlthub.com/blog/introducing-datasets-and-lineage": "2026-11-18",
-    "post:blog.open-metadata.org/announcing-openmetadata-2-1-your-business-definitions-in-the-context-graph-54c65a6c6749": "2026-11-18",
     "release:databricks/terraform-provider-databricks@v1.144.0": "2026-11-19",
     "post:pola.rs/posts/ray-actors": "2026-11-19",
     "release:dagster-io/dagster@1.13.31": "2026-11-20",
@@ -98,6 +92,9 @@
     "release:PrefectHQ/prefect@3.8.9": "2026-12-18",
     "post:hudi.apache.org/blog/2026/12/17/variant-in-hudi-rs": "2026-12-18",
     "post:dlthub.com/blog/2027-wrapped": "2026-12-18",
-    "post:dagster.io/blog/dbt-v2-dagster-update": "2026-12-18"
+    "post:dagster.io/blog/dbt-v2-dagster-update": "2026-12-18",
+    "release:dagster-io/dagster@1.13.35": "2026-12-19",
+    "post:jack-vanlightly.com/blog/2026/12/18/what-i-found-running-specular-on-apache-kafka-consumer-groups": "2026-12-19",
+    "post:getdbt.com/blog/unstructured-data-ai-dag": "2026-12-19"
   }
 }

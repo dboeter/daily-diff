@@ -56,7 +56,18 @@
     "release:1jehuang/jcode@v1.10.0": "2026-12-18",
     "release:mlflow/mlflow@v3.18.2": "2026-12-18",
     "release:databricks/cli@v1.32.0": "2026-12-18",
-    "release:PrefectHQ/prefect@3.8.9": "2026-12-18"
+    "release:PrefectHQ/prefect@3.8.9": "2026-12-18",
+    "release:anthropics/claude-code@v2.1.353": "2026-12-19",
+    "release:Kilo-Org/kilocode@v7.10.0": "2026-12-19",
+    "release:anomalyco/opencode@v2.6.4": "2026-12-19",
+    "release:can1357/oh-my-pi@v19.8.2": "2026-12-19",
+    "release:1jehuang/jcode@v1.11.0": "2026-12-19",
+    "release:1jehuang/jcode@v1.10.1": "2026-12-19",
+    "release:nousresearch/hermes-agent@v1.0.7": "2026-12-19",
+    "release:microsoft/conductor@v0.1.57": "2026-12-19",
+    "release:databricks/dbt-databricks@v1.13.2": "2026-12-19",
+    "release:databricks/terraform-provider-databricks@v1.148.0": "2026-12-19",
+    "release:dagster-io/dagster@1.13.35": "2026-12-19"
   },
   "stages": {}
 }
