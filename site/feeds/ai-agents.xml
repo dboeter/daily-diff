@@ -13,7 +13,108 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-agents.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 18 Dec 2026 05:12:25 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 05:03:37 +0000</lastBuildDate>
+    <item>
+      <title>AI Agents 2026-12-19</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-19/ai-agents</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-19/ai-agents</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Agents 2026-12-19 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Projects: 15 | Active today: 8 | Stable releases: 8 | Prereleases skipped: 4 | Spotted: 4 | Generated: 2026-12-19 04:56 UTC Highlights Claude Code v2.1.353 fixes a macOS regression where an invalid managed sandbox value enabled the sandbox and blocked all sites. An issue reports GPT-6.3 Astra appears selectable for Codex native subagents but fails on ChatGPT acco...</description>
+      <content:encoded><![CDATA[<h1>AI Agents 2026-12-19</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-19">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-19/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-19/data-stack">🟡 Data Stack</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-19/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-19/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Projects: 15 | Active today: 8 | Stable releases: 8 | Prereleases skipped: 4 | Spotted: 4 | Generated: 2026-12-19 04:56 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>Claude Code v2.1.353 fixes a macOS regression where an invalid managed <code>sandbox</code> value enabled the sandbox and blocked all sites.</li>
+<li>An issue reports GPT-6.3 Astra appears selectable for Codex native subagents but fails on ChatGPT accounts with an unsupported-model error.</li>
+<li>Oh My Pi v19.8.2 fixes text-based tool calling executing tool-call or edit syntax quoted from files, web pages or messages.</li>
+</ul>
+<hr>
+<h2>Coding agents &amp; assistants</h2>
+<h3>Claude Code</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">v2.1.353</a> fixes a regression in 2.1.352 where an invalid managed <code>sandbox</code> value such as <code>false</code> turned the sandbox on and blocked all sites on macOS. Skills from MCP servers are now generally available.</li>
+</ul>
+<h3>OpenAI Codex</h3>
+<ul>
+<li><strong>Hot issue:</strong> <a href="https://github.com/openai/codex/issues/68860">#68860</a>: An issue reports that GPT-6.3 Astra is listed as selectable for native subagents, but launching one fails with a &quot;The &#39;gpt-6.3-astra&#39; model is not supported when using Codex with a ChatGPT account&quot; error. The report says the failure occurs in Dot&#39;s cloud environment with no local computer attached and across all seven advertised reasoning settings.</li>
+</ul>
+<h3>Kilo Code</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/Kilo-Org/kilocode/releases/tag/v7.10.0">v7.10.0</a> enforces organization permissions for MCP tool and resource calls, plugin tools, project tools and code-mode scripts. It also restores anonymous access to the free Kilo Gateway models (<code>kilo-auto/free</code>) when signed out.</li>
+</ul>
+<h3>OpenCode</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.4">v2.6.4</a> brings back the sessions sidebar, letting users keep top tabs or switch to a sidebar list, with optional grouping by project or status. The unified model picker is now the default in Desktop, retiring the experimental Model favorites toggle while preserving saved favorites and order.</li>
+</ul>
+<h3>Oh My Pi</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.8.2">v19.8.2</a> removes the <code>stripDeepseekSpecialTokens</code> compatibility flag and no longer strips DeepSeek tool-call markup from structured tool-call arguments or reasoning output. It also fixes text-based tool calling executing tool-call or edit syntax quoted from files, web pages or messages.</li>
+</ul>
+<h3>jcode</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/1jehuang/jcode/releases/tag/v1.10.1">v1.10.1</a>–<a href="https://github.com/1jehuang/jcode/releases/tag/v1.11.0">v1.11.0</a> sends fewer old screenshots in long chats so requests stay smaller, and lets a failed hosted turn be continued locally with F2 without resending the original prompt or submitting a draft.</li>
+</ul>
+<h3>Hermes Agent</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/nousresearch/hermes-agent/releases/tag/v1.0.7">v1.0.7</a> rolls up 148 merged PRs into a stable release for desktop apps, CLI, Docker and Hermes Cloud. It includes next-prompt suggestions shown as ghost text in the Desktop composer with a setting to turn them off, and faster chat opening and session switching in Desktop.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></p>
+<hr>
+<h2>Agent tooling</h2>
+<h3>Conductor</h3>
+<ul>
+<li><strong>Release:</strong> A fix in <a href="https://github.com/microsoft/conductor/releases/tag/v0.1.57">v0.1.57</a> keeps compacted history across tool calls in the <code>claude</code> and <code>openai</code> providers. Compaction accounts for content already removed, avoiding unnecessary summary requests and preserving summaries that fit the target.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a></p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-18</td>
+<td align="left">Open-source ~30 MB Go alternative to OpenAI Skydive (<a href="https://github.com/web-casa/divemakeup">web-casa/divemakeup</a>)</td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50947359">280 points, 122 comments</a></td>
+<td align="left">An open-source, roughly 30 MB Go alternative to OpenAI Skydive supports macOS 14+, Windows and Linux with real-time voice and click-through screen annotation. It is read-only by default and uses BYOK with options such as Qwen and Gemini Live.</td>
+</tr>
+<tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://www.impulselabs.ai/">Show HN: We built an ML engineer agent that topped OpenAI&#39;s MLE-bench</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50936869">31 points, 3 comments</a></td>
+<td align="left">Impulse Labs says its Impulse AI agent ranked first on OpenAI&#39;s MLE-bench and converts data into a deployed model. The company describes it as an autonomous ML engineer requiring no ML experience.</td>
+</tr>
+<tr>
+<td align="left">2026-12-18</td>
+<td align="left"><a href="https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430">AI Agent Guardrails: The Café&#39;s New Barista Did Exactly What It Was Told</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430">58 reactions, 20 comments</a></td>
+<td align="left">The Dev.to post frames AI agent guardrails through Pip, a café barista who completed every job on the list by 6 AM.</td>
+</tr>
+<tr>
+<td align="left">2026-12-18</td>
+<td align="left"><a href="https://dev.to/necoz/introducing-cometflow-ide-an-open-source-ai-development-workspace-built-for-developers-5490">Introducing Cometflow IDE — An Open-Source AI Development Workspace Built for Developers</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/necoz/introducing-cometflow-ide-an-open-source-ai-development-workspace-built-for-developers-5490">33 reactions, 2 comments</a></td>
+<td align="left">A Dev.to post introduces Cometflow IDE, an open-source AI development workspace pitched around using different AI models in one place.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Agents 2026-12-18</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-18/ai-agents</link>
@@ -2431,100 +2532,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/gde/one-model-gateway-across-clouds-litellm-on-cloud-run-and-azure-with-zero-api-keys-3ma7">22 reactions, 9 comments</a></td>
 <td align="left">The author sets up one LiteLLM gateway per cloud, on Cloud Run and Azure Container Apps, letting agents reach Gemini and Azure OpenAI with their own identity and no API keys, virtual keys, or database password.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-11-16</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-16/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-16/ai-agents</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-11-16 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends Projects: 15 | Active today: 3 | Stable releases: 1 | Prereleases (not covered): 4 | Generated: 2026-11-16 09:26 UTC Highlights Oh My Pi v18.20.3 ships breaking changes: removed public isXdDevicePath export, renamed clickCount to count, and viewport screenshot coordinates now use displayed image coordinates by default (use css: true for CSS pixels). A 27-byte ...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-11-16</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-16">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-weekly">⬜ Weekly Diff</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-trends">🟫 Trends</a></p>
-<blockquote>
-<p>Projects: 15 | Active today: 3 | Stable releases: 1 | Prereleases (not covered): 4 | Generated: 2026-11-16 09:26 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Oh My Pi v18.20.3 ships breaking changes: removed public <code>isXdDevicePath</code> export, renamed <code>clickCount</code> to <code>count</code>, and viewport screenshot coordinates now use displayed image coordinates by default (use <code>css: true</code> for CSS pixels).</li>
-<li>A 27-byte unread telemetry response causes Claude Desktop on Linux to leak file descriptors until the renderer freezes every few days, discovered after a 1.5 TiB core dump.</li>
-<li>Attest framework introduces testing of AI agent behavior by verifying tool calls and state changes, with replay of recorded model responses and CI enforcement of checks.</li>
-</ul>
-<hr>
-<h2>Coding Agents &amp; Assistants</h2>
-<h3>Claude Code</h3>
-<ul>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50506993">I run multiple Claude Code accounts on one Mac</a> — A user describes how they run multiple Claude Code accounts on a single Mac.</li>
-</ul>
-<h3>Oh My Pi</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.20.3">v18.20.3</a> — Breaking changes: removed public <code>isXdDevicePath</code> export from <code>providers/cursor-pi-args</code>; renamed browser <code>tab.clickAt()</code> option <code>clickCount</code> to <code>count</code>; viewport screenshot coordinates now use displayed image coordinates when scaled (use <code>css: true</code> for CSS pixels). Fixes: rate-limit handling for Mistral and other OpenAI-compatible providers now fails immediately with actionable error. Features: added <code>mnemopi.recallRelevance</code> (<code>off</code>, <code>auto</code>, <code>on</code>) to filter automatic memory recall; path-scoped entries for <code>bash.patterns</code> and <code>bashInterceptor.patterns</code> resolved per working directory; added <code>bash.allowedEnvVars</code> and per-rule <code>env</code> lists; subagents preserve <code>@upstream</code> provider pinning; added <code>--no-judge</code>, <code>--no-spotlight</code>, <code>--offline</code> options; per-rule TTSR <code>repeatMode</code> frontmatter (<code>once</code>, <code>after-gap</code>, <code>always</code>); compound bash approval prompts show each command segment separately; removed <code>seance</code> agent, <code>/seance</code> command, and task tool&#39;s <code>sourceSession</code> parameter.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></p>
-<hr>
-<h2>Agent Tooling</h2>
-<h3>herdr</h3>
-<ul>
-<li><strong>News:</strong> <a href="https://news.ycombinator.com/item?id=50508535">Show HN: Canban – Kanban and Workflow and Herdr Workbench for CLI Agents</a> describes Canban as combining Kanban with the herdr workbench for CLI agents.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/microsoft/conductor">Conductor</a></p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://cpldcpu.github.io/2026/11/14/touchsynth/">Agentic AI Designs an Analog Synthesizer</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50512933">14 points, 2 comments</a></td>
-<td align="left">An analog monophonic synthesizer built from around 200 components with a transistor ladder filter and touch keys had its circuit, simulation, PCB, firmware, and most bring-up completed by Claude Opus 5.5.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://blog.dfb.sh/blog/claude-desktop-freeze/">A 27-byte telemetry response nobody reads freezes Claude Desktop every two days</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50499446">9 points, 1 comment</a></td>
-<td align="left">Claude Desktop on Linux froze every few days because an unread 27-byte telemetry response caused Chromium to leak file descriptors until the renderer exhausted them, discovered after two months and a 1.5 TiB core dump.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://attest-framework.github.io/">Show HN: Attest – Test what AI agents do, not just what they say</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50509107">7 points, 0 comments</a></td>
-<td align="left">Attest is a framework that tests AI agent behavior by verifying tool calls and state changes, allowing replay of recorded model responses and enforcement of checks in CI.</td>
-</tr>
-<tr>
-<td align="left">Show HN: Skillset: Easily curate and install agent skills collection (<a href="https://github.com/itsmeyaw/skillset">itsmeyaw/skillset</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50511761">5 points, 0 comments</a></td>
-<td align="left">Skillset provides a CLI for curating and installing only necessary agent skills to reduce token consumption.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://sunshowers.io/posts/nextest-install-scripts/">Designing nextest&#39;s install scripts</a></td>
-<td align="left">Lobste.rs</td>
-<td align="left"><a href="https://lobste.rs/s/tbpfcn/designing_nextest_s_install_scripts">3 points, 0 comments</a></td>
-<td align="left">The author describes building nextest&#39;s install scripts carefully with the assistance of coding agents.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/therealmrmumba/give-your-voice-agent-hands-let-it-act-across-sales-and-marketing-fn2">Give Your Voice Agent Hands: Let It Act Across Sales and Marketing</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/therealmrmumba/give-your-voice-agent-hands-let-it-act-across-sales-and-marketing-fn2">39 reactions, 0 comments</a></td>
-<td align="left">The article illustrates how a voice agent named Maya can perform post-call administrative tasks across sales and marketing workflows.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/kenielzep97/i-told-my-agent-who-sent-the-message-it-mostly-stopped-saying-we-were-talking-12o8">I Told My Agent Who Sent the Message. It Mostly Stopped Saying We Were Talking.</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/kenielzep97/i-told-my-agent-who-sent-the-message-it-mostly-stopped-saying-we-were-talking-12o8">22 reactions, 12 comments</a></td>
-<td align="left">The author found that informing their AI agent about the message sender (e.g., &quot;sender=scheduler, not Keniel&quot;) largely stopped the agent from incorrectly claiming they were conversing.</td>
 </tr>
 </tbody></table>
 <hr>
