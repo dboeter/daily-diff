@@ -19,6 +19,7 @@ import {
   dropSameDayRepeats,
   dropShownRepeats,
   lineEarlier,
+  sameEventFingerprint,
   sameEventTraceFile,
   storyLine,
   type Earlier,
@@ -244,7 +245,7 @@ describe("dropLineRepeats: the Tracked lines", () => {
     );
     const news = line(
       "policy:bb",
-      "policy_item",
+      "policy_news",
       "Leidraad ACM en AP: Chatbot is geen vervanging voor een medewerker, klanten helpen",
       { page: "policy" },
     );
@@ -253,7 +254,7 @@ describe("dropLineRepeats: the Tracked lines", () => {
     });
     const politico = line(
       "policy:politico",
-      "policy_item",
+      "policy_news",
       "Europe's nudification ban tests limits of policing AI apps",
       { page: "policy" },
     );
@@ -268,6 +269,65 @@ describe("dropLineRepeats: the Tracked lines", () => {
     });
     expect(check.repeats.map((l) => l.id)).toEqual([news.id]);
     expect(check.kept.map((l) => l.id)).toEqual([official.id, ban.id, politico.id]);
+  });
+
+  it("ranks official policy notices above policy news articles and sends kind and same_day to Jev", async () => {
+    const news = line(
+      "policy:politico",
+      "policy_news",
+      "EU slaps TikTok with €1.9 billion fine over addictive design",
+      { page: "policy" },
+    );
+    const official = line(
+      "policy:ec",
+      "policy_item",
+      "Commission fines TikTok €1.91 billion for breaching the Digital Services Act",
+      { page: "policy" },
+    );
+    const older: Earlier = {
+      ...lineEarlier(
+        line("policy:prev", "policy_item", "Commission opens TikTok investigation", {
+          page: "policy",
+        }),
+      ),
+      day: "2026-12-05",
+    };
+    const ask = vi.fn(truth([{ titles: [official.title, news.title], development: "no" }]));
+    const check = await dropLineRepeats([news, official], {
+      ...opts(ask),
+      earlierDays: [older],
+    });
+    expect(check.repeats.map((l) => l.id)).toEqual([news.id]);
+    expect(check.of.get(news.id)?.id).toBe(official.id);
+    const newsCall = ask.mock.calls.find(
+      ([state]) => (state as { title: string }).title === news.title,
+    )?.[0] as {
+      kind: string;
+      earlier: { title: string; kind: string; same_day: boolean }[];
+    };
+    expect(newsCall.kind).toBe("policy news article");
+    expect(newsCall.earlier).toEqual([
+      expect.objectContaining({
+        title: official.title,
+        kind: "official policy notice",
+        same_day: true,
+      }),
+      expect.objectContaining({
+        title: older.title,
+        kind: "official policy notice",
+        same_day: false,
+      }),
+    ]);
+  });
+
+  it("fingerprints same_day without depending on which earlier date the item showed on", () => {
+    const candidate = line("policy:politico", "policy_news", "EU fines TikTok", { page: "policy" });
+    const base = lineEarlier(line("policy:ec", "policy_item", "Commission fines TikTok", { page: "policy" }));
+    const todayFp = sameEventFingerprint(candidate, [base]);
+    const prev1 = sameEventFingerprint(candidate, [{ ...base, day: "2026-12-17" }]);
+    const prev2 = sameEventFingerprint(candidate, [{ ...base, day: "2026-12-16" }]);
+    expect(todayFp).not.toBe(prev1);
+    expect(prev1).toBe(prev2);
   });
 
   it("keeps the primary source: a release listed after a hot issue on it is still the one that stays", async () => {

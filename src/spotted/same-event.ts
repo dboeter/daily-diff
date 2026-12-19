@@ -54,7 +54,7 @@ const SAME_EVENT_QUESTIONS = {
     type: "choice",
     instructions:
       "Does the item described by `title` (and `description` when present), a `kind` linked from `site`, " +
-      "report the same event as one of the items in `earlier` (each a title, its site and its kind)?",
+      "report the same event as one of the items in `earlier` (each a title, its site, its kind and whether it is from the same day)?",
     criteria: {
       new_event: {
         what: "No item in `earlier` reports the same event",
@@ -65,9 +65,10 @@ const SAME_EVENT_QUESTIONS = {
         ],
       },
       same_event_no_development: {
-        what: "An item in `earlier` reports the same event, and this one adds no new development",
+        what: "An item in `earlier` reports the same event, and this one adds no later development—including another outlet's coverage of the same announcement that mentions extra details from that same decision or release",
         examples: [
           "another outlet's article on the same announcement",
+          "a news article covering the same fine, ruling or announcement as an official notice, even if its summary mentions another detail of that same decision",
           "a community story on a release, model or post an earlier item already shows",
           "the same release, note or policy item listed again in other words",
           "a second issue reporting the same bug",
@@ -76,12 +77,13 @@ const SAME_EVENT_QUESTIONS = {
       },
       same_event_new_development: {
         what:
-          "An item in `earlier` reports the same event, and this one reports new facts about the event itself; " +
-          "advice, a guide or a checklist prompted by it is no new development",
+          "An item in `earlier` reports the same event, and this one reports a subsequent development or later update—" +
+          "not simply extra details or another angle in coverage of the same announcement, nor advice, a guide or a checklist prompted by it",
         examples: [
-          "a fix, reversal or official response that followed",
+          "a fix, reversal, appeal or official response that followed",
           "new findings on an incident's cause or scale",
           "a feature that became generally available after a note announced it was coming",
+          "a bill or procedure advancing to a later legislative stage",
         ],
       },
     },
@@ -125,7 +127,7 @@ export interface Earlier {
   kind: LineKind;
   title: string;
   url: string;
-  /** For the prefilter only: Jev reads an earlier line's title, site and kind. */
+  /** For the prefilter only: Jev reads an earlier line's title, site, kind and whether it is from the same day. */
   description?: string;
   /** UTC date it showed; absent for a line of today. */
   day?: string;
@@ -146,7 +148,12 @@ export const storyLine = (
 });
 
 /** What Jev reads of an earlier line. */
-const sent = (e: Earlier) => ({ title: e.title, site: siteOf(e.url), kind: KIND_LABEL[e.kind] });
+const sent = (e: Earlier) => ({
+  title: e.title,
+  site: siteOf(e.url),
+  kind: KIND_LABEL[e.kind],
+  same_day: e.day === undefined,
+});
 
 /** Community stories: two sharing a link are copies, which the selection shows once. */
 const STORY_KINDS: ReadonlySet<LineKind> = new Set(["project_news", "spotted_story", "talked_about"]);

@@ -19,7 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { linkKey, type SpottedLog, type Story, type StorySource } from "../src/spotted/pool.ts";
-import { reportFileIds, type ReportId } from "../src/core/strings.ts";
+import { POLICY_REPORT, reportFileIds, type ReportId } from "../src/core/strings.ts";
 import { pageRows } from "../src/weekly/source.ts";
 import {
   earlierDayLines,
@@ -118,7 +118,8 @@ function dayLines(day: string): {
         (!byTitle || letters(l.line).includes(letters(c.title).slice(0, 30))),
     );
     if (!on) continue;
-    const kind = KIND[c.kind];
+    const kind =
+      c.kind === "policy-item" && on.h2 === POLICY_REPORT.newsHeading ? "policy_news" : KIND[c.kind];
     const id = `${c.kind}:${c.url}${byTitle ? `#${letters(c.title).slice(0, 30)}` : ""}`;
     if (seen.has(id)) continue;
     seen.add(id);
@@ -233,6 +234,7 @@ async function main(): Promise<void> {
   const shownReleases: Record<string, string> = {};
   const policyState: PolicyState = { reported: {}, titles: {} };
   const dataState: DataState = { reported: {} };
+  const isPolicy = (k: LineKind) => k === "policy_item" || k === "policy_news";
   const record = (
     day: string,
     tracked: Line[],
@@ -247,10 +249,8 @@ async function main(): Promise<void> {
       spotted.items[story.id] = { ...story, firstSeen: day, lastSeen: day, shown: day };
     for (const l of tracked) {
       if (l.kind === "release") shownReleases[l.id] = day;
-      if (l.kind === "policy_item") {
-        policyState.reported[l.id] = day;
-        policyState.titles![commissionTitle(l.title)] = l.id;
-      }
+      if (isPolicy(l.kind)) policyState.reported[l.id] = day;
+      if (l.kind === "policy_item") policyState.titles![commissionTitle(l.title)] = l.id;
     }
   };
   for (const day of warm) {
@@ -279,7 +279,7 @@ async function main(): Promise<void> {
       jurisdiction: "eu",
       jevOnly: false,
     });
-    const policies = releaseKept.filter((l) => l.kind === "policy_item");
+    const policies = releaseKept.filter((l) => isPolicy(l.kind));
     const copies = withoutCommissionCopies(policies.map(asPolicy), policyState, day);
     const policyIds = new Set(newItems(copies.items, policyState, day).map((i) => i.id));
     sameItem.push(...copies.sameItems.map((s) => `policy ${s.title}: ${s.reason}`));
@@ -302,7 +302,7 @@ async function main(): Promise<void> {
     );
     const tracked = releaseKept.filter(
       (l) =>
-        (l.kind !== "policy_item" || policyIds.has(l.id)) &&
+        (!isPolicy(l.kind) || policyIds.has(l.id)) &&
         (l.kind !== "vendor_note" || vendorIds.has(asStateItem(asVendor(l)).id)),
     );
     for (const v of vendors) dataState.reported[asStateItem(asVendor(v)).id] = day;

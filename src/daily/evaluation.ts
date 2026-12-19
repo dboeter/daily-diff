@@ -59,6 +59,20 @@ const cases: Record<string, Check[]> = {
     ["omit", "A cosmetic rename belongs in the full report", /Genie Ontology|Unity Search/i],
     ["together", "Explain lineage support with the new warehouse", /Lakehouse|real.time/i, /lineage/i],
   ],
+  "2026-12-18": [
+    ["include", "The DSA fine against TikTok affects EU product teams", /TikTok/i, /1\.91\s*billion/i],
+    ["once", "Cover the TikTok DSA fine in one paragraph", /TikTok/i],
+    [
+      "omit",
+      "Do not repeat the TikTok fine with Politico's rounded figure alongside the official €1.91 billion",
+      /1\.9\s*billion/i,
+    ],
+    [
+      "omit",
+      "Do not restate the TikTok fine twice in the same paragraph",
+      /\bfined\s+TikTok\b[\s\S]*\bfined\s+TikTok\b/i,
+    ],
+  ],
 };
 
 /** Check only narrative paragraphs. Old highlights have neither a lead nor an alert section. */

@@ -13,3 +13,12 @@ it("scores the lead, ignores calendar mentions and catches an unnecessary alert"
 it("does not award an alert check to an archive day with highlights only", () => {
   expect(evaluateEdition("2026-12-11", ["GPT-5"])[0]?.pass).toBeNull();
 });
+
+it("flags the duplicated 2026-12-18 TikTok fine paragraph and accepts a merged one", () => {
+  const duplicated =
+    "# Daily Diff 2026-12-18\n\n## Policy\n\nThe European Commission fined TikTok €1.91 billion for breaching the Digital Services Act over addictive design harming users, especially minors and vulnerable adults. Politico Europe reported that the EU fined TikTok €1.9 billion over addictive design and ordered it to disable infinite scrolling and default video autoplay.";
+  const merged =
+    "# Daily Diff 2026-12-18\n\n## Policy\n\nThe European Commission fined TikTok €1.91 billion for breaching the Digital Services Act over addictive design harming users, especially minors and vulnerable adults. Politico Europe reported that the Commission also ordered TikTok to disable infinite scrolling and default video autoplay.";
+  expect(evaluateEdition("2026-12-18", duplicated).map((r) => r.pass)).toEqual([true, true, false, false]);
+  expect(evaluateEdition("2026-12-18", merged).map((r) => r.pass)).toEqual([true, true, true, true]);
+});
