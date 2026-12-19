@@ -151,7 +151,7 @@ export const RESTATED_SENTENCE_SHARE = 0.6;
  * had a second "It …" sentence restating the first, 30 ended "in TypeScript."
  * next to the Lang column; the prompt forbids the first and the free model
  * ignores it): a later sentence mostly made of the first's words, then a trailing
- * "(written) in <language>" matching a category row's Lang column. Pass the report
+ * "(written) in <language>" matching a repository's implementation language. Pass the report
  * for the Radar and category summaries, none for Hugging Face's.
  */
 export function tidyTrendsSummaries(
@@ -169,16 +169,18 @@ export function tidyTrendsSummaries(
         const words = contentWords(s);
         return words.filter((w) => firstWords.has(w)).length < RESTATED_SENTENCE_SHARE * words.length;
       });
-      let text = [first, ...kept].join(" ");
-      const language = languages.get(n);
-      if (language) {
-        // Not after "is" or "written": "Foo is written in Rust." would become "Foo is.".
-        const suffix = `(?<!\\b(?:is|are|was|written)),?\\s+(?:written\\s+)?in\\s+${escapeRegex(language)}(?=[.!]?$)`;
-        text = text.replace(new RegExp(suffix, "i"), "");
-      }
-      return [n, text];
+      return [n, dropImplementationLanguage([first, ...kept].join(" "), languages.get(n))];
     }),
   );
+}
+
+/** Used on both generated summaries and source descriptions when the writer fails. */
+export function dropImplementationLanguage(text: string, language?: string): string {
+  if (!language) return text;
+  // Leave "Foo is written in Rust." intact rather than turning it into "Foo is.".
+  const lang = escapeRegex(language);
+  const suffix = `(?<!\\b(?:is|are|was|written)),?\\s+(?:written\\s+)?in\\s+${lang}(?=[.!]?$)`;
+  return text.replace(new RegExp(suffix, "i"), "");
 }
 
 // ---------------------------------------------------------------------------

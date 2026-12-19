@@ -726,27 +726,33 @@ describe("renderHfTable", () => {
 
 describe("renderTrendingTables", () => {
   it("renders both sections with summaries, falling back to descriptions", () => {
-    const md = renderTrendingTables(trendingReport(), new Map([[1, "Kilo is | an agent."]]));
+    const md = renderTrendingTables(trendingReport(), new Map([[1, "Kilo is an agent | for testing."]]));
     expect(md).toContain(
       `## ${TRENDS_REPORT.radarHeading}\n\n${TRENDS_REPORT.radarLegend}\n\n${TRENDS_REPORT.radarHeader}\n`,
     );
     expect(md).toContain(
-      "| [Kilo](https://kilo.ai/) | OpenRouter; npm | 🆕 week #3 / month —; 1,000 downloads/week, 4.3x | Kilo is \\| an agent. |",
+      "| 🆕 [Kilo](https://kilo.ai/) | OpenRouter · week #3 / month —<br>**1,000** downloads, 4.3x | An agent \\| for testing. |",
     );
     // No url → plain name; pipe and newline escaped in the description fallback.
-    expect(md).toContain("| bare | npm | 10 downloads/week, 1.0x | A \\| piped description |");
+    expect(md).toContain("| bare | **10** downloads, 1.0x | A \\| piped description |");
     expect(md).toContain(
       `## ${TRENDS_REPORT.categoryTitles.coding_agent}\n\n${TRENDS_REPORT.categoryHeader}`,
     );
     // Long description cut at a word boundary under 160 chars.
     const row = md.split("\n").find((l) => l.startsWith("| [o/r]"))!;
     expect(row).toMatch(
-      /^\| \[o\/r\]\(https:\/\/github\.com\/o\/r\) \| Rust \| 100 \(\+7\) \| (word ){31}word… \|$/,
+      /^\| \[o\/r\]\(https:\/\/github\.com\/o\/r\) \| \*\*\+7\*\* \| — \| 100 \| (word ){31}word… \|$/,
     );
     expect(md).not.toContain("---\n\n");
   });
 
-  it("puts 🔥 before the name of a row that was in last week's report", () => {
+  it("cleans up repository names and implementation languages in fallback descriptions", () => {
+    const report = trendingReport();
+    report.categories[0]!.rows[0]!.description = "o/r runs a local editor written in Rust.";
+    expect(renderTrendingTables(report, new Map())).toContain("| Runs a local editor. |");
+  });
+
+  it("keeps new tools visible without marking repeat appearances", () => {
     const base = trendingReport();
     const md = renderTrendingTables(
       trendingReport({
@@ -755,15 +761,15 @@ describe("renderTrendingTables", () => {
       }),
       new Map(),
     );
-    expect(md).toContain("| 🔥 [Kilo](https://kilo.ai/) | OpenRouter; npm |");
-    expect(md).toContain("| bare | npm |");
-    expect(md).toContain("| 🔥 [o/r](https://github.com/o/r) | Rust |");
+    expect(md).toContain("| 🆕 [Kilo](https://kilo.ai/) |");
+    expect(md).not.toContain("🔥");
+    expect(md).not.toContain("Rust");
   });
 
   it("shows — when there is neither summary nor description", () => {
     const md = renderTrendingTables(trendingReport(), new Map());
     expect(md).toContain(
-      "| [Kilo](https://kilo.ai/) | OpenRouter; npm | 🆕 week #3 / month —; 1,000 downloads/week, 4.3x | — |",
+      "| 🆕 [Kilo](https://kilo.ai/) | OpenRouter · week #3 / month —<br>**1,000** downloads, 4.3x | — |",
     );
   });
 
@@ -794,7 +800,7 @@ describe("renderTrendingTables", () => {
     expect(agents).not.toContain(TRENDS_REPORT.categoryTitles.data_engines);
     expect(data).toBe(
       `${TRENDS_REPORT.dataLegend}\n\n## ${TRENDS_REPORT.categoryTitles.data_engines}\n\n` +
-        `${TRENDS_REPORT.categoryHeader}\n| d/e | Rust | 100 (+7) | An engine. |`,
+        `${TRENDS_REPORT.categoryHeader}\n| d/e | **+7** | — | 100 | An engine. |`,
     );
     expect(renderTrendingTables(base, new Map(), "data")).toBe("");
   });

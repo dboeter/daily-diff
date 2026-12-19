@@ -169,7 +169,8 @@ describe("buildTrendsReport", () => {
     // No writer: these tests count the calls, whatever the shell's ANTHROPIC_API_KEY is.
     writer: null,
   };
-  const isTrendingSummaries = (p: string) => p.includes("one fact from the description that sets it apart");
+  const isTrendingSummaries = (p: string) =>
+    p.includes("numbered projects and tools from the weekly trends report");
   const isRowSummaries = (p: string) => p.includes("You summarize research papers");
   const isModels = (p: string) => p.includes("model ecosystem analyst");
   const isProse = (p: string) => p.includes("<!-- tables -->");
@@ -201,7 +202,7 @@ describe("buildTrendsReport", () => {
     expect(content).toContain(`### ${TRENDS_REPORT.categoryTitles.coding_agent}`);
     expect(content).not.toContain("Skills");
     expect(content).toContain("### OpenRouter usage");
-    expect(content).toContain("| Kilo is an agent. |");
+    expect(content).toContain("| An agent. |");
     expect(content).toContain("| [Paper 1](https://arxiv.org/abs/p1) | The paper shows X. |");
     expect(content).toContain("| An essay on Y. |");
     expect(content).toContain("    - id: fast\n      repo: o/fast\n      name: fast");

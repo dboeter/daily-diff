@@ -20,7 +20,7 @@ import {
   type OpenRouterStealthModel,
 } from "../sources/openrouter.ts";
 import type { LabPost } from "../sources/labs.ts";
-import { DATA_CATEGORIES, isDataCategory, type TrendingReportData } from "../trending/rank.ts";
+import { DATA_CATEGORIES, fmtPercent, isDataCategory, type TrendingReportData } from "../trending/rank.ts";
 import type { NoHighlightRow } from "./prompts-pages.ts";
 import { hfDescription, hfKeys, type HfRow } from "../sources/huggingface.ts";
 import type { PolicyItem } from "../policy/items.ts";
@@ -34,7 +34,13 @@ import type { Category } from "../trending/rank.ts";
 import type { RepoConfig } from "../core/github.ts";
 import { type HotIssue } from "../core/hot-issues.ts";
 import { AGENT_SECTION_KEYS, VENDOR_SECTIONS, vendorSection, type VendorSection } from "../core/config.ts";
-import { checkCodeTokens, summaryText, TABLES_MARKER, type Numbered } from "./summarized-table.ts";
+import {
+  checkCodeTokens,
+  dropImplementationLanguage,
+  summaryText,
+  TABLES_MARKER,
+  type Numbered,
+} from "./summarized-table.ts";
 import {
   GOING_AWAY,
   HOT_ISSUE,
@@ -742,6 +748,34 @@ export function titleOnlyNews(groups: ProjectGroup[]): NoHighlightRow[] {
     .map((n) => ({ name: n.title, url: n.url, story: true }));
 }
 
+// Keep the original signals for ranking and the writer's facts. Show volume before rank.
+function radarMetric(signal: string): string {
+  const value = signal.replace(/^🆕 /, "");
+  const stars = /^([\d,]*)\s*\(([+-][\d,]+)(?:, ([-+.\d]+%))?\)$/.exec(value);
+  if (stars) {
+    const [, total, gain, growth] = stars;
+    return [`**${gain}** stars`, growth, total && `${total} total`].filter(Boolean).join(" · ");
+  }
+  if (/^week [^,]+$/.test(value)) return `OpenRouter · ${value}`;
+  if (/^[\d,]+$/.test(value)) return `${value} stars total`;
+  return value
+    .replace(/^(week .+? \/ month [^,]+), (.+)$/, "$2 · $1")
+    .replace(/^([\d.,]+[KMBT]?) (tokens|downloads)\/week/, "**$1** $2");
+}
+
+function toolDescription(name: string, text: string): string {
+  // A fallback description or a model reply may still start with "owner/tool is a …".
+  for (const alias of [name, name.split("/").pop()!]) {
+    const lead = new RegExp(
+      `^\`?${escapeRegex(alias)}\`?\\s+(?:is\\s+|(?=(?:pairs|runs|builds|combines|provides|helps|lets|supports|manages|connects|turns|offers|uses)\\s))(?=\\S)`,
+      "i",
+    );
+    const rest = text.replace(lead, "");
+    if (rest !== text) return rest.charAt(0).toUpperCase() + rest.slice(1);
+  }
+  return text;
+}
+
 /** One half's tables, a `##` heading each; "" when it has none. */
 export function renderTrendingTables(
   report: TrendingReportData,
@@ -750,10 +784,10 @@ export function renderTrendingTables(
   half: "agents" | "data" = "agents",
 ): string {
   const T = TRENDS_REPORT;
-  const summary = (row: { n: number; description: string }) => cell(summaryText(summaries, row));
-  const link = (name: string, url: string) => (url ? `[${cell(name)}](${cell(url)})` : cell(name));
-  // 🔥: also in last week's report. In the name cell, the one cell both tables share.
-  const fire = (r: { onFire?: boolean }) => (r.onFire ? "🔥 " : "");
+  const summary = (name: string, row: { n: number; description: string; language?: string }) =>
+    cell(toolDescription(name, dropImplementationLanguage(summaryText(summaries, row), row.language)));
+  const link = (name: string, url: string, fresh: boolean) =>
+    (fresh ? "🆕 " : "") + (url ? `[${cell(name)}](${cell(url)})` : cell(name));
   const blocks: string[] = [];
 
   const categories = report.categories.filter((c) => isDataCategory(c.category) === (half === "data"));
@@ -761,17 +795,18 @@ export function renderTrendingTables(
   if (half === "agents" && report.radar.length > 0) {
     const rows = report.radar.map(
       (r) =>
-        `| ${fire(r)}${link(r.name, r.url)} | ${cell(r.sources.join("; "))} | ${cell(r.signals.join("; "))} | ` +
-        `${summary(r)} |`,
+        `| ${link(r.name, r.url, r.isNew)} | ${cell(r.signals.map(radarMetric).join("<br>"))} | ${summary(r.name, r)} |`,
     );
     blocks.push(`## ${T.radarHeading}`, T.radarLegend, `${T.radarHeader}\n${rows.join("\n")}`);
   }
 
   for (const { category, rows } of categories) {
-    const lines = rows.map(
-      (r) =>
-        `| ${fire(r)}${link(r.fullName, r.url)} | ${cell(r.language || "—")} | ${cell(r.starsCell)} | ${summary(r)} |`,
-    );
+    const lines = rows.map((r) => {
+      const gain = r.gain === null ? "—" : `**${r.gain >= 0 ? "+" : ""}${r.gain.toLocaleString("en-US")}**`;
+      const growth = r.relative === null ? "—" : fmtPercent(r.relative);
+      const total = r.totalStars ? r.totalStars.toLocaleString("en-US") : "—";
+      return `| ${link(r.fullName, r.url, r.isNew)} | ${gain} | ${growth} | ${total} | ${summary(r.fullName, r)} |`;
+    });
     blocks.push(`## ${T.categoryTitles[category]}`, `${T.categoryHeader}\n${lines.join("\n")}`);
   }
 
