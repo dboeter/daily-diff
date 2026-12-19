@@ -997,7 +997,7 @@ describe("radarPool", () => {
 
 describe("summaryRows", () => {
   // 2026-10-19: summaries repeated the Stars column, and "week #16 / month #19" read as a date.
-  it("gives the model no figures: language for GitHub rows, sources and newness for Radar rows", () => {
+  it("omits figures and implementation languages but keeps Radar sources and newness", () => {
     const github: GithubRow[] = rankGithubRepos(
       [trending("t/x", { periodStars: 7, totalStars: 1070, language: "Rust", description: "Desc" })],
       [search("t/x", { topic: "harness" })],
@@ -1019,7 +1019,7 @@ describe("summaryRows", () => {
         description: "",
         facts: "Source: OpenRouter; npm",
       },
-      { n: 2, name: "t/x", description: "Desc", facts: "Language: Rust" },
+      { n: 2, name: "t/x", description: "Desc", facts: "" },
     ]);
   });
 });

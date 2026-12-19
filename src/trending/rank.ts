@@ -373,7 +373,7 @@ export function nextStarHistory(
 // ---------------------------------------------------------------------------
 
 /** "+7.1%" below 10%, "+40%" from there: the big repos gain fractions of a percent. */
-function fmtPercent(ratio: number): string {
+export function fmtPercent(ratio: number): string {
   const p = ratio * 100;
   // Rounding a tiny loss gives -0, which prints as "0".
   const v = Math.abs(p) >= 10 ? Math.round(p) : Math.round(p * 10) / 10;
@@ -861,7 +861,7 @@ export function summaryRows(
         n: r.n,
         name: r.fullName,
         description: r.description,
-        facts: r.language ? `Language: ${r.language}` : "",
+        facts: "",
       })),
     ),
   ];

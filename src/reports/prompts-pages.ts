@@ -75,7 +75,7 @@ export function modelSources(hf: HfData, openrouter: OpenRouterData) {
 }
 
 /**
- * Weekly Trends, call 1 of the first round: one 2-sentence summary per
+ * Weekly Trends, call 1 of the first round: one short sentence per
  * numbered Radar and category table row. The rows were selected and ranked in
  * code; parseRowSummaries reads the reply. A row without a description gets
  * `—`: a sentence from the name alone only restated the row ("Helios DeepSeek
@@ -90,7 +90,9 @@ export function buildTrendingSummariesPrompt(rows: ReturnType<typeof summaryRows
 
 ${list}
 
-${summaryLine("1-2 sentences")} — what it is, then one fact from the description that sets it apart from similar tools.
+${summaryLine("1 short sentence")} — say what the reader can do with the tool, including one distinctive detail when available. Aim for 20 words or fewer.
+- Start with an action verb, e.g. "Run coding agents locally without Docker." The name is already linked above. Never start with the tool name, repository name, "It is" or "This tool".
+- Omit implementation languages and marketing claims. Keep a language only when it describes the task, such as parsing SQL.
 - Ground every sentence only in the given description. Do not invent features, users, releases or numbers.
 - No "It matters because" or "why it matters" clause, and no sentence that restates the first in other words.
 - ${IDENTIFIER_RULE}
@@ -117,7 +119,7 @@ export function buildTrendsProsePrompt(
   /** `trendsFacts`: the comparisons computed in code from the tables' rows. */
   facts = "",
 ): string {
-  return `You are the editor of a weekly trends report for data and AI practitioners: agents and coding tools, open-source data tools, models, research and the community's most discussed stories. Below is this week's page, week ending ${dateStr}. Its tables were selected and ranked in code from GitHub Trending (weekly), GitHub topic search, OpenRouter app and model rankings, npm downloads, Hugging Face, arXiv (ranked by relevance) and Hacker News, Lobste.rs and Dev.to. 🆕 in a Signal column means created or listed in the last 14 days; 🔥 before a name means the item was also in last week's report.
+  return `You are the editor of a weekly trends report for data and AI practitioners: agents and coding tools, open-source data tools, models, research and the community's most discussed stories. Below is this week's page, week ending ${dateStr}. Its tables were selected and ranked in code from GitHub Trending (weekly), GitHub topic search, OpenRouter app and model rankings, npm downloads, Hugging Face, arXiv (ranked by relevance) and Hacker News, Lobste.rs and Dev.to. 🆕 before a name means created or listed in the last 14 days; 🔥 before a name means the item was also in last week's report.
 
 ${pageMd || "(The page has no sections this week.)"}
 ${facts ? `\nFacts computed in code from the tables above (each names its table, row and window):\n\n${facts}\n` : ""}

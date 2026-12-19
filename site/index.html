@@ -41,7 +41,7 @@
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
   <style>
     /* Color means the same on every page: amber is a date to act on or something going away, red
-       the security banner only. Everything else (Highlights, counts, the day shown, the current
+       the security banner and declines in Trends. Everything else (Highlights, counts, the day shown, the current
        page) is ink or the link color. --dim is for rules and scrollbars only: it fails contrast as text. --off is
        for text that is not there to read (a page the day lacks): under 4.5:1 on purpose. */
     :root {
@@ -55,6 +55,7 @@
       --muted:      #8C968F;
       --dim:        #3A423D;
       --off:        #5A635D;
+      --gain:       #50D6A3;
       --alert:      #F0716A;
       --alert-bg:   rgba(240,113,106,0.12);
       --link:       #8DBBFF;
@@ -88,6 +89,7 @@
       --muted:      #59625C;
       --dim:        #C4C8C0;
       --off:        #9DA59F;
+      --gain:       #08734D;
       --alert:      #A83028;
       --alert-bg:   #FCEFEC;
       --link:       #1F5FBF;
@@ -562,6 +564,32 @@
       .md table.cmp td:empty, .md table.cmp td.blank { display: none; }
       dialog { margin-top: 8px; max-height: calc(100vh - 16px); }
     }
+    /* Trends puts the weekly figure directly under the name on phones. */
+    .md table.trends caption { display: none; }
+    @media (min-width: 800px) { .md table.projects th[align="right"] { white-space: nowrap; } }
+    .md table.trends td.title { font-weight: 600; overflow-wrap: anywhere; }
+    .md table.trends small { color: var(--muted); font-weight: 400; }
+    .md table.trends :is(.gain, .growth, .total), .md table.radar td:nth-child(2) { text-align: right; }
+    .md table.trends .total, .md table.radar span.steady { color: var(--muted); }
+    .md table.trends .gain, .md table.radar strong { font-size: 18px; font-weight: 600; }
+    .md table.trends .rise { color: var(--gain); }
+    .md table.trends .loss { color: var(--alert); }
+    .md table.radar td:nth-child(2) { white-space: normal; min-width: 13rem; }
+    .md table.radar td div + div { margin-top: 6px; }
+    .md table.trends .measured::after { content: ''; display: block; height: 3px; border-radius: 2px; margin: 4px 0 0 auto; width: var(--share); background: var(--bar); }
+    .md table.radar .ranks { display: block; font-size: 13px; }
+    @media (max-width: 680px) {
+      .md table.trends caption { display: block; text-align: left; color: var(--muted); font-size: 13px; padding-top: 6px; }
+      .md table.trends tr { align-items: baseline; gap: 3px 12px; }
+      .md table.trends td.title { order: -1; font-size: 17px; }
+      .md table.trends td.growth { font-size: 15px; }
+      .md table.trends td.total { margin-left: auto; }
+      .md table.trends td.total::after { content: ' total'; }
+      .md table.projects td.gain::after { display: none; }
+      .md table.projects tr:has(.measured)::after { content: ''; order: 1; flex-basis: 100%; height: 3px; background: linear-gradient(to right, var(--bar) var(--share), transparent var(--share)); }
+      .md table.radar td:nth-child(2) { flex-basis: 100%; text-align: left; color: var(--text); font-size: 14px; }
+      .md table.radar .measured::after { margin-left: 0; }
+    }
     /* The narrowest phones (to 320 px): the bar's controls tighten. */
     @media (max-width: 400px) {
       .side-top { gap: 2px; }
@@ -675,6 +703,7 @@
   <noscript><p class="wrap note">Daily Diff loads its reports with JavaScript. Without it, read them as <a href="https://github.com/dboeter/daily-diff/tree/main/digests">Markdown files on GitHub</a>.</p></noscript>
 
 <script src="./daily.js"></script>
+<script src="./trends.js"></script>
 <script src="./report-data.js"></script>
 <script>
 marked.use({ breaks: true, gfm: true });
@@ -848,7 +877,7 @@ function setSearchStatus(text) {
  * table row is one line per cell, and a table's header row, which a phone hides, is left out.
  * The two must agree, or a result opens a page with no match marked, or with another one.
  */
-function searchLines(md) {
+function searchLines(md, report) {
   const lines = md.split('\n');
   // The header ends at the first line that is no title, report bar (links, the report's own
   // name in bold), meta line (a quote) or rule. findOnPage looks in none of those, nor in a later h1.
@@ -865,6 +894,17 @@ function searchLines(md) {
     start++;
   }
   const body = lines.slice(start);
+  // Weekly tool tables also change the text in the archive. Index the same sanitized
+  // blocks the reader can see, including rank labels and each source's figures.
+  if (report === 'trends' || report === 'ai-trends') {
+    const root = document.createElement('template');
+    root.innerHTML = renderMarkdown(body.join('\n'));
+    presentTrends(root.content);
+    return [...root.content.querySelectorAll('h2, h3, h4, p, li, td, summary, pre')]
+      .map(el => el.textContent.trim())
+      .filter(text => text && text !== '—')
+      .map(text => ({text, lower: text.toLowerCase()}));
+  }
   const isRow = (line) => /^\s*\|/.test(line);
   const isHeaderRule = (line) => isRow(line) && /^[\s|:-]+$/.test(line) && line.includes('-');
   const out = [];
@@ -890,6 +930,7 @@ function searchLines(md) {
       const text = part
         .replace(/`([^`]*)`/g, (_, code) => `\u0000${codes.push(code) - 1}\u0000`)
         .replace(/!?\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
+        .replace(/<br\s*\/?>/gi, ' ')
         .replace(/<\/?[a-zA-Z][^>]*>/g, '')
         .replace(/(\*{1,3})(?=\S)([^*]*?\S)\1/g, '$2')
         .replace(/\*\*/g, '')
@@ -966,7 +1007,7 @@ async function readReports(tasks, index) {
         // The "nothing stands out" line is left out: the page hides it (hideEmptyHighlights).
         // Whatever the status, a report not read is counted and tried again: a 404 can be a
         // deploy in progress, and a reader must know the search is not the whole archive.
-        if (res.ok) index.set(pageKey(task.date, task.report), searchLines(await res.text()).filter((l) => l.text !== NO_HIGHLIGHT));
+        if (res.ok) index.set(pageKey(task.date, task.report), searchLines(await res.text(), task.report).filter((l) => l.text !== NO_HIGHLIGHT));
         else failed.push(task);
       } catch {
         failed.push(task);
@@ -1842,6 +1883,7 @@ function decorateReport(root, date, report) {
   }
   if (report === ARTICLE_REPORT) root.classList.add('article');
   if (isDailyView(date, report)) root.classList.add('daily');
+  if (report === 'trends' || report === 'ai-trends') presentTrends(root);
   hideEmptyHighlights(root);
   const highlights = highlightsList(root);
   if (highlights) editorialList(highlights);
@@ -1886,7 +1928,7 @@ function decorateReport(root, date, report) {
         if (td.textContent.trim() === '—') td.classList.add('blank');
         if (prose[i]) td.classList.add('prose');
         else if (i === title) td.classList.add('title');
-        else if (compares || !SELF_EVIDENT_COLUMNS.includes(headers[i])) td.dataset.label = headers[i] === '#' ? 'Rank' : headers[i];
+        else if (!table.classList.contains('trends') && (compares || !SELF_EVIDENT_COLUMNS.includes(headers[i]))) td.dataset.label = headers[i] === '#' ? 'Rank' : headers[i];
       });
     }
   }

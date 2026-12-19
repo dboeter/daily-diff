@@ -83,9 +83,11 @@ describe("buildTrendingSummariesPrompt", () => {
     );
   });
 
-  it("asks for one `N: <1-2 sentences>` line per row and nothing else", () => {
+  it("asks for one `N: <1 short sentence>` line per row and nothing else", () => {
     const result = buildTrendingSummariesPrompt(rows, "2026-10-05");
-    expect(result).toContain("`N: <1-2 sentences>`");
+    expect(result).toContain("`N: <1 short sentence>`");
+    expect(result).toContain("Never start with the tool name");
+    expect(result).toContain("Omit implementation languages");
     expect(result).toContain('No "It matters because"');
     expect(result).toContain(IDENTIFIER_RULE);
     expect(result).toContain("2 lines in total");

@@ -235,7 +235,7 @@ describe("the web UI's banner", () => {
 
 describe("the web UI's search", () => {
   const html = fs.readFileSync("site/index.html", "utf8");
-  const source = /\nfunction searchLines\(md\) \{[\s\S]*?\n\}\n/.exec(html)?.[0];
+  const source = /\nfunction searchLines\(md, report\) \{[\s\S]*?\n\}\n/.exec(html)?.[0];
   const context: { lines?: (md: string) => { text: string }[] } = {};
   vm.runInNewContext(`${source ?? ""}\nlines = searchLines;`, context);
 
