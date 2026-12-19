@@ -430,8 +430,15 @@ describe("editorial assignments", () => {
     );
     const result = await buildDaily(input());
     expect(callLlm.mock.calls.map((c) => c[2])).toEqual(["daily-editor", "daily-writer"]);
+    const editor = callLlm.mock.calls[0]?.[0];
+    expect(editor).toContain(
+      "When an official notice and a published report cover the same event, omit the published report unless it adds a concrete operational fact the official notice lacks",
+    );
     const writer = callLlm.mock.calls[1]?.[0];
     expect(writer).toContain("110 words");
+    expect(writer).toContain(
+      "state the event once using the primary source's exact figures, and cite the published report only for the additional facts it contributes",
+    );
     expect(writer).not.toContain("Old tokens");
     expect(writer).not.toContain("Already covered");
     expect(result?.markdown).toMatch(/## Data[\s\S]*First\.[\s\S]*## AI[\s\S]*Second\./);

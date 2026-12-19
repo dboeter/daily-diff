@@ -124,7 +124,7 @@ export function trackedLines(t: Tracked, modelsState: ReportedState | null, date
     })),
     ...t.policy.items.map((i): Line => ({
       id: policyId(i.id),
-      kind: "policy_item",
+      kind: i.news ? "policy_news" : "policy_item",
       page: "policy",
       title: i.title,
       url: i.link,
