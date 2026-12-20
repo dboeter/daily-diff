@@ -67,7 +67,18 @@
     "release:microsoft/conductor@v0.1.57": "2026-12-19",
     "release:databricks/dbt-databricks@v1.13.2": "2026-12-19",
     "release:databricks/terraform-provider-databricks@v1.148.0": "2026-12-19",
-    "release:dagster-io/dagster@1.13.35": "2026-12-19"
+    "release:dagster-io/dagster@1.13.35": "2026-12-19",
+    "release:anomalyco/opencode@v2.6.5": "2026-12-20",
+    "release:can1357/oh-my-pi@v19.8.6": "2026-12-20",
+    "release:can1357/oh-my-pi@v19.8.4": "2026-12-20",
+    "release:can1357/oh-my-pi@v19.8.3": "2026-12-20",
+    "release:1jehuang/jcode@v1.11.7": "2026-12-20",
+    "release:1jehuang/jcode@v1.11.6": "2026-12-20",
+    "release:1jehuang/jcode@v1.11.5": "2026-12-20",
+    "release:1jehuang/jcode@v1.11.4": "2026-12-20",
+    "release:1jehuang/jcode@v1.11.3": "2026-12-20",
+    "release:1jehuang/jcode@v1.11.2": "2026-12-20",
+    "release:1jehuang/jcode@v1.11.1": "2026-12-20"
   },
   "stages": {}
 }

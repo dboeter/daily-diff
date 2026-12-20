@@ -1,7 +1,5 @@
 {
   "reported": {
-    "google/gemini-4-neon": "2026-11-19",
-    "google/gemini-4-neon:batch": "2026-11-19",
     "mistralai/pixtral-large-2502": "2026-11-20",
     "thinkingmachines/inkling-2-mini": "2026-11-21",
     "radixark/daisyrose-27b": "2026-11-21",
@@ -36,7 +34,8 @@
     "~google/gemini-helium-latest": "2026-12-19",
     "google/gemini-helium": "2026-12-19",
     "google/gemini-helium:batch": "2026-12-19",
-    "nex-agi/nex-ic": "2026-12-19"
+    "nex-agi/nex-ic": "2026-12-19",
+    "meta/muse-glimmer-1.5": "2026-12-20"
   },
   "stages": {}
 }

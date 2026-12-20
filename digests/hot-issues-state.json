@@ -79,7 +79,9 @@
     "issue:anthropics/claude-code#117863": "2026-12-18",
     "issue:anomalyco/opencode#55446": "2026-12-18",
     "issue:anomalyco/opencode#72299": "2026-12-18",
-    "issue:openai/codex#68860": "2026-12-19"
+    "issue:openai/codex#68860": "2026-12-19",
+    "issue:openai/codex#69290": "2026-12-20",
+    "issue:openai/codex#61769": "2026-12-20"
   },
   "stages": {}
 }

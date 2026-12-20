@@ -6,7 +6,6 @@
     "578291": "2026-12-08",
     "579004": "2026-11-22",
     "579579": "2026-11-20",
-    "579943": "2026-11-19",
     "580100": "2026-12-15",
     "582067": "2026-12-03",
     "582185": "2026-12-03",
@@ -14,29 +13,6 @@
     "582247": "2026-12-03",
     "582477": "2026-12-10",
     "583252": "2026-12-15",
-    "gemini 3.6 flash is retired|2026-11-19": "2026-11-19",
-    "timerange_now() on the lakewatch query page uses the selected time range|2026-11-16": "2026-11-19",
-    "lakebase streaming sink is generally available|2026-11-17": "2026-11-19",
-    "configurable retention for system tables is generally available|2026-11-18": "2026-11-19",
-    "evaluate streaming responses incrementally with service policies (beta)|2026-11-18": "2026-11-19",
-    "metric view parameters are generally available|2026-11-13": "2026-11-19",
-    "jdbc unity catalog connections are now available by default for workspaces with the compliance security profile enabled|2026-11-17": "2026-11-19",
-    "azure databricks on azure government is available in beta|2026-11-16": "2026-11-19",
-    "nov 18, 2026: schema detection and evolution for structured types (general availability)|2026-11-18": "2026-11-19",
-    "nov 18, 2026: retrieve cortex search (general availability)|2026-11-18": "2026-11-19",
-    "nov 18, 2026: cortex agent sdk (general availability)|2026-11-18": "2026-11-19",
-    "you can manage and version control sql scripts and notebooks with bigquery studio git repositories (ga)|2026-11-18": "2026-11-19",
-    "lakehouse supports bigquery row-level security and column-level security with dynamic data masking on apache iceberg tables in the lakehouse runtime catalog ( ga )|2026-11-18": "2026-11-19",
-    "nov 18, 2026: prompt caching for cortex ai functions|2026-11-18": "2026-11-19",
-    "nov 18, 2026: log mode for prompt injection guardrails|2026-11-18": "2026-11-19",
-    "nov 18, 2026: ai_extract citations (preview)|2026-11-18": "2026-11-19",
-    "service policies protect embedding inputs (beta)|2026-11-18": "2026-11-19",
-    "value lists for ai/bi dashboard parameters are generally available|2026-11-13": "2026-11-19",
-    "genie code analysis for alerts is in beta|2026-11-23": "2026-11-19",
-    "you can query the information_schema.row_access_policies view to retrieve metadata about active row-level access policies and inspect filter predicates across a dataset or region (ga)|2026-11-18": "2026-11-19",
-    "configure materialization ttls for individual opensharing recipients|2026-11-18": "2026-11-19",
-    "release:databricks/terraform-provider-databricks@v1.144.0": "2026-11-19",
-    "post:pola.rs/posts/ray-actors": "2026-11-19",
     "genie ontology snippets will soon be generally available and enabled by default|2026-11-16": "2026-11-20",
     "ai_forecast version 2 is now generally available|2026-11-18": "2026-11-20",
     "oauth authentication for webhook destinations will soon be available by default for workspaces with the compliance security profile enabled|2026-11-20": "2026-11-20",
@@ -447,7 +423,8 @@
     "suspend and resume unity gateway services|2026-12-18": "2026-12-19",
     "genie agents enhancements|2026-12-18": "2026-12-19",
     "release:databricks/dbt-databricks@v1.13.2": "2026-12-19",
-    "release:databricks/terraform-provider-databricks@v1.148.0": "2026-12-19"
+    "release:databricks/terraform-provider-databricks@v1.148.0": "2026-12-19",
+    "use unity ontology from any agent with mcp tools|2026-12-17": "2026-12-20"
   },
   "stages": {
     "snowflake-bcr:2026_08": "2026-10-16 Introduced in the 10.37 release (October 8-16, 2026) as Disabled by Default; account admins can enable for testing."
@@ -530,7 +507,8 @@
       "title": "Web search in Genie Code and Genie One will soon be on by default for HIPAA-only workspaces",
       "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#web-search-in-genie-code-and-genie-one-will-soon-be-on-by-default-for-hipaa-only-workspaces",
       "source": "Azure Databricks",
-      "summary": "Turn the `Web search in Genie Code and Genie One` setting on and then off before January 15, 2027 to keep web search off, because it will otherwise be on by default for HIPAA-only compliance-security-profile workspaces; other compliance standards still cannot use web search."
+      "summary": "Turn the `Web search in Genie Code and Genie One` setting on and then off before January 15, 2027 to keep web search off, because it will otherwise be on by default for HIPAA-only compliance-security-profile workspaces; other compliance standards still cannot use web search.",
+      "urgentNamed": "2026-12-20"
     },
     "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-to-the-personal-access-token-auto-scoping-observation-period": {
       "date": "2027-01-15",
