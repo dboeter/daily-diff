@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T05:03:37.655Z",
+  "generated": "2026-12-20T04:49:02.491Z",
   "labels": {
     "data-platforms": "Data Platforms",
     "data-stack": "Data Stack",
@@ -62,6 +62,17 @@
     "What to do"
   ],
   "dates": [
+    {
+      "date": "2026-12-20",
+      "reports": [
+        "data-platforms",
+        "data-stack",
+        "ai-agents",
+        "ai-models",
+        "policy"
+      ],
+      "daily": true
+    },
     {
       "date": "2026-12-19",
       "reports": [
