@@ -20,10 +20,10 @@ Requirements:
 - [ ] R7 The thin rule and the date of the four-week review are recorded in the spec; at that date Data Stack's four weeks are measured against the rule and the result is put to the maintainer, who decides whether it moves to Mondays (open)
 - [ ] R8 docs/reports.md, docs/reading.md, README, GLOSSARY, AGENTS.md, REPORT_ABOUT/llms.txt and the MCP server's report types describe both pages, and pnpm test, lint and typecheck pass (open)
 
-- [x] T-210 Two builders for the data pages (done)
-- [x] T-211 Route data stories to the two pages (done)
-- [x] T-212 Register Data Stack everywhere (done)
-- [ ] T-213 Review Data Stack after four weeks (waiting for human)
+- [x] T-210 Two builders for the data pages (closed: implemented)
+- [x] T-211 Route data stories to the two pages (closed: implemented), after T-210
+- [x] T-212 Register Data Stack everywhere (closed: implemented), after T-210
+- [ ] T-213 Review Data Stack after four weeks (blocked), after T-210, T-211, T-212
 
 ### M-22 Data & AI 1: more data sources (active, 5 of 6 tickets done)
 
@@ -39,12 +39,12 @@ Requirements:
 - [ ] R6 Two weeks after the sources ship, the baseline measure is re-run and the result is recorded next to the baseline in the spec (open)
 - [ ] R7 docs/reports.md, config.yml comments and AGENTS.md describe the new sources, and pnpm test, lint and typecheck pass (open)
 
-- [x] T-204 Measure the data half's baseline (done)
-- [x] T-205 Data tags on Dev.to and Lobste.rs (done)
-- [x] T-206 Data newsletters and blogs (done)
-- [x] T-207 Track Spark and approved data projects (done)
-- [x] T-208 AWS analytics release notes (done)
-- [ ] T-209 Measure the data half two weeks later (to do)
+- [x] T-204 Measure the data half's baseline (closed: implemented)
+- [x] T-205 Data tags on Dev.to and Lobste.rs (closed: implemented)
+- [x] T-206 Data newsletters and blogs (closed: implemented)
+- [x] T-207 Track Spark and approved data projects (closed: implemented)
+- [x] T-208 AWS analytics release notes (closed: implemented)
+- [ ] T-209 Measure the data half two weeks later (planned), after T-204, T-205, T-206, T-207, T-208
 
 ### M-37 Highlights jump to their entry (done on 2026-12-15)
 
@@ -59,9 +59,9 @@ Requirements:
 - [x] R5 The entry number marker never shows in any output: the committed Markdown, GitHub Issues, highlights.json, the RSS feeds, Telegram and Teams show the bullet text as today (met)
 - [x] R6 Unit tests cover the number parsing, a missing or unknown number, the marker removal and the entry anchors; docs/reading.md and AGENTS.md describe the links (met)
 
-- [x] T-269 Highlights calls return the entry each bullet is based on (done)
-- [x] T-270 Entries get anchors and Highlights link to them on the web UI and Overview (done)
-- [x] T-271 Document the Highlight links (done)
+- [x] T-269 Highlights calls return the entry each bullet is based on (closed: implemented)
+- [x] T-270 Entries get anchors and Highlights link to them on the web UI and Overview (closed: implemented), after T-269
+- [x] T-271 Document the Highlight links (closed: implemented), after T-270
 
 ### M-27 Data & AI 6: migrate the page ids (done on 2026-12-12)
 
@@ -75,9 +75,9 @@ Requirements:
 - [x] R4 State, issue retention, highlights.json, coming-up.json, Telegram and the Teams post carry over the switch day: no item is lost or shown twice because of the rename, checked by a replay of a recorded day under the new ids (met)
 - [x] R5 A grep for the four old ids finds them only in the alias and archive code, their tests, docs/reports.md's archive section (which names the switch date) and dated history; pnpm test, lint and typecheck pass (met)
 
-- [x] T-225 Rename the four page ids (done)
-- [x] T-226 Old links keep working (done)
-- [x] T-227 Check the switch day with a replay (done)
+- [x] T-225 Rename the four page ids (closed: implemented)
+- [x] T-226 Old links keep working (closed: implemented), after T-225
+- [x] T-227 Check the switch day with a replay (closed: implemented), after T-225, T-226
 
 ### M-26 Data & AI 5: the front door says Data & AI (done on 2026-12-12)
 
@@ -91,10 +91,10 @@ Requirements:
 - [x] R4 The prompts that frame the whole digest give data and AI equal standing: Spotted's other criterion and examples, the Overview's lists (Also talked about, Policy talk) and the Weekly Diff writer; none assumes a story is about AI (met)
 - [x] R5 A grep of README, docs/, site/, GLOSSARY, AGENTS.md and src/ prompts for AI-first phrasing ("AI and the data stack", "AI coding agents, AI policy and the data engineering stack", "loosely about AI") finds none outside the archive and dated history, and pnpm test, lint and typecheck pass (met)
 
-- [x] T-221 Data first in the reading order (done)
-- [x] T-222 README, docs and site copy for Data & AI (done)
-- [x] T-223 Banner and social image for Data & AI (done)
-- [x] T-224 The digest-wide prompts give data and AI equal standing (done)
+- [x] T-221 Data first in the reading order (closed: implemented)
+- [x] T-222 README, docs and site copy for Data & AI (closed: implemented)
+- [x] T-223 Banner and social image for Data & AI (closed: implemented)
+- [x] T-224 The digest-wide prompts give data and AI equal standing (closed: implemented)
 
 ### M-25 Data & AI 4: Trends gets a data half (done on 2026-12-12)
 
@@ -108,10 +108,10 @@ Requirements:
 - [x] R4 The Trends Highlights and Signals prompts, trendsFacts and the Weekly Diff's source read the data half as well as the AI half (met)
 - [x] R5 docs/reports.md, README and AGENTS.md describe the data half, tests cover the new search and section, and pnpm test, lint and typecheck pass (met)
 
-- [x] T-217 A data radar on Trends (done)
-- [x] T-218 Data candidates to track (done)
-- [x] T-219 Data papers in Research (done)
-- [x] T-220 Trends prose and the Weekly Diff read both halves (done)
+- [x] T-217 A data radar on Trends (closed: implemented)
+- [x] T-218 Data candidates to track (closed: implemented), after T-217
+- [x] T-219 Data papers in Research (closed: implemented)
+- [x] T-220 Trends prose and the Weekly Diff read both halves (closed: implemented), after T-217, T-218, T-219
 
 ### M-24 Data & AI 3: Data & AI Policy (done on 2026-12-12)
 
@@ -128,60 +128,61 @@ Requirements:
 - [x] R7 REPORT_ABOUT/llms.txt, docs/reports.md, README and AGENTS.md describe the page, and pnpm test, lint and typecheck pass (met)
 - [x] R8 T-158 (folded in from M-17 on 2026-12-11) is settled under the new judgment: the four US and Dutch items under the keep bar from the 2026-11-10 review (ticket 10) are replayed in scripts/jev-lab.ts, and whether an empty jurisdiction takes its best item near the bar is decided with the maintainer and built with tests, or recorded (met)
 
-- [x] T-158 AI Policy items near the keep bar (done)
-- [x] T-214 Ask Jev about data & AI policy (done)
-- [x] T-215 Data law files on the watchlist and calendar (done)
-- [x] T-216 Name the page Data & AI Policy and rewrite the reader profile (done)
+- [x] T-158 AI Policy items near the keep bar (closed: implemented), after T-214
+- [x] T-214 Ask Jev about data & AI policy (closed: implemented)
+- [x] T-215 Data law files on the watchlist and calendar (closed: implemented)
+- [x] T-216 Name the page Data & AI Policy and rewrite the reader profile (closed: implemented), after T-214
 
 ### M-20 One event, one line (done on 2026-12-12)
 
 Request: Duplicate events check should apply to ALL content. I often notice duplicates, so we should do that.
 
-- [x] T-167 Count same-event duplicates across all content (done)
-- [x] T-168 One same-event check over all content (done)
+- [x] T-167 Count same-event duplicates across all content (closed: implemented)
+- [x] T-168 One same-event check over all content (closed: implemented)
 
 ### M-17 Highlights and selection: 2026-11-10 review leftovers (done on 2026-12-12)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/digest-review-2026-11-10/issues 05, 10 and 11, all needs-triage.)
 
-- [x] T-156 Measure overstated Highlights since the prompt changes (done)
-- [x] T-157 Hacker News row cap on a launch day (done)
-- [x] T-159 Check the urgent-deadline Highlight on a recorded day (done)
+- [x] T-156 Measure overstated Highlights since the prompt changes (closed: implemented)
+- [x] T-157 Hacker News row cap on a launch day (closed: implemented)
+- [x] T-159 Check the urgent-deadline Highlight on a recorded day (closed: implemented)
 
 ### M-16 Replay goes live (done on 2026-12-13)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/replay/spec.md, status ready-for-human: the first CI recording and a dispatch of the replay workflow are left.)
 
-- [x] T-154 Verify the first CI recording with a local replay (done)
-- [x] T-155 Dispatch the replay workflow once (done)
+- [x] T-154 Verify the first CI recording with a local replay (closed: implemented)
+- [x] T-155 Dispatch the replay workflow once (closed: implemented), after T-154
 
 ### M-15 Security banner (done on 2026-12-14)
 
 Request: Let's get started on the roadbook tickets. Group them in milestones and start on the first one. (Source: .scratch/security-section/spec.md, Order of work steps 5 and 6.)
 
-- [x] T-150 Check three weeks of security traces (done)
-- [x] T-151 Ask what a flagged event concerns (done)
-- [x] T-152 Show the banner on the pages and the Overview (done)
-- [x] T-153 Carry the banner in Telegram and Teams (done)
-- [x] T-172 Keep saved security verdicts that predate the about question (done)
+- [x] T-150 Check three weeks of security traces (closed: implemented)
+- [x] T-151 Ask what a flagged event concerns (closed: implemented), after T-150
+- [x] T-152 Show the banner on the pages and the Overview (closed: implemented), after T-151
+- [x] T-153 Carry the banner in Telegram and Teams (closed: implemented), after T-152
+- [x] T-172 Keep saved security verdicts that predate the about question (closed: implemented)
 
 ## Other work
 
 Tickets that are part of no milestone.
 
-- [x] T-289 Shorten European Health Data Space titles in Coming up (done on 2026-12-15)
-- [x] T-288 Record three leftover experiment files under .scratch (done on 2026-12-15)
-- [x] T-238 A skipped data page claims no Spotted link (done on 2026-12-12)
-- [x] T-236 candidates.json keeps the lines the same-event check dropped (done on 2026-12-12)
-- [x] T-237 Weekly Diff source reads an 'also on' link as a reference, not an item (done on 2026-12-12)
-- [x] T-235 Skipped data pages' Spotted rows suppress nothing (done on 2026-12-12)
-- [x] T-201 PR review uses the OAuth token, not the new API key (done on 2026-12-10)
-- [x] T-199 Issue bodies: a bare #N rank does not link an old issue (done on 2026-12-10)
-- [x] T-198 Weekly Diff meta line like the other pages; replay childEnv test (done on 2026-12-10)
-- [x] T-195 Replayed pages keep the auto-generated footer (done on 2026-12-10)
-- [x] T-194 Trends and Weekly Diff look back to the last Trends page after a missed Monday (done on 2026-12-10)
-- [x] T-169 Remove the Skills section from Trends (done on 2026-12-07)
-- [x] T-166 Run the digest on UTC: cron 00:07 UTC, UTC folder dates (done on 2026-12-06)
+- [x] T-320 Show every Coming up date on the daily pages (closed: implemented on 2026-12-20)
+- [x] T-289 Shorten European Health Data Space titles in Coming up (closed: implemented on 2026-12-15)
+- [x] T-288 Record three leftover experiment files under .scratch (closed: implemented on 2026-12-15)
+- [x] T-238 A skipped data page claims no Spotted link (closed: implemented on 2026-12-12)
+- [x] T-236 candidates.json keeps the lines the same-event check dropped (closed: implemented on 2026-12-12)
+- [x] T-237 Weekly Diff source reads an 'also on' link as a reference, not an item (closed: implemented on 2026-12-12)
+- [x] T-235 Skipped data pages' Spotted rows suppress nothing (closed: implemented on 2026-12-12)
+- [x] T-201 PR review uses the OAuth token, not the new API key (closed: implemented on 2026-12-10)
+- [x] T-199 Issue bodies: a bare #N rank does not link an old issue (closed: implemented on 2026-12-10)
+- [x] T-198 Weekly Diff meta line like the other pages; replay childEnv test (closed: implemented on 2026-12-10)
+- [x] T-195 Replayed pages keep the auto-generated footer (closed: implemented on 2026-12-10)
+- [x] T-194 Trends and Weekly Diff look back to the last Trends page after a missed Monday (closed: implemented on 2026-12-10)
+- [x] T-169 Remove the Skills section from Trends (closed: implemented on 2026-12-07)
+- [x] T-166 Run the digest on UTC: cron 00:07 UTC, UTC folder dates (closed: implemented on 2026-12-06)
 
 Not doing:
 
