@@ -159,7 +159,7 @@ const OVERVIEW_SOURCES = { hn: "Hacker News", lobsters: "Lobste.rs", devto: "Dev
 
   function itemPriorityScore(item) {
     let score = 0;
-    if (item.flags?.security) score += 100;
+    if (item.flags?.security) score += item.flags.unconfirmed ? 80 : 100;
     if (item.flags?.urgent) score += 40;
     if (item.flags?.breaking) score += 25;
     if (item.flags?.highlight) score += 20;
@@ -242,7 +242,8 @@ const OVERVIEW_SOURCES = { hn: "Hacker News", lobsters: "Lobste.rs", devto: "Dev
         const days = it.due ? daysBetweenIso(date, it.due) : null;
         let badge = "";
         if (it.flags?.security) {
-          badge = `<span class="ov-pill ov-pill-alert">Security</span>`;
+          const label = it.flags.unconfirmed ? "Security (unconfirmed)" : "Security";
+          badge = `<span class="ov-pill ov-pill-alert">${label}</span>`;
         } else if (days !== null && days <= 30) {
           badge = `<span class="ov-pill ov-pill-amber">${esc(relativeDaysLabel(days))}</span>`;
         } else if (it.flags?.breaking) {
@@ -746,6 +747,8 @@ const OVERVIEW_SOURCES = { hn: "Hacker News", lobsters: "Lobste.rs", devto: "Dev
 
       if (e.target.closest("[data-ov-urgent-all]")) {
         activeFilter = "urgent";
+        queryText = "";
+        if (input) input.value = "";
         updateExplore();
         const section = container.querySelector("#exploreUpdates");
         section?.scrollIntoView?.({ behavior: "smooth" });

@@ -10,6 +10,7 @@
 
 // The headings are those of src/core/strings.ts; a section with any other heading is an update.
 const ACTION_HEADING = "Action required";
+const RELEASES_HEADING = "Releases this week";
 const COMMUNITY_HEADINGS = ["News & discussion", "News & commentary", "Spotted"];
 // Lines about the run, not the news: the quiet projects, the sections without news, the attribution.
 // Not "Unavailable today": a project that could not be checked stays in sight.
@@ -389,6 +390,11 @@ function presentUpdates({ heading, name, body }, shown) {
       [...el.children].forEach((li) => foldListItem(li, project));
     }
     const rows = stackRows(el);
+    if (name === RELEASES_HEADING) {
+      rows.forEach((tr) => {
+        tr.dataset.kind = "release";
+      });
+    }
     rows.forEach(foldRow);
     const again = rows.filter((tr) => tr.dataset.entry && shown.has(tr.dataset.entry));
     if (again.length) {

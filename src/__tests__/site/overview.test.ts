@@ -409,4 +409,45 @@ describe("site/overview.js", () => {
     const firstMeta = container.querySelector('.ov-item[data-ov-id="data-platforms:e1a"] .ov-item-meta')!;
     expect([...firstMeta.querySelectorAll("span")].map((s) => s.textContent)).toEqual(["Databricks"]);
   });
+
+  it("labels unconfirmed security stories in Needs Attention Today and ranks confirmed security first", () => {
+    const overview = makeSampleOverview();
+    overview.items.push({
+      id: "data-stack:sec-confirmed",
+      page: "data-stack",
+      domain: "data",
+      section: "Spotted",
+      subsection: "",
+      kind: "spotted",
+      title: "Confirmed database breach",
+      summary: "Confirmed by the vendor.",
+      url: "https://example.com/breach",
+      coverage: "#2026-12-19/data-stack/esec",
+      source: "Vendor blog",
+      date: "2026-12-19",
+      flags: { security: true, urgent: true },
+    });
+    const { container } = renderToDom({ overview });
+    const rows = [...container.querySelectorAll(".ov-urgent .ov-att-row")];
+    expect(rows[0]!.querySelector(".ov-pill-alert")?.textContent).toBe("Security");
+    expect(rows[0]!.textContent).toContain("Confirmed database breach");
+    expect(rows[1]!.querySelector(".ov-pill-alert")?.textContent).toBe("Security (unconfirmed)");
+    expect(rows[1]!.textContent).toContain("Security issue in MCP server");
+  });
+
+  it("clears the Explore keyword filter when clicking See all urgent items", () => {
+    const { container } = renderToDom();
+    const input = container.querySelector("[data-ov-query]") as HTMLInputElement;
+    const clearBtn = container.querySelector("[data-ov-clear]") as HTMLButtonElement;
+    input.value = "claude";
+    input.dispatchEvent(new Event("input"));
+    expect(clearBtn.hidden).toBe(false);
+    expect(container.querySelectorAll("[data-ov-feed] .ov-item")).toHaveLength(1);
+
+    (container.querySelector("[data-ov-urgent-all]") as HTMLButtonElement).click();
+    expect(input.value).toBe("");
+    expect(clearBtn.hidden).toBe(true);
+    expect(container.querySelector('[data-ov-filter="urgent"]')?.getAttribute("aria-pressed")).toBe("true");
+    expect(container.querySelectorAll("[data-ov-feed] .ov-item")).toHaveLength(2);
+  });
 });

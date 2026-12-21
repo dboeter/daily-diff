@@ -216,3 +216,50 @@ it("clears active daily filters before jumping from addToc links in #rail and de
   tocLink.click();
   expect(snowflakeHeading.classList.contains("filter-hidden")).toBe(false);
 });
+
+it("includes Releases this week table rows in the Releases filter count and results", () => {
+  const root = document.createElement("article");
+  root.className = "md daily";
+  root.innerHTML = `<h1>Data Platforms</h1>
+    <h2>Databricks</h2>
+    <div class="table-wrap"><table class="stack">
+      <thead><tr><th>Date</th><th>Item</th><th>Summary</th></tr></thead>
+      <tbody>
+        <tr data-entry="vnd"><td class="date"><time datetime="2026-12-03">3 Dec</time></td><td class="title"><a href="https://example.com/vendor">External knowledge sources GA</a></td><td class="prose">Lineage support added.</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Open-source stack</h2>
+    <h3>dbt Core</h3>
+    <ul>
+      <li data-entry="dbt"><strong>Release:</strong> <a href="https://example.com/dbt">v2.0.15</a> masks secrets in output.</li>
+    </ul>
+    <h2>Releases this week</h2>
+    <div class="table-wrap"><table class="stack">
+      <thead><tr><th>Date</th><th>Project</th><th>Version</th><th>Summary</th></tr></thead>
+      <tbody>
+        <tr data-entry="dlt"><td class="date"><time datetime="2026-12-02">2 Dec</time></td><td class="title"><a href="https://example.com/dlt">dlt</a></td><td><a href="https://example.com/dlt/v1.33.0">1.33.0</a></td><td class="prose">Follow-up SQL jobs run in a transaction.</td></tr>
+      </tbody>
+    </table></div>`;
+
+  runInNewContext(`${readFileSync("site/daily.js", "utf8")} presentDaily(root, "2026-12-04");`, {
+    document,
+    Node,
+    root,
+    HIGHLIGHTS_HEADING: SECTIONS.highlights,
+    COMING_UP_HEADING: COMING_UP.heading,
+    reducedMotion: { matches: true },
+    focusHeading: () => {},
+  });
+
+  const releasesBtn = root.querySelector<HTMLButtonElement>('[data-dt-filter="releases"]')!;
+  expect(releasesBtn.textContent).toBe("Releases (2)");
+
+  releasesBtn.click();
+  expect(root.querySelector('li[data-entry="dbt"]')?.classList.contains("filter-hidden")).toBe(false);
+  expect(root.querySelector('tr[data-entry="dlt"]')?.classList.contains("filter-hidden")).toBe(false);
+  const releasesHeading = [...root.querySelectorAll("h3")].find(
+    (h) => h.textContent === "Releases this week",
+  )!;
+  expect(releasesHeading.classList.contains("filter-hidden")).toBe(false);
+  expect(root.querySelector('tr[data-entry="vnd"]')?.classList.contains("filter-hidden")).toBe(true);
+});
