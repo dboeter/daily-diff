@@ -129,3 +129,15 @@ it("indexes the text readers see, with separate figures and no stale archive lab
   expect(lines).toContain("Runs locally.");
   expect(lines.join(" ")).not.toMatch(/TypeScript|vs previous week|org\/editor runs/);
 });
+
+it("removes the retired Candidates to track section on archived Trends pages", () => {
+  const root = present(
+    "## Agents & coding tools\n\nBody.\n\n## Candidates to track\n\n- `agents.repos`: [a/b](https://github.com/a/b)\n\n## Models\n\nModels body.",
+  );
+  expect([...root.querySelectorAll("h2")].map((h) => h.textContent)).toEqual([
+    "Agents & coding tools",
+    "Models",
+  ]);
+  expect(root.textContent).not.toContain("Candidates to track");
+  expect(root.textContent).not.toContain("a/b");
+});

@@ -20,9 +20,11 @@ const DAILY_VIEW_SINCE = "2026-11-18";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- called by index.html and report-data.js
 const isDailyView = (date, report) => date >= DAILY_VIEW_SINCE && livePages().includes(report);
 // How much of a group shows before its "more" block.
-const UPDATES_SHOWN = 3;
-const PRODUCTS_SHOWN = 4;
-const STORIES_SHOWN = 5;
+const UPDATES_SHOWN = 6;
+const PRODUCTS_SHOWN = 10;
+const STORIES_SHOWN = 8;
+// Concise summaries up to this length stay directly inline without a Details toggle.
+const INLINE_SUMMARY_CHARS = 320;
 // The longest text set as a headline when it has no end to cut at, and the longest first sentence
 // that replaces a vague title.
 const HEADLINE_CHARS = 160;
@@ -142,13 +144,28 @@ function makeFold(className, label, nodes) {
   return details;
 }
 
-/** An item's details, behind a toggle that names the item to a screen reader. */
+/** An item's details, behind a collapsed toggle that names the item to a screen reader. */
 function makeDetail(nodes, title) {
   const body = document.createElement("div");
   body.append(...nodes);
   const detail = makeFold("detail", "", [body]);
   detail.firstChild.setAttribute("aria-label", `Details: ${title.trim()}`);
   return detail;
+}
+
+/** Marks a dated row's urgency relative to today so imminent dates highlight in amber. */
+function markRowUrgency(tr, todayIso) {
+  if (!todayIso) return;
+  const time = tr.querySelector("td.date time[datetime]");
+  const iso = time?.getAttribute("datetime");
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+  const from = Date.parse(`${todayIso}T00:00:00Z`);
+  const to = Date.parse(`${iso}T00:00:00Z`);
+  if (!Number.isFinite(from) || !Number.isFinite(to)) return;
+  const days = Math.round((to - from) / 86400000);
+  if (days < 0) tr.dataset.urgency = "past";
+  else if (days <= 7) tr.dataset.urgency = "soon";
+  else if (days <= 30) tr.dataset.urgency = "upcoming";
 }
 
 /** A heading at another level, its content moved. */
@@ -207,11 +224,18 @@ function labelEntry(box, project) {
   wrapNodes([label], "entry-label");
 }
 
-/** Folds a list item's text after its headline. */
+/** Folds a long list item's text after its headline; concise items stay inline at one uniform size. */
 function foldListItem(li, project = "") {
   const box = li.children.length === 1 && li.firstElementChild.tagName === "P" ? li.firstElementChild : li;
   if (box.querySelector("ul, ol, p, pre, table, br")) return;
   labelEntry(box, project);
+  const summaryLen = [...box.childNodes]
+    .filter((n) => !(n.nodeType === Node.ELEMENT_NODE && n.classList.contains("entry-label")))
+    .map((n) => n.textContent ?? "")
+    .join("")
+    .replace(/\s+/g, " ")
+    .trim().length;
+  if (summaryLen <= INLINE_SUMMARY_CHARS) return;
   const { first, rest } = splitBox(box);
   // A long sentence that does not divide reads as prose, not as a headline.
   if (!rest.length && first.trim().length > HEADLINE_CHARS) return;
@@ -235,7 +259,7 @@ function tidyTitle(link) {
   }
 }
 
-/** A row's headline and, behind Details, the rest of its summary (summaryForm). */
+/** A row's headline and, behind Details when long, the rest of its summary (summaryForm). */
 function foldRow(tr) {
   const title = tr.querySelector("td.title");
   const prose = tr.querySelector("td.prose:not(.blank)");
@@ -246,15 +270,25 @@ function foldRow(tr) {
   const headers = [...tr.closest("table").tHead.rows[0].cells].map((cell) => cell.textContent.trim());
   const column = headers[title.cellIndex];
   const missingStage = tr.cells[headers.indexOf("Stage")]?.classList.contains("blank");
+  const fullLen = prose.textContent.replace(/\s+/g, " ").trim().length;
+  if (tr.closest(".act-now")) {
+    // Keep imminent actions (<=7 days) inline; fold farther Action required instructions for compact scanning.
+    if (tr.dataset.urgency !== "soon") prose.append(makeDetail([...prose.childNodes], title.textContent));
+    return;
+  }
   const { first, rest } = splitBox(prose);
   const form = link ? summaryForm(name, first, column, missingStage) : "folded";
   if (form === "folded") {
-    // Keep the action visible even if the linked title already describes the change.
-    if (!tr.closest(".act-now")) prose.append(makeDetail([...prose.childNodes], title.textContent));
+    // Keep concise summaries inline; fold only long summaries behind Details.
+    if (fullLen > INLINE_SUMMARY_CHARS) prose.append(makeDetail([...prose.childNodes], title.textContent));
     return;
   }
-  const detail = rest.length ? [makeDetail(rest, name)] : [];
-  if (form === "lead") wrapNodes([...prose.childNodes], "headline");
+  const foldRest = rest.length > 0 && fullLen > INLINE_SUMMARY_CHARS;
+  const detail = foldRest ? [makeDetail(rest, name)] : [];
+  if (form === "lead") {
+    const headNodes = [...prose.childNodes].filter((n) => !rest.includes(n));
+    wrapNodes(headNodes.length ? headNodes : [...prose.childNodes], "headline");
+  }
   prose.append(...detail);
   tr.classList.add(form);
 }
@@ -366,14 +400,17 @@ function presentUpdates({ heading, name, body }, shown) {
 }
 
 /** Action required: the dates of the next 30 days in sight, the later ones folded. */
-function presentActions(body, date) {
+function presentActions(body, date, todayIso) {
   const end = new Date(Date.parse(date) + 30 * 86400000).toISOString().slice(0, 10);
   return body.flatMap((el) => {
     const table = el.querySelector("table.stack");
     if (!table) return [el];
     el.classList.add("act-now");
     table.classList.add("dated");
-    stackRows(el).forEach(foldRow);
+    stackRows(el).forEach((row) => {
+      markRowUrgency(row, todayIso);
+      foldRow(row);
+    });
     const later = [...table.tBodies[0].rows].filter(
       (row) => row.querySelector("td.date time")?.dateTime > end,
     );
@@ -391,7 +428,7 @@ function presentActions(body, date) {
  * report's own order, and before addToc, which lists these headings.
  */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- called by index.html
-function presentDaily(root, date) {
+function presentDaily(root, date, todayIso = new Date().toISOString().slice(0, 10)) {
   const sections = [];
   const about = [];
   for (const el of [...root.children]) {
@@ -421,7 +458,7 @@ function presentDaily(root, date) {
     root.append(heading, ...body);
   }
   const actions = ofKind("action");
-  for (const { heading, body } of actions) root.append(heading, ...presentActions(body, date));
+  for (const { heading, body } of actions) root.append(heading, ...presentActions(body, date, todayIso));
   // A later deadline is already collapsed. Keep today's update visible in that case.
   const shown = new Set(
     [...root.querySelectorAll(":scope > .act-now tr[data-entry]")].map((tr) => tr.dataset.entry),
@@ -431,15 +468,21 @@ function presentDaily(root, date) {
   for (const section of updates) root.append(...presentUpdates(section, shown));
   const community = ofKind("community");
   if (community.length) addHeading("Community");
-  for (const { heading, name, body } of community) {
+  for (const { heading, name, body } of community)
     root.append(retag(heading, "h3", "kicker"), ...showFirst(body, STORIES_SHOWN, name));
-  }
-  for (const { heading, name, body } of ofKind("dates")) {
+  // Every row is inside the window the section names, so none is folded.
+  for (const { heading, body } of ofKind("dates")) {
     for (const el of body) {
       if (el.tagName === "P") el.classList.add("aside");
-      else el.querySelector("table.stack")?.classList.add("dated");
+      else {
+        const table = el.querySelector("table.stack");
+        if (table) {
+          table.classList.add("dated");
+          stackRows(el).forEach((row) => markRowUrgency(row, todayIso));
+        }
+      }
     }
-    root.append(heading, ...showFirst(body, STORIES_SHOWN, name));
+    root.append(heading, ...body);
   }
   if (emptied.length || about.length)
     root.append(makeFold("about", "About this digest", [...emptied, ...about]));

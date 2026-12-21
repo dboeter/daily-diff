@@ -48,6 +48,14 @@ describe("the page's scripts", () => {
     const all = [...local.map((f) => fs.readFileSync(`site/${f}`, "utf8")), inline![1]!].join("\n");
     expect(() => new vm.Script(all)).not.toThrow();
   });
+
+  it("exposes raised fold limits and preserves H3 headings in addToc up to 28 headings", () => {
+    expect(source).toContain("const UPDATES_SHOWN = 6;");
+    expect(source).toContain("const PRODUCTS_SHOWN = 10;");
+    expect(source).toContain("const STORIES_SHOWN = 8;");
+    expect(html).toContain("if (listed.length > 16) listed = listed.filter((h) => h.tagName !== 'H4');");
+    expect(html).toContain("if (listed.length > 28) listed = listed.filter((h) => h.tagName !== 'H3');");
+  });
 });
 
 describe("a Highlight", () => {

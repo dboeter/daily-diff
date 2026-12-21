@@ -108,6 +108,16 @@ function trendDirection(text) {
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- called by index.html
 function presentTrends(root) {
+  // Drop the retired maintainer-only "Candidates to track" section on archived Trends pages.
+  for (const h of [...root.querySelectorAll("h2")]) {
+    if (h.textContent.trim() !== "Candidates to track") continue;
+    for (let el = h.nextElementSibling; el && el.tagName !== "H2" && !el.matches("dl.report-end");) {
+      const next = el.nextElementSibling;
+      el.remove();
+      el = next;
+    }
+    h.remove();
+  }
   upgradeTrends(root);
   for (const table of root.querySelectorAll("table")) {
     const heading = table.tHead?.rows[0]?.cells[1]?.textContent;

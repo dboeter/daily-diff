@@ -177,7 +177,7 @@
     .grp + .grp { margin-top: 20px; }
     .grp-name { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
     .tab {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 5px 10px; margin-left: -10px; border-radius: 6px;
       font-size: 15px; text-decoration: none; white-space: nowrap;
     }
@@ -186,6 +186,9 @@
     /* A live page this day has not got: in its place, not a link. */
     .tab.off { color: var(--off); }
     .tab .short { display: none; }
+    .tab-meta { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; }
+    .tab-count { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .tab-urgent { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
 
     /* ── The contents of a long report, under the page list ── */
     #rail:empty { display: none; }
@@ -245,33 +248,40 @@
     /* ── Overview ── */
     .overview { overflow-wrap: anywhere; }
     .ov-head h1 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
-    /* The nearest dated item, for the widths without Coming up beside the highlights. */
-    .next-date { margin-top: 12px; max-width: var(--measure); font-size: 14px; color: var(--muted); }
-    .next-date time { font-family: var(--mono); margin-right: 6px; }
-    /* Coming up's dates are dates to act on, wherever the overview lists them. */
-    .next-date time, .ov-aside time, .more time { color: var(--amber); }
-    .next-date a { color: var(--text); }
-    .next-date button { margin-left: 6px; min-height: 24px; border: 0; background: none; color: var(--muted); cursor: pointer; text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
-    .next-date button:hover { color: var(--text); }
+    /* Only imminent Coming up dates (within 7 days) use amber; farther or past dates stay calm. */
+    .ov-up-bucket.is-near time, .more time { color: var(--amber); }
     .ov { margin-top: 24px; }
+    .ov-main { min-width: 0; }
+    .ov-domain + .ov-domain { margin-top: 28px; }
+    .ov-domain-name { font-family: var(--mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 10px; }
     .group + .group { margin-top: 20px; }
     .group h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
     .group .none { font-size: 14px; color: var(--muted); }
-    .ov-aside h2, .talk h2 { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
-    .ov-aside, .talk { margin-top: 40px; }
+    .ov-aside h2, .talk h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .ov-aside, .talk { margin-top: 32px; }
+    .ov-up-bucket + .ov-up-bucket { margin-top: 18px; }
+    .ov-subhead { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .ov-up-bucket.is-near .ov-subhead { color: var(--amber); }
+    .ov-later-btn {
+      margin-top: 8px; min-height: 24px; padding: 2px 0; border: 0; background: none; color: var(--muted);
+      font-size: 13px; cursor: pointer; text-decoration: underline;
+      text-decoration-color: var(--underline); text-underline-offset: 3px;
+    }
+    .ov-later-btn:hover { color: var(--text); }
     @media (min-width: 1240px) {
-      .ov { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 32px; }
+      .ov { display: grid; grid-template-columns: minmax(0, min(var(--measure), calc(100% - 252px))) minmax(220px, 1fr); grid-template-rows: auto 1fr; gap: 0 32px; align-items: start; }
       .ov-main, .talk { grid-column: 1; }
       .ov-aside { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
       .ov-aside .items > li { padding: 8px 0; }
       .ov-aside .item-title { font-size: 14px; }
-      .next-date { display: none; }
     }
 
     /* ── The morning edition (daily.md): the overview as one short article, what is behind it folded under it ── */
     .dateline { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 8px; }
     .ov-head.has-edition h1 { max-width: var(--measure); font-size: 34px; line-height: 1.15; text-wrap: balance; }
     .edition { max-width: var(--measure); margin-top: 24px; font-size: 18px; line-height: 1.65; overflow-wrap: break-word; }
+    .ov .edition { margin-top: 0; }
+    .ov .edition > h2:first-child { margin-top: 0; }
     .edition p, .edition ul, .edition ol, .edition blockquote:not(.ov-banner) { margin-bottom: 16px; }
     .edition ul, .edition ol { padding-left: 22px; }
     .edition li + li { margin-top: 6px; }
@@ -281,6 +291,14 @@
     .edition hr { display: none; }
     .edition blockquote:not(.ov-banner) { border-left: 2px solid var(--rule); padding-left: 16px; color: var(--muted); }
     .edition code { font-family: var(--mono); font-size: 0.875em; background: var(--code-bg); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+    .edition .ed-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -8px 0 18px; font-size: 14px; line-height: 1.4; }
+    .edition li .ed-links { margin: 4px 0 2px; }
+    .edition .ed-links a {
+      display: inline-flex; align-items: center; min-height: 24px; color: var(--muted);
+      text-decoration: underline; text-decoration-thickness: 1px;
+      text-underline-offset: 3px; text-decoration-color: var(--underline);
+    }
+    .edition .ed-links a:hover, .edition .ed-links a:focus-visible { color: var(--text); text-decoration-color: var(--link); }
     .behind { max-width: var(--measure); margin-top: 48px; }
     .behind h2 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
     .behind-links { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; font-size: 15px; }
@@ -380,6 +398,7 @@
     /* The entry a Highlight opened, marked for a moment (showEntry). */
     .md [data-entry] { transition: background-color 0.6s, outline-color 0.6s; outline: 2px solid transparent; outline-offset: 2px; border-radius: 4px; }
     .md [data-entry].entry-hit { background-color: var(--found); outline-color: var(--link); }
+    .md [data-entry].entry-hit :is(.meta, .entry-label, td:not(.title):not(.prose)) { color: var(--text); }
 
     /* ── A daily page (presentDaily): Highlights, Action required, Updates, Community, About this
        digest. Scoped to .daily: the weekly pages and the archive keep the styles above. ── */
@@ -417,12 +436,19 @@
     .md.daily table.stack tr.lead td.prose { order: 0; }
     .md.daily table.stack tr.lead .headline { font-weight: 500; }
     .md.daily table.stack tr.lead td.title { order: 1; flex-basis: auto; font-size: 13px; font-weight: 400; line-height: 1.5; }
-    /* Dated reminders: the date leads its row. */
+    /* Dated reminders: the date leads its row; amber is reserved for imminent deadlines (<= 7 days). */
     .md.daily table.dated tr { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 2px 16px; }
     .md.daily table.dated td { grid-column: 2; }
-    .md.daily table.dated td.date { grid-column: 1; grid-row: 1 / span 3; font-size: 14px; font-weight: 600; line-height: 1.75; color: var(--amber); }
-    .md.daily .act-now table.dated tr { padding-left: 14px; border-left: 3px solid var(--amber); }
-    .md.daily .act-now table.dated td.date { font-size: 16px; line-height: 1.55; }
+    .md.daily table.dated td.date { grid-column: 1; grid-row: 1 / span 3; font-size: 14px; font-weight: 600; line-height: 1.75; color: var(--text); }
+    .md.daily table.dated tr[data-urgency="soon"] td.date { color: var(--amber); }
+    .md.daily table.dated tr[data-urgency="past"] td.date { color: var(--muted); }
+    .md.daily .act-now table.dated tr { padding-block: 8px; padding-left: 12px; gap: 1px 14px; border-left: 3px solid var(--rule); }
+    .md.daily .act-now table.dated tr[data-urgency="soon"] { border-left-color: var(--amber); }
+    .md.daily .act-now table.dated td.date { font-size: 14px; line-height: 1.5; }
+    .md.daily .act-now table.dated td.title { font-size: 15px; line-height: 1.4; }
+    .md.daily .act-now table.dated td.prose,
+    .md.daily .act-now table.dated details.detail > div { font-size: 14px; line-height: 1.5; }
+    .md.daily .act-now table.dated details.detail > summary { top: 7px; }
     /* What waits for the reader: the rest of a group, an item's details, About this digest. */
     .md.daily details.fold { border: 0; border-radius: 0; margin: 0; overflow: visible; }
     .md.daily details.fold > summary { min-height: 24px; padding: 10px 0; background: none; font-size: 14px; color: var(--link); }
@@ -437,6 +463,7 @@
     .md.daily :is(ul.updates > li, table.stack tr):has(details.detail) { padding-right: 84px; }
     .md.daily details.detail > summary { position: absolute; top: 10px; right: 0; padding: 2px 0; font-size: 13px; color: var(--muted); }
     .md.daily details.detail > summary::after { content: 'Details'; }
+    .md.daily details.detail[open] > summary::after { content: 'Hide'; }
     .md.daily details.detail > div { padding-top: 6px; margin-right: -84px; font-size: 16px; line-height: 1.6; }
     .md.daily details.about { margin-top: 48px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
     .md.daily details.about > summary { color: var(--muted); }
@@ -516,11 +543,12 @@
       .act-search { order: 3; flex-basis: auto; margin-left: auto; }
       #themeBtn { order: 4; }
       /* The page list as rows of tabs, which wrap rather than hide a page. */
-      #tabs { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
-      .grp { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
+      #tabs { display: flex; flex-wrap: wrap; gap: 6px 24px; padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+      .grp { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
       .grp + .grp { margin-top: 0; }
-      .grp-name { margin: 0; }
-      .tab { padding: 4px 0; margin: 0; border-radius: 0; font-size: 15px; }
+      .grp-name { margin: 0; font-size: 12px; }
+      .tab { padding: 4px 0; margin: 0; border-radius: 0; font-size: 15px; gap: 5px; }
+      .tab-count { font-size: 11px; }
       a.tab:hover { background: none; text-decoration: underline; text-decoration-color: var(--link); }
       .tab[aria-current] { background: none; box-shadow: inset 0 -2px 0 var(--text); }
       #rail { display: none; }
@@ -532,8 +560,10 @@
       .brand { margin-right: 4px; }
       .act-search { border-color: transparent; padding: 0; justify-content: center; }
       #page { padding-top: 20px; padding-bottom: 32px; }
-      #tabs { column-gap: 20px; }
-      .grp { column-gap: 16px; }
+      #tabs { column-gap: 16px; row-gap: 4px; }
+      .grp { column-gap: 12px; }
+      .grp-name, .tab-count { display: none; }
+      .grp.is-weekly .grp-name { display: inline; }
       .tab .long.has-short { display: none; }
       .tab .short { display: inline; }
       .ov-head h1, .md h1 { font-size: 24px; }
@@ -550,7 +580,8 @@
       .md.daily table.dated td.date { order: -1; flex-basis: 100%; }
       .md.daily :is(ul.updates > li, table.stack tr):has(details.detail) { padding-right: 36px; }
       .md.daily details.detail > summary { width: 36px; min-height: 36px; top: 6px; justify-content: center; }
-      .md.daily details.detail > summary::after { content: none; }
+      .md.daily details.detail > summary::after,
+      .md.daily details.detail[open] > summary::after { content: none; }
       .md.daily details.detail > div { margin-right: -36px; }
       /* A table that compares numbers stacks too on a phone, every short cell with its column's name. */
       .md table.cmp, .md table.cmp tbody { display: block; }
@@ -909,6 +940,9 @@ function searchLines(md, report) {
   const isHeaderRule = (line) => isRow(line) && /^[\s|:-]+$/.test(line) && line.includes('-');
   const out = [];
   let fenced = false;
+  let inHighlights = false;
+  const hlName = typeof HIGHLIGHTS_HEADING !== 'undefined' ? HIGHLIGHTS_HEADING : 'Highlights';
+  const noHl = typeof NO_HIGHLIGHT !== 'undefined' ? NO_HIGHLIGHT : 'No item stands out today.';
   body.forEach((raw, i) => {
     // A code fence's own line (``` and its language) is not on the page; the code inside is, as written.
     if (/^\s*(```|~~~)/.test(raw)) {
@@ -921,6 +955,21 @@ function searchLines(md, report) {
       return;
     }
     if (isTitle(raw)) return;
+    if (/^##\s+/.test(raw)) {
+      const heading = raw.replace(/^##\s+/, '').trim();
+      inHighlights = heading === hlName;
+      if (inHighlights) {
+        // Skip an empty Highlights heading that hideEmptyHighlights removes from the rendered page.
+        let hasBody = false;
+        for (let j = i + 1; j < body.length; j++) {
+          const next = body[j].trim();
+          if (/^(#{1,6}\s|---+\s*$)/.test(next)) break;
+          const clean = next.replace(/^[-*]\s+/, '').trim();
+          if (clean && clean !== noHl) { hasBody = true; break; }
+        }
+        if (!hasBody) return;
+      }
+    }
     if (isRow(raw) && (isHeaderRule(raw) || isHeaderRule(body[i + 1] ?? ''))) return;
     for (const part of isRow(raw) ? raw.split('|') : [raw]) {
       // The page shows inline code as written (`https://<host>/api` keeps its <host>), so each
@@ -940,6 +989,15 @@ function searchLines(md, report) {
         .trim();
       // A bare ">" separates the banner's paragraphs (renderBanner): no text on the page.
       if (!text || /^[\s:—-]+$/.test(text) || text === '>') continue;
+      // Prose Highlights split into separate list items on daily pages; index per sentence so
+      // search never returns a cross-item match that findOnPage cannot highlight.
+      if (inHighlights && !/^\s*(#{1,6}|[-*]|>)/.test(raw) && !isRow(raw)) {
+        for (const s of text.split(/(?<=[.!?])\s+(?=\p{Lu})/u)) {
+          const t = s.trim();
+          if (t) out.push({ text: t, lower: t.toLowerCase() });
+        }
+        continue;
+      }
       out.push({ text, lower: text.toLowerCase() });
     }
   });
@@ -1273,6 +1331,54 @@ function weekPages(date) {
   return latestWeekly().map((x) => ({ id: x.id, date: x.entry.date }));
 }
 
+const SIDEBAR_GROUPS = [
+  { name: 'Data', ids: ['data-platforms', 'data-stack'] },
+  { name: 'AI', ids: ['ai-agents', 'ai-models'] },
+  { name: 'Policy', ids: ['policy'] },
+];
+
+function hydrateSidebarCounts(date) {
+  if (typeof DAILY_VIEW_SINCE !== 'undefined' && date < DAILY_VIEW_SINCE) return;
+  const todayUtc = new Date().toISOString().slice(0, 10);
+  dayFile(date, 'overview.json').then((overview) => {
+    const list = document.getElementById('tabList');
+    if (!overview || overview.version !== 1 || list?.dataset.date !== date) return;
+    const byId = new Map((overview.pages || []).map((p) => [p.id, p]));
+    list.querySelectorAll('a.tab[data-id]').forEach((a) => {
+      const id = a.dataset.id;
+      if (!id) return;
+      const p = byId.get(id);
+      if (!p) return;
+      const meta = a.querySelector('.tab-meta');
+      const countEl = a.querySelector('.tab-count');
+      const urgentEl = a.querySelector('.tab-urgent');
+      if (!meta || !countEl || !urgentEl) return;
+      if (p.itemCount > 0) {
+        countEl.textContent = String(p.itemCount);
+        countEl.hidden = false;
+        meta.hidden = false;
+      }
+      const sec = Number(p.securityCount) || 0;
+      const due = Array.isArray(p.deadlines)
+        ? p.deadlines.filter((d) => typeof d === 'string' && d >= todayUtc).length
+        : 0;
+      const urgentReasons = [];
+      if (sec > 0) urgentReasons.push(`${sec} security alert${sec === 1 ? '' : 's'}`);
+      if (due > 0) urgentReasons.push(`${due} imminent deadline${due === 1 ? '' : 's'}`);
+      if (urgentReasons.length) {
+        urgentEl.hidden = false;
+        urgentEl.title = urgentReasons.join(', ');
+        meta.hidden = false;
+      }
+      const label = LABELS[id] || id;
+      const parts = [label];
+      if (p.itemCount > 0) parts.push(`${p.itemCount} update${p.itemCount === 1 ? '' : 's'}`);
+      parts.push(...urgentReasons);
+      a.setAttribute('aria-label', parts.join(', '));
+    });
+  });
+}
+
 /** The bar's day, its arrows, the page list and the calendar's selected day, for the page shown. */
 function syncShell(date, report) {
   const { index, older, newer } = neighbours(date, report);
@@ -1309,18 +1415,40 @@ function syncShell(date, report) {
     if (!has) return `<span class="tab off" title="No ${escapeHtml(name)} page on ${escapeHtml(dayLabel(d, true))}">${labels}<span class="sr">, no page this day</span></span>`;
     // A weekly page of another day says which, off screen and on hover: its group's name has no date.
     const from = d === date ? '' : escapeHtml(dayLabel(d, d.slice(0, 4) !== date.slice(0, 4)));
+    const meta = id && d === date ? '<span class="tab-meta" hidden><span class="tab-urgent" hidden></span><span class="tab-count" hidden></span></span>' : '';
     return `<a class="tab" href="#${pageKey(d, id)}" data-id="${escapeHtml(id ?? '')}"${d === date && id === report ? ' aria-current="page"' : ''}${from ? ` title="${escapeHtml(name)} of ${from}"` : ''}>` +
-      `${labels}${from ? `<span class="sr">, ${from}</span>` : ''}</a>`;
+      `${labels}${meta}${from ? `<span class="sr">, ${from}</span>` : ''}</a>`;
   };
   const live = livePages();
+  const groupedIds = new Set(SIDEBAR_GROUPS.flatMap((g) => g.ids));
+  const extraLive = live.filter((id) => !groupedIds.has(id));
   const own = entry ? entry.reports.filter((id) => !WEEKLY.includes(id) && !live.includes(id)) : [];
-  const day = entry ? [tab(date, null, true), ...[...live, ...own].map((id) => tab(date, id, entry.reports.includes(id)))] : [];
   const week = weekPages(date);
-  document.getElementById('tabList').innerHTML =
-    `<div class="grp">${day.join('')}</div>` +
-    // The group's name has no date, which read as stale by the end of the week: "Weekly" for
-    // the day's own pages, "Latest weekly" for another day's.
-    (week.length ? `<div class="grp"><p class="grp-name">${week.every((w) => w.date === date) ? 'Weekly' : 'Latest weekly'}</p>${week.map((w) => tab(w.date, w.id, true)).join('')}</div>` : '');
+
+  const groupsHtml = [];
+  if (entry) {
+    groupsHtml.push(`<div class="grp">${tab(date, null, true)}</div>`);
+    for (const g of SIDEBAR_GROUPS) {
+      const ids = g.ids.filter((id) => live.includes(id));
+      if (!ids.length) continue;
+      groupsHtml.push(`<div class="grp"><p class="grp-name">${escapeHtml(g.name)}</p>${ids.map((id) => tab(date, id, entry.reports.includes(id))).join('')}</div>`);
+    }
+    if (extraLive.length) {
+      groupsHtml.push(`<div class="grp">${extraLive.map((id) => tab(date, id, entry.reports.includes(id))).join('')}</div>`);
+    }
+    if (own.length) {
+      groupsHtml.push(`<div class="grp"><p class="grp-name">Archive</p>${own.map((id) => tab(date, id, true)).join('')}</div>`);
+    }
+  }
+  if (week.length) {
+    groupsHtml.push(
+      `<div class="grp is-weekly"><p class="grp-name">${week.every((w) => w.date === date) ? 'Weekly' : 'Latest weekly'}</p>${week.map((w) => tab(w.date, w.id, true)).join('')}</div>`,
+    );
+  }
+  const tabList = document.getElementById('tabList');
+  tabList.dataset.date = date;
+  tabList.innerHTML = groupsHtml.join('');
+  if (entry) hydrateSidebarCounts(date);
 
   calDlg.querySelectorAll('a.cal-day').forEach((a) => {
     if (a.dataset.date === date) a.setAttribute('aria-current', 'date'); else a.removeAttribute('aria-current');
@@ -1398,22 +1526,115 @@ function readEdition(html, date) {
   return { title, body: box.innerHTML, hasBanner: !!alert };
 }
 
+const SAFE_INTERNAL_ROUTE = /^#\d{4}-\d{2}-\d{2}(?:\/[a-z0-9-]+(?:\/e[0-9a-z]+)?)?$/i;
+
+function daysBetweenIso(fromIso, toIso) {
+  if (typeof fromIso !== 'string' || typeof toIso !== 'string') return null;
+  const a = Date.parse(`${fromIso}T00:00:00Z`);
+  const b = Date.parse(`${toIso}T00:00:00Z`);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+  return Math.round((b - a) / 86400000);
+}
+
 /**
- * The day's page: its morning edition, with the pages, dates and other stories behind it under it.
- * A day without an edition has its highlights (highlights.json, also sent to Telegram) under a link to each
- * report, then the stories talked about elsewhere (talked-about.json). Coming up (coming-up.json)
- * goes beside the highlights on a wide screen, else after them, with its nearest date under the day.
+ * Appends subtle "In <Page> →" links after Morning Briefing paragraphs whose source links match a
+ * topic page entry. When `stripComingUp` is true (the Coming up rail is shown beside the article),
+ * removes the briefing's redundant `## Coming up` section so only one calendar appears.
+ */
+function enrichEditionBody(bodyHtml, editionLinks, stripComingUp = false) {
+  if (!bodyHtml) return bodyHtml;
+  const hasLinks = Boolean(editionLinks && Object.keys(editionLinks).length);
+  if (!hasLinks && !stripComingUp) return bodyHtml;
+  const tpl = document.createElement('template');
+  tpl.innerHTML = bodyHtml;
+  const root = tpl.content;
+  const lookup = (href) => {
+    if (!href || !hasLinks) return null;
+    if (Object.hasOwn(editionLinks, href)) return editionLinks[href];
+    const trimmed = href.replace(/\/+$/, '');
+    return Object.hasOwn(editionLinks, trimmed) ? editionLinks[trimmed] : null;
+  };
+  let inComingUp = false;
+  for (const el of [...root.children]) {
+    if (el.tagName === 'H2') {
+      inComingUp = el.textContent.trim().toLowerCase() === COMING_UP_HEADING.toLowerCase();
+      if (inComingUp && stripComingUp) el.remove();
+      continue;
+    }
+    if (inComingUp) {
+      if (stripComingUp) el.remove();
+      continue;
+    }
+    if (!hasLinks || !el.matches('p, ul, ol')) continue;
+    const blocks = el.matches('ul, ol') ? [...el.querySelectorAll('li')] : [el];
+    for (const block of blocks) {
+      const byPage = new Map();
+      for (const a of block.querySelectorAll('a[href]')) {
+        const matches = lookup(a.getAttribute('href'));
+        if (!Array.isArray(matches)) continue;
+        for (const m of matches) {
+          if (!m || !SAFE_INTERNAL_ROUTE.test(m.coverage) || !m.page || byPage.has(m.page)) continue;
+          byPage.set(m.page, m.coverage);
+        }
+      }
+      if (!byPage.size) continue;
+      const bar = document.createElement('p');
+      bar.className = 'ed-links';
+      bar.dataset.ui = '';
+      bar.innerHTML = [...byPage.entries()]
+        .map(([page, coverage]) => `<a href="${escapeHtml(coverage)}">In ${escapeHtml(LABELS[page] || page)} →</a>`)
+        .join('');
+      if (block.tagName === 'LI') block.append(bar);
+      else block.after(bar);
+    }
+  }
+  const box = document.createElement('div');
+  box.append(root);
+  return box.innerHTML;
+}
+
+/** Coming up rail: split by days from today into Next 7 days, Next 8–30 days, and Past dates (archive). */
+function renderComingUpAside(ups, date, when, link, todayIso = new Date().toISOString().slice(0, 10)) {
+  if (!ups.length) return '';
+  const withDays = ups.map((c) => ({ ...c, daysAway: daysBetweenIso(todayIso, c.date) }));
+  const near = withDays.filter((c) => c.daysAway !== null && c.daysAway >= 0 && c.daysAway <= 7);
+  const later = withDays.filter((c) => c.daysAway === null || c.daysAway > 7);
+  const past = withDays.filter((c) => c.daysAway !== null && c.daysAway < 0);
+  const row = (c, hidden = false) =>
+    `<li${hidden ? ' class="ov-later-extra" hidden' : ''}><span class="meta">${when(c)}<span>${escapeHtml(LABELS[c.page] || c.page)}</span></span>` +
+      `<span class="item-title">${link(c.link, c.title)}</span></li>`;
+  const nearHtml = near.length
+    ? `<div class="ov-up-bucket is-near"><h3 class="ov-subhead">Next 7 days</h3><ol class="items">${near.map((c) => row(c)).join('')}</ol></div>`
+    : '';
+  const extraCount = Math.max(0, later.length - 5);
+  const laterHtml = later.length
+    ? `<div class="ov-up-bucket"><h3 class="ov-subhead">Next 8–30 days</h3><ol class="items" id="comingUpLater">${later.map((c, i) => row(c, i >= 5)).join('')}</ol>` +
+      (extraCount ? `<button type="button" class="ov-later-btn" data-ov-later-toggle aria-expanded="false" aria-controls="comingUpLater">Show ${extraCount} more date${extraCount === 1 ? '' : 's'}</button>` : '') +
+      '</div>'
+    : '';
+  const pastHtml = past.length
+    ? `<div class="ov-up-bucket"><h3 class="ov-subhead">Passed</h3><ol class="items">${past.map((c) => row(c)).join('')}</ol></div>`
+    : '';
+  return `<aside class="ov-aside" aria-labelledby="comingUp"><h2 id="comingUp">${escapeHtml(COMING_UP_HEADING)}</h2>` +
+    `<p class="hint">Dates in the next 30 days, from every page.</p>${nearHtml}${laterHtml}${pastHtml}</aside>`;
+}
+
+/**
+ * The day's page: its morning edition with Coming up beside it on wide screens and Full coverage
+ * under it. A day without an edition groups each page's highlights by domain, with Coming up beside
+ * them and Also talked about below.
  */
 async function renderOverview(date) {
   const entry = DATES.find((d) => d.date === date);
   if (!entry) throw new Error('unknown date');
-  const [highlights, talkedFile, comingUp, entriesFile, editionFile] = await Promise.all([
-    ...['highlights.json', 'talked-about.json', 'coming-up.json', HIGHLIGHT_ENTRIES].map((name) => dayFile(date, name)),
+  const [highlights, talkedFile, comingUp, entriesFile, overview, editionFile] = await Promise.all([
+    ...['highlights.json', 'talked-about.json', 'coming-up.json', HIGHLIGHT_ENTRIES, 'overview.json'].map((name) => dayFile(date, name)),
     entry.daily ? editionHtml(date) : null,
   ]);
+  const edition = readEdition(editionFile, date);
   // Links from the JSON files reach this HTML without DOMPurify: only http(s) becomes a link.
   const link = (url, text) => /^https?:\/\//i.test(url) ? `<a href="${escapeHtml(url)}">${escapeHtml(text)}</a>` : escapeHtml(text);
-  const groups = entry.reports.map((id) => {
+  const renderGroup = (id) => {
     const href = `#${pageKey(date, id)}`;
     // A day before the page-id rename keys its highlights by the old file names.
     const own = highlights?.[entry.files[id]];
@@ -1434,22 +1655,30 @@ async function renderOverview(date) {
       ? `<ul class="headlines">${items.map(line).join('')}</ul>`
       : highlights ? '<p class="none">No highlights picked.</p>' : '';
     return `<section class="group"><h2><a href="${href}">${escapeHtml(LABELS[id] || id)}</a></h2>${lines}</section>`;
-  });
+  };
+  const domainDefs = [
+    ...SIDEBAR_GROUPS,
+    { name: 'This week', ids: WEEKLY },
+  ];
+  const groupedSet = new Set(domainDefs.flatMap((g) => g.ids));
+  const domainSections = domainDefs
+    .map((g) => {
+      const ids = g.ids.filter((id) => entry.reports.includes(id));
+      return ids.length
+        ? `<section class="ov-domain" aria-label="${escapeHtml(g.name)}"><p class="ov-domain-name">${escapeHtml(g.name)}</p>${ids.map(renderGroup).join('')}</section>`
+        : '';
+    })
+    .filter(Boolean);
+  const extraIds = entry.reports.filter((id) => !groupedSet.has(id));
+  if (extraIds.length) {
+    domainSections.push(
+      `<section class="ov-domain" aria-label="Archive"><p class="ov-domain-name">Archive</p>${extraIds.map(renderGroup).join('')}</section>`,
+    );
+  }
 
   const ups = Array.isArray(comingUp) ? comingUp : [];
   const when = (c) => typeof c.date === 'string' && ISO_DATE.test(c.date) ? timeHtml(c.date, date) : `<span>${escapeHtml(c.date)}</span>`;
-  let aside = '';
-  let next = '';
-  const upItems = '<ol class="items">' +
-    ups.map((c) => `<li><span class="meta">${when(c)}<span>${escapeHtml(LABELS[c.page] || c.page)}</span></span>` +
-      `<span class="item-title">${link(c.link, c.title)}</span></li>`).join('') +
-    '</ol>';
-  if (ups.length) {
-    aside = `<aside class="ov-aside" aria-labelledby="comingUp"><h2 id="comingUp">${escapeHtml(COMING_UP_HEADING)}</h2>` +
-      `<p class="hint">Dates in the next 30 days, from every page.</p>${upItems}</aside>`;
-    const more = ups.length > 1 ? ` <button type="button" class="nd-more">All ${ups.length} dates</button>` : '';
-    next = `<p class="next-date">${escapeHtml(COMING_UP_HEADING)}: ${when(ups[0])}${link(ups[0].link, ups[0].title)}${more}</p>`;
-  }
+  const aside = renderComingUpAside(ups, date, when, link);
 
   // Policy stories first; each keeps "Policy" in its meta line, for the Data & AI Policy reader.
   const talked = Array.isArray(talkedFile) ? talkedFile : [];
@@ -1473,29 +1702,28 @@ async function renderOverview(date) {
         `<span class="meta">${[b.source, b.date].filter((v) => typeof v === 'string' && v).map((v) => ` · ${escapeHtml(v)}`).join('')}</span></li>`).join('')}</ul>`
     : '';
 
-  const edition = readEdition(editionFile, date);
   if (edition) {
     const pageLink = (id) => `<li><a href="#${pageKey(date, id)}">${escapeHtml(LABELS[id] || id)}</a></li>`;
     const pages = entry.reports.filter((id) => !WEEKLY.includes(id)).map(pageLink).join('');
     const weekly = entry.reports.filter((id) => WEEKLY.includes(id)).map(pageLink).join('');
     const more = (heading, note, body) =>
       `<details class="more"><summary>${escapeHtml(heading)}<span>${note}</span></summary>${body}</details>`;
+    const body = enrichEditionBody(edition.body, overview?.version === 1 ? overview.editionLinks : null, Boolean(aside));
     return {
       html: '<header class="ov-head has-edition">' +
         (edition.title ? `<p class="dateline"><time datetime="${date}">${escapeHtml(dayLabel(date, true))}</time></p>` : '') +
         `<h1>${escapeHtml(edition.title || dayLabel(date, true))}</h1>${edition.hasBanner ? '' : banner}</header>` +
-        `<article class="edition">${edition.body}</article>` +
+        `<div class="ov"><div class="ov-main"><article class="edition">${body}</article>` +
         '<section class="behind" aria-labelledby="behind"><h2 id="behind">Full coverage</h2>' +
         (weekly ? `<ul class="behind-links"><li class="name">This week</li>${weekly}</ul>` : '') +
         (pages ? `<ul class="behind-links">${weekly ? '<li class="name">Today</li>' : ''}${pages}</ul>` : '') +
-        (ups.length ? more('Full calendar', `${ups.length} date${ups.length === 1 ? '' : 's'}, next ${when(ups[0])}`, upItems) : '') +
         (rows.length ? more(TALKED_ABOUT_HEADING, `${rows.length} stor${rows.length === 1 ? 'y' : 'ies'}`, talkBody) : '') +
-        '</section>',
+        `</section></div>${aside}</div>`,
     };
   }
 
-  const html = `<header class="ov-head"><h1>${escapeHtml(dayLabel(date, true))}</h1>${banner}${next}</header>` +
-    `<div class="ov"><div class="ov-main">${groups.join('')}</div>${aside}${talk}</div>`;
+  const html = `<header class="ov-head"><h1>${escapeHtml(dayLabel(date, true))}</h1>${banner}</header>` +
+    `<div class="ov"><div class="ov-main">${domainSections.join('')}</div>${aside}${talk}</div>`;
   return { html };
 }
 
@@ -1521,8 +1749,7 @@ function jumpTarget(root, text) {
   return best;
 }
 
-// A highlight remembers its text for the report it opens; the overview's "All N dates" goes to
-// Coming up; a report's "Back to the top" goes to its title.
+// A highlight remembers its text for the report it opens; a report's "Back to the top" goes to its title.
 document.getElementById('content').addEventListener('click', (e) => {
   const jump = e.target.closest('a[data-jump]');
   // Not a click that opens another tab or window: this page stays, and a later visit must not jump.
@@ -1536,10 +1763,20 @@ document.getElementById('content').addEventListener('click', (e) => {
     if (location.hash !== href) history.pushState(null, '', href);
     showEntry(href.split('/')[2]);
   }
-  if (e.target.closest('.nd-more')) {
-    const h = document.getElementById('comingUp');
-    h.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-    focusHeading(h);
+  const laterBtn = e.target.closest('[data-ov-later-toggle]');
+  if (laterBtn) {
+    const extras = [...document.querySelectorAll('#content .ov-later-extra')];
+    const showAll = extras.some((el) => el.hidden);
+    extras.forEach((el) => { el.hidden = !showAll; });
+    laterBtn.setAttribute('aria-expanded', String(showAll));
+    laterBtn.textContent = showAll ? 'Show fewer dates' : `Show ${extras.length} more date${extras.length === 1 ? '' : 's'}`;
+    if (showAll) {
+      const firstRevealed = extras[0]?.querySelector('a[href]') ?? extras[0];
+      if (firstRevealed) {
+        if (!firstRevealed.matches('a[href]')) firstRevealed.tabIndex = -1;
+        firstRevealed.focus({ preventScroll: true });
+      }
+    }
   }
   if (e.target.closest('.pager-top')) {
     window.scrollTo(0, 0);
@@ -2073,7 +2310,8 @@ function addToc(root) {
     .filter((h) => !h.closest('details:not(.fold)'));
   if (all.length < 2) return;
   let listed = all;
-  for (const tag of ['H4', 'H3']) if (listed.length > 12) listed = listed.filter((h) => h.tagName !== tag);
+  if (listed.length > 16) listed = listed.filter((h) => h.tagName !== 'H4');
+  if (listed.length > 28) listed = listed.filter((h) => h.tagName !== 'H3');
   // The hash holds the route, so scroll instead of linking to an anchor. The focus goes with
   // the reader: Tab then continues in the section, not in the list.
   const entry = (h) => {
@@ -2119,6 +2357,7 @@ function addToc(root) {
 
   // The section being read: the last heading above a line a little under the window's top. At
   // the page's end it is the last one, which may never scroll up to that line.
+  let prevHere = null;
   const spy = () => {
     let here = listed[0];
     if (tocPin?.isConnected) {
@@ -2137,6 +2376,18 @@ function addToc(root) {
       if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) here = listed.at(-1);
     }
     links.forEach((a, h) => a.classList.toggle('here', h === here));
+    // Keep the active TOC entry visible inside the independently scrolling desktop sidebar.
+    if (here !== prevHere) {
+      prevHere = here;
+      const active = links.get(here);
+      const side = document.getElementById('side');
+      if (active && side && side.scrollHeight > side.clientHeight) {
+        const sRect = side.getBoundingClientRect();
+        const aRect = active.getBoundingClientRect();
+        if (aRect.top < sRect.top + 16) side.scrollTop -= sRect.top + 16 - aRect.top;
+        else if (aRect.bottom > sRect.bottom - 16) side.scrollTop += aRect.bottom - (sRect.bottom - 16);
+      }
+    }
   };
   tocSpy = spy;
   spy();

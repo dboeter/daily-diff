@@ -1,5 +1,4 @@
 import type { VendorAction } from "../../data/vendors.ts";
-import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { GitHubRelease } from "../../core/github.ts";
 import type { HotIssue } from "../../core/hot-issues.ts";
@@ -11,7 +10,6 @@ import {
   tidyHighlights,
   MAX_HIGHLIGHTS,
   nestHeadings,
-  renderCandidates,
   renderOpenRouterUsage,
   renderPolicyTable,
   renderReportBar,
@@ -803,77 +801,6 @@ describe("renderTrendingTables", () => {
         `${TRENDS_REPORT.categoryHeader}\n| d/e | **+7** | — | 100 | An engine. |`,
     );
     expect(renderTrendingTables(base, new Map(), "data")).toBe("");
-  });
-});
-
-describe("renderCandidates", () => {
-  const tracked = [{ id: "claude-code", repo: "anthropics/claude-code", name: "Claude Code" }];
-
-  it("links the 🔥 repos in no config.yml section by the section their category fits, config lines collapsed", () => {
-    const md = renderCandidates(
-      [
-        { fullName: "Org/Fast-Agent", category: "coding_agent" },
-        { fullName: "ANTHROPICS/claude-code", category: "coding_agent" },
-        { fullName: "o/mux", category: "multi_agent" },
-        { fullName: "o/tool", category: "agent_tooling" },
-        { fullName: "o/jobs", category: "other_agent" },
-      ],
-      tracked,
-    );
-    expect(md).toBe(
-      `## ${TRENDS_REPORT.candidatesHeading}\n\n${TRENDS_REPORT.candidatesIntro}\n\n` +
-        "- `agents.repos`: [Org/Fast-Agent](https://github.com/Org/Fast-Agent)\n" +
-        "- `infra.repos`: [o/tool](https://github.com/o/tool)\n" +
-        `- ${TRENDS_REPORT.candidatesNoSection} [o/mux](https://github.com/o/mux), [o/jobs](https://github.com/o/jobs)\n\n` +
-        `<details><summary>${TRENDS_REPORT.candidatesConfig}</summary>\n\n` +
-        "`agents.repos`:\n\n```yaml\n    - id: fast-agent\n      repo: Org/Fast-Agent\n      name: Fast-Agent\n```\n\n" +
-        "`infra.repos`:\n\n```yaml\n    - id: tool\n      repo: o/tool\n      name: tool\n```\n\n</details>",
-    );
-  });
-
-  it("files 🔥 data repos under data_stack.repos, after the agent sections, leaving tracked ones out", () => {
-    const md = renderCandidates(
-      [
-        { fullName: "d/engine", category: "data_engines" },
-        { fullName: "o/agent", category: "coding_agent" },
-        { fullName: "d/flow", category: "data_pipelines" },
-        { fullName: "d/bi", category: "other_data" },
-        { fullName: "Apache/Airflow", category: "data_pipelines" },
-      ],
-      [...tracked, { id: "airflow", repo: "apache/airflow", name: "Apache Airflow" }],
-    );
-    expect(md.split("\n").filter((l) => l.startsWith("- "))).toEqual([
-      "- `agents.repos`: [o/agent](https://github.com/o/agent)",
-      "- `data_stack.repos`: [d/engine](https://github.com/d/engine), [d/flow](https://github.com/d/flow), " +
-        "[d/bi](https://github.com/d/bi)",
-    ]);
-    expect(md).toContain(
-      "`data_stack.repos`:\n\n```yaml\n    - id: engine\n      repo: d/engine\n      name: engine\n",
-    );
-    expect(md).not.toContain("Airflow");
-  });
-
-  it("files the 2026-10-26 harnesses and multi-agent systems under no section, not infra.repos", () => {
-    const candidates = JSON.parse(
-      fs.readFileSync(new URL("../fixtures/candidates-2026-10-26.json", import.meta.url), "utf-8"),
-    ) as Parameters<typeof renderCandidates>[0];
-    const lines = renderCandidates(candidates, tracked).split("\n");
-    const infra = lines.find((l) => l.startsWith("- `infra.repos`:")) ?? "";
-    const none = lines.find((l) => l.startsWith(`- ${TRENDS_REPORT.candidatesNoSection}`)) ?? "";
-    for (const r of ["ruvnet/ruflo", "paperclipai/paperclip", "alibaba/open-code-review", "DSH-APP/DSHA"]) {
-      expect(infra).not.toContain(r);
-      expect(none).toContain(r);
-    }
-  });
-
-  it("has no config lines when only unmatched repos remain, and is empty when every 🔥 repo is tracked", () => {
-    const md = renderCandidates([{ fullName: "o/jobs", category: "other_agent" }], tracked);
-    expect(md).toContain(`- ${TRENDS_REPORT.candidatesNoSection} [o/jobs]`);
-    expect(md).not.toContain("<details>");
-    expect(
-      renderCandidates([{ fullName: "anthropics/claude-code", category: "coding_agent" }], tracked),
-    ).toBe("");
-    expect(renderCandidates([], tracked)).toBe("");
   });
 });
 
