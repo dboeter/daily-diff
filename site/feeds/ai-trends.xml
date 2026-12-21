@@ -13,7 +13,1252 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-trends.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 20 Dec 2026 04:49:02 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 05:25:34 +0000</lastBuildDate>
+    <item>
+      <title>Trends 2026-12-21</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-21/trends</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-21/trends</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Trends 2026-12-21 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · ⬜ Weekly Diff · 🟫 Trends Agents &amp;amp; tools: 46 | Data tools: 48 | Models: 29 | Papers: 10 | Most discussed: 5 | Sources: GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to | Generated: 2026-12-21 05:18 UTC Highlights deepseek/deepseek-v4.1-flash-20261214 is #1 in OpenRouter usage on 2026-12-20, a one-day snapshot, with 110.12T tokens, 2.2× #2&amp;#39;s tokens. It wa...</description>
+      <content:encoded><![CDATA[<h1>Trends 2026-12-21</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-21">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-21/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-21/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-21/weekly">⬜ Weekly Diff</a> · <strong>🟫 Trends</strong></p>
+<blockquote>
+<p>Agents &amp; tools: 46 | Data tools: 48 | Models: 29 | Papers: 10 | Most discussed: 5 | Sources: GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to | Generated: 2026-12-21 05:18 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261214">deepseek/deepseek-v4.1-flash-20261214</a> is #1 in OpenRouter usage on 2026-12-20, a one-day snapshot, with 110.12T tokens, 2.2× #2&#39;s tokens. It was not ranked on last week&#39;s page. Its Hugging Face release, <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">deepseek-ai/DeepSeek-V4.1-Flash-1214</a>, is #1 in the Hub&#39;s trending order. It is a 763B image-text-to-text model under the MIT license.</li>
+<li><a href="https://github.com/unitycatalog/unitycatalog">unitycatalog/unitycatalog</a>, an open catalog for multi-modal data and AI assets, gained 722 stars (+20%) in 7 days to reach 4,328. That is the largest absolute and largest relative gain across the 6 data tool category tables.</li>
+<li><a href="http://arxiv.org/abs/2612.21906v1">Rethinking Vector Search in Databases with Local Indexes</a> presents DuckIR, which integrates PDX vector indexing deeply into DuckDB with one local index per row group. The authors report efficient ingestion at any scale and resilience to distribution drift. They also report parallelism of all operations and efficient queries that mix database and vector predicates.</li>
+</ul>
+<hr>
+<h2>Agents &amp; coding tools</h2>
+<h3>🚀 Agent &amp; coding tool radar</h3>
+<details><summary>How to read this</summary>
+
+<p>🆕 tools were created or listed in the last 14 days and appear first. OpenRouter tokens and npm downloads compare with the previous report when available. Ranks are among OpenRouter apps. GitHub growth is stars gained in seven days divided by the starting total.</p>
+</details>
+
+<table>
+<thead>
+<tr>
+<th align="left">Tool</th>
+<th align="right">Last 7 days</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://pi.dev/">pi</a></td>
+<td align="right"><strong>13.75T</strong> tokens (+46% vs previous week) · week #4 / month #5</td>
+<td align="left">Use a coding agent that is yours alone.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a></td>
+<td align="right"><strong>14.71T</strong> tokens (+17% vs previous week) · week #5 / month #4</td>
+<td align="left">Run a persistent, self-improving agent with cross-session memory, reusable skills, scheduled automations and subagents.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://strix.ai/">Strix</a></td>
+<td align="right"><strong>5.13T</strong> tokens (+65% vs previous week) · week #7 / month #9</td>
+<td align="left">Find and validate vulnerabilities in code, APIs and infrastructure, then open fix PRs.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://www.npmjs.com/package/@agimon-ai/po-agent">@agimon-ai/po-agent</a></td>
+<td align="right"><strong>25,962</strong> downloads</td>
+<td align="left">Build durable agents with sessions, a harness, a DB-agnostic <code>Storage</code> contract, in-memory storage and a conformance kit.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://openai.com/codex/">Codex</a></td>
+<td align="right"><strong>4.30T</strong> tokens (-1.9% vs previous week) · week #9 / month #7</td>
+<td align="left">Build and ship software with help from an AI coding agent.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></td>
+<td align="right"><strong>3.46T</strong> tokens · week #10 / month #10</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><a href="https://omp.sh/">omp</a></td>
+<td align="right"><strong>3.01T</strong> tokens (+6.9% vs previous week) · week #11 / month #11<br><strong>448,888</strong> downloads (+9.2% vs previous week)</td>
+<td align="left">Run a coding agent CLI with read, bash, edit and write tools plus session management.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://goose-docs.ai/">goose</a></td>
+<td align="right"><strong>770.4B</strong> tokens (+135% vs previous week) · week #21 / month #31</td>
+<td align="left">Use an open-source agent on desktop or terminal, or build agents into apps via the Open Intelligence Kit.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://claude.ai/code">Claude Code</a></td>
+<td align="right"><strong>15.88T</strong> tokens (-23% vs previous week) · week #3 / month #3</td>
+<td align="left">Plan and execute multi-file codebase changes, run tests and iterate on failures from natural language prompts.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://kilocode.ai/">Kilo Code</a></td>
+<td align="right"><strong>7.90T</strong> tokens (+33% vs previous week) · week #6 / month #6</td>
+<td align="left">Ship code with an open-source agent that works across VS Code, JetBrains and CLI.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://openclaw.ai/">OpenClaw</a></td>
+<td align="right"><strong>1.79T</strong> tokens (+0.1% vs previous week) · week #13 / month #13</td>
+<td align="left">Connect an agent to messaging apps to run commands, browse, manage files and send emails for you.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://docs.all-hands.dev/">OpenHands</a></td>
+<td align="right"><strong>1.33T</strong> tokens · week #15 / month #15</td>
+<td align="left">Delegate coding to an agent that runs commands, browses the web and calls APIs.</td>
+</tr>
+</tbody></table>
+<h3>🧑💻 Coding agents</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="right">Stars gained (7 days)</th>
+<th align="right">Growth</th>
+<th align="right">Total stars</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/PurpleDoubleD/locally-uncensored">PurpleDoubleD/locally-uncensored</a></td>
+<td align="right"><strong>+1,102</strong></td>
+<td align="right">+12%</td>
+<td align="right">10,012</td>
+<td align="left">Chat, generate images and video, and code with an agent in one local desktop app without Docker.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/useagenthq/useagent">useagenthq/useagent</a></td>
+<td align="right"><strong>+494</strong></td>
+<td align="right">+96%</td>
+<td align="right">1,006</td>
+<td align="left">Deploy self-hostable AI coworkers running Claude Code, Codex or OpenCode in cloud computers that ask before opening PRs.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/CodebuffAI/freebuff">CodebuffAI/freebuff</a></td>
+<td align="right"><strong>+293</strong></td>
+<td align="right">+2%</td>
+<td align="right">14,985</td>
+<td align="left">Code with a free AI agent across desktop, terminal and browser, deploy full-stack apps, and use the Buffy assistant.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/WhiteTowerAI/ohmygame">WhiteTowerAI/ohmygame</a></td>
+<td align="right"><strong>+247</strong></td>
+<td align="right">+3.9%</td>
+<td align="right">6,574</td>
+<td align="left">Make games with AI in one app with a game canvas and bring-your-own-key support.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/BytePioneer-AI/codex-host">BytePioneer-AI/codex-host</a></td>
+<td align="right"><strong>+200</strong></td>
+<td align="right">+4.9%</td>
+<td align="right">4,304</td>
+<td align="left">Coordinate multi-agent coding in a GUI with cross-harness delegation, group chats and cross-machine collaboration.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G">andrewngcanton-gif/MCP-SuperAssistant-G</a></td>
+<td align="right"><strong>+162</strong></td>
+<td align="right">+19%</td>
+<td align="right">1,008</td>
+<td align="left">Turn Gemini Web and Google AI Studio into a local MCP coding agent that edits projects and runs commands.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/AntigmaLabs/ante">AntigmaLabs/ante</a></td>
+<td align="right"><strong>+154</strong></td>
+<td align="right">+6.8%</td>
+<td align="right">2,431</td>
+<td align="left">Run a self-contained agent harness that works like Claude Code or Codex without their dependencies or model constraints.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/pulseaiclub/phi">pulseaiclub/phi</a></td>
+<td align="right"><strong>+54</strong></td>
+<td align="right">+5.3%</td>
+<td align="right">1,074</td>
+<td align="left">Code with a fast agent that supports an rpc plugin, sub-agents, sloppy edits and MCP.</td>
+</tr>
+</tbody></table>
+<h3>🧰 Agent harnesses &amp; frameworks</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="right">Stars gained (7 days)</th>
+<th align="right">Growth</th>
+<th align="right">Total stars</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/ccch1mneyyy/dsh-Go">ccch1mneyyy/dsh-Go</a></td>
+<td align="right"><strong>+14,410</strong></td>
+<td align="right">+27%</td>
+<td align="right">67,627</td>
+<td align="left">Run DeepSeek Harness locally on your phone and use it to remotely control your computer.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a></td>
+<td align="right"><strong>+2,263</strong></td>
+<td align="right">+19%</td>
+<td align="right">13,898</td>
+<td align="left">Give frontier models a minimal harness with one bash tool, a ~200-word prompt, self-managed context and cost meters.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/langbot-app/LangBot">langbot-app/LangBot</a></td>
+<td align="right"><strong>+1,952</strong></td>
+<td align="right">+8%</td>
+<td align="right">26,395</td>
+<td align="left">Deploy AI agent bots with workflows, knowledge and plugins across Discord, Slack, Telegram, WeChat, Feishu and more.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/chen9965/shift">chen9965/shift</a></td>
+<td align="right"><strong>+1,391</strong></td>
+<td align="right">—</td>
+<td align="right">1,392</td>
+<td align="left">Run competing patches in parallel, design tests independently and compare diffs in Git worktrees.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/1jehuang/jcode">1jehuang/jcode</a></td>
+<td align="right"><strong>+570</strong></td>
+<td align="right">+2.5%</td>
+<td align="right">23,164</td>
+<td align="left">Run heavy multi-agent development workflows on a high-performance coding agent harness.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/MiniMax-AI/minimax-code">MiniMax-AI/minimax-code</a></td>
+<td align="right"><strong>+380</strong></td>
+<td align="right">+11%</td>
+<td align="right">3,953</td>
+<td align="left">Use MiniMax&#39;s coding agent, designed to deliver intelligence under cost and attention constraints.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/converge-ai-labs/agent-foundation">converge-ai-labs/agent-foundation</a></td>
+<td align="right"><strong>+253</strong></td>
+<td align="right">+12%</td>
+<td align="right">2,430</td>
+<td align="left">Build, run and manage AI agents on your own infrastructure with durable execution and a management console.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/nanocodexyz/nanocode">nanocodexyz/nanocode</a></td>
+<td align="right"><strong>+228</strong></td>
+<td align="right">+22%</td>
+<td align="right">1,272</td>
+<td align="left">Run Codex, Claude, Antigravity and Pi from one <code>nc</code> binary, or embed the harness in Rust and WASM.</td>
+</tr>
+</tbody></table>
+<h3>🕸️ Multi-agent &amp; orchestration</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="right">Stars gained (7 days)</th>
+<th align="right">Growth</th>
+<th align="right">Total stars</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/stablyai/orca">stablyai/orca</a></td>
+<td align="right"><strong>+19,558</strong></td>
+<td align="right">+11%</td>
+<td align="right">199,764</td>
+<td align="left">Run a fleet of bots like Claude Code, Grok and Codex on your own subscription across desktop, mobile and remote.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/pingdotgg/t3code">pingdotgg/t3code</a></td>
+<td align="right"><strong>+6,707</strong></td>
+<td align="right">+6.7%</td>
+<td align="right">106,824</td>
+<td align="left">Control Claude Code, Codex and more from any computer or phone.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/paperclipai/paperclip">paperclipai/paperclip</a></td>
+<td align="right"><strong>+1,575</strong></td>
+<td align="right">+1.3%</td>
+<td align="right">123,374</td>
+<td align="left">Manage your agents at work with an open-source app.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/infinitary-labs/infinitary-apps">infinitary-labs/infinitary-apps</a></td>
+<td align="right"><strong>+499</strong></td>
+<td align="right">+40%</td>
+<td align="right">1,734</td>
+<td align="left">Work with a crew of AI agents in a desktop studio with iPhone and iPad companion apps.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/KettuAI/Kettu">KettuAI/Kettu</a></td>
+<td align="right"><strong>+468</strong></td>
+<td align="right">+42%</td>
+<td align="right">1,575</td>
+<td align="left">Run Claude Code, Codex, OpenCode, Pi and 40+ other coding agents side by side in one window.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/Tencent/LoopForge">Tencent/LoopForge</a></td>
+<td align="right"><strong>+258</strong></td>
+<td align="right">+3.8%</td>
+<td align="right">6,980</td>
+<td align="left">Orchestrate CodeBuddy, Codex and Claude Code through self-hosted scripted workflows with human approval gates.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/flyhero/antumi">flyhero/antumi</a></td>
+<td align="right"><strong>+90</strong></td>
+<td align="right">+7.1%</td>
+<td align="right">1,350</td>
+<td align="left">Run Claude Code, Codex and Cursor in parallel, track quotas, keep working when they run out, and delegate tasks.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/pibotspace/PiBot">pibotspace/PiBot</a></td>
+<td align="right"><strong>+55</strong></td>
+<td align="right">+5.7%</td>
+<td align="right">1,026</td>
+<td align="left">Run a local-first agent team on your computer that asks before risky actions, with Claude Code and Codex as bots.</td>
+</tr>
+</tbody></table>
+<h3>🔌 Agent tooling</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="right">Stars gained (7 days)</th>
+<th align="right">Growth</th>
+<th align="right">Total stars</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></td>
+<td align="right"><strong>+7,773</strong></td>
+<td align="right">+2.2%</td>
+<td align="right">353,995</td>
+<td align="left">Adopt agent skills for real engineers, taken straight from the author&#39;s <code>.agents</code> directory.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/mksglu/context-mode">mksglu/context-mode</a></td>
+<td align="right"><strong>+4,725</strong></td>
+<td align="right">+12%</td>
+<td align="right">43,348</td>
+<td align="left">Keep tool output out of your coding agent&#39;s context window using a sandbox and SQLite FTS5 search.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/openai/plugins">openai/plugins</a></td>
+<td align="right"><strong>+3,746</strong></td>
+<td align="right">+43%</td>
+<td align="right">12,485</td>
+<td align="left">Access OpenAI&#39;s plugins repository.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/google-gemini/gemini-skills">google-gemini/gemini-skills</a></td>
+<td align="right"><strong>+2,090</strong></td>
+<td align="right">+39%</td>
+<td align="right">7,487</td>
+<td align="left">Add agent skills for working with the Gemini API, SDK and model/agent interactions.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/Hithink-Tech-Org/Financial-API">Hithink-Tech-Org/Financial-API</a></td>
+<td align="right"><strong>+1,710</strong></td>
+<td align="right">+31%</td>
+<td align="right">7,283</td>
+<td align="left">Query official Tonghuashun A-share quotes, financial statements, indices and sectors via API, MCP, CLI or Python.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/kajisho5/ffmpeg-skill">kajisho5/ffmpeg-skill</a></td>
+<td align="right"><strong>+1,558</strong></td>
+<td align="right">+9.4%</td>
+<td align="right">18,188</td>
+<td align="left">Edit video locally from coding agents using 41 FFmpeg tools and an MCP server, without cloud services.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/allswebtech/hoprig">allswebtech/hoprig</a></td>
+<td align="right"><strong>+499</strong></td>
+<td align="right">+73%</td>
+<td align="right">1,186</td>
+<td align="left">Set up and maintain Claude Code and OpenCode on any machine, sync projects via GitHub, and manage them from a dashboard.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/openartifactsai/open-artifacts">openartifactsai/open-artifacts</a></td>
+<td align="right"><strong>+210</strong></td>
+<td align="right">+13%</td>
+<td align="right">1,767</td>
+<td align="left">Create and edit slides, designs, whiteboards, sheets and docs as agent-agnostic artifacts saved locally as plain files.</td>
+</tr>
+</tbody></table>
+<h3>🤖 Other agents</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="right">Stars gained (7 days)</th>
+<th align="right">Growth</th>
+<th align="right">Total stars</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a></td>
+<td align="right"><strong>+9,491</strong></td>
+<td align="right">+81%</td>
+<td align="right">21,230</td>
+<td align="left">Run an autonomous hacking agent for red team operations.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a></td>
+<td align="right"><strong>+3,706</strong></td>
+<td align="right">+1.4%</td>
+<td align="right">274,949</td>
+<td align="left">Run Nous Research&#39;s agent that grows with you.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Data tools</h2>
+<details><summary>How to read this</summary>
+
+<p>Open-source projects with at least 1,000 stars. Growth compares stars gained in seven days with the starting total. 🆕 marks projects created in the last 14 days.</p>
+</details>
+
+<h3>🔀 Pipelines &amp; orchestration</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="right">Stars gained (7 days)</th>
+<th align="right">Growth</th>
+<th align="right">Total stars</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/apache/airflow">apache/airflow</a></td>
+<td align="right"><strong>+78</strong></td>
+<td align="right">+0.2%</td>
+<td align="right">48,001</td>
+<td align="left">Author, schedule and monitor workflows programmatically.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/qiantongtech/qData">qiantongtech/qData</a></td>
+<td align="right"><strong>+71</strong></td>
+<td align="right">+5.9%</td>
+<td align="right">1,268</td>
+<td align="left">Integrate, develop, model, govern and serve data via APIs on a self-hosted, AI-native data platform.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/dagucloud/dagu">dagucloud/dagu</a></td>
+<td align="right"><strong>+53</strong></td>
+<td align="right">+1.1%</td>
+<td align="right">4,879</td>
+<td align="left">Orchestrate scripts, SSH commands and containers with declarative YAML from a single binary, without a database.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/kestra-io/kestra">kestra-io/kestra</a></td>
+<td align="right"><strong>+48</strong></td>
+<td align="right">+0.2%</td>
+<td align="right">30,557</td>
+<td align="left">Orchestrate event-driven workflows across data, infrastructure, business processes and AI agents with Git-versioned declarative YAML.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/slothflowlabs/duckle">slothflowlabs/duckle</a></td>
+<td align="right"><strong>+37</strong></td>
+<td align="right">+2.3%</td>
+<td align="right">1,625</td>
+<td align="left">Build DuckDB-based ETL/ELT pipelines on a visual canvas, in Python or in SQL, and self-host them anywhere.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/PrefectHQ/prefect">PrefectHQ/prefect</a></td>
+<td align="right"><strong>+34</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">24,361</td>
+<td align="left">Build resilient data pipelines in Python with a workflow orchestration framework.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/airbytehq/airbyte">airbytehq/airbyte</a></td>
+<td align="right"><strong>+28</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">22,557</td>
+<td align="left">Move data from APIs, databases and files to warehouses, lakes and AI applications through ELT pipelines.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/datajuicer/data-juicer">datajuicer/data-juicer</a></td>
+<td align="right"><strong>+24</strong></td>
+<td align="right">+0.3%</td>
+<td align="right">7,346</td>
+<td align="left">Process data for and with foundation models.</td>
+</tr>
+</tbody></table>
+<h3>🗄️ Query engines &amp; databases</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="right">Stars gained (7 days)</th>
+<th align="right">Growth</th>
+<th align="right">Total stars</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/duckdb/duckdb">duckdb/duckdb</a></td>
+<td align="right"><strong>+190</strong></td>
+<td align="right">+0.4%</td>
+<td align="right">44,192</td>
+<td align="left">Run high-performance analytical queries on an analytical database system.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/ModernRelay/omnigraph">ModernRelay/omnigraph</a></td>
+<td align="right"><strong>+93</strong></td>
+<td align="right">+2.7%</td>
+<td align="right">3,584</td>
+<td align="left">Store graphs natively on object storage with branching and a typed ontology.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/man-group/ArcticDB">man-group/ArcticDB</a></td>
+<td align="right"><strong>+82</strong></td>
+<td align="right">+2.7%</td>
+<td align="right">3,085</td>
+<td align="left">Store and query DataFrames in a serverless database built for the Python data science ecosystem.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/ClickHouse/ClickHouse">ClickHouse/ClickHouse</a></td>
+<td align="right"><strong>+66</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">51,640</td>
+<td align="left">Run real-time analytics on a database management system.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/apache/spark">apache/spark</a></td>
+<td align="right"><strong>+35</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">44,820</td>
+<td align="left">Process large-scale data with a unified analytics engine.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/apache/doris">apache/doris</a></td>
+<td align="right"><strong>+20</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">16,334</td>
+<td align="left">Run real-time analytics and hybrid search for AI agents in one database.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/trinodb/trino">trinodb/trino</a></td>
+<td align="right"><strong>+20</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">13,620</td>
+<td align="left">Query big data with a distributed SQL engine, formerly known as PrestoSQL.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/paradedb/paradedb">paradedb/paradedb</a></td>
+<td align="right"><strong>+19</strong></td>
+<td align="right">+0.2%</td>
+<td align="right">9,626</td>
+<td align="left">Combine application data, full-text search, vector retrieval and aggregations in Postgres via the <code>pg_search</code> extension.</td>
+</tr>
+</tbody></table>
+<h3>🧊 Lakehouse &amp; table formats</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="right">Stars gained (7 days)</th>
+<th align="right">Growth</th>
+<th align="right">Total stars</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/apache/gravitino">apache/gravitino</a></td>
+<td align="right"><strong>+35</strong></td>
+<td align="right">+1%</td>
+<td align="right">3,513</td>
+<td align="left">Build a geo-distributed, federated metadata lake with an open data catalog.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/rootSunc/CNEquity">rootSunc/CNEquity</a></td>
+<td align="right"><strong>+28</strong></td>
+<td align="right">+2.4%</td>
+<td align="right">1,213</td>
+<td align="left">Self-host a China A-share data lake with daily-updated datasets, point-in-time data and MCP for quant research.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/lakekeeper/lakekeeper">lakekeeper/lakekeeper</a></td>
+<td align="right"><strong>+16</strong></td>
+<td align="right">+1%</td>
+<td align="right">1,558</td>
+<td align="left">Serve an Apache Iceberg REST Catalog with access control, credential vending and audit for every engine.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/lance-format/lance">lance-format/lance</a></td>
+<td align="right"><strong>+15</strong></td>
+<td align="right">+0.2%</td>
+<td align="right">7,467</td>
+<td align="left">Convert Parquet to a multimodal lakehouse format for fast random access, vector indexes and data versioning.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/apache/paimon">apache/paimon</a></td>
+<td align="right"><strong>+9</strong></td>
+<td align="right">+0.3%</td>
+<td align="right">3,476</td>
+<td align="left">Build a realtime lakehouse with Flink and Spark for both streaming and batch operations.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/databendlabs/databend">databendlabs/databend</a></td>
+<td align="right"><strong>+8</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">9,538</td>
+<td align="left">Run analytics, search, AI and a Python sandbox in one warehouse on your own S3.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/apache/polaris">apache/polaris</a></td>
+<td align="right"><strong>+8</strong></td>
+<td align="right">+0.4%</td>
+<td align="right">2,149</td>
+<td align="left">Manage Apache Iceberg tables with an interoperable, open-source catalog.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/delta-io/delta">delta-io/delta</a></td>
+<td align="right"><strong>+8</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">9,112</td>
+<td align="left">Build a lakehouse queryable from Spark, PrestoDB, Flink, Trino and Hive with an open storage framework.</td>
+</tr>
+</tbody></table>
+<h3>🌊 Streaming</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="right">Stars gained (7 days)</th>
+<th align="right">Growth</th>
+<th align="right">Total stars</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/fluent/fluent-bit">fluent/fluent-bit</a></td>
+<td align="right"><strong>+17</strong></td>
+<td align="right">+0.2%</td>
+<td align="right">8,257</td>
+<td align="left">Process logs, metrics and traces on Linux, BSD, OSX and Windows.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/risingwavelabs/risingwave">risingwavelabs/risingwave</a></td>
+<td align="right"><strong>+10</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">9,470</td>
+<td align="left">Ingest, transform and serve event streams in real time for agentic AI.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/apache/flink">apache/flink</a></td>
+<td align="right"><strong>+9</strong></td>
+<td align="right">0%</td>
+<td align="right">26,534</td>
+<td align="left">Explore the source repository for Apache Flink.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/questdb/questdb">questdb/questdb</a></td>
+<td align="right"><strong>+8</strong></td>
+<td align="right">0%</td>
+<td align="right">17,612</td>
+<td align="left">Store and query time-series data in an open-source database.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/nisshi-io/solace-nisshi">nisshi-io/solace-nisshi</a></td>
+<td align="right"><strong>+6</strong></td>
+<td align="right">+0.3%</td>
+<td align="right">1,949</td>
+<td align="left">Run a Kafka-compatible broker backed by S3, PostgreSQL, SQLite, Apache Iceberg or Delta Lake.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/ag2ai/faststream">ag2ai/faststream</a></td>
+<td align="right"><strong>+5</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">5,412</td>
+<td align="left">Build async event-driven Python services on Kafka, RabbitMQ, NATS, Redis or MQTT with AsyncAPI docs and in-memory tests.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/ArroyoSystems/arroyo">ArroyoSystems/arroyo</a></td>
+<td align="right"><strong>+5</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">5,108</td>
+<td align="left">Process data streams with a distributed stream processing engine.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/numaproj/numaflow">numaproj/numaflow</a></td>
+<td align="right"><strong>+4</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">2,840</td>
+<td align="left">Run massively parallel data and streaming jobs on Kubernetes.</td>
+</tr>
+</tbody></table>
+<h3>🧭 Quality, catalogs &amp; lineage</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="right">Stars gained (7 days)</th>
+<th align="right">Growth</th>
+<th align="right">Total stars</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/unitycatalog/unitycatalog">unitycatalog/unitycatalog</a></td>
+<td align="right"><strong>+722</strong></td>
+<td align="right">+20%</td>
+<td align="right">4,328</td>
+<td align="left">Catalog multi-modal data and AI assets in an open catalog.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/open-metadata/OpenMetadata">open-metadata/OpenMetadata</a></td>
+<td align="right"><strong>+103</strong></td>
+<td align="right">+0.6%</td>
+<td align="right">16,133</td>
+<td align="left">Build trusted data context and business semantics for humans, AI assistants and agents.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/voxel51/fiftyone">voxel51/fiftyone</a></td>
+<td align="right"><strong>+25</strong></td>
+<td align="right">+0.2%</td>
+<td align="right">11,421</td>
+<td align="left">Refine high-quality datasets and visual AI models.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/feast-dev/feast">feast-dev/feast</a></td>
+<td align="right"><strong>+11</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">7,405</td>
+<td align="left">Run an open-source feature store for AI/ML.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/fivetran/great_expectations">fivetran/great_expectations</a></td>
+<td align="right"><strong>+9</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">11,997</td>
+<td align="left">Validate data so you always know what to expect from it.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/NVIDIA-NeMo/Curator">NVIDIA-NeMo/Curator</a></td>
+<td align="right"><strong>+9</strong></td>
+<td align="right">+0.5%</td>
+<td align="right">1,905</td>
+<td align="left">Preprocess and curate data at scale for LLMs.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/datacontract/datacontract-cli">datacontract/datacontract-cli</a></td>
+<td align="right"><strong>+6</strong></td>
+<td align="right">+0.5%</td>
+<td align="right">1,141</td>
+<td align="left">Test data contracts on Snowflake, Databricks, BigQuery, Kafka and more using the Open Data Contract Standard.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/featureform/featureform">featureform/featureform</a></td>
+<td align="right"><strong>+2</strong></td>
+<td align="right">+0.1%</td>
+<td align="right">1,990</td>
+<td align="left">Turn your existing data infrastructure into a virtual feature store.</td>
+</tr>
+</tbody></table>
+<h3>📊 Other data tools</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="right">Stars gained (7 days)</th>
+<th align="right">Growth</th>
+<th align="right">Total stars</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/apache/superset">apache/superset</a></td>
+<td align="right"><strong>+127</strong></td>
+<td align="right">+0.2%</td>
+<td align="right">76,045</td>
+<td align="left">Visualize and explore data on an open-source platform.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/Canner/WrenAI">Canner/WrenAI</a></td>
+<td align="right"><strong>+43</strong></td>
+<td align="right">+0.2%</td>
+<td align="right">18,594</td>
+<td align="left">Turn natural-language questions into governed SQL, charts and dashboards across 20+ data sources.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/opengeos/GeoLibre">opengeos/GeoLibre</a></td>
+<td align="right"><strong>+41</strong></td>
+<td align="right">+0.4%</td>
+<td align="right">9,373</td>
+<td align="left">Visualize and analyze geospatial data in the browser, on desktop, on mobile or in Jupyter notebooks.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/perspective-dev/perspective">perspective-dev/perspective</a></td>
+<td align="right"><strong>+26</strong></td>
+<td align="right">+0.2%</td>
+<td align="right">12,110</td>
+<td align="left">Visualize and analyze large or streaming datasets with a data visualization component.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/TableProApp/TablePro">TableProApp/TablePro</a></td>
+<td align="right"><strong>+22</strong></td>
+<td align="right">+0.3%</td>
+<td align="right">6,658</td>
+<td align="left">Manage databases with a native client for macOS, Linux, iPhone and iPad.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/evidence-dev/evidence">evidence-dev/evidence</a></td>
+<td align="right"><strong>+19</strong></td>
+<td align="right">+0.3%</td>
+<td align="right">7,210</td>
+<td align="left">Build interactive data visualizations with SQL and markdown as business intelligence as code.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/tobymao/sqlglot">tobymao/sqlglot</a></td>
+<td align="right"><strong>+17</strong></td>
+<td align="right">+0.2%</td>
+<td align="right">9,886</td>
+<td align="left">Parse and transpile SQL queries from Python.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/lightdash/lightdash">lightdash/lightdash</a></td>
+<td align="right"><strong>+15</strong></td>
+<td align="right">+0.2%</td>
+<td align="right">6,303</td>
+<td align="left">Explore analytics through agentic BI.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Candidates to track</h2>
+<p>These repos trended two weeks in a row and are not tracked, by the config.yml section they fit.</p>
+<ul>
+<li><code>agents.repos</code>: <a href="https://github.com/PurpleDoubleD/locally-uncensored">PurpleDoubleD/locally-uncensored</a>, <a href="https://github.com/CodebuffAI/freebuff">CodebuffAI/freebuff</a>, <a href="https://github.com/WhiteTowerAI/ohmygame">WhiteTowerAI/ohmygame</a>, <a href="https://github.com/BytePioneer-AI/codex-host">BytePioneer-AI/codex-host</a>, <a href="https://github.com/AntigmaLabs/ante">AntigmaLabs/ante</a></li>
+<li><code>infra.repos</code>: <a href="https://github.com/mksglu/context-mode">mksglu/context-mode</a>, <a href="https://github.com/openartifactsai/open-artifacts">openartifactsai/open-artifacts</a></li>
+<li><code>data_stack.repos</code>: <a href="https://github.com/qiantongtech/qData">qiantongtech/qData</a>, <a href="https://github.com/dagucloud/dagu">dagucloud/dagu</a>, <a href="https://github.com/kestra-io/kestra">kestra-io/kestra</a>, <a href="https://github.com/airbytehq/airbyte">airbytehq/airbyte</a>, <a href="https://github.com/ModernRelay/omnigraph">ModernRelay/omnigraph</a>, <a href="https://github.com/man-group/ArcticDB">man-group/ArcticDB</a>, <a href="https://github.com/ClickHouse/ClickHouse">ClickHouse/ClickHouse</a>, <a href="https://github.com/apache/gravitino">apache/gravitino</a>, <a href="https://github.com/rootSunc/CNEquity">rootSunc/CNEquity</a>, <a href="https://github.com/lakekeeper/lakekeeper">lakekeeper/lakekeeper</a>, <a href="https://github.com/lance-format/lance">lance-format/lance</a>, <a href="https://github.com/databendlabs/databend">databendlabs/databend</a>, <a href="https://github.com/fluent/fluent-bit">fluent/fluent-bit</a>, <a href="https://github.com/risingwavelabs/risingwave">risingwavelabs/risingwave</a>, <a href="https://github.com/apache/flink">apache/flink</a>, <a href="https://github.com/questdb/questdb">questdb/questdb</a>, <a href="https://github.com/ArroyoSystems/arroyo">ArroyoSystems/arroyo</a>, <a href="https://github.com/voxel51/fiftyone">voxel51/fiftyone</a>, <a href="https://github.com/feast-dev/feast">feast-dev/feast</a>, <a href="https://github.com/fivetran/great_expectations">fivetran/great_expectations</a>, <a href="https://github.com/NVIDIA-NeMo/Curator">NVIDIA-NeMo/Curator</a>, <a href="https://github.com/datacontract/datacontract-cli">datacontract/datacontract-cli</a>, <a href="https://github.com/apache/superset">apache/superset</a>, <a href="https://github.com/Canner/WrenAI">Canner/WrenAI</a>, <a href="https://github.com/opengeos/GeoLibre">opengeos/GeoLibre</a>, <a href="https://github.com/perspective-dev/perspective">perspective-dev/perspective</a>, <a href="https://github.com/TableProApp/TablePro">TableProApp/TablePro</a>, <a href="https://github.com/tobymao/sqlglot">tobymao/sqlglot</a></li>
+<li>No matching section: <a href="https://github.com/ccch1mneyyy/dsh-Go">ccch1mneyyy/dsh-Go</a>, <a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a>, <a href="https://github.com/langbot-app/LangBot">langbot-app/LangBot</a>, <a href="https://github.com/MiniMax-AI/minimax-code">MiniMax-AI/minimax-code</a>, <a href="https://github.com/stablyai/orca">stablyai/orca</a>, <a href="https://github.com/pingdotgg/t3code">pingdotgg/t3code</a>, <a href="https://github.com/paperclipai/paperclip">paperclipai/paperclip</a>, <a href="https://github.com/infinitary-labs/infinitary-apps">infinitary-labs/infinitary-apps</a>, <a href="https://github.com/KettuAI/Kettu">KettuAI/Kettu</a>, <a href="https://github.com/Tencent/LoopForge">Tencent/LoopForge</a>, <a href="https://github.com/flyhero/antumi">flyhero/antumi</a>, <a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a></li>
+</ul>
+<details><summary>config.yml lines to track one</summary>
+
+<p><code>agents.repos</code>:</p>
+<pre><code class="language-yaml">    - id: locally-uncensored
+      repo: PurpleDoubleD/locally-uncensored
+      name: locally-uncensored
+    - id: freebuff
+      repo: CodebuffAI/freebuff
+      name: freebuff
+    - id: ohmygame
+      repo: WhiteTowerAI/ohmygame
+      name: ohmygame
+    - id: codex-host
+      repo: BytePioneer-AI/codex-host
+      name: codex-host
+    - id: ante
+      repo: AntigmaLabs/ante
+      name: ante
+</code></pre>
+<p><code>infra.repos</code>:</p>
+<pre><code class="language-yaml">    - id: context-mode
+      repo: mksglu/context-mode
+      name: context-mode
+    - id: open-artifacts
+      repo: openartifactsai/open-artifacts
+      name: open-artifacts
+</code></pre>
+<p><code>data_stack.repos</code>:</p>
+<pre><code class="language-yaml">    - id: qdata
+      repo: qiantongtech/qData
+      name: qData
+    - id: dagu
+      repo: dagucloud/dagu
+      name: dagu
+    - id: kestra
+      repo: kestra-io/kestra
+      name: kestra
+    - id: airbyte
+      repo: airbytehq/airbyte
+      name: airbyte
+    - id: omnigraph
+      repo: ModernRelay/omnigraph
+      name: omnigraph
+    - id: arcticdb
+      repo: man-group/ArcticDB
+      name: ArcticDB
+    - id: clickhouse
+      repo: ClickHouse/ClickHouse
+      name: ClickHouse
+    - id: gravitino
+      repo: apache/gravitino
+      name: gravitino
+    - id: cnequity
+      repo: rootSunc/CNEquity
+      name: CNEquity
+    - id: lakekeeper
+      repo: lakekeeper/lakekeeper
+      name: lakekeeper
+    - id: lance
+      repo: lance-format/lance
+      name: lance
+    - id: databend
+      repo: databendlabs/databend
+      name: databend
+    - id: fluent-bit
+      repo: fluent/fluent-bit
+      name: fluent-bit
+    - id: risingwave
+      repo: risingwavelabs/risingwave
+      name: risingwave
+    - id: flink
+      repo: apache/flink
+      name: flink
+    - id: questdb
+      repo: questdb/questdb
+      name: questdb
+    - id: arroyo
+      repo: ArroyoSystems/arroyo
+      name: arroyo
+    - id: fiftyone
+      repo: voxel51/fiftyone
+      name: fiftyone
+    - id: feast
+      repo: feast-dev/feast
+      name: feast
+    - id: great_expectations
+      repo: fivetran/great_expectations
+      name: great_expectations
+    - id: curator
+      repo: NVIDIA-NeMo/Curator
+      name: Curator
+    - id: datacontract-cli
+      repo: datacontract/datacontract-cli
+      name: datacontract-cli
+    - id: superset
+      repo: apache/superset
+      name: superset
+    - id: wrenai
+      repo: Canner/WrenAI
+      name: WrenAI
+    - id: geolibre
+      repo: opengeos/GeoLibre
+      name: GeoLibre
+    - id: perspective
+      repo: perspective-dev/perspective
+      name: perspective
+    - id: tablepro
+      repo: TableProApp/TablePro
+      name: TablePro
+    - id: sqlglot
+      repo: tobymao/sqlglot
+      name: sqlglot
+</code></pre>
+</details>
+
+<hr>
+<h2>Models</h2>
+<h3>OpenRouter usage</h3>
+<p>Top models by tokens (prompt + completion) on OpenRouter on 2026-12-20, one day&#39;s snapshot. Last week: the model&#39;s rank on last week&#39;s page, new when it was not ranked there.</p>
+<table>
+<thead>
+<tr>
+<th align="right">#</th>
+<th align="left">Model</th>
+<th align="right">Tokens</th>
+<th align="center">Last week</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="left"><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261214">deepseek/deepseek-v4.1-flash-20261214</a></td>
+<td align="right">110.12T</td>
+<td align="center">new</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="left"><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261017">deepseek/deepseek-v4.1-flash-20261017</a></td>
+<td align="right">50.66T</td>
+<td align="center">1</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="left"><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20260910">deepseek/deepseek-v4.1-flash-20260910</a></td>
+<td align="right">11.61T</td>
+<td align="center">4</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="left"><a href="https://openrouter.ai/z-ai/glm-5.3-flash-20260826">z-ai/glm-5.3-flash-20260826</a></td>
+<td align="right">9.17T</td>
+<td align="center">2</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="left"><a href="https://openrouter.ai/anthropic/claude-opus-5.5-20260921">anthropic/claude-opus-5.5-20260921</a></td>
+<td align="right">8.91T</td>
+<td align="center">5</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="left"><a href="https://openrouter.ai/openai/gpt-6-luna-20260922">openai/gpt-6-luna-20260922</a></td>
+<td align="right">8.42T</td>
+<td align="center">7</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td align="left"><a href="https://openrouter.ai/tencent/hy4-flash-20261116">tencent/hy4-flash-20261116</a></td>
+<td align="right">6.34T</td>
+<td align="center">8</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="left"><a href="https://openrouter.ai/moonshotai/kimi-k3.1-pro-20261023">moonshotai/kimi-k3.1-pro-20261023</a></td>
+<td align="right">4.82T</td>
+<td align="center">6</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td align="left"><a href="https://openrouter.ai/typesafe/jev-1.13-20260917">typesafe/jev-1.13-20260917</a></td>
+<td align="right">4.25T</td>
+<td align="center">16</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td align="left"><a href="https://openrouter.ai/z-ai/glm-5.4-20261202">z-ai/glm-5.4-20261202</a></td>
+<td align="right">3.70T</td>
+<td align="center">20</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td align="left"><a href="https://openrouter.ai/meta/muse-ember-1.1-20261208">meta/muse-ember-1.1-20261208</a></td>
+<td align="right">3.69T</td>
+<td align="center">3</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td align="left"><a href="https://openrouter.ai/nvidia/nemotron-3.5-super-vl-20261015">nvidia/nemotron-3.5-super-vl-20261015</a></td>
+<td align="right">3.67T</td>
+<td align="center">new</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td align="left"><a href="https://openrouter.ai/typesafe/jev-1.14-20261014">typesafe/jev-1.14-20261014</a></td>
+<td align="right">3.61T</td>
+<td align="center">17</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td align="left"><a href="https://openrouter.ai/google/gemini-4-neon-20261118">google/gemini-4-neon-20261118</a></td>
+<td align="right">3.34T</td>
+<td align="center">13</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td align="left"><a href="https://openrouter.ai/anthropic/claude-sonnet-5.5-20260928">anthropic/claude-sonnet-5.5-20260928</a></td>
+<td align="right">3.31T</td>
+<td align="center">14</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td align="left"><a href="https://openrouter.ai/anthropic/claude-haiku-5.5-20261007">anthropic/claude-haiku-5.5-20261007</a></td>
+<td align="right">3.28T</td>
+<td align="center">12</td>
+</tr>
+<tr>
+<td align="right">17</td>
+<td align="left"><a href="https://openrouter.ai/minimax/minimax-m3.1-flash-20261019">minimax/minimax-m3.1-flash-20261019</a></td>
+<td align="right">3.21T</td>
+<td align="center">9</td>
+</tr>
+<tr>
+<td align="right">18</td>
+<td align="left"><a href="https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b-20260604">nvidia/nemotron-3-ultra-550b-a55b-20260604</a></td>
+<td align="right">2.91T</td>
+<td align="center">11</td>
+</tr>
+<tr>
+<td align="right">19</td>
+<td align="left"><a href="https://openrouter.ai/openai/gpt-6.2-sol-20261117">openai/gpt-6.2-sol-20261117</a></td>
+<td align="right">2.66T</td>
+<td align="center">18</td>
+</tr>
+</tbody></table>
+<h3>Hugging Face trending</h3>
+<p><em>Ranked by likes gained in the last 7 days; 🔥 also on last week&#39;s Trends page; quantised copies of a release share its row.</em></p>
+<table>
+<thead>
+<tr>
+<th align="right">#</th>
+<th align="left">Model</th>
+<th align="right">Likes (total)</th>
+<th align="right">Downloads (30 days)</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="left">🔥 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">deepseek-ai/DeepSeek-V4.1-Flash-1214</a> (+ <a href="https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF">unsloth/DeepSeek-V4.1-Flash-1214-GGUF</a>)</td>
+<td align="right">4,360</td>
+<td align="right">121,760</td>
+<td align="left">763B image-text-to-text model from DeepSeek AI, MIT license.</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="left"><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">mistralai/NemoChonk-Nano-95B-A7B-Preview</a></td>
+<td align="right">2,035</td>
+<td align="right">20,465</td>
+<td align="left">Preview image-text-to-text model from Mistral AI with &quot;95B-A7B&quot; in its name, other license.</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="left">🔥 <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a> (+ <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF">unsloth/Qwen4-35B-A3B-GGUF</a>, <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF">ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF</a>)</td>
+<td align="right">10,948</td>
+<td align="right">439,362</td>
+<td align="left">56B image-text-to-text model from Qwen, Apache-2.0 license.</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="left"><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">meta-models/Muse-Glimmer-1.5-30B</a> (+ <a href="https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF">unsloth/Muse-Glimmer-1.5-30B-GGUF</a>)</td>
+<td align="right">1,132</td>
+<td align="right">14,907</td>
+<td align="left">30B image-text-to-text model, Apache-2.0 license.</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="left"><a href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview">mistralai/NemoChonk-Flash-422B-A24B-Preview</a></td>
+<td align="right">757</td>
+<td align="right">5,548</td>
+<td align="left">Preview image-text-to-text model from Mistral AI with &quot;422B-A24B&quot; in its name, other license.</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="left"><a href="https://huggingface.co/apple/FLiTo">apple/FLiTo</a></td>
+<td align="right">656</td>
+<td align="right">0</td>
+<td align="left">Image-to-3D model from Apple, apple-amlr license.</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td align="left"><a href="https://huggingface.co/LoyalAI/loyal-6gb">LoyalAI/loyal-6gb</a></td>
+<td align="right">649</td>
+<td align="right">265,439</td>
+<td align="left">Text-generation model, Apache-2.0 license.</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="left"><a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B">nvidia/Nemotron-Labs-Cascade-3-30B-A3B</a></td>
+<td align="right">497</td>
+<td align="right">4,868</td>
+<td align="left">30B text-generation model from NVIDIA, other license.</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td align="left">🔥 <a href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash">ACE-Music/ACE-Music-V1-Flash</a></td>
+<td align="right">1,287</td>
+<td align="right">11,706</td>
+<td align="left">Text-to-audio model for music, other license.</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td align="left">🔥 <a href="https://huggingface.co/Lightricks/LTX-2.5">Lightricks/LTX-2.5</a></td>
+<td align="right">16,549</td>
+<td align="right">3,420,061</td>
+<td align="left">Image-to-video model from Lightricks, other license.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Research</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Paper</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="http://arxiv.org/abs/2612.25710v1">Helios: A Fast, Fresh, and Fault-Tolerant MySQL-Compatible HTAP System</a></td>
+<td align="left">Helios is a MySQL-compatible HTAP system that runs unmodified MySQL query nodes over one shared storage server, which validates transactions at commit time with epoch-based optimistic concurrency control, aiming to scale transactions and analytics while keeping both strictly serializable and fresh (no numeric results stated in the abstract excerpt).</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2612.21906v1">Rethinking Vector Search in Databases with Local Indexes</a></td>
+<td align="left">DuckIR integrates PDX vector indexing deeply into DuckDB with one local index per row group, and the authors report efficient ingestion at any scale, resilience to distribution drift, parallelism of all operations, and efficient queries that mix database and vector predicates.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2612.27532v1">Penro Loop: The Endless Ascent Inside a Finite Context Window</a></td>
+<td align="left">Penro Loop is a training-free context self-management method that lets the task-executing model manage its own context in agent loops, avoiding the cost of an ever-growing history and the detail loss of summary compression (no results stated in the abstract excerpt).</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2612.28911v1">Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech</a></td>
+<td align="left">ALICE (Project Alicization) is a modular full-duplex voice runtime that drafts speech speculatively, holds external writes until the user yields the floor, and delegates longer jobs to Claude Code or Codex over ACP, achieving the highest reported Full-Duplex-Bench scores on interruption response (90.5%), disfluent tool pass@1 (72.0%), and live dialogue (4.212/5), with 0.589 s p50 first audio.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2612.25716v1">PinPatch: Self-Evolving Agent Procedures that Learn from Failure without Self-Diagnosis</a></td>
+<td align="left">PinPatch lets executable procedures induced from demonstrations do most of the acting for small open LLM agents and learns from failure without verbalized self-diagnosis, using outcome-supervised probes on the frozen policy&#39;s hidden states to block episode-dooming actions, including ones that hand-written guards miss.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2612.24280v1">More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows</a></td>
+<td align="left">More Agents, More Echo shows that LLM multi-agent systems fall into the hidden-profile trap, following shared facts over facts only one agent knows and getting worse as agents are added, and traces this to &quot;echo,&quot; a self-created dependence among the agents&#39; messages.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2612.21852v1">Retrieve, Read, or Reason? Dynamic Action Trajectory Optimization for Multimodal Document Understanding</a></td>
+<td align="left">ATOM is a training-free inference-time framework that reformulates multimodal document understanding as action trajectory planning to address the &quot;Paradox of Path Length&quot; in long cross-modal reasoning chains over documents spanning hundreds of pages (no results stated in the abstract excerpt).</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2612.24625v1">CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers</a></td>
+<td align="left">CertMem targets long-term memory for LLM agents built on certain answers, showing that the usual single-winner conflict resolution breaks when evidence only partially orders fact versions or when a fact depends on another that has changed.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2612.18589v1">REGENUI-BENCH: Evaluating Elicitation and Revision in Generative Interfaces</a></td>
+<td align="left">ReGenUI-Bench is an interactive benchmark of 50 counterfactual stable/reversal task pairs that tests whether generative UI agents elicit hidden constraints and keep decisions correct when requirements are revised mid-task.</td>
+</tr>
+<tr>
+<td align="left"><a href="http://arxiv.org/abs/2612.19732v1">Yimao: Goal-Centered Agents for Long-Horizon Tasks in Open Environments</a></td>
+<td align="left">Yimao is a goal-centered agent framework for long-horizon tasks that separates persistent goal control from local execution, using an external dynamic goal tree and a two-way Goal-Action loop to counter goal drift and false completion (no results stated in the abstract excerpt).</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Most discussed</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://www.designboom.com/technology/radio-ga-ga-smartphone-screens-analog-dials-e-ink-display-ai-audio/">Radio ga ga replaces screens with analog dials and e-ink display for AI audio</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50888828">74 points, 50 comments</a></td>
+<td align="left">The Radio ga ga design uses analog dials and an e-ink display instead of screens for AI audio, framing agentic AI as a shared domestic appliance.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://brandur.org/fragments/db-rankings">I built an alternative DB ranking</a></td>
+<td align="left">Lobste.rs</td>
+<td align="left"><a href="https://lobste.rs/s/8g76cz/i_built_alternative_db_ranking">12 points, 3 comments</a></td>
+<td align="left">The author built an alternative database ranking with more transparent scoring, saying they do not think the most widely known DB rankings site is trustworthy.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://dev.to/shubham399/why-my-documenter-agent-starts-from-the-diff-then-checks-its-own-draft-3pbm">Why my documenter agent starts from the diff, then checks its own draft</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/shubham399/why-my-documenter-agent-starts-from-the-diff-then-checks-its-own-draft-3pbm">20 reactions, 78 comments</a></td>
+<td align="left">The author describes a documenter agent that updates every document a change touches and checks its own draft against the code, writing docs only after QA passes.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://dev.to/robinamirbahar/debugging-the-on-call-agent-how-sentry-agent-tracing-caught-a-99-token-explosion-and-silent-retry-1ig7">Debugging the On-Call Agent: How Sentry Agent Tracing Caught a 99% Token Explosion and Silent Retry Loop</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/robinamirbahar/debugging-the-on-call-agent-how-sentry-agent-tracing-caught-a-99-token-explosion-and-silent-retry-1ig7">16 reactions, 58 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><a href="https://dev.to/shubham399/why-my-qa-agent-says-invalid-when-the-tests-pass-and-what-it-caught-2p3f">Why my QA agent says INVALID when the tests pass, and what it caught</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/shubham399/why-my-qa-agent-says-invalid-when-the-tests-pass-and-what-it-caught-2p3f">15 reactions, 39 comments</a></td>
+<td align="left">The author explains how their QA agent checks both code and tests and returns one of three verdicts, including why it can say INVALID when tests pass. A one-line rule replaced its Sonnet reviewer.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Signals</h2>
+<p>Across the 5 agent category tables (34 rows), measured by stars gained in the last 7 days, the largest absolute gain is <a href="https://github.com/stablyai/orca">stablyai/orca</a> (🕸️ Multi-agent &amp; orchestration, row 1) at 199,764 (+19,558, +11%). The largest relative gain is <a href="https://github.com/useagenthq/useagent">useagenthq/useagent</a> (🧑💻 Coding agents, row 2) at 1,006 (+494, +96%). The two leaders sit at different scales: orca&#39;s gain comes on a total of 199,764 stars, while useagent&#39;s comes on a total of 1,006.</p>
+<p>In the Agent &amp; coding tool radar&#39;s OpenRouter rows, the most tokens in the last 7 days went to <a href="https://claude.ai/code">Claude Code</a> (row 9), with 15.88T tokens/week. That figure is 23% lower than the previous week. Claude Code ranks week #3 and month #3 among OpenRouter apps.</p>
+<p>Across the 6 data tool category tables (48 rows), measured by stars gained in the last 7 days, the largest absolute and largest relative gain is <a href="https://github.com/unitycatalog/unitycatalog">unitycatalog/unitycatalog</a> (🧭 Quality, catalogs &amp; lineage, row 1) at 4,328 (+722, +20%). The project added 722 stars in the window on a total that now stands at 4,328.</p>
+<p>OpenRouter usage on 2026-12-20 is a one-day snapshot. #1 is <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261214">deepseek/deepseek-v4.1-flash-20261214</a> with 110.12T tokens, and #2 is <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261017">deepseek/deepseek-v4.1-flash-20261017</a> with 50.66T (#1 has 2.2× #2&#39;s tokens). The 20261214 version was not ranked on last week&#39;s page. The 20261017 version moved from #1 on last week&#39;s page to #2 in this snapshot.</p>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Trends 2026-12-14</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-14/trends</link>
