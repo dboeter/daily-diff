@@ -1,0 +1,68 @@
+name: Site preview
+
+# Builds the published site with the PR's code from the committed digests/ (scripts/preview-site.sh),
+# checks that the newest day's pages render, and uploads the site and screenshots of each page as
+# the artifact site-preview-pr<number>. No secrets and no LLM call, so it runs for fork PRs too.
+# To browse the preview: download the artifact, unzip it and serve site/ with any static server
+# (for example `python3 -m http.server -d site`). The pipeline's own output is not rebuilt here:
+# that is scripts/replay.ts.
+on:
+  pull_request:
+    paths:
+      - "site/**"
+      - "scripts/build-site.sh"
+      - "scripts/preview-site.sh"
+      - "scripts/site-data.ts"
+      - "src/reports/site-data.ts"
+      - "src/reports/overview-data.ts"
+      - "src/reports/markdown.ts"
+      - "src/core/strings.ts"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/site-preview.yml"
+
+permissions:
+  contents: read
+
+# A newer push to the same PR replaces the running preview.
+concurrency:
+  group: site-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # GitHub's Ubuntu runners have Google Chrome, jq and python3 installed.
+      - name: Build the site and render its pages
+        run: bash scripts/preview-site.sh preview
+
+      - name: Upload the preview
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-preview-pr${{ github.event.pull_request.number }}
+          path: preview
+          retention-days: 14
+
+      - name: Summary
+        if: always() && steps.upload.outputs.artifact-url
+        run: |
+          {
+            echo "### Site preview"
+            echo
+            echo "[Download the site and screenshots](${{ steps.upload.outputs.artifact-url }}). Serve \`site/\` with any static server to browse it."
+          } >> "$GITHUB_STEP_SUMMARY"

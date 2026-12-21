@@ -26,6 +26,7 @@ pnpm format         # Prettier --write src scripts
 pnpm format:check   # Prettier --check src scripts
 pnpm readme         # regenerate README's tracked-repo tables from config.yml (--check: fail if stale)
 pnpm site           # assemble the published site (site/ + digests/) in dist/site, for a local preview (needs jq)
+bash scripts/preview-site.sh  # build the site, render the newest day's pages headless, save screenshots in dist/preview (the "Site preview" PR check)
 pnpm feeds:check    # fetch every data.feeds and data.community source and list status and item count (also the "Check feeds" workflow)
 ```
 
