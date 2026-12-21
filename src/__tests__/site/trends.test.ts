@@ -129,3 +129,44 @@ it("indexes the text readers see, with separate figures and no stale archive lab
   expect(lines).toContain("Runs locally.");
   expect(lines.join(" ")).not.toMatch(/TypeScript|vs previous week|org\/editor runs/);
 });
+
+it("mounts section filter toolbar via enhanceTrendsView without affecting presentTrends", () => {
+  const root = document.createElement("article");
+  root.innerHTML = marked.parse(
+    `## Highlights\n\n- Highlight one.\n\n## Agents & coding tools\n\nBody A.\n\n## Data tools\n\nBody B.\n\n## Signals\n\nBody C.`,
+    { async: false },
+  );
+  const ctx: {
+    root: HTMLElement;
+    document: Document;
+    resetTrendsFilter?: (r: HTMLElement) => void;
+  } = { root, document };
+  runInNewContext(
+    readFileSync("site/trends.js", "utf8") + "\npresentTrends(root); enhanceTrendsView(root);",
+    ctx,
+  );
+  const toolbar = root.querySelector(".trends-toolbar[data-ui]");
+  expect(toolbar).not.toBeNull();
+  expect(toolbar?.querySelector(".tr-jump")?.textContent).toBe("Jump to Signals ↓");
+
+  // Filter to Data tools
+  const dataBtn = [...toolbar!.querySelectorAll<HTMLButtonElement>(".tr-filter")].find(
+    (b) => b.textContent === "Data tools",
+  )!;
+  dataBtn.click();
+  const headings = [...root.querySelectorAll(":scope > h2")];
+  expect(headings.find((h) => h.textContent === "Highlights")?.classList.contains("filter-hidden")).toBe(
+    false,
+  );
+  expect(
+    headings.find((h) => h.textContent === "Agents & coding tools")?.classList.contains("filter-hidden"),
+  ).toBe(true);
+  expect(headings.find((h) => h.textContent === "Data tools")?.classList.contains("filter-hidden")).toBe(
+    false,
+  );
+
+  ctx.resetTrendsFilter!(root);
+  expect(
+    headings.find((h) => h.textContent === "Agents & coding tools")?.classList.contains("filter-hidden"),
+  ).toBe(false);
+});

@@ -177,7 +177,7 @@
     .grp + .grp { margin-top: 20px; }
     .grp-name { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
     .tab {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 5px 10px; margin-left: -10px; border-radius: 6px;
       font-size: 15px; text-decoration: none; white-space: nowrap;
     }
@@ -186,6 +186,10 @@
     /* A live page this day has not got: in its place, not a link. */
     .tab.off { color: var(--off); }
     .tab .short { display: none; }
+    .tab-meta { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; }
+    .tab-count { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .tab-urgent { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+    .filter-hidden { display: none !important; }
 
     /* ── The contents of a long report, under the page list ── */
     #rail:empty { display: none; }
@@ -257,16 +261,135 @@
     .group + .group { margin-top: 20px; }
     .group h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
     .group .none { font-size: 14px; color: var(--muted); }
-    .ov-aside h2, .talk h2 { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
-    .ov-aside, .talk { margin-top: 40px; }
-    @media (min-width: 1240px) {
+    .ov-aside h2, .talk h2, .ov-rail h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .ov-aside, .talk { margin-top: 32px; }
+    .ov-workspace { display: flex; flex-direction: column; gap: 32px; margin-top: 24px; min-width: 0; }
+    .ov-main { min-width: 0; display: flex; flex-direction: column; gap: 36px; }
+    .ov-rail { min-width: 0; display: flex; flex-direction: column; gap: 28px; margin-top: 0; }
+    @media (min-width: 1200px) {
       .ov { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 32px; }
+      .ov.ov-workspace { grid-template-columns: minmax(0, var(--measure)) minmax(220px, 1fr); grid-template-rows: auto; gap: 0 32px; align-items: start; }
+      .ov.ov-workspace.no-rail { grid-template-columns: minmax(0, var(--measure)); }
       .ov-main, .talk { grid-column: 1; }
       .ov-aside { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+      .ov.ov-workspace .ov-aside { grid-row: 1; }
       .ov-aside .items > li { padding: 8px 0; }
       .ov-aside .item-title { font-size: 14px; }
       .next-date { display: none; }
     }
+
+    /* ── Structured Overview sections ── */
+    .ov-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rule);
+      background: var(--surface); color: var(--muted);
+      font-size: 12px; font-weight: 500; line-height: 1.4; white-space: nowrap; text-decoration: none;
+    }
+    a.ov-pill:hover { color: var(--text); border-color: var(--link); }
+    .ov-pill-page { color: var(--text); background: var(--raised); }
+    .ov-pill-amber { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 45%, var(--rule)); background: color-mix(in srgb, var(--amber) 12%, var(--surface)); }
+    .ov-pill-alert { color: var(--alert); border-color: var(--alert); background: var(--alert-bg); font-weight: 600; }
+    .ov-pill-accent { color: var(--link); border-color: color-mix(in srgb, var(--link) 45%, var(--rule)); background: color-mix(in srgb, var(--link) 10%, var(--surface)); }
+    .ov-pill-muted { color: var(--muted); }
+
+    .ov-urgent {
+      margin-top: 18px; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--amber) 45%, var(--rule));
+      border-left: 4px solid var(--amber); border-radius: 0 8px 8px 0;
+      background: color-mix(in srgb, var(--amber) 8%, var(--surface)); max-width: var(--measure);
+    }
+    .ov-urgent-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+    .ov-urgent-head h2 { font-size: 15px; font-weight: 600; color: var(--text); }
+    .ov-urgent-count { font-family: var(--mono); font-size: 12px; color: var(--amber); font-weight: 600; }
+    .ov-urgent-all {
+      margin-left: auto; background: none; border: 0; padding: 2px 0; cursor: pointer;
+      color: var(--link); font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .ov-urgent-all:hover { color: var(--text); }
+    .ov-att-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .ov-att-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; font-size: 14px; }
+    .ov-att-title { flex: 1 1 220px; min-width: 0; font-weight: 500; }
+    .ov-att-jump { font-size: 13px; color: var(--link); white-space: nowrap; text-decoration: none; margin-left: auto; }
+    .ov-att-jump:hover { text-decoration: underline; }
+
+    .ov-briefing .edition { margin-top: 0; }
+    .ed-links { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 16px; }
+    .edition li .ed-links { margin: 6px 0 4px; }
+    .ed-chip {
+      display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+      border: 1px solid var(--rule); background: var(--surface); color: var(--link);
+      font-size: 12px; font-weight: 500; text-decoration: none; line-height: 1.5;
+    }
+    .ed-chip:hover { background: var(--raised); border-color: var(--link); }
+    .ed-chip.is-urgent { border-color: color-mix(in srgb, var(--amber) 45%, var(--rule)); color: var(--amber); }
+
+    .ov-domains h2, .ov-explore-head h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 12px; }
+    .ov-domain-group + .ov-domain-group { margin-top: 20px; }
+    .ov-domain-label { font-family: var(--mono); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px; }
+    .ov-domain-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+    .ov-page-card {
+      background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 10px; min-width: 0;
+    }
+    .ov-page-card.is-quiet { background: var(--bg); border-style: dashed; }
+    .ov-page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+    .ov-page-head h3 { font-size: 16px; font-weight: 600; margin: 0; }
+    .ov-page-title { font-size: 15px; font-weight: 600; color: var(--muted); }
+    .ov-page-link { color: var(--text); text-decoration: none; }
+    .ov-page-link:hover { color: var(--link); text-decoration: underline; }
+    .ov-page-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ov-page-card ul.headlines > li { font-size: 15px; padding: 9px 0; }
+    .ov-page-card ul.headlines > li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .ov-page-card ul.headlines > li:first-child { padding-top: 2px; }
+    .ov-page-card .none, .ov-page-quiet { font-size: 13px; color: var(--muted); }
+
+    .ov-explore-bar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .ov-chips, .dt-filters, .tr-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ov-chip, .dt-filter, .tr-filter, .dt-jump, .dt-summaries, .tr-jump, .ov-more-btn {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 11px;
+      border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--text);
+      font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none;
+    }
+    .ov-chip:hover, .dt-filter:hover, .tr-filter:hover, .dt-jump:hover, .dt-summaries:hover, .tr-jump:hover, .ov-more-btn:hover {
+      background: var(--raised); border-color: var(--link);
+    }
+    .ov-chip[aria-pressed="true"], .dt-filter[aria-pressed="true"], .tr-filter[aria-pressed="true"] {
+      background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600;
+    }
+    .ov-search-row { display: flex; align-items: center; gap: 8px; }
+    .ov-filter-input {
+      flex: 1; min-width: 0; height: 36px; padding: 0 12px;
+      border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px;
+    }
+    .ov-filter-clear {
+      height: 36px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 6px;
+      background: var(--surface); color: var(--muted); cursor: pointer; font-size: 13px;
+    }
+    .ov-filter-clear:hover { color: var(--text); background: var(--raised); }
+    .ov-explore-status { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .ov-feed { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .ov-item {
+      background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 6px; min-width: 0;
+    }
+    .ov-item.is-urgent { border-left: 3px solid var(--amber); }
+    .ov-item-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ov-item-title { font-size: 15px; font-weight: 600; line-height: 1.4; }
+    .ov-item-summary { font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .ov-item-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; font-size: 13px; color: var(--muted); }
+    .ov-item-meta { display: flex; flex-wrap: wrap; gap: 0 10px; }
+    .ov-item-meta time { font-family: var(--mono); }
+    .ov-item-actions { display: inline-flex; flex-wrap: wrap; gap: 12px; margin-left: auto; }
+    .ov-item-jump { color: var(--link); font-weight: 500; text-decoration: none; }
+    .ov-item-jump:hover { text-decoration: underline; }
+    .ov-empty { padding: 18px; border: 1px dashed var(--rule); border-radius: 8px; color: var(--muted); font-size: 14px; }
+    .ov-explore-more { margin-top: 12px; }
+
+    .ov-rail-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; }
+    .ov-up-bucket + .ov-up-bucket { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); }
+    .ov-subhead { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .ov-up-bucket.is-near .ov-subhead { color: var(--amber); }
+    .ov-rel-muted { font-size: 12px; color: var(--muted); }
+    .ov-later-btn { margin-top: 10px; }
 
     /* ── The morning edition (daily.md): the overview as one short article, what is behind it folded under it ── */
     .dateline { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 8px; }
@@ -437,7 +560,53 @@
     .md.daily :is(ul.updates > li, table.stack tr):has(details.detail) { padding-right: 84px; }
     .md.daily details.detail > summary { position: absolute; top: 10px; right: 0; padding: 2px 0; font-size: 13px; color: var(--muted); }
     .md.daily details.detail > summary::after { content: 'Details'; }
+    .md.daily details.detail[open] > summary::after { content: 'Hide'; }
     .md.daily details.detail > div { padding-top: 6px; margin-right: -84px; font-size: 16px; line-height: 1.6; }
+    /* CSS-only semantic signal pills and urgency countdowns (no extra inline text nodes). */
+    .md.daily td.title[data-signals]::before,
+    .md.daily ul.updates > li .headline[data-signals]::before {
+      content: attr(data-signals);
+      display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 4px;
+      font-size: 12px; font-weight: 600; line-height: 1.4; vertical-align: 1px;
+      border: 1px solid var(--rule); background: var(--surface); color: var(--muted);
+    }
+    .md.daily tr[data-signal-breaking="1"] td.title[data-signals]::before,
+    .md.daily li[data-signal-breaking="1"] .headline[data-signals]::before {
+      border-color: color-mix(in srgb, var(--amber) 45%, var(--rule));
+      color: var(--amber); background: color-mix(in srgb, var(--amber) 12%, var(--surface));
+    }
+    .md.daily tr[data-signal-security="1"] td.title[data-signals]::before,
+    .md.daily li[data-signal-security="1"] .headline[data-signals]::before {
+      border-color: var(--alert); color: var(--alert); background: var(--alert-bg);
+    }
+    .md.daily tr[data-signal-ai="1"]:not([data-signal-breaking="1"]):not([data-signal-security="1"]) td.title[data-signals]::before,
+    .md.daily li[data-signal-ai="1"]:not([data-signal-breaking="1"]):not([data-signal-security="1"]) .headline[data-signals]::before {
+      border-color: color-mix(in srgb, var(--link) 45%, var(--rule));
+      color: var(--link); background: color-mix(in srgb, var(--link) 10%, var(--surface));
+    }
+    .md.daily table.dated td.date[data-countdown]::after {
+      content: attr(data-countdown);
+      display: block; width: fit-content; margin: 2px 0 0; padding: 0 6px; border-radius: 4px;
+      font-family: var(--sans); font-size: 11px; font-weight: 600; line-height: 1.45;
+      border: 1px solid var(--rule); color: var(--muted); background: var(--surface);
+    }
+    .md.daily table.dated tr[data-urgency="soon"] td.date[data-countdown]::after {
+      border-color: color-mix(in srgb, var(--amber) 45%, var(--rule));
+      color: var(--amber); background: color-mix(in srgb, var(--amber) 12%, var(--surface));
+    }
+    .daily-toolbar, .trends-toolbar {
+      display: flex; flex-direction: column; gap: 8px;
+      margin: 16px 0 24px; padding: 12px 14px;
+      background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
+    }
+    .dt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+    .dt-jumps { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; border-top: 1px solid var(--rule); }
+    .dt-jump { font-size: 12px; min-height: 28px; padding: 2px 10px; color: var(--muted); }
+    .dt-jump:hover { color: var(--text); }
+    .dt-summaries { margin-left: auto; border-radius: 6px; }
+    .dt-summaries[aria-pressed="true"] { border-color: color-mix(in srgb, var(--link) 45%, var(--rule)); color: var(--link); }
+    .trends-toolbar { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; max-width: var(--wide); }
+    .tr-jump { border-radius: 6px; color: var(--link); }
     .md.daily details.about { margin-top: 48px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
     .md.daily details.about > summary { color: var(--muted); }
     .md.daily details.about dl.report-end { margin: 12px 0; padding: 0; border: 0; }
@@ -516,11 +685,12 @@
       .act-search { order: 3; flex-basis: auto; margin-left: auto; }
       #themeBtn { order: 4; }
       /* The page list as rows of tabs, which wrap rather than hide a page. */
-      #tabs { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
-      .grp { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
+      #tabs { display: flex; flex-wrap: wrap; gap: 6px 24px; padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+      .grp { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
       .grp + .grp { margin-top: 0; }
-      .grp-name { margin: 0; }
-      .tab { padding: 4px 0; margin: 0; border-radius: 0; font-size: 15px; }
+      .grp-name { margin: 0; font-size: 12px; }
+      .tab { padding: 4px 0; margin: 0; border-radius: 0; font-size: 15px; gap: 5px; }
+      .tab-count { font-size: 11px; }
       a.tab:hover { background: none; text-decoration: underline; text-decoration-color: var(--link); }
       .tab[aria-current] { background: none; box-shadow: inset 0 -2px 0 var(--text); }
       #rail { display: none; }
@@ -532,8 +702,9 @@
       .brand { margin-right: 4px; }
       .act-search { border-color: transparent; padding: 0; justify-content: center; }
       #page { padding-top: 20px; padding-bottom: 32px; }
-      #tabs { column-gap: 20px; }
-      .grp { column-gap: 16px; }
+      #tabs { column-gap: 16px; row-gap: 4px; }
+      .grp { column-gap: 12px; }
+      .grp-name, .tab-count { display: none; }
       .tab .long.has-short { display: none; }
       .tab .short { display: inline; }
       .ov-head h1, .md h1 { font-size: 24px; }
@@ -548,6 +719,7 @@
       /* The date goes above its item, and an item's toggle is its arrow alone. */
       .md.daily table.dated tr { display: flex; }
       .md.daily table.dated td.date { order: -1; flex-basis: 100%; }
+      .md.daily table.dated td.date[data-countdown]::after { display: inline-block; margin: 0 0 0 6px; }
       .md.daily :is(ul.updates > li, table.stack tr):has(details.detail) { padding-right: 36px; }
       .md.daily details.detail > summary { width: 36px; min-height: 36px; top: 6px; justify-content: center; }
       .md.daily details.detail > summary::after { content: none; }
@@ -704,6 +876,7 @@
 
 <script src="./daily.js"></script>
 <script src="./trends.js"></script>
+<script src="./overview.js"></script>
 <script src="./report-data.js"></script>
 <script>
 marked.use({ breaks: true, gfm: true });
@@ -1105,6 +1278,8 @@ function findOnPage() {
   pendingFind = null;
   const root = document.querySelector('#content .md');
   if (!needle || !root) return;
+  if (typeof resetDailyFilter === 'function') resetDailyFilter(root);
+  if (typeof resetTrendsFilter === 'function') resetTrendsFilter(root);
   root.querySelectorAll('mark.found').forEach((m) => m.replaceWith(...m.childNodes));
   root.normalize();
   const show = (el) => {
@@ -1273,6 +1448,46 @@ function weekPages(date) {
   return latestWeekly().map((x) => ({ id: x.id, date: x.entry.date }));
 }
 
+const SIDEBAR_GROUPS = [
+  { name: 'Data', ids: ['data-platforms', 'data-stack'] },
+  { name: 'AI', ids: ['ai-agents', 'ai-models'] },
+  { name: 'Policy', ids: ['policy'] },
+];
+
+function hydrateSidebarCounts(date) {
+  if (typeof DAILY_VIEW_SINCE !== 'undefined' && date < DAILY_VIEW_SINCE) return;
+  dayFile(date, 'overview.json').then((overview) => {
+    const list = document.getElementById('tabList');
+    if (!overview || overview.version !== 1 || list?.dataset.date !== date) return;
+    const byId = new Map((overview.pages || []).map((p) => [p.id, p]));
+    list.querySelectorAll('a.tab[data-id]').forEach((a) => {
+      const id = a.dataset.id;
+      if (!id) return;
+      const p = byId.get(id);
+      if (!p || p.domain === 'weekly') return;
+      const meta = a.querySelector('.tab-meta');
+      const countEl = a.querySelector('.tab-count');
+      const urgentEl = a.querySelector('.tab-urgent');
+      if (!meta || !countEl || !urgentEl) return;
+      if (p.itemCount > 0) {
+        countEl.textContent = String(p.itemCount);
+        countEl.hidden = false;
+        meta.hidden = false;
+      }
+      if (p.urgentCount > 0) {
+        urgentEl.hidden = false;
+        urgentEl.title = `${p.urgentCount} urgent`;
+        meta.hidden = false;
+      }
+      const label = LABELS[id] || id;
+      const parts = [label];
+      if (p.itemCount > 0) parts.push(`${p.itemCount} items`);
+      if (p.urgentCount > 0) parts.push(`${p.urgentCount} urgent`);
+      a.setAttribute('aria-label', parts.join(', '));
+    });
+  });
+}
+
 /** The bar's day, its arrows, the page list and the calendar's selected day, for the page shown. */
 function syncShell(date, report) {
   const { index, older, newer } = neighbours(date, report);
@@ -1309,18 +1524,40 @@ function syncShell(date, report) {
     if (!has) return `<span class="tab off" title="No ${escapeHtml(name)} page on ${escapeHtml(dayLabel(d, true))}">${labels}<span class="sr">, no page this day</span></span>`;
     // A weekly page of another day says which, off screen and on hover: its group's name has no date.
     const from = d === date ? '' : escapeHtml(dayLabel(d, d.slice(0, 4) !== date.slice(0, 4)));
+    const meta = id && d === date ? '<span class="tab-meta" hidden><span class="tab-urgent" hidden></span><span class="tab-count" hidden></span></span>' : '';
     return `<a class="tab" href="#${pageKey(d, id)}" data-id="${escapeHtml(id ?? '')}"${d === date && id === report ? ' aria-current="page"' : ''}${from ? ` title="${escapeHtml(name)} of ${from}"` : ''}>` +
-      `${labels}${from ? `<span class="sr">, ${from}</span>` : ''}</a>`;
+      `${labels}${meta}${from ? `<span class="sr">, ${from}</span>` : ''}</a>`;
   };
   const live = livePages();
+  const groupedIds = new Set(SIDEBAR_GROUPS.flatMap((g) => g.ids));
+  const extraLive = live.filter((id) => !groupedIds.has(id));
   const own = entry ? entry.reports.filter((id) => !WEEKLY.includes(id) && !live.includes(id)) : [];
-  const day = entry ? [tab(date, null, true), ...[...live, ...own].map((id) => tab(date, id, entry.reports.includes(id)))] : [];
   const week = weekPages(date);
-  document.getElementById('tabList').innerHTML =
-    `<div class="grp">${day.join('')}</div>` +
-    // The group's name has no date, which read as stale by the end of the week: "Weekly" for
-    // the day's own pages, "Latest weekly" for another day's.
-    (week.length ? `<div class="grp"><p class="grp-name">${week.every((w) => w.date === date) ? 'Weekly' : 'Latest weekly'}</p>${week.map((w) => tab(w.date, w.id, true)).join('')}</div>` : '');
+
+  const groupsHtml = [];
+  if (entry) {
+    groupsHtml.push(`<div class="grp">${tab(date, null, true)}</div>`);
+    for (const g of SIDEBAR_GROUPS) {
+      const ids = g.ids.filter((id) => live.includes(id));
+      if (!ids.length) continue;
+      groupsHtml.push(`<div class="grp"><p class="grp-name">${escapeHtml(g.name)}</p>${ids.map((id) => tab(date, id, entry.reports.includes(id))).join('')}</div>`);
+    }
+    if (extraLive.length) {
+      groupsHtml.push(`<div class="grp">${extraLive.map((id) => tab(date, id, entry.reports.includes(id))).join('')}</div>`);
+    }
+    if (own.length) {
+      groupsHtml.push(`<div class="grp"><p class="grp-name">Archive</p>${own.map((id) => tab(date, id, true)).join('')}</div>`);
+    }
+  }
+  if (week.length) {
+    groupsHtml.push(
+      `<div class="grp"><p class="grp-name">${week.every((w) => w.date === date) ? 'Weekly' : 'Latest weekly'}</p>${week.map((w) => tab(w.date, w.id, true)).join('')}</div>`,
+    );
+  }
+  const tabList = document.getElementById('tabList');
+  tabList.dataset.date = date;
+  tabList.innerHTML = groupsHtml.join('');
+  if (entry) hydrateSidebarCounts(date);
 
   calDlg.querySelectorAll('a.cal-day').forEach((a) => {
     if (a.dataset.date === date) a.setAttribute('aria-current', 'date'); else a.removeAttribute('aria-current');
@@ -1407,10 +1644,40 @@ function readEdition(html, date) {
 async function renderOverview(date) {
   const entry = DATES.find((d) => d.date === date);
   if (!entry) throw new Error('unknown date');
-  const [highlights, talkedFile, comingUp, entriesFile, editionFile] = await Promise.all([
-    ...['highlights.json', 'talked-about.json', 'coming-up.json', HIGHLIGHT_ENTRIES].map((name) => dayFile(date, name)),
+  const [highlights, talkedFile, comingUp, entriesFile, overview, editionFile] = await Promise.all([
+    ...['highlights.json', 'talked-about.json', 'coming-up.json', HIGHLIGHT_ENTRIES, 'overview.json'].map((name) => dayFile(date, name)),
     entry.daily ? editionHtml(date) : null,
   ]);
+  const edition = readEdition(editionFile, date);
+  if (overview && overview.version === 1 && typeof renderStructuredOverview === 'function') {
+    return {
+      overview,
+      html: renderStructuredOverview({
+        date,
+        entry,
+        overview,
+        edition,
+        highlights,
+        talked: Array.isArray(talkedFile) ? talkedFile : [],
+        comingUp: Array.isArray(comingUp) ? comingUp : [],
+        entriesFile,
+        labels: LABELS,
+        weekly: WEEKLY,
+        bannerMarker: BANNER_MARKER,
+        bannerKey: BANNER_KEY,
+        comingUpHeading: COMING_UP_HEADING,
+        talkedAboutHeading: TALKED_ABOUT_HEADING,
+        storySources: STORY_SOURCES,
+        dayLabel,
+        timeHtml,
+        pageKey,
+        entryHref,
+        splitSign,
+        highlightLinks,
+        escapeHtml,
+      }),
+    };
+  }
   // Links from the JSON files reach this HTML without DOMPurify: only http(s) becomes a link.
   const link = (url, text) => /^https?:\/\//i.test(url) ? `<a href="${escapeHtml(url)}">${escapeHtml(text)}</a>` : escapeHtml(text);
   const groups = entry.reports.map((id) => {
@@ -1473,7 +1740,6 @@ async function renderOverview(date) {
         `<span class="meta">${[b.source, b.date].filter((v) => typeof v === 'string' && v).map((v) => ` · ${escapeHtml(v)}`).join('')}</span></li>`).join('')}</ul>`
     : '';
 
-  const edition = readEdition(editionFile, date);
   if (edition) {
     const pageLink = (id) => `<li><a href="#${pageKey(date, id)}">${escapeHtml(LABELS[id] || id)}</a></li>`;
     const pages = entry.reports.filter((id) => !WEEKLY.includes(id)).map(pageLink).join('');
@@ -1794,6 +2060,11 @@ function insertAt(root, offset, node) {
 /** Scrolls a report's entry into view and marks it for a moment; false when the page has no such entry. */
 let entryHitTimer = 0;
 function showEntry(entry) {
+  const mdRoot = document.querySelector('#content .md');
+  if (mdRoot) {
+    if (typeof resetDailyFilter === 'function') resetDailyFilter(mdRoot);
+    if (typeof resetTrendsFilter === 'function') resetTrendsFilter(mdRoot);
+  }
   // An update may also have a later deadline. Prefer the already visible copy.
   const copies = [...document.querySelectorAll(`#content .md [data-entry="${entry}"]`)];
   const el = copies.find((item) => !item.closest('details:not([open])')) ?? copies[0];
@@ -2073,7 +2344,8 @@ function addToc(root) {
     .filter((h) => !h.closest('details:not(.fold)'));
   if (all.length < 2) return;
   let listed = all;
-  for (const tag of ['H4', 'H3']) if (listed.length > 12) listed = listed.filter((h) => h.tagName !== tag);
+  if (listed.length > 16) listed = listed.filter((h) => h.tagName !== 'H4');
+  if (listed.length > 28) listed = listed.filter((h) => h.tagName !== 'H3');
   // The hash holds the route, so scroll instead of linking to an anchor. The focus goes with
   // the reader: Tab then continues in the section, not in the list.
   const entry = (h) => {
@@ -2082,6 +2354,8 @@ function addToc(root) {
     a.textContent = h.textContent.replace(/^[^\p{L}\p{N}]+/u, '');
     a.onclick = (e) => {
       e.preventDefault();
+      if (typeof resetDailyFilter === 'function') resetDailyFilter(root);
+      if (typeof resetTrendsFilter === 'function') resetTrendsFilter(root);
       reveal(h);
       h.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       focusHeading(h);
@@ -2209,7 +2483,10 @@ async function loadReport(date, report, push = true, entry = null) {
       markEntries(md);
       linkHighlights(md, date, report, highlightLinks(entriesFile, fileOf(date, report)));
       if (isDailyView(date, report)) presentDaily(md, date);
+      if ((report === 'trends' || report === 'ai-trends') && typeof enhanceTrendsView === 'function') enhanceTrendsView(md);
       addToc(md);
+    } else if (page.overview && typeof bindOverviewInteractions === 'function') {
+      bindOverviewInteractions(document.querySelector('#content .overview'), page.overview, date, { labels: LABELS, escapeHtml, timeHtml });
     }
     if (moveFocus) focusHeading(document.querySelector('#content h1'));
     // Read before findOnPage clears it: a search match on this page keeps the focus.

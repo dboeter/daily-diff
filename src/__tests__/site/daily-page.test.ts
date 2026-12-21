@@ -42,11 +42,20 @@ describe("the page's scripts", () => {
   it("load daily.js first, and compile in the one scope they share", () => {
     const local = [...html.matchAll(/<script src="\.\/([\w-]+\.js)"><\/script>/g)].map((m) => m[1]!);
     expect(local).toContain("daily.js");
+    expect(local).toContain("overview.js");
     const inline = /\n<script>\n([\s\S]*?)\n<\/script>/.exec(html);
     expect(html.indexOf('src="./daily.js"')).toBeLessThan(inline!.index);
     // A name declared in two of them is a SyntaxError that leaves the page blank.
     const all = [...local.map((f) => fs.readFileSync(`site/${f}`, "utf8")), inline![1]!].join("\n");
     expect(() => new vm.Script(all)).not.toThrow();
+  });
+
+  it("exposes raised fold limits and preserves H3 headings in addToc up to 28 headings", () => {
+    expect(source).toContain("const UPDATES_SHOWN = 6;");
+    expect(source).toContain("const PRODUCTS_SHOWN = 10;");
+    expect(source).toContain("const STORIES_SHOWN = 8;");
+    expect(html).toContain("if (listed.length > 16) listed = listed.filter((h) => h.tagName !== 'H4');");
+    expect(html).toContain("if (listed.length > 28) listed = listed.filter((h) => h.tagName !== 'H3');");
   });
 });
 

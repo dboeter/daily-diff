@@ -6,7 +6,7 @@
 // The layout is made by moving and wrapping the nodes of the rendered report, so text, links, entry
 // anchors and search stay whole. Search compares a block's whole text with its Markdown line
 // (findOnPage), so a label this file adds is CSS, an aria-label or a block of its own with data-ui.
-/* global document, Node, livePages, HIGHLIGHTS_HEADING, COMING_UP_HEADING */
+/* global document, Node, livePages, HIGHLIGHTS_HEADING, COMING_UP_HEADING, focusHeading, reducedMotion */
 
 // The headings are those of src/core/strings.ts; a section with any other heading is an update.
 const ACTION_HEADING = "Action required";
@@ -20,9 +20,11 @@ const DAILY_VIEW_SINCE = "2026-11-18";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- called by index.html and report-data.js
 const isDailyView = (date, report) => date >= DAILY_VIEW_SINCE && livePages().includes(report);
 // How much of a group shows before its "more" block.
-const UPDATES_SHOWN = 3;
-const PRODUCTS_SHOWN = 4;
-const STORIES_SHOWN = 5;
+const UPDATES_SHOWN = 6;
+const PRODUCTS_SHOWN = 10;
+const STORIES_SHOWN = 8;
+// Concise summaries up to this length open by default so readers can scan without micro-clicking.
+const AUTO_OPEN_SUMMARY_CHARS = 320;
 // The longest text set as a headline when it has no end to cut at, and the longest first sentence
 // that replaces a vague title.
 const HEADLINE_CHARS = 160;
@@ -148,7 +150,50 @@ function makeDetail(nodes, title) {
   body.append(...nodes);
   const detail = makeFold("detail", "", [body]);
   detail.firstChild.setAttribute("aria-label", `Details: ${title.trim()}`);
+  const len = body.textContent.replace(/\s+/g, " ").trim().length;
+  if (len > 0 && len <= AUTO_OPEN_SUMMARY_CHARS) detail.open = true;
   return detail;
+}
+
+function markElementSignals(target, badgeHost, fullText) {
+  const text = badgeHost?.textContent ?? fullText ?? "";
+  const hasBreaking = text.includes("⚠️");
+  const hasAi = text.includes("🤖");
+  const hasSecurity = text.includes("🔓");
+  const isUnconfirmed = hasSecurity && /not confirmed by/i.test(fullText ?? text);
+  if (hasBreaking) target.dataset.signalBreaking = "1";
+  if (hasAi) target.dataset.signalAi = "1";
+  if (hasSecurity) target.dataset.signalSecurity = "1";
+  if (isUnconfirmed) target.dataset.signalUnconfirmed = "1";
+  if (!badgeHost) return;
+  const labels = [];
+  if (hasSecurity) labels.push(isUnconfirmed ? "Security (unconfirmed)" : "Security");
+  if (hasBreaking) labels.push("Breaking");
+  if (hasAi) labels.push("AI");
+  if (labels.length) badgeHost.dataset.signals = labels.join(" · ");
+}
+
+function markRowCountdown(tr, pageDate) {
+  if (!pageDate) return;
+  const time = tr.querySelector("td.date time[datetime]");
+  const iso = time?.getAttribute("datetime");
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+  const from = Date.parse(`${pageDate}T00:00:00Z`);
+  const to = Date.parse(`${iso}T00:00:00Z`);
+  if (!Number.isFinite(from) || !Number.isFinite(to)) return;
+  const days = Math.round((to - from) / 86400000);
+  const cell = time.closest("td.date");
+  if (!cell) return;
+  if (days < 0) {
+    tr.dataset.urgency = "soon";
+    cell.dataset.countdown = "Due";
+  } else if (days <= 7) {
+    tr.dataset.urgency = "soon";
+    cell.dataset.countdown = days === 0 ? "Today" : days === 1 ? "Tomorrow" : `In ${days}d`;
+  } else if (days <= 30) {
+    tr.dataset.urgency = "upcoming";
+    cell.dataset.countdown = `In ${days}d`;
+  }
 }
 
 /** A heading at another level, its content moved. */
@@ -196,30 +241,39 @@ function labelEntry(box, project) {
   const kind =
     label?.nodeName === "STRONG" &&
     /^(Release|Prerelease|Hot issue|News):$/.exec(label.textContent.trim())?.[1];
-  if (!kind) return;
+  if (!kind) return null;
   const linked = gap?.nodeType === Node.TEXT_NODE && !gap.data.trim() && link?.nodeName === "A";
   if (kind === "Hot issue" && linked && after?.nodeType === Node.TEXT_NODE && /^: \S/.test(after.data)) {
     after.splitText(2);
     wrapNodes([label, gap, link, after], "entry-label");
-    return;
+    return kind;
   }
   if (project && linked && /^v?\d[\w.+-]*$/.test(link.textContent)) link.dataset.project = project;
   wrapNodes([label], "entry-label");
+  return kind;
 }
 
 /** Folds a list item's text after its headline. */
 function foldListItem(li, project = "") {
   const box = li.children.length === 1 && li.firstElementChild.tagName === "P" ? li.firstElementChild : li;
-  if (box.querySelector("ul, ol, p, pre, table, br")) return;
-  labelEntry(box, project);
+  if (box.querySelector("ul, ol, p, pre, table, br")) {
+    markElementSignals(li, null, li.textContent);
+    return;
+  }
+  const kind = labelEntry(box, project);
+  if (kind) li.dataset.kind = kind.toLowerCase().replace(/\s+/g, "-");
   const { first, rest } = splitBox(box);
   // A long sentence that does not divide reads as prose, not as a headline.
-  if (!rest.length && first.trim().length > HEADLINE_CHARS) return;
+  if (!rest.length && first.trim().length > HEADLINE_CHARS) {
+    markElementSignals(li, box, li.textContent);
+    return;
+  }
   const detail = rest.length ? [makeDetail(rest, first)] : [];
   const headline = document.createElement("span");
   headline.className = "headline";
   headline.append(...box.childNodes);
   box.append(headline);
+  markElementSignals(li, headline, li.textContent);
   li.append(...detail);
 }
 
@@ -242,6 +296,7 @@ function foldRow(tr) {
   const link = title?.querySelector("a[href]");
   const name = link?.textContent ?? "";
   if (link) tidyTitle(link);
+  if (title) markElementSignals(tr, title, tr.textContent);
   if (!title || !prose?.textContent.trim()) return;
   const headers = [...tr.closest("table").tHead.rows[0].cells].map((cell) => cell.textContent.trim());
   const column = headers[title.cellIndex];
@@ -373,7 +428,11 @@ function presentActions(body, date) {
     if (!table) return [el];
     el.classList.add("act-now");
     table.classList.add("dated");
-    stackRows(el).forEach(foldRow);
+    stackRows(el).forEach((row) => {
+      row.dataset.sectionKind = "action";
+      foldRow(row);
+      markRowCountdown(row, date);
+    });
     const later = [...table.tBodies[0].rows].filter(
       (row) => row.querySelector("td.date time")?.dateTime > end,
     );
@@ -382,6 +441,245 @@ function presentActions(body, date) {
     const fold = makeFold("rest", `${later.length} beyond 30 days`, [rest]);
     return rest === el ? [fold] : [el, fold];
   });
+}
+
+function dailyItemMatches(item, filter) {
+  if (filter === "all") return true;
+  if (filter === "breaking") return item.dataset.signalBreaking === "1";
+  if (filter === "ai") return item.dataset.signalAi === "1";
+  if (filter === "security") return item.dataset.signalSecurity === "1";
+  if (filter === "action") return item.dataset.sectionKind === "action";
+  if (filter === "releases") {
+    const k = item.dataset.kind;
+    return k === "release" || k === "prerelease" || k === "hot-issue";
+  }
+  if (filter === "spotted") return item.dataset.sectionKind === "spotted";
+  return true;
+}
+
+function syncSummariesButton(root) {
+  const btn = root.querySelector(".dt-summaries");
+  if (!btn) return;
+  const details = [...root.querySelectorAll("details.detail")];
+  if (!details.length) return;
+  const anyOpen = details.some((d) => d.open);
+  btn.setAttribute("aria-pressed", anyOpen ? "true" : "false");
+  btn.textContent = anyOpen ? "Summaries: Shown" : "Summaries: Compact";
+}
+
+function resetDailyFilter(root) {
+  if (!root) return;
+  root.querySelectorAll("[data-dt-hidden]").forEach((el) => {
+    el.classList.remove("filter-hidden");
+    delete el.dataset.dtHidden;
+  });
+  root.querySelectorAll("details.fold.rest[data-was-open]").forEach((d) => {
+    d.open = d.dataset.wasOpen === "1";
+    delete d.dataset.wasOpen;
+  });
+  root.querySelectorAll(".dt-filter").forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.dtFilter === "all" ? "true" : "false");
+  });
+}
+
+function applyDailyFilter(root, filter) {
+  resetDailyFilter(root);
+  if (filter === "all") return;
+  root.querySelectorAll(".dt-filter").forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.dtFilter === filter ? "true" : "false");
+  });
+
+  const markHidden = (el) => {
+    el.classList.add("filter-hidden");
+    el.dataset.dtHidden = "1";
+  };
+
+  const items = [...root.querySelectorAll("ul.updates > li, table.stack > tbody > tr")].filter(
+    (el) => !el.closest("details.about") && !el.closest("ul.headlines"),
+  );
+  for (const item of items) {
+    if (!dailyItemMatches(item, filter)) markHidden(item);
+  }
+
+  for (const fold of root.querySelectorAll("details.fold.rest")) {
+    fold.dataset.wasOpen = fold.open ? "1" : "0";
+    const hasMatch = [...fold.querySelectorAll("ul.updates > li, table.stack > tbody > tr")].some(
+      (el) => !el.classList.contains("filter-hidden"),
+    );
+    if (hasMatch) fold.open = true;
+    else markHidden(fold);
+  }
+
+  for (const box of root.querySelectorAll("ul.updates, .table-wrap")) {
+    if (box.closest("details.about")) continue;
+    const rows = [...box.querySelectorAll(":scope > li, :scope > table.stack > tbody > tr")];
+    if (rows.length && rows.every((r) => r.classList.contains("filter-hidden"))) markHidden(box);
+  }
+
+  for (const h4 of root.querySelectorAll("h4")) {
+    let hasVisible = false;
+    for (let el = h4.nextElementSibling; el && !/^(H2|H3|H4)$/.test(el.tagName); el = el.nextElementSibling) {
+      if (el.matches("details.about, details.fold.rest")) break;
+      if (el.matches("ul.updates, .table-wrap") && !el.classList.contains("filter-hidden")) {
+        hasVisible = true;
+        break;
+      }
+    }
+    if (!hasVisible) markHidden(h4);
+  }
+
+  for (const h3 of root.querySelectorAll("h3")) {
+    let hasVisible = false;
+    for (let el = h3.nextElementSibling; el && !/^(H2|H3)$/.test(el.tagName); el = el.nextElementSibling) {
+      if (el.matches("details.about")) break;
+      if (
+        !el.classList.contains("filter-hidden") &&
+        el.matches("h4, ul.updates, .table-wrap, details.fold.rest")
+      ) {
+        hasVisible = true;
+        break;
+      }
+    }
+    if (!hasVisible) markHidden(h3);
+  }
+
+  for (const h2 of root.querySelectorAll("h2")) {
+    if (h2.textContent.trim() === HIGHLIGHTS_HEADING) continue;
+    const groupNodes = [];
+    let hasVisible = false;
+    for (let el = h2.nextElementSibling; el && el.tagName !== "H2"; el = el.nextElementSibling) {
+      if (el.matches("details.about")) break;
+      groupNodes.push(el);
+      if (
+        !el.classList.contains("filter-hidden") &&
+        el.matches("h3, h4, ul.updates, .table-wrap, .act-now, details.fold.rest")
+      ) {
+        hasVisible = true;
+      }
+    }
+    if (!hasVisible) {
+      markHidden(h2);
+      groupNodes.forEach((n) => {
+        if (n.tagName === "P" && n.classList.contains("aside")) markHidden(n);
+      });
+    }
+  }
+}
+
+function buildDailyToolbar(root) {
+  const items = [...root.querySelectorAll("ul.updates > li, table.stack > tbody > tr")].filter(
+    (el) => !el.closest("details.about") && !el.closest("ul.headlines"),
+  );
+  const details = [...root.querySelectorAll("details.detail")];
+  const headings = [...root.querySelectorAll("h2:not([data-ui]), h3")].filter(
+    (h) => !h.closest("details.about"),
+  );
+  if (!root.querySelector("h1") && headings.length < 2 && !details.length) return;
+  if (!items.length && !details.length) return;
+
+  const toolbar = document.createElement("div");
+  toolbar.className = "daily-toolbar";
+  toolbar.dataset.ui = "";
+  toolbar.setAttribute("role", "region");
+  toolbar.setAttribute("aria-label", "Page controls");
+
+  const counts = {
+    all: items.length,
+    breaking: items.filter((it) => it.dataset.signalBreaking === "1").length,
+    ai: items.filter((it) => it.dataset.signalAi === "1").length,
+    security: items.filter((it) => it.dataset.signalSecurity === "1").length,
+    action: items.filter((it) => it.dataset.sectionKind === "action").length,
+    releases: items.filter((it) => ["release", "prerelease", "hot-issue"].includes(it.dataset.kind ?? ""))
+      .length,
+    spotted: items.filter((it) => it.dataset.sectionKind === "spotted").length,
+  };
+
+  const filterDefs = [
+    ["all", `All (${counts.all})`],
+    ...(counts.breaking ? [["breaking", `Breaking (${counts.breaking})`]] : []),
+    ...(counts.ai ? [["ai", `AI (${counts.ai})`]] : []),
+    ...(counts.security ? [["security", `Security (${counts.security})`]] : []),
+    ...(counts.action ? [["action", `Action required (${counts.action})`]] : []),
+    ...(counts.releases ? [["releases", `Releases (${counts.releases})`]] : []),
+    ...(counts.spotted ? [["spotted", `Spotted (${counts.spotted})`]] : []),
+  ];
+
+  const topRow = document.createElement("div");
+  topRow.className = "dt-row";
+
+  if (filterDefs.length > 1) {
+    const filters = document.createElement("div");
+    filters.className = "dt-filters";
+    filters.setAttribute("role", "group");
+    filters.setAttribute("aria-label", "Filter items");
+    for (const [key, label] of filterDefs) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dt-filter";
+      btn.dataset.dtFilter = key;
+      btn.setAttribute("aria-pressed", key === "all" ? "true" : "false");
+      btn.textContent = label;
+      filters.append(btn);
+    }
+    topRow.append(filters);
+  }
+
+  if (details.length) {
+    const sumBtn = document.createElement("button");
+    sumBtn.type = "button";
+    sumBtn.className = "dt-summaries";
+    topRow.append(sumBtn);
+  }
+
+  if (topRow.children.length) toolbar.append(topRow);
+
+  const jumpTargets = headings.slice(0, 8);
+  if (jumpTargets.length > 1) {
+    const jumps = document.createElement("div");
+    jumps.className = "dt-jumps";
+    jumps.setAttribute("role", "navigation");
+    jumps.setAttribute("aria-label", "Jump to section");
+    jumpTargets.forEach((h) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dt-jump";
+      btn.textContent = h.textContent.replace(/^[^\p{L}\p{N}]+/u, "").trim();
+      btn.addEventListener("click", () => {
+        resetDailyFilter(root);
+        if (typeof h.scrollIntoView === "function") {
+          const smooth = typeof reducedMotion !== "undefined" && !reducedMotion.matches;
+          h.scrollIntoView({ behavior: smooth ? "smooth" : "auto" });
+        }
+        if (typeof focusHeading === "function") focusHeading(h);
+      });
+      jumps.append(btn);
+    });
+    toolbar.append(jumps);
+  }
+
+  if (!toolbar.children.length) return;
+
+  toolbar.addEventListener("click", (e) => {
+    const filterBtn = e.target.closest(".dt-filter");
+    if (filterBtn) {
+      applyDailyFilter(root, filterBtn.dataset.dtFilter || "all");
+      return;
+    }
+    const sumBtn = e.target.closest(".dt-summaries");
+    if (sumBtn) {
+      const allDetails = [...root.querySelectorAll("details.detail")];
+      const openAll = !allDetails.some((d) => d.open);
+      allDetails.forEach((d) => {
+        d.open = openAll;
+      });
+      syncSummariesButton(root);
+    }
+  });
+
+  const anchor = root.querySelector(":scope > blockquote.banner") ?? root.querySelector(":scope > h1");
+  if (anchor) anchor.after(toolbar);
+  else root.prepend(toolbar);
+  syncSummariesButton(root);
 }
 
 /**
@@ -432,15 +730,36 @@ function presentDaily(root, date) {
   const community = ofKind("community");
   if (community.length) addHeading("Community");
   for (const { heading, name, body } of community) {
+    for (const el of body) {
+      stackRows(el).forEach((tr) => {
+        const t = tr.querySelector("td.title");
+        if (t) markElementSignals(tr, t, tr.textContent);
+        tr.dataset.sectionKind = "spotted";
+      });
+      if (el.tagName === "UL") {
+        [...el.children].forEach((li) => {
+          markElementSignals(li, null, li.textContent);
+          li.dataset.sectionKind = "spotted";
+        });
+      }
+    }
     root.append(retag(heading, "h3", "kicker"), ...showFirst(body, STORIES_SHOWN, name));
   }
-  for (const { heading, name, body } of ofKind("dates")) {
+  // Every row is inside the window the section names, so none is folded.
+  for (const { heading, body } of ofKind("dates")) {
     for (const el of body) {
       if (el.tagName === "P") el.classList.add("aside");
-      else el.querySelector("table.stack")?.classList.add("dated");
+      else {
+        const table = el.querySelector("table.stack");
+        if (table) {
+          table.classList.add("dated");
+          stackRows(el).forEach((row) => markRowCountdown(row, date));
+        }
+      }
     }
-    root.append(heading, ...showFirst(body, STORIES_SHOWN, name));
+    root.append(heading, ...body);
   }
   if (emptied.length || about.length)
     root.append(makeFold("about", "About this digest", [...emptied, ...about]));
+  buildDailyToolbar(root);
 }
