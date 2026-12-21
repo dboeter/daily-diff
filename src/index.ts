@@ -1041,7 +1041,6 @@ async function main(): Promise<void> {
               // Both read the days before today: today's papers and stories are saved after the gate.
               papers: weekPapers(researchState, dateStr, since),
               stories: { rows: discussedRows, summaries: spottedSummaryMap },
-              tracked: [...AGENTS, ...INFRA_REPOS, ...DATA_SECTIONS.flatMap((s) => s.repos)],
             },
             utcStr,
             dateStr,

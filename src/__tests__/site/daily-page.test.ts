@@ -42,7 +42,6 @@ describe("the page's scripts", () => {
   it("load daily.js first, and compile in the one scope they share", () => {
     const local = [...html.matchAll(/<script src="\.\/([\w-]+\.js)"><\/script>/g)].map((m) => m[1]!);
     expect(local).toContain("daily.js");
-    expect(local).toContain("overview.js");
     const inline = /\n<script>\n([\s\S]*?)\n<\/script>/.exec(html);
     expect(html.indexOf('src="./daily.js"')).toBeLessThan(inline!.index);
     // A name declared in two of them is a SyntaxError that leaves the page blank.

@@ -94,7 +94,6 @@ import {
   tidyHighlights,
   signListItems,
   isNewStealthModel,
-  renderCandidates,
   renderLabPostsTable,
   renderNewModelsTable,
   renderResearchTable,
@@ -181,8 +180,6 @@ export interface TrendsInput {
   papers: ResearchPaper[];
   /** The week's most discussed stories (`mostDiscussed`), summarized in main()'s Spotted call. */
   stories: { rows: StoryRow[]; summaries: Map<number, string> };
-  /** Every config.yml repo: Candidates to track leaves them out. */
-  tracked: RepoConfig[];
   /** null: no key, so the run's own model writes the page. A test passes its own. */
   writer?: LlmProvider | null;
 }
@@ -280,7 +277,7 @@ export function checkTrendsLinks(prose: string): string {
 
 /**
  * The weekly Trends page: Highlights, Agents & coding tools (the Radar and
- * agent category tables), Data tools (the data radar's tables), Candidates to track (code only),
+ * agent category tables), Data tools (the data radar's tables),
  * Models, Research, Most discussed, Signals. An empty section is left out; the
  * page is null when every section is. First round, in parallel: the trending
  * row summaries, the Hugging Face row summaries and the Research rows'
@@ -353,7 +350,6 @@ export async function buildTrendsReport(
     // The tables' own `##` headings go below the section's.
     tables && `## ${T.agentsHeading}\n\n${nestHeadings(tables, 3)}`,
     dataTables && `## ${T.dataHeading}\n\n${nestHeadings(dataTables, 3)}`,
-    report ? renderCandidates(report.onFire, input.tracked) : "",
     (hasOpenRouter || hfTable) &&
       `## ${T.modelsHeading}\n\n${nestHeadings(
         [

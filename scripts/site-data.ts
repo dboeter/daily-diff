@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { buildOverviewData, type OverviewReportInput } from "../src/reports/overview-data.ts";
 import { siteData } from "../src/reports/site-data.ts";
 
-/** First digest date rendered with the structured daily view and overview index. */
+/** First digest date rendered with the structured daily view and overview metadata. */
 const DAILY_VIEW_SINCE = "2026-11-18";
 
 interface ManifestDate {
@@ -71,18 +71,13 @@ for (const { date, reports, daily } of manifest.dates) {
   const loadedReports: OverviewReportInput[] = [];
   for (const id of [...reports, ...(daily ? ["daily"] : [])]) {
     const page = manifest.aliases?.[id] ?? id;
+    if (id !== "daily" && (!manifest.feeds[page] || manifest.weekly.includes(page))) continue;
     const path = join(root, "digests", date, id);
     let markdown: string;
     try {
       markdown = readFileSync(path + ".md", "utf8");
     } catch (error) {
       console.warn(`Skipping ${date}/${id}.md: ${error instanceof Error ? error.message : error}`);
-      continue;
-    }
-    if (id !== "daily" && (!manifest.feeds[page] || manifest.weekly.includes(page))) {
-      if (manifest.weekly.includes(page) && /^#\s+\S/m.test(markdown)) {
-        loadedReports.push({ file: id, markdown });
-      }
       continue;
     }
     // A bad input affects only this page. Keep output failures visible to the deploy job.
@@ -100,13 +95,14 @@ for (const { date, reports, daily } of manifest.dates) {
   }
 
   const dayDir = join(root, "digests", date);
+  if (!existsSync(dayDir)) {
+    console.warn(`Skipping ${date}/overview.json: directory missing`);
+    continue;
+  }
   const overview = buildOverviewData({
     date,
     reports: loadedReports,
-    highlights: readOptionalJson(join(dayDir, "highlights.json")),
-    highlightEntries: readOptionalJson(join(dayDir, "highlight-entries.json")),
     comingUp: readOptionalJson(join(dayDir, "coming-up.json")),
-    talkedAbout: readOptionalJson(join(dayDir, "talked-about.json")),
     daily: readOptionalJson(join(dayDir, "daily.json")),
   });
   writeFileSync(join(dayDir, "overview.json"), JSON.stringify(overview));

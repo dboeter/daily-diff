@@ -230,13 +230,8 @@ export const TRENDS_REPORT = {
   dataHeading: "Data tools",
   dataLegend:
     "<details><summary>How to read this</summary>\n\nOpen-source projects with at least 1,000 stars. Growth compares stars gained in seven days with the starting total. 🆕 marks projects created in the last 14 days.\n\n</details>",
-  /** Code only: 🔥 GitHub repos in no config.yml section, with the lines to add. */
+  /** Retired heading, kept so weekly source parsing strips it from archived Trends pages. */
   candidatesHeading: "Candidates to track",
-  candidatesIntro:
-    "These repos trended two weeks in a row and are not tracked, by the config.yml section they fit.",
-  candidatesSection: (key: string) => `\`${key}.repos\`:`,
-  candidatesNoSection: "No matching section:",
-  candidatesConfig: "config.yml lines to track one",
   modelsHeading: "Models",
   openRouterHeading: "OpenRouter usage",
   /** Code only: the rankings snapshot is one day's tokens. */

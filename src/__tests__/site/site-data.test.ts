@@ -80,17 +80,11 @@ it("builds the remaining daily pages and overview.json after a missing or untitl
   const overview = JSON.parse(readFileSync(join(folder(cutoff), "overview.json"), "utf8")) as {
     version: number;
     date: string;
-    pages: { id: string; file: string; domain: string }[];
-    items: { page: string; title: string }[];
-    comingUp: { page: string; daysAway: number }[];
+    pages: { id: string; itemCount: number; securityCount: number; deadlines: string[] }[];
+    editionLinks: Record<string, { coverage: string; page: string }[]>;
   };
   expect(overview.version).toBe(1);
   expect(overview.date).toBe(cutoff);
-  expect(overview.pages.map((p) => ({ id: p.id, file: p.file, domain: p.domain }))).toEqual([
-    { id: "data-platforms", file: "ai-data", domain: "data" },
-    { id: "weekly", file: "weekly", domain: "weekly" },
-  ]);
-  expect(overview.items).toHaveLength(1);
-  expect(overview.items[0]?.page).toBe("data-platforms");
-  expect(overview.comingUp[0]).toMatchObject({ page: "data-platforms", daysAway: 2 });
+  expect(overview.pages).toEqual([{ id: "data-platforms", itemCount: 1, securityCount: 0, deadlines: [] }]);
+  expect(overview.editionLinks["https://example.com/note"]?.[0]?.page).toBe("data-platforms");
 });

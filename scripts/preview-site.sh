@@ -40,8 +40,10 @@ for id in weekly trends; do
 done
 
 browse() { # mode url width height [output]
-  # --virtual-time-budget lets the page's fetches and rendering finish before the capture.
-  "$chrome" --headless --disable-gpu --hide-scrollbars --no-sandbox --virtual-time-budget=10000 \
+  # --blink-settings=preferredColorScheme=0 sets prefers-color-scheme: dark (unlike --force-dark-mode,
+  # which inverts the light theme). --virtual-time-budget lets fetches and rendering finish first.
+  "$chrome" --headless --disable-gpu --hide-scrollbars --no-sandbox \
+    --blink-settings=preferredColorScheme=0 --virtual-time-budget=10000 \
     --window-size="$3,$4" "${@:5}" "$2" 2>/dev/null
 }
 

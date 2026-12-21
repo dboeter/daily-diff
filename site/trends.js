@@ -1,4 +1,4 @@
-/* global document, focusHeading, reducedMotion */
+/* global document */
 
 // Upgrade the weekly tables already in the archive before decorateReport reads their headers.
 // Leave older daily snapshots alone: their changes cover a different window.
@@ -108,6 +108,16 @@ function trendDirection(text) {
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- called by index.html
 function presentTrends(root) {
+  // Drop the retired maintainer-only "Candidates to track" section on archived Trends pages.
+  for (const h of [...root.querySelectorAll("h2")]) {
+    if (h.textContent.trim() !== "Candidates to track") continue;
+    for (let el = h.nextElementSibling; el && el.tagName !== "H2" && !el.matches("dl.report-end");) {
+      const next = el.nextElementSibling;
+      el.remove();
+      el = next;
+    }
+    h.remove();
+  }
   upgradeTrends(root);
   for (const table of root.querySelectorAll("table")) {
     const heading = table.tHead?.rows[0]?.cells[1]?.textContent;
@@ -189,95 +199,4 @@ function presentTrends(root) {
       el.classList.add("measured");
     }
   }
-}
-
-function resetTrendsFilter(root) {
-  if (!root) return;
-  root.querySelectorAll("[data-tr-hidden]").forEach((el) => {
-    el.classList.remove("filter-hidden");
-    delete el.dataset.trHidden;
-  });
-  root.querySelectorAll(".tr-filter").forEach((btn) => {
-    btn.setAttribute("aria-pressed", btn.dataset.trFilter === "all" ? "true" : "false");
-  });
-}
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- called by index.html after decorateReport and linkHighlights
-function enhanceTrendsView(root) {
-  if (!root || typeof root.querySelectorAll !== "function") return;
-  const headings = [...root.querySelectorAll(":scope > h2")].filter(
-    (h) => h.textContent.trim() !== "Highlights",
-  );
-  if (headings.length < 2) return;
-
-  const groups = headings.map((h, idx) => {
-    const nodes = [h];
-    for (let el = h.nextElementSibling; el && el.tagName !== "H2"; el = el.nextElementSibling) {
-      if (el.matches("dl.report-end")) break;
-      nodes.push(el);
-    }
-    const raw = h.textContent.trim();
-    const label = raw === "Candidates to track" ? "Candidates" : raw;
-    return { key: `s${idx}`, raw, label, heading: h, nodes };
-  });
-
-  const toolbar = document.createElement("div");
-  toolbar.className = "trends-toolbar";
-  toolbar.dataset.ui = "";
-  toolbar.setAttribute("role", "region");
-  toolbar.setAttribute("aria-label", "Trends navigation");
-
-  const filters = document.createElement("div");
-  filters.className = "tr-filters";
-  filters.setAttribute("role", "group");
-  filters.setAttribute("aria-label", "Filter Trends sections");
-
-  const makeFilterBtn = (key, text, active) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "tr-filter";
-    btn.dataset.trFilter = key;
-    btn.setAttribute("aria-pressed", active ? "true" : "false");
-    btn.textContent = text;
-    return btn;
-  };
-
-  filters.append(makeFilterBtn("all", "All", true));
-  for (const g of groups) filters.append(makeFilterBtn(g.key, g.label, false));
-  toolbar.append(filters);
-
-  const signalsGroup = groups.find((g) => g.raw === "Signals");
-  if (signalsGroup) {
-    const jump = document.createElement("button");
-    jump.type = "button";
-    jump.className = "tr-jump";
-    jump.textContent = "Jump to Signals ↓";
-    jump.addEventListener("click", () => {
-      resetTrendsFilter(root);
-      const smooth = typeof reducedMotion !== "undefined" && !reducedMotion.matches;
-      signalsGroup.heading.scrollIntoView?.({ behavior: smooth ? "smooth" : "auto" });
-      if (typeof focusHeading === "function") focusHeading(signalsGroup.heading);
-    });
-    toolbar.append(jump);
-  }
-
-  toolbar.addEventListener("click", (e) => {
-    const btn = e.target.closest(".tr-filter");
-    if (!btn) return;
-    const key = btn.dataset.trFilter || "all";
-    resetTrendsFilter(root);
-    if (key === "all") return;
-    root.querySelectorAll(".tr-filter").forEach((b) => {
-      b.setAttribute("aria-pressed", b.dataset.trFilter === key ? "true" : "false");
-    });
-    for (const g of groups) {
-      if (g.key === key) continue;
-      for (const n of g.nodes) {
-        n.classList.add("filter-hidden");
-        n.dataset.trHidden = "1";
-      }
-    }
-  });
-
-  headings[0].before(toolbar);
 }
