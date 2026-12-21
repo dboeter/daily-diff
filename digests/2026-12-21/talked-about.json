@@ -1,0 +1,79 @@
+[
+  {
+    "id": "hn:50983657",
+    "source": "hn",
+    "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+    "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50983657",
+    "points": 377,
+    "comments": 118,
+    "topic": "policy",
+    "counts": "377 points, 118 comments"
+  },
+  {
+    "id": "hn:50976255",
+    "source": "hn",
+    "title": "Block Anthropic traffic from your websites",
+    "url": "https://github.com/LEXUGE/robotic",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50976255",
+    "points": 1483,
+    "comments": 613,
+    "topic": "models",
+    "counts": "1483 points, 613 comments"
+  },
+  {
+    "id": "hn:50975635",
+    "source": "hn",
+    "title": "Cloudflare blocks users who try to avoid being fingerprinted",
+    "url": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50975635",
+    "points": 706,
+    "comments": 355,
+    "topic": "other",
+    "counts": "706 points, 355 comments"
+  },
+  {
+    "id": "hn:50980867",
+    "source": "hn",
+    "title": "🔓 I got a live feed of everyone's Gemini chat titles (not confirmed)",
+    "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50980867",
+    "points": 587,
+    "comments": 173,
+    "topic": "models",
+    "counts": "587 points, 173 comments"
+  },
+  {
+    "id": "hn:50945257",
+    "source": "hn",
+    "title": "We Still Need to Memorise",
+    "url": "https://www.dcaulfield.com/memorisation-chatgpt",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50945257",
+    "points": 322,
+    "comments": 117,
+    "topic": "other",
+    "counts": "322 points, 117 comments"
+  },
+  {
+    "id": "lobsters:4ipnyn",
+    "source": "lobsters",
+    "title": "Is this a pigeon? (×300)",
+    "url": "https://johnlian.net/posts/wingdex/",
+    "discussionUrl": "https://lobste.rs/s/4ipnyn/is_this_pigeon_x300",
+    "points": 24,
+    "comments": 1,
+    "topic": "other",
+    "counts": "24 points, 1 comment"
+  },
+  {
+    "id": "devto:5315636",
+    "source": "devto",
+    "title": "To Ship or Not to Ship... Not Quite",
+    "url": "https://dev.to/earlgreyhot1701d/to-ship-or-not-to-ship-not-quite-g34",
+    "discussionUrl": "https://dev.to/earlgreyhot1701d/to-ship-or-not-to-ship-not-quite-g34",
+    "points": 42,
+    "comments": 17,
+    "topic": "other",
+    "counts": "42 reactions, 17 comments"
+  }
+]

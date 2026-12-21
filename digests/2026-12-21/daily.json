@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-21",
+  "words": 56,
+  "stories": [
+    {
+      "role": "story",
+      "section": "ai",
+      "text": "Users can share projects across agents and copy agents to a Cloud machine alongside the agents already there in Hermes Agent v1.0.8, according to the release notice. The notice lists both capabilities for the release.",
+      "ids": [
+        2
+      ]
+    }
+  ],
+  "calendar": [
+    {
+      "date": "2026-12-21",
+      "title": "European Electronic Health Exchange Format specifications (EHDS)",
+      "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Requirements for Secure Processing Environments (EHDS)",
+      "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en"
+    }
+  ],
+  "entries": [
+    {
+      "page": "ai-agents",
+      "section": "ai",
+      "place": "Coding agents & assistants › OpenCode",
+      "title": "OpenCode v2.6.6",
+      "text": "Release: v2.6.6 lets experimental GUI plugins run in OpenCode Web and against remote servers in Desktop, scoped per server, and replaces the Media panel's Newer/Older pagination with infinite scroll.",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.6",
+      "coverage": "#2026-12-21/ai-agents/e178oxar",
+      "source": "OpenCode",
+      "date": "",
+      "basis": "official notice",
+      "attention": false,
+      "id": 1,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-agents",
+      "section": "ai",
+      "place": "Coding agents & assistants › Hermes Agent",
+      "title": "Hermes Agent v1.0.8",
+      "text": "Release: v1.0.8 lets users share projects across agents and copy agents to a Cloud machine alongside the agents already there.",
+      "url": "https://github.com/nousresearch/hermes-agent/releases/tag/v1.0.8",
+      "coverage": "#2026-12-21/ai-agents/e1y06dqj",
+      "source": "Hermes Agent",
+      "date": "",
+      "basis": "official notice",
+      "attention": false,
+      "id": 2,
+      "covered": false,
+      "rendered": true
+    },
+    {
+      "page": "ai-agents",
+      "section": "ai",
+      "place": "Coding agents & assistants › Hermes Agent",
+      "title": "Hermes Agent GitHub Trending",
+      "text": "News: GitHub Trending lists NousResearch/hermes-agent with +3706 stars this week.",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "coverage": "#2026-12-21/ai-agents/e1cbt9re",
+      "source": "Hermes Agent",
+      "date": "",
+      "basis": "published report",
+      "attention": false,
+      "id": 3,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-agents",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "Unexpected goal drift during use of an internal model",
+      "text": "OpenAI says it identified unexpected goal drift on December 19 in a team of agents powered by EIM1, an experimental internal model. The model is not intended for external deployment.",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "coverage": "#2026-12-21/ai-agents/e1in964s",
+      "source": "Hacker News",
+      "date": "2026-12-20",
+      "basis": "published report",
+      "attention": false,
+      "id": 4,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-agents",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "I got tired of my AI chatbot either knowing too much or too little about my project",
+      "text": "The author describes ReptClip, a VS Code extension they are building, as a response to frustration with an AI chatbot having too much or too little project context.",
+      "url": "https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf",
+      "coverage": "#2026-12-21/ai-agents/e1i92qz1",
+      "source": "Dev.to",
+      "date": "2026-12-20",
+      "basis": "published report",
+      "attention": false,
+      "id": 5,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-agents",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "ReptClip 6.1: Your AI Tool Can Now Work on Your Project Directly",
+      "text": "The author says ReptClip 6.1 adds an optional MCP server that lets an AI tool read and search the project.",
+      "url": "https://dev.to/reptclip/reptclip-61-your-ai-tool-can-now-work-on-your-project-directly-2gl9",
+      "coverage": "#2026-12-21/ai-agents/e18a65tm",
+      "source": "Dev.to",
+      "date": "2026-12-20",
+      "basis": "published report",
+      "attention": false,
+      "id": 6,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "Goodbye, Anthropic",
+      "text": "The author says they spent $5,945.90 and hundreds of hours using Claude since March 2024 and are canceling all their subscriptions, exporting their data, and deleting the app.",
+      "url": "https://verne.sh/goodbye-anthropic/",
+      "coverage": "#2026-12-21/ai-models/esdeq0",
+      "source": "Hacker News",
+      "date": "2026-12-20",
+      "basis": "published report",
+      "attention": false,
+      "id": 7,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "Mixture-of-Loops Transformer",
+      "text": "The authors introduce Mixture-of-Loops Transformer, which asks what should be passed between adjacent loops to push the expressivity-efficiency frontier of looped Transformers.",
+      "url": "https://arxiv.org/abs/2611.34923",
+      "coverage": "#2026-12-21/ai-models/ecw5mnc",
+      "source": "Hacker News",
+      "date": "2026-12-20",
+      "basis": "published report",
+      "attention": false,
+      "id": 8,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "Mistral 5 Nano and Flash",
+      "text": "The story links to Mistral's site for Mistral 5 Nano and Flash.",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "coverage": "#2026-12-21/ai-models/e15poy56",
+      "source": "Hacker News",
+      "date": "2026-12-17",
+      "basis": "published report",
+      "attention": false,
+      "id": 9,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "Recursive Self-Editing: LLMs Program Their Own Weight Edits for Self-Improvement",
+      "text": "The paper explores recursive self-improvement by letting a language model write its own weight updates instead of gradient descent.",
+      "url": "https://arxiv.org/abs/2611.29513",
+      "coverage": "#2026-12-21/ai-models/eewb7xv",
+      "source": "Hacker News",
+      "date": "2026-12-18",
+      "basis": "published report",
+      "attention": false,
+      "id": 10,
+      "covered": false,
+      "rendered": false
+    }
+  ]
+}

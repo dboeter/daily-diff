@@ -1,12 +1,5 @@
 {
   "reported": {
-    "release:dagster-io/dagster@1.13.31": "2026-11-20",
-    "release:snowflakedb/snowpark-python@v1.58.0": "2026-11-20",
-    "release:PrefectHQ/prefect@3.9.4": "2026-11-20",
-    "release:databricks/dbt-databricks@v1.13.1": "2026-11-20",
-    "release:databricks/cli@v1.27.0": "2026-11-20",
-    "post:pola.rs/posts/polars-bigquery": "2026-11-20",
-    "post:medium.com/snowflake/do-you-still-need-airflow-for-snowflake-pipelines-an-honest-answer-from-someone-whos-run-both-0e8d4a5a9036": "2026-11-20",
     "release:duckdb/duckdb@v2.0.1": "2026-11-21",
     "release:open-metadata/OpenMetadata@2.0.9-release": "2026-11-21",
     "post:duckdb.org/2026/11/20/announcing-duckdb-201.html": "2026-11-21",

@@ -1,8 +1,5 @@
 {
   "reported": {
-    "tk:2026Z25670": "2026-11-20",
-    "tk:2026Z25596": "2026-11-20",
-    "us-fr:2026-23529": "2026-11-20",
     "https://www.transformernews.ai/p/policy-can-still-work-on-short-timelines-california-states-ai": "2026-11-21",
     "000001a1-fafa-d4f2-aded-fafb338a0000": "2026-11-22",
     "https://www.politico.eu/?post_type=pro&p=9367200": "2026-11-22",
@@ -168,7 +165,8 @@
     }
   },
   "zeroSince": {
-    "EDPB": "2026-12-04"
+    "EDPB": "2026-12-04",
+    "Digitale Overheid": "2026-12-21"
   },
   "titles": {
     "frequently asked questions on the implementation of the conformity assessment regime under the cyber resilience act": "17872 at https://digital-strategy.ec.europa.eu",

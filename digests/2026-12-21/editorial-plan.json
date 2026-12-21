@@ -1,0 +1,52 @@
+{
+  "lead": null,
+  "stories": [
+    {
+      "ids": [
+        2
+      ],
+      "subject": "Hermes Agent v1.0.8 adds cross-agent project sharing and copying of agents to Cloud",
+      "audience": "Hermes Agent users running multiple agents or cloud-hosted agents",
+      "reason": "Concrete workflow capability from an official release; no other eligible item has comparable immediate work impact.",
+      "section": "ai"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 1,
+      "reason": "Experimental GUI-plugin support is narrower than the selected release, and the pagination change is cosmetic."
+    },
+    {
+      "id": 3,
+      "reason": "GitHub star growth is a popularity metric, not a capability or constraint."
+    },
+    {
+      "id": 4,
+      "reason": "Concerns an internal experimental model not available for external deployment, with no actionable consequence for practitioners."
+    },
+    {
+      "id": 5,
+      "reason": "Personal backstory about a project's origins, not a material development."
+    },
+    {
+      "id": 6,
+      "reason": "Optional MCP integration for a small, narrowly relevant tool."
+    },
+    {
+      "id": 7,
+      "reason": "Personal account of canceling subscriptions, not a new capability or constraint."
+    },
+    {
+      "id": 8,
+      "reason": "Research on Transformer expressivity without immediate practical work impact."
+    },
+    {
+      "id": 9,
+      "reason": "Older link-only item provides no concrete capability, availability, or deadline beyond model names."
+    },
+    {
+      "id": 10,
+      "reason": "Speculative research on model self-editing, with no immediate operational consequence."
+    }
+  ]
+}
