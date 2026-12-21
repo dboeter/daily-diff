@@ -1,0 +1,22 @@
+{
+  "data-platforms": [
+    {"text":"Azure Databricks Lakebase Insights users must update cost reports and alerts to Lakebase by December 17, 2026; Genie budgets will no longer stop inference, so spend may increase.","entry":"e1ys8v0j"},
+    {"text":"Azure Databricks Runtime 19+ ANSI users of array_contains with a constant empty array and NULL value should add a size check before January 15, 2027 to keep prior results.","entry":"eayz5fy"}
+  ],
+  "ai-agents": [
+    {"text":"Claude Code releases fix resumed sessions that could re-run a command or edit after the program was killed or crashed.","entry":"e7j07yn"},
+    {"text":"Cline adds a Local Models tab for running models on the local machine through Ollama or LM Studio.","entry":"e6sej0p"},
+    {"text":"Opensky, an open-source OpenAI Skydive alternative, controls macOS, Windows and Linux desktops by voice or text and can run offline with Ollama and Whisper.","entry":"etqnt9b"}
+  ],
+  "ai-models": [
+    {"text":"Google says Gemini Titanium is a frontier cybersecurity model with state-of-the-art cyber-defense performance.","entry":"eewu4wn"},
+    {"text":"Requesty reports DeepSeek V4.1 Flash 1214 solved 113 of 129 Go backend tasks on its coding benchmark, tying for fourth among 36 models at $14.86 total.","entry":"e18w5u4w"},
+    {"text":"Anthropic and Arm expand the research-preview Model Hardware Standard so authorized AI agents can safely find and operate networked devices from sensors to robots.","entry":"epgqjvq"}
+  ],
+  "policy": [
+    {"text":"House Democrats have released AI regulation principles that could serve as a foundation for the new majority's AI agenda next year.","entry":"e1e2bky8"},
+    {"text":"A Tweede Kamer motion by Verkuijlen calls for low-threshold sharing of personal data in bemoeizorg.","entry":"e17af7sk"},
+    {"text":"Covington's surveillance-pricing toolkit covers algorithmic, personalised and AI-enabled pricing as scrutiny intensifies.","entry":"e1irzdhh"},
+    {"text":"VNG wants municipalities to sharpen digital supervision of their own civil servants, beyond guarding against external hackers.","entry":"e17232rz"}
+  ]
+}

@@ -7,6 +7,7 @@ const { callLlm, markLlmFallback } = vi.hoisted(() => ({
 vi.mock("../../core/llm.ts", () => ({ callLlm, markLlmFallback, LLM_TOKENS_LISTING: 16384 }));
 
 import { buildDaily, type DailyInput } from "../../daily/digest.ts";
+import { composeEdition, parseAnswer } from "../../daily/article.ts";
 import { dailyEntries } from "../../daily/entries.ts";
 
 const DATE = "2026-12-15";
@@ -31,7 +32,7 @@ const platforms = `# Data Platforms ${DATE}
 | Date | Item | Platform | What to do |
 | :--- | :--- | :--- | :--- |
 | 2027-01-01 | [Lakewatch Explorations](https://docs.example/lakewatch) | Azure Databricks | Migrate your queries. |
-| 2026-12-17 | [Old tokens](https://docs.example/tokens) | Azure Databricks | Rotate the tokens. |
+| 2026-12-17 | [Old tokens](https://docs.example/tokens) | Azure Databricks | Rotate the tokens. The old tokens expire. |
 | 2027-08-31 | [Storage API v1beta1](https://docs.example/storage) | BigQuery | Move to v1. |
 
 ---
@@ -86,11 +87,33 @@ const input = (over: Partial<DailyInput> = {}): DailyInput => ({
   comingUp: [],
   ...over,
 });
-const answerWith = (answer: unknown) => callLlm.mockResolvedValue(JSON.stringify(answer));
+const assignment = (ids: number[], section = "ai") => ({
+  ids,
+  section,
+  subject: "Change",
+  audience: "Admins",
+  reason: "Affects existing deployments",
+  ...(section === "attention" ? { action: "Rotate the tokens", consequence: "The old tokens expire" } : {}),
+});
+function answerWith(answer: {
+  lead?: { ids: number[]; headline: string; text: string } | null;
+  stories: { ids: number[]; section: string; text: string }[];
+}) {
+  const plan = {
+    lead: answer.lead ? assignment(answer.lead.ids, "data") : null,
+    stories: answer.stories.map((s) => assignment(s.ids, s.section)),
+  };
+  callLlm.mockResolvedValueOnce(JSON.stringify(plan)).mockResolvedValueOnce(JSON.stringify(answer));
+}
+function render(answer: unknown, pages: Record<string, string> = PAGES) {
+  const parsed = parseAnswer(JSON.stringify(answer));
+  if (!parsed) throw new Error("invalid fixture");
+  return composeEdition(parsed, entriesOf(pages), [], DATE);
+}
 const story = (text: string, ids: number[], section = "ai") => ({ section, text, ids });
 
 beforeEach(() => {
-  vi.clearAllMocks();
+  vi.resetAllMocks();
   for (const level of ["log", "warn", "error"] as const)
     vi.spyOn(console, level).mockImplementation(() => {});
 });
@@ -221,7 +244,7 @@ An issue reports [results 3–7× larger](https://github.com/a/b/issues/116934).
 
 **21 December:** [EHDS rules](https://eu.example/ehds).
 `);
-    expect(callLlm).toHaveBeenCalledTimes(1);
+    expect(callLlm).toHaveBeenCalledTimes(2);
   });
 
   it("never shows the model an unconfirmed security claim", async () => {
@@ -250,9 +273,9 @@ An issue reports [results 3–7× larger](https://github.com/a/b/issues/116934).
     expect(edition?.markdown).not.toContain("evil");
   });
 
-  it("drops a story without a known entry, with an unsupported figure or with used entries only", async () => {
+  it("drops a story without a known entry, with an unsupported figure or with used entries only", () => {
     const go = idOf("Go binaries");
-    answerWith({
+    const edition = render({
       lead: null,
       stories: [
         story("Invented.", [99]),
@@ -261,8 +284,8 @@ An issue reports [results 3–7× larger](https://github.com/a/b/issues/116934).
         story("The same again.", [go]),
       ],
     });
-    const edition = await buildDaily(input());
-    expect(edition?.trace).toMatchObject({
+
+    expect(edition).toMatchObject({
       stories: [
         { dropped_reason: "no_entry" },
         { dropped_reason: "unsupported_figure" },
@@ -273,19 +296,19 @@ An issue reports [results 3–7× larger](https://github.com/a/b/issues/116934).
     expect(edition?.markdown.match(/SDKs/g)).toHaveLength(1);
   });
 
-  it("moves a story out of Needs attention when no entry supports it, and out of a section of another page", async () => {
-    answerWith({
+  it("moves a story out of Needs attention when no entry supports it, and out of a section of another page", () => {
+    const edition = render({
       lead: null,
       stories: [
         story("The author reports larger binaries.", [idOf("Go binaries")], "attention"),
         story("A masking function is in beta.", [idOf("ai_mask")], "policy"),
       ],
     });
-    const headings = (await buildDaily(input()))?.markdown.match(/^## .+$/gm);
+    const headings = edition?.markdown.match(/^## .+$/gm);
     expect(headings).toEqual(["## Data", "## AI"]);
   });
 
-  it("cuts the lowest-ranked stories over 500 words and records them", async () => {
+  it("cuts the lowest-ranked stories over 500 words and records them", () => {
     const rows = Array.from(
       { length: 8 },
       (_, i) => `| ${DATE} | [Item ${i}](https://docs.example/${i}) | Text. |`,
@@ -294,9 +317,9 @@ An issue reports [results 3–7× larger](https://github.com/a/b/issues/116934).
       "data-platforms": `## Databricks\n\n| Date | Item | Summary |\n| :--- | :--- | :--- |\n${rows.join("\n")}`,
     };
     const long = Array.from({ length: 90 }, () => "word").join(" ");
-    answerWith({ lead: null, stories: rows.map((_, i) => story(long, [i + 1], "data")) });
-    const edition = await buildDaily(input({ pages }));
-    expect(edition?.trace).toMatchObject({
+    const edition = render({ lead: null, stories: rows.map((_, i) => story(long, [i + 1], "data")) }, pages);
+
+    expect(edition).toMatchObject({
       stories: [
         {},
         {},
@@ -312,7 +335,8 @@ An issue reports [results 3–7× larger](https://github.com/a/b/issues/116934).
 
   it("reads an answer inside a code fence", async () => {
     const answer = { lead: null, stories: [story("The author reports it.", [idOf("Go binaries")])] };
-    callLlm.mockResolvedValue(`Here it is:\n\`\`\`json\n${JSON.stringify(answer)}\n\`\`\``);
+    callLlm.mockResolvedValueOnce(JSON.stringify({ stories: [assignment([idOf("Go binaries")])] }));
+    callLlm.mockResolvedValueOnce(`Here it is:\n\`\`\`json\n${JSON.stringify(answer)}\n\`\`\``);
     expect((await buildDaily(input()))?.markdown).toContain("## AI\n\nThe author reports it.");
   });
 
@@ -332,14 +356,14 @@ An issue reports [results 3–7× larger](https://github.com/a/b/issues/116934).
   it("returns null when the call fails", async () => {
     callLlm.mockRejectedValue(new Error("provider down"));
     expect(await buildDaily(input())).toBeNull();
-    expect(markLlmFallback).toHaveBeenCalledWith("daily");
+    expect(markLlmFallback).toHaveBeenCalledWith("daily-editor");
   });
 });
 
-it("rejects raw HTML, missing sources and partial repeats without losing a valid story", async () => {
+it("rejects raw HTML, missing sources and partial repeats without losing a valid story", () => {
   const id = idOf("Go binaries");
   const other = idOf("Lakewatch");
-  answerWith({
+  const edition = render({
     stories: [
       story("<img src=x> Invalid.", [id]),
       story("Unsupported.", [id, 999]),
@@ -347,9 +371,9 @@ it("rejects raw HTML, missing sources and partial repeats without losing a valid
       story("Recycled.", [id, other]),
     ],
   });
-  const result = await buildDaily(input());
-  expect(result?.markdown).toContain("Valid report.");
-  expect(result?.markdown).not.toMatch(/Invalid|Unsupported|Recycled/);
+
+  expect(edition?.markdown).toContain("Valid report.");
+  expect(edition?.markdown).not.toMatch(/Invalid|Unsupported|Recycled/);
 });
 
 it("does not repeat yesterday's calendar, but reminds readers on the due date", async () => {
@@ -364,4 +388,155 @@ it("does not repeat yesterday's calendar, but reminds readers on the due date", 
   const edition = await buildDaily(input({ previous, comingUp }));
   expect(edition?.markdown).toContain("[Today]");
   expect(edition?.markdown).not.toContain("[Later]");
+});
+
+describe("editorial assignments", () => {
+  it("keeps a cosmetic rename out of alerts even with a warning marker", () => {
+    const page = platforms
+      .replace(
+        "Migrate your queries before January 1, 2027: the page is retired.",
+        "Genie Ontology is now Unity Ontology. No stop-working date or migration action is stated.",
+      )
+      .replace("## Action required", "## Highlights");
+    expect(entriesOf({ "data-platforms": page })[0]?.attention).toBe(false);
+  });
+
+  it("sends only approved groups to the writer and enforces the editor's order, sources and sections", async () => {
+    const lake = idOf("Lakewatch"),
+      go = idOf("Go binaries"),
+      mask = idOf("ai_mask"),
+      issue = idOf("#116934");
+    const plan = {
+      lead: null,
+      stories: [
+        { ...assignment([lake, issue], "data"), connection: "Same incident across two pages" },
+        assignment([lake], "data"),
+        assignment([go]),
+        assignment([mask], "data"),
+      ],
+      excluded: [{ id: idOf("Old tokens"), reason: "Already covered" }],
+    };
+    callLlm.mockResolvedValueOnce(JSON.stringify(plan)).mockResolvedValueOnce(
+      JSON.stringify({
+        lead: { ids: [mask], headline: "Invented", text: "Invented." },
+        stories: [
+          story("Second.", [go], "attention"),
+          story("Split.", [lake]),
+          story("Unassigned.", [idOf("Old tokens")]),
+          story(`Extra [link](E${go})`, [mask]),
+          story("First.", [issue, lake], "attention"),
+        ],
+      }),
+    );
+    const result = await buildDaily(input());
+    expect(callLlm.mock.calls.map((c) => c[2])).toEqual(["daily-editor", "daily-writer"]);
+    const editor = callLlm.mock.calls[0]?.[0];
+    expect(editor).toContain(
+      "When an official notice and a published report cover the same event, omit the published report unless it adds a concrete operational fact the official notice lacks",
+    );
+    const writer = callLlm.mock.calls[1]?.[0];
+    expect(writer).toContain("110 words");
+    expect(writer).toContain(
+      "state the event once using the primary source's exact figures, and cite the published report only for the additional facts it contributes",
+    );
+    expect(writer).not.toContain("Old tokens");
+    expect(writer).not.toContain("Already covered");
+    expect(result?.markdown).toMatch(/## Data[\s\S]*First\.[\s\S]*## AI[\s\S]*Second\./);
+    expect(result?.markdown).not.toMatch(/Invented|Split|Unassigned|Extra|Needs attention/);
+    expect(result?.trace).toMatchObject({
+      stories: [{}, {}, { ids: [mask], dropped_reason: "unmatched_assignment" }],
+    });
+    expect(result?.plan.stories).toHaveLength(3);
+    expect(result?.plan.excluded).toContainEqual({ id: idOf("Old tokens"), reason: "Already covered" });
+  });
+
+  it("skips the writer for invalid or unsupported assignments", async () => {
+    const id = idOf("Old tokens");
+    callLlm.mockResolvedValueOnce(
+      JSON.stringify({
+        stories: [
+          assignment([999]),
+          assignment([id, id]),
+          assignment([id, idOf("ai_mask")]),
+          { ...assignment([id], "attention"), consequence: "A made up outage" },
+          { ...assignment([id], "attention"), audience: "" },
+          { ...assignment([idOf("Go binaries")], "attention"), action: "author", consequence: "reports" },
+        ],
+      }),
+    );
+    expect(await buildDaily(input())).toBeNull();
+    expect(callLlm).toHaveBeenCalledTimes(1);
+  });
+
+  it("falls back on failure of the writer after a valid plan", async () => {
+    callLlm
+      .mockResolvedValueOnce(JSON.stringify({ stories: [assignment([idOf("Go binaries")])] }))
+      .mockRejectedValueOnce(new Error("down"));
+    expect(await buildDaily(input())).toBeNull();
+    expect(markLlmFallback).toHaveBeenCalledWith("daily-writer");
+  });
+});
+
+it("records why a group was rejected while publishing valid stories", async () => {
+  const go = idOf("Go binaries"),
+    mask = idOf("ai_mask"),
+    tokens = idOf("Old tokens");
+  callLlm
+    .mockResolvedValueOnce(
+      JSON.stringify({
+        stories: [
+          assignment([mask, go]),
+          { ...assignment([tokens], "attention"), consequence: "An unsupported consequence" },
+          assignment([go]),
+        ],
+      }),
+    )
+    .mockResolvedValueOnce(JSON.stringify({ stories: [story("The author reports larger binaries.", [go])] }));
+  const result = await buildDaily(input());
+  expect(result?.plan.excluded).toEqual(
+    expect.arrayContaining([
+      { id: mask, reason: "missing connection" },
+      { id: tokens, reason: "unsupported alert" },
+    ]),
+  );
+  expect(result?.plan.excluded.map((e) => e.id)).not.toContain(go);
+});
+
+it("normalizes editor and writer entry labels without accepting a partial or duplicate group", async () => {
+  const go = idOf("Go binaries"),
+    mask = idOf("ai_mask"),
+    lake = idOf("Lakewatch"),
+    tokens = idOf("Old tokens");
+  const task = assignment([go]);
+  callLlm
+    .mockResolvedValueOnce(
+      JSON.stringify({
+        lead: { ...task, ids: [`E${go}`] },
+        stories: [
+          { ...task, ids: [lake, `E${lake}`], connection: "duplicate" },
+          { ...task, ids: [String(tokens), "bad"], connection: "invalid" },
+        ],
+        excluded: [
+          { id: String(mask), reason: "Minor" },
+          { id: `E${idOf("#116934")}`, reason: "Unconfirmed" },
+        ],
+      }),
+    )
+    .mockResolvedValueOnce(
+      JSON.stringify({
+        lead: { headline: "Larger binaries", text: "The author reports larger binaries.", ids: [String(go)] },
+        stories: [],
+      }),
+    );
+  const result = await buildDaily(input());
+  expect(result?.plan.lead?.ids).toEqual([go]);
+  expect(result?.plan.stories).toEqual([]);
+  expect(result?.plan.excluded).toEqual(
+    expect.arrayContaining([
+      { id: mask, reason: "Minor" },
+      { id: idOf("#116934"), reason: "Unconfirmed" },
+      { id: tokens, reason: "unknown or repeated source" },
+    ]),
+  );
+  expect(result?.markdown).toContain("Larger binaries");
 });

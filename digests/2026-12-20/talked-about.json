@@ -1,0 +1,57 @@
+[
+  {
+    "id": "hn:50964854",
+    "source": "hn",
+    "title": "🔓 Former employees say OpenAI and Anthropic prioritized winning over safety",
+    "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50964854",
+    "points": 326,
+    "comments": 209,
+    "topic": "policy",
+    "counts": "326 points, 209 comments"
+  },
+  {
+    "id": "hn:50966598",
+    "source": "hn",
+    "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+    "url": "https://github.com/the-shop/mitnc",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50966598",
+    "points": 1769,
+    "comments": 425,
+    "topic": "models",
+    "counts": "1769 points, 425 comments"
+  },
+  {
+    "id": "hn:50951469",
+    "source": "hn",
+    "title": "Notes from atop the A.I. summit",
+    "url": "https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50951469",
+    "points": 205,
+    "comments": 112,
+    "topic": "other",
+    "counts": "205 points, 112 comments"
+  },
+  {
+    "id": "hn:50935626",
+    "source": "hn",
+    "title": "If AI takes all the jobs, what will people do all day?",
+    "url": "https://www.economist.com/interactive/christmas-specials/2026/12/17/if-ai-takes-all-the-jobs-what-will-people-do-all-day",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50935626",
+    "points": 181,
+    "comments": 515,
+    "topic": "other",
+    "counts": "181 points, 515 comments"
+  },
+  {
+    "id": "devto:5314049",
+    "source": "devto",
+    "title": "Can you prove why your AI declined a customer?",
+    "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
+    "discussionUrl": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
+    "points": 40,
+    "comments": 31,
+    "topic": "other",
+    "counts": "40 reactions, 31 comments"
+  }
+]

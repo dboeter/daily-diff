@@ -164,7 +164,7 @@ describe("row numbers", () => {
     }
     expect(prompts[0]).toContain(summaryLine("1-2 sentences"));
     expect(prompts[1]).toContain(summaryLine("1-2 sentences"));
-    expect(prompts[2]).toContain(summaryLine("1-2 sentences"));
+    expect(prompts[2]).toContain(summaryLine("1 short sentence"));
   });
 });
 

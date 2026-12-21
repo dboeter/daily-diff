@@ -48,14 +48,24 @@ it("discards a stale edition when the writer fails, keeping the topic pages", as
   expect(remove.mock.calls.map(([file]) => file)).toEqual([
     "digests/2026-12-15/daily.md",
     "digests/2026-12-15/daily.json",
+    "digests/2026-12-15/editorial-plan.json",
   ]);
   expect(saveFile).not.toHaveBeenCalled();
 });
 
 it("puts the security banner under the headline for Markdown and RSS readers", async () => {
   vi.spyOn(fs, "rmSync").mockImplementation(() => {});
-  vi.mocked(buildDaily).mockResolvedValueOnce({ markdown: "# Headline\n\nArticle", trace: { words: 2 } });
+  vi.mocked(buildDaily).mockResolvedValueOnce({
+    markdown: "# Headline\n\nArticle",
+    trace: { words: 2 },
+    plan: { lead: null, stories: [], excluded: [] },
+  });
   await publishDaily("2026-12-15", [], [], "> 🚨 Alert");
+  expect(saveFile).toHaveBeenCalledWith(
+    JSON.stringify({ lead: null, stories: [], excluded: [] }, null, 2),
+    "2026-12-15",
+    "editorial-plan.json",
+  );
   expect(saveFile).toHaveBeenCalledWith("# Headline\n\n> 🚨 Alert\n\nArticle", "2026-12-15", "daily.md");
   expect(saveFile).toHaveBeenCalledWith(JSON.stringify({ words: 2 }, null, 2), "2026-12-15", "daily.json");
 });

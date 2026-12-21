@@ -173,6 +173,39 @@ describe("trackedLines", () => {
       label: "Claude Code #114233",
     });
   });
+
+  it("marks policy news items as policy_news and official ones as policy_item, and drops and links policy_news by id", () => {
+    const t = day();
+    t.policy.items.push({
+      n: 3,
+      id: "c",
+      title: "Press report on AI Act guidelines",
+      link: "https://news.example/c",
+      published: DATE,
+      description: "",
+      source: "Politico Europe",
+      jurisdiction: "eu",
+      jevOnly: false,
+      news: true,
+    });
+    const lines = trackedLines(t, null, DATE);
+    expect(lines.find((l) => l.id === "policy:b")?.kind).toBe("policy_item");
+    expect(lines.find((l) => l.id === "policy:c")?.kind).toBe("policy_news");
+    const shown = applyLineCheck(t, new Set(["policy:c"]), DATE);
+    expect(shown.policy.items.map((i) => i.id)).toEqual(["a", "b"]);
+    expect(Object.keys(shown.policy.observedState.reported)).toEqual(["c"]);
+    attachAlso(new Map([["policy:b", [{ label: "Politico Europe", url: "https://news.example/c" }]]]), {
+      activities: [],
+      labs: [],
+      catalog: null,
+      policy: shown.policy,
+      vendor: shown.vendor,
+      stories: [],
+    });
+    expect(renderPolicyTable(shown.policy.items, new Map())).toContain(
+      "(https://ec/b) · also on [Politico Europe](https://news.example/c) |",
+    );
+  });
 });
 
 describe("applyLineCheck", () => {

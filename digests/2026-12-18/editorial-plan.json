@@ -1,0 +1,207 @@
+{
+  "lead": null,
+  "stories": [
+    {
+      "ids": [
+        18
+      ],
+      "subject": "Apache Iceberg materialized views in AWS Glue can now express entire SQL lake pipelines",
+      "audience": "AWS data engineers building lakehouse transformation and serving pipelines",
+      "reason": "Broad pipeline capability expansion with incremental refresh for projections, filters and inner joins and a reported 9x query gain; available now without a migration.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        7
+      ],
+      "subject": "Genie One code execution is generally available",
+      "audience": "Databricks users and data teams running advanced analyses through Genie One",
+      "reason": "Python execution in an isolated sandbox changes what Genie can be used for while retaining Unity Catalog permissions and governance.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        15
+      ],
+      "subject": "Snowflake materialized virtual columns are generally available",
+      "audience": "Snowflake data engineers designing tables with repeatedly evaluated expressions",
+      "reason": "A generally available storage and query-performance capability that changes table design and avoids recomputing expressions for every row.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        4,
+        5,
+        6
+      ],
+      "subject": "OpenAI GPT-5 mini, GPT-5 nano and GPT-5 are retired in Databricks without call redirects",
+      "audience": "Teams still calling GPT-5 mini, GPT-5 nano or GPT-5 through Databricks model endpoints",
+      "reason": "Already-effective unredirected retirements break old API calls and require migration to named replacement models.",
+      "connection": "Each Databricks notice says the named OpenAI GPT-5-family model is retired and unavailable, API calls are not redirected, and a replacement is recommended.",
+      "section": "attention",
+      "action": "Recommended: migrate to OpenAI GPT-6.1 Terra",
+      "consequence": "API calls to GPT-5 mini are not redirected."
+    },
+    {
+      "ids": [
+        9
+      ],
+      "subject": "Request-level Unity AI Gateway cost tracking enters Beta",
+      "audience": "AI platform and data engineers operating Unity Gateway, hosted models or coding-agent workloads",
+      "reason": "The system.ai_gateway.cost table enables attribution of model spend to models, users and coding-agent sessions and can be joined with usage and traces; Beta limits urgency.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        34,
+        35
+      ],
+      "subject": "Mistral 5 Flash and Mistral 5 Nano become available on OpenRouter",
+      "audience": "AI engineers evaluating multimodal models for reasoning, coding and latency-sensitive agents",
+      "reason": "A new multimodal Mistral family provides standard and low-latency tiers, though the listings provide no benchmarks or pricing evidence strong enough for a lead.",
+      "connection": "Both are Mistral 5 multimodal models added to OpenRouter on 17 December, with Flash aimed at general workloads and Nano at latency-sensitive use.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        37,
+        43
+      ],
+      "subject": "Commission fines TikTok €1.91 billion under the DSA and orders feed-design changes",
+      "audience": "EU product and algorithm teams working on recommendation feeds, autoplay, infinite scroll or services used by minors",
+      "reason": "Current enforcement and an order to disable infinite scrolling and default autoplay give a concrete DSA constraint, although its direct audience is narrower than platform changes.",
+      "connection": "Both reports cover the same European Commission TikTok fine, while Politico adds that the Commission ordered infinite scrolling and default video autoplay disabled.",
+      "section": "policy"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 1,
+      "reason": "Distant January 2027 default-on suggestion; no near-term implementation requirement."
+    },
+    {
+      "id": 2,
+      "reason": "UI-only removal of the all-apis scope; existing credentials keep working and no migration is needed."
+    },
+    {
+      "id": 3,
+      "reason": "Gradual PAT-scoping timing change with no stated required action or clear enforcement consequence."
+    },
+    {
+      "id": 8,
+      "reason": "Beta SentinelOne connector for a narrow Lakewatch use case."
+    },
+    {
+      "id": 10,
+      "reason": "Lakewatch timeout adjustment; useful but narrow security-operations change."
+    },
+    {
+      "id": 11,
+      "reason": "ServiceNow notification destination; narrow operational integration."
+    },
+    {
+      "id": 12,
+      "reason": "Asana notification destination; narrow operational integration."
+    },
+    {
+      "id": 13,
+      "reason": "Routine MLflow patch for specific edge cases."
+    },
+    {
+      "id": 14,
+      "reason": "Edge-case CLI resource-key validation change affecting a small bundle-user subset."
+    },
+    {
+      "id": 16,
+      "reason": "AI.TRANSLATE support inside BigQuery conversational analytics is a narrow feature."
+    },
+    {
+      "id": 17,
+      "reason": "Optional preview limited to Azure Database for PostgreSQL elastic cluster users."
+    },
+    {
+      "id": 19,
+      "reason": "Dagster dbt v2 commentary rather than a new platform change or deadline."
+    },
+    {
+      "id": 20,
+      "reason": "Maintenance release; the summary gives no explicit migration action beyond dependency removal."
+    },
+    {
+      "id": 21,
+      "reason": "Tutorial and competition content rather than a consequential platform change."
+    },
+    {
+      "id": 22,
+      "reason": "Niche Rust Hudi Variant support without broad practitioner impact."
+    },
+    {
+      "id": 23,
+      "reason": "Mostly a regression fix plus a narrow stacked-branch review option."
+    },
+    {
+      "id": 24,
+      "reason": "Bug report on older hardware with no stated instruction or documented consequence beyond the crash."
+    },
+    {
+      "id": 25,
+      "reason": "Routine Codex sandbox and symlink fixes."
+    },
+    {
+      "id": 26,
+      "reason": "Patch release containing a cherry-pick with no substantive user-facing change described."
+    },
+    {
+      "id": 27,
+      "reason": "Breaking plugin migration affects a narrow OpenCode plugin-developer audience."
+    },
+    {
+      "id": 28,
+      "reason": "Feature request rather than an available change."
+    },
+    {
+      "id": 29,
+      "reason": "Accessibility bug report with no migration instruction."
+    },
+    {
+      "id": 30,
+      "reason": "Niche Oh My Pi configuration change and API addition."
+    },
+    {
+      "id": 31,
+      "reason": "Small jcode fixes for background builds and cost display."
+    },
+    {
+      "id": 32,
+      "reason": "Individual experience report rather than a released capability or constraint."
+    },
+    {
+      "id": 33,
+      "reason": "Tutorial content with no new product change or deadline."
+    },
+    {
+      "id": 36,
+      "reason": "Narrow benchmark report on support-ticket scenarios rather than a release or binding change."
+    },
+    {
+      "id": 38,
+      "reason": "Scientific-panel opinion creates no immediate obligation or concrete practical change."
+    },
+    {
+      "id": 39,
+      "reason": "US state bill outside the Dutch/EU working context and not yet enacted."
+    },
+    {
+      "id": 40,
+      "reason": "US state Assembly bill outside the Dutch/EU working context."
+    },
+    {
+      "id": 41,
+      "reason": "US state Assembly bill outside the Dutch/EU working context."
+    },
+    {
+      "id": 42,
+      "reason": "Analysis of a reform proposal with no concrete amendment detail or near-term deadline."
+    }
+  ]
+}

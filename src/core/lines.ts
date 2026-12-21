@@ -16,6 +16,7 @@ export type LineKind =
   | "lab_post"
   | "vendor_note"
   | "policy_item"
+  | "policy_news"
   | "openrouter_model"
   | "hot_issue"
   | "project_news"
@@ -25,7 +26,7 @@ export type LineKind =
 
 /**
  * Which line of a same-event pair stays: the primary source (0) over a hot issue (1), and a hot
- * issue over a community story (2). Within a rank, the page order decides.
+ * issue over a policy news article, community story or feed post (2). Within a rank, the page order decides.
  */
 export const KIND_RANK: Record<LineKind, number> = {
   release: 0,
@@ -34,6 +35,7 @@ export const KIND_RANK: Record<LineKind, number> = {
   policy_item: 0,
   openrouter_model: 0,
   hot_issue: 1,
+  policy_news: 2,
   project_news: 2,
   spotted_story: 2,
   talked_about: 2,
@@ -45,7 +47,8 @@ export const KIND_LABEL: Record<LineKind, string> = {
   release: "release",
   lab_post: "AI lab blog post",
   vendor_note: "vendor release note",
-  policy_item: "policy news item",
+  policy_item: "official policy notice",
+  policy_news: "policy news article",
   openrouter_model: "new model listing",
   hot_issue: "GitHub issue",
   project_news: "community story",

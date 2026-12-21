@@ -165,11 +165,11 @@ describe("buildTrendsReport", () => {
       ],
       summaries: new Map([[9, "An essay on Y."]]),
     },
-    tracked: [],
     // No writer: these tests count the calls, whatever the shell's ANTHROPIC_API_KEY is.
     writer: null,
   };
-  const isTrendingSummaries = (p: string) => p.includes("one fact from the description that sets it apart");
+  const isTrendingSummaries = (p: string) =>
+    p.includes("numbered projects and tools from the weekly trends report");
   const isRowSummaries = (p: string) => p.includes("You summarize research papers");
   const isModels = (p: string) => p.includes("model ecosystem analyst");
   const isProse = (p: string) => p.includes("<!-- tables -->");
@@ -184,14 +184,13 @@ describe("buildTrendsReport", () => {
   const build = (over: Partial<TrendsInput> = {}) =>
     buildTrendsReport({ ...input, ...over }, "00:00", "2026-10-26");
 
-  it("reads Highlights, Agents & coding tools, Candidates, Models, Research, Most discussed, Signals", async () => {
+  it("reads Highlights, Agents & coding tools, Models, Research, Most discussed, Signals", async () => {
     generateBody.mockReset();
     generateBody.mockImplementation(async (p: string) => reply(p));
     const content = (await build())!.content;
     expect(headings(content)).toEqual([
       "Highlights",
       TRENDS_REPORT.agentsHeading,
-      TRENDS_REPORT.candidatesHeading,
       TRENDS_REPORT.modelsHeading,
       TRENDS_REPORT.researchHeading,
       TRENDS_REPORT.mostDiscussedHeading,
@@ -200,11 +199,11 @@ describe("buildTrendsReport", () => {
     expect(content).toContain(`### ${TRENDS_REPORT.radarHeading}`);
     expect(content).toContain(`### ${TRENDS_REPORT.categoryTitles.coding_agent}`);
     expect(content).not.toContain("Skills");
+    expect(content).not.toContain(TRENDS_REPORT.candidatesHeading);
     expect(content).toContain("### OpenRouter usage");
-    expect(content).toContain("| Kilo is an agent. |");
+    expect(content).toContain("| An agent. |");
     expect(content).toContain("| [Paper 1](https://arxiv.org/abs/p1) | The paper shows X. |");
     expect(content).toContain("| An essay on Y. |");
-    expect(content).toContain("    - id: fast\n      repo: o/fast\n      name: fast");
     expect(content).not.toContain("<!-- tables -->");
   });
 
@@ -223,7 +222,7 @@ describe("buildTrendsReport", () => {
       "Highlights",
       TRENDS_REPORT.agentsHeading,
       TRENDS_REPORT.dataHeading,
-      TRENDS_REPORT.candidatesHeading,
+      TRENDS_REPORT.modelsHeading,
     ]);
     expect(content).toContain(
       `## ${TRENDS_REPORT.dataHeading}\n\n${TRENDS_REPORT.dataLegend}\n\n### ${TRENDS_REPORT.categoryTitles.data_engines}`,
@@ -307,8 +306,7 @@ describe("buildTrendsReport", () => {
       if (isProse(p)) throw new Error("HTTP 504");
       return reply(p);
     });
-    const content = (await build({ papers: [], tracked: [{ id: "f", repo: "O/Fast", name: "Fast" }] }))!
-      .content;
+    const content = (await build({ papers: [] }))!.content;
     expect(headings(content)).toEqual([
       "Highlights",
       TRENDS_REPORT.agentsHeading,

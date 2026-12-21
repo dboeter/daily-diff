@@ -13,7 +13,545 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-models.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 16 Dec 2026 10:54:02 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 05:25:33 +0000</lastBuildDate>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-21</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-21/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-21/ai-models</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-21 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · ⬜ Weekly Diff · 🟫 Trends Lab posts: 0 | New models: 0 | Spotted: 6 | Generated: 2026-12-21 05:18 UTC Highlights Mistral&amp;#39;s post covers Mistral 5 Nano and Flash, with the spotted entry linking to the announcement and adding no details. A paper explores recursive self-improvement by letting a language model write its own weight updates instead of using gradient descent. Nothing new from the labs (Anthropic, O...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-21</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-21">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-21/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-21/weekly">⬜ Weekly Diff</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-21/trends">🟫 Trends</a></p>
+<blockquote>
+<p>Lab posts: 0 | New models: 0 | Spotted: 6 | Generated: 2026-12-21 05:18 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>Mistral&#39;s post covers Mistral 5 Nano and Flash, with the spotted entry linking to the announcement and adding no details.</li>
+<li>A paper explores recursive self-improvement by letting a language model write its own weight updates instead of using gradient descent.</li>
+</ul>
+<hr>
+<p>Nothing new from the labs (Anthropic, OpenAI, Google DeepMind and Meta AI), OpenRouter&#39;s new listings or OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-20</td>
+<td align="left"><a href="https://verne.sh/goodbye-anthropic/">Goodbye, Anthropic</a> · also on <a href="https://news.ycombinator.com/item?id=50922761">Hacker News</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50983207">781 points, 356 comments</a></td>
+<td align="left">The author says they spent $5,945.90 and hundreds of hours using Claude since March 2024 and are canceling all their subscriptions, exporting their data, and deleting the app.</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://twitter.com/hanoverr56/status/2134663585133412667">Anthropic&#39;s developer backlash has officially broken a GitHub record</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50983734">347 points, 174 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-20</td>
+<td align="left"><a href="https://arxiv.org/abs/2611.34923">Mixture-of-Loops Transformer</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50982646">71 points, 2 comments</a></td>
+<td align="left">The authors introduce Mixture-of-Loops Transformer, which asks what should be passed between adjacent loops to push the expressivity-efficiency frontier of looped Transformers.</td>
+</tr>
+<tr>
+<td align="left">2026-12-20</td>
+<td align="left"><a href="https://app.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f">OpenAI faces harsher demands from lenders as doubts about its future grow</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50980473">39 points, 10 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://mistral.ai/news/mistral-5/">Mistral 5 Nano and Flash</a> · also on <a href="https://news.ycombinator.com/item?id=50952276">Hacker News</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50940325">1691 points, 397 comments</a></td>
+<td align="left">The story links to Mistral&#39;s site for Mistral 5 Nano and Flash.</td>
+</tr>
+<tr>
+<td align="left">2026-12-18</td>
+<td align="left"><a href="https://arxiv.org/abs/2611.29513">Recursive Self-Editing: LLMs Program Their Own Weight Edits for Self-Improvement</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50946711">31 points, 2 comments</a></td>
+<td align="left">The paper explores recursive self-improvement by letting a language model write its own weight updates instead of gradient descent.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-20</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-20/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-20/ai-models</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-20 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Lab posts: 0 | New models: 0 | Spotted: 6 | Generated: 2026-12-20 04:45 UTC Highlights A comparison site lists an uncensored DeepSeek V4.1 Flash option at $0.0938 per million input tokens and 812 token/s. JetBrains says Junie Local&amp;#39;s expert caching runs the 18.6 GB Qwen4-35B-A3B on a 12 GB RTX 4070 SUPER at up to 167 token/s. Nothing new from the l...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-20</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-20">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-20/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-20/data-stack">🟡 Data Stack</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-20/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-20/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Lab posts: 0 | New models: 0 | Spotted: 6 | Generated: 2026-12-20 04:45 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>A comparison site lists an uncensored DeepSeek V4.1 Flash option at $0.0938 per million input tokens and 812 token/s.</li>
+<li>JetBrains says Junie Local&#39;s expert caching runs the 18.6 GB Qwen4-35B-A3B on a 12 GB RTX 4070 SUPER at up to 167 token/s.</li>
+</ul>
+<hr>
+<p>Nothing new from the labs (Anthropic, OpenAI, Google DeepMind and Meta AI), OpenRouter&#39;s new listings or OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-19</td>
+<td align="left"><a href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html">Don&#39;t pay Claude API rates</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50971112">570 points, 273 comments</a></td>
+<td align="left">The author argues Claude API rates are expensive for the results seen and says they dropped Claude from their analysis.</td>
+</tr>
+<tr>
+<td align="left">2026-12-20</td>
+<td align="left"><a href="https://compute.cheap/models/deepseek-v4-1-flash">Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50972876">85 points, 30 comments</a></td>
+<td align="left">A comparison site says an uncensored DeepSeek V4.1 Flash option costs $0.0938 per million input tokens and runs at 812 token/s.</td>
+</tr>
+<tr>
+<td align="left">2026-12-19</td>
+<td align="left"><a href="https://twitter.com/Jwestrob/status/2133940936669581496">Claude Conjectures copies unpublished results, and presents them as its own</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50964415">83 points, 15 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-19</td>
+<td align="left"><a href="https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/">Running Qwen4-35B-A3B on a 12 GB GPU with full coding quality</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50964502">37 points, 5 comments</a></td>
+<td align="left">JetBrains says Junie Local uses expert caching to run the 18.6 GB Qwen4-35B-A3B model on a 12 GB RTX 4070 SUPER at up to 167 tokens/s.</td>
+</tr>
+<tr>
+<td align="left">2026-12-19</td>
+<td align="left"><a href="https://mlnews.fyi/">Show HN: ML News – Hacker News for machine learning related content</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50962553">33 points, 26 comments</a></td>
+<td align="left">A Show HN post introduces ML News, a site collecting machine learning papers, systems deep-dives, and live LLM evaluation, pricing, and release updates.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left"><a href="https://galatheus-labs.github.io/dawg/paper/tutorial.html">DAWG – Generating transformer layers from scratch (interactive paper)</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50921806">50 points, 7 comments</a></td>
+<td align="left">An interactive paper, DAWG, follows a learned tile code through 24 transformer layers and reports 10.29× whole-model compression on FineWeb-Edu.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-19</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-19/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-19/ai-models</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-19 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Lab posts: 7 | New models: 3 | Spotted: 7 | Generated: 2026-12-19 04:56 UTC Highlights OpenAI&amp;#39;s GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API, allowing it to see shared video while listening and responding in real time. Prime Intellect&amp;#39;s INTELLECT-4, a 284B-parameter MoE with 13B active parameters and 1M context, is now li...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-19</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-19">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-19/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-19/data-stack">🟡 Data Stack</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-19/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-19/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Lab posts: 7 | New models: 3 | Spotted: 7 | Generated: 2026-12-19 04:56 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>OpenAI&#39;s GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API, allowing it to see shared video while listening and responding in real time.</li>
+<li>Prime Intellect&#39;s INTELLECT-4, a 284B-parameter MoE with 13B active parameters and 1M context, is now listed on OpenRouter for long-running agentic work.</li>
+</ul>
+<hr>
+<h2>Lab announcements</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Lab</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-19</td>
+<td align="left"><a href="https://openai.com/index/market-beyond-your-means/">Market Beyond Your Means</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-19</td>
+<td align="left"><a href="https://openai.com/index/how-we-built-intelligent-ui/">How We Built Intelligent Ui</a></td>
+<td align="left">OpenAI</td>
+<td align="left">OpenAI explains how it built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.</td>
+</tr>
+<tr>
+<td align="left">2026-12-19</td>
+<td align="left"><a href="https://openai.com/index/human-oversight-of-ai-research/">Human Oversight Of Ai Research</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-19</td>
+<td align="left"><a href="https://openai.com/index/introducing-gpt-live-1-2/">Introducing Gpt Live 1 2</a></td>
+<td align="left">OpenAI</td>
+<td align="left">OpenAI is introducing GPT-Live-1.2, which brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.</td>
+</tr>
+<tr>
+<td align="left">2026-12-19</td>
+<td align="left"><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Expanding our safeguards on AI research</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic is expanding safeguards on the use of Claude for AI research, starting with its next Opus model by blocking research on pretraining, the first stage of building large language models. Since Claude Fable 5.2, it has also made targeted training changes for publicly released models, with both measures meant to keep them from advancing substantially beyond Claude Opus 5.5 in this area.</td>
+</tr>
+<tr>
+<td align="left">2026-12-18</td>
+<td align="left"><a href="https://www.anthropic.com/research/working-papers/2026-05">AI for Scientific Discovery: How Researchers Use Claude</a></td>
+<td align="left">Anthropic</td>
+<td align="left">A new Anthropic Institute paper studies how scientists use Claude, drawing on 207,000 research sessions and a survey of 528 scientists. It finds use varies by field and task, with Claude used more in formal sciences relative to researcher counts and for data analysis and writing, but less in health and lab-based physical sciences and for generating ideas and gathering data.</td>
+</tr>
+<tr>
+<td align="left">2026-12-18</td>
+<td align="left"><a href="https://www.anthropic.com/research/progress-on-flashprove">Progress on FlashProve: New features and improved efficiency</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic released an update to FlashProve, an open-source prototype that lets providers attach cryptographic proofs that replies match their committed model without revealing weights, bringing the proofs closer to real-world use.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>New on OpenRouter</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Listed</th>
+<th align="left">Model</th>
+<th align="left">Context</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-19</td>
+<td align="left"><a href="https://openrouter.ai/prime-intellect/intellect-4">Prime Intellect: INTELLECT-4</a> <code>prime-intellect/intellect-4</code> · also: <a href="https://openrouter.ai/prime-intellect/intellect-4:free">free</a></td>
+<td align="left">1M</td>
+<td align="left">INTELLECT-4 is a 284B-parameter Mixture-of-Experts model from Prime Intellect, with 13B active parameters and post-training from DeepSeek-V4-Flash-Base for long-running agentic work.</td>
+</tr>
+<tr>
+<td align="left">2026-12-18</td>
+<td align="left"><a href="https://openrouter.ai/~google/gemini-helium-latest">Google: Gemini Helium Latest</a> <code>~google/gemini-helium-latest</code> · also on <a href="https://news.ycombinator.com/item?id=50953587">Hacker News</a></td>
+<td align="left">1M</td>
+<td align="left">Gemini Helium Latest always redirects to the latest model in the Gemini Helium family.</td>
+</tr>
+<tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://openrouter.ai/nex-agi/nex-ic">Nex AGI: Nex-IC</a> <code>nex-agi/nex-ic</code></td>
+<td align="left">262K</td>
+<td align="left">Nex-IC is a multimodal agentic model from Nex-AGI, built on DeepSeek-V4.1-Flash-1017 for the semiconductor industry and engineered to drive circuit simulators and EDA tools in long-horizon workflows.</td>
+</tr>
+</tbody></table>
+<hr>
+<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-18</td>
+<td align="left"><a href="https://hamel.dev/blog/posts/benchmarks/">Lies, damned lies, and AI benchmarks</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50948647">510 points, 179 comments</a></td>
+<td align="left">The Hamel.dev article argues against choosing an AI model based on someone else&#39;s benchmark score.</td>
+</tr>
+<tr>
+<td align="left">2026-12-18</td>
+<td align="left"><a href="https://dev.meta.ai/models/muse-glimmer">Muse Glimmer 1.5</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50957517">411 points, 128 comments</a></td>
+<td align="left">Meta calls Muse Glimmer 1.5 its strongest local open model, a 30B model with best-in-class agentic and coding performance for its size.</td>
+</tr>
+<tr>
+<td align="left">2026-12-18</td>
+<td align="left">Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B) (<a href="https://github.com/V3sr/chonk.cpp">V3sr/chonk.cpp</a>)</td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50956530">251 points, 82 comments</a></td>
+<td align="left">A Show HN post reports 107.9 tokens per second for Mistral 5 Nano (95B) on a single 24 GB RTX 3090. The setup uses a CUDA MoE hot-expert cache, asynchronous PCIe prefetch, compact GDP3 and MTP-2 rollback for llama.cpp.</td>
+</tr>
+<tr>
+<td align="left">2026-12-18</td>
+<td align="left"><a href="https://community.wolfram.com/t/using-apples-foundation-models-in-wolfram-language-sessions/28659">Using Apple&#39;s foundation models in Wolfram Language sessions</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50951473">86 points, 24 comments</a></td>
+<td align="left">A Wolfram Community post covers using Apple&#39;s foundation models in Wolfram Language sessions and offers a 509.1 KB downloadable desktop notebook.</td>
+</tr>
+<tr>
+<td align="left">2026-12-19</td>
+<td align="left"><a href="https://dev.meta.ai/models/muse-video">Muse Video 2</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50960160">76 points, 54 comments</a></td>
+<td align="left">Meta describes Muse Video 2 as turning ideas, images and footage into completed scenes, with control over people, products, motion and sound.</td>
+</tr>
+<tr>
+<td align="left">2026-12-15</td>
+<td align="left"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/">Lyria 4: Evolving music generation into co-production</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50908817">131 points, 131 comments</a></td>
+<td align="left">Google describes Lyria 4 as its best music model yet, with deep musical understanding, studio-grade sound and targeted editing.</td>
+</tr>
+<tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d">How SynthID hides a watermark in AI text (and why it skips code)</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d">31 reactions, 8 comments</a></td>
+<td align="left">A Dev.to article explains how SynthID hides a watermark in AI text and why it skips code. The author notes that counting fingers once helped identify AI images, before models improved.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-18</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-18/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-18/ai-models</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-18 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Lab posts: 2 | New models: 2 | Spotted: 4 | Generated: 2026-12-18 05:03 UTC Highlights Mistral 5 Flash is available on OpenRouter with a 1M-token context for text-and-image reasoning, coding and agentic workloads. Mistral 5 Nano is available on OpenRouter with a 1M-token context for latency-sensitive text-and-image reasoning, coding and agentic workloa...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-18</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-18">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-18/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-18/data-stack">🟡 Data Stack</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-18/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-18/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Lab posts: 2 | New models: 2 | Spotted: 4 | Generated: 2026-12-18 05:03 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>Mistral 5 Flash is available on OpenRouter with a 1M-token context for text-and-image reasoning, coding and agentic workloads.</li>
+<li>Mistral 5 Nano is available on OpenRouter with a 1M-token context for latency-sensitive text-and-image reasoning, coding and agentic workloads.</li>
+<li>The author&#39;s six-run-per-model comparison on 48 labelled support tickets reports Gemini Decision 2 gives sharper answers than Decision 1 at the same price.</li>
+</ul>
+<hr>
+<h2>Lab announcements</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Lab</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-18</td>
+<td align="left"><a href="https://openai.com/index/pbc-impact-report-2026/">Pbc Impact Report 2026</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-18</td>
+<td align="left"><a href="https://openai.com/business/learn/download-enterprise-signals/">Download Enterprise Signals</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>New on OpenRouter</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Listed</th>
+<th align="left">Model</th>
+<th align="left">Context</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://openrouter.ai/mistralai/mistral-5-flash">Mistral: Mistral 5 Flash</a> <code>mistralai/mistral-5-flash</code> · also on <a href="https://news.ycombinator.com/item?id=50940325">Hacker News</a></td>
+<td align="left">1M</td>
+<td align="left">Mistral 5 Flash is a multimodal model from Mistral AI for reasoning, coding, and agentic workloads that takes text and image inputs.</td>
+</tr>
+<tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://openrouter.ai/mistralai/mistral-5-nano">Mistral: Mistral 5 Nano</a> <code>mistralai/mistral-5-nano</code></td>
+<td align="left">1M</td>
+<td align="left">Mistral 5 Nano is a multimodal model from Mistral AI for reasoning, coding, and agentic workloads in latency-sensitive scenarios that takes text and image inputs.</td>
+</tr>
+</tbody></table>
+<hr>
+<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://canarics.com/blog/google-suspended-our-gcp-project">Google suspended our whole GCP project on a suspected Gemini terms violation</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50938539">421 points, 188 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/">Condemn Alpöge and Anthropic&#39;s anti-scientific behavior</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50930674">318 points, 338 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-17</td>
+<td align="left"><a href="https://www.reddit.com/r/claude/s/7DUn5Mtcie">Claude started blocking family history DNA research</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50935789">32 points, 2 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left"><a href="https://dev.to/gde/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-124j">Gemini Decision 2 vs Gemini Decision 1: Same Price, Sharper Answers</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/gde/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-124j">30 reactions, 4 comments</a></td>
+<td align="left">The author compares Gemini Decision 2 and Decision 1 after Decision 2 replaced Decision 1 on the Gemini Decisions API at the same price. The comparison uses six benchmark runs per model on 48 labelled support tickets and tests an ADK agent in the terminal and web UI.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-17</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-17/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-17/ai-models</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-17 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Lab posts: 1 | New models: 0 | Spotted: 6 | Generated: 2026-12-17 05:39 UTC 🚨 Redis confirms breach: 8.4 MB of backups from 26 customer databases taken · redis.io · 2026-12-16 Highlights Google says Gemini Titanium is a frontier cybersecurity model with state-of-the-art cyber-defense performance. Requesty reports DeepSeek V4.1 Flash 1214 solved 113 of...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-17</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-17">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-17/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-17/data-stack">🟡 Data Stack</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-17/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-17/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Lab posts: 1 | New models: 0 | Spotted: 6 | Generated: 2026-12-17 05:39 UTC</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>🚨 <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/">Redis confirms breach: 8.4 MB of backups from 26 customer databases taken</a> · redis.io · 2026-12-16</p>
+</blockquote>
+<h2>Highlights</h2>
+<ul>
+<li>Google says Gemini Titanium is a frontier cybersecurity model with state-of-the-art cyber-defense performance.</li>
+<li>Requesty reports DeepSeek V4.1 Flash 1214 solved 113 of 129 Go backend tasks on its coding benchmark, tying for fourth among 36 models at $14.86 total.</li>
+<li>Anthropic and Arm expand the research-preview Model Hardware Standard so authorized AI agents can safely find and operate networked devices from sensors to robots.</li>
+</ul>
+<hr>
+<h2>Lab announcements</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Lab</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-16</td>
+<td align="left"><a href="https://www.anthropic.com/news/model-hardware-standard-arm">Advancing the Model Hardware Standard with Arm</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic and Arm are expanding the Model Hardware Standard so AI agents can safely operate more physical devices. The research-preview standard covers sensors through robots and lets authorized agents find and operate devices across a network.</td>
+</tr>
+</tbody></table>
+<hr>
+<p>Nothing new from OpenRouter&#39;s new listings or OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-16</td>
+<td align="left"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Gemini Titanium</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50921547">671 points, 310 comments</a></td>
+<td align="left">Google&#39;s blog introduces Gemini Titanium, a frontier cybersecurity model the company says has state-of-the-art cyber-defense performance.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">Gemini Live 1 and Gemini Live Duplex 1</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50925298">275 points, 108 comments</a></td>
+<td align="left">Google&#39;s blog announces Gemini Live 1 and Gemini Live Duplex 1, which the company says advance natural, real-time audio and video conversation.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left"><a href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark">New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50922254">216 points, 89 comments</a></td>
+<td align="left">Requesty reports that DeepSeek V4.1 Flash 1214 solved 113 of 129 Go backend tasks on its coding benchmark. It tied for fourth among 36 models for $14.86 in total.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left"><a href="https://dev.meta.ai/models/muse-ember">Muse Ember 1.1</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50925648">163 points, 70 comments</a></td>
+<td align="left">Meta&#39;s developer blog introduces Muse Ember 1.1 as a model built for high-volume agentic workflow execution. It names coding subtasks, tool calls, document summarization and extraction as uses.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left">LoomNano: Three tiny transformers you can train from scratch (<a href="https://github.com/kaicianflone/LoomNano">kaicianflone/LoomNano</a>)</td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50922922">92 points, 10 comments</a></td>
+<td align="left">LoomNano is a project with three tiny transformers trained from scratch for digit tasks and English character prediction. It includes an offline browser demo.</td>
+</tr>
+<tr>
+<td align="left">2026-12-14</td>
+<td align="left"><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214">DeepSeek v4.1 Flash 1214 after an hour of use</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50890044">191 points, 79 comments</a></td>
+<td align="left">A post on OpenRouter covers DeepSeek V4.1 Flash 1214 after an hour of use. It identifies the model as a December 14 update for coding agents and computer use and lists prices of $0.034 per million input tokens and $0.46 per million output tokens.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Models &amp; Labs 2026-12-16</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-16/ai-models</link>
@@ -2676,630 +3214,6 @@
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50547223">45 points, 22 comments</a></td>
 <td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-18</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-18/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-18/ai-models</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-18 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Lab posts: 3 | New models: 8 | Spotted: 7 | Generated: 2026-11-18 07:08 UTC Highlights Cerebras says its disaggregated inference pairs AMD GPUs for prefill with wafer-scale decode to deliver 5× more tokens per megawatt without slowing token generation. Authors of one analysis say they traced Gemini 4 Carbon runs that spent close to an hour on tasks Opus and Astra finished in m...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-18</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-18">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-18/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-18/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-18/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Lab posts: 3 | New models: 8 | Spotted: 7 | Generated: 2026-11-18 07:08 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Cerebras says its disaggregated inference pairs AMD GPUs for prefill with wafer-scale decode to deliver 5× more tokens per megawatt without slowing token generation.</li>
-<li>Authors of one analysis say they traced Gemini 4 Carbon runs that spent close to an hour on tasks Opus and Astra finished in minutes.</li>
-</ul>
-<hr>
-<h2>Lab announcements</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Lab</th>
-<th align="left">Post</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-18</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/astra-law-6-2/">Astra Law 6 2</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-18</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/introducing-chatgpt-for-sales/">Introducing Chatgpt For Sales</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">—</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">Introducing Gpt 6 2 Astra Sol</a></td>
-<td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>New on OpenRouter</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Model</th>
-<th align="left">Listed</th>
-<th align="left">Context</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://openrouter.ai/openai/gpt-6.2-astra-pro">OpenAI: GPT-6.2 Astra Pro</a> <code>openai/gpt-6.2-astra-pro</code></td>
-<td align="left">2026-11-17</td>
-<td align="left">1.1M</td>
-<td align="left">GPT-6.2 Astra Pro is the same underlying model as GPT-6.2 Astra, served with <code>reasoning.mode</code> set to <code>pro</code> for higher-quality responses on complex tasks.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://openrouter.ai/openai/gpt-6.2-astra-pro:batch">OpenAI: GPT-6.2 Astra Pro (batch)</a> <code>openai/gpt-6.2-astra-pro:batch</code></td>
-<td align="left">2026-11-17</td>
-<td align="left">1.1M</td>
-<td align="left">GPT-6.2 Astra Pro (batch) is the same underlying model as GPT-6.2 Astra, served with <code>reasoning.mode</code> set to <code>pro</code> for higher-quality responses on complex tasks.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://openrouter.ai/openai/gpt-6.2-astra">OpenAI: GPT-6.2 Astra</a> <code>openai/gpt-6.2-astra</code></td>
-<td align="left">2026-11-17</td>
-<td align="left">1.1M</td>
-<td align="left">GPT-6.2 Astra is the flagship model in the GPT-6.2 series, built for the hardest projects and suited for real-world engineering, professional work and scientific research.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://openrouter.ai/openai/gpt-6.2-astra:batch">OpenAI: GPT-6.2 Astra (batch)</a> <code>openai/gpt-6.2-astra:batch</code></td>
-<td align="left">2026-11-17</td>
-<td align="left">1.1M</td>
-<td align="left">GPT-6.2 Astra (batch) is the flagship model in the GPT-6.2 series, built for the hardest projects and suited for real-world engineering, professional work and scientific research.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://openrouter.ai/openai/gpt-6.2-sol-pro">OpenAI: GPT-6.2 Sol Pro</a> <code>openai/gpt-6.2-sol-pro</code></td>
-<td align="left">2026-11-17</td>
-<td align="left">1.1M</td>
-<td align="left">GPT-6.2 Sol Pro is the same underlying model as GPT-6.2 Sol, served with <code>reasoning.mode</code> set to <code>pro</code> for higher-quality responses on complex tasks.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://openrouter.ai/openai/gpt-6.2-sol-pro:batch">OpenAI: GPT-6.2 Sol Pro (batch)</a> <code>openai/gpt-6.2-sol-pro:batch</code></td>
-<td align="left">2026-11-17</td>
-<td align="left">1.1M</td>
-<td align="left">GPT-6.2 Sol Pro (batch) is the same underlying model as GPT-6.2 Sol, served with <code>reasoning.mode</code> set to <code>pro</code> for higher-quality responses on complex tasks.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://openrouter.ai/openai/gpt-6.2-sol">OpenAI: GPT-6.2 Sol</a> <code>openai/gpt-6.2-sol</code></td>
-<td align="left">2026-11-17</td>
-<td align="left">1.1M</td>
-<td align="left">GPT-6.2 Sol is an upgrade to GPT-6.1 Sol, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series and suited as an efficient, versatile model for everyday work.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://openrouter.ai/openai/gpt-6.2-sol:batch">OpenAI: GPT-6.2 Sol (batch)</a> <code>openai/gpt-6.2-sol:batch</code></td>
-<td align="left">2026-11-17</td>
-<td align="left">1.1M</td>
-<td align="left">GPT-6.2 Sol (batch) is an upgrade to GPT-6.1 Sol, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series and suited as an efficient, versatile model for everyday work.</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/">MAI Code 2 and Code 2 Flash</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50535885">334 points, 149 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://hy.tencent.ai/research/hy4-flash">Tencent Hy4 Flash</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50538184">104 points, 14 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference">Cerebras Disaggregated Inference</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50540472">63 points, 16 comments</a></td>
-<td align="left">Cerebras claims its disaggregated inference setup pairs AMD GPUs for prefill with wafer-scale decode to deliver 5× more tokens per megawatt without slowing token generation.</td>
-</tr>
-<tr>
-<td align="left">Show HN: TrnRT – An open-source LLM inference engine for AWS Trainium (<a href="https://github.com/RunanywhereAI/trnrt">RunanywhereAI/trnrt</a>)</td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50533270">48 points, 7 comments</a></td>
-<td align="left">RunAnywhere says TrnRT is an open-source LLM inference engine for AWS Trainium with NKI megakernels, 1M-token context, and an OpenAI-compatible API.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://shivamduggal4.github.io/latent-lattice-language-models/">Latent Lattice Language Models</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50539039">46 points, 5 comments</a></td>
-<td align="left">The author introduces Latent Lattice Language Models, adding horizontal latent streams at each layer that carry across tokens next to the vertical residual stream.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://kernel.dev/blog/why-is-gemini-4-carbon-taking-so-long/">Why is Gemini 4 Carbon taking so long?</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50541790">42 points, 25 comments</a></td>
-<td align="left">The authors say they traced Gemini 4 Carbon runs to explain why it spent close to an hour on tasks that Opus and Astra finished in minutes.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://arxiv.org/abs/2607.02512">Program-as-Weights: A Programming Paradigm for Fuzzy Functions</a></td>
-<td align="left">Lobste.rs</td>
-<td align="left"><a href="https://lobste.rs/s/qkalae/program_as_weights_programming_paradigm">12 points, 6 comments</a></td>
-<td align="left">The authors propose Program-as-Weights as a programming paradigm for fuzzy functions, citing examples such as important-log alerting, malformed JSON repair, and intent-based search ranking, and arguing that using LLM APIs for them comes at the expense of locality, reproducibility, and price.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-17</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-17/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-17/ai-models</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-17 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Lab posts: 7 | New models: 1 | Spotted: 7 | Generated: 2026-11-17 07:44 UTC Highlights Tencent&amp;#39;s Hy4 flash (tencent/hy4-flash) is now listed on OpenRouter with a 1M context — a cost-efficient variant with roughly a quarter of the Hy4 flagship&amp;#39;s parameter count for lower latency and cost, targeting code assistance and agent tasks. Anthropic says Claude Mythos Preview br...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-17</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-17">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-17/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-17/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-17/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Lab posts: 7 | New models: 1 | Spotted: 7 | Generated: 2026-11-17 07:44 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li><p>Tencent&#39;s Hy4 flash (<code>tencent/hy4-flash</code>) is now listed on OpenRouter with a 1M context — a cost-efficient variant with roughly a quarter of the Hy4 flagship&#39;s parameter count for lower latency and cost, targeting code assistance and agent tasks.</p>
-</li>
-<li><p>Anthropic says Claude Mythos Preview brought up prompt processing for one model on AMD Instinct MI355X GPUs in about three days.</p>
-</li>
-<li><p>A report says Revolut made self-hosted Chinese open-weight models its coding default, cutting AI coding costs 90% across 2,000 engineers.</p>
-</li>
-</ul>
-<hr>
-<h2>Lab announcements</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Lab</th>
-<th align="left">Post</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-17</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/science-at-the-frontier/">Science At The Frontier</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-17</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/our-first-phase-of-embedded-assessments/">Our First Phase Of Embedded Assessments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-17</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare/">More Ways To Move Care Forward With Chatgpt For Healthcare</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-17</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/advancing-computer-use-for-healthcare-teams/">Advancing Computer Use For Healthcare Teams</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-17</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/strengthening-online-child-safety/">Strengthening Online Child Safety</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-17</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/expanding-chatgpt-for-academic-researchers/">Expanding Chatgpt For Academic Researchers</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-16</td>
-<td align="left">Anthropic</td>
-<td align="left"><a href="https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines">Updating our coordinated vulnerability disclosure policy timelines</a></td>
-<td align="left">Anthropic is shortening its coordinated vulnerability disclosure window from 90 days to 30 days for high- and critical-severity issues and to 45 days for all other issues, effective for reports on or after January 1, 2027, and will escalate to an external coordinator after 15 days instead of 30 if a maintainer does not respond.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>New on OpenRouter</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Model</th>
-<th align="left">Listed</th>
-<th align="left">Context</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://openrouter.ai/tencent/hy4-flash">Tencent: Hy4 flash</a> <code>tencent/hy4-flash</code></td>
-<td align="left">2026-11-16</td>
-<td align="left">1M</td>
-<td align="left">Hy4 flash is a cost-efficient variant of Hy4 from Tencent with roughly a quarter of the flagship&#39;s parameter count for lower latency and cost, targeting code assistance and agent tasks.</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://get.mem.ai/blog/mem-is-shutting-down">Mem Is Shutting Down</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50526537">48 points, 62 comments</a></td>
-<td align="left">Mem is shutting down, with the service closing on January 15, 2027.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-says-claude-mythos-slashed-software-work-to-onboard-amd-gpus-from-up-to-12-months-to-around-three-days-writing-almost-100-percent-of-kernels-autonomously-chips-away-at-nvidias-cuda-moat">Claude Mythos slashed software work to onboard AMD GPUs to around three days</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50526264">43 points, 14 comments</a></td>
-<td align="left">Anthropic says Claude Mythos Preview brought up prompt processing for one model on AMD Instinct MI355X GPUs in about three days.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.withbeaker.ai/blog/weight-space-programming">Adventures in Weight Space Programming</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50459411">9 points, 1 comment</a></td>
-<td align="left">The author describes a weight-space programming experiment in Beaker, testing whether one model can fix another by editing its weights without ever running the model.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.ft.com/content/0ef40ac9-6d01-428f-98c8-a52bf5b9a787">Sam Bankman-Fried would have made nearly $40B in Anthropic IPO</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50493079">8 points, 4 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://finance.biggo.com/news/71888475bad974d6">GLM Models Cut AI Coding Costs 90% for 2k Engineers</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50512000">8 points, 0 comments</a></td>
-<td align="left">According to the report, Revolut—described as Europe&#39;s most valuable private company—made self-hosted Chinese open-weight models its coding default, which the report says cut AI coding costs 90% across 2,000 engineers.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.cmpnd.ai/blog/weight-space-programming-dspy.html">Beating benchmarks by weight-space optimizing decision models with DSPy</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50486999">8 points, 0 comments</a></td>
-<td align="left">The author presents dspy-wsp, a prototype DSPy optimizer that lets a frontier model edit a small model&#39;s weights directly, and reports it improved every decision model they tested.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/gde/high-or-low-thinking-gemini-4-and-gemma-4-on-hard-math-cost-first-3091">High or Low Thinking? Gemini 4 and Gemma 4 on Hard Math, Cost First</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/gde/high-or-low-thinking-gemini-4-and-gemma-4-on-hard-math-cost-first-3091">24 reactions, 5 comments</a></td>
-<td align="left">The author benchmarks seven models on the 15 problems of AIME 2025 I at their lowest and highest thinking settings under a hard budget, finding that the top setting cost 2.6 to 4.8 times as much on every paid model and that no score change was large enough to rule out chance on 15 problems.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-16</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-16/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-16/ai-models</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-16 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering · ⬜ Weekly Diff · 🟫 Trends Lab posts: 1 | New models: 1 | Spotted: 6 | Generated: 2026-11-16 09:26 UTC Highlights Qwen4 Max is now listed on OpenRouter with a 1 M-token context window and native text, image, and video input with text output. The accompanying Hacker News discussion reports Qwen4-Max also supports image generation, document processing, web search, tool use, and...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-16</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-16">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-data">🟨 Data Engineering</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-weekly">⬜ Weekly Diff</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-16/ai-trends">🟫 Trends</a></p>
-<blockquote>
-<p>Lab posts: 1 | New models: 1 | Spotted: 6 | Generated: 2026-11-16 09:26 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Qwen4 Max is now listed on OpenRouter with a 1 M-token context window and native text, image, and video input with text output.  </li>
-<li>The accompanying Hacker News discussion reports Qwen4-Max also supports image generation, document processing, web search, tool use, and artifact creation.</li>
-</ul>
-<hr>
-<h2>Lab announcements</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Lab</th>
-<th align="left">Post</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-16</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/lvmh-media-division-partnership/">Lvmh Media Division Partnership</a></td>
-<td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>New on OpenRouter</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Model</th>
-<th align="left">Listed</th>
-<th align="left">Context</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://openrouter.ai/qwen/qwen4-max">Qwen: Qwen4 Max</a> <code>qwen/qwen4-max</code></td>
-<td align="left">2026-11-16</td>
-<td align="left">1M</td>
-<td align="left">Qwen4 Max is a model in Alibaba&#39;s Qwen4 series that accepts text, image, and video input and returns text.</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://qwen.ai/blog?id=qwen4-max">Qwen4-Max</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50513215">480 points, 191 comments</a></td>
-<td align="left">Qwen4-Max provides a broad suite of capabilities including chat, image and video understanding, image generation, document processing, web search, tool use, and artifacts.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://magazine.sebastianraschka.com/p/understanding-positional-embeddings">Understanding Positional Embeddings in Modern LLMs</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50506376">227 points, 27 comments</a></td>
-<td align="left">The article explains the methods modern LLMs use to represent token positions through positional embeddings.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://operator0x.com/field-notes/qwen-conversation-state-space/">What thousands of conversations look like inside a language model</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50481321">123 points, 29 comments</a></td>
-<td align="left">The author mapped thousands of conversations within Qwen to visualize how language structures emerge inside the model.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://fortune.com/2026/11/14/alpha-school-ai-students-tuition-learning-goals/">Parents pay $75k for Alpha&#39;s AI school. Half of its students missed math target</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50509953">65 points, 64 comments</a></td>
-<td align="left">According to internal data, only 42% of students at Alpha&#39;s AI school achieved its 2x learning goal in math and reading, while 2,600 public school students now use its software.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.reddit.com/r/google_antigravity/comments/1xx9nl3/google_ai_ultra_subscription_not_worth_it/">Google AI Ultra Subscription Not Worth It</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50514224">9 points, 0 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.baseten.co/blog/the-efficient-frontier-of-llm-inference/#quantization">The efficient frontier of LLM inference</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50512233">9 points, 0 comments</a></td>
-<td align="left">The article maps how techniques like batch sizing, parallelism, quantization, kernels, speculative decoding, and disaggregation affect the latency-throughput frontier in LLM inference.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-15</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-15/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-15/ai-models</guid>
-      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-15 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Lab posts: 0 | New models: 0 | Spotted: 7 | Generated: 2026-11-15 06:12 UTC Highlights DeepSeek V4 Pro 0813, a 1.7 trillion parameter model, is available on Hugging Face End-to-end 4-bit training reduces memory usage and accelerates GPU computation for LLMs, though it increases rounding aggressiveness, per Thinking Machines Nothing new from Anthropic and OpenAI, OpenRouter&amp;#39...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-15</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-15">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-15/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-15/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-15/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Lab posts: 0 | New models: 0 | Spotted: 7 | Generated: 2026-11-15 06:12 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>DeepSeek V4 Pro 0813, a 1.7 trillion parameter model, is available on Hugging Face</li>
-<li>End-to-end 4-bit training reduces memory usage and accelerates GPU computation for LLMs, though it increases rounding aggressiveness, per Thinking Machines</li>
-</ul>
-<hr>
-<p>Nothing new from Anthropic and OpenAI, OpenRouter&#39;s new listings or OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://news.umich.edu/generative-ai-uses-more-energy-on-non-english-text/">Generative AI uses more energy on non-English text</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50441444">196 points, 103 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813">DeepSeek V4 Pro 0813</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50492302">25 points, 1 comment</a></td>
-<td align="left">DeepSeek V4 Pro 0813 is a 1.7 trillion parameter text generation model available for download and exploration on Hugging Face.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://thinkingmachines.ai/blog/end-to-end-4-bit-training/">End‑to‑End 4‑Bit Training</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50490618">24 points, 1 comment</a></td>
-<td align="left">End-to-end 4-bit training reduces memory usage and accelerates GPU computation for LLMs, though it increases rounding aggressiveness due to fewer representable values.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://twitter.com/willdepue/status/2120992457630326841">Ex-OpenAI researcher finds Blackwell signatures in open-weight models</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50494668">18 points, 1 comment</a></td>
-<td align="left">An ex-OpenAI researcher claims forensic evidence shows four Chinese AI labs (DeepSeek, Moonshot, MiniMax, Ant Group) built models using export-restricted NVIDIA Blackwell chips.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://aistudio.google.com/docs/decisions-api">Gemini Decision 1 is Free on Google AI Studio</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50457853">15 points, 1 comment</a></td>
-<td align="left">Google AI Studio now offers free access to Gemini Decision 1, marketed as the fastest route from prompt to production.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://finance.yahoo.com/markets/article/anthropic-says-a-key-ai-safety-alarm-has-been-triggered-days-before-its-ipo-171519615.html">Anthropic says a key AI safety alarm has been triggered, days before its IPO</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50456668">15 points, 11 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://alexwang.ai/posts/associative-memory/">You could have invented transformers from memory</a></td>
-<td align="left">Lobste.rs</td>
-<td align="left"><a href="https://lobste.rs/s/u2h9as/you_could_have_invented_transformers">3 points, 0 comments</a></td>
-<td align="left">The author&#39;s post &quot;You could have invented transformers from memory&quot; posits that every transformer layer functions as a memory store.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-14</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-14/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-14/ai-models</guid>
-      <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-14 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟨 Data Engineering Lab posts: 2 | New models: 1 | Spotted: 7 | Generated: 2026-11-14 06:05 UTC Highlights inclusionAI&amp;#39;s Ling 3.2 Flash is free on OpenRouter with 1M context, hybrid reasoning, and multimodal input. OpenAI disbands its robotics team, reassigning researchers as its general models begin controlling robots. Anthropic publishes research on building strong safety evaluations to measure a model&amp;#3...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-14</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-14">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-14/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-14/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Lab posts: 2 | New models: 1 | Spotted: 7 | Generated: 2026-11-14 06:05 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>inclusionAI&#39;s Ling 3.2 Flash is free on OpenRouter with 1M context, hybrid reasoning, and multimodal input.</li>
-<li>OpenAI disbands its robotics team, reassigning researchers as its general models begin controlling robots.</li>
-<li>Anthropic publishes research on building strong safety evaluations to measure a model&#39;s propensity to cause harm.</li>
-</ul>
-<hr>
-<h2>Lab announcements</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Lab</th>
-<th align="left">Post</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-13</td>
-<td align="left">Anthropic</td>
-<td align="left"><a href="https://www.anthropic.com/research/building-strong-safety-evaluations">Building strong safety evaluations</a></td>
-<td align="left">Anthropic published research on building strong safety evaluations to help researchers create sound safety assessments that measure a model&#39;s propensity to cause or contribute to harm.</td>
-</tr>
-<tr>
-<td align="left">2026-11-13</td>
-<td align="left">OpenAI</td>
-<td align="left"><a href="https://openai.com/index/introducing-chatgpt-wallet/">Introducing Chatgpt Wallet</a></td>
-<td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>New on OpenRouter</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Model</th>
-<th align="left">Listed</th>
-<th align="left">Context</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://openrouter.ai/inclusionai/ling-3.2-flash:free">inclusionAI: Ling 3.2 Flash (free)</a> <code>inclusionai/ling-3.2-flash:free</code></td>
-<td align="left">2026-11-13</td>
-<td align="left">1M</td>
-<td align="left">inclusionAI&#39;s Ling 3.2 Flash is a hybrid reasoning model that accepts text and image input.</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://status.claude.com/history">Claude Is Down</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50481220">198 points, 175 comments</a></td>
-<td align="left">The post points to Claude’s status page, which publishes the service’s incident and scheduled maintenance history.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://fortune.com/2026/11/13/openai-disbands-robotics-team-as-its-general-models-start-running-robots/">OpenAI disbands its robotics team as its general models start running robots</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50487184">155 points, 66 comments</a></td>
-<td align="left">OpenAI has disbanded its dedicated robotics team, reassigning its researchers to other groups as its general models begin to control robots.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.perplexity.ai/hub/blog/perplexity-decider">Perplexity Decider v1.3: Training, eval, and use cases</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50488464">115 points, 21 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://unsloth.ai/docs/models/qwen3.8">Unsloth Qwen3.8-27B Quantizations – Dynamic v3.1 Update</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50491980">75 points, 11 comments</a></td>
-<td align="left">The Unsloth guide shows how to run Qwen3.8 quantized models, including the 27‑billion‑parameter version, on a local machine.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://pirateface.co/articles/every-ai-model-should-be-a-torrent">Torrents are perfect for model distribution</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50464055">37 points, 16 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://techcrunch.com/2026/11/12/hugging-face-ceo-vows-to-keep-fighting-for-open-source-ai-after-jensen-huangs-exit/">Hugging Face CEO vows to keep fighting for open-source AI</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50471673">21 points, 2 comments</a></td>
-<td align="left">Hugging Face’s CEO vowed to continue advocating for open‑source AI after Huang’s departure, amid scrutiny of Nvidia’s $12.9 billion acquisition.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://e-means.github.io/">e-means: 10x faster k-means at equal loss</a></td>
-<td align="left">Lobste.rs</td>
-<td align="left"><a href="https://lobste.rs/s/rnmylu/e_means_10x_faster_k_means_at_equal_loss">4 points, 0 comments</a></td>
-<td align="left">The e‑means project claims a 10× speedup for k‑means clustering while maintaining the same loss.</td>
 </tr>
 </tbody></table>
 <hr>

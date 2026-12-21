@@ -229,15 +229,9 @@ export const TRENDS_REPORT = {
   /** The data radar: the data category tables, rendered in code like the agents' (renderTrendingTables). */
   dataHeading: "Data tools",
   dataLegend:
-    "*Open-source data projects with 1,000+ stars, by stars gained in the last 7 days and by that gain as a % of a week ago; " +
-    "🔥 also on last week's Trends page.*",
-  /** Code only: 🔥 GitHub repos in no config.yml section, with the lines to add. */
+    "<details><summary>How to read this</summary>\n\nOpen-source projects with at least 1,000 stars. Growth compares stars gained in seven days with the starting total. 🆕 marks projects created in the last 14 days.\n\n</details>",
+  /** Retired heading, kept so weekly source parsing strips it from archived Trends pages. */
   candidatesHeading: "Candidates to track",
-  candidatesIntro:
-    "These repos trended two weeks in a row (🔥) and are not tracked, by the config.yml section they fit.",
-  candidatesSection: (key: string) => `\`${key}.repos\`:`,
-  candidatesNoSection: "No matching section:",
-  candidatesConfig: "config.yml lines to track one",
   modelsHeading: "Models",
   openRouterHeading: "OpenRouter usage",
   /** Code only: the rankings snapshot is one day's tokens. */
@@ -259,15 +253,14 @@ export const TRENDS_REPORT = {
   mostDiscussedHeading: "Most discussed",
   // Tables rendered in code (renderTrendingTables), one `##` per table, nested under agentsHeading or dataHeading.
   radarHeading: "🚀 Agent & coding tool radar",
-  radarHeader: "| Tool | Source | Signal | Summary |\n| :--- | :--- | :--- | :--- |",
+  radarHeader: "| Tool | Last 7 days | Summary |\n| :--- | ---: | :--- |",
   radarLegend:
-    "*New tools (🆕: created or listed in the last 14 days) first, then each source's top movers; 🔥 also on last week's Trends page. " +
-    "OpenRouter: the app's rank this week / this month among OpenRouter apps, its tokens in the last 7 days. " +
-    "npm: downloads in the last 7 days. " +
-    "OpenRouter and npm \"vs previous week\": against the row's figure on last week's page, none when it was not there. " +
-    "GitHub: total stars (stars gained in the last 7 days, % on a week ago).*",
+    "<details><summary>How to read this</summary>\n\n" +
+    "🆕 tools were created or listed in the last 14 days and appear first. " +
+    "OpenRouter tokens and npm downloads compare with the previous report when available. Ranks are among OpenRouter apps. " +
+    "GitHub growth is stars gained in seven days divided by the starting total.\n\n</details>",
   categoryHeader:
-    "| Project | Lang | Stars (total / this week, %) | Summary |\n| :--- | :--- | ---: | :--- |",
+    "| Project | Stars gained (7 days) | Growth | Total stars | Summary |\n| :--- | ---: | ---: | ---: | :--- |",
   categoryTitles: {
     coding_agent: "🧑‍💻 Coding agents",
     harness_framework: "🧰 Agent harnesses & frameworks",

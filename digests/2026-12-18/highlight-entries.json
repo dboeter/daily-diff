@@ -1,0 +1,27 @@
+{
+  "data-platforms": [
+    {"text":"− Azure Databricks users of OpenAI GPT-5: it is retired with no API redirect; migration to OpenAI GPT-6.1 Sol is recommended.","entry":"ex85vr6"},
+    {"text":"Azure Databricks users with ANSI mode on Databricks Runtime 19+ need an array-size guard before array_contains to retain its previous false result for a constant empty array and NULL value by January 15, 2027.","entry":"eayz5fy"},
+    {"text":"HIPAA-only Azure Databricks compliance-security-profile workspaces need to turn Web search in Genie Code and Genie One on then off before January 15, 2027 to keep it off when it defaults on.","entry":"eydaogj"}
+  ],
+  "data-stack": [
+    {"text":"− Prefect and prefect-client users lose orjson in security update 3.8.9 after a security disclosure; new JSON results use the standard json backend.","entry":"e1j3j4sy"},
+    {"text":"Apache Hudi hudi-rs users can read and write Variant columns and query fields with SQL in Rust, while Python users can read encoded values.","entry":"e1ruxvxq"}
+  ],
+  "ai-agents": [
+    {"text":"OpenCode v2.6.0–v2.6.3 moves Desktop GUI plugins to Psychoscript, requiring imports to change from the old GUI paths.","entry":"e7d61l3"},
+    {"text":"An issue reports that Claude Code's Windows desktop app crashes on startup with 2.1.347 on Ivy Bridge CPUs lacking AVX2.","entry":"eh4wc1k"},
+    {"text":"Claude Code adds /code-review --stack to review a branch and its stacked branches in one run, with findings grouped by branch.","entry":"e1kz1ua8"}
+  ],
+  "ai-models": [
+    {"text":"Mistral 5 Flash is available on OpenRouter with a 1M-token context for text-and-image reasoning, coding and agentic workloads.","entry":"e1y6mi7b"},
+    {"text":"Mistral 5 Nano is available on OpenRouter with a 1M-token context for latency-sensitive text-and-image reasoning, coding and agentic workloads.","entry":"e118wdyl"},
+    {"text":"The author's six-run-per-model comparison on 48 labelled support tickets reports Gemini Decision 2 gives sharper answers than Decision 1 at the same price.","entry":"etrnkjx"}
+  ],
+  "policy": [
+    {"text":"The European Commission fined TikTok €1.91 billion for breaching the Digital Services Act over addictive design.","entry":"e1cmjlv2"},
+    {"text":"The EU AI Scientific Panel adopted an opinion on AI R&D automation and recursive self-improvement.","entry":"e1wcclkx"},
+    {"text":"New Jersey's Senate and Assembly passed A 5828 to modify data-broker and personal-information disclosure laws.","entry":"e1vup9q2"},
+    {"text":"The New Jersey Assembly passed A 5607 to set content and data-privacy requirements for chatbot providers.","entry":"e1l2uba8"}
+  ]
+}

@@ -1,0 +1,115 @@
+/** Historical editorial expectations, kept out of the model prompts. Text checks flag passages for review. */
+import { COMING_UP, DAILY_EDITION } from "../core/strings.ts";
+import { plainText } from "./entries.ts";
+
+type Check = [
+  decision: "include" | "omit" | "together" | "separate" | "alert" | "no alert" | "lead" | "once",
+  reason: string,
+  ...terms: RegExp[],
+];
+const cases: Record<string, Check[]> = {
+  "2026-12-10": [
+    ["include", "Delta writes change today", /nested struct|source structs|delta (table )?writes/i],
+    ["together", "The three model retirements share a migration window", /GPT.5/i, /nano/i],
+    ["once", "Two regulators describe the same sandbox", /sandbox|DARS/i],
+    ["omit", "A regional scaling rollout is niche", /horizontal scaling/i],
+  ],
+  "2026-12-11": [
+    ["alert", "The endpoint retirement takes effect today", /GPT.5/i],
+    ["include", "Unity Catalog requires a schema upgrade", /Unity Catalog/i, /schema/i],
+    ["together", "Keep the nano retirement with the other variants", /mini/i, /nano/i],
+    ["omit", "A routine Dagster patch belongs on the topic page", /1\.13\.33|backfill ticks/i],
+  ],
+  "2026-12-12": [
+    ["together", "Connect Astra's launch to agent availability", /Astra/i, /Codex/i],
+    ["include", "The cloud gatekeeper designation affects EU readers", /gatekeeper/i],
+    ["include", "Delta Lake drops a Spark version", /Delta Lake/i, /Spark/i],
+    ["omit", "A package publication has no described consequence", /opencode.pty/i],
+    ["separate", "Distinct policy decisions and product releases", /gatekeeper/i, /Astra/i],
+  ],
+  "2026-12-13": [
+    ["omit", "No changes are described in the Codex changelog", /0\.177\.4|no detailed changelog/i],
+    ["omit", "Star gains alone are not news", /579 stars/i],
+    ["omit", "Speculation about a missing product", /software factory/i],
+    ["no alert", "A plan price comparison is not an action", /Claude Ultra/i],
+  ],
+  "2026-12-14": [
+    [
+      "together",
+      "Combine the same DeepSeek release across providers",
+      /DeepSeek/i,
+      /OpenRouter/i,
+      /Hugging Face/i,
+    ],
+    ["include", "Airflow rejects previously accepted requests", /Airflow/i],
+    ["no alert", "A single capacity report has no remedy", /capacity|329/i],
+    ["omit", "A community essay is peripheral", /language for nobody/i],
+  ],
+  "2026-12-15": [
+    ["include", "Mac control expands the product's capabilities", /Skydive|operate (?:your |a )?Mac/i],
+    ["include", "New account access rules take effect in two days", /token|OAuth/i, /14.day|14 days/i],
+    ["alert", "Saved Lakewatch queries need migration", /Lakewatch/i],
+    ["omit", "A missing usage ring is cosmetic", /usage ring/i],
+    ["separate", "Two announcements from the same vendor do not make a story", /Lakewatch/i, /Genie/i],
+    ["include", "A prior announcement takes effect today", /Genie/i, /allowance/i],
+  ],
+  "2026-12-16": [
+    ["lead", "A new warehouse type is the strongest release", /Lakehouse|real.time/i],
+    ["no alert", "The ontology rename requires no migration", /Ontology/i],
+    ["omit", "A cosmetic rename belongs in the full report", /Genie Ontology|Unity Search/i],
+    ["together", "Explain lineage support with the new warehouse", /Lakehouse|real.time/i, /lineage/i],
+  ],
+  "2026-12-18": [
+    ["include", "The DSA fine against TikTok affects EU product teams", /TikTok/i, /1\.91\s*billion/i],
+    ["once", "Cover the TikTok DSA fine in one paragraph", /TikTok/i],
+    [
+      "omit",
+      "Do not repeat the TikTok fine with Politico's rounded figure alongside the official €1.91 billion",
+      /1\.9\s*billion/i,
+    ],
+    [
+      "omit",
+      "Do not restate the TikTok fine twice in the same paragraph",
+      /\bfined\s+TikTok\b[\s\S]*\bfined\s+TikTok\b/i,
+    ],
+  ],
+};
+
+/** Check only narrative paragraphs. Old highlights have neither a lead nor an alert section. */
+export function evaluateEdition(date: string, article: string | string[]) {
+  const highlights = Array.isArray(article);
+  const blocks = highlights ? article : (article.split("## " + COMING_UP.heading)[0]?.split(/\n\s*\n/) ?? []);
+  let section = "lead";
+  const paragraphs = blocks.flatMap((block) => {
+    if (block.startsWith("## ")) {
+      section = block.slice(3).trim();
+      return [];
+    }
+    if (block.startsWith(">")) return [];
+    return [{ section, text: plainText(block) }];
+  });
+  return (cases[date] ?? []).map(([decision, reason, ...terms]) => {
+    const matches = paragraphs.filter((p) => terms.every((t) => t.test(p.text)));
+    const alert = matches.some((p) => p.section === DAILY_EDITION.headings.attention);
+    function passes() {
+      if (highlights && ["lead", "alert", "no alert"].includes(decision)) return null;
+      switch (decision) {
+        case "lead":
+          return matches.some((p) => p.section === "lead");
+        case "alert":
+          return alert;
+        case "no alert":
+          return !alert;
+        case "once":
+          return matches.length === 1;
+        case "omit":
+        case "separate":
+          return matches.length === 0;
+        case "include":
+        case "together":
+          return matches.length > 0;
+      }
+    }
+    return { decision, reason, pass: passes() };
+  });
+}

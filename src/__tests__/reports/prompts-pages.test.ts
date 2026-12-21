@@ -83,9 +83,11 @@ describe("buildTrendingSummariesPrompt", () => {
     );
   });
 
-  it("asks for one `N: <1-2 sentences>` line per row and nothing else", () => {
+  it("asks for one `N: <1 short sentence>` line per row and nothing else", () => {
     const result = buildTrendingSummariesPrompt(rows, "2026-10-05");
-    expect(result).toContain("`N: <1-2 sentences>`");
+    expect(result).toContain("`N: <1 short sentence>`");
+    expect(result).toContain("Never start with the tool name");
+    expect(result).toContain("Omit implementation languages");
     expect(result).toContain('No "It matters because"');
     expect(result).toContain(IDENTIFIER_RULE);
     expect(result).toContain("2 lines in total");
@@ -634,6 +636,31 @@ describe("source fidelity rules", () => {
 
   // "must migrate to GLM 5.3" (a recommendation), "must update" a flag kept as an alias, "must test
   // migration" and "must migrate to Gemini 3.8 Flash" (calls redirected): issue 05, 2026-11-04 … 11-14.
+  it("reserves action-first openings for deprecations and breaking changes with a stated action", () => {
+    const prompt = buildDataSummariesPrompt([], DATE);
+    expect(prompt).toContain("For entries other than deprecations and breaking changes");
+    expect(prompt).toContain("open its summary with that action, verb first");
+    expect(prompt).toContain("When the text states no action, open with what stops working and when");
+  });
+
+  it("keeps the qualifications in the visible sentence of an entry", () => {
+    for (const prompt of [
+      prompts.spotted,
+      buildDataSummariesPrompt([], DATE),
+      buildPolicySummariesPrompt([], DATE, "A reader."),
+      buildModelsSummariesPrompt([], [], DATE),
+    ]) {
+      expect(prompt).toContain("Keep any essential scope, attribution and uncertainty in that sentence");
+    }
+  });
+
+  it("asks for short headlines on daily pages only", () => {
+    for (const prompt of [prompts.page, prompts.policy, prompts.data]) {
+      expect(prompt).toContain("short headline sentence");
+    }
+    expect(prompts.trends).not.toContain("short headline sentence");
+  });
+
   it("the data Highlights give an action only when the row states one, in the row's strength", () => {
     expect(prompts.data).toContain("what to do only when the row states it, as strongly as the row does");
     expect(prompts.data).not.toContain("its change requires it");

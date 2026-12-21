@@ -6,10 +6,10 @@
   "scripts": {
     "start": "tsx src/index.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src scripts",
-    "lint:fix": "eslint src scripts --fix",
-    "format": "prettier --write src scripts",
-    "format:check": "prettier --check src scripts",
+    "lint": "eslint src scripts site/*.js",
+    "lint:fix": "eslint src scripts site/*.js --fix",
+    "format": "prettier --write src scripts site/*.js",
+    "format:check": "prettier --check src scripts site/*.js",
     "manifest": "tsx src/cli/manifest.ts",
     "site": "bash scripts/build-site.sh",
     "readme": "tsx src/cli/readme.ts",
@@ -17,6 +17,7 @@
     "close-stale": "tsx src/cli/close-stale.ts",
     "feeds:check": "tsx src/cli/check-feeds.ts",
     "test": "vitest run",
+    "editorial:eval": "tsx scripts/editorial-eval.ts",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "prepare": "husky"
@@ -36,11 +37,12 @@
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
     "husky": "^9.1.7",
+    "jsdom": "27",
     "prettier": "^3.9.9",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.71.1",
-    "vite": "^7.3.7",
+    "vite": "^7.3.8",
     "vitest": "^4.1.12"
   }
 }

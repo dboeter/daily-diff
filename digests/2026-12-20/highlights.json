@@ -1,0 +1,16 @@
+{
+  "data-platforms": [
+    "Azure Databricks HIPAA-only compliance-security-profile workspaces will have web search in Genie Code and Genie One enabled by default; turn the setting on and then off before January 15, 2027 to keep web search off."
+  ],
+  "ai-agents": [
+    "Google released open-source SpannerCG, a code-graph indexer and MCP tool for Spanner aimed at reducing coding-agent tokens and tool calls.",
+    "An issue reports Codex’s elevated Windows sandbox reports ready while local commands and Computer Use fail with CreateProcessWithLogonW error 3."
+  ],
+  "ai-models": [
+    "A comparison site lists an uncensored DeepSeek V4.1 Flash option at $0.0938 per million input tokens and 812 token/s.",
+    "JetBrains says Junie Local's expert caching runs the 18.6 GB Qwen4-35B-A3B on a 12 GB RTX 4070 SUPER at up to 167 token/s."
+  ],
+  "policy": [
+    "The Autoriteit Persoonsgegevens is seeking a European approach to prohibited AI nudification apps, which it says remain widely available despite an EU ban. The deadline for comments on common incident reporting templates under NIS2 is 22 December."
+  ]
+}

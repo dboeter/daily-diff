@@ -11,88 +11,96 @@
 [![MCP server](https://img.shields.io/badge/MCP-server-3A423D?style=flat-square&labelColor=151917)](docs/reading.md#mcp-server)
 [![License: MIT](https://img.shields.io/github/license/dboeter/daily-diff?style=flat-square&labelColor=151917&color=3A423D)](LICENSE)
 
-Daily Diff is a morning digest of what changed overnight in data & AI, for the people who build with either. It has two equal halves: data platforms and the open-source data stack, and AI agents and models, with the policy, the week and the trends of both. Every night it reads the release notes, vendor changelogs, lab announcements, legislative registers and community threads, and each morning the day's pages are ready to read, one per topic.
+**Stop checking 50 changelogs, release feeds, blogs, and government registers every morning.**
 
-The digest answers three questions: what changed since yesterday, what is coming up, and what is rising.
+Daily Diff is an open-source, automated morning briefing for data engineers, analytics engineers, and AI practitioners. Every night it reads primary sources across two equal halves — **data platforms and the open-source data stack** (Databricks, Snowflake, Microsoft Fabric, AWS, BigQuery, dbt, DuckDB, Iceberg, Polars, Airflow, Spark) and **AI coding agents and models** (Claude Code, Codex, OpenCode, Anthropic, OpenAI, Google DeepMind, Meta AI, OpenRouter) — alongside **EU, Dutch, and US data & AI regulation** (AI Act, Data Act, GDPR, NIS2, CRA).
 
-**[Read today's digest →](https://dboeter.github.io/daily-diff)**
+Each morning you get one short **morning edition** with breaking changes, deprecations, deadlines, and security alerts surfaced first, backed by focused topic pages and two Monday weekly reports. No newsletter bloat, no recycled hype, and no repeated news across sources.
+
+**[Read today's digest →](https://dboeter.github.io/daily-diff)** · **[Subscribe via RSS](https://dboeter.github.io/daily-diff/feed.xml)** · **[Connect the MCP server](docs/reading.md#mcp-server)**
 
 ## Why it exists
 
-I'm a Dutch data engineer. My work runs on data platforms and open-source data tools, and more of it meets AI every month: the coding agents, the models, and the rules on data and AI in the EU, the Netherlands and the US. Both fields change every day, across dozens of changelogs, feeds and registers. Daily Diff reads them, so a data or AI practitioner can read one report and know what matters for their work today.
+I'm a Dutch data engineer. My daily work runs on cloud data platforms and open-source data tools, and more of it intersects with AI every month: coding agents, frontier and open-weight models, and the rules governing data and AI across the EU, the Netherlands, and the US.
 
-A diff shows what changed and leaves the rest alone. The digest does the same: a page lists what is new since the last one, and a quiet day gives a short page.
-
-## How it thinks
-
-**Start with the morning edition.** The overview brings related developments from across the topic pages into one short article. It leads with the most consequential change, flags actions and deadlines, and links to the sources. A quiet day can be just a few sentences. The topic pages keep the full coverage. If the writer cannot produce a usable article, the overview shows the highlights from each page.
-
-**A page is a topic, in two equal halves.** Data has two daily pages, data platforms and the open-source data stack; AI has two, agents and models. Policy, the Weekly Diff and Trends cover both halves. A story goes to the page of its topic, whether it surfaced in a changelog, on Hacker News or in a government register.
-
-**Tracked first, then Spotted.** A daily page starts with what it follows by name. For a project that is its releases, the issues that drew the most reactions that day and the news about it. For a lab, a vendor or a legislature it is what they published. The two data pages and the agents and models pages then add Spotted, the best community stories on their topic. The tracked list is a deliberate choice. The weekly Trends page, with a data and an AI half, suggests candidates, and a person adds them.
-
-**Every item is news once.** An item a page showed is settled. A bill or a vendor note returns when it reaches its next stage.
-
-**Code states the facts, the model writes the prose.** Code decides what is new and renders every table, so a date, a star count or a legal stage in a table comes straight from its source. The language model writes the summaries and Highlights, then selects and groups stories for the morning edition.
-
-**Interpretation is marked.** The daily pages report. Interpretation of the week has two places: the Weekly Diff article, where every sentence of interpretation is in italics, and the Signals section of Trends.
-
-**Every choice can be traced.** Each relevance judgment is saved next to the day's reports, with the answers behind it. When a story is on a page, or missing from it, the reason is on file, and a wrong verdict can be corrected by hand.
-
-**It publishes when the run is sound.** The run builds every page first and publishes only when the language model answered well enough. On a bad night yesterday's digest stays up, and the day can be run again by hand.
-
-**Plain Markdown, open archive.** Every day is a folder of Markdown files in this repository. The web UI, the RSS feeds, the GitHub Issues and the MCP server all serve those same files, and the daily run works on GitHub Actions, its prose written by an open-weight model.
+Staying current usually means choosing between opening dozens of release-note tabs or skimming noisy newsletters that repeat the same headline three days in a row. A `diff` shows what changed and leaves the rest alone. Daily Diff works the same way: it checks primary sources overnight, filters out repeats, flags what requires action, and gives you a quiet page on a quiet day.
 
 ## What you get
 
-| Page             | Cadence | In one line                                                                                            |
-| ---------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Data Platforms   | daily   | Databricks, Snowflake, Azure / Fabric, AWS and GCP: vendor changes that need action and release notes  |
-| Data Stack       | daily   | Releases, hot issues and news of the open-source data stack it tracks, and posts from its blogs        |
-| AI Agents        | daily   | Releases, hot issues and news of the coding agents and agent tooling it tracks                         |
-| AI Models & Labs | daily   | New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models  |
-| Data & AI Policy | daily   | New data and AI legislation, regulation and guidance in the EU, the Netherlands and the US, with dates |
-| Weekly Diff      | Mondays | One article on what changed in the week and what it means                                              |
-| Trends           | Mondays | What is rising: data and AI tools, models, papers and the week's most discussed stories                |
+Every morning opens on the **Overview**, which brings urgent alerts, the short morning edition, and upcoming 7-day and 30-day deadlines into one scannable view — with direct links straight to the matching entry on each full topic page.
 
-The overview also links to every report and lists dates for the next 30 days. [Reports and sources](docs/reports.md) describes every page and where its data comes from.
+| Page             | Cadence | What it covers                                                                                                               |
+| ---------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Morning edition  | daily   | One short cross-topic briefing: **Needs attention**, **Data**, **AI**, **Policy**, and **Coming up**, linking to full pages  |
+| Data Platforms   | daily   | Databricks, Snowflake, Azure / Fabric, AWS and GCP: vendor changes that need action, release notes and vendor open-source repos |
+| Data Stack       | daily   | Releases, hot issues and news of the open-source data stack, plus curated posts from engineering blogs and newsletters       |
+| AI Agents        | daily   | Stable releases, hot issues and community news for tracked AI coding agents and agent tooling                                |
+| AI Models & Labs | daily   | New posts from Anthropic, OpenAI, Google DeepMind and Meta AI, newly listed models and stealth models on OpenRouter          |
+| Data & AI Policy | daily   | New data and AI legislation, regulation and guidance in the EU, the Netherlands and the US, with stages and deadlines        |
+| Weekly Diff      | Mondays | One synthesis article on what changed during the week and what it means, with interpretation clearly set in italics          |
+| Trends           | Mondays | What is rising across data and AI: GitHub radars, OpenRouter token rankings, Hugging Face models, arXiv papers and Signals   |
+
+The web UI also groups the day's pages by domain (`Data`, `AI`, `Policy`) with new-update counts, marks confirmed security alerts and imminent deadlines, links each Highlight directly to its entry (`#<date>/<page>/<entry>`), and lists the day's best off-page discussions under **Also talked about** and **Policy talk**. See [Reports and sources](docs/reports.md) for the full breakdown.
+
+## What makes it different
+
+**Editorial selection separated from writing.** For the morning edition, a dedicated editorial pass selects and groups stories across all topic pages, verifies action-alert quotes against the source report, and passes only the chosen sources to the writing pass. If the writer cannot produce a grounded edition, readers automatically fall back to page highlights. See the [editorial policy and offline evaluation](docs/editorial.md).
+
+**Breaking changes, deadlines, and security alerts surface first.** Vendor deprecations and retirements with end dates land in **Action required** and **Needs attention**. Severe security and privacy events trigger a `🚨` **security banner** at the top of every page, while individual security stories carry `🔓` and explicitly flag claims not backed by a vendor, researcher, or the press.
+
+**Tracked first, then Spotted.** Daily pages start with primary sources followed by name: stable releases (filtering out nightly/rc churn), hot issues with real human engagement, official vendor changelogs, lab posts, and legislative registers. Data Platforms, Data Stack, AI Agents, and AI Models & Labs then add **Spotted** — high-signal stories from Hacker News, Lobste.rs, and Dev.to routed by topic.
+
+**Every event is news once.** A cross-source same-event check drops repeats across today's pages and the last two published days. Primary sources win over hot issues and community threads, kept items link back to dropped coverage (*"also on Hacker News"*), and a bill, vendor change, or story returns only when it reaches a new stage or adds a real development.
+
+**Code owns the facts, models write the prose.** Code decides what is new and renders every table, date, star count, and legal stage straight from its source. Language models write the summaries, Highlights, and briefings. Interpretation stays isolated to two clearly marked places: italicized sentences in the Monday **Weekly Diff** article and the **Signals** section of **Trends**.
+
+**Auditable, replayable, and safe to publish.** Every relevance verdict, editorial plan, and model call is saved beside the day's reports, and runs can be replayed offline for debugging or prompt evaluation. A health gate checks model output before publishing: on a bad night yesterday's digest stays live, and the day can be re-run cleanly.
+
+**Plain Markdown, open archive, zero lock-in.** Every digest is committed as plain Markdown and JSON in this repository. Runs execute on GitHub Actions (using an open-weight model for daily prose and Claude Opus for the Monday analytical pages) and publish straight to GitHub Pages, GitHub Issues, RSS, `llms.txt`, an HTTP MCP server, Telegram, and Microsoft Teams.
 
 ## Quickstart
 
-### Read it
+### Read it where you work
 
-- **Web**: [dboeter.github.io/daily-diff](https://dboeter.github.io/daily-diff)
-- **RSS**: [feed.xml](https://dboeter.github.io/daily-diff/feed.xml), or one feed per page
-- **Plain Markdown**: `latest/<id>.md` is each page's newest edition, e.g. [latest/data-platforms.md](https://dboeter.github.io/daily-diff/latest/data-platforms.md); [llms.txt](https://dboeter.github.io/daily-diff/llms.txt) lists them all
-- **In your AI client**, through the MCP server:
+- **Web UI**: [dboeter.github.io/daily-diff](https://dboeter.github.io/daily-diff) (dark and light themes, full-text search, shareable entry permalinks)
+- **RSS**: [feed.xml](https://dboeter.github.io/daily-diff/feed.xml) for morning editions and weekly reports, or one per-topic feed under `feeds/<id>.xml`
+- **Plain Markdown & `llms.txt`**: fetch [latest/daily.md](https://dboeter.github.io/daily-diff/latest/daily.md) for the morning edition, `latest/<id>.md` for any topic page (e.g. [latest/data-platforms.md](https://dboeter.github.io/daily-diff/latest/data-platforms.md)), JSON feeds (`highlights.json`, `coming-up.json`, `daily.json`), or [llms.txt](https://dboeter.github.io/daily-diff/llms.txt) for AI clients
+- **MCP server** (Claude Code, Claude Desktop, Cursor, or any HTTP MCP client — exposes `list_reports`, `get_latest`, `get_report`, and `search`):
 
   ```bash
   claude mcp add --transport http daily-diff https://daily-diff-mcp.dboeter.workers.dev
   ```
 
-[Reading the digest](docs/reading.md) has the details, and the Telegram and Teams notifications.
+- **GitHub Issues, Telegram & Microsoft Teams**: published automatically on every run; see [Reading the digest](docs/reading.md) for feed URLs and notification setup.
 
-### Run your own
+### Run or fork your own
 
-You need Node.js 22 and pnpm.
+Daily Diff is designed to be forked and customized for your own stack, team, or domain. You need Node.js 22 and pnpm.
 
 ```bash
 git clone https://github.com/dboeter/daily-diff.git
 cd daily-diff
 pnpm install
 export GITHUB_TOKEN=ghp_xxxxx
-export ANTHROPIC_API_KEY=sk-ant-xxxxx   # or another provider: see docs/configuration.md
+export ANTHROPIC_API_KEY=sk-ant-xxxxx   # or OpenAI, OpenRouter, DeepSeek, Qwen, GitHub Copilot, OpenCode Go
 pnpm start
 ```
 
-The run writes today's reports under `digests/` and updates the state files there; [`CONTRIBUTING.md`](CONTRIBUTING.md#set-up) has the commands that undo it. To make it your own digest, edit `config.yml`: it lists the tracked projects, feeds and watchlists. [Configuration and running](docs/configuration.md) covers the providers, the optional keys and the nightly schedule.
+The run writes today's reports under `digests/` and updates the state files there; [`CONTRIBUTING.md`](CONTRIBUTING.md#set-up) has the commands to reset a local run. Edit `config.yml` to change tracked repositories, vendor feeds, engineering blogs, policy watchlists, and compliance calendars, then run `pnpm readme` to sync the tables below. See [Configuration and running](docs/configuration.md) for all 7 LLM providers, optional API keys, and GitHub Actions scheduling.
 
 ## What it tracks
 
-The projects Daily Diff follows by name. The lists live in `config.yml`, and a pull request that proposes a project is welcome.
+Daily Diff monitors **43 GitHub repositories**, **7 cloud & data platform changelog feeds**, **15 engineering blogs & newsletters**, **4 frontier AI labs**, **EU / Dutch / US legislative & regulatory registers**, **arXiv** (`cs.AI`, `cs.CL`, `cs.LG`, `cs.DB`), **OpenRouter**, **Hugging Face**, **npm**, and **3 developer communities** (Hacker News, Lobste.rs, Dev.to).
+
+- **Cloud & data platforms**: Azure Databricks, Snowflake (release notes & behavior-change bundles), Microsoft Fabric, Azure data & analytics updates, AWS What's New (analytics, Redshift, Athena, Glue, EMR, MSK, Lake Formation), and Google BigQuery
+- **Engineering blogs & newsletters**: DuckDB, Polars, Apache Airflow, dbt Developer & dbt Labs, dltHub, Dagster, Confluent, OpenMetadata, Apache DataFusion, Apache Hudi, Snowflake on Medium, Postgres Weekly, Jack Vanlightly, and Andy Pavlo
+- **AI labs & model hubs**: Anthropic, OpenAI, Google DeepMind, and Meta AI announcements; OpenRouter new models, stealth models, and token usage rankings; Hugging Face trending models; arXiv AI and database research
+- **Data & AI policy**: EU (European Commission, EDPB, EUR-Lex, European Parliament, Have your say), Netherlands (Tweede Kamer, KOOP, Internetconsultatie, Autoriteit Persoonsgegevens, Rijksoverheid, RDI, Digitale Overheid), US (Federal Register, Regulations.gov, Congress.gov, Open States), plus 6 policy news outlets
+
+The named GitHub projects live in `config.yml`, and pull requests proposing new projects or sources are welcome.
 
 <details>
-<summary>Data Platforms (Databricks, Snowflake) and Data Stack (the open-source data stack)</summary>
+<summary>Data Platforms (Databricks, Snowflake) and Data Stack (the open-source data stack) — 28 repos</summary>
 
 <!-- tracked:databricks -->
 <!-- generated from config.yml: edit config.yml, then run pnpm readme -->
@@ -155,7 +163,7 @@ The projects Daily Diff follows by name. The lists live in `config.yml`, and a p
 </details>
 
 <details>
-<summary>AI agents and agent tooling</summary>
+<summary>AI agents and agent tooling — 15 repos</summary>
 
 <!-- tracked:agents -->
 <!-- generated from config.yml: edit config.yml, then run pnpm readme -->
@@ -196,17 +204,22 @@ The projects Daily Diff follows by name. The lists live in `config.yml`, and a p
 
 ## Documentation
 
-- [Reports and sources](docs/reports.md): every page, how a project is covered, the data sources, the archive
-- [Reading the digest](docs/reading.md): web UI, RSS, MCP server, Telegram and Teams
-- [Configuration and running](docs/configuration.md): `config.yml`, keys, LLM providers, local runs, the schedule
-- [`AGENTS.md`](AGENTS.md): the pipeline, the state files and the reasons behind the design
-- [`GLOSSARY.md`](GLOSSARY.md): the project's terms
+- [Reports and sources](docs/reports.md): every page, how a project is covered, the data sources, and the archive
+- [Reading the digest](docs/reading.md): web UI, RSS, `llms.txt`, MCP server, Telegram, and Teams
+- [Editing the morning edition](docs/editorial.md): editorial priorities, action-alert validation, and offline evaluation
+- [Configuration and running](docs/configuration.md): `config.yml`, secrets, LLM providers, local runs, and the schedule
+- [`AGENTS.md`](AGENTS.md): the pipeline, verdict caches, state files, and architectural decisions
+- [`GLOSSARY.md`](GLOSSARY.md): the project's domain terminology
 - [`CODING_STANDARDS.md`](CODING_STANDARDS.md): how the code is written
 
 ## Contributing
 
-Contributions are welcome: a project worth tracking, a source the digest should read, a fix. Daily Diff has one maintainer, so a short pull request with a clear reason is the easiest to review. [`CONTRIBUTING.md`](CONTRIBUTING.md) has the setup and the checks. Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md), and security problems go through the [security policy](SECURITY.md).
+Contributions are welcome: a project worth tracking, a changelog or blog feed the digest should read, or a bug fix. Daily Diff has one maintainer, so a short pull request with a clear reason is the easiest to review. [`CONTRIBUTING.md`](CONTRIBUTING.md) has the setup and checks. Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md), and security issues go through the [security policy](SECURITY.md).
 
 ## License
 
 [MIT](LICENSE)
+
+---
+
+<sub>**Keywords:** data engineering digest, modern data stack, data platforms, Databricks, Snowflake, Microsoft Fabric, AWS analytics, Google BigQuery, Apache Iceberg, Delta Lake, DuckDB, Polars, dbt, Apache Airflow, Apache Spark, AI coding agents, Claude Code, OpenAI Codex, Gemini CLI, LLM news, OpenRouter, Hugging Face, arXiv, EU AI Act, Data Act, GDPR, NIS2, Cyber Resilience Act, AI policy, data governance, changelog aggregator, RSS, llms.txt, MCP server, Model Context Protocol, GitHub Actions</sub>

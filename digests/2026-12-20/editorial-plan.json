@@ -1,0 +1,90 @@
+{
+  "lead": null,
+  "stories": [
+    {
+      "ids": [
+        1
+      ],
+      "subject": "MCP access to Unity Ontology business context from any agent",
+      "audience": "Databricks data and AI teams building agents that need governed business context",
+      "reason": "Permission-aware, cross-platform agent access to Unity Ontology changes how governed context is used; broadest work impact today, but availability without a deadline does not clearly justify the lead.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        14
+      ],
+      "subject": "Running Qwen4-35B-A3B locally on a 12 GB GPU through expert caching",
+      "audience": "AI and software practitioners running coding agents on consumer GPUs",
+      "reason": "A substantial hardware-barrier reduction with a concrete model and throughput claim; high novelty, though narrower and vendor-reported.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        17
+      ],
+      "subject": "First Dutch DPA report under the EU ban on AI nudification apps",
+      "audience": "AI developers, platforms and compliance teams in the Netherlands and EU working with image-generation or nudification tools",
+      "reason": "A concrete enforcement signal under an active EU prohibition, but direct operational impact is limited to affected services.",
+      "section": "policy"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 2,
+      "reason": "Narrow investigation of MLflow span lifetime after a failed stream; no product change or required action."
+    },
+    {
+      "id": 3,
+      "reason": "Formal-verification field report on Apache Iceberg core; no operational change for practitioners."
+    },
+    {
+      "id": 4,
+      "reason": "Isolated Windows support issue in OpenAI Codex; no confirmed broad change or action."
+    },
+    {
+      "id": 5,
+      "reason": "Isolated elevated-sandbox failure issue; no fix, deadline or general workaround."
+    },
+    {
+      "id": 6,
+      "reason": "Routine point-release fixes for OpenCode session termination and streaming delays."
+    },
+    {
+      "id": 7,
+      "reason": "Narrow removal of one Oh My Pi provider; no explicit migration action or broad impact."
+    },
+    {
+      "id": 8,
+      "reason": "Niche jcode usage and cost-accounting fix with limited reach."
+    },
+    {
+      "id": 9,
+      "reason": "Spanner-specific code-graph MCP tool; a narrow integration without a deadline."
+    },
+    {
+      "id": 10,
+      "reason": "Prompt-instruction demonstration without a concrete release, constraint or action."
+    },
+    {
+      "id": 11,
+      "reason": "Explainer on tracing agent decisions; no new capability or operational change."
+    },
+    {
+      "id": 12,
+      "reason": "Opinion on Claude API pricing; no new provider change or verified capability."
+    },
+    {
+      "id": 13,
+      "reason": "Third-party comparison of an uncensored DeepSeek option; insufficiently substantive and narrowly promotional."
+    },
+    {
+      "id": 15,
+      "reason": "Launch of an ML news aggregation site; little consequence for daily data or AI work."
+    },
+    {
+      "id": 16,
+      "reason": "Research demonstration on transformer-layer compression; not a deployable change today."
+    }
+  ]
+}

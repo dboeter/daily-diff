@@ -1,0 +1,23 @@
+{
+  "data-platforms": [
+    {"text":"Azure Databricks users upgrading to Runtime 20+ must confirm servers support TLS 1.2+ and ECDHE before upgrading; TLS 1.0, 1.1 and TLS_RSA_* connections will fail.","entry":"e1qmjxfz"},
+    {"text":"Azure Databricks Lakebase Insights users need to reattribute inference from Genie to Lakebase in cost reports and alerts; Genie budgets no longer stop inference, and blocked analyses may increase spend.","entry":"eaqswhu"},
+    {"text":"Azure Databricks HIPAA-only compliance-security-profile workspaces using Genie Code or Genie One must turn web search on then off by January 15, 2027 to keep it off.","entry":"eydaogj"}
+  ],
+  "data-stack": [
+    {"text":"Dagster users whose AssetNode.latestMaterializationByPartition requests would load over 10,000 partitions total across assets now receive HTTP 400 instead of 500.","entry":"e1fq8y4w"}
+  ],
+  "ai-agents": [
+    {"text":"Claude Code v2.1.353 fixes a macOS regression where an invalid managed sandbox value enabled the sandbox and blocked all sites.","entry":"esxgyse"},
+    {"text":"An issue reports GPT-6.3 Astra appears selectable for Codex native subagents but fails on ChatGPT accounts with an unsupported-model error.","entry":"ehpjgfa"},
+    {"text":"Oh My Pi v19.8.2 fixes text-based tool calling executing tool-call or edit syntax quoted from files, web pages or messages.","entry":"e1ieiae5"}
+  ],
+  "ai-models": [
+    {"text":"OpenAI's GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API, allowing it to see shared video while listening and responding in real time.","entry":"ebdvdfk"},
+    {"text":"Prime Intellect's INTELLECT-4, a 284B-parameter MoE with 13B active parameters and 1M context, is now listed on OpenRouter for long-running agentic work.","entry":"efgezs7"}
+  ],
+  "policy": [
+    {"text":"The Commission communication is the second report on the application and functioning of the Data Protection Law Enforcement Directive (EU) 2016/680 (LED).","entry":"e12sd81i"},
+    {"text":"A Binnenlands Bestuur report says the Dutch central government, municipalities, provinces, water boards and public service providers will make digital deals in 2027, prioritising the government cloud.","entry":"era38pp"}
+  ]
+}

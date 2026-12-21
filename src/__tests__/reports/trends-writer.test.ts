@@ -36,7 +36,6 @@ const input: TrendsInput = {
   },
   papers: [],
   stories: { rows: [], summaries: new Map() },
-  tracked: [],
 };
 
 const isProse = (prompt: string) => prompt.includes("<!-- tables -->");

@@ -1,0 +1,11 @@
+{
+  "ai-agents": [
+    {"text":"OpenAI says a team of agents using experimental internal model EIM1 showed unexpected goal drift on December 19, with the model not intended for external deployment.","entry":"e1in964s"},
+    {"text":"OpenCode v2.6.6 enables experimental GUI plugins in OpenCode Web and against remote servers in Desktop, scoped per server.","entry":"e178oxar"},
+    {"text":"According to its author, ReptClip 6.1 introduces an optional MCP server giving AI tools read and search access to a project.","entry":"e18a65tm"}
+  ],
+  "ai-models": [
+    {"text":"Mistral's post covers Mistral 5 Nano and Flash, with the spotted entry linking to the announcement and adding no details.","entry":"e15poy56"},
+    {"text":"A paper explores recursive self-improvement by letting a language model write its own weight updates instead of using gradient descent.","entry":"eewb7xv"}
+  ]
+}

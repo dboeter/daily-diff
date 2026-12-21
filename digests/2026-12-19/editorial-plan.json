@@ -1,0 +1,221 @@
+{
+  "lead": {
+    "ids": [
+      32
+    ],
+    "subject": "GPT-Live-1.2 adds full-duplex video to ChatGPT and the OpenAI API",
+    "audience": "AI developers and product teams building real-time voice and video assistants",
+    "reason": "Major new multimodal real-time capability available through both ChatGPT and the API; clearly the strongest reach and work impact.",
+    "section": "ai"
+  },
+  "stories": [
+    {
+      "ids": [
+        33
+      ],
+      "subject": "Anthropic blocks pretraining research and expands safeguards starting with its next Opus model",
+      "audience": "AI researchers using Claude for model-research workflows",
+      "reason": "A significant new vendor constraint for AI research with high novelty and broad policy signal.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        1
+      ],
+      "subject": "New Databricks apps default to zero-downtime deployments and omit preinstalled Python libraries",
+      "audience": "Databricks app developers and platform teams",
+      "reason": "A default deployment and dependency change that directly affects how new apps are built and released.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        3
+      ],
+      "subject": "Databricks Runtime 20 disables TLS 1.0, TLS 1.1 and TLS_RSA_ cipher suites",
+      "audience": "Teams upgrading JVM or JDBC workloads to Databricks Runtime 20 and above",
+      "reason": "A concrete pre-upgrade compatibility check with a documented handshake failure; narrow but actionable.",
+      "section": "attention",
+      "action": "Upgrade to Databricks Runtime 20 only after confirming servers support TLS 1.2 or above and ECDHE cipher suites",
+      "consequence": "JVM connections using TLS 1.0, TLS 1.1, or `TLS_RSA_` will fail with `javax.net.ssl.SSLHandshakeException`"
+    },
+    {
+      "ids": [
+        40
+      ],
+      "subject": "Meta's Muse Glimmer 1.5 is a 30B local open model aimed at agentic and coding work",
+      "audience": "AI practitioners deploying local open-weight coding and agent models",
+      "reason": "A new locally deployable model with practical developer relevance and strong capability for its size.",
+      "section": "ai"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 2,
+      "reason": "Covered in the 17 December attention item; no material new change today."
+    },
+    {
+      "id": 4,
+      "reason": "Default credential protection without a concrete user step or documented consequence of inaction."
+    },
+    {
+      "id": 5,
+      "reason": "Narrow account-level administration API for MCP assets."
+    },
+    {
+      "id": 6,
+      "reason": "Dashboard polish and routine bug fixes."
+    },
+    {
+      "id": 7,
+      "reason": "Edge-case automatic pausing with no migration or deadline."
+    },
+    {
+      "id": 8,
+      "reason": "Incremental latency improvement for usage tracking."
+    },
+    {
+      "id": 9,
+      "reason": "Older preview adding observability fields to a narrow usage table."
+    },
+    {
+      "id": 10,
+      "reason": "GitHub trending signal based on popularity, not a substantive change."
+    },
+    {
+      "id": 11,
+      "reason": "Niche dbt behavior change without a concrete migration instruction."
+    },
+    {
+      "id": 12,
+      "reason": "Narrow optional Terraform provider breaking change without a deadline."
+    },
+    {
+      "id": 13,
+      "reason": "Opt-in BigQuery lineage setting for a narrow governance feature."
+    },
+    {
+      "id": 14,
+      "reason": "Single-model extension to BigQuery generative AI functions."
+    },
+    {
+      "id": 15,
+      "reason": "Capacity increase confined to one AWS analytics service."
+    },
+    {
+      "id": 16,
+      "reason": "Opinion and explainer content with no product change."
+    },
+    {
+      "id": 17,
+      "reason": "Routine Dagster bug fix."
+    },
+    {
+      "id": 18,
+      "reason": "Niche bug-hunting report with no required action."
+    },
+    {
+      "id": 19,
+      "reason": "Coding-agent patch and narrow MCP skills availability, weaker than selected AI developments."
+    },
+    {
+      "id": 20,
+      "reason": "Open bug report rather than an instruction or released change."
+    },
+    {
+      "id": 21,
+      "reason": "Narrow organization-permission release for one coding agent."
+    },
+    {
+      "id": 22,
+      "reason": "UI and session-preference changes."
+    },
+    {
+      "id": 23,
+      "reason": "Niche compatibility-flag removal and coding fix for one assistant."
+    },
+    {
+      "id": 24,
+      "reason": "Niche coding-agent request and continuation optimization."
+    },
+    {
+      "id": 25,
+      "reason": "Niche assistant release and desktop UI feature."
+    },
+    {
+      "id": 26,
+      "reason": "Narrow provider compaction fix."
+    },
+    {
+      "id": 27,
+      "reason": "Small consumer-oriented voice alternative."
+    },
+    {
+      "id": 28,
+      "reason": "Benchmark claim without a broadly available workflow."
+    },
+    {
+      "id": 29,
+      "reason": "Opinion and explainer on guardrails."
+    },
+    {
+      "id": 30,
+      "reason": "Small open-source IDE launch with limited near-term impact."
+    },
+    {
+      "id": 31,
+      "reason": "OpenAI engineering explainer without a separate released capability."
+    },
+    {
+      "id": 34,
+      "reason": "Research-use study rather than a capability or constraint."
+    },
+    {
+      "id": 35,
+      "reason": "Research prototype for cryptographic proofs with limited immediate work impact."
+    },
+    {
+      "id": 36,
+      "reason": "Crowded model-availability item with less practical reach than the selected local model."
+    },
+    {
+      "id": 37,
+      "reason": "Routine model alias redirect."
+    },
+    {
+      "id": 38,
+      "reason": "Vertical semiconductor model with a narrow audience."
+    },
+    {
+      "id": 39,
+      "reason": "Benchmark opinion piece with no operational change."
+    },
+    {
+      "id": 41,
+      "reason": "Single-hardware inference benchmark and tuning report."
+    },
+    {
+      "id": 42,
+      "reason": "Niche Wolfram Language integration."
+    },
+    {
+      "id": 43,
+      "reason": "Creative video product with less direct consequential workflow than selected stories."
+    },
+    {
+      "id": 44,
+      "reason": "Music-generation model in a creative niche."
+    },
+    {
+      "id": 45,
+      "reason": "Watermark explainer rather than a change."
+    },
+    {
+      "id": 46,
+      "reason": "EU application report without an immediate obligation or action."
+    },
+    {
+      "id": 47,
+      "reason": "First public-sector digital deals are due only in Q2 2027; distant planning."
+    }
+  ]
+}
