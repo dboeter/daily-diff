@@ -44,6 +44,14 @@ describe("buildOverviewData", () => {
       "| :--- | :--- | :--- | :--- |",
       "| 🔓 [Confirmed breach](https://example.com/breach) | HN | [100 pts](https://news.ycombinator.com/item?id=1) | Vendor confirmed leak. |",
       "| 🔓 [Unconfirmed claim](https://example.com/rumor) | HN | [50 pts](https://news.ycombinator.com/item?id=2) | *Not confirmed by the vendor, a researcher or the press.* |",
+      "",
+      "## Stealth models on OpenRouter",
+      "",
+      "| Listed | Model | Expires | Status |",
+      "| :--- | :--- | :--- | :--- |",
+      "| 2026-12-19 | [Fresh Alpha](https://openrouter.ai/stealth/fresh-alpha) `stealth/fresh-alpha` | — | 🆕 new |",
+      "| 2026-12-04 | [Tinsel Alpha](https://openrouter.ai/stealth/tinsel-alpha) `stealth/tinsel-alpha` | — | live |",
+      "| 2026-12-01 | [Old Beta](https://openrouter.ai/stealth/old-beta) `stealth/old-beta` | 2026-12-21 | ⏳ expires in 1d |",
     ].join("\n");
 
     const policyMd = [
@@ -101,11 +109,11 @@ describe("buildOverviewData", () => {
     expect(result.version).toBe(1);
     expect(result.date).toBe("2026-12-20");
     // data-platforms: 2 new items (Action required + EU data law excluded); 0 security (prose emoji ignored); 1 deadline (only 2026-12-24).
-    // ai-models: 2 items; 1 confirmed security (unconfirmed excluded); 0 deadlines (stealth expiry ignored).
+    // ai-models: 3 items (2 Spotted + the 🆕 stealth row; live and expiring stealth rows are carried); 1 confirmed security (unconfirmed excluded); 0 deadlines (stealth expiry ignored).
     // policy: 1 item; 0 security; 1 deadline (only 2026-12-21 within 2 days).
     expect(result.pages).toEqual([
       { id: "data-platforms", itemCount: 2, securityCount: 0, deadlines: ["2026-12-24"] },
-      { id: "ai-models", itemCount: 2, securityCount: 1, deadlines: [] },
+      { id: "ai-models", itemCount: 3, securityCount: 1, deadlines: [] },
       { id: "policy", itemCount: 1, securityCount: 0, deadlines: ["2026-12-21"] },
     ]);
   });

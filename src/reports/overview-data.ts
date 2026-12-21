@@ -12,6 +12,7 @@ import {
   POLICY_REPORT,
   SECTIONS,
   SECURITY,
+  STEALTH_SECTION,
   WEEKLY_REPORT_IDS,
   currentReportId,
   isReportId,
@@ -178,8 +179,11 @@ function parseDailyPage(markdown: string, digestDate: string, page: ReportId): P
       const isAction = section === DATA_REPORT.actionHeading;
       const cells = splitTableCells(raw);
 
-      // Action required holds standing carried rows, so only non-action sections count as new items.
-      if (!isAction) itemCount++;
+      // Action required and the stealth table are standing tables of carried rows: only a 🆕 stealth row is new.
+      const isStealth = section === STEALTH_SECTION.title;
+      const statusIdx = tableHeaders.indexOf("Status");
+      const isNewStealth = isStealth && (cells[statusIdx] ?? "").trim() === STEALTH_SECTION.isNew;
+      if (isStealth ? isNewStealth : !isAction) itemCount++;
 
       const titleIdx = tableHeaders.findIndex((h) => TITLE_COLUMNS.includes(h));
       const titleCell = titleIdx !== -1 ? (cells[titleIdx] ?? "") : (cells[0] ?? "");
