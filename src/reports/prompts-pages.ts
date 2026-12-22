@@ -157,7 +157,7 @@ Rules:
 - In ${SECTIONS.signals}: no bullet or numbered list anywhere, not for three figures of one kind either. Put them in a sentence.
 - Never describe the page: no row numbers, no number of rows or tables, no "category tables", "the table shows" or "ranks #1 in the table". Nor what it lacks or how you work ("the page does not show", "my inference"). Write about the projects and models.
 - Never state a cause as a fact ("because", "driven by"): the page and the facts show that something moved, not why. In ${SECTIONS.highlights}, give no cause at all.
-- A claim keeps its window, in Highlights too: OpenRouter model usage is one day's snapshot, so say "on <its date>", never "this week". OpenRouter tokens cover that marketplace only, not a tool's or a model's total use.
+- A claim keeps its window, in Highlights too: OpenRouter model usage is one day's snapshot, so say "on <its date>", never "this week". OpenRouter tokens cover that marketplace only, not a tool's or a model's total use: write "its OpenRouter tokens rose", never "its use rose", in a bold opening too. Stars gained in 7 days are a gain, not a total: "its weekly gain fell from 7,594 to 2,263 stars", never "it fell from 7,594 to 2,263 stars".
 - Report as fact only what the page and the facts state. They hold descriptions, summaries and counts only, so do not describe releases, adoption or community reactions they do not show.
 - Mention only items that appear on the page or in the facts, and link every item you mention: each Signal and each Highlight carries the link of every item it names.
 - Comparisons ("largest", "most", "leads", "nearly double", changes since the previous page, counts and shares) come only from the facts block, with their dates. Compute none yourself, and compare nothing the facts block does not compare. The largest star gain does not make a project the largest: say what was largest.
@@ -169,6 +169,46 @@ ${articleFidelityRules}
 Before you answer, read your ${SECTIONS.signals} once more: every Signal is running prose without a list or italics, its bold opening claims no more than its figures show and names the projects instead of a category when only one or two support it, its claim agrees with all facts on its subject, each QUIET line has one paragraph, and no figure stands in ${SECTIONS.highlights} too unless the argument fails without it.
 `;
 }
+
+/**
+ * The second look at the Trends prose, by the writer itself. The drafts read on
+ * 2026-12-22 kept a claim wider than its figures ("took most of its predecessor's traffic" for a
+ * drop of 40%), whatever rule the first prompt gained: writing an argument and testing it are two
+ * jobs. This call corrected the known one in 4 of 4 such drafts. It corrects claims and shape only, so the interpretation stays the writer's.
+ */
+export const buildTrendsCheckPrompt = (
+  draft: string,
+  pageMd: string,
+  facts: string,
+): string => `You are the fact checker of a weekly trends report for data and AI practitioners. Below are the page's tables, the facts computed in code, and a draft of the page's prose. The prose is meant to interpret: keep its views, its arguments and its voice. Correct only what goes beyond the figures.
+
+Tables:
+
+${pageMd}
+
+Facts:
+
+${facts}
+
+Draft:
+
+${draft}
+
+---
+
+Go through the draft sentence by sentence, the bold openings first, and find the figures each claim rests on. Correct a sentence when:
+- a word of size or number does not hold when you work it out ("most", "largely", "more than doubled", "the only one", "all others", "nearly closed"): a fall from 83.79T to 50.66T is 40%, not "most";
+- a view or a cause is worded as a fact, in a bold opening above all: "X took volume from Y" becomes "X probably took volume from Y";
+- a claim about a group or a category rests on one or two projects: name the projects instead;
+- a fact on the same subject contradicts the claim and the draft does not say so;
+- OpenRouter tokens are told as a tool's total use, one day's snapshot as a week, or a weekly gain of stars as a total;
+- a figure, a name or a property is not in the tables or the facts;
+- a Signal has a list or italics: make it running prose. Two paragraphs that start with "${TRENDS_FACTS.quietLead}" for one QUIET fact become one.
+
+Change as few words as you can, and leave every sentence that holds as it is. Add no new claim, no new item and no remark about your corrections. Keep both headings, the line \`${TABLES_MARKER}\` and every link.
+
+Return the whole prose, corrected, and nothing else.
+`;
 
 /**
  * Policy report, call 1 of 2: one 1-2 sentence summary per numbered table row.

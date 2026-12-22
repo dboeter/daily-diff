@@ -26,6 +26,7 @@ import {
   buildPolicySummariesPrompt,
   buildTrendingSummariesPrompt,
   buildHfSummariesPrompt,
+  buildTrendsCheckPrompt,
   buildTrendsProsePrompt,
   buildTrendsSummariesPrompt,
   buildPolicyProsePrompt,
@@ -240,6 +241,31 @@ async function writtenOr<T>(
 }
 
 /**
+ * The Trends prose after the writer's own check of its claims (`buildTrendsCheckPrompt`). The draft
+ * stands when there is no writer, when the check fails, and when its answer lost a part of the page.
+ */
+async function checkedClaims(
+  draft: string,
+  page: string,
+  facts: string,
+  writer: LlmProvider | null,
+): Promise<string> {
+  if (!writer) return draft;
+  console.log("  [trends] Checking the claims...");
+  try {
+    const prompt = buildTrendsCheckPrompt(draft, page, facts);
+    const checked = await generateBody(prompt, LLM_TOKENS_WRITER, "trends-check", writer);
+    const parts = [`## ${SECTIONS.highlights}`, TABLES_MARKER, `## ${SECTIONS.signals}`];
+    if (parts.every((part) => checked.split(part).length === 2)) return checked;
+    warnStep("[trends] The check's answer lost a part of the page: the draft stands");
+  } catch (err) {
+    markLlmRerouted("trends-check");
+    warnStep(`[trends] The check of the claims failed, the draft stands: ${String(err).split("\n")[0]}`);
+  }
+  return draft;
+}
+
+/**
  * The Trends prose's link check: a Signals paragraph without a Markdown link is logged and
  * dropped while a linked one remains, so the section never goes empty; a Highlights bullet
  * without one is logged only. The paragraph on a quiet part of the page is kept without one. The prompt asks for links, and the free model left 2 of 3
@@ -303,7 +329,7 @@ export interface TrendsProseInput {
 export async function writeTrendsProse(input: TrendsProseInput): Promise<string> {
   const { page, dateStr, noHighlight, context, writer } = input;
   const facts = trendsFacts(input.facts);
-  const prose = await writtenOr(
+  const draft = await writtenOr(
     writer,
     "trends",
     buildTrendsProsePrompt(
@@ -316,7 +342,8 @@ export async function writeTrendsProse(input: TrendsProseInput): Promise<string>
     LLM_TOKENS_LISTING,
   );
   const tables = `---\n\n${page}\n\n---`;
-  if (prose === null) return spliceTables(`## ${SECTIONS.highlights}\n\n${MSG.summaryFailed}`, tables);
+  if (draft === null) return spliceTables(`## ${SECTIONS.highlights}\n\n${MSG.summaryFailed}`, tables);
+  const prose = await checkedClaims(draft, page, facts, writer);
   // Signed first: a Highlight opened with the sign but no marker is a bullet only after it.
   // Tightened, not capped: the prompt's own limit stands for Trends.
   const checked = checkTrendsLinks(

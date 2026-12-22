@@ -875,6 +875,8 @@ describe("the Trends prose tells changes, not tables", () => {
       '"The only one", "the one X that" and "all others" are claims about every member too',
     );
     expect(p).toContain("its basis is always a figure from the facts block");
+    expect(p).toContain('write "its OpenRouter tokens rose", never "its use rose"');
+    expect(p).toContain("Stars gained in 7 days are a gain, not a total");
     expect(p).toContain("Never state a cause as a fact");
     expect(p).toContain(`In ${SECTIONS.highlights}: ${NO_TREND_RULE}`);
   });
