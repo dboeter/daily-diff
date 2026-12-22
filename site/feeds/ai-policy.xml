@@ -13,7 +13,115 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-policy.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 05:25:33 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 06:39:57 +0000</lastBuildDate>
+    <item>
+      <title>Data &amp; AI Policy 2026-12-22</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-22/policy</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-22/policy</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Data &amp;amp; AI Policy 2026-12-22 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy New items: 3 | Sources: Internetconsultatie + Covington Inside Privacy + Binnenlands Bestuur | Generated: 2026-12-22 06:33 UTC 🚨 4k malicious agent skills on skills.sh deliver a Windows infostealer · research.jfrog.com · 2026-12-21 🚨 Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open · pluto.security · 2026-12-21 Highlights ...</description>
+      <content:encoded><![CDATA[<h1>Data &amp; AI Policy 2026-12-22</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-22">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-22/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-22/data-stack">🟡 Data Stack</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-22/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-22/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 Data &amp; AI Policy</strong></p>
+<blockquote>
+<p>New items: 3 | Sources: Internetconsultatie + Covington Inside Privacy + Binnenlands Bestuur | Generated: 2026-12-22 06:33 UTC</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>🚨 <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">4k malicious agent skills on skills.sh deliver a Windows infostealer</a> · research.jfrog.com · 2026-12-21</p>
+<p>🚨 <a href="https://pluto.security/blog/ai-ides-zero-click-rce/">Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open</a> · pluto.security · 2026-12-21</p>
+</blockquote>
+<h2>Highlights</h2>
+<p>US Representatives Jacobs, Maloy and Beyer release a discussion draft of the SAFE AI Act (<a href="https://www.insideprivacy.com/artificial-intelligence/bipartisan-house-lawmakers-release-discussion-draft-of-the-safe-ai-act/">Inside Privacy</a>). The Dutch consultation opens on a bill amending the Police Data Act (Wpg) and Judicial Data Act (Wjsg) (<a href="https://www.internetconsultatie.nl/verzamelwetwpgenwjsg/b1">Internetconsultatie</a>). An advice report on the Cloud and AI Development Act says municipalities and regions are badly needed for digital autonomy (<a href="https://www.binnenlandsbestuur.nl/digitaal/adviesrapport-cloud-and-ai-development-act">Binnenlands Bestuur</a>).</p>
+<hr>
+<h2>Netherlands</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Stage</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://www.internetconsultatie.nl/verzamelwetwpgenwjsg/b1">Verzamelwet Wpg en Wjsg</a></td>
+<td align="left">Internetconsultatie</td>
+<td align="left">Open for consultation</td>
+<td align="left">The Dutch Ministry of Justice and Security opened consultation on a bill amending the police and judicial data laws to improve their practical implementation.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>News &amp; commentary</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://www.insideprivacy.com/artificial-intelligence/bipartisan-house-lawmakers-release-discussion-draft-of-the-safe-ai-act/">Bipartisan House Lawmakers Release Discussion Draft of the SAFE AI Act</a></td>
+<td align="left">Covington Inside Privacy</td>
+<td align="left">US bipartisan House lawmakers released a discussion draft SAFE AI Act that would create federal oversight of frontier AI through mandatory developer safety frameworks.</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://www.binnenlandsbestuur.nl/digitaal/adviesrapport-cloud-and-ai-development-act">‘Voor digitale autonomie zijn gemeenten en regio&#39;s hard nodig’</a></td>
+<td align="left">Binnenlands Bestuur</td>
+<td align="left">Dutch alderman René Jansen presented his Committee of the Regions report on the Cloud and AI Development Act, saying municipalities and regions are essential for digital autonomy and must not bear transformation costs.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Coming up</h2>
+<p>Deadlines and dates in the next 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-22</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en">Common incident reporting templates under the NIS2 Directive</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2027-01-04</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en">Data Quality and Utility Label (EHDS)</a></td>
+<td align="left">Have your say</td>
+</tr>
+<tr>
+<td align="left">2027-01-10</td>
+<td align="left"><a href="https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1">Wet verwerking persoonsgegevens COA</a></td>
+<td align="left">Internetconsultatie</td>
+</tr>
+<tr>
+<td align="left">2027-01-12</td>
+<td align="left"><a href="https://eur-lex.europa.eu/eli/reg/2023/2854/oj">Data Act: cloud and data processing providers may no longer charge for switching</a></td>
+<td align="left">Calendar</td>
+</tr>
+<tr>
+<td align="left">2027-01-19</td>
+<td align="left"><a href="https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors">Commerce Department: Addressing Remote Access to Advanced Semiconductors</a></td>
+<td align="left">Federal Register</td>
+</tr>
+<tr>
+<td align="left">2027-01-20</td>
+<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18579_en">Common specifications for the harmonised software components of EHR systems (EHDS)</a></td>
+<td align="left">Have your say</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Data &amp; AI Policy 2026-12-20</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-20/policy</link>
@@ -2580,81 +2688,6 @@
 <td align="left">Politico US</td>
 <td align="left"><a href="https://www.politico.com/news/2026/11/10/nvidia-ceos-spy-scandal-tilts-capitol-hills-chip-fight-01160548">Nvidia loses ground in Washington chip fight after CEO spy scandal</a></td>
 <td align="left">Nvidia&#39;s influence in Washington has weakened amid a CEO spy scandal as it tries to block new curbs on AI chips.</td>
-</tr>
-</tbody></table>
-<h2>Coming up</h2>
-<p>Deadlines and dates in the next 30 days.</p>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Source</th>
-<th align="left">Item</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-11</td>
-<td align="left">Have your say</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14628_en">Cloud and AI Development Act</a></td>
-</tr>
-<tr>
-<td align="left">2026-12-02</td>
-<td align="left">Calendar</td>
-<td align="left"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">AI Act: bans on sexual deepfakes and CSAM generators; Art. 50(2) transition ends</a></td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Data &amp; AI Policy 2026-11-10</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-10/ai-policy</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-10/ai-policy</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Policy 2026-11-10 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Sources: European Commission + Covington Inside Privacy | 2 new items ranked by Jev relevance | Generated: 2026-11-10 07:03 UTC Highlights The European Commission preliminarily found TikTok’s ‘For You’ feed in breach of the Digital Services Act for its ‘rabbit hole effect’ recommender system. Pennsylvania enacted the Artificial Intelligence Deceptive Advertising Act, establishing new rul...</description>
-      <content:encoded><![CDATA[<h1>AI Policy 2026-11-10</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-10">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-10/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-10/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-10/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Sources: European Commission + Covington Inside Privacy | 2 new items ranked by <a href="https://typesafe.ai">Jev</a> relevance | Generated: 2026-11-10 07:03 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<p>The European Commission preliminarily found TikTok’s ‘For You’ feed in breach of the Digital Services Act for its ‘rabbit hole effect’ recommender system. Pennsylvania enacted the Artificial Intelligence Deceptive Advertising Act, establishing new rules for AI use in advertising. The consultation on the EU Cloud and AI Development Act closes on 11 November 2026.</p>
-<h2>EU</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Source</th>
-<th align="left">Title</th>
-<th align="left">Stage</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-06</td>
-<td align="left">European Commission</td>
-<td align="left"><a href="https://digital-strategy.ec.europa.eu/news-redirect/964582">Commission preliminarily finds TikTok’s ‘For You’ feed in breach of Digital Services Act for harmful ‘rabbit holes’ effect</a></td>
-<td align="left">—</td>
-<td align="left">The European Commission preliminarily found TikTok in breach of the Digital Services Act for the &#39;rabbit hole effect&#39; of its recommender system.</td>
-</tr>
-</tbody></table>
-<h2>News &amp; commentary</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Source</th>
-<th align="left">Title</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-09</td>
-<td align="left">Covington Inside Privacy</td>
-<td align="left"><a href="https://www.insideprivacy.com/artificial-intelligence/pennsylvania-enacts-artificial-intelligence-deceptive-advertising-act/">Pennsylvania Enacts Artificial Intelligence Deceptive Advertising Act</a></td>
-<td align="left">Pennsylvania enacted the Artificial Intelligence Deceptive Advertising Act (Senate Bill 806) on October 22, 2026.</td>
 </tr>
 </tbody></table>
 <h2>Coming up</h2>

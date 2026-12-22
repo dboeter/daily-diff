@@ -13,7 +13,179 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-models.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 05:25:33 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 06:39:57 +0000</lastBuildDate>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-22</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-22/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-22/ai-models</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-22 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Lab posts: 8 | New models: 3 | Spotted: 6 | Generated: 2026-12-22 06:33 UTC 🚨 4k malicious agent skills on skills.sh deliver a Windows infostealer · research.jfrog.com · 2026-12-21 🚨 Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open · pluto.security · 2026-12-21 Highlights Anthropic&amp;#39;s Claude Opus 5.6 is listed on OpenRo...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-22</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-22">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-22/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-22/data-stack">🟡 Data Stack</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-22/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-22/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Lab posts: 8 | New models: 3 | Spotted: 6 | Generated: 2026-12-22 06:33 UTC</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>🚨 <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">4k malicious agent skills on skills.sh deliver a Windows infostealer</a> · research.jfrog.com · 2026-12-21</p>
+<p>🚨 <a href="https://pluto.security/blog/ai-ides-zero-click-rce/">Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open</a> · pluto.security · 2026-12-21</p>
+</blockquote>
+<h2>Highlights</h2>
+<ul>
+<li>Anthropic&#39;s Claude Opus 5.6 is listed on OpenRouter with a 1M-token context window, succeeding Opus 5.5 at the same price.</li>
+<li>Anthropic&#39;s Claude Sonnet 5.6 is listed on OpenRouter with a 1M-token context window and the same per-token price as Sonnet 5.5.</li>
+</ul>
+<hr>
+<h2>Lab announcements</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Lab</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-22</td>
+<td align="left"><a href="https://openai.com/index/introducing-gpt-6-2-cyber/">Introducing Gpt 6 2 Cyber</a></td>
+<td align="left">OpenAI</td>
+<td align="left">OpenAI introduced GPT-6.2 Cyber, a cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left"><a href="https://openai.com/index/next-generation-game-development/">Next Generation Game Development</a></td>
+<td align="left">OpenAI</td>
+<td align="left">OpenAI used GPT-Ada to build two games in two weeks for game development, adapting CRITTERZ with the filmmakers and building Bite Size Town from scratch.</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left"><a href="https://www.anthropic.com/news/piloting-a-speed-limit">Piloting a speed limit on AI self-improvement</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic completed its first 14-day waiting period, during which a new frontier model could be used for safety work but not capabilities research.</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left"><a href="https://www.anthropic.com/research/ai-changing-ai-research">How AI is changing AI research</a> · also on <a href="https://news.ycombinator.com/item?id=50999499">Hacker News</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic reported that the median researcher’s spend on AI agents grew about 100 times in 2026. It shared the update to help the public and policymakers understand how AI research is changing.</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://openai.com/business/learn/firmware-vulnerability-research-with-codex/">Firmware Vulnerability Research With Codex</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://www.anthropic.com/news/updating-claudes-constitution">Updating Claude’s constitution</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic published an updated Claude’s constitution (v2) for training Claude’s character and behavior, with clarifications including how Claude should approach collaborative work with other AI agents.</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://www.anthropic.com/research/aligning-claude">Sharing our current approach to aligning Claude</a></td>
+<td align="left">Anthropic</td>
+<td align="left">Anthropic published two technical reports on its process for aligning Claude, covering how it trains models to behave safely, follow instructions, collaborate with humans, and be honest.</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://openai.com/index/the-demand-for-frontier-intelligence/">The Demand For Frontier Intelligence</a></td>
+<td align="left">OpenAI</td>
+<td align="left">—</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>New on OpenRouter</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Listed</th>
+<th align="left">Model</th>
+<th align="left">Context</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://openrouter.ai/anthropic/claude-opus-5.6">Anthropic: Claude Opus 5.6</a> <code>anthropic/claude-opus-5.6</code></td>
+<td align="left">1M</td>
+<td align="left">Anthropic’s Claude Opus 5.6 is for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5 at the same price.</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://openrouter.ai/anthropic/claude-sonnet-5.6">Anthropic: Claude Sonnet 5.6</a> <code>anthropic/claude-sonnet-5.6</code> · also on <a href="https://news.ycombinator.com/item?id=50995718">Hacker News</a>, <a href="https://news.ycombinator.com/item?id=50999634">Hacker News</a></td>
+<td align="left">1M</td>
+<td align="left">Anthropic’s Claude Sonnet 5.6 is for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet 5.5 at the same per-token price.</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://openrouter.ai/subquadratic/subq-savant-1.5">Subquadratic: SubQ Savant 1.5</a> <code>subquadratic/subq-savant-1.5</code></td>
+<td align="left">4.2M</td>
+<td align="left">Subquadratic’s SubQ Savant 1.5 is a long-context reasoning model that can trace dependencies across a codebase, answer questions about large document collections, and call tools over multiple steps.</td>
+</tr>
+</tbody></table>
+<hr>
+<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1">&quot;I can&#39;t give you that tokenizer&quot;</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50999227">1594 points, 479 comments</a></td>
+<td align="left">A post shared via Anthropic’s Claude is titled “I can&#39;t give you that tokenizer.”</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://micjm.com/blog/fable-5-2-and-opus-5-5/">There&#39;s currently no reason to use Fable 5.2 or Opus 5.5</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50994244">625 points, 334 comments</a></td>
+<td align="left">The author argues there is currently no reason to use Fable 5.2 or Opus 5.5 because both are dominated on the Agent Duel leaderboard across quality, cost per task and time per task.</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://openai.com/index/voyager/">OpenAI Voyager</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50990681">608 points, 404 comments</a></td>
+<td align="left">OpenAI says Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities for longstanding problems.</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left"><a href="https://www.kimi.ai/blog/kimi-k3-2-flash">Kimi K3.2 Flash</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51000756">404 points, 92 comments</a></td>
+<td align="left">Kimi says K3.2 Flash is its first Flash model for everyday work, with a 1M context window and native image and video input.</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://openai.com/index/gpt-ada-physics/">GPT‑Ada helps physicists make progress on decades-old problems</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50990663">355 points, 165 comments</a></td>
+<td align="left">In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time, OpenAI says.</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription">Cancel your Pro, Max, or Ultra subscription</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=50992860">59 points, 3 comments</a></td>
+<td align="left">Claude’s support page explains how to cancel Pro, Max or Ultra subscriptions, noting cancellation takes effect at the end of the current billing period.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Models &amp; Labs 2026-12-21</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-21/ai-models</link>
@@ -3070,150 +3242,6 @@
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50554908">47 points, 10 comments</a></td>
 <td align="left">The arXiv paper examines previous-token-prediction-based LLM inversion for prompt reconstruction, noting that next-token generation makes prompt-output mappings many-to-many.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-19</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-19/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-19/ai-models</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-19 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Lab posts: 7 | New models: 1 | Spotted: 6 | Generated: 2026-11-19 07:10 UTC Highlights Google&amp;#39;s Gemini 4 Neon is now listed on OpenRouter with a 1M-token context, built for coding and agentic work and suited to repository and terminal coding. A next-amino-acid test on little-studied proteins reports that the latest Claude models were trained on protein sequences at scale, ...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-19</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-19">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-19/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-19/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-19/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Lab posts: 7 | New models: 1 | Spotted: 6 | Generated: 2026-11-19 07:10 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Google&#39;s Gemini 4 Neon is now listed on OpenRouter with a 1M-token context, built for coding and agentic work and suited to repository and terminal coding.</li>
-<li>A next-amino-acid test on little-studied proteins reports that the latest Claude models were trained on protein sequences at scale, while other frontier models show no sign of it.</li>
-<li>Google says it is rolling out its Genie 4 world model to eligible Google AI Ultra subscribers through a new Project Genie experience.</li>
-</ul>
-<hr>
-<h2>Lab announcements</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Post</th>
-<th align="left">Lab</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-19</td>
-<td align="left"><a href="https://openai.com/index/advancing-chip-design-with-our-models/">Advancing Chip Design With Our Models</a></td>
-<td align="left">OpenAI</td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-19</td>
-<td align="left"><a href="https://openai.com/index/managing-frontier-ai-risk/">Managing Frontier Ai Risk</a></td>
-<td align="left">OpenAI</td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-19</td>
-<td align="left"><a href="https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership/">Le Groupe Figaro And Openai Announce Partnership</a></td>
-<td align="left">OpenAI</td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">2026-11-18</td>
-<td align="left"><a href="https://www.anthropic.com/news/anthropic-prices-initial-public-offering">Anthropic prices initial public offering</a></td>
-<td align="left">Anthropic</td>
-<td align="left">Anthropic, PBC priced its initial public offering of its Class A common stock at $83.00 per share. The shares are expected to begin trading on the Nasdaq Global Select Market on November 19, 2026 under the symbol “ANT.”</td>
-</tr>
-<tr>
-<td align="left">2026-11-18</td>
-<td align="left"><a href="https://www.anthropic.com/research/claude-black-hole-physics">Claude Fable 5.2 solves two open problems in the physics of black holes</a></td>
-<td align="left">Anthropic</td>
-<td align="left">Claude has solved two open problems in theoretical physics, both concerning black holes and the search for a theory of quantum gravity. This post explains both findings, first in plain terms and then in more technical detail.</td>
-</tr>
-<tr>
-<td align="left">2026-11-18</td>
-<td align="left"><a href="https://openai.com/index/inside-the-codex-sandbox/">Inside The Codex Sandbox</a></td>
-<td align="left">OpenAI</td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left">—</td>
-<td align="left"><a href="https://openai.com/index/research-acceleration-jagged-frontier/">Research Acceleration Jagged Frontier</a></td>
-<td align="left">OpenAI</td>
-<td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>New on OpenRouter</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Listed</th>
-<th align="left">Model</th>
-<th align="left">Context</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-18</td>
-<td align="left"><a href="https://openrouter.ai/google/gemini-4-neon">Google: Gemini 4 Neon</a> <code>google/gemini-4-neon</code> · also: <a href="https://openrouter.ai/google/gemini-4-neon:batch">batch</a></td>
-<td align="left">1M</td>
-<td align="left">Gemini 4 Neon is a model in the Gemini 4 family from Google, built for coding and agentic work and suited for repository and terminal coding.</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Gemini 4 Neon</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50552424">708 points, 598 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://microsoft.ai/news/microsoft-ignite-2026/">Seven new models at scalable price-performance</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50548021">513 points, 338 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/">Genie 4 is now available</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50550415">231 points, 156 comments</a></td>
-<td align="left">Google says it is rolling out a new Project Genie experience to eligible Google AI Ultra subscribers and opening access to its Genie 4 world model.</td>
-</tr>
-<tr>
-<td align="left"><a href="http://xinmingtu.cn/blog/2026/claude-opus-5-5-protein-sequences/">Claude was trained on protein sequences at scale</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50541619">173 points, 74 comments</a></td>
-<td align="left">A next-amino-acid test on little-studied proteins finds that the latest Claude models were trained on protein sequences at scale, while other frontier models show no sign of it.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://techcrunch.com/2026/11/17/amazon-and-google-will-together-own-nearly-30-of-anthropic-after-its-ipo/">Amazon and Google will together own nearly 30% of Anthropic after its IPO</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50547901">48 points, 0 comments</a></td>
-<td align="left">According to TechCrunch, Amazon will own just under 15% of Anthropic after its IPO, with Google holding nearly 14%, for a combined stake of nearly 30%.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.ft.com/content/418ca885-fbcf-4b9f-a8b9-2bd60b543fc5">Jensen Huang&#39;s fall hits &#39;open&#39; models in boost to Anthropic and OpenAI</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50547223">45 points, 22 comments</a></td>
-<td align="left">—</td>
 </tr>
 </tbody></table>
 <hr>
