@@ -871,6 +871,9 @@ describe("the Trends prose tells changes, not tables", () => {
     expect(p).toContain("opens with one sentence in **bold** that makes its point");
     expect(p).toContain("gives at least half its length to interpretation");
     expect(p).toContain("in plain text: no italics anywhere");
+    expect(p).toContain(
+      '"The only one", "the one X that" and "all others" are claims about every member too',
+    );
     expect(p).toContain("its basis is always a figure from the facts block");
     expect(p).toContain("Never state a cause as a fact");
     expect(p).toContain(`In ${SECTIONS.highlights}: ${NO_TREND_RULE}`);

@@ -500,6 +500,9 @@ export const TRENDS_FACTS = {
   appsGrew: (rows: string) => ` grew: ${rows};`,
   appsFell: (rows: string) => ` fell: ${rows};`,
   appsFlat: (rows: string) => ` about the same: ${rows};`,
+  /** Named, so that "the only one that fell" is not said of tools whose change nobody measured. */
+  appsUnknown: (source: string, unit: string, before: string, rows: string) =>
+    `${source} tools this page follows without a figure for their ${unit} ${before}: ${rows}. Whether they grew or fell is not known, so never write that a tool is "the only one" that grew or fell, or that all the others did`,
   appsScope: (source: string) =>
     `The page follows some ${source} tools, not all: never call one of them the largest on ${source}. A tool with several ${source} listings counts them together.`,
   /** `now` and `before`: a gap and its window. */

@@ -177,8 +177,21 @@ describe("trendsFacts: apps", () => {
     expect(facts).toContain(
       "[cc](https://cc.dev) is ahead of [hermes](https://hermes.dev) by 1.17T in the 7 days to 2026-12-21; the same gap was 8.17T in the 7 days to 2026-12-14.",
     );
-    expect(facts).not.toContain("[new]");
     expect(facts).toContain("never call one of them the largest on OpenRouter");
+  });
+
+  // The regenerated page of 2026-12-14 called Kilo Code "the one followed tool that lost tokens":
+  // three of the nine tools had no earlier figure, and the facts did not say so.
+  it("names the tools without an earlier figure apart from the compared ones", () => {
+    const apps = [app("cc", 5 * T, 4 * T), app("codex", 2 * T, null), app("goose", 3 * T, null)];
+    const lines = trendsFacts(input({ apps })).split("\n");
+    expect(lines.find((l) => l.includes("grew: "))).not.toMatch(/codex|goose/);
+    expect(lines).toContainEqual(
+      expect.stringContaining(
+        "without a figure for their tokens in the 7 days to 2026-12-14: [goose](https://goose.dev), [codex](https://codex.dev). Whether they grew or fell is not known",
+      ),
+    );
+    expect(trendsFacts(input({ apps: apps.slice(0, 1) }))).not.toContain("without a figure");
   });
 
   it("says when the order turned, and gives no gap when one of the two has no earlier figure", () => {

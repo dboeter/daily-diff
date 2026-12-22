@@ -187,6 +187,8 @@ function appFacts({ apps, date, previousDate }: TrendsFactsInput, source: FactsA
     .map((a) => ({ at: at(a), now: a.now, before: a.before! }));
   if (!rows.length) return [];
   const out = [`${F.apps(source, unit, window, earlier)}:${changeList(rows, figure)}`];
+  const unknown = apps.filter((a) => a.source === source && !a.before).sort((a, b) => b.now - a.now);
+  if (unknown.length) out.push(`${F.appsUnknown(source, unit, earlier, unknown.map(at).join(", "))}.`);
   // The two largest of every row, so a tool without a figure for the previous page stops the comparison.
   const [first, second] = apps.filter((a) => a.source === source).sort((a, b) => b.now - a.now);
   if (first?.before && second?.before) {
