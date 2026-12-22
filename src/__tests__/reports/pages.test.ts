@@ -2135,7 +2135,7 @@ describe("checkTrendsLinks", () => {
     expect(out).not.toContain("Stars rose overall.");
   });
 
-  it("keeps the sentence on a quiet part of the page without a link", () => {
+  it("keeps the paragraph on a quiet part of the page without a link", () => {
     const p = prose(["[a/b](https://x) gained most.", "Little moved in streaming tools."]);
     expect(checkTrendsLinks(p)).toBe(p);
   });

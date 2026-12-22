@@ -23,7 +23,8 @@ section is quiet; no table narration; context from the week's other pages, as ti
 - The previous page is the one 7 days earlier, else the newest earlier one, as for the tables
   (`previousRunDate`). So every fact names both dates; under 7 days it says the windows overlap.
 - A provider's share is of the tokens of the models listed, not of all OpenRouter usage.
-- The sentence on a quiet part opens with fixed words, and needs no link and no reading.
+- The paragraph on a quiet part (one to three sentences per `QUIET` fact) opens with fixed words. It
+  needs no bold opening, may say what the quiet means, and code keeps it without a link.
 - 2026-12-14 is regenerated against 2026-12-10, 4 days older and without Data tools, so that half
   has no earlier star gains there.
 - No italics, and more room for interpretation (maintainer, after reading the first version): a

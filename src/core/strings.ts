@@ -469,7 +469,7 @@ export const TRENDS_CONTEXT = {
  * quotes their wording, and "row 3" or "across the 5 category tables" came from here.
  */
 export const TRENDS_FACTS = {
-  /** Opens the prose's sentence on a quiet part of the page, which needs no link and no bold opening. */
+  /** Opens the prose's paragraph on a quiet part of the page: no bold opening, and code keeps it without a link. */
   quietLead: "Little moved in",
   /** `shared`: the days two 7-day windows have in common, when the previous page is under 7 days older. */
   overlap: (previous: string, shared: number) =>

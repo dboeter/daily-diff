@@ -24,7 +24,7 @@ const plain = (text: string) => text.replace(/\[[^\]]*\]\([^)]*\)|\b\d{4}-\d{2}-
 
 /**
  * Whether a paragraph goes on with the Signal before it: a Signal opens in bold, so a list or a
- * plain paragraph after one is still its argument, unless it is the sentence on a quiet part.
+ * plain paragraph after one is still its argument, unless it is the paragraph on a quiet part.
  */
 export const continuesSignal = (signal: string, paragraph: string): boolean =>
   signal.startsWith("**") && !/^(?:\*\*|#)/.test(paragraph) && !paragraph.startsWith(TRENDS_FACTS.quietLead);

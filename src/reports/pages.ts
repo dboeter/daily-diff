@@ -242,7 +242,7 @@ async function writtenOr<T>(
 /**
  * The Trends prose's link check: a Signals paragraph without a Markdown link is logged and
  * dropped while a linked one remains, so the section never goes empty; a Highlights bullet
- * without one is logged only. The sentence on a quiet part of the page needs none. The prompt asks for links, and the free model left 2 of 3
+ * without one is logged only. The paragraph on a quiet part of the page is kept without one. The prompt asks for links, and the free model left 2 of 3
  * Highlights and all but one Signal without one (2026-10-27 check).
  */
 export function checkTrendsLinks(prose: string): string {
