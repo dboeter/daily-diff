@@ -107,9 +107,9 @@ export const reportIssueTitle = (id: ReportId, dateStr: string) =>
   `${REPORTS[id].emoji} ${REPORTS[id].name} ${dateStr}`;
 
 /**
- * Wording of the repo sections (config.yml agents and infra in the agents
- * report, the data sections in the data report), all daily: infra was a
- * weekly report of its own until October 2026. What a
+ * Wording of the repo sections (config.yml agents and agent_tooling in the
+ * agents report, the data sections in the data report), all daily: an infra
+ * report was a weekly one of its own until October 2026. What a
  * section covers and its LLM subject live in config.yml next to its repos, so
  * re-scoping it is a config edit.
  */
@@ -341,7 +341,8 @@ export const POLICY_REPORT = {
 } as const;
 
 // Daily, two pages: Data Platforms (the vendors and their repos) and Data Stack (the open-source
-// data stack). Fixed section headings, in report order; config.yml's section titles are README's.
+// data stack). Fixed section headings, in report order; config.yml's section titles are README's
+// (and the agents report's headings).
 export const DATA_REPORT = {
   headings: {
     databricks: "Databricks",

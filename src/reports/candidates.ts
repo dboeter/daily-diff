@@ -65,7 +65,7 @@ export type ProjectItems = Pick<
 >;
 
 export interface CandidateSources {
-  /** The agents and infra projects: page ai-agents. */
+  /** The agents and agent tooling projects: page ai-agents. */
   agents: ProjectItems[];
   /** Every data project of every section, with its section's data page. */
   data: (ProjectItems & { page: DataPageId })[];

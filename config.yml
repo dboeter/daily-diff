@@ -2,13 +2,15 @@
 # Edit this file to customize which repositories are tracked, then run
 # `pnpm readme` to refresh the tracked-repo tables in README.md (pre-commit and
 # CI fail while they are stale). Changes take effect on the next workflow run.
-# Every section is required (agents, infra, databricks, snowflake,
+# Every section is required (agents, agent_tooling, databricks, snowflake,
 # data_stack, policy): the run stops with an error instead of falling back to a
 # built-in list.
 #
-# agents and infra are the two sections of the daily agents report; databricks,
-# snowflake and data_stack the repo sections of the daily data report:
-#   title    the section's heading in the report
+# agents and agent_tooling are the two sections of the daily agents report;
+# databricks and snowflake the vendor repo sections of Data Platforms, and
+# data_stack the open-source repo section of Data Stack:
+#   title    the section's heading in README.md (and, for the two agents
+#            sections, in its report; the data pages use fixed headings)
 #   subject  what the projects are; the LLM prompt reads "You are a technical
 #            editor covering <subject>", and README.md shows it
 #   repos    the tracked repositories
@@ -72,15 +74,20 @@ agents:
     - id: hermes-agent
       repo: nousresearch/hermes-agent
       name: Hermes Agent
+    - id: freehand
+      repo: microsoft/FreeHand
+      name: FreeHand
+      # Every release so far is a prerelease. Until a stable release ships,
+      # the report covers its notable prereleases.
 
-# ── Infra ─────────────────────────────────────────────────────────────────────
+# ── Agent tooling ─────────────────────────────────────────────────────────────
 # The second section of the daily agents report, same pipeline: stable releases,
 # hot issues and news. A weekly report of its own until October 2026. Until
 # 2026-10-10 this section tracked inference engines (vLLM, llama.cpp, Ollama…).
 
-infra:
+agent_tooling:
   title: Agent tooling
-  subject: AI agent tooling — agent sandboxes, terminal session multiplexers and context-management tools
+  subject: AI agent tooling — agent sandboxes, terminal session multiplexers, context-management tools and coding-agent control planes
   repos:
     - id: openshell
       repo: NVIDIA/OpenShell
@@ -94,14 +101,17 @@ infra:
       # Bare "conductor" also names Conductor OSS (the workflow engine) and the
       # Mac app conductor.build, whose news is not this project's.
       keywords: [microsoft conductor]
+    - id: t3code
+      repo: pingdotgg/t3code
+      name: T3 Code
 
 # ── Data engineering ──────────────────────────────────────────────────────────
-# The repo sections of the daily data report (data-platforms), for Digital Power's data
-# engineers, same pipeline as the agents: stable releases, hot issues and news
-# (matched in a pool of their own, with no names-per-item limit: a story naming
-# DuckDB, Polars and Iceberg is stack news). A name or repo name that is an
-# ordinary word gets keywords. A section
-# with nothing new is left out of the report; the report is skipped when all are.
+# The repo sections of the data pages (databricks and snowflake on Data Platforms,
+# data_stack on Data Stack), for Digital Power's data engineers, same pipeline as the
+# agents: stable releases, hot issues and news (matched in a pool of their own, with
+# no names-per-item limit: a story naming DuckDB, Polars and Iceberg is stack news).
+# A name or repo name that is an ordinary word gets keywords. A section with nothing
+# new is left out of its page; a page is skipped when all its sections are.
 # Checked 2026-10-17, not tracked: dbt-snowflake (archived; dbt adapters have
 # published no GitHub release since 2024), dbt-fusion (no releases, issues off),
 # Apache Spark, Kafka and Flink (tags only, no GitHub releases), databricks-sdk-py
@@ -457,7 +467,7 @@ data:
 #   watchlist       files that always appear when they move, per jurisdiction;
 #                   an item naming an entry skips the Jev drop (lists may be empty)
 #   data_law        tokens that mark a kept item as EU data law: it is also
-#                   linked from the data report's EU data law section (may be empty)
+#                   linked from Data Platforms' EU data law section (may be empty)
 #   feeds           RSS news feeds; items older than 7 days are skipped.
 #                   jurisdiction: eu | nl | us_federal | us_states | other
 #                   jev_only: true for a low-volume feed whose items need not
@@ -493,7 +503,7 @@ policy:
       - 2022/0272(COD) # Cyber Resilience Act
       - 2024/1689 # AI Act
       - 2024/2847 # Cyber Resilience Act
-      # EU data law, also linked from the data report (data_law below).
+      # EU data law, also linked from Data Platforms (data_law below).
       # Digital Omnibus, COM(2025) 837: amends the GDPR, the ePrivacy Directive, the Data Act and NIS2,
       # repeals the Data Governance Act. Awaiting committee decision (ITRE and LIBE) on 2026-12-12.
       - 2025/0360(COD)
@@ -519,7 +529,7 @@ policy:
     # bills (NDAA, appropriations); still reported only from passing a chamber.
     us_federal: []
     us_states: []
-  # The data report's EU data law links: a kept EU or Dutch policy item that names one of these (matched
+  # Data Platforms' EU data law links: a kept EU or Dutch policy item that names one of these (matched
   # like the watchlist: whole token, title, description and link) or a data subject of the policy scope
   # (`isDataLaw`, src/policy/relevance.ts). Act and procedure numbers as checked for the watchlist above.
   data_law:

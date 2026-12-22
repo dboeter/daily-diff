@@ -13,7 +13,7 @@ import { entryMarker, numberEntries, type EntryIndex } from "./entries.ts";
 // Types
 // ---------------------------------------------------------------------------
 
-/** One project's input to the agents report (its agents and infra sections, daily). */
+/** One project's input to the agents report (its agents and agent tooling sections, daily). */
 export interface ProjectActivity {
   config: RepoConfig;
   /** Stable releases only, newest first. */
@@ -35,7 +35,7 @@ export interface ProjectActivity {
   also?: AlsoLink[];
 }
 
-/** Wording that differs between the agents and infra sections. */
+/** Wording that differs between the agents and agent tooling sections. */
 export interface DigestScope {
   /** What the projects are, e.g. "AI coding agents and personal AI assistants". */
   subject: string;

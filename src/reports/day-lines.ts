@@ -28,7 +28,7 @@ export type ProjectFetch = Omit<ProjectActivity, "news">;
 
 export interface Tracked {
   agents: ProjectFetch[];
-  infra: ProjectFetch[];
+  agentTooling: ProjectFetch[];
   /** One list per data section, in DATA_SECTION_KEYS order. */
   data: ProjectFetch[][];
   labs: LabsFetchResult[];
@@ -102,7 +102,7 @@ const dataPageLines = (t: Tracked, page: DataPageId, dateStr: string): Line[] =>
 /** Every Tracked line of the day, in page order, each id once. */
 export function trackedLines(t: Tracked, modelsState: ReportedState | null, dateStr: string): Line[] {
   const lines: Line[] = [
-    ...projectLines([...t.agents, ...t.infra], "ai-agents"),
+    ...projectLines([...t.agents, ...t.agentTooling], "ai-agents"),
     // Every new post, not only the LAB_POSTS_MAX the page lists: a dropped one frees a row for the next.
     ...labPosts(t.labs).map((p): Line => ({
       id: labId(p),
@@ -155,10 +155,10 @@ const withReported = <S extends ReportedState>(state: S, items: StateItem[], dat
  * filter): a line the same-event check drops is still fetched, and the nightly review checks it.
  */
 export function candidateProjects(
-  t: Pick<Tracked, "agents" | "infra" | "data">,
+  t: Pick<Tracked, "agents" | "agentTooling" | "data">,
 ): Pick<CandidateSources, "agents" | "data"> {
   return {
-    agents: [...t.agents, ...t.infra],
+    agents: [...t.agents, ...t.agentTooling],
     data: t.data.flatMap((section, i) => section.map((p) => ({ ...p, page: dataPageAt(i) }))),
   };
 }
@@ -177,7 +177,7 @@ export function applyLineCheck(t: Tracked, drop: ReadonlySet<string>, dateStr: s
   };
   return {
     agents: t.agents.map(project),
-    infra: t.infra.map(project),
+    agentTooling: t.agentTooling.map(project),
     data: t.data.map((s) => s.map(project)),
     ...(t.dataStack ? { dataStack: t.dataStack } : {}),
     labs: t.labs.map((r) => ({ ...r, newItems: r.newItems.filter((p) => !drop.has(labId(p))) })),

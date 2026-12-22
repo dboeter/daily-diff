@@ -102,8 +102,8 @@ export interface TrendingReportData {
   /** Fixed CATEGORIES order (the agent categories, then the data radar's), empty ones omitted. */
   categories: { category: Category; rows: Numbered<GithubRow>[] }[];
   /**
-   * The 🔥 GitHub repos with their category: category-table rows and Radar
-   * GitHub members that were in last week's report. Trends' Candidates to track.
+   * GitHub repos that were in last week's report, with their category. Used by
+   * the retired Candidates to track section; kept for tests and the archive.
    */
   onFire: { fullName: string; category: Category }[];
   classifiedBy: "jev" | "topics";

@@ -28,7 +28,7 @@ interface RawSection {
 }
 
 /** The agents report's sections (ai-agents). */
-export const AGENT_SECTION_KEYS = ["agents", "infra"] as const;
+export const AGENT_SECTION_KEYS = ["agents", "agent_tooling"] as const;
 export type AgentSectionKey = (typeof AGENT_SECTION_KEYS)[number];
 /** The data pages' repo sections, in report order. */
 export const DATA_SECTION_KEYS = ["databricks", "snowflake", "data_stack"] as const;
@@ -62,7 +62,7 @@ type RawConfig = Partial<Record<SectionKey, RawSection>> & {
 
 /** A group of tracked repos: a section of the agents or the data report. */
 export interface SectionConfig {
-  /** The section's heading in its report, e.g. "Agent tooling". */
+  /** The section's heading in README.md; for the agents sections, also its heading in the report (data pages use DATA_REPORT's fixed headings). */
   title: string;
   /** What the projects are, for the LLM prompt and README.md. */
   subject: string;

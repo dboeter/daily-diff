@@ -74,9 +74,9 @@ policy:
     - date: 2026-12-02
       label: Milestone
       link: https://example.eu/timeline
-infra:
-  title: Infra Title
-  subject: infra subject
+agent_tooling:
+  title: Tooling Title
+  subject: tooling subject
   repos:
     - id: custom-engine
       repo: org/custom-engine
@@ -159,9 +159,9 @@ data:
         dataLaw: ["Data Act", "2022/868"],
         calendar: [{ date: "2026-12-02", label: "Milestone", link: "https://example.eu/timeline" }],
       },
-      infra: {
-        title: "Infra Title",
-        subject: "infra subject",
+      agent_tooling: {
+        title: "Tooling Title",
+        subject: "tooling subject",
         repos: [{ id: "custom-engine", repo: "org/custom-engine", name: "Custom Engine" }],
       },
       databricks: {
@@ -277,7 +277,9 @@ data:
   });
 
   it("throws when a section is missing", () => {
-    expect(() => load(VALID.replace(/infra:[\s\S]*$/, ""))).toThrow('missing section "infra"');
+    expect(() => load(VALID.replace(/agent_tooling:[\s\S]*$/, ""))).toThrow(
+      'missing section "agent_tooling"',
+    );
     expect(() => load(VALID.replace(/data_stack:[\s\S]*$/, ""))).toThrow('missing section "data_stack"');
   });
 
@@ -288,8 +290,8 @@ data:
   });
 
   it("throws when title or subject is missing", () => {
-    expect(() => load(VALID.replace("  title: Infra Title\n", ""))).toThrow(
-      "infra.title must be a non-empty string",
+    expect(() => load(VALID.replace("  title: Tooling Title\n", ""))).toThrow(
+      "agent_tooling.title must be a non-empty string",
     );
     expect(() => load(VALID.replace("  subject: agents subject\n", ""))).toThrow(
       "agents.subject must be a non-empty string",
@@ -298,12 +300,14 @@ data:
 
   it("throws when a repo entry lacks a field", () => {
     expect(() => load(VALID.replace("      name: Custom Engine\n", ""))).toThrow(
-      "infra.repos[0] needs id, repo and name",
+      "agent_tooling.repos[0] needs id, repo and name",
     );
   });
 
   it("throws when the policy section or its reader profile is missing", () => {
-    expect(() => load(VALID.replace(/policy:[\s\S]*?infra:/, "infra:"))).toThrow('missing section "policy"');
+    expect(() => load(VALID.replace(/policy:[\s\S]*?agent_tooling:/, "agent_tooling:"))).toThrow(
+      'missing section "policy"',
+    );
     expect(() => load(VALID.replace("  reader_profile: A practitioner.\n", ""))).toThrow(
       "policy.reader_profile must be a non-empty string",
     );

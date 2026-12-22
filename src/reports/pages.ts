@@ -521,7 +521,7 @@ export async function buildWeeklyReport(
 
 /**
  * The agents report: Highlights, one section per group
- * (agents, infra; their LLM summaries come from main()) and Spotted. One LLM
+ * (agents, agent tooling; their LLM summaries come from main()) and Spotted. One LLM
  * call: Highlights over the rendered groups and the Spotted table, none when
  * no project is active and Spotted is empty (then there is no Highlights). A
  * failed call leaves the failure notice under the heading.
