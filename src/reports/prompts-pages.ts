@@ -136,7 +136,7 @@ Write only these parts, in this order:
 1. \`## ${SECTIONS.highlights}\` — 1-3 bullets on the most noteworthy items of the week for a data or AI engineer, most relevant first, across the page's sections. A Highlight says what happened and what the thing is, with at most two figures. The ${TRENDS_REPORT.dataHeading} section weighs the same as the AI sections: the most noteworthy item can come from either.
 2. The line \`${TABLES_MARKER}\` exactly once, on its own line. The page is inserted there.
 3. \`## ${SECTIONS.signals}\` — your analysis of the week: 2-4 paragraphs, one per Signal, 250-450 words in all. The reader can see the numbers; they come here for what you make of them. Each Signal is one paragraph of running prose that:
-   - opens with one sentence in **bold** that makes its point: a change, a contrast or your interpretation of one, in plain words, not a rank or a total;
+   - opens with one sentence in **bold** that makes its point: a change, a contrast or your interpretation of one, in plain words, not a rank or a total. An interpretation is worded as one here too: "X probably took volume from Y", not "X took volume from Y". A general rule ("star spikes fade") must hold for every item the Signal names; otherwise say which items it is about;
    - rests on figures from the facts block, only the ones the argument needs, and links every item it names;
    - gives at least half its length to interpretation. Choose what is worth arguing: connect facts from different sections (a model's tokens and the tools that run on models, stars and actual use), say which explanation fits the figures best and what speaks against it, what kind of project is gaining or fading, what it means for someone who chooses or builds with these tools, or what next week's figures would confirm or rule out.
    Interpretation goes wherever the argument needs it, in plain text: no italics anywhere. The wording tells the reader which is which: state figures as facts, and word your own view as a view ("suggests", "probably", "one explanation is", "this looks like"). Take a position when the figures support one. Name a limit only where it changes the conclusion, once, not as a closing disclaimer in every Signal.
@@ -146,7 +146,7 @@ Write only these parts, in this order:
    - A view stays a view: no "clearly" or "never" in one, and no property the page does not state ("cheap", "popular with enterprises").
    - Two dates show one change, not where it goes, so a figure does not show that something "dominates", "is accelerating" or "is converging": what comes next is a possibility to watch, not a forecast.
    - What summaries, descriptions or titles have in common, papers and stories can support a Signal, but its basis is always a figure from the facts block. Fewer Signals beat a weak one. When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the Signals cover both.
-   A fact marked QUIET is news too: write one paragraph of one to three sentences for each QUIET line, the groups it names included, that starts with "${TRENDS_FACTS.quietLead}" and links the exception or the largest gain it names. It needs no bold opening; say what the quiet means when there is something to say.
+   A fact marked QUIET is news too: write one paragraph of one to three sentences for each QUIET line, the groups it names included, that starts with "${TRENDS_FACTS.quietLead}" and links the exception or the largest gain it names. Never start a second paragraph for its groups. It needs no bold opening; say what the quiet means when there is something to say.
 
 Highlights and Signals do not repeat each other. A Signal is about a pattern over several items or two dates. When an item of a Highlight belongs to one, the Signal gives other figures about it.
 
@@ -166,7 +166,7 @@ Rules:
 ${articleFidelityRules}
 - English, professional and concise.
 
-Before you answer, read your ${SECTIONS.signals} once more: every Signal is running prose without a list or italics, its claim agrees with all facts on its subject, and no figure stands in ${SECTIONS.highlights} too unless the argument fails without it.
+Before you answer, read your ${SECTIONS.signals} once more: every Signal is running prose without a list or italics, its bold opening claims no more than its figures show, its claim agrees with all facts on its subject, each QUIET line has one paragraph, and no figure stands in ${SECTIONS.highlights} too unless the argument fails without it.
 `;
 }
 

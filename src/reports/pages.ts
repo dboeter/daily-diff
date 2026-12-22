@@ -302,6 +302,7 @@ export interface TrendsProseInput {
  */
 export async function writeTrendsProse(input: TrendsProseInput): Promise<string> {
   const { page, dateStr, noHighlight, context, writer } = input;
+  const facts = trendsFacts(input.facts);
   const prose = await writtenOr(
     writer,
     "trends",
@@ -309,7 +310,7 @@ export async function writeTrendsProse(input: TrendsProseInput): Promise<string>
       page,
       dateStr,
       noHighlight.map((r) => r.name),
-      trendsFacts(input.facts),
+      facts,
     ),
     null,
     LLM_TOKENS_LISTING,
@@ -321,7 +322,7 @@ export async function writeTrendsProse(input: TrendsProseInput): Promise<string>
   const checked = checkTrendsLinks(
     dropNoHighlightRows(tidyHighlights(signListItems(prose), "trends", Infinity), noHighlight, "trends"),
   );
-  for (const issue of trendsProseIssues(checked)) console.log(`  [trends] ${issue}`);
+  for (const issue of trendsProseIssues(checked, facts)) console.log(`  [trends] ${issue}`);
   return spliceTables(withRepoContext(checked, context, dateStr), tables);
 }
 

@@ -205,8 +205,9 @@ async function rewrite(date: string, out: string): Promise<void> {
   });
   const [before, after] = [proseOf(saved.markdown), proseOf(`\n${body}`)];
   const nested = (prose: string) => prose.replace(/^## /gm, "### ");
+  const facts = trendsFacts(factsOf(date, saved));
   const issues = (prose: string) =>
-    trendsProseIssues(prose)
+    trendsProseIssues(prose, facts)
       .map((i) => `- ${i}`)
       .join("\n") || "- none";
   fs.mkdirSync(out, { recursive: true });

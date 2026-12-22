@@ -64,6 +64,22 @@ describe("trendsProseIssues", () => {
     ]);
   });
 
+  it("finds a numbered list in a Signal, and takes no date or figure at a line's start for one", () => {
+    const signals = (line: string) =>
+      prose("- [a](https://a) rose.", `**[b](https://b) fell.** Others:\n${line}`);
+    expect(trendsProseIssues(signals("1. [c](https://c) fell."))).toEqual([
+      "List in Signals: 1. [c](https://c) fell.",
+    ]);
+    expect(trendsProseIssues(signals("2026-12-21 was quiet, at 3.5T."))).toEqual([]);
+  });
+
+  it("finds a QUIET fact told in two paragraphs, and allows one for each fact (2026-12-14)", () => {
+    const text = prose("- [a](https://a) rose.", "Little moved in data tools.\n\nLittle moved in Streaming.");
+    const fact = "- QUIET: Data tools: the median grew.";
+    expect(trendsProseIssues(text, fact)).toEqual(["2 paragraphs on quiet parts for 1 QUIET fact(s)"]);
+    expect(trendsProseIssues(text, `${fact}\n- QUIET: Agents: no gain.`)).toEqual([]);
+  });
+
   it("finds italics, and takes neither bold text nor a list marker nor a name for them", () => {
     const text = "**[b](https://b) fell.** It lost 23% of snake_case_name.";
     expect(trendsProseIssues(prose("* [a](https://a) rose.\n* [c](https://c) fell.", text))).toEqual([]);

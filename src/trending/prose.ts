@@ -34,7 +34,8 @@ function section(prose: string, heading: string): string {
   return body.split(/\n(?:## |<!-- )/)[0]!.trim();
 }
 
-export function trendsProseIssues(prose: string): string[] {
+/** `facts`: the block the prose was written from, whose QUIET lines get one paragraph each. */
+export function trendsProseIssues(prose: string, facts = ""): string[] {
   const highlights = section(prose, SECTIONS.highlights);
   const signals = section(prose, SECTIONS.signals);
   const issues: string[] = [];
@@ -46,8 +47,12 @@ export function trendsProseIssues(prose: string): string[] {
   const told = new Set(plain(highlights).match(FIGURE) ?? []);
   const twice = [...new Set(plain(signals).match(FIGURE) ?? [])].filter((f) => told.has(f));
   if (twice.length) issues.push(`In Highlights and in Signals: ${twice.join(", ")}`);
-  const item = /^[-*] .*/m.exec(signals);
+  const item = /^(?:[-*]|\d+[.)]) .*/m.exec(signals);
   if (item) issues.push(`List in Signals: ${item[0].slice(0, 80)}`);
+  const quiet = signals.split("\n").filter((l) => l.startsWith(TRENDS_FACTS.quietLead)).length;
+  const quietFacts = facts.match(/^- QUIET:/gm)?.length ?? 0;
+  if (quietFacts && quiet > quietFacts)
+    issues.push(`${quiet} paragraphs on quiet parts for ${quietFacts} QUIET fact(s)`);
   for (const p of paragraphs) {
     const hit = ITALICS.exec(plain(p));
     if (hit) issues.push(`Italics: ${hit[0].slice(0, 80)}`);
