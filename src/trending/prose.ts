@@ -21,7 +21,7 @@ const ITALICS = /(?<!\*)\*[^*\s][^*]*\*(?!\*)|(?<!\w)_[^_\s][^_]*_(?!\w)/;
 
 /** Words of doubt: one sentence of a Signal may hold them, its headline none. */
 const HEDGE =
-  /\b(?:suggest(?:s|ing)?|probably|perhaps|possibly|likely|may|might|could|apparently|appears? to|seems?|looks? like|one (?:explanation|reading))\b/i;
+  /\b(?:suggest(?:s|ed|ing)?|probably|perhaps|possibly|likely|(?<!\d )may|might|could(?! not)|apparently|appear(?:s|ed)? to|seem(?:s|ed)?|look(?:s|ed)? like|one (?:explanation|reading))\b/i;
 
 /** Text without its links and dates, whose digits ("v4.1", "2026-12-14", "14 December") are no figures. */
 const plain = (text: string) =>
@@ -41,14 +41,19 @@ export const continuesSignal = (signal: string, paragraph: string): boolean =>
 
 const linksOf = (text: string) => new Set([...text.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]!));
 
-/** The part of the Signals' words a claim check leaves at least: it cuts sentences, not stories. */
-const MIN_WORDS_KEPT = 0.6;
+/** The part of a story's words a claim check leaves at least: it cuts sentences, never a story to its headline. */
+const MIN_WORDS_KEPT = 0.5;
+
+/** Whether `text` names a link's label outside a link: "omp" is not in "compares". */
+const namesBare = (text: string, label: string) =>
+  new RegExp(`(?<![\\w-])${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`).test(plain(text));
 
 /**
  * Whether the claim check's answer is the draft with other words: the same headings and marker in
  * the same order, as many Highlights and bold openings, no paragraph or unlinked paragraph more, no
  * Highlight's link lost and none from outside `source`. The check may cut a sentence of a Signal with
- * its link, so there a lost link passes while most of the text stands and it ends as a sentence. So
+ * its link, so there a lost link passes when the text no longer names its item, half of each story
+ * stands and the text ends as a sentence. So
  * no code fence, preface, closing remark or cut answer is published; a list made prose and two quiet
  * paragraphs made one still pass.
  */
@@ -68,7 +73,7 @@ export function sameShape(draft: string, checked: string, source: string): boole
       unlinked: blocks.filter((b) => !b.includes("](")).length,
       links: linksOf(text),
       kept: linksOf(section(text, SECTIONS.highlights)),
-      words: plain(section(text, SECTIONS.signals)).split(/\s+/).length,
+      stories: blocks.filter((b) => b.startsWith("**")).map((b) => plain(b).split(/\s+/).length),
     };
   };
   const [a, b] = [shape(draft), shape(checked)];
@@ -81,7 +86,10 @@ export function sameShape(draft: string, checked: string, source: string): boole
     b.blocks <= a.blocks &&
     b.unlinked <= a.unlinked &&
     [...a.kept].every((l) => b.kept.has(l)) &&
-    b.words >= a.words * MIN_WORDS_KEPT &&
+    b.stories.every((words, n) => words >= a.stories[n]! * MIN_WORDS_KEPT) &&
+    ![...draft.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)].some(
+      ([, label, url]) => !b.links.has(url!) && namesBare(checked, label!),
+    ) &&
     /[.!?][)*"”]*$/.test(checked.trim()) &&
     [...b.links].every((l) => a.links.has(l) || source.includes(`](${l})`))
   );

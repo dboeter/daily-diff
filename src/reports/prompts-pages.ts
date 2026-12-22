@@ -147,9 +147,9 @@ Write only these parts, in this order:
    - says what the figures add up to, in at least one sentence of your own without a figure: who gained at whose expense and who did not, whether the change is one product or the whole market, whether attention and use go the same way, what an earlier picture got wrong. This is why the reader is here. Conclude it, as a fact the figures prove;
    - ends on that conclusion, or on one sentence of advice when the figures alone carry it: a version readers have pinned was overtaken, a lead they may count on is gone. Most stories need no advice. Leave out advice on budgets, security, planning or who should adopt what, and advice that fits every week ("test them side by side"). Tokens, downloads and stars show use and attention, not quality: advise what to check, never that the bigger one is the better choice.
    The tone and the shape, with invented names and figures: "**Acme now carries more than half of the traffic on the Hub.** Its new Bolt 3 went straight to first place with 40T tokens on 3 May, and the older Bolt 2 lost a third of its volume. Users of Bolt 2 moving over cannot account for that: Bolt 3 is four times the size of the older model's loss. The rest of the Hub shrank as well, so rivals are losing ground while the total grows. Anyone with Bolt 2 pinned should now test Bolt 3: that is where the Hub's traffic is."
-   A story that only lists what rose and what fell is a table in sentences: find its point, or leave it out.
+   A story that only lists what rose and what fell is a table in sentences: find its point, or leave it out. The same holds for a last sentence: "X rose while Y also rose" is no conclusion.
    News makes a figure a story. When the news block has an item on a story's subject, report what happened and when, with its link ("Acme released Bolt 3 on 1 May"), what is in it when that matters to the reader, and the figure beside it. Use the event that belongs to the story, never a routine patch release for the sake of having one. When the story's own subject came out in these two weeks, its second or third sentence says so with the date, also when a Highlight does.
-   - An event and a figure stand side by side; the date order proves nothing. Never write that the event moved the figure ("drove", "boosted", "led to", "thanks to", "after X, Y rose") unless the item's own text says so. An event of before the figure's window is told with its date.
+   - An event and a figure stand side by side; the date order proves nothing. Never write that the event moved the figure ("drove", "boosted", "led to", "thanks to", "after X, Y rose") unless the item's own text says so. An event of before the figure's window says so ("released on 10 December, before those seven days"), in a Highlight too.
    - A story's title or an issue is a claim: name who makes it ("a benchmark by X reports"), or leave it out.
    - The basis of a story stays a figure of the facts block. No item, no event: never write that there was no news.
    Say it or leave it out:
@@ -163,7 +163,7 @@ Write only these parts, in this order:
    - Its basis is always a figure from the facts block. Fewer stories beat a weak one. When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the stories and the QUIET paragraph together cover both.
    A fact marked QUIET is news too: write one paragraph of one to three sentences for each QUIET line, the groups it names included, that starts with "${TRENDS_FACTS.quietLead}" and links the exception or the largest gain it names. Never start a second paragraph for its groups. It needs no bold opening; keep it as plain as the rest.
 
-Highlights and Signals do not repeat each other. A Signal is about a pattern over several items or two dates. When an item of a Highlight belongs to one, the story gives other figures about it.
+Highlights and Signals do not repeat each other, apart from the date of an event a story needs. A Highlight's subject is a row of the page, never a news item alone. A Signal is about a pattern over several items or two dates. When an item of a Highlight belongs to one, the story gives other figures about it.
 
 Rules:
 - ${NO_TITLE_RULE}
@@ -216,7 +216,8 @@ ${draft}
 
 Go through the draft sentence by sentence, the bold openings first, and find the figures each claim rests on. Correct a sentence when:
 - a word of size or number does not hold when you work it out ("most", "largely", "more than doubled", "the only one", "all others", "nearly closed"): a fall from 83.79T to 50.66T is 40%, not "most";
-- it states a cause, or a move of users or volume from one item to another, that the figures do not prove: "X took volume from Y" becomes "X rose while Y fell";
+- it states a cause, or a move of users or volume from one item to another, that the figures do not prove: cut the move and say what the figures do prove ("Y's loss covers only part of X's gain", when it does);
+- a date or "that day" points to another day than its figure's, or an event of before a figure's 7 days stands beside it without saying it came before;
 - a story has more than one uncertain sentence ("may", "suggests", "probably", "looks like"), or its bold headline is uncertain: state what the figures prove, or cut the sentence;
 - a claim about a group or a category rests on one or two projects: name the projects instead;
 - a fact on the same subject contradicts the claim and the draft does not say so;

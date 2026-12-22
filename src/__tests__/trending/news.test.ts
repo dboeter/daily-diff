@@ -47,6 +47,8 @@ describe("trendsNews", () => {
     expect(news(item("story", "Dev.to", "DeepSeek V4.1 Flashcards"), item("model", "Z", "DeepSeek V4"))).toBe(
       "",
     );
+    // A fork's release under the same name.
+    expect(news(item("release", "o/cat-fork", "Cat 3.0"))).toBe("");
     expect(news(item("release", "earendil/pi", "pi v2.1"))).toContain("[pi v2.1]");
     expect(news(item("hot-issue", "o/x", "Claude Code breaks x"))).toBe("");
   });

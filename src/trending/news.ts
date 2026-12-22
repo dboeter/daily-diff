@@ -3,8 +3,8 @@
  * and models of the facts block, each as one dated line. The writer reports an item beside a figure
  * ("DeepSeek released X on <date>"); the date order is no cause, which the prompt and its check say.
  *
- * An item belongs to a repository by its exact `owner/repo`, or to a tool or model named whole in the
- * item's title. A like name can slip in there (a story about a goose), which the writer sees in the
+ * An item belongs to a repository by its exact `owner/repo` (a release only so), or to a subject
+ * named whole in the item's title. A like name can slip in there (a story about a goose), which the writer sees in the
  * title; the lines code adds under a Signal unread (`context.ts`) take the exact repository only.
  */
 
@@ -54,7 +54,8 @@ function isAbout({ c }: ShownItem, { repo, name }: Subject): boolean {
   // An issue's title names the tools it mentions, not the one it is about.
   if (c.kind === "hot-issue") return false;
   const title = words(c.title);
-  if (c.kind === "release") return title.startsWith(name);
+  // A fork releases under the same name.
+  if (c.kind === "release") return repo === undefined && title.startsWith(name);
   return name.trim().length >= MIN_NAME_CHARS && title.includes(name);
 }
 

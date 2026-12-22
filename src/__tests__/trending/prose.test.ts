@@ -66,6 +66,8 @@ describe("trendsProseIssues", () => {
       expect.stringContaining("2 unsure sentences in a Signal"),
     ]);
     expect(issues("**[b](https://b) rose.** That may be new use, and probably is. Test it.")).toEqual([]);
+    expect(issues("**[b](https://b) rose.** It seemed new. It looked like a switch.")).toHaveLength(1);
+    expect(issues("**[b](https://b) rose on 3 May.** It could not hold. On 5 May it fell.")).toEqual([]);
   });
 
   it("finds a list in a Signal, which cuts its argument in pieces", () => {
@@ -121,6 +123,13 @@ describe("sameShape", () => {
     const long = draft.replace("So it did.", `${facts} [e](https://e) probably lost users.`);
     expect(same(draft.replace("So it did.", facts), long)).toBe(true);
     expect(same(draft.replace(" So it did.", ""), long)).toBe(false);
+    // Other long stories do not make up for it.
+    const second = `\n\n**[f](https://f) fell.** ${facts} ${facts} ${facts}`;
+    const two = (text: string) => text.replace(`\n\n${quiet}`, `${second}\n\n${quiet}`);
+    expect(same(two(long), two(long))).toBe(true);
+    expect(same(two(draft.replace(" So it did.", "")), two(long))).toBe(false);
+    // The item is still named, without its link.
+    expect(same(long.replace("[e](https://e)", "e"), long)).toBe(false);
   });
 
   it.each([

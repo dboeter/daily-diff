@@ -867,7 +867,7 @@ describe("buildTrendsCheckPrompt", () => {
   it("narrows or cuts a claim that goes too far, and never adds a word of doubt", () => {
     const p = buildTrendsCheckPrompt("DRAFT", "PAGE", "FACTS");
     expect(p).toContain('Never correct by adding "probably"');
-    expect(p).toContain('"X took volume from Y" becomes "X rose while Y fell"');
+    expect(p).toContain("cut the move and say what the figures do prove");
     expect(p).not.toContain("X probably took volume");
   });
 });
