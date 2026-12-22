@@ -4,7 +4,7 @@
  * neighbours hanging.
  */
 
-import { SECTIONS, TRENDS_FACTS } from "../core/strings.ts";
+import { SECTIONS, TRENDS_CONTEXT, TRENDS_FACTS } from "../core/strings.ts";
 
 const NARRATION =
   /\brows? \d+\b|\(\d+ rows\)|\bcategory tables?\b|\b(?:the|this) (?:tables?|rows?) (?:shows?|lists?|has|have)\b|\bfacts block\b/i;
@@ -32,7 +32,7 @@ export function trendsProseIssues(prose: string): string[] {
   const twice = [...new Set(plain(signals).match(FIGURE) ?? [])].filter((f) => told.has(f));
   if (twice.length) issues.push(`In Highlights and in Signals: ${twice.join(", ")}`);
   for (const p of signals.split(/\n{2,}/).filter((s) => s && !s.startsWith("#"))) {
-    if (p.startsWith(TRENDS_FACTS.quietLead)) continue;
+    if (p.startsWith(TRENDS_FACTS.quietLead) || p.startsWith(TRENDS_CONTEXT.lead)) continue;
     if (!/(?<!\*)\*[^*\s][^*]*\*(?!\*)/.test(p)) {
       issues.push(`Signal without a reading in italics: ${p.slice(0, 80)}`);
     }

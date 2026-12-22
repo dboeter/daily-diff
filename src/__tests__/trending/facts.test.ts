@@ -202,6 +202,7 @@ describe("trendsFacts: models", () => {
     expect(facts).toContain(
       "up five places or more: [z/up](https://openrouter.ai/z/up) 6.00T → 20.00T tokens, #8 → #3.",
     );
+    expect(facts).toContain('never "for the first time"): [ds/new]');
     expect(facts).toContain("down five places or more: [m/down]");
     expect(facts).toContain("no longer in the top: [g/gone](https://openrouter.ai/g/gone) (6.00T then).");
   });

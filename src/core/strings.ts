@@ -511,7 +511,8 @@ export const TRENDS_FACTS = {
     `OpenRouter models: ${provider}: newly listed: ${fresh}; its models listed both times: ${others}; all its listed models together: ${before} → ${now}`,
   modelRise: (rows: string) => `OpenRouter models: up five places or more: ${rows}`,
   modelFall: (rows: string) => `OpenRouter models: down five places or more: ${rows}`,
-  modelNew: (rows: string) => `OpenRouter models: listed now, not in the previous snapshot: ${rows}`,
+  modelNew: (rows: string) =>
+    `OpenRouter models: listed now, not in the previous snapshot (older dates are not known, so never "for the first time"): ${rows}`,
   modelLeft: (rows: string) =>
     `OpenRouter models: listed in the previous snapshot, no longer in the top: ${rows}`,
   /** A slug with no provider prefix (no "/"). */

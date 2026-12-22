@@ -36,11 +36,11 @@ describe("trendsProseIssues", () => {
     expect(issues).toEqual([]);
   });
 
-  it("asks each Signal for a reading in italics, except the sentence on a quiet part", () => {
+  it("asks each Signal for a reading in italics, except the sentence on a quiet part and code's own line", () => {
     const issues = trendsProseIssues(
       prose(
         "- [a](https://a) rose.",
-        "**[b](https://b) fell.** It lost 23%.\n\nLittle moved in streaming tools.",
+        "**[b](https://b) fell.** It lost 23%.\n\nAlso in the digest: [B 2](https://b/2), released 2026-12-15.\n\nLittle moved in streaming tools.",
       ),
     );
     expect(issues).toEqual([expect.stringContaining("Signal without a reading in italics: **[b]")]);
