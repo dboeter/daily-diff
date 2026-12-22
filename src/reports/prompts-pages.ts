@@ -153,7 +153,7 @@ Rules:
 - A claim keeps its window, in Highlights too: OpenRouter model usage is one day's snapshot, so say "on <its date>", never "this week". OpenRouter tokens cover that marketplace only, not a tool's or a model's total use.
 - Base every claim on the page and the facts. They hold descriptions, summaries and counts only, so do not describe releases, adoption or community reactions they do not show.
 - Mention only items that appear on the page or in the facts, and link every item you mention: each Signal and each Highlight carries the link of every item it names.
-- Comparisons ("largest", "most", "leads", "nearly double", changes since the previous page, counts and shares) come only from the facts block, with their dates. Compute none yourself, and compare nothing the facts block does not compare.
+- Comparisons ("largest", "most", "leads", "nearly double", changes since the previous page, counts and shares) come only from the facts block, with their dates. Compute none yourself, and compare nothing the facts block does not compare. The largest star gain does not make a project the largest: say what was largest.
 ${sourceFidelityRules()}
 - English, professional and concise.
 `;

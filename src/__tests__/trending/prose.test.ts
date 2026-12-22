@@ -26,6 +26,27 @@ describe("trendsProseIssues", () => {
     expect(trendsProseIssues(prose(highlight, signal("50.66T tokens")))).toEqual([]);
   });
 
+  it("finds the repeats of the 2026-12-21 page, whatever the sign", () => {
+    const issues = trendsProseIssues(
+      prose(
+        "- [u/catalog](https://u) gained 722 stars (20%) in 7 days to reach 4,328.",
+        "**[u/catalog](https://u) leads.** It is at 4,328 (+722, +20%). *This looks like a jump.*",
+      ),
+    );
+    expect(issues).toEqual(["In Highlights and in Signals: 4,328, 722, 20%"]);
+  });
+
+  it("takes no window, name or version for a figure", () => {
+    const text = "[a](https://a) rose over 30 days, with GLM 5.3, v4.1 and Qwen4-35B-A3B at 12.5";
+    expect(trendsProseIssues(prose(`- ${text}.`, `**${text}.** *This looks like a rise.*`))).toEqual([]);
+  });
+
+  it.each(["ranks #1 in the table", "across the 5 tables", "34 rows"])("finds the narration %j", (words) => {
+    expect(trendsProseIssues(prose(`- [a](https://a) ${words}.`, ""))).toEqual([
+      expect.stringContaining("Table narration"),
+    ]);
+  });
+
   it("takes no date for a figure", () => {
     const issues = trendsProseIssues(
       prose(

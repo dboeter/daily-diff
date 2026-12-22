@@ -272,6 +272,53 @@ describe("buildTrendsReport", () => {
     );
   });
 
+  /** The facts lines of the prose prompt for a page of 2026-10-26 with this Radar and state. */
+  const factsFor = async (report: Partial<NonNullable<TrendingData["report"]>>) => {
+    generateBody.mockReset();
+    generateBody.mockImplementation(async (p: string) => reply(p));
+    await build({ trending: { ...data, report: { ...data.report!, ...report } } });
+    return generateBody.mock.calls.map((c) => c[0] as string).find(isProse)!;
+  };
+
+  it("never dates an older run's figures as the previous page's when that run measured none", async () => {
+    const usage = (tokens: number) => ({ date: "2026-10-11", tokens: { "a/b": tokens } });
+    const prose = await factsFor({
+      nextStarHistory: {
+        repos: {},
+        reported: { "2026-10-12": [], "2026-10-19": [], "2026-10-26": [] },
+        gains: { "2026-10-12": { "o/fast": 7 }, "2026-10-26": { "o/fast": 800 } },
+        figures: { "2026-10-12": { "npm:kilo": 500 }, "2026-10-26": { "npm:kilo": 1000 } },
+        modelUsage: { "2026-10-12": usage(5e12) },
+      },
+    });
+    expect(prose).toMatch(/largest star gain: \[o\/fast\].* stars in the 7 days to 2026-10-26\./);
+    expect(prose).not.toContain("against +7");
+    expect(prose).not.toContain("npm tools this page follows, downloads");
+    expect(prose).not.toContain("2026-10-11");
+  });
+
+  it("counts a tool merged from two npm packages once, and compares it with another tool", async () => {
+    const kilo = { ...data.report!.radar[0]!, keys: ["npm:kilo", "npm:@kilo/cli"], sources: ["npm", "npm"] };
+    const other = { ...data.report!.radar[0]!, keys: ["npm:pi"], name: "pi", url: "https://pi.dev/" };
+    const radar = [kilo, other] as NonNullable<TrendingData["report"]>["radar"];
+    const now = { "npm:kilo": 9000, "npm:@kilo/cli": 8000, "npm:pi": 1000 };
+    const history = (before: Record<string, number>) => ({
+      repos: {},
+      reported: { "2026-10-19": [], "2026-10-26": [] },
+      figures: { "2026-10-19": before, "2026-10-26": now },
+    });
+    const both = await factsFor({
+      radar,
+      nextStarHistory: history({ "npm:kilo": 6000, "npm:@kilo/cli": 4000, "npm:pi": 500 }),
+    });
+    expect(both).toContain("[Kilo](https://kilo.ai/) 10,000 → 17,000 (+70%)");
+    expect(both).toContain("[Kilo](https://kilo.ai/) is ahead of [pi](https://pi.dev/) by 16,000");
+    // One package without an earlier figure: the tool has none.
+    const one = await factsFor({ radar, nextStarHistory: history({ "npm:kilo": 6000, "npm:pi": 500 }) });
+    expect(one).toContain("grew: [pi](https://pi.dev/) 500 → 1,000 (+100%).");
+    expect(one).not.toMatch(/\[Kilo\]\([^)]*\) (?:[\d,]+ →|is ahead)/);
+  });
+
   it("opens its meta line with the row counts of its table sections, then the sources", async () => {
     generateBody.mockReset();
     generateBody.mockImplementation(async (p: string) => reply(p));

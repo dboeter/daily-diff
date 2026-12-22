@@ -71,12 +71,41 @@ describe("trendsFacts: star gains", () => {
       }),
     );
     expect(facts).toMatch(
-      /gaining faster than on the previous page: \[a\/fast\]\([^)]*\), \+5,000 against \+2,000\.\n/,
+      /gained more stars in the 7 days to 2026-12-21 than in the 7 days to 2026-12-14: \[a\/fast\]\([^)]*\), \+5,000 against \+2,000\.\n/,
     );
     expect(facts).toMatch(
-      /gaining slower than on the previous page: \[a\/slow\]\([^)]*\), \+1,000 against \+4,000\.$/,
+      /gained fewer stars in the 7 days to 2026-12-21 than in the 7 days to 2026-12-14: \[a\/slow\]\([^)]*\), \+1,000 against \+4,000\.$/,
     );
     expect(facts).not.toMatch(/a\/(unknown|small|steady)/);
+  });
+
+  it("names the fastest growth with its window when that repo is not the largest gainer", () => {
+    const facts = trendsFacts(
+      input({ tables: [{ title: "A", rows: [repo("a/lead", 9000, 0.1), repo("a/small", 90, 0.9)] }] }),
+    );
+    expect(facts).toContain(
+      "fastest growth in the 7 days to 2026-12-21: [a/small](https://github.com/a/small), +90 (+90%).",
+    );
+    expect(trendsFacts(input({ tables: [{ title: "A", rows: [repo("a/lead", 9000, 0.9)] }] }))).not.toContain(
+      "fastest growth",
+    );
+  });
+
+  it("marks a half where no project gained stars, and still names what slowed", () => {
+    const rows = [repo("q/a", 0, 0, 400), repo("q/b", -3, -0.001)];
+    expect(trendsFacts(input({ tables: [{ title: "Streaming", data: true, rows }] }))).toBe(
+      "- Data tools: gained fewer stars in the 7 days to 2026-12-21 than in the 7 days to 2026-12-14: " +
+        "[q/a](https://github.com/q/a), +0 against +400.\n" +
+        "- QUIET: Data tools: no project listed there gained stars in the 7 days to 2026-12-21.",
+    );
+  });
+
+  it("names a group without any gain in a half that has one", () => {
+    const tables = [
+      { title: "A", rows: [repo("a/a", 900, 0.1)] },
+      { title: "🌊 Streaming", rows: [repo("s/a", 0, 0)] },
+    ];
+    expect(trendsFacts(input({ tables }))).toContain("Streaming (no project gained stars)");
   });
 
   it("keeps the agents' and the data tools' projects apart", () => {
@@ -98,7 +127,7 @@ describe("trendsFacts: star gains", () => {
       input({ tables: [{ title: "🌊 Streaming", data: true, rows: [...quiet, repo("q/up", 90, 0.2)] }] }),
     );
     expect(one).toMatch(
-      /QUIET: Data tools: the median project's stars grew 0.2% in 7 days; the only ones that grew 5% or more: \[q\/up\]/,
+      /QUIET: Data tools: the median project's stars grew 0.2% in the 7 days to 2026-12-21; the only ones that grew 5% or more: \[q\/up\]/,
     );
     const none = trendsFacts(input({ tables: [{ title: "🌊 Streaming", data: true, rows: quiet }] }));
     expect(none).toMatch(/none grew 5% or more; largest gain: \[q\/a\]/);
@@ -146,7 +175,7 @@ describe("trendsFacts: apps", () => {
       "tokens in the 7 days to 2026-12-14 → in the 7 days to 2026-12-21: grew: [hermes](https://hermes.dev) 12.57T → 14.71T (+17%); fell: [cc](https://cc.dev) 20.74T → 15.88T (-23%); about the same: [claw]",
     );
     expect(facts).toContain(
-      "[cc](https://cc.dev) is ahead of [hermes](https://hermes.dev) by 1.17T; on the previous page the same gap was 8.17T.",
+      "[cc](https://cc.dev) is ahead of [hermes](https://hermes.dev) by 1.17T in the 7 days to 2026-12-21; the same gap was 8.17T in the 7 days to 2026-12-14.",
     );
     expect(facts).not.toContain("[new]");
     expect(facts).toContain("never call one of them the largest on OpenRouter");
@@ -154,7 +183,7 @@ describe("trendsFacts: apps", () => {
 
   it("says when the order turned, and gives no gap when one of the two has no earlier figure", () => {
     expect(trendsFacts(input({ apps: [app("b", 5 * T, 3 * T), app("a", 4 * T, 6 * T)] }))).toContain(
-      "[b](https://b.dev) is ahead of [a](https://a.dev) by 1.00T; on the previous page [a](https://a.dev) was ahead by 3.00T.",
+      "[b](https://b.dev) is ahead of [a](https://a.dev) by 1.00T in the 7 days to 2026-12-21; [a](https://a.dev) was ahead by 3.00T in the 7 days to 2026-12-14.",
     );
     expect(trendsFacts(input({ apps: [app("b", 5 * T, null), app("a", 4 * T, 6 * T)] }))).not.toContain(
       "ahead",
@@ -194,17 +223,72 @@ describe("trendsFacts: models", () => {
     );
     expect(facts).toContain("one day's snapshot, on 2026-12-20; the previous one is of 2026-12-13");
     expect(facts).toContain(
-      "ds's models hold 80% of the tokens of the models listed, against 53% in the previous snapshot.",
+      "ds's models hold 80% of the tokens of the models listed on 2026-12-20, against 53% on 2026-12-13.",
     );
     expect(facts).toContain(
-      "ds: newly listed: [ds/new](https://openrouter.ai/ds/new) at 110.00T; its models listed both times: [ds/old](https://openrouter.ai/ds/old) 84.00T → 50.00T; all its listed models together: 84.00T → 160.00T.",
+      "ds, on 2026-12-13 → on 2026-12-20: newly listed: [ds/new](https://openrouter.ai/ds/new) at 110.00T; all its listed models together: 84.00T → 160.00T.",
     );
     expect(facts).toContain(
-      "up five places or more: [z/up](https://openrouter.ai/z/up) 6.00T → 20.00T tokens, #8 → #3.",
+      "up five places or more, on 2026-12-13 → on 2026-12-20: [z/up](https://openrouter.ai/z/up) #8 → #3.",
     );
     expect(facts).toContain('never "for the first time"): [ds/new]');
-    expect(facts).toContain("down five places or more: [m/down]");
-    expect(facts).toContain("no longer in the top: [g/gone](https://openrouter.ai/g/gone) (6.00T then).");
+    expect(facts).toContain("down five places or more, on 2026-12-13 → on 2026-12-20: [m/down]");
+    expect(facts).toContain(
+      "listed on 2026-12-13, no longer on 2026-12-20: [g/gone](https://openrouter.ai/g/gone) (6.00T then).",
+    );
+  });
+
+  it("states the token change of every model listed both times, moved or not, and of the most used", () => {
+    const facts = trendsFacts(
+      input({
+        openrouter: {
+          models: [
+            { slug: "a/top", tokens: 83.79 * T },
+            { slug: "z/steady", tokens: 9.17 * T },
+            { slug: "n/new", tokens: 2 * T },
+          ],
+          date: "2026-12-20",
+          previous: {
+            date: "2026-12-13",
+            models: [
+              { slug: "a/top", tokens: 71.72 * T },
+              { slug: "z/steady", tokens: 14.72 * T },
+            ],
+          },
+        },
+      }),
+    );
+    expect(facts).toContain(
+      "the most used on 2026-12-20 is [a/top](https://openrouter.ai/a/top), 83.79T tokens, against 71.72T on 2026-12-13, 9.1×",
+    );
+    expect(facts).toContain(
+      "OpenRouter models listed both times, tokens on 2026-12-13 → on 2026-12-20: grew: [a/top](https://openrouter.ai/a/top) 71.72T → 83.79T (+17%); " +
+        "fell: [z/steady](https://openrouter.ai/z/steady) 14.72T → 9.17T (-38%).",
+    );
+  });
+
+  it("compares no provider with 0% when the earlier snapshot listed none of its models", () => {
+    const facts = trendsFacts(
+      input({
+        openrouter: {
+          models: [
+            { slug: "n/new", tokens: 9 * T },
+            { slug: "a/old", tokens: 4 * T },
+          ],
+          date: "2026-12-20",
+          previous: { date: "2026-12-13", models: [{ slug: "a/old", tokens: 5 * T }] },
+        },
+      }),
+    );
+    expect(facts).toContain("n's models hold 69% of the tokens of the models listed on 2026-12-20.");
+    expect(facts).not.toMatch(/against|\b0%|0\.00T/);
+  });
+
+  it("groups slugs without a provider prefix under that name", () => {
+    const models = [{ slug: "auto", tokens: 5 * T }];
+    expect(trendsFacts(input({ openrouter: { models, date: "2026-12-20" } }))).toContain(
+      "no provider prefix's models hold 100%",
+    );
   });
 
   it("gives this snapshot only without an earlier one, and no ratio against 0 tokens", () => {
@@ -219,7 +303,7 @@ describe("trendsFacts: models", () => {
         },
       }),
     );
-    expect(facts).toContain("ds's models hold 100% of the tokens of the models listed.");
+    expect(facts).toContain("ds's models hold 100% of the tokens of the models listed on 2026-12-20.");
     expect(facts).not.toMatch(/Infinity|×|previous/);
   });
 });
@@ -235,8 +319,8 @@ describe("trendsFacts: Hugging Face", () => {
       }),
     );
     expect(facts).toContain("neither is a gain");
-    expect(facts).toContain("not on the previous page: [a/n](https://h/n).");
-    expect(facts).toContain("also on the previous page: [a/r](https://h/r).");
+    expect(facts).toContain("on the page of 2026-12-21, not on the page of 2026-12-14: [a/n](https://h/n).");
+    expect(facts).toContain("on the pages of 2026-12-14 and 2026-12-21: [a/r](https://h/r).");
   });
 
   it("is empty without rows", () => {

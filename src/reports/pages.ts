@@ -64,7 +64,6 @@ import { saveTrendingVerdicts } from "../trending/classify.ts";
 import { saveMatchState } from "../trending/match.ts";
 import {
   isDataCategory,
-  lastWeekFigures,
   lastWeekKeys,
   previousRun,
   previousRunDate,
@@ -332,21 +331,29 @@ function trendsFactsInput(
 ): TrendsFactsInput {
   const report = trending.report;
   const history = report?.nextStarHistory;
-  const gains = previousRun(history?.gains, dateStr) ?? {};
+  // One date for every earlier figure: a field that run could not measure stays without a
+  // comparison, and never falls back to an older run's figures under this date.
+  const previousDate = previousRunDate(Object.keys(history?.reported ?? {}), dateStr);
+  const ofPrevious = <T>(byDate: Record<string, T> | undefined): T | undefined =>
+    previousDate === undefined ? undefined : byDate?.[previousDate];
+  const gains = ofPrevious(history?.gains) ?? {};
   const figures = history?.figures?.[dateStr] ?? {};
-  const figuresBefore = history ? lastWeekFigures(history, dateStr) : new Map<string, number>();
-  const usage = previousRun(history?.modelUsage, dateStr);
-  const reportedBefore = history ? lastWeekKeys(history, dateStr) : new Set<string>();
+  const figuresBefore = ofPrevious(history?.figures) ?? {};
+  const usage = ofPrevious(history?.modelUsage);
+  const reportedBefore = new Set(ofPrevious(history?.reported));
+  // One entry per tool and source: a tool merged from two npm packages counts them together, and
+  // has an earlier figure only when each of them has one.
   const apps = (report?.radar ?? []).flatMap((r) =>
-    r.keys.flatMap((k): FactsAppRow[] => {
-      const key = k.toLowerCase();
-      const now = figures[key];
-      const source = key.startsWith("openrouter:") ? "OpenRouter" : "npm";
-      if (now === undefined) return [];
-      return [{ name: r.name, url: r.url, source, now, before: figuresBefore.get(key) ?? null }];
+    (["OpenRouter", "npm"] as const).flatMap((source): FactsAppRow[] => {
+      const keys = r.keys
+        .map((k) => k.toLowerCase())
+        .filter((k) => k.startsWith(`${source.toLowerCase()}:`) && figures[k] !== undefined);
+      if (!keys.length) return [];
+      const total = (of: Record<string, number>) => keys.reduce((n, k) => n + of[k]!, 0);
+      const before = keys.every((k) => figuresBefore[k] !== undefined) ? total(figuresBefore) : null;
+      return [{ name: r.name, url: r.url, source, now: total(figures), before }];
     }),
   );
-  const previousDate = previousRunDate(Object.keys(history?.reported ?? {}), dateStr);
   return {
     date: dateStr,
     ...(previousDate !== undefined && { previousDate }),

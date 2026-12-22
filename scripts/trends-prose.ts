@@ -5,7 +5,7 @@
  * from the Markdown, in the current column layout and the one used up to 2026-12-14.
  *
  * Usage:
- *   pnpm tsx --env-file=.env scripts/trends-prose.ts <YYYY-MM-DD>... [--facts] [--out <folder>]
+ *   node --env-file=.env --import tsx scripts/trends-prose.ts <YYYY-MM-DD>... [--facts] [--out <folder>]
  *   pnpm tsx scripts/trends-prose.ts <YYYY-MM-DD>... --fill-state
  *
  * --facts prints the facts block and calls no model. --fill-state adds the pages' star gains and
@@ -40,7 +40,8 @@ interface SavedPage {
     table: string;
     data: boolean;
   }[];
-  apps: Omit<FactsAppRow, "before">[];
+  /** `listings`: how many of the source's figures the row shows; `now` is their sum. */
+  apps: (Omit<FactsAppRow, "before"> & { listings: number })[];
   usage: { date: string; models: { slug: string; tokens: number }[] };
   hf: { id: string; url: string; returning: boolean }[];
   noHighlight: NoHighlightRow[];
@@ -103,16 +104,20 @@ function readPage(date: string): SavedPage {
     if (cells.at(-1) === "—") saved.noHighlight.push({ name, url });
     if (isHf) saved.hf.push({ id: name, url, returning: cells[1]!.includes("🔥") });
     else if (h3 === TRENDS_REPORT.radarHeading) {
-      const tokens = /([\d.]+)([TBM])(?:\*\*)? tokens/.exec(line);
-      const downloads = /([\d,]+)(?:\*\*)? downloads/.exec(line);
-      if (tokens)
-        saved.apps.push({
-          name,
-          url,
-          source: "OpenRouter",
-          now: Number(tokens[1]) * TOKEN_UNIT[tokens[2]!]!,
-        });
-      if (downloads) saved.apps.push({ name, url, source: "npm", now: num(downloads[1]!) });
+      // Without the last cell: a summary can name a figure too.
+      const signals = cells.slice(0, -1).join(" | ");
+      const tokens = [...signals.matchAll(/([\d.]+)([TBM])(?:\*\*)? tokens/g)].map(
+        (m) => Number(m[1]) * TOKEN_UNIT[m[2]!]!,
+      );
+      const downloads = [...signals.matchAll(/([\d,]+)(?:\*\*)? downloads/g)].map((m) => num(m[1]!));
+      for (const [source, figures] of [
+        ["OpenRouter", tokens],
+        ["npm", downloads],
+      ] as const) {
+        if (!figures.length) continue;
+        const now = figures.reduce((a, b) => a + b, 0);
+        saved.apps.push({ name, url, source, now, listings: figures.length });
+      }
     } else {
       // "| **+722** | +20% | 4,328 |", up to 2026-12-14 "| Java | 3,606 (+7, +0.2%) |".
       const now = /\| \*\*([+-][\d,]+)\*\* \| ([+-]?[\d.]+%|—) \|/.exec(line);
@@ -139,7 +144,8 @@ function factsOf(date: string, now: SavedPage): TrendsFactsInput {
   const previousDate = previousRunDate(dates, date);
   const old = previousDate ? readPage(previousDate) : undefined;
   const gains = new Map(old?.repos.map((r) => [r.fullName.toLowerCase(), r.gain]));
-  const app = (a: { source: string; url: string }) => `${a.source} ${a.url}`;
+  // A tool that shows more or fewer listings than before has no comparable earlier figure.
+  const app = (a: SavedPage["apps"][number]) => `${a.source} ${a.url} ${a.listings}`;
   const figures = new Map(old?.apps.map((a) => [app(a), a.now]));
   return {
     date,

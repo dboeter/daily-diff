@@ -91,41 +91,49 @@ function gainFacts({ tables, date, previousDate }: TrendsFactsInput, data: boole
   const own = tables.filter((t) => (t.data === true) === data);
   const rows = own.flatMap((t) => t.rows.filter(hasGain)).sort((a, b) => b.gain - a.gain);
   const [first, second] = rows;
-  if (!first || first.gain <= 0) return [];
+  if (!first) return [];
 
+  const window = F.window(date);
   const at = (r: Gained) => link(r.fullName, r.url);
   const grown = (r: Gained) =>
     `${at(r)}, ${signed(r.gain)}${r.relative !== null ? ` (${fmtPercent(r.relative)})` : ""}`;
   const pace = (r: Gained) => `${at(r)}, ${signed(r.gain)} against ${signed(r.before!)}`;
   const out: string[] = [];
 
-  const total = sum(rows.map((r) => Math.max(0, r.gain)));
-  out.push(
-    F.gainLeader(half, grown(first), F.window(date)) +
-      (first.before !== null && previousDate ? F.against(signed(first.before), F.window(previousDate)) : "") +
-      (second && second.gain > 0
-        ? F.gainNext((first.gain / second.gain).toFixed(1), `${at(second)}, ${signed(second.gain)}`) +
-          F.gainShare(share(first.gain, total))
-        : "") +
-      ".",
-  );
-
-  const fastest = rows.filter((r) => r.relative !== null).sort((a, b) => b.relative! - a.relative!)[0];
-  if (fastest && fastest !== first) out.push(`${F.gainGrowth(half, grown(fastest))}.`);
+  const leader = first.gain > 0 ? first : undefined;
+  if (leader) {
+    const total = sum(rows.map((r) => Math.max(0, r.gain)));
+    out.push(
+      F.gainLeader(half, grown(leader), window) +
+        (leader.before !== null && previousDate
+          ? F.against(signed(leader.before), F.window(previousDate))
+          : "") +
+        (second && second.gain > 0
+          ? F.gainNext((leader.gain / second.gain).toFixed(1), `${at(second)}, ${signed(second.gain)}`) +
+            F.gainShare(share(leader.gain, total))
+          : "") +
+        ".",
+    );
+    const fastest = rows.filter((r) => r.relative !== null).sort((a, b) => b.relative! - a.relative!)[0];
+    if (fastest && fastest !== leader) out.push(`${F.gainGrowth(half, grown(fastest), window)}.`);
+  }
 
   // The leader's own change is in its fact.
   const compared = rows.filter(
-    (r) => r !== first && r.before !== null && Math.abs(r.gain - r.before) >= PACE_MIN_STARS,
+    (r) => r !== leader && r.before !== null && Math.abs(r.gain - r.before) >= PACE_MIN_STARS,
   );
   const byChange = (a: Gained, b: Gained) => Math.abs(b.gain - b.before!) - Math.abs(a.gain - a.before!);
   const faster = compared.filter((r) => r.gain > 0 && r.gain >= r.before! * PACE_RATIO && r.gain > r.before!);
   const slower = compared.filter((r) => r.before! > 0 && r.gain * PACE_RATIO <= r.before!);
-  if (faster.length)
-    out.push(`${F.gainFaster(half, faster.sort(byChange).slice(0, MAX_FASTER).map(pace).join("; "))}.`);
-  if (slower.length)
-    out.push(`${F.gainSlower(half, slower.sort(byChange).slice(0, MAX_SLOWER).map(pace).join("; "))}.`);
+  const paces = (list: Gained[], max: number) => list.sort(byChange).slice(0, max).map(pace).join("; ");
+  if (previousDate) {
+    const earlier = F.window(previousDate);
+    if (faster.length) out.push(`${F.gainFaster(half, window, earlier, paces(faster, MAX_FASTER))}.`);
+    if (slower.length) out.push(`${F.gainSlower(half, window, earlier, paces(slower, MAX_SLOWER))}.`);
+  }
 
   // One fact for the half, so the prose has one sentence on it.
+  if (!leader) return [...out, `${F.quiet(half, F.quietNoGain(window))}.`];
   const quiet: string[] = [];
   const relative = rows.filter((r) => r.relative !== null);
   const middle = relative.length ? median(relative.map((r) => r.relative!)) : QUIET_MEDIAN;
@@ -134,48 +142,64 @@ function gainFacts({ tables, date, previousDate }: TrendsFactsInput, data: boole
     const floor = share(QUIET_FLOOR, 1);
     const except = standouts.length
       ? F.quietExcept(floor, standouts.map(grown).join("; "))
-      : F.quietNone(floor, grown(first));
-    quiet.push(F.quietHalf(fmtPercent(middle).replace(/^\+/, ""), except));
+      : F.quietNone(floor, grown(leader));
+    quiet.push(F.quietHalf(fmtPercent(middle).replace(/^\+/, ""), window, except));
   }
   const still = own.flatMap((t) => {
     const top = t.rows.filter(hasGain).sort((a, b) => b.gain - a.gain)[0];
-    return top && top.gain < QUIET_TABLE_STARS
-      ? [F.quietTable(tableName(t.title), `${at(top)}, ${signed(top.gain)}`)]
-      : [];
+    if (!top || top.gain >= QUIET_TABLE_STARS) return [];
+    const name = tableName(t.title);
+    return [top.gain > 0 ? F.quietTable(name, `${at(top)}, ${signed(top.gain)}`) : F.quietTableNoGain(name)];
   });
   if (still.length) quiet.push(F.quietTables(still.join("; ")));
   if (quiet.length) out.push(`${F.quiet(half, quiet.join(". Also "))}.`);
   return out;
 }
 
-function appFacts({ apps, date, previousDate }: TrendsFactsInput, source: FactsAppRow["source"]): string[] {
-  if (!previousDate) return [];
-  const [unit, figure] = source === "OpenRouter" ? ["tokens", formatTokens] : ["downloads", fmt];
-  const rows = apps
-    .filter((a) => a.source === source && a.before !== null && a.before > 0 && a.now > 0)
-    .map((a) => ({ ...a, before: a.before!, change: a.now / a.before! - 1 }))
-    .sort((a, b) => b.now - a.now);
-  if (!rows.length) return [];
-  const at = (a: FactsAppRow) => link(a.name, a.url);
+/** " grew: a 1 → 2 (+100%); fell: …": every row's figure before and now, grouped by direction. */
+function changeList(
+  rows: { at: string; now: number; before: number }[],
+  figure: (n: number) => string,
+): string {
   const list = (pick: (change: number) => boolean) =>
     rows
+      .map((r) => ({ ...r, change: r.now / r.before - 1 }))
       .filter((r) => pick(r.change))
-      .map((r) => `${at(r)} ${figure(r.before)} → ${figure(r.now)} (${fmtPercent(r.change)})`)
+      .map((r) => `${r.at} ${figure(r.before)} → ${figure(r.now)} (${fmtPercent(r.change)})`)
       .join(", ");
   const grew = list((c) => c >= FLAT_CHANGE);
   const fell = list((c) => c <= -FLAT_CHANGE);
   const flat = list((c) => Math.abs(c) < FLAT_CHANGE);
-  const out = [
-    `${F.apps(source, unit, F.window(date), F.window(previousDate))}:` +
-      `${grew && F.appsGrew(grew)}${fell && F.appsFell(fell)}${flat && F.appsFlat(flat)}`.replace(/;$/, "."),
-  ];
+  return `${grew && F.appsGrew(grew)}${fell && F.appsFell(fell)}${flat && F.appsFlat(flat)}`.replace(
+    /;$/,
+    ".",
+  );
+}
+
+function appFacts({ apps, date, previousDate }: TrendsFactsInput, source: FactsAppRow["source"]): string[] {
+  if (!previousDate) return [];
+  const [unit, figure] = source === "OpenRouter" ? ["tokens", formatTokens] : ["downloads", fmt];
+  const at = (a: FactsAppRow) => link(a.name, a.url);
+  const [window, earlier] = [F.window(date), F.window(previousDate)];
+  const rows = apps
+    .filter((a) => a.source === source && a.before !== null && a.before > 0 && a.now > 0)
+    .sort((a, b) => b.now - a.now)
+    .map((a) => ({ at: at(a), now: a.now, before: a.before! }));
+  if (!rows.length) return [];
+  const out = [`${F.apps(source, unit, window, earlier)}:${changeList(rows, figure)}`];
   // The two largest of every row, so a tool without a figure for the previous page stops the comparison.
   const [first, second] = apps.filter((a) => a.source === source).sort((a, b) => b.now - a.now);
   if (first?.before && second?.before) {
     const before = first.before - second.before;
     const fact = before >= 0 ? F.appsGap : F.appsGapReversed;
     out.push(
-      `${fact(source, at(first), at(second), figure(first.now - second.now), figure(Math.abs(before)))}.`,
+      `${fact(
+        source,
+        at(first),
+        at(second),
+        `${figure(first.now - second.now)} ${window}`,
+        `${figure(Math.abs(before))} ${earlier}`,
+      )}.`,
     );
   }
   out.push(F.appsScope(source));
@@ -192,9 +216,14 @@ function modelFacts({ models, date, previous }: TrendsFactsInput["openrouter"]):
   const [first, second] = models;
   if (!first) return [];
   const at = (slug: string) => link(slug, `https://openrouter.ai/${slug}`);
+  const before = new Map(previous?.models.map((m, i) => [m.slug, { ...m, rank: i + 1 }]));
+  const day = F.onDay(date);
+  const earlier = previous ? F.onDay(previous.date) : "";
+  const firstBefore = before.get(first.slug)?.tokens;
   const out = [
     F.modelsScope(date, previous?.date),
-    F.modelFirst(at(first.slug), formatTokens(first.tokens)) +
+    F.modelFirst(at(first.slug), formatTokens(first.tokens), day) +
+      (firstBefore ? F.against(formatTokens(firstBefore), earlier) : "") +
       (second && second.tokens > 0
         ? F.modelRatio(
             (first.tokens / second.tokens).toFixed(1),
@@ -214,34 +243,34 @@ function modelFacts({ models, date, previous }: TrendsFactsInput["openrouter"]):
     .sort((a, b) => b.tokens - a.tokens)[0]!.p;
   const total = tokens(models);
   const totalBefore = tokens(previous?.models ?? []);
+  // 0 when the earlier snapshot listed none of its models: no figure to compare with.
+  const ownBefore = tokens(ofProvider(previous?.models ?? [], provider));
   if (total > 0) {
     out.push(
-      `${F.modelShare(
-        provider,
-        share(tokens(ofProvider(models, provider)), total),
-        previous && totalBefore > 0
-          ? share(tokens(ofProvider(previous.models, provider)), totalBefore)
-          : undefined,
-      )}.`,
+      F.modelShare(provider, share(tokens(ofProvider(models, provider)), total), day) +
+        (ownBefore > 0 ? F.against(share(ownBefore, totalBefore), earlier) : "") +
+        ".",
     );
   }
   if (!previous?.models.length) return out;
 
-  const before = new Map(previous.models.map((m, i) => [m.slug, { ...m, rank: i + 1 }]));
+  const days = `${earlier} → ${day}`;
+  const kept = models.flatMap((m) => {
+    const old = before.get(m.slug)?.tokens;
+    return old ? [{ at: at(m.slug), now: m.tokens, before: old }] : [];
+  });
+  if (kept.length) out.push(`${F.modelChanges(days)}:${changeList(kept, formatTokens)}`);
   const now = new Set(models.map((m) => m.slug));
   const fresh = models.filter((m) => !before.has(m.slug));
-  const change = (m: FactsModel) =>
-    `${at(m.slug)} ${formatTokens(before.get(m.slug)!.tokens)} → ${formatTokens(m.tokens)}`;
   const own = ofProvider(models, provider);
   const ownFresh = own.filter((m) => fresh.includes(m));
-  const ownKept = own.filter((m) => before.has(m.slug));
-  if (ownFresh.length && ownKept.length) {
+  if (ownFresh.length && ownBefore > 0) {
     out.push(
       `${F.modelReplaced(
         provider,
+        days,
         ownFresh.map((m) => `${at(m.slug)} at ${formatTokens(m.tokens)}`).join(", "),
-        ownKept.map(change).join(", "),
-        formatTokens(tokens(ofProvider(previous.models, provider))),
+        formatTokens(ownBefore),
         formatTokens(tokens(own)),
       )}.`,
     );
@@ -249,21 +278,25 @@ function modelFacts({ models, date, previous }: TrendsFactsInput["openrouter"]):
   // Positive: places won.
   const moved = models.flatMap((m, i) => {
     const old = before.get(m.slug);
-    return old ? [{ m, by: old.rank - (i + 1), text: `${change(m)} tokens, #${old.rank} → #${i + 1}` }] : [];
+    return old ? [{ by: old.rank - (i + 1), text: `${at(m.slug)} #${old.rank} → #${i + 1}` }] : [];
   });
   const rise = moved.filter((r) => r.by >= RANK_MOVE).map((r) => r.text);
   const fall = moved.filter((r) => r.by <= -RANK_MOVE).map((r) => r.text);
-  if (rise.length) out.push(`${F.modelRise(rise.join("; "))}.`);
-  if (fall.length) out.push(`${F.modelFall(fall.join("; "))}.`);
+  if (rise.length) out.push(`${F.modelRise(days, rise.join("; "))}.`);
+  if (fall.length) out.push(`${F.modelFall(days, fall.join("; "))}.`);
   if (fresh.length)
-    out.push(`${F.modelNew(fresh.map((m) => `${at(m.slug)} (${formatTokens(m.tokens)})`).join(", "))}.`);
+    out.push(
+      `${F.modelNew(day, earlier, fresh.map((m) => `${at(m.slug)} (${formatTokens(m.tokens)})`).join(", "))}.`,
+    );
   const left = previous.models.filter((m) => !now.has(m.slug));
   if (left.length)
-    out.push(`${F.modelLeft(left.map((m) => `${at(m.slug)} (${formatTokens(m.tokens)} then)`).join(", "))}.`);
+    out.push(
+      `${F.modelLeft(day, earlier, left.map((m) => `${at(m.slug)} (${formatTokens(m.tokens)} then)`).join(", "))}.`,
+    );
   return out;
 }
 
-function hfFacts({ hf, previousDate }: TrendsFactsInput): string[] {
+function hfFacts({ hf, date, previousDate }: TrendsFactsInput): string[] {
   if (!hf.length) return [];
   if (!previousDate) return [F.hfOrder];
   const list = (returning: boolean) =>
@@ -272,7 +305,11 @@ function hfFacts({ hf, previousDate }: TrendsFactsInput): string[] {
       .map((r) => link(r.id, r.url))
       .join(", ");
   const [fresh, stayed] = [list(false), list(true)];
-  return [F.hfOrder, ...(fresh ? [`${F.hfNew(fresh)}.`] : []), ...(stayed ? [`${F.hfStayed(stayed)}.`] : [])];
+  return [
+    F.hfOrder,
+    ...(fresh ? [`${F.hfNew(date, previousDate, fresh)}.`] : []),
+    ...(stayed ? [`${F.hfStayed(date, previousDate, stayed)}.`] : []),
+  ];
 }
 
 /** The facts block for the Trends prose prompt, one `- ` line per fact; "" when no table has rows. */
