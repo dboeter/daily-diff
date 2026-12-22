@@ -10,7 +10,7 @@ const section = (title: string, ...repos: [string, string][]): SectionConfig => 
 
 const config = {
   agents: section("Agents", ["Alpha", "org/alpha"], ["Beta Long Name", "o/b"]),
-  infra: section("Infra", ["Gamma", "org/gamma"]),
+  agent_tooling: section("Tooling", ["Gamma", "org/gamma"]),
   databricks: section("Databricks", ["Delta", "org/delta"]),
   snowflake: section("Snowflake", ["Polaris", "org/polaris"]),
   data_stack: section("Stack", ["DuckDB", "org/duckdb"]),
@@ -51,8 +51,8 @@ describe("syncReadme", () => {
     END("agents"),
     "",
     "prose between",
-    START("infra"),
-    END("infra"),
+    START("agent_tooling"),
+    END("agent_tooling"),
     START("databricks"),
     END("databricks"),
     START("snowflake"),
@@ -68,7 +68,7 @@ describe("syncReadme", () => {
       `${START("agents")}\n${NOTE}\n\n${renderTrackedBlock(config.agents)}\n\n${END("agents")}`,
     );
     expect(out).toContain(
-      `${START("infra")}\n${NOTE}\n\n${renderTrackedBlock(config.infra)}\n\n${END("infra")}`,
+      `${START("agent_tooling")}\n${NOTE}\n\n${renderTrackedBlock(config.agent_tooling)}\n\n${END("agent_tooling")}`,
     );
     expect(out).not.toContain("stale agents table");
     expect(out.startsWith("# Title\n")).toBe(true);
@@ -82,6 +82,8 @@ describe("syncReadme", () => {
   });
 
   it("throws when a marker is missing", () => {
-    expect(() => syncReadme(readme.replace(END("infra"), ""), config)).toThrow('markers for "infra"');
+    expect(() => syncReadme(readme.replace(END("agent_tooling"), ""), config)).toThrow(
+      'markers for "agent_tooling"',
+    );
   });
 });

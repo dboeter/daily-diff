@@ -62,7 +62,7 @@ import {
 import type { AlsoLink } from "../core/lines.ts";
 
 // ---------------------------------------------------------------------------
-// Project digest (the agents report's agents and infra sections, the data report's repo sections)
+// Project digest (the agents report's agents and agent tooling sections, the data report's repo sections)
 // ---------------------------------------------------------------------------
 
 /** One config section's projects, under its own heading. */
@@ -276,7 +276,7 @@ function checkProjectTokens(section: string, g: ProjectGroup): string {
   return checkCodeTokens(new Map([[0, section]]), new Map([[0, formatProject(a)]]), g.title).get(0)!;
 }
 
-/** A project section with one blank line under its heading, however the model spaced it (2026-11-01: the agents and infra calls differed). */
+/** A project section with one blank line under its heading, however the model spaced it (2026-11-01: the agents and tooling calls differed). */
 const blankAfterHeading = (chunk: string): string => chunk.trim().replace(/^(##[^\n]*)\n+/, "$1\n\n");
 
 /**
@@ -1023,12 +1023,6 @@ export function renderResearchTable(
 }
 
 /**
- * The config.yml section a trending category fits. `infra` is sandboxes,
- * session multiplexers and context tools, so harnesses, frameworks and
- * multi-agent systems (ruflo, paperclip on 2026-10-26) fit none, nor do Other
- * Agents (a job-search bot, a vulnerability scanner on 2026-10-19). Every data
- * category fits `data_stack`, the open-source data tools; `databricks` and
- * `snowflake` hold each vendor's own repos.
  */
 /**
  * Trends' OpenRouter usage, in code: on 2026-10-26 the model wrote "round out

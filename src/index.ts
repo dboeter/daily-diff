@@ -235,7 +235,7 @@ const SPOTTED_OF_DATA_PAGE: Record<DataPageId, SpottedPage> = {
   "data-stack": "stack",
 };
 const AGENTS = CONFIG.agents.repos;
-const INFRA_REPOS = CONFIG.infra.repos;
+const TOOLING_REPOS = CONFIG.agent_tooling.repos;
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -340,7 +340,7 @@ async function fetchAllData(
   tagState: TagReleasesState,
 ): Promise<{
   agentFetches: ProjectFetch[];
-  infraFetches: ProjectFetch[];
+  toolingFetches: ProjectFetch[];
   /** One list per data report section, in DATA_SECTIONS order. */
   dataFetches: ProjectFetch[][];
   labsResults: LabsFetchResult[];
@@ -361,13 +361,13 @@ async function fetchAllData(
   // The data report's Releases this week: its repos release about weekly, so a 24h window saw none on most days.
   const weekSince = new Date(now.getTime() - 7 * DAY_MS);
   console.log(
-    `  Tracking daily: ${[...AGENTS, ...INFRA_REPOS, ...DATA_SECTIONS.flatMap((s) => s.repos)].map((r) => r.id).join(", ")}, labs, openrouter catalog, hn, devto, lobsters, community feeds, arxiv, policy, trending (news only)` +
+    `  Tracking daily: ${[...AGENTS, ...TOOLING_REPOS, ...DATA_SECTIONS.flatMap((s) => s.repos)].map((r) => r.id).join(", ")}, labs, openrouter catalog, hn, devto, lobsters, community feeds, arxiv, policy, trending (news only)` +
       (weekly ? " | weekly: trending, hf" : ""),
   );
 
   const [
     agentFetches,
-    infraFetches,
+    toolingFetches,
     dataFetches,
     labsResults,
     trendingData,
@@ -382,7 +382,7 @@ async function fetchAllData(
     modelCatalog,
   ] = await Promise.all([
     Promise.all(AGENTS.map((cfg) => fetchProject(cfg, daySince, hot, tags))),
-    Promise.all(INFRA_REPOS.map((cfg) => fetchProject(cfg, daySince, hot, tags))),
+    Promise.all(TOOLING_REPOS.map((cfg) => fetchProject(cfg, daySince, hot, tags))),
     Promise.all(
       DATA_SECTIONS.map((s) =>
         Promise.all(s.repos.map((cfg) => fetchProject(cfg, daySince, hot, tags, weekSince))),
@@ -410,7 +410,7 @@ async function fetchAllData(
 
   return {
     agentFetches,
-    infraFetches,
+    toolingFetches,
     dataFetches,
     labsResults,
     trendingData,
@@ -480,16 +480,16 @@ async function main(): Promise<void> {
     isRepeat: (repo) => isRepeatHotIssue(hotIssuesState, dateStr, repo),
     seen: {},
     calls: newHotIssueCalls(
-      AGENTS.length + INFRA_REPOS.length + DATA_SECTIONS.flatMap((s) => s.repos).length,
+      AGENTS.length + TOOLING_REPOS.length + DATA_SECTIONS.flatMap((s) => s.repos).length,
     ),
     // One fetchHotIssues call per tracked repo (fetchAllData's fetchProject calls).
     queue: newHotIssueQueue(
-      AGENTS.length + INFRA_REPOS.length + DATA_SECTIONS.flatMap((s) => s.repos).length,
+      AGENTS.length + TOOLING_REPOS.length + DATA_SECTIONS.flatMap((s) => s.repos).length,
     ),
   };
   const {
     agentFetches: fetchedAgents,
-    infraFetches: fetchedInfra,
+    toolingFetches: fetchedTooling,
     dataFetches: fetchedData,
     labsResults: fetchedLabs,
     trendingData,
@@ -530,7 +530,7 @@ async function main(): Promise<void> {
   const dataStackState = loadDataStackState(dateStr);
   const fetchedTracked = {
     agents: fetchedAgents.map(unshown),
-    infra: fetchedInfra.map(unshown),
+    agentTooling: fetchedTooling.map(unshown),
     data: fetchedData.map((s) => s.map(unshown)),
     labs: fetchedLabs,
     catalog: fetchedCatalog,
@@ -561,7 +561,7 @@ async function main(): Promise<void> {
   );
   const {
     agents: agentFetches,
-    infra: infraFetches,
+    agentTooling: toolingFetches,
     data: dataFetches,
     labs: labsResults,
     catalog: modelCatalog,
@@ -639,7 +639,7 @@ async function main(): Promise<void> {
 
   // Agent news is matched against the other sources' data, so it waits for them.
   // Agents and tooling in one pass: an item naming 3+ of them is a compatibility list.
-  const agentsProjects = [...AGENTS, ...INFRA_REPOS];
+  const agentsProjects = [...AGENTS, ...TOOLING_REPOS];
   const agentsSources = { stories: fresh, trending: trendingData };
   const dataProjects = DATA_SECTIONS.flatMap((s) => s.repos);
   const dataSources = { stories: fresh, trending: trendingData, posts: newsPosts(posts, communityJudgment) };
@@ -678,7 +678,7 @@ async function main(): Promise<void> {
   const projectNews = withoutRepeats(matchedProjectNews, agentsNewsRepeats.repeats);
   const withNews = (f: ProjectFetch): ProjectActivity => ({ ...f, news: projectNews.get(f.config.id) ?? [] });
   const agentActivities = agentFetches.map(withNews);
-  const infraActivities = infraFetches.map(withNews);
+  const toolingActivities = toolingFetches.map(withNews);
   // The data projects are a pool of their own, without the compatibility-list
   // drop: a story naming DuckDB, Polars and Iceberg is news about the stack, listed once, under
   // the project it names first. The release and technical community posts join it; the posts no
@@ -861,9 +861,9 @@ async function main(): Promise<void> {
   // Trends' Most discussed rows (weekly) join the same call, numbered after the Spotted rows.
   const discussedRows = numberRows(discussed, spottedRows.length);
   const storyRows = [...spottedRows, ...discussedRows];
-  const [agentsSummary, infraSummary, spottedSummaries] = await Promise.all([
+  const [agentsSummary, toolingSummary, spottedSummaries] = await Promise.all([
     summarizeProjects("agents", agentActivities, dateStr),
-    summarizeProjects("infra", infraActivities, dateStr),
+    summarizeProjects("agent_tooling", toolingActivities, dateStr),
     storyRows.length
       ? generateOr(
           "spotted-summaries",
@@ -875,7 +875,7 @@ async function main(): Promise<void> {
   ]);
   const spottedSummaryMap = dropTitleRestatements(parseRowSummaries(spottedSummaries), storyRows, "spotted");
   attachAlso(also, {
-    activities: [...agentActivities, ...infraActivities, ...dataSections.flatMap((s) => s.activities)],
+    activities: [...agentActivities, ...toolingActivities, ...dataSections.flatMap((s) => s.activities)],
     labs: shownLabs,
     catalog: modelCatalog,
     policy: policyData,
@@ -993,11 +993,11 @@ async function main(): Promise<void> {
   const researchState = loadResearchState();
 
   const built = await Promise.all([
-    // The infra section is a group in the agents report since October 2026.
+    // The agent tooling section is a group in the agents report since October 2026.
     buildAgentsReport(
       [
         { title: CONFIG.agents.title, activities: agentActivities, summary: agentsSummary },
-        { title: CONFIG.infra.title, activities: infraActivities, summary: infraSummary },
+        { title: CONFIG.agent_tooling.title, activities: toolingActivities, summary: toolingSummary },
       ],
       { rows: spottedOf("agents"), summaries: spottedSummaryMap },
       utcStr,
@@ -1066,7 +1066,7 @@ async function main(): Promise<void> {
   const savedIds = new Set(saved.map((r) => r.id));
   const pageActivities = [
     ...agentActivities,
-    ...infraActivities,
+    ...toolingActivities,
     ...DATA_PAGE_IDS.flatMap((page) =>
       savedIds.has(page) ? sectionsOf(page).flatMap((s) => s.activities) : [],
     ),

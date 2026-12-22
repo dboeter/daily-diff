@@ -230,7 +230,7 @@ export function aboutPairs(
 /**
  * News items per tracked project id. An item naming up to `maxPerItem`
  * projects is listed under each; one naming more is dropped (default
- * MAX_AGENTS_PER_ITEM, for the agents and infra pool); FIRST_NAMED lists it
+ * MAX_AGENTS_PER_ITEM, for the agents and agent tooling pool); FIRST_NAMED lists it
  * under one, however many it names. A project whose pair (`aboutPairId`) is in `notAbout` (Jev
  * judged the item only names it in passing) does not get it; an item no project gets stays
  * unclaimed, so it can be a Spotted row. Items keep source order (community stories, then

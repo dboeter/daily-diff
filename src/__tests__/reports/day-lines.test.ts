@@ -85,7 +85,7 @@ const day = (): Tracked => ({
       ],
     }),
   ],
-  infra: [project("1jehuang/jcode", "jcode", { releases: [release("v1.1.7")] })],
+  agentTooling: [project("1jehuang/jcode", "jcode", { releases: [release("v1.1.7")] })],
   data: [[project("pola-rs/polars", "Polars", { weekReleases: [release("polars-cli-0.10.0")] })]],
   labs: [
     {
@@ -224,7 +224,7 @@ describe("applyLineCheck", () => {
       DATE,
     );
     expect(t.agents[0]!.hotIssues.map((i) => i.number)).toEqual([114233]);
-    expect(t.infra[0]!.releases).toEqual([]);
+    expect(t.agentTooling[0]!.releases).toEqual([]);
     expect(t.data[0]![0]!.weekReleases).toEqual([]);
     expect(t.labs[0]!.newItems).toEqual([]);
     // Saved as listed by the models page, never shown.
@@ -239,9 +239,9 @@ describe("candidateProjects", () => {
     const drop = new Set(["release:1jehuang/jcode@v1.1.7", "issue:anthropics/claude-code#114273"]);
     const fetched = day();
     const shown = applyLineCheck(fetched, drop, DATE);
-    expect(shown.infra[0]!.releases).toEqual([]);
+    expect(shown.agentTooling[0]!.releases).toEqual([]);
     const projects = candidateProjects(fetched);
-    // The agents and infra projects, all on ai-agents; each data section on its own page.
+    // The agents and agent tooling projects, all on ai-agents; each data section on its own page.
     expect(projects.agents.map((p) => p.config.repo)).toEqual(["anthropics/claude-code", "1jehuang/jcode"]);
     expect(projects.agents[1]!.releases.map((r) => r.tag_name)).toEqual(["v1.1.7"]);
     expect(projects.agents[0]!.hotIssues.map((i) => i.number)).toContain(114273);
