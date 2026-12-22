@@ -9,7 +9,7 @@ describe("trendsProseIssues", () => {
     const issues = trendsProseIssues(
       prose(
         "- [a](https://a) rose.",
-        "Across the 5 agent category tables (34 rows), [b](https://b) (row 1) gained most. *This suggests demand.*",
+        "Across the 5 agent category tables (34 rows), [b](https://b) (row 1) gained most. This suggests demand.",
       ),
     );
     expect(issues).toHaveLength(1);
@@ -18,7 +18,7 @@ describe("trendsProseIssues", () => {
 
   it("finds a figure told in both sections, and ignores digits in names and links", () => {
     const signal = (figure: string) =>
-      `**[x/v4.1-20261214](https://o/v4.1-20261214) grew.** It had ${figure}. *This looks like a jump.*`;
+      `**[x/v4.1-20261214](https://o/v4.1-20261214) grew.** It had ${figure}. This looks like a jump.`;
     const highlight = "- [x/v4.1-20261214](https://o/v4.1-20261214) had 110.12T tokens.";
     expect(trendsProseIssues(prose(highlight, signal("110.12T tokens")))).toEqual([
       "In Highlights and in Signals: 110.12T",
@@ -30,7 +30,7 @@ describe("trendsProseIssues", () => {
     const issues = trendsProseIssues(
       prose(
         "- [u/catalog](https://u) gained 722 stars (20%) in 7 days to reach 4,328.",
-        "**[u/catalog](https://u) leads.** It is at 4,328 (+722, +20%). *This looks like a jump.*",
+        "**[u/catalog](https://u) leads.** It is at 4,328 (+722, +20%). This looks like a jump.",
       ),
     );
     expect(issues).toEqual(["In Highlights and in Signals: 4,328, 722, 20%"]);
@@ -38,7 +38,7 @@ describe("trendsProseIssues", () => {
 
   it("takes no window, name or version for a figure", () => {
     const text = "[a](https://a) rose over 30 days, with GLM 5.3, v4.1 and Qwen4-35B-A3B at 12.5";
-    expect(trendsProseIssues(prose(`- ${text}.`, `**${text}.** *This looks like a rise.*`))).toEqual([]);
+    expect(trendsProseIssues(prose(`- ${text}.`, `**${text}.** This looks like a rise.`))).toEqual([]);
   });
 
   it.each(["ranks #1 in the table", "across the 5 tables", "34 rows"])("finds the narration %j", (words) => {
@@ -51,19 +51,25 @@ describe("trendsProseIssues", () => {
     const issues = trendsProseIssues(
       prose(
         "- [a](https://a) rose in the 7 days to 2026-12-21.",
-        "**[b](https://b) fell by 2026-12-21.** *This looks like a dip.*",
+        "**[b](https://b) fell by 2026-12-21.** This looks like a dip.",
       ),
     );
     expect(issues).toEqual([]);
   });
 
-  it("asks each Signal for a reading in italics, except the sentence on a quiet part and code's own line", () => {
-    const issues = trendsProseIssues(
-      prose(
-        "- [a](https://a) rose.",
-        "**[b](https://b) fell.** It lost 23%.\n\nAlso in the digest: [B 2](https://b/2), released 2026-12-15.\n\nLittle moved in streaming tools.",
-      ),
-    );
-    expect(issues).toEqual([expect.stringContaining("Signal without a reading in italics: **[b]")]);
+  it("finds a list in a Signal, which cuts its argument in pieces", () => {
+    const signals = "**[b](https://b) fell.** Others too:\n- [c](https://c) fell.";
+    expect(trendsProseIssues(prose("- [a](https://a) rose.", signals))).toEqual([
+      "List in Signals: - [c](https://c) fell.",
+    ]);
+  });
+
+  it("finds italics, and takes neither bold text nor a list marker nor a name for them", () => {
+    const text = "**[b](https://b) fell.** It lost 23% of snake_case_name.";
+    expect(trendsProseIssues(prose("* [a](https://a) rose.\n* [c](https://c) fell.", text))).toEqual([]);
+    expect(trendsProseIssues(prose("- [a](https://a) rose.", `${text} *This suggests a dip.*`))).toEqual([
+      "Italics: *This suggests a dip.*",
+    ]);
+    expect(trendsProseIssues(prose("- [a](https://a) _rose_.", text))).toEqual(["Italics: _rose_"]);
   });
 });

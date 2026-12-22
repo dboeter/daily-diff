@@ -469,7 +469,7 @@ export const TRENDS_CONTEXT = {
  * quotes their wording, and "row 3" or "across the 5 category tables" came from here.
  */
 export const TRENDS_FACTS = {
-  /** Opens the prose's sentence on a quiet part of the page, which needs no link and no reading. */
+  /** Opens the prose's sentence on a quiet part of the page, which needs no link and no bold opening. */
   quietLead: "Little moved in",
   /** `shared`: the days two 7-day windows have in common, when the previous page is under 7 days older. */
   overlap: (previous: string, shared: number) =>
@@ -515,7 +515,10 @@ export const TRENDS_FACTS = {
   modelRatio: (ratio: string, second: string, tokens: string) => `, ${ratio}× ${second} (${tokens})`,
   modelShare: (provider: string, percent: string, day: string) =>
     `OpenRouter models: ${provider}'s models hold ${percent} of the tokens of the models listed ${day}`,
-  /** `days`: "on <previous> → on <now>", as in the three facts below. */
+  /** `days`: "on <previous> → on <now>", as in the facts below. */
+  modelTotal: (days: string, change: string) =>
+    `OpenRouter models: all listed models together, tokens ${days}: ${change}`,
+  modelOthers: (provider: string, change: string) => `; without ${provider}'s models: ${change}`,
   modelChanges: (days: string) => `OpenRouter models listed both times, tokens ${days}`,
   modelReplaced: (provider: string, days: string, fresh: string, before: string, now: string) =>
     `OpenRouter models: ${provider}, ${days}: newly listed: ${fresh}; all its listed models together: ${before} → ${now}`,

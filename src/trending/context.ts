@@ -9,11 +9,12 @@ import { TRENDS_CONTEXT, SECTIONS } from "../core/strings.ts";
 import { daysBefore } from "../core/date.ts";
 import { STAR_GAIN_DAYS } from "../core/github.ts";
 import { shownItems, type WeekDay } from "../weekly/source.ts";
+import { continuesSignal } from "./prose.ts";
 import { cell } from "../reports/markdown.ts";
 
 /** How far back an item is still worth naming: the page's 7 days and the 7 before them. */
 export const CONTEXT_DAYS = 2 * STAR_GAIN_DAYS;
-/** Items on one line: the newest ones. */
+/** Items on one line: the newest one of each repository first, in the order the Signal links them. */
 const MAX_ITEMS = 2;
 
 interface RepoItem {
@@ -45,15 +46,14 @@ export function repoContext(days: WeekDay[], dateStr: string): RepoContext {
 const repoOf = (url: string): string | undefined =>
   /^https:\/\/github\.com\/([^/\s]+\/[^/\s#?]+)\/?$/.exec(url)?.[1]?.toLowerCase();
 
-/** The line under a Signal: the newest items of the repositories it links, each `told` once; "" when there are none. */
+/** The line under a Signal: items of the repositories it links, each `told` once; "" when there are none. */
 function contextLine(signal: string, context: RepoContext, dateStr: string, told: Set<string>): string {
   const repos = new Set([...signal.matchAll(/\]\(([^)\s]+)\)/g)].flatMap((m) => repoOf(m[1]!) ?? []));
   const weekStart = daysBefore(dateStr, STAR_GAIN_DAYS);
-  const items = [...repos]
-    .flatMap((repo) => context.get(repo) ?? [])
-    .filter((i) => !told.has(i.url))
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, MAX_ITEMS);
+  const untold = [...repos].map((repo) => (context.get(repo) ?? []).filter((i) => !told.has(i.url)));
+  const newest = untold.flatMap((items) => items.slice(0, 1));
+  const older = untold.flatMap((items) => items.slice(1));
+  const items = [...newest, ...older].slice(0, MAX_ITEMS);
   for (const i of items) told.add(i.url);
   const texts = items.map((i) =>
     TRENDS_CONTEXT.item(`[${cell(i.title)}](${cell(i.url)})`, i.kind, i.date, i.date < weekStart),
@@ -68,13 +68,17 @@ export function withRepoContext(prose: string, context: RepoContext, dateStr: st
   if (at === -1 || context.size === 0) return prose;
   const start = at + heading.length;
   const told = new Set<string>();
-  const signals = prose
+  const whole: string[] = [];
+  for (const p of prose
     .slice(start)
     .trim()
-    .split(/\n{2,}/)
-    .map((p) => {
-      const line = p.startsWith("#") ? "" : contextLine(p, context, dateStr, told);
-      return line ? `${p}\n\n${line}` : p;
-    });
+    .split(/\n{2,}/)) {
+    if (whole.length && continuesSignal(whole.at(-1)!, p)) whole.push(`${whole.pop()!}\n\n${p}`);
+    else whole.push(p);
+  }
+  const signals = whole.map((p) => {
+    const line = p.startsWith("#") ? "" : contextLine(p, context, dateStr, told);
+    return line ? `${p}\n\n${line}` : p;
+  });
   return `${prose.slice(0, start)}\n\n${signals.join("\n\n")}\n`;
 }

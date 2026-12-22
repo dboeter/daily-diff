@@ -110,8 +110,9 @@ ${summaryOutputRule(rows.length)}
  * spliceTables inserts the page. Every comparison comes from `facts`
  * (`trendsFacts`): derived by the model, they misread the tables. Up to
  * 2026-12-21 a Signal had to quote one fact "as given", and the section retold
- * the tables; now it states a change and closes with a marked reading, as the
- * Weekly Diff article does. What the digest showed about a mover that week is
+ * the tables. Now a Signal argues from the figures, in plain text: the wording
+ * alone tells an interpretation from a fact, so a cause is only ever a
+ * possibility. What the digest showed about a mover that week is
  * added in code (`withRepoContext`) and never given here.
  */
 export function buildTrendsProsePrompt(
@@ -124,7 +125,7 @@ export function buildTrendsProsePrompt(
 ): string {
   return `You are the editor of a weekly trends report for data and AI practitioners: agents and coding tools, open-source data tools, models, research and the community's most discussed stories. Below is this week's page, week ending ${dateStr}. Its tables were selected and ranked in code from GitHub Trending (weekly), GitHub topic search, OpenRouter app and model rankings, npm downloads, Hugging Face, arXiv (ranked by relevance) and Hacker News, Lobste.rs and Dev.to. 🆕 before a name means created or listed in the last 14 days; 🔥 before a name means the item was also in last week's report.
 
-The reader has the tables on the same page. Your text is worth reading only for what the tables do not show at a glance: what changed since the previous page, how far apart things are, and what that suggests.
+The reader has the tables on the same page. Your text is worth reading only for what the tables do not show at a glance: what changed since the previous page, how far apart things are, and what you conclude from it.
 
 ${pageMd || "(The page has no sections this week.)"}
 ${facts ? `\nFacts computed in code, from this page and the previous one:\n\n${facts}\n` : ""}
@@ -134,13 +135,18 @@ Write only these parts, in this order:
 
 1. \`## ${SECTIONS.highlights}\` — 1-3 bullets on the most noteworthy items of the week for a data or AI engineer, most relevant first, across the page's sections. A Highlight says what happened and what the thing is, with at most two figures. The ${TRENDS_REPORT.dataHeading} section weighs the same as the AI sections: the most noteworthy item can come from either.
 2. The line \`${TABLES_MARKER}\` exactly once, on its own line. The page is inserted there.
-3. \`## ${SECTIONS.signals}\` — 2-4 short paragraphs, 100-250 words in all. This is the one place for trend claims. Each Signal:
-   - opens with one sentence in **bold** that states a change or a contrast in plain words, not a rank or a total, and claims nothing its figures do not show (one leader this week is not a "narrowing" without last week's figure);
-   - gives the two to four figures from the facts block that show it, and links every item it names;
-   - closes with one or two sentences in *italics*: your reading of those figures. Only the reading is in italics. Word it as a reading ("this suggests", "this looks like"), no stronger than its figures, and say what limits it when a figure covers one day, one marketplace or a few projects.
-   It uses no trend verb the figures cannot show (dominates, is accelerating, is converging): two dates show one change, not where it goes.
-   A Signal rests on figures, never on what summaries, descriptions or titles have in common: three tools that all support Codex are not a signal. The Research table has no figures, so it gives no Signal. Fewer Signals beat a weak one. When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the Signals cover both.
-   A fact marked QUIET is news too: write one short sentence for each such fact, a paragraph of its own that starts with "${TRENDS_FACTS.quietLead}" and links the exception or the largest gain it names. It needs no bold opening and no reading.
+3. \`## ${SECTIONS.signals}\` — your analysis of the week: 2-4 paragraphs, one per Signal, 250-450 words in all. The reader can see the numbers; they come here for what you make of them. Each Signal is one paragraph of running prose that:
+   - opens with one sentence in **bold** that makes its point: a change, a contrast or your interpretation of one, in plain words, not a rank or a total;
+   - rests on figures from the facts block, only the ones the argument needs, and links every item it names;
+   - gives at least half its length to interpretation. Choose what is worth arguing: connect facts from different sections (a model's tokens and the tools that run on models, stars and actual use), say which explanation fits the figures best and what speaks against it, what kind of project is gaining or fading, what it means for someone who chooses or builds with these tools, or what next week's figures would confirm or rule out.
+   Interpretation goes wherever the argument needs it, in plain text: no italics anywhere. The wording tells the reader which is which: state figures as facts, and word your own view as a view ("suggests", "probably", "one explanation is", "this looks like"). Take a position when the figures support one. Name a limit only where it changes the conclusion, once, not as a closing disclaimer in every Signal.
+   - A likely cause is welcome when something on the page or in the facts points to it: say what points to it, and word it as a possibility, never as a fact. Two figures that moved in the same week may be related; they do not prove it.
+   - You may reason from general knowledge of the field (stars measure attention, tokens measure use; users move to a newer version of the same model). Do not bring in events, releases, prices, benchmarks or company plans that the page does not state.
+   - Test your claim before you write it: go through every fact on the same subject. When one contradicts the claim, change the claim, or name that fact and say why the claim still holds. Volume can have moved from one model to another only as far as the others lost it: compare with the total of all listed models.
+   - A view stays a view: no "clearly" or "never" in one, and no property the page does not state ("cheap", "popular with enterprises").
+   - Two dates show one change, not where it goes, so a figure does not show that something "dominates", "is accelerating" or "is converging": what comes next is a possibility to watch, not a forecast.
+   - What summaries, descriptions or titles have in common, papers and stories can support a Signal, but its basis is always a figure from the facts block. Fewer Signals beat a weak one. When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the Signals cover both.
+   A fact marked QUIET is news too: write one paragraph of one to three sentences for each QUIET line, the groups it names included, that starts with "${TRENDS_FACTS.quietLead}" and links the exception or the largest gain it names. It needs no bold opening; say what the quiet means when there is something to say.
 
 Highlights and Signals do not repeat each other. A Signal is about a pattern over several items or two dates. When an item of a Highlight belongs to one, the Signal gives other figures about it.
 
@@ -148,14 +154,19 @@ Rules:
 - ${NO_TITLE_RULE}
 - In ${SECTIONS.highlights}: ${goingAwayRule("bullet")} ${HIGHLIGHTS_PICK_RULE}${noSummaryNames.length ? `\n- These rows have no summary or description: no Highlight for them. ${noSummaryNames.map((t) => `"${t}"`).join(", ")}` : ""}
 - Do not reproduce or alter the tables, and write no other sections.
-- Never describe the page: no row numbers, no number of rows or tables, no "category tables", "the table shows" or "ranks #1 in the table". Write about the projects and models.
-- Never give a cause for a change ("because", "driven by", "after the release"): the page and the facts show that something moved, not why. When the cause matters, say that these figures do not show it.
+- In ${SECTIONS.signals}: no bullet or numbered list anywhere, not for three figures of one kind either. Put them in a sentence.
+- Never describe the page: no row numbers, no number of rows or tables, no "category tables", "the table shows" or "ranks #1 in the table". Nor what it lacks or how you work ("the page does not show", "my inference"). Write about the projects and models.
+- Never state a cause as a fact ("because", "driven by"): the page and the facts show that something moved, not why. In ${SECTIONS.highlights}, give no cause at all.
 - A claim keeps its window, in Highlights too: OpenRouter model usage is one day's snapshot, so say "on <its date>", never "this week". OpenRouter tokens cover that marketplace only, not a tool's or a model's total use.
-- Base every claim on the page and the facts. They hold descriptions, summaries and counts only, so do not describe releases, adoption or community reactions they do not show.
+- Report as fact only what the page and the facts state. They hold descriptions, summaries and counts only, so do not describe releases, adoption or community reactions they do not show.
 - Mention only items that appear on the page or in the facts, and link every item you mention: each Signal and each Highlight carries the link of every item it names.
 - Comparisons ("largest", "most", "leads", "nearly double", changes since the previous page, counts and shares) come only from the facts block, with their dates. Compute none yourself, and compare nothing the facts block does not compare. The largest star gain does not make a project the largest: say what was largest.
-${sourceFidelityRules()}
+- In ${SECTIONS.highlights}: ${NO_TREND_RULE}
+- The next rules cover what you report as fact, in both sections. Your own conclusions in ${SECTIONS.signals} may go further than the source, worded as yours.
+${articleFidelityRules}
 - English, professional and concise.
+
+Before you answer, read your ${SECTIONS.signals} once more: every Signal is running prose without a list or italics, its claim agrees with all facts on its subject, and no figure stands in ${SECTIONS.highlights} too unless the argument fails without it.
 `;
 }
 
@@ -820,8 +831,8 @@ export function pageHighlights(reportContents: Record<string, string>): ReportHi
 /** How the article's source (`buildWeekSource`, src/weekly/source.ts) is laid out. */
 export const WEEK_SOURCE_NOTE = `Each item has its kind, source, date and link, a "digest:" line, and a "text:" line with what its source gave: release notes, an issue's body, a feed entry, a page's description. The "digest:" line is written by the digest's code, not by a model: the section that showed the item, 🔓 for a security event, ⚠️ for a deprecation, retirement or behavior change, 🤖 for an AI feature in a data platform, a story's points and comments, a hot issue's totals and gain. A text that ends with "[…cut]" is incomplete.`;
 
-// One fidelity rule forbids a trend claim over co-occurring items. The article may make one as
-// a marked reading, so its Analysis rules replace it.
+// One fidelity rule forbids a trend claim over co-occurring items. The article and Trends' Signals
+// may make one as an interpretation, so their own rules replace it.
 const articleFidelityRules = SOURCE_FIDELITY_RULES.filter((rule) => rule !== NO_TREND_RULE)
   .map((r) => `- ${r}`)
   .join("\n");

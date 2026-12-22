@@ -237,7 +237,7 @@ describe("buildTrendsReport", () => {
   it("gives the prose call last week's figures, and keeps the digest's own items out of its prompt", async () => {
     generateBody.mockReset();
     const DATE = "2026-10-26";
-    const signal = "**[d/engine](https://github.com/d/engine) sped up.** *This suggests interest.*";
+    const signal = "**[d/engine](https://github.com/d/engine) sped up.** This suggests interest.";
     generateBody.mockImplementation(async (p: string) =>
       isProse(p) ? `## Highlights\n\n- A.\n\n<!-- tables -->\n\n## Signals\n\n${signal}` : reply(p),
     );
@@ -2126,6 +2126,13 @@ describe("checkTrendsLinks", () => {
     expect(out).toContain("## Highlights\n\n- [A](https://a) rose.");
     expect(log).toHaveBeenCalledWith("  [trends] Signal without a link: Stars rose overall.");
     log.mockRestore();
+  });
+
+  it("keeps an unlinked paragraph or list that goes on with a Signal, and drops an unlinked Signal", () => {
+    const whole = "**[a/b](https://x) rose.** Others fell:\n- c by 3\n\nThis looks like one event.";
+    const out = checkTrendsLinks(prose([whole, "**Stars rose overall.** They did."]));
+    expect(out).toContain(whole);
+    expect(out).not.toContain("Stars rose overall.");
   });
 
   it("keeps the sentence on a quiet part of the page without a link", () => {

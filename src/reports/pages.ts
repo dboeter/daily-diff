@@ -73,7 +73,7 @@ import {
 } from "../trending/rank.ts";
 import { trendsFacts, type FactsAppRow, type TrendsFactsInput } from "../trending/facts.ts";
 import { withRepoContext, type RepoContext } from "../trending/context.ts";
-import { trendsProseIssues } from "../trending/prose.ts";
+import { continuesSignal, trendsProseIssues } from "../trending/prose.ts";
 import {
   AGENTS_HIGHLIGHTS_FOCUS,
   MODELS_HIGHLIGHTS_FOCUS,
@@ -258,13 +258,15 @@ export function checkTrendsLinks(prose: string): string {
   const h = tail.indexOf(heading);
   if (h === -1) return prose;
   // A Signal is a list item (with its indented continuation lines) or a paragraph; a heading is
-  // never one, and is always kept.
+  // never one, and is always kept. What goes on with a Signal shares its link (`continuesSignal`).
   const lines = tail.slice(h + heading.length).split("\n");
   const signals: number[][] = [];
   let open: number[] | null = null;
   lines.forEach((line, n) => {
     const text = line.trim();
+    const last = signals.at(-1);
     if (!text || text.startsWith("#")) open = null;
+    else if (last && continuesSignal(lines[last[0]!]!.trim(), text)) last.push(n);
     else if (/^([-*]|\d+[.)])\s/.test(text) || !open) signals.push((open = [n]));
     else open.push(n);
   });

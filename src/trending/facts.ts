@@ -255,6 +255,18 @@ function modelFacts({ models, date, previous }: TrendsFactsInput["openrouter"]):
   if (!previous?.models.length) return out;
 
   const days = `${earlier} → ${day}`;
+  // Whether one model's rise can have come from the others: only when the others lost as much.
+  if (totalBefore > 0) {
+    const others = (all: number, own: number) => formatTokens(all - own);
+    const own = tokens(ofProvider(models, provider));
+    out.push(
+      F.modelTotal(days, `${formatTokens(totalBefore)} → ${formatTokens(total)}`) +
+        (ownBefore > 0 && total > own && totalBefore > ownBefore
+          ? F.modelOthers(provider, `${others(totalBefore, ownBefore)} → ${others(total, own)}`)
+          : "") +
+        ".",
+    );
+  }
   const kept = models.flatMap((m) => {
     const old = before.get(m.slug)?.tokens;
     return old ? [{ at: at(m.slug), now: m.tokens, before: old }] : [];

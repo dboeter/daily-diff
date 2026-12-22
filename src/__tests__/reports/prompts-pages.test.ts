@@ -36,6 +36,7 @@ import {
   goingAwayRule,
   IDENTIFIER_RULE,
   RELEASE_ORDER,
+  NO_TREND_RULE,
   SOURCE_FIDELITY_RULES,
 } from "../../reports/prompts.ts";
 import type { Story, StorySource } from "../../spotted/pool.ts";
@@ -117,7 +118,7 @@ describe("buildTrendsProsePrompt", () => {
     const order = [SECTIONS.highlights, TABLES_MARKER, SECTIONS.signals].map((s) => result.indexOf(s));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(result).toContain("the one place for trend claims");
+    expect(result).toContain("your analysis of the week");
     expect(result).not.toContain("Worth a Look");
     expect(result).toContain("Do not reproduce or alter the tables");
   });
@@ -680,14 +681,12 @@ describe("source fidelity rules", () => {
   // 2026-10-27 forced weekly run: "DeepSeek's model family dominates", "half the OpenRouter top 20"
   // with MiniMax (a Hugging Face row only), and "harnesses are converging" from shared descriptions.
   it("each Signal rests on the facts' figures, with no unsupported trend verb", () => {
+    expect(prompts.trends).toContain("rests on figures from the facts block");
+    expect(prompts.trends).toContain("links every item it names");
     expect(prompts.trends).toContain(
-      "figures from the facts block that show it, and links every item it names",
+      "What summaries, descriptions or titles have in common, papers and stories can support a Signal, but its basis is always a figure",
     );
-    expect(prompts.trends).toContain("never on what summaries, descriptions or titles have in common");
-    expect(prompts.trends).toContain(
-      "uses no trend verb the figures cannot show (dominates, is accelerating, is converging)",
-    );
-    expect(prompts.trends).toContain("The Research table has no figures, so it gives no Signal.");
+    expect(prompts.trends).toContain('"dominates", "is accelerating" or "is converging"');
     expect(prompts.trends).not.toContain("which model families lead usage");
   });
 
@@ -868,10 +867,13 @@ describe("dropNoHighlightRows", () => {
 describe("the Trends prose tells changes, not tables", () => {
   const p = buildTrendsProsePrompt("## Data tools", "2026-12-21");
 
-  it("asks each Signal for a change, its figures and a marked reading, and forbids a cause", () => {
-    expect(p).toContain("opens with one sentence in **bold** that states a change or a contrast");
-    expect(p).toContain("closes with one or two sentences in *italics*: your reading of those figures");
-    expect(p).toContain("Never give a cause for a change");
+  it("gives each Signal room to interpret in plain text, on figures, with a cause only as a possibility", () => {
+    expect(p).toContain("opens with one sentence in **bold** that makes its point");
+    expect(p).toContain("gives at least half its length to interpretation");
+    expect(p).toContain("in plain text: no italics anywhere");
+    expect(p).toContain("its basis is always a figure from the facts block");
+    expect(p).toContain("Never state a cause as a fact");
+    expect(p).toContain(`In ${SECTIONS.highlights}: ${NO_TREND_RULE}`);
   });
 
   it("bans table narration and a figure told twice, and asks for the quiet parts", () => {

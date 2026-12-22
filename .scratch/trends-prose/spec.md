@@ -26,7 +26,9 @@ section is quiet; no table narration; context from the week's other pages, as ti
 - The sentence on a quiet part opens with fixed words, and needs no link and no reading.
 - 2026-12-14 is regenerated against 2026-12-10, 4 days older and without Data tools, so that half
   has no earlier star gains there.
-- The reading is in italics, as in Weekly Diff.
+- No italics, and more room for interpretation (maintainer, after reading the first version): a
+  Signal argues from the figures in plain text, and may offer a cause as a possibility. Weekly Diff
+  keeps its italics.
 - Context is rendered in code under a Signal (title, link, dates). The model never sees it, so it
   cannot turn it into a cause. Matching is exact: the same GitHub repository, nothing by name alike.
 - The old Trends pages in `digests/` are not rewritten. The regenerated prose goes in this folder.
