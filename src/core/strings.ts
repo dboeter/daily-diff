@@ -460,7 +460,20 @@ export const REPORT_LABELS: Record<string, string> = {
 export const TRENDS_CONTEXT = {
   lead: "Also in the digest:",
   item: (link: string, kind: "release" | "hot-issue", date: string, earlier: boolean) =>
-    `${link}, ${kind === "release" ? "released" : "a hot issue shown on"} ${date}${earlier ? ", before these 7 days" : ""}`,
+    `${link}, ${kind === "release" ? "released" : "a hot issue shown on"} ${date}${earlier ? TRENDS_CONTEXT.earlier : ""}`,
+  earlier: ", before these 7 days",
+};
+
+/** The kinds of a news line in the Trends prose prompt (`src/trending/news.ts`); never on the page. */
+export const TRENDS_NEWS = {
+  kind: (kind: string, source: string) =>
+    ({
+      "lab-post": `announcement by ${source}`,
+      model: "new model",
+      "vendor-note": `release note of ${source}`,
+      story: `story on ${source}`,
+      "hot-issue": `issue reported at ${source}`,
+    })[kind] ?? kind,
 };
 
 /**

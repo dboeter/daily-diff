@@ -44,6 +44,12 @@ describe("repoContext", () => {
     expect(out.split("Also in the digest")).toHaveLength(2);
   });
 
+  it("leaves out an item the prose links itself", () => {
+    const release = item("release", "u/cat", "Cat 0.8.1", "2026-12-15T09:00:00Z");
+    const own = prose(`${signal} [Cat 0.8.1](${release.url}) came out on 15 December.`);
+    expect(withRepoContext(own, repoContext([day("2026-12-16", [release])], DATE), DATE)).toBe(own);
+  });
+
   it("gives each linked repository its newest item before any gets a second (2026-12-21)", () => {
     const days = [
       day("2026-12-17", [

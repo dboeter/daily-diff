@@ -1,6 +1,6 @@
 /**
  * What the Trends prose still gets wrong after its prompt: a tour of the tables, a figure told
- * twice, italics, a list in a Signal. Logged and never repaired: a sentence cut by code leaves its
+ * twice, italics, a list in a Signal, words of doubt. Logged and never repaired: a sentence cut by code leaves its
  * neighbours hanging.
  */
 
@@ -19,8 +19,16 @@ const FIGURE =
 /** `*text*` or `_text_`, not `**bold**` nor the underscores inside a name. */
 const ITALICS = /(?<!\*)\*[^*\s][^*]*\*(?!\*)|(?<!\w)_[^_\s][^_]*_(?!\w)/;
 
-/** Text without its links and dates, whose digits ("v4.1", "2026-12-14") are no figures. */
-const plain = (text: string) => text.replace(/\[[^\]]*\]\([^)]*\)|\b\d{4}-\d{2}-\d{2}\b/g, "");
+/** Words of doubt: one sentence of a Signal may hold them, its headline none. */
+const HEDGE =
+  /\b(?:suggest(?:s|ing)?|probably|perhaps|possibly|likely|may|might|could|apparently|appears? to|seems?|looks? like|one (?:explanation|reading))\b/i;
+
+/** Text without its links and dates, whose digits ("v4.1", "2026-12-14", "14 December") are no figures. */
+const plain = (text: string) =>
+  text.replace(
+    /\[[^\]]*\]\([^)]*\)|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)\b/g,
+    "",
+  );
 
 /**
  * Whether a paragraph goes on with the Signal before it: a Signal opens in bold and the paragraph on
@@ -31,11 +39,18 @@ export const continuesSignal = (signal: string, paragraph: string): boolean =>
   !/^(?:\*\*|#)/.test(paragraph) &&
   !paragraph.startsWith(TRENDS_FACTS.quietLead);
 
+const linksOf = (text: string) => new Set([...text.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]!));
+
+/** The part of the Signals' words a claim check leaves at least: it cuts sentences, not stories. */
+const MIN_WORDS_KEPT = 0.6;
+
 /**
  * Whether the claim check's answer is the draft with other words: the same headings and marker in
  * the same order, as many Highlights and bold openings, no paragraph or unlinked paragraph more, no
- * link lost and none from outside `source`. So no code fence, preface, closing remark or cut answer
- * is published; a list made prose and two quiet paragraphs made one still pass.
+ * Highlight's link lost and none from outside `source`. The check may cut a sentence of a Signal with
+ * its link, so there a lost link passes while most of the text stands and it ends as a sentence. So
+ * no code fence, preface, closing remark or cut answer is published; a list made prose and two quiet
+ * paragraphs made one still pass.
  */
 export function sameShape(draft: string, checked: string, source: string): boolean {
   const shape = (text: string) => {
@@ -51,7 +66,9 @@ export function sameShape(draft: string, checked: string, source: string): boole
       openings: blocks.filter((b) => b.startsWith("**")).length,
       blocks: blocks.length,
       unlinked: blocks.filter((b) => !b.includes("](")).length,
-      links: new Set([...text.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]!)),
+      links: linksOf(text),
+      kept: linksOf(section(text, SECTIONS.highlights)),
+      words: plain(section(text, SECTIONS.signals)).split(/\s+/).length,
     };
   };
   const [a, b] = [shape(draft), shape(checked)];
@@ -63,7 +80,9 @@ export function sameShape(draft: string, checked: string, source: string): boole
     b.blocks > 0 &&
     b.blocks <= a.blocks &&
     b.unlinked <= a.unlinked &&
-    [...a.links].every((l) => b.links.has(l)) &&
+    [...a.kept].every((l) => b.kept.has(l)) &&
+    b.words >= a.words * MIN_WORDS_KEPT &&
+    /[.!?][)*"”]*$/.test(checked.trim()) &&
     [...b.links].every((l) => a.links.has(l) || source.includes(`](${l})`))
   );
 }
@@ -86,6 +105,15 @@ export function trendsProseIssues(prose: string, facts = ""): string[] {
   const told = new Set(plain(highlights).match(FIGURE) ?? []);
   const twice = [...new Set(plain(signals).match(FIGURE) ?? [])].filter((f) => told.has(f));
   if (twice.length) issues.push(`In Highlights and in Signals: ${twice.join(", ")}`);
+  for (const p of signals.split(/\n{2,}/)) {
+    const [headline = ""] = /^\*\*.*?\*\*/.exec(p) ?? [];
+    const hit = HEDGE.exec(plain(headline));
+    if (hit) issues.push(`Unsure headline ("${hit[0]}"): ${p.slice(0, 80)}`);
+    const unsure = plain(p.slice(headline.length))
+      .split(/(?<=[.!?])\s+/)
+      .filter((sentence) => HEDGE.test(sentence)).length;
+    if (unsure > 1) issues.push(`${unsure} unsure sentences in a Signal: ${p.slice(0, 80)}`);
+  }
   const item = /^(?:[-*]|\d+[.)]) .*/m.exec(signals);
   if (item) issues.push(`List in Signals: ${item[0].slice(0, 80)}`);
   const quiet = signals.split("\n").filter((l) => l.startsWith(TRENDS_FACTS.quietLead)).length;

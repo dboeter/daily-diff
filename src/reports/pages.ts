@@ -73,7 +73,8 @@ import {
   type Category,
 } from "../trending/rank.ts";
 import { trendsFacts, type FactsAppRow, type TrendsFactsInput } from "../trending/facts.ts";
-import { withRepoContext, type RepoContext } from "../trending/context.ts";
+import { repoContext, withRepoContext } from "../trending/context.ts";
+import { trendsNews } from "../trending/news.ts";
 import { continuesSignal, sameShape, trendsProseIssues } from "../trending/prose.ts";
 import {
   AGENTS_HIGHLIGHTS_FOCUS,
@@ -185,8 +186,8 @@ export interface TrendsInput {
   papers: ResearchPaper[];
   /** The week's most discussed stories (`mostDiscussed`), summarized in main()'s Spotted call. */
   stories: { rows: StoryRow[]; summaries: Map<number, string> };
-  /** The releases and hot issues of the days before (`repoContext`), for the lines under the Signals. */
-  context?: RepoContext;
+  /** The days before, of `CONTEXT_DAYS`: the news for the prose and the lines under its Signals. */
+  days?: WeekDay[];
   /** null: no key, so the run's own model writes the page. A test passes its own. */
   writer?: LlmProvider | null;
 }
@@ -251,14 +252,15 @@ async function checkedClaims(
   draft: string,
   page: string,
   facts: string,
+  news: string,
   writer: LlmProvider | null,
 ): Promise<string> {
   if (!writer) return draft;
   console.log("  [trends] Checking the claims...");
   try {
-    const prompt = buildTrendsCheckPrompt(draft, page, facts);
+    const prompt = buildTrendsCheckPrompt(draft, page, facts, news);
     const checked = await generateBody(prompt, LLM_TOKENS_WRITER, "trends-check", writer);
-    if (sameShape(draft, checked, `${page}\n${facts}`)) return checked;
+    if (sameShape(draft, checked, `${page}\n${facts}\n${news}`)) return checked;
     warnStep("[trends] The check's answer is not the draft with corrections: the draft stands");
   } catch (err) {
     markLlmRerouted("trends-check");
@@ -319,7 +321,8 @@ export interface TrendsProseInput {
   dateStr: string;
   facts: TrendsFactsInput;
   noHighlight: readonly NoHighlightRow[];
-  context: RepoContext;
+  /** The days before, whose items give the writer the week's news and code its context lines. */
+  days: WeekDay[];
   writer: LlmProvider | null;
 }
 
@@ -329,8 +332,9 @@ export interface TrendsProseInput {
  * failed call leaves the notice under Highlights.
  */
 export async function writeTrendsProse(input: TrendsProseInput): Promise<string> {
-  const { page, dateStr, noHighlight, context, writer } = input;
+  const { page, dateStr, noHighlight, days, writer } = input;
   const facts = trendsFacts(input.facts);
+  const news = trendsNews(days, dateStr, facts);
   let checker = writer;
   const draft = await writtenOr(
     writer,
@@ -340,6 +344,7 @@ export async function writeTrendsProse(input: TrendsProseInput): Promise<string>
       dateStr,
       noHighlight.map((r) => r.name),
       facts,
+      news,
     ),
     null,
     LLM_TOKENS_LISTING,
@@ -348,14 +353,14 @@ export async function writeTrendsProse(input: TrendsProseInput): Promise<string>
   );
   const tables = `---\n\n${page}\n\n---`;
   if (draft === null) return spliceTables(`## ${SECTIONS.highlights}\n\n${MSG.summaryFailed}`, tables);
-  const prose = await checkedClaims(draft, page, facts, checker);
+  const prose = await checkedClaims(draft, page, facts, news, checker);
   // Signed first: a Highlight opened with the sign but no marker is a bullet only after it.
   // Tightened, not capped: the prompt's own limit stands for Trends.
   const checked = checkTrendsLinks(
     dropNoHighlightRows(tidyHighlights(signListItems(prose), "trends", Infinity), noHighlight, "trends"),
   );
   for (const issue of trendsProseIssues(checked, facts)) console.log(`  [trends] ${issue}`);
-  return spliceTables(withRepoContext(checked, context, dateStr), tables);
+  return spliceTables(withRepoContext(checked, repoContext(days, dateStr), dateStr), tables);
 }
 
 /** The facts' input: the rows the page shows, each beside its figure of the previous weekly run. */
@@ -518,7 +523,7 @@ export async function buildTrendsReport(
     dateStr,
     facts: trendsFactsInput(input, hfTableRows, dateStr),
     noHighlight,
-    context: input.context ?? new Map(),
+    days: input.days ?? [],
     writer,
   });
   const content = assembleReport(

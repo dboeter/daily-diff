@@ -20,6 +20,7 @@ import {
   buildWeeklyArticlePrompt,
   buildTrendingSummariesPrompt,
   buildHfSummariesPrompt,
+  buildTrendsCheckPrompt,
   buildTrendsProsePrompt,
   buildTrendsSummariesPrompt,
   ledeHighlight,
@@ -118,7 +119,7 @@ describe("buildTrendsProsePrompt", () => {
     const order = [SECTIONS.highlights, TABLES_MARKER, SECTIONS.signals].map((s) => result.indexOf(s));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(result).toContain("your analysis of the week");
+    expect(result).toContain("the week's news stories");
     expect(result).not.toContain("Worth a Look");
     expect(result).toContain("Do not reproduce or alter the tables");
   });
@@ -129,7 +130,7 @@ describe("buildTrendsProsePrompt", () => {
     expect(result).toContain("open-source data tools");
     expect(result).toContain(`The ${TRENDS_REPORT.dataHeading} section weighs the same as the AI sections`);
     expect(result).toContain(
-      `When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the Signals cover both.`,
+      `When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the stories and the QUIET paragraph together cover both.`,
     );
     expect(buildTrendingSummariesPrompt([], "2026-12-14")).toContain(
       "and open-source data engineering tools",
@@ -681,11 +682,9 @@ describe("source fidelity rules", () => {
   // 2026-10-27 forced weekly run: "DeepSeek's model family dominates", "half the OpenRouter top 20"
   // with MiniMax (a Hugging Face row only), and "harnesses are converging" from shared descriptions.
   it("each Signal rests on the facts' figures, with no unsupported trend verb", () => {
-    expect(prompts.trends).toContain("rests on figures from the facts block");
+    expect(prompts.trends).toContain("The basis of a story stays a figure of the facts block");
     expect(prompts.trends).toContain("links every item it names");
-    expect(prompts.trends).toContain(
-      "What summaries, descriptions or titles have in common, papers and stories can support a Signal, but its basis is always a figure",
-    );
+    expect(prompts.trends).toContain("A story's title or an issue is a claim: name who makes it");
     expect(prompts.trends).toContain('"dominates", "is accelerating" or "is converging"');
     expect(prompts.trends).not.toContain("which model families lead usage");
   });
@@ -864,21 +863,45 @@ describe("dropNoHighlightRows", () => {
   });
 });
 
+describe("buildTrendsCheckPrompt", () => {
+  it("narrows or cuts a claim that goes too far, and never adds a word of doubt", () => {
+    const p = buildTrendsCheckPrompt("DRAFT", "PAGE", "FACTS");
+    expect(p).toContain('Never correct by adding "probably"');
+    expect(p).toContain('"X took volume from Y" becomes "X rose while Y fell"');
+    expect(p).not.toContain("X probably took volume");
+  });
+});
+
 describe("the Trends prose tells changes, not tables", () => {
   const p = buildTrendsProsePrompt("## Data tools", "2026-12-21");
 
-  it("gives each Signal room to interpret in plain text, on figures, with a cause only as a possibility", () => {
-    expect(p).toContain("opens with one sentence in **bold** that makes its point");
-    expect(p).toContain("gives at least half its length to interpretation");
-    expect(p).toContain("in plain text: no italics anywhere");
+  it("makes each Signal a news story: a factual headline, claims proven or left out, at most one doubt", () => {
+    expect(p).toContain("opens with a headline sentence in **bold**: the news itself, as a fact");
+    expect(p).toContain("Never soften a claim to keep it");
+    expect(p).toContain("At most one sentence of a story may hold an uncertainty");
+    expect(p).toContain("the biggest one for this reader first");
+    expect(p).toContain("A story that only lists what rose and what fell is a table in sentences");
+    expect(p).toContain("Most stories need no advice");
+    expect(p).toContain("No italics anywhere");
     expect(p).toContain(
       '"The only one", "the one X that" and "all others" are claims about every member too',
     );
-    expect(p).toContain("its basis is always a figure from the facts block");
+    expect(p).toContain("Its basis is always a figure from the facts block");
     expect(p).toContain('write "its OpenRouter tokens rose", never "its use rose"');
     expect(p).toContain("Stars gained in 7 days are a gain, not a total");
     expect(p).toContain("Never state a cause as a fact");
     expect(p).toContain(`In ${SECTIONS.highlights}: ${NO_TREND_RULE}`);
+  });
+
+  it("gets the week's news with its rule against causes, and so does the check of its claims", () => {
+    const news = "- 2026-12-16 · release: [Cat 2](https://c/2)";
+    const withNews = buildTrendsProsePrompt("page", "2026-12-21", [], "FACTS", news);
+    expect(withNews).toContain(news);
+    expect(withNews).toContain("Never write that the event moved the figure");
+    const check = buildTrendsCheckPrompt("DRAFT", "PAGE", "FACTS", news);
+    expect(check).toContain(news);
+    expect(check).toContain("an event is told as the cause of a figure");
+    expect(p).not.toContain("News the digest showed");
   });
 
   it("bans table narration and a figure told twice, and asks for the quiet parts", () => {

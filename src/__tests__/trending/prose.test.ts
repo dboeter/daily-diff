@@ -50,11 +50,22 @@ describe("trendsProseIssues", () => {
   it("takes no date for a figure", () => {
     const issues = trendsProseIssues(
       prose(
-        "- [a](https://a) rose in the 7 days to 2026-12-21.",
-        "**[b](https://b) fell by 2026-12-21.** This looks like a dip.",
+        "- [a](https://a) rose in the 7 days to 2026-12-21, or 21 December.",
+        "**[b](https://b) fell by 2026-12-21.** It was 21 December.",
       ),
     );
     expect(issues).toEqual([]);
+  });
+
+  it("finds a headline that sounds unsure, and a second unsure sentence (2026-12-21)", () => {
+    const issues = (signal: string) => trendsProseIssues(prose("- [a](https://a) rose.", signal));
+    expect(issues("**[b](https://b) appears to have added volume.** It rose.")).toEqual([
+      expect.stringContaining('Unsure headline ("appears to")'),
+    ]);
+    expect(issues("**[b](https://b) rose.** That may be new use. It probably is. Test it.")).toEqual([
+      expect.stringContaining("2 unsure sentences in a Signal"),
+    ]);
+    expect(issues("**[b](https://b) rose.** That may be new use, and probably is. Test it.")).toEqual([]);
   });
 
   it("finds a list in a Signal, which cuts its argument in pieces", () => {
@@ -105,6 +116,13 @@ describe("sameShape", () => {
     expect(same(draft, `${draft}\nLittle moved in Streaming.\n`)).toBe(true);
   });
 
+  it("takes a sentence cut from a Signal with its link, and refuses a Signal cut to its headline", () => {
+    const facts = "It rose from 1T to 2T while the total of all models stayed level. Test it next.";
+    const long = draft.replace("So it did.", `${facts} [e](https://e) probably lost users.`);
+    expect(same(draft.replace("So it did.", facts), long)).toBe(true);
+    expect(same(draft.replace(" So it did.", ""), long)).toBe(false);
+  });
+
   it.each([
     ["a code fence", `\`\`\`markdown\n${draft}\`\`\``],
     ["a preface", `Here is the corrected prose:\n\n${draft}`],
@@ -112,7 +130,9 @@ describe("sameShape", () => {
     ["no Signals", draft.split("**[b]")[0]!],
     ["a Signal less", draft.replace(`${signal}\n\n`, "")],
     ["a Highlight less", draft.replace("\n- [d](https://d) fell.", "")],
-    ["a lost link", draft.replace("[b](https://b)", "b")],
+    ["a Signal without a link", draft.replace("[b](https://b)", "b")],
+    ["a Highlight's link lost", draft.replace("[d](https://d)", "d")],
+    ["a cut end", draft.trimEnd().slice(0, -5)],
     ["a link from outside the page", draft.replace("So it did.", "[z](https://z) did.")],
     ["the marker in backticks", draft.replace("<!-- tables -->", "`<!-- tables -->`")],
     ["deeper headings", draft.replace(/^## /gm, "### ")],

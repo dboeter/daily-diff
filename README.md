@@ -44,7 +44,7 @@ The web UI groups pages by `Data`, `AI` and `Policy` with update counts, marks c
 - **Urgent first.** Deprecations with end dates go to **Action required** and **Needs attention**. Severe security events raise a `🚨` banner on every page; individual stories carry `🔓` and flag unconfirmed claims.
 - **Tracked first, then Spotted.** Primary sources (stable releases, hot issues, vendor changelogs, lab posts, registers) lead; Spotted adds routed Hacker News, Lobste.rs and Dev.to stories.
 - **Every event once.** A same-event check drops repeats against today's lines and the last two published days; kept lines link dropped coverage as *"also on Hacker News"*.
-- **Code owns facts, models write prose.** Tables, dates, stars and legal stages are code-rendered; models write summaries, Highlights and briefings. Interpretation is limited to Weekly Diff italics and Trends Signals.
+- **Code owns facts, models write prose.** Tables, dates, stars and legal stages are code-rendered; models write summaries, Highlights and briefings. Interpretation is limited to Weekly Diff italics; Trends Signals conclude only what their figures prove.
 - **Auditable and safe.** Verdicts, plans and LLM calls are saved; runs replay offline. A health gate blocks publishing on provider failure.
 - **Plain Markdown, open archive.** Everything is committed under `digests/` and published to GitHub Pages, Issues, RSS, `llms.txt`, an MCP server, Telegram and Teams. Runs use DeepSeek V4.1 Flash on OpenCode Go for daily prose and Claude Opus for Monday analysis.
 

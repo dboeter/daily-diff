@@ -1,8 +1,8 @@
 /**
  * What the digest showed about a repository in the last two weeks: a release or a hot issue that
  * stands beside a mover in Trends' Signals. Code writes the line, with dates and no other claim,
- * and the prose call never sees it: a release in the same week is not a cause, and a model given
- * both joins them. The repository must be the same one; a like name is no match.
+ * and only for what the prose does not link itself (it gets the week's news from `news.ts`). No model
+ * reads this line, so the repository must be the same one; a like name is no match.
  */
 
 import { TRENDS_CONTEXT, SECTIONS } from "../core/strings.ts";
@@ -43,7 +43,8 @@ export function repoContext(days: WeekDay[], dateStr: string): RepoContext {
   return context;
 }
 
-const repoOf = (url: string): string | undefined =>
+/** `owner/repo` in lower case when `url` is a repository's own page. */
+export const repoOf = (url: string): string | undefined =>
   /^https:\/\/github\.com\/([^/\s]+\/[^/\s#?]+)\/?$/.exec(url)?.[1]?.toLowerCase();
 
 /** The line under a Signal: items of the repositories it links, each `told` once; "" when there are none. */
@@ -67,7 +68,7 @@ export function withRepoContext(prose: string, context: RepoContext, dateStr: st
   const at = prose.lastIndexOf(heading);
   if (at === -1 || context.size === 0) return prose;
   const start = at + heading.length;
-  const told = new Set<string>();
+  const told = new Set([...prose.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]!));
   const whole: string[] = [];
   for (const p of prose
     .slice(start)

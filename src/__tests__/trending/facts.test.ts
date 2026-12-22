@@ -100,6 +100,20 @@ describe("trendsFacts: star gains", () => {
     );
   });
 
+  it("calls nothing quiet that holds a project whose gain was not measured", () => {
+    const table = (...rows: FactsGithubRow[]) => [{ title: "🌊 Streaming", data: true, rows }];
+    const unknown = repo("q/unknown", null, null);
+    for (const known of [repo("q/a", 10, 0.001), repo("q/a", 0, 0)]) {
+      expect(trendsFacts(input({ tables: table(known) }))).toContain("QUIET");
+      expect(trendsFacts(input({ tables: table(known, unknown) }))).not.toContain("QUIET");
+    }
+    // Another group of the half, measured whole, is still quiet.
+    const both = [...table(repo("q/a", 10, 0.001)), { title: "Catalogs", data: true, rows: [unknown] }];
+    const facts = trendsFacts(input({ tables: both }));
+    expect(facts).toContain("Streaming (largest gain in this group: [q/a]");
+    expect(facts).not.toContain("the median project");
+  });
+
   it("names a group without any gain in a half that has one", () => {
     const tables = [
       { title: "A", rows: [repo("a/a", 900, 0.1)] },

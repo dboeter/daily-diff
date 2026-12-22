@@ -98,8 +98,8 @@ A digest generator for data & AI, in two equal halves: it turns releases, vendor
 
 **Data Radar**: the Trends page's Data tools section: data category tables of open-source repos with 1,000+ stars ranked by Star Gain from a weekly GitHub search over data topics. _Avoid_: Data trends, data watchlist.
 
-**Signal**: a paragraph of the Trends page's Signals: an argument from code-computed figures, with its Readings in plain text. _Avoid_: Trend, insight.
+**Signal**: a paragraph of the Trends page's Signals: a short news story on code-computed figures, with a bold headline that states a fact. _Avoid_: Trend, insight.
 
-**Reading**: a sentence of interpretation in a Signal or the Weekly Diff; only the Weekly Diff sets it in italics. _Avoid_: Takeaway, analysis.
+**Reading**: a sentence of interpretation in the Weekly Diff, set in italics. A Signal states what its figures prove instead. _Avoid_: Takeaway, analysis.
 
 **Cross-source Match**: the judgment that an OpenRouter app, npm package and repo are the same product. _Avoid_: Match (bare), link.

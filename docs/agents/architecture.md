@@ -79,7 +79,7 @@ A weekly run: `WEEKLY_REPORT_WEEKDAY` (Monday, UTC) or `DIGEST_FORCE_WEEKLY=1`. 
 
 - `pnpm tsx scripts/replay.ts <YYYY-MM-DD> [--recording <file>] [--live-jev] [--publish [--push] [--notify]]`: rebuilds a recorded day in a temporary worktree; outputs under `.scratch/replay/<date>/`.
 - `pnpm tsx scripts/regen-highlights.ts [YYYY-MM-DD] [--notify]`: rebuilds a day's `highlights.json` without an LLM call.
-- `node --env-file=.env --import tsx scripts/trends-prose.ts <YYYY-MM-DD>... [--facts] [--out <folder>]`: writes a published Trends page's Highlights and Signals again with today's prompt and facts, beside the published ones, under `dist/trends-prose/`; the page is not changed. `--facts` prints the facts block without an LLM call. `--fill-state` calls no model either: it adds the pages' star gains and model tokens to `digests/trending-state.json` for a date that has none.
+- `node --env-file=.env --import tsx scripts/trends-prose.ts <YYYY-MM-DD>... [--facts] [--out <folder>]`: writes a published Trends page's Highlights and Signals again with today's prompt, facts and news, beside the published ones, under `dist/trends-prose/`; the page is not changed. `--facts` prints the facts and news blocks without an LLM call. `--fill-state` calls no model either: it adds the pages' star gains and model tokens to `digests/trending-state.json` for a date that has none.
 - `pnpm tsx scripts/rejudge-research.ts [YYYY-MM-DD] [--dry-run]`: re-scores saved research entries with Jev's ArXiv questions.
 - `.scratch/weekly-diff/article.ts`: Weekly Diff lab; output under `.scratch/weekly-diff/<date>/`.
 - `scripts/jev-lab.ts`: Data & AI Policy Jev lab; output under `.scratch/ai-policy/lab/`.

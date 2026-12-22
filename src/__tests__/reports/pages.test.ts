@@ -1,3 +1,4 @@
+import type { Candidate } from "../../reports/candidates.ts";
 import { entryAnchor, numberEntries, type EntryIndex } from "../../reports/entries.ts";
 import fs from "node:fs";
 import os from "node:os";
@@ -234,7 +235,7 @@ describe("buildTrendsReport", () => {
     expect(prose).toMatch(/- Data tools: largest star gain: \[d\/engine\]/);
   });
 
-  it("gives the prose call last week's figures, and keeps the digest's own items out of its prompt", async () => {
+  it("gives the prose call last week's figures, and the digest's own items on its projects", async () => {
     generateBody.mockReset();
     const DATE = "2026-10-26";
     const signal = "**[d/engine](https://github.com/d/engine) sped up.** This suggests interest.";
@@ -252,24 +253,23 @@ describe("buildTrendsReport", () => {
         gains: { [earlier]: { "d/engine": 7 }, [DATE]: { "d/engine": 700 } },
       },
     };
-    const release = {
-      kind: "release" as const,
-      title: "Engine 2.0",
-      url: "https://github.com/d/engine/r",
+    const url = "https://github.com/d/engine/releases/tag/2";
+    const release = { page: "data-stack", kind: "release", source: "d/engine", title: "Engine 2.0", url };
+    const day = {
       date: DATE,
+      candidates: [{ ...release, published: `${DATE}T00:00:00Z`, text: "A new planner." } as Candidate],
+      pages: { "data-stack": `## Releases\n\n- [Engine 2.0](${url})\n` },
     };
     const content = (await build({
       trending: { ...data, report },
-      context: new Map([["d/engine", [release]]]),
+      days: [day],
     }))!.content;
     const prose = generateBody.mock.calls.map((c) => c[0] as string).find(isProse)!;
     expect(prose).toMatch(
       new RegExp(`\\+700.* stars in the 7 days to ${DATE}, against \\+7 in the 7 days to ${earlier}`),
     );
-    expect(prose).not.toContain("Engine 2.0");
-    expect(content).toContain(
-      `${signal}\n\nAlso in the digest: [Engine 2.0](https://github.com/d/engine/r), released ${DATE}.`,
-    );
+    expect(prose).toContain(`- ${DATE} · release: [Engine 2.0](${url}) — A new planner.`);
+    expect(content).toContain(`${signal}\n\nAlso in the digest: [Engine 2.0](${url}), released ${DATE}.`);
   });
 
   /** The facts lines of the prose prompt for a page of 2026-10-26 with this Radar and state. */

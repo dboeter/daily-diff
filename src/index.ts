@@ -130,7 +130,7 @@ import {
   type LabsState,
 } from "./sources/labs.ts";
 import { fetchTrendingData, type TrendingData } from "./trending/compose.ts";
-import { CONTEXT_DAYS, repoContext } from "./trending/context.ts";
+import { CONTEXT_DAYS } from "./trending/context.ts";
 import { fetchModelCatalogDaily, type ModelCatalog } from "./sources/openrouter.ts";
 import { fetchHnData, pageDescription, type HnData, type HnStory } from "./sources/hn.ts";
 import { fetchArxivData, saveArxivState, type ArxivData } from "./sources/arxiv.ts";
@@ -1042,14 +1042,11 @@ async function main(): Promise<void> {
               // Both read the days before today: today's papers and stories are saved after the gate.
               papers: weekPapers(researchState, dateStr, since),
               stories: { rows: discussedRows, summaries: spottedSummaryMap },
-              context: repoContext(
-                loadWeek(
-                  { date: dateStr, candidates: [], pages: {} },
-                  undefined,
-                  daysBefore(dateStr, CONTEXT_DAYS),
-                ).days,
-                dateStr,
-              ),
+              days: loadWeek(
+                { date: dateStr, candidates: [], pages: {} },
+                undefined,
+                daysBefore(dateStr, CONTEXT_DAYS),
+              ).days,
             },
             utcStr,
             dateStr,

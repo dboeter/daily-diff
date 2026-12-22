@@ -8,7 +8,7 @@
  *   node --env-file=.env --import tsx scripts/trends-prose.ts <YYYY-MM-DD>... [--facts] [--out <folder>]
  *   pnpm tsx scripts/trends-prose.ts <YYYY-MM-DD>... --fill-state
  *
- * --facts prints the facts block and calls no model. --fill-state adds the pages' star gains and
+ * --facts prints the facts and news blocks and calls no model. --fill-state adds the pages' star gains and
  * model tokens to digests/trending-state.json where a date has none. The days run at the same time.
  */
 
@@ -18,8 +18,9 @@ import { daysBefore } from "../src/core/date.ts";
 import { FOOTER, reportFileIds, SECTIONS, TRENDS_REPORT } from "../src/core/strings.ts";
 import { writeTrendsProse } from "../src/reports/pages.ts";
 import type { NoHighlightRow } from "../src/reports/prompts-pages.ts";
-import { CONTEXT_DAYS, repoContext } from "../src/trending/context.ts";
+import { CONTEXT_DAYS } from "../src/trending/context.ts";
 import { trendsFacts, type FactsAppRow, type TrendsFactsInput } from "../src/trending/facts.ts";
+import { trendsNews } from "../src/trending/news.ts";
 import { trendsProseIssues } from "../src/trending/prose.ts";
 import { loadStarHistory, previousRunDate, saveStarHistory } from "../src/trending/rank.ts";
 import { loadWeek } from "../src/weekly/week.ts";
@@ -192,15 +193,17 @@ function fillState(dates: string[]): void {
   saveStarHistory(state);
 }
 
+const daysOf = (date: string) =>
+  loadWeek({ date, candidates: [], pages: {} }, undefined, daysBefore(date, CONTEXT_DAYS)).days;
+
 async function rewrite(date: string, out: string): Promise<void> {
   const saved = readPage(date);
-  const days = loadWeek({ date, candidates: [], pages: {} }, undefined, daysBefore(date, CONTEXT_DAYS)).days;
   const body = await writeTrendsProse({
     page: saved.page,
     dateStr: date,
     facts: factsOf(date, saved),
     noHighlight: saved.noHighlight,
-    context: repoContext(days, date),
+    days: daysOf(date),
     writer: weeklyWriter(),
   });
   const [before, after] = [proseOf(saved.markdown), proseOf(`\n${body}`)];
@@ -226,6 +229,9 @@ const out = outAt === -1 ? "dist/trends-prose" : args[outAt + 1]!;
 const dates = args.filter((a) => /^\d{4}-\d{2}-\d{2}$/.test(a));
 if (!dates.length) throw new Error("Give one or more dates (YYYY-MM-DD)");
 if (args.includes("--facts"))
-  for (const d of dates) console.log(`== ${d}\n${trendsFacts(factsOf(d, readPage(d)))}\n`);
+  for (const d of dates) {
+    const facts = trendsFacts(factsOf(d, readPage(d)));
+    console.log(`== ${d}\n${facts}\n\nNews:\n${trendsNews(daysOf(d), d, facts)}\n`);
+  }
 else if (args.includes("--fill-state")) fillState(dates);
 else await Promise.all(dates.map((d) => rewrite(d, out)));

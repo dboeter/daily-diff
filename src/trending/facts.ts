@@ -132,12 +132,16 @@ function gainFacts({ tables, date, previousDate }: TrendsFactsInput, data: boole
     if (slower.length) out.push(`${F.gainSlower(half, window, earlier, paces(slower, MAX_SLOWER))}.`);
   }
 
-  // One fact for the half, so the prose has one sentence on it.
+  // One fact for the half, so the prose has one sentence on it. A project whose gain was not
+  // measured may have moved, so nothing is said of a group that holds one.
+  const measured = (t: TrendsFactsInput["tables"][number]) => t.rows.every(hasGain);
+  const allMeasured = own.every(measured);
+  if (!leader && !allMeasured) return out;
   if (!leader) return [...out, `${F.quiet(half, F.quietNoGain(window))}.`];
   const quiet: string[] = [];
   const relative = rows.filter((r) => r.relative !== null);
   const middle = relative.length ? median(relative.map((r) => r.relative!)) : QUIET_MEDIAN;
-  if (middle < QUIET_MEDIAN) {
+  if (allMeasured && middle < QUIET_MEDIAN) {
     const standouts = relative.filter((r) => r.relative! >= QUIET_FLOOR);
     const floor = share(QUIET_FLOOR, 1);
     const except = standouts.length
@@ -145,7 +149,7 @@ function gainFacts({ tables, date, previousDate }: TrendsFactsInput, data: boole
       : F.quietNone(floor, grown(leader));
     quiet.push(F.quietHalf(fmtPercent(middle).replace(/^\+/, ""), window, except));
   }
-  const still = own.flatMap((t) => {
+  const still = own.filter(measured).flatMap((t) => {
     const top = t.rows.filter(hasGain).sort((a, b) => b.gain - a.gain)[0];
     if (!top || top.gain >= QUIET_TABLE_STARS) return [];
     const name = tableName(t.title);
