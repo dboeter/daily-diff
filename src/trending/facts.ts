@@ -261,10 +261,15 @@ function modelFacts({ models, date, previous }: TrendsFactsInput["openrouter"]):
   if (totalBefore > 0) {
     const others = (all: number, own: number) => formatTokens(all - own);
     const own = tokens(ofProvider(models, provider));
+    const onlyIn = (list: FactsModel[], than: FactsModel[]) =>
+      tokens(list.filter((m) => providerOf(m.slug) !== provider && !than.some((o) => o.slug === m.slug)));
+    const [left, joined] = [onlyIn(previous.models, models), onlyIn(models, previous.models)];
     out.push(
       F.modelTotal(days, `${formatTokens(totalBefore)} → ${formatTokens(total)}`) +
         (ownBefore > 0 && total > own && totalBefore > ownBefore
-          ? F.modelOthers(provider, `${others(totalBefore, ownBefore)} → ${others(total, own)}`)
+          ? F.modelOthers(provider, `${others(totalBefore, ownBefore)} → ${others(total, own)}`) +
+            (left > 0 ? F.modelsLeftList(formatTokens(left)) : "") +
+            (joined > 0 ? F.modelsJoinedList(formatTokens(joined)) : "")
           : "") +
         ".",
     );

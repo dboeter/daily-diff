@@ -74,7 +74,7 @@ import {
 } from "../trending/rank.ts";
 import { trendsFacts, type FactsAppRow, type TrendsFactsInput } from "../trending/facts.ts";
 import { withRepoContext, type RepoContext } from "../trending/context.ts";
-import { continuesSignal, trendsProseIssues } from "../trending/prose.ts";
+import { continuesSignal, sameShape, trendsProseIssues } from "../trending/prose.ts";
 import {
   AGENTS_HIGHLIGHTS_FOCUS,
   MODELS_HIGHLIGHTS_FOCUS,
@@ -225,6 +225,7 @@ async function writtenOr<T>(
   prompt: string,
   fallback: T,
   maxTokens?: number,
+  onReroute?: () => void,
 ): Promise<string | T> {
   if (writer) {
     console.log(`  [${tag}] Calling the writer...`);
@@ -232,6 +233,7 @@ async function writtenOr<T>(
       return await generateBody(prompt, LLM_TOKENS_WRITER, tag, writer);
     } catch (err) {
       markLlmRerouted(tag);
+      onReroute?.();
       warnStep(
         `[${tag}] The writer's call failed, the run's own model writes it: ${String(err).split("\n")[0]}`,
       );
@@ -242,7 +244,8 @@ async function writtenOr<T>(
 
 /**
  * The Trends prose after the writer's own check of its claims (`buildTrendsCheckPrompt`). The draft
- * stands when there is no writer, when the check fails, and when its answer lost a part of the page.
+ * stands when there is no writer, when the check fails, and when its answer is not the same page
+ * with other words (`sameShape`).
  */
 async function checkedClaims(
   draft: string,
@@ -255,9 +258,8 @@ async function checkedClaims(
   try {
     const prompt = buildTrendsCheckPrompt(draft, page, facts);
     const checked = await generateBody(prompt, LLM_TOKENS_WRITER, "trends-check", writer);
-    const parts = [`## ${SECTIONS.highlights}`, TABLES_MARKER, `## ${SECTIONS.signals}`];
-    if (parts.every((part) => checked.split(part).length === 2)) return checked;
-    warnStep("[trends] The check's answer lost a part of the page: the draft stands");
+    if (sameShape(draft, checked, `${page}\n${facts}`)) return checked;
+    warnStep("[trends] The check's answer is not the draft with corrections: the draft stands");
   } catch (err) {
     markLlmRerouted("trends-check");
     warnStep(`[trends] The check of the claims failed, the draft stands: ${String(err).split("\n")[0]}`);
@@ -329,6 +331,7 @@ export interface TrendsProseInput {
 export async function writeTrendsProse(input: TrendsProseInput): Promise<string> {
   const { page, dateStr, noHighlight, context, writer } = input;
   const facts = trendsFacts(input.facts);
+  let checker = writer;
   const draft = await writtenOr(
     writer,
     "trends",
@@ -340,10 +343,12 @@ export async function writeTrendsProse(input: TrendsProseInput): Promise<string>
     ),
     null,
     LLM_TOKENS_LISTING,
+    // A writer that just failed is not asked again: its retries take minutes.
+    () => (checker = null),
   );
   const tables = `---\n\n${page}\n\n---`;
   if (draft === null) return spliceTables(`## ${SECTIONS.highlights}\n\n${MSG.summaryFailed}`, tables);
-  const prose = await checkedClaims(draft, page, facts, writer);
+  const prose = await checkedClaims(draft, page, facts, checker);
   // Signed first: a Highlight opened with the sign but no marker is a bullet only after it.
   // Tightened, not capped: the prompt's own limit stands for Trends.
   const checked = checkTrendsLinks(

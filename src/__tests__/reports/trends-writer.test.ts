@@ -105,7 +105,6 @@ describe("buildTrendsReport's writer", () => {
       ["trends-hf-summaries", "ok"],
       ["trends", "rerouted"],
       ["trends", "ok"],
-      ["trends-check", "rerouted"],
     ]);
     expect(llmStats).toEqual({ attempted: 2, failed: 0 });
   });

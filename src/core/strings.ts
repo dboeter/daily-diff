@@ -522,6 +522,10 @@ export const TRENDS_FACTS = {
   modelTotal: (days: string, change: string) =>
     `OpenRouter models: all listed models together, tokens ${days}: ${change}`,
   modelOthers: (provider: string, change: string) => `; without ${provider}'s models: ${change}`,
+  /** Both lists hold the top models only, so these tokens left or joined the list, not the market. */
+  modelsLeftList: (tokens: string) =>
+    `; ${tokens} of the earlier figure is of models no longer listed, which are not necessarily less used`,
+  modelsJoinedList: (tokens: string) => `; ${tokens} of the later figure is of models not listed before`,
   modelChanges: (days: string) => `OpenRouter models listed both times, tokens ${days}`,
   modelReplaced: (provider: string, days: string, fresh: string, before: string, now: string) =>
     `OpenRouter models: ${provider}, ${days}: newly listed: ${fresh}; all its listed models together: ${before} → ${now}`,

@@ -239,7 +239,7 @@ describe("trendsFacts: models", () => {
       "ds's models hold 80% of the tokens of the models listed on 2026-12-20, against 53% on 2026-12-13.",
     );
     expect(facts).toContain(
-      "all listed models together, tokens on 2026-12-13 → on 2026-12-20: 160.00T → 200.00T; without ds's models: 76.00T → 40.00T.",
+      "all listed models together, tokens on 2026-12-13 → on 2026-12-20: 160.00T → 200.00T; without ds's models: 76.00T → 40.00T; 6.00T of the earlier figure is of models no longer listed, which are not necessarily less used.",
     );
     expect(facts).toContain(
       "ds, on 2026-12-13 → on 2026-12-20: newly listed: [ds/new](https://openrouter.ai/ds/new) at 110.00T; all its listed models together: 84.00T → 160.00T.",

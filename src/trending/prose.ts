@@ -23,11 +23,50 @@ const ITALICS = /(?<!\*)\*[^*\s][^*]*\*(?!\*)|(?<!\w)_[^_\s][^_]*_(?!\w)/;
 const plain = (text: string) => text.replace(/\[[^\]]*\]\([^)]*\)|\b\d{4}-\d{2}-\d{2}\b/g, "");
 
 /**
- * Whether a paragraph goes on with the Signal before it: a Signal opens in bold, so a list or a
- * plain paragraph after one is still its argument, unless it is the paragraph on a quiet part.
+ * Whether a paragraph goes on with the Signal before it: a Signal opens in bold and the paragraph on
+ * a quiet part with its fixed words, so a list or a plain paragraph after either belongs to it.
  */
 export const continuesSignal = (signal: string, paragraph: string): boolean =>
-  signal.startsWith("**") && !/^(?:\*\*|#)/.test(paragraph) && !paragraph.startsWith(TRENDS_FACTS.quietLead);
+  (signal.startsWith("**") || signal.startsWith(TRENDS_FACTS.quietLead)) &&
+  !/^(?:\*\*|#)/.test(paragraph) &&
+  !paragraph.startsWith(TRENDS_FACTS.quietLead);
+
+/**
+ * Whether the claim check's answer is the draft with other words: the same headings and marker in
+ * the same order, as many Highlights and bold openings, no paragraph or unlinked paragraph more, no
+ * link lost and none from outside `source`. So no code fence, preface, closing remark or cut answer
+ * is published; a list made prose and two quiet paragraphs made one still pass.
+ */
+export function sameShape(draft: string, checked: string, source: string): boolean {
+  const shape = (text: string) => {
+    const lines = text.trim().split(/\r?\n/);
+    const blocks = section(text, SECTIONS.signals)
+      .split(/\n{2,}/)
+      .filter((b) => b.trim());
+    return {
+      frame: lines.filter((l) => /^(?:#|<!--|```)/.test(l)).join("\n"),
+      highlights: section(text, SECTIONS.highlights)
+        .split("\n")
+        .filter((l) => l.trim()).length,
+      openings: blocks.filter((b) => b.startsWith("**")).length,
+      blocks: blocks.length,
+      unlinked: blocks.filter((b) => !b.includes("](")).length,
+      links: new Set([...text.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]!)),
+    };
+  };
+  const [a, b] = [shape(draft), shape(checked)];
+  return (
+    checked.trimStart().startsWith("## ") &&
+    a.frame === b.frame &&
+    a.highlights === b.highlights &&
+    a.openings === b.openings &&
+    b.blocks > 0 &&
+    b.blocks <= a.blocks &&
+    b.unlinked <= a.unlinked &&
+    [...a.links].every((l) => b.links.has(l)) &&
+    [...b.links].every((l) => a.links.has(l) || source.includes(`](${l})`))
+  );
+}
 
 function section(prose: string, heading: string): string {
   const [, body = ""] = prose.split(`## ${heading}\n`);

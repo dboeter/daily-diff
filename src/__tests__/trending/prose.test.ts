@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { trendsProseIssues } from "../../trending/prose.ts";
+import { continuesSignal, sameShape, trendsProseIssues } from "../../trending/prose.ts";
 
 const prose = (highlights: string, signals: string) =>
   `## Highlights\n\n${highlights}\n\n<!-- tables -->\n\n## Signals\n\n${signals}\n`;
@@ -87,5 +87,43 @@ describe("trendsProseIssues", () => {
       "Italics: *This suggests a dip.*",
     ]);
     expect(trendsProseIssues(prose("- [a](https://a) _rose_.", text))).toEqual(["Italics: _rose_"]);
+  });
+});
+
+describe("sameShape", () => {
+  const signal = "**[b](https://b) took most.** So it did.";
+  const quiet = "Little moved in data tools: [c](https://c) led.";
+  const draft = prose("- [a](https://a) rose.\n- [d](https://d) fell.", `${signal}\n\n${quiet}`);
+  const same = (checked: string, from = draft) => sameShape(from, checked, "| [e](https://e) |");
+
+  it("takes other words, a link of the page, a list made prose and two quiet paragraphs made one", () => {
+    expect(same(draft)).toBe(true);
+    expect(same(draft.replace("took most", "probably took some"))).toBe(true);
+    expect(same(draft.replace("So it did.", "[e](https://e) did."))).toBe(true);
+    const listed = draft.replace("So it did.", "Others:\n\n- x fell.");
+    expect(same(draft, listed)).toBe(true);
+    expect(same(draft, `${draft}\nLittle moved in Streaming.\n`)).toBe(true);
+  });
+
+  it.each([
+    ["a code fence", `\`\`\`markdown\n${draft}\`\`\``],
+    ["a preface", `Here is the corrected prose:\n\n${draft}`],
+    ["a closing remark", `${draft}\nCorrections made: I changed one word.`],
+    ["no Signals", draft.split("**[b]")[0]!],
+    ["a Signal less", draft.replace(`${signal}\n\n`, "")],
+    ["a Highlight less", draft.replace("\n- [d](https://d) fell.", "")],
+    ["a lost link", draft.replace("[b](https://b)", "b")],
+    ["a link from outside the page", draft.replace("So it did.", "[z](https://z) did.")],
+    ["the marker in backticks", draft.replace("<!-- tables -->", "`<!-- tables -->`")],
+    ["deeper headings", draft.replace(/^## /gm, "### ")],
+  ])("refuses an answer with %s", (_, checked) => {
+    expect(same(checked)).toBe(false);
+  });
+});
+
+describe("continuesSignal", () => {
+  it("keeps a second paragraph with the quiet part, and starts a new Signal at bold text", () => {
+    expect(continuesSignal("Little moved in data tools.", "That suggests a steady week.")).toBe(true);
+    expect(continuesSignal("Little moved in data tools.", "**[b](https://b) fell.**")).toBe(false);
   });
 });
