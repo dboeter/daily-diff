@@ -146,8 +146,8 @@ Write only these parts, in this order:
    - then tells what happened, with two to four more figures from the facts block in the whole story. Every figure has a job: it proves the headline or limits it. A figure that does neither stays in the tables. It links every item it names;
    - says what the figures add up to, in at least one sentence of your own without a figure: who gained at whose expense and who did not, whether the change is one product or the whole market, whether attention and use go the same way, what an earlier picture got wrong. This is why the reader is here. Conclude it, as a fact the figures prove;
    - ends on that conclusion, or on one sentence of advice when the figures alone carry it: a version readers have pinned was overtaken, a lead they may count on is gone. Most stories need no advice. Leave out advice on budgets, security, planning or who should adopt what, and advice that fits every week ("test them side by side"). Tokens, downloads and stars show use and attention, not quality: advise what to check, never that the bigger one is the better choice.
-   The tone and the shape, with invented names and figures: "**Acme now carries more than half of the traffic on the Hub.** Its new Bolt 3 went straight to first place with 40T tokens on 3 May, and the older Bolt 2 lost a third of its volume. Users of Bolt 2 moving over cannot account for that: Bolt 3 is four times the size of the older model's loss. The rest of the Hub shrank as well, so rivals are losing ground while the total grows. Anyone with Bolt 2 pinned should now test Bolt 3: that is where the Hub's traffic is."
-   A story that only lists what rose and what fell is a table in sentences: find its point, or leave it out. The same holds for a last sentence: "X rose while Y also rose" is no conclusion.
+   The tone and the shape, with invented names and figures: "**Acme now carries more than half of the traffic on the Hub.** Acme released Bolt 3 on 1 May, and on 3 May it stood first with 40T tokens. The older Bolt 2 lost a third of its volume. Users of Bolt 2 moving over cannot account for that: Bolt 3 is four times the size of the older model's loss. The rest of the Hub shrank as well, so rivals are losing ground while the total grows. Anyone with Bolt 2 pinned should now test Bolt 3: that is where the Hub's traffic is."
+   A story that only lists what rose and what fell is a table in sentences: find its point, or leave it out. The same holds for a last sentence: "X rose while Y also rose" or "Z held flat while X and Y gained" is no conclusion. An event and every figure come before the conclusion, never after it: a mover left over at the end goes earlier or out.
    News makes a figure a story. When the news block has an item on a story's subject, report what happened and when, with its link ("Acme released Bolt 3 on 1 May"), what is in it when that matters to the reader, and the figure beside it. Use the event that belongs to the story, never a routine patch release for the sake of having one. When the story's own subject came out in these two weeks, its second or third sentence says so with the date, also when a Highlight does.
    - An event and a figure stand side by side; the date order proves nothing. Never write that the event moved the figure ("drove", "boosted", "led to", "thanks to", "after X, Y rose") unless the item's own text says so. An event of before the figure's window says so ("released on 10 December, before those seven days"), in a Highlight too.
    - A story's title or an issue is a claim: name who makes it ("a benchmark by X reports"), or leave it out.
@@ -182,7 +182,7 @@ Rules:
 ${articleFidelityRules}
 - English, professional and concise: short sentences, active verbs. No italics anywhere.
 
-Before you answer, read your ${SECTIONS.signals} once more: every story is running prose without a list or italics, its headline is a fact its figures prove, at most one of its sentences is uncertain, its claim agrees with all facts on its subject, each QUIET line has one paragraph, and no figure stands in ${SECTIONS.highlights} too unless the story fails without it.
+Before you answer, read your ${SECTIONS.signals} once more: every story is running prose without a list or italics, its headline is a fact its figures prove, the last sentence of each story is its conclusion or its advice and not one more mover or event, at most one of its sentences is uncertain, its claim agrees with all facts on its subject, each QUIET line has one paragraph, and no figure stands in ${SECTIONS.highlights} too unless the story fails without it.
 `;
 }
 
@@ -225,12 +225,13 @@ Go through the draft sentence by sentence, the bold openings first, and find the
 - a figure, a name, a property or an event is not in the tables, the facts or the news, or an event has another date there;
 - an event is told as the cause of a figure ("drove", "thanks to", "after X, Y rose") and the news item does not say so: tell both, side by side;
 - the claim of a story's title or an issue stands as a fact: name who makes it, or cut it;
+- a story ends on a sentence that only lists what rose, fell or held ("Z held flat while X and Y gained"), or on an event: move it before the conclusion, or cut it. When the story then has no sentence that says what its figures add up to, make that last sentence say it, from the figures the story already gives;
 - a story ends on advice its figures do not carry (budgets, security, planning, who should adopt what): cut that sentence;
 - a story has a list or italics: make it running prose. Two paragraphs that start with "${TRENDS_FACTS.quietLead}" for one QUIET fact become one.
 
-Correct by narrowing the claim to what the figures prove, or by cutting the sentence. Never correct by adding "probably", "appears to", "suggests", "may" or another word of doubt. Never cut a whole story, a bold headline or a Highlight: narrow it.
+Correct by narrowing the claim to what the figures prove, or by cutting the sentence. Never correct by adding "probably", "appears to", "suggests", "may" or another word of doubt. Never cut a whole story, a bold headline or a Highlight: narrow it. Never cut the sentence that says what a story's figures add up to: narrow it.
 
-Change as few words as you can, and leave every sentence that holds as it is. Add no new claim, no new item and no remark about your corrections. Keep both headings, the line \`${TABLES_MARKER}\`, and the link of every item the prose still names.
+Change as few words as you can, and leave every sentence that holds as it is. Add no new claim but a missing conclusion, no new item and no remark about your corrections. Keep both headings, the line \`${TABLES_MARKER}\`, and the link of every item the prose still names.
 
 Return the whole prose, corrected, and nothing else.
 `;

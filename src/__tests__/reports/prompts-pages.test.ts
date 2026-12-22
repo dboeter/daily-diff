@@ -870,6 +870,12 @@ describe("buildTrendsCheckPrompt", () => {
     expect(p).toContain("cut the move and say what the figures do prove");
     expect(p).not.toContain("X probably took volume");
   });
+
+  it("keeps a story's conclusion, and cuts a list of movers after it (2026-12-21)", () => {
+    const p = buildTrendsCheckPrompt("DRAFT", "PAGE", "FACTS");
+    expect(p).toContain("Never cut the sentence that says what a story's figures add up to: narrow it");
+    expect(p).toContain("a story ends on a sentence that only lists what rose, fell or held");
+  });
 });
 
 describe("the Trends prose tells changes, not tables", () => {
@@ -882,6 +888,8 @@ describe("the Trends prose tells changes, not tables", () => {
     expect(p).toContain("the biggest one for this reader first");
     expect(p).toContain("A story that only lists what rose and what fell is a table in sentences");
     expect(p).toContain("Most stories need no advice");
+    expect(p).toContain("An event and every figure come before the conclusion, never after it");
+    expect(p).toContain("the last sentence of each story is its conclusion or its advice");
     expect(p).toContain("No italics anywhere");
     expect(p).toContain(
       '"The only one", "the one X that" and "all others" are claims about every member too',

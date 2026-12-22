@@ -41,7 +41,14 @@ describe("trendsProseIssues", () => {
     expect(trendsProseIssues(prose(`- ${text}.`, `**${text}.** This looks like a rise.`))).toEqual([]);
   });
 
-  it.each(["ranks #1 in the table", "across the 5 tables", "34 rows"])("finds the narration %j", (words) => {
+  it.each([
+    "ranks #1 in the table",
+    "across the 5 tables",
+    "34 rows",
+    // 2026-12-14, regenerated: "The tools this page follows on OpenRouter are not rising together".
+    "leads the tools this page follows",
+    "has no figure, which the page does not show",
+  ])("finds the narration %j", (words) => {
     expect(trendsProseIssues(prose(`- [a](https://a) ${words}.`, ""))).toEqual([
       expect.stringContaining("Table narration"),
     ]);

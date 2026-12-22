@@ -7,7 +7,7 @@
 import { SECTIONS, TRENDS_FACTS } from "../core/strings.ts";
 
 const NARRATION =
-  /\brows? \d+\b|\b\d+ (?:rows|tables)\b|\bin the tables?\b|\bcategory tables?\b|\b(?:the|this) (?:tables?|rows?) (?:shows?|lists?|has|have)\b|\bfacts block\b/i;
+  /\brows? \d+\b|\b\d+ (?:rows|tables)\b|\bin the tables?\b|\bcategory tables?\b|\b(?:the|this) (?:tables?|rows?) (?:shows?|lists?|has|have)\b|\bfacts block\b|\b(?:this|the) page (?:follows|tracks|lacks|does not (?:show|list|follow))\b/i;
 /**
  * A number with a unit ("110.12T", "2.2×", "70%"), a grouped one ("19,558") or a plain one of two or
  * three digits ("722 stars"), without its sign. Not the "30" of "30 days", which is a window, nor
