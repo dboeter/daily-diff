@@ -1,9 +1,5 @@
 {
   "reported": {
-    "release:duckdb/duckdb@v2.0.1": "2026-11-21",
-    "release:open-metadata/OpenMetadata@2.0.9-release": "2026-11-21",
-    "post:duckdb.org/2026/11/20/announcing-duckdb-201.html": "2026-11-21",
-    "post:medium.com/snowflake/build-a-real-time-kinesis-to-snowflake-iceberg-pipeline-with-snowpipe-streaming-high-performance-dd44dc9b7ce5": "2026-11-21",
     "release:delta-io/delta-rs@python-v1.7.0": "2026-11-23",
     "release:databricks/terraform-provider-databricks@v1.145.0": "2026-11-24",
     "release:PrefectHQ/prefect@3.9.5": "2026-11-25",
@@ -87,6 +83,9 @@
     "release:dagster-io/dagster@1.13.35": "2026-12-19",
     "post:jack-vanlightly.com/blog/2026/12/18/what-i-found-running-specular-on-apache-kafka-consumer-groups": "2026-12-19",
     "post:getdbt.com/blog/unstructured-data-ai-dag": "2026-12-19",
-    "post:jack-vanlightly.com/blog/2026/12/19/what-i-found-running-specular-on-apache-iceberg-core": "2026-12-20"
+    "post:jack-vanlightly.com/blog/2026/12/19/what-i-found-running-specular-on-apache-iceberg-core": "2026-12-20",
+    "release:apache/arrow@apache-arrow-27.0.0": "2026-12-22",
+    "post:jack-vanlightly.com/blog/2026/12/20/what-i-found-running-specular-on-debezium": "2026-12-22",
+    "post:dagster.io/blog/what-breaks-in-an-airflow-3-upgrade": "2026-12-22"
   }
 }

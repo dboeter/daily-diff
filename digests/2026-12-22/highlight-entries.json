@@ -1,0 +1,24 @@
+{
+  "data-platforms": [
+    {"text":"Databricks Lakehouse//RT Public Preview users face changed regex patterns and results as it gradually adopts Java semantics; lookarounds and backreferences now work.","entry":"e1dki5w8"},
+    {"text":"MLflow users face breaking authorization, credential, execution and API behavior changes in v3.19.0, which requires Python 3.11 or newer.","entry":"e1edpxu3"},
+    {"text":"Python applications using mssql-python 1.20.0 gain generally available native SQL Server float32/float16 vector support, bulk copy and Arrow, without JSON strings.","entry":"e11z3v90"}
+  ],
+  "data-stack": [
+    {"text":"Apache Arrow users gain the major 27.0.0 release.","entry":"e1b7wd9s"}
+  ],
+  "ai-agents": [
+    {"text":"Claude Code v2.1.354–v2.1.355 defaults Opus 5.6 and Sonnet 5.6 on most plans and providers with 1M context, and changes the default Opus to one requiring data retention unless the organization is confirmed for zero data retention.","entry":"e14x2ovf"},
+    {"text":"An issue reports that a Codex Desktop MSIX update leaves every command execution and the Computer Use kernel failing with CreateProcessWithLogonW failed: 3 in the elevated Windows sandbox when launched from WindowsApps.","entry":"eu9kwji"},
+    {"text":"Oh My Pi v19.8.7–v19.8.9 allows agents to start without a model, requiring callers that read AgentState.model to handle undefined or use Agent.requireModel.","entry":"e1wlnszl"}
+  ],
+  "ai-models": [
+    {"text":"Anthropic's Claude Opus 5.6 is listed on OpenRouter with a 1M-token context window, succeeding Opus 5.5 at the same price.","entry":"egmr56l"},
+    {"text":"Anthropic's Claude Sonnet 5.6 is listed on OpenRouter with a 1M-token context window and the same per-token price as Sonnet 5.5.","entry":"excjs90"}
+  ],
+  "policy": [
+    {"text":"US Representatives Jacobs, Maloy and Beyer release a discussion draft of the SAFE AI Act (Inside Privacy).","entry":"eadivsr"},
+    {"text":"The Dutch consultation opens on a bill amending the Police Data Act (Wpg) and Judicial Data Act (Wjsg) (Internetconsultatie).","entry":"e12nl2pi"},
+    {"text":"An advice report on the Cloud and AI Development Act says municipalities and regions are badly needed for digital autonomy (Binnenlands Bestuur).","entry":"e56jiqx"}
+  ]
+}

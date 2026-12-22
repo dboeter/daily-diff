@@ -81,7 +81,9 @@
     "issue:anomalyco/opencode#72299": "2026-12-18",
     "issue:openai/codex#68860": "2026-12-19",
     "issue:openai/codex#69290": "2026-12-20",
-    "issue:openai/codex#61769": "2026-12-20"
+    "issue:openai/codex#61769": "2026-12-20",
+    "issue:openai/codex#69384": "2026-12-22",
+    "issue:openai/codex#69123": "2026-12-22"
   },
   "stages": {}
 }

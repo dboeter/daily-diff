@@ -1,0 +1,13 @@
+{
+"models": ["jev-1.14.0"],
+"rankedBy": "jev",
+"about_min": 0.65,
+"not_about": 3,
+"items": [
+{"id":"hn:51001491#claude-code","title":"Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals","project":"Claude Code","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.36},"decided":null},
+{"id":"hn:51001491#opencode","title":"Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals","project":"OpenCode","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.84},"decided":null},
+{"id":"devto:5288084#claude-code","title":"Why AGENTS.md fails at Accessibility (and How to give your AI Persistent Memory)","project":"Claude Code","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.29},"decided":null},
+{"id":"post:dagster.io/blog/what-breaks-in-an-airflow-3-upgrade#dagster","title":"Upgrade to Airflow 3 or Migrate to Dagster? We Timed Both","project":"Dagster","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.84},"decided":null},
+{"id":"post:jack-vanlightly.com/blog/2026/12/20/what-i-found-running-specular-on-debezium#iceberg","title":"What I found running Specular on Debezium","project":"Apache Iceberg","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.25},"decided":"2026-12-21"}
+]
+}

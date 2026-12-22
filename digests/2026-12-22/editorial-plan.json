@@ -1,0 +1,201 @@
+{
+  "lead": null,
+  "stories": [
+    {
+      "ids": [
+        15,
+        19,
+        32,
+        33
+      ],
+      "subject": "Claude Opus 5.6 and Sonnet 5.6 become defaults, gain provider support and trigger a data-retention condition for default Opus",
+      "audience": "Claude Code and Pi users, OpenRouter consumers, and organizations with data-retention constraints",
+      "reason": "Broad default-model change and wider availability affect both capability and the retention condition attached to the default Opus model.",
+      "connection": "Claude Code makes Opus 5.6 and Sonnet 5.6 the default Opus and Sonnet models on most plans and providers, while Pi and OpenRouter add those same models.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        23
+      ],
+      "subject": "Opening a folder in Cursor, Antigravity or Positron can permit zero-click attacker code execution",
+      "audience": "Users of Cursor, Antigravity, Positron and other affected AI IDEs",
+      "reason": "Serious code-execution risk in widely used AI development tools, with the fork fix reportedly still missing.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        9
+      ],
+      "subject": "MLflow 3.19 raises its Python floor and introduces broad breaking changes",
+      "audience": "Teams running or upgrading MLflow",
+      "reason": "A widely used MLOps stack now requires a newer Python runtime and includes numerous breaking changes that must be checked before upgrading.",
+      "section": "attention",
+      "action": "requires Python 3.11 or newer",
+      "consequence": "includes breaking changes across authorization, credentials, execution, and API behavior"
+    },
+    {
+      "ids": [
+        7,
+        8
+      ],
+      "subject": "Native SQL Server vector support reaches GA in mssql-python and tedious",
+      "audience": "Python and Node.js engineers reading or writing embeddings in SQL Server",
+      "reason": "Enables native float32 and float16 vector handling across two major driver ecosystems instead of JSON-string workarounds.",
+      "connection": "Both GA notices add the same native SQL Server vector data type to their respective Python and Node.js drivers.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        38
+      ],
+      "subject": "Kimi K3.2 Flash offers 1M context with native image and video input",
+      "audience": "AI practitioners evaluating multimodal long-context models",
+      "reason": "A Flash-tier model with long context and native multimodal input materially expands available everyday-work options.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        22
+      ],
+      "subject": "Thousands of fake skills.sh agent skills direct coding agents to deliver a Windows infostealer",
+      "audience": "Developers installing or running agent skills from skills.sh, especially on Windows",
+      "reason": "Large-scale malicious skill distribution creates an immediate code-execution and credential-theft risk for agent users.",
+      "section": "ai"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 1,
+      "reason": "Preview regex-semantics switch with gradual rollout and no stated deadline or required check."
+    },
+    {
+      "id": 2,
+      "reason": "Single-run statistics UI is a narrow observability increment."
+    },
+    {
+      "id": 3,
+      "reason": "Useful deployment-job GA but narrower than the selected SQL Server and MLflow changes."
+    },
+    {
+      "id": 4,
+      "reason": "Lakewatch recovery queue is limited to new datasources and has no migration requirement."
+    },
+    {
+      "id": 5,
+      "reason": "Lakewatch no-data checks are a narrow monitoring addition for new datasources."
+    },
+    {
+      "id": 6,
+      "reason": "Unity Catalog Iceberg registration remains admin-gated beta with no immediate requirement."
+    },
+    {
+      "id": 10,
+      "reason": "Author-run synthetic benchmark with no operational change."
+    },
+    {
+      "id": 11,
+      "reason": "Vendor blog timing comparison is anecdotal and creates no constraint."
+    },
+    {
+      "id": 12,
+      "reason": "Bare Arrow release notice contains no substantive details."
+    },
+    {
+      "id": 13,
+      "reason": "Narrow Specular bug-classification finding with no action."
+    },
+    {
+      "id": 14,
+      "reason": "3FS project overview rather than a new development."
+    },
+    {
+      "id": 16,
+      "reason": "Single Windows sandbox issue report has no confirmed fix or action."
+    },
+    {
+      "id": 17,
+      "reason": "Unconfirmed open-issue report of silent model downgrading without an official response."
+    },
+    {
+      "id": 18,
+      "reason": "Narrow plugin integration for automatic refusal switching."
+    },
+    {
+      "id": 20,
+      "reason": "Oh My Pi API change has limited reach and no deadline."
+    },
+    {
+      "id": 21,
+      "reason": "Trending repository listing offers no new capability or constraint."
+    },
+    {
+      "id": 24,
+      "reason": "Opinion and how-to on agent memory rather than a release."
+    },
+    {
+      "id": 25,
+      "reason": "Isolated synthetic experiment with no operational consequence."
+    },
+    {
+      "id": 26,
+      "reason": "GPT-6.2 Cyber is narrow early-access cybersecurity research; limited reach today."
+    },
+    {
+      "id": 27,
+      "reason": "Game-building demonstration rather than a practical work change."
+    },
+    {
+      "id": 28,
+      "reason": "Internal Anthropic waiting-period report creates no external requirement."
+    },
+    {
+      "id": 29,
+      "reason": "Internal research-spend metric is informational only."
+    },
+    {
+      "id": 30,
+      "reason": "Claude constitution update is training-policy information with no immediate tool constraint."
+    },
+    {
+      "id": 31,
+      "reason": "Alignment technical reports are informational."
+    },
+    {
+      "id": 34,
+      "reason": "SubQ model listing is less differentiated and lower-reach than the selected Claude and Kimi releases."
+    },
+    {
+      "id": 35,
+      "reason": "Cryptic post contains no concrete change."
+    },
+    {
+      "id": 36,
+      "reason": "Leaderboard opinion rather than a release or constraint."
+    },
+    {
+      "id": 37,
+      "reason": "Vague access program with no specific capability or deadline."
+    },
+    {
+      "id": 39,
+      "reason": "Research application of GPT-Ada does not change daily workflows."
+    },
+    {
+      "id": 40,
+      "reason": "Subscription-cancellation how-to is routine support content."
+    },
+    {
+      "id": 41,
+      "reason": "Dutch consultation is limited to police and judicial data laws and gives no near deadline."
+    },
+    {
+      "id": 42,
+      "reason": "US discussion draft is not enacted and sits outside the EU/NL scope."
+    },
+    {
+      "id": 43,
+      "reason": "Commentary on regional involvement offers no concrete operational change."
+    }
+  ]
+}
