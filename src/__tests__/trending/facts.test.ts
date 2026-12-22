@@ -132,7 +132,7 @@ describe("trendsFacts: star gains", () => {
     const none = trendsFacts(input({ tables: [{ title: "🌊 Streaming", data: true, rows: quiet }] }));
     expect(none).toMatch(/none grew 5% or more; largest gain: \[q\/a\]/);
     expect(none).toMatch(
-      /Also groups where little moved: Streaming \(largest gain: \[q\/a\]\([^)]*\), \+30\)/,
+      /Also groups where little moved, .*never "elsewhere"\): Streaming \(largest gain in this group: \[q\/a\]\([^)]*\), \+30\)/,
     );
     expect(trendsFacts(input({ tables: [{ title: "A", rows: [repo("b/a", 900, 0.2)] }] }))).not.toContain(
       "QUIET",

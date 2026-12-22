@@ -491,8 +491,9 @@ export const TRENDS_FACTS = {
   quietExcept: (floor: string, rows: string) => `the only ones that grew ${floor} or more: ${rows}`,
   quietNone: (floor: string, row: string) => `none grew ${floor} or more; largest gain: ${row}`,
   quiet: (half: string, parts: string) => `QUIET: ${half}: ${parts}`,
-  quietTables: (tables: string) => `groups where little moved: ${tables}`,
-  quietTable: (title: string, row: string) => `${title} (largest gain: ${row})`,
+  quietTables: (tables: string) =>
+    `groups where little moved, each with its own largest gain (other groups gained more, so never "elsewhere"): ${tables}`,
+  quietTable: (title: string, row: string) => `${title} (largest gain in this group: ${row})`,
   quietTableNoGain: (title: string) => `${title} (no project gained stars)`,
   apps: (source: string, unit: string, now: string, before: string) =>
     `${source} tools this page follows, ${unit} ${before} → ${now}`,
