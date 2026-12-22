@@ -16,6 +16,7 @@ import {
   REPORT_META,
   SECTIONS,
   MODELS_PAGE,
+  TRENDS_FACTS,
   TRENDS_REPORT,
   WEEKLY_REPORT,
   reportHeading,
@@ -63,13 +64,17 @@ import { saveTrendingVerdicts } from "../trending/classify.ts";
 import { saveMatchState } from "../trending/match.ts";
 import {
   isDataCategory,
+  lastWeekFigures,
   lastWeekKeys,
   previousRun,
+  previousRunDate,
   saveStarHistory,
   summaryRows,
   type Category,
 } from "../trending/rank.ts";
-import { trendsFacts } from "../trending/facts.ts";
+import { trendsFacts, type FactsAppRow, type TrendsFactsInput } from "../trending/facts.ts";
+import { withRepoContext, type RepoContext } from "../trending/context.ts";
+import { trendsProseIssues } from "../trending/prose.ts";
 import {
   AGENTS_HIGHLIGHTS_FOCUS,
   MODELS_HIGHLIGHTS_FOCUS,
@@ -119,7 +124,7 @@ import {
   TABLES_MARKER,
   tidyTrendsSummaries,
 } from "./summarized-table.ts";
-import { hfKeys, hfReleaseRows, type HfData } from "../sources/huggingface.ts";
+import { hfKeys, hfReleaseRows, type HfData, type HfRow } from "../sources/huggingface.ts";
 import type { ResearchPaper } from "../trending/research.ts";
 import { POLICY_STATE_FILE, type PolicyData, type PolicyItem } from "../policy/items.ts";
 import { POLICY_VERDICTS_FILE } from "../policy/relevance.ts";
@@ -180,6 +185,8 @@ export interface TrendsInput {
   papers: ResearchPaper[];
   /** The week's most discussed stories (`mostDiscussed`), summarized in main()'s Spotted call. */
   stories: { rows: StoryRow[]; summaries: Map<number, string> };
+  /** The releases and hot issues of the days before (`repoContext`), for the lines under the Signals. */
+  context?: RepoContext;
   /** null: no key, so the run's own model writes the page. A test passes its own. */
   writer?: LlmProvider | null;
 }
@@ -236,7 +243,7 @@ async function writtenOr<T>(
 /**
  * The Trends prose's link check: a Signals paragraph without a Markdown link is logged and
  * dropped while a linked one remains, so the section never goes empty; a Highlights bullet
- * without one is logged only. The prompt asks for links, and the free model left 2 of 3
+ * without one is logged only. The sentence on a quiet part of the page needs none. The prompt asks for links, and the free model left 2 of 3
  * Highlights and all but one Signal without one (2026-10-27 check).
  */
 export function checkTrendsLinks(prose: string): string {
@@ -263,7 +270,9 @@ export function checkTrendsLinks(prose: string): string {
     else open.push(n);
   });
   const textOf = (s: number[]) => s.map((n) => lines[n]!.trim()).join(" ");
-  const unlinked = signals.filter((s) => !hasLink(textOf(s)));
+  const unlinked = signals.filter(
+    (s) => !hasLink(textOf(s)) && !textOf(s).startsWith(TRENDS_FACTS.quietLead),
+  );
   for (const s of unlinked) console.log(`  [trends] Signal without a link: ${textOf(s).slice(0, 80)}`);
   if (!unlinked.length || unlinked.length === signals.length) return prose;
   const dropped = new Set(unlinked.flat());
@@ -275,6 +284,96 @@ export function checkTrendsLinks(prose: string): string {
   return `${prose.slice(0, at + TABLES_MARKER.length)}${tail.slice(0, h)}${heading}\n\n${body}\n`;
 }
 
+/** What the prose call and its checks need, from a built page or a saved one (`scripts/trends-prose.ts`). */
+export interface TrendsProseInput {
+  page: string;
+  dateStr: string;
+  facts: TrendsFactsInput;
+  noHighlight: readonly NoHighlightRow[];
+  context: RepoContext;
+  writer: LlmProvider | null;
+}
+
+/**
+ * The page with its Highlights and Signals: the prose call over the page and the code-computed
+ * facts, checked (`checkTrendsLinks`, `trendsProseIssues`), with the context lines code adds. A
+ * failed call leaves the notice under Highlights.
+ */
+export async function writeTrendsProse(input: TrendsProseInput): Promise<string> {
+  const { page, dateStr, noHighlight, context, writer } = input;
+  const prose = await writtenOr(
+    writer,
+    "trends",
+    buildTrendsProsePrompt(
+      page,
+      dateStr,
+      noHighlight.map((r) => r.name),
+      trendsFacts(input.facts),
+    ),
+    null,
+    LLM_TOKENS_LISTING,
+  );
+  const tables = `---\n\n${page}\n\n---`;
+  if (prose === null) return spliceTables(`## ${SECTIONS.highlights}\n\n${MSG.summaryFailed}`, tables);
+  // Signed first: a Highlight opened with the sign but no marker is a bullet only after it.
+  // Tightened, not capped: the prompt's own limit stands for Trends.
+  const checked = checkTrendsLinks(
+    dropNoHighlightRows(tidyHighlights(signListItems(prose), "trends", Infinity), noHighlight, "trends"),
+  );
+  for (const issue of trendsProseIssues(checked)) console.log(`  [trends] ${issue}`);
+  return spliceTables(withRepoContext(checked, context, dateStr), tables);
+}
+
+/** The facts' input: the rows the page shows, each beside its figure of the previous weekly run. */
+function trendsFactsInput(
+  { trending }: TrendsInput,
+  hfTableRows: readonly HfRow[],
+  dateStr: string,
+): TrendsFactsInput {
+  const report = trending.report;
+  const history = report?.nextStarHistory;
+  const gains = previousRun(history?.gains, dateStr) ?? {};
+  const figures = history?.figures?.[dateStr] ?? {};
+  const figuresBefore = history ? lastWeekFigures(history, dateStr) : new Map<string, number>();
+  const usage = previousRun(history?.modelUsage, dateStr);
+  const reportedBefore = history ? lastWeekKeys(history, dateStr) : new Set<string>();
+  const apps = (report?.radar ?? []).flatMap((r) =>
+    r.keys.flatMap((k): FactsAppRow[] => {
+      const key = k.toLowerCase();
+      const now = figures[key];
+      const source = key.startsWith("openrouter:") ? "OpenRouter" : "npm";
+      if (now === undefined) return [];
+      return [{ name: r.name, url: r.url, source, now, before: figuresBefore.get(key) ?? null }];
+    }),
+  );
+  const previousDate = previousRunDate(Object.keys(history?.reported ?? {}), dateStr);
+  return {
+    date: dateStr,
+    ...(previousDate !== undefined && { previousDate }),
+    apps,
+    tables: (report?.categories ?? []).map((c) => ({
+      title: TRENDS_REPORT.categoryTitles[c.category],
+      rows: c.rows.map((r) => ({ ...r, before: gains[r.fullName.toLowerCase()] ?? null })),
+      ...(isDataCategory(c.category) && { data: true }),
+    })),
+    openrouter: {
+      models: trending.openrouter.topModels,
+      date: trending.openrouter.topModelsDate,
+      ...(usage && {
+        previous: {
+          date: usage.date,
+          models: Object.entries(usage.tokens).map(([slug, tokens]) => ({ slug, tokens })),
+        },
+      }),
+    },
+    hf: hfTableRows.map((r) => ({
+      id: r.id,
+      url: r.url,
+      returning: hfKeys(r).some((k) => reportedBefore.has(k)),
+    })),
+  };
+}
+
 /**
  * The weekly Trends page: Highlights, Agents & coding tools (the Radar and
  * agent category tables), Data tools (the data radar's tables),
@@ -283,9 +382,9 @@ export function checkTrendsLinks(prose: string): string {
  * row summaries, the Hugging Face row summaries and the Research rows'
  * call (the Most discussed rows come summarized from main()'s Spotted call).
  * Second round: the prose call over the page rendered from them and the
- * code-computed comparisons (`trendsFacts`) writes Highlights and Signals,
- * checkTrendsLinks drops a Signal (a list item or paragraph) without a link, and spliceTables puts the
- * page between them; a row
+ * code-computed changes (`trendsFacts`) writes Highlights and Signals (`writeTrendsProse`),
+ * checkTrendsLinks drops a Signal (a list item or paragraph) without a link, code adds what the
+ * digest showed about a Signal's repositories, and spliceTables puts the page between them; a row
  * showing "—" is named to it as no Highlight. A failed summaries call shows the
  * descriptions (Hugging Face: task and size), a failed prose call the notice
  * under Highlights.
@@ -372,41 +471,14 @@ export async function buildTrendsReport(
   const noHighlight = unsummarizedRows(report, trendingSummaries, hfTableRows, hfSummaries);
   const tableRows = (pick: (c: Category) => boolean) =>
     (report?.categories ?? []).filter((c) => pick(c.category)).reduce((n, c) => n + c.rows.length, 0);
-  const prose = await writtenOr(
+  const body = await writeTrendsProse({
+    page,
+    dateStr,
+    facts: trendsFactsInput(input, hfTableRows, dateStr),
+    noHighlight,
+    context: input.context ?? new Map(),
     writer,
-    "trends",
-    buildTrendsProsePrompt(
-      page,
-      dateStr,
-      noHighlight.map((r) => r.name),
-      trendsFacts({
-        radar: report?.radar ?? [],
-        tables: (report?.categories ?? []).map((c) => ({
-          title: T.categoryTitles[c.category],
-          rows: c.rows,
-          ...(isDataCategory(c.category) && { data: true }),
-        })),
-        openrouter: { models: trending.openrouter.topModels, date: trending.openrouter.topModelsDate },
-        hf: hfTableRows,
-      }),
-    ),
-    null,
-    LLM_TOKENS_LISTING,
-  );
-  const body = spliceTables(
-    prose === null
-      ? `## ${SECTIONS.highlights}\n\n${MSG.summaryFailed}`
-      : // Signed first: a Highlight opened with the sign but no marker is a bullet only after it.
-        // Tightened, not capped: the prompt's own limit stands for Trends.
-        checkTrendsLinks(
-          dropNoHighlightRows(
-            tidyHighlights(signListItems(prose), "trends", Infinity),
-            noHighlight,
-            "trends",
-          ),
-        ),
-    `---\n\n${page}\n\n---`,
-  );
+  });
   const content = assembleReport(
     "trends",
     dateStr,

@@ -17,6 +17,7 @@ import {
   SECTIONS,
   SECURITY,
   SPOTTED,
+  TRENDS_FACTS,
   TRENDS_REPORT,
   currentReportId,
 } from "../core/strings.ts";
@@ -106,43 +107,53 @@ ${summaryOutputRule(rows.length)}
 /**
  * Weekly Trends, the second round: Highlights and Signals around the page
  * rendered from the first round's calls. The model places TABLES_MARKER where
- * spliceTables inserts the page. Signals rest on row figures: the row summaries are
- * written from descriptions without figures, so "summaries support it" let the model
- * build trends from shared wording (forced weekly run, 2026-10-27). Comparisons come
- * from `facts` (`trendsFacts`): derived by the model, they misread the tables.
+ * spliceTables inserts the page. Every comparison comes from `facts`
+ * (`trendsFacts`): derived by the model, they misread the tables. Up to
+ * 2026-12-21 a Signal had to quote one fact "as given", and the section retold
+ * the tables; now it states a change and closes with a marked reading, as the
+ * Weekly Diff article does. What the digest showed about a mover that week is
+ * added in code (`withRepoContext`) and never given here.
  */
 export function buildTrendsProsePrompt(
   pageMd: string,
   dateStr: string,
   /** Rows with neither a summary nor a description ("—"): the page says nothing about them, so no Highlight. */
   noSummaryNames: string[] = [],
-  /** `trendsFacts`: the comparisons computed in code from the tables' rows. */
+  /** `trendsFacts`: the changes and comparisons computed in code. */
   facts = "",
 ): string {
   return `You are the editor of a weekly trends report for data and AI practitioners: agents and coding tools, open-source data tools, models, research and the community's most discussed stories. Below is this week's page, week ending ${dateStr}. Its tables were selected and ranked in code from GitHub Trending (weekly), GitHub topic search, OpenRouter app and model rankings, npm downloads, Hugging Face, arXiv (ranked by relevance) and Hacker News, Lobste.rs and Dev.to. 🆕 before a name means created or listed in the last 14 days; 🔥 before a name means the item was also in last week's report.
 
+The reader has the tables on the same page. Your text is worth reading only for what the tables do not show at a glance: what changed since the previous page, how far apart things are, and what that suggests.
+
 ${pageMd || "(The page has no sections this week.)"}
-${facts ? `\nFacts computed in code from the tables above (each names its table, row and window):\n\n${facts}\n` : ""}
+${facts ? `\nFacts computed in code, from this page and the previous one:\n\n${facts}\n` : ""}
 ---
 
 Write only these parts, in this order:
 
-1. \`## ${SECTIONS.highlights}\` — 1-3 bullets on the most noteworthy items of the week for a data or AI engineer, most relevant first, across the page's sections. The ${TRENDS_REPORT.dataHeading} section weighs the same as the AI sections: the most noteworthy item can come from either.
+1. \`## ${SECTIONS.highlights}\` — 1-3 bullets on the most noteworthy items of the week for a data or AI engineer, most relevant first, across the page's sections. A Highlight says what happened and what the thing is, with at most two figures. The ${TRENDS_REPORT.dataHeading} section weighs the same as the AI sections: the most noteworthy item can come from either.
 2. The line \`${TABLES_MARKER}\` exactly once, on its own line. The page is inserted there.
-3. \`## ${SECTIONS.signals}\` — 100-300 words, 2-4 short paragraphs: what the tables' figures show, such as the largest star gains, rank moves against last week's page and the usage leaders. This is the one place for trend claims, and each Signal:
-   - opens with one fact from the facts block, as given, and links the rows that fact names; every other name and figure in it appears in those rows, and it lists no rows beyond them;
-   - rests on those rows' figures (stars gained, %, rank, tokens, downloads, likes), never on what their summaries, descriptions or titles have in common: three tools that all support Codex are not a signal;
-   - uses no trend verb the figures cannot show (dominates, is accelerating, is converging): one snapshot shows no change over time.
-   The Research table has no figures, so it gives no Signal. Fewer Signals beat an unsupported one. When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the Signals cover both.
+3. \`## ${SECTIONS.signals}\` — 2-4 short paragraphs, 100-250 words in all. This is the one place for trend claims. Each Signal:
+   - opens with one sentence in **bold** that states a change or a contrast in plain words, not a rank or a total, and claims nothing its figures do not show (one leader this week is not a "narrowing" without last week's figure);
+   - gives the two to four figures from the facts block that show it, and links every item it names;
+   - closes with one or two sentences in *italics*: your reading of those figures. Only the reading is in italics. Word it as a reading ("this suggests", "this looks like"), no stronger than its figures, and say what limits it when a figure covers one day, one marketplace or a few projects.
+   It uses no trend verb the figures cannot show (dominates, is accelerating, is converging): two dates show one change, not where it goes.
+   A Signal rests on figures, never on what summaries, descriptions or titles have in common: three tools that all support Codex are not a signal. The Research table has no figures, so it gives no Signal. Fewer Signals beat a weak one. When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the Signals cover both.
+   A fact marked QUIET is news too: write one short sentence for each such fact, a paragraph of its own that starts with "${TRENDS_FACTS.quietLead}" and links the exception or the largest gain it names. It needs no bold opening and no reading.
+
+Highlights and Signals do not repeat each other. A Signal is about a pattern over several items or two dates. When an item of a Highlight belongs to one, the Signal gives other figures about it.
 
 Rules:
 - ${NO_TITLE_RULE}
 - In ${SECTIONS.highlights}: ${goingAwayRule("bullet")} ${HIGHLIGHTS_PICK_RULE}${noSummaryNames.length ? `\n- These rows have no summary or description: no Highlight for them. ${noSummaryNames.map((t) => `"${t}"`).join(", ")}` : ""}
 - Do not reproduce or alter the tables, and write no other sections.
-- Each table gives its window in its intro line, and a claim keeps it, in Highlights too: OpenRouter usage is one day's snapshot, so say "on <its date>", never "this week".
-- Base every claim on the page. It shows descriptions, summaries and counts only, so do not describe releases, adoption or community reactions it does not show.
-- Mention only items that appear on the page, and link every item you mention: each Signal and each Highlight carries the link of every row it names.
-- Comparisons ("largest", "most", "leads", "nearly double", counts and shares such as "3 of the top 10") come only from the facts block, quoted as given, with its table and window. Compute none yourself, and compare no rows the facts block does not compare.
+- Never describe the page: no row numbers, no number of rows or tables, no "category tables", "the table shows" or "ranks #1 in the table". Write about the projects and models.
+- Never give a cause for a change ("because", "driven by", "after the release"): the page and the facts show that something moved, not why. When the cause matters, say that these figures do not show it.
+- A claim keeps its window, in Highlights too: OpenRouter model usage is one day's snapshot, so say "on <its date>", never "this week". OpenRouter tokens cover that marketplace only, not a tool's or a model's total use.
+- Base every claim on the page and the facts. They hold descriptions, summaries and counts only, so do not describe releases, adoption or community reactions they do not show.
+- Mention only items that appear on the page or in the facts, and link every item you mention: each Signal and each Highlight carries the link of every item it names.
+- Comparisons ("largest", "most", "leads", "nearly double", changes since the previous page, counts and shares) come only from the facts block, with their dates. Compute none yourself, and compare nothing the facts block does not compare.
 ${sourceFidelityRules()}
 - English, professional and concise.
 `;

@@ -644,6 +644,10 @@ export async function composeTrendingReport(
       ),
       ...(data.openrouter.topModels.length > 0 && {
         modelRanking: data.openrouter.topModels.map((m) => m.slug),
+        modelUsage: {
+          date: data.openrouter.topModelsDate,
+          tokens: Object.fromEntries(data.openrouter.topModels.map((m) => [m.slug, m.tokens])),
+        },
       }),
     }),
   };

@@ -456,41 +456,69 @@ export const REPORT_LABELS: Record<string, string> = {
   "ai-monthly": "AI Tools Monthly Digest",
 };
 
+/** The line code writes under a Signal about a repository the digest covered (`src/trending/context.ts`). */
+export const TRENDS_CONTEXT = {
+  lead: "Also in the digest:",
+  item: (link: string, kind: "release" | "hot-issue", date: string, earlier: boolean) =>
+    `${link}, ${kind === "release" ? "released" : "a hot issue shown on"} ${date}${earlier ? ", before these 7 days" : ""}`,
+};
+
 /**
  * Trends' facts block (`trendsFacts`, src/trending/facts.ts): the sentences code fills with the
- * figures it computed. `t` is the table's name, `at` a linked row with its position.
+ * figures it computed. They state changes and shares, never a row's place in a table: the prose
+ * quotes their wording, and "row 3" or "across the 5 category tables" came from here.
  */
 export const TRENDS_FACTS = {
-  radarTop: (t: string, source: string, what: string, at: string, figure: string) =>
-    `${t}, ${source} rows: most ${what} in the last 7 days: ${at}, ${figure}.`,
-  radarRise: (t: string, at: string, source: string, figure: string) =>
-    `${t}: largest rise against last week's page: ${at} (${source}), ${figure}.`,
-  radarNoRise: (t: string) =>
-    `${t}: no row rose against last week's page: every "vs previous week" figure is a fall or zero.`,
-  radarNoChange: (t: string) =>
-    `${t}: no row has a "vs previous week" figure, so no Radar row grew or fell against last week on this page.`,
-  radarUnits: (t: string) =>
-    `${t}: tokens, downloads and stars are different units; no Radar row is larger than a row of another source.`,
-  gainWindow: "stars gained in the last 7 days",
-  gainBoth: (where: string, window: string, row: string) =>
-    `${where} (${window}): largest absolute and largest relative gain: ${row}.`,
-  gainSplit: (where: string, window: string, abs: string, rel: string | null) =>
-    `${where} (${window}): largest absolute gain: ${abs}; largest relative gain: ${rel ?? "none (no row shows a %)"}.`,
-  gainAcross: (tables: number, rows: number, data = false) =>
-    `Across the ${tables} ${data ? "data tool" : "agent"} category tables (${rows} rows)`,
-  openRouterTitle: (t: string, date: string) => `${t} (one day's snapshot, on ${date})`,
-  openRouterRows: (t: string, rows: number) => `${t}: the table has ${rows} rows.`,
-  openRouterFirst: (t: string, at: string, tokens: string) => `${t}: #1 is ${at} with ${tokens} tokens`,
-  openRouterSecond: (at: string, tokens: string) => `; #2 is ${at} with ${tokens}`,
-  openRouterRatio: (ratio: string) => ` (#1 has ${ratio}× #2's tokens)`,
-  openRouterProviders: (t: string, top: number, listed: string) =>
-    `${t}: models per provider within the top ${top} (by the slug's provider prefix): ${listed}. ` +
-    `Counts are for the top ${top} only, not the whole table.`,
+  /** Opens the prose's sentence on a quiet part of the page, which needs no link and no reading. */
+  quietLead: "Little moved in",
+  /** `shared`: the days two 7-day windows have in common, when the previous page is under 7 days older. */
+  overlap: (previous: string, shared: number) =>
+    `The figures of last week are from the page of ${previous}: its 7 days and this page's share ${shared} days, so name both dates and never write "last week" or "the week before".`,
+  window: (date: string) => `in the 7 days to ${date}`,
+  gainLeader: (half: string, row: string, window: string) =>
+    `${half}: largest star gain: ${row} stars ${window}`,
+  against: (figure: string, window: string) => `, against ${figure} ${window}`,
+  gainNext: (ratio: string, row: string) => `; ${ratio}× the next largest, ${row}`,
+  gainShare: (percent: string) => `; ${percent} of all stars gained by the projects listed there`,
+  gainGrowth: (half: string, row: string) => `${half}: fastest growth: ${row}`,
+  gainFaster: (half: string, rows: string) => `${half}: gaining faster than on the previous page: ${rows}`,
+  gainSlower: (half: string, rows: string) => `${half}: gaining slower than on the previous page: ${rows}`,
+  quietHalf: (median: string, except: string) =>
+    `the median project's stars grew ${median} in 7 days; ${except}`,
+  quietExcept: (floor: string, rows: string) => `the only ones that grew ${floor} or more: ${rows}`,
+  quietNone: (floor: string, row: string) => `none grew ${floor} or more; largest gain: ${row}`,
+  quiet: (half: string, parts: string) => `QUIET: ${half}: ${parts}`,
+  quietTables: (tables: string) => `groups where little moved: ${tables}`,
+  quietTable: (title: string, row: string) => `${title} (largest gain: ${row})`,
+  apps: (source: string, unit: string, now: string, before: string) =>
+    `${source} tools this page follows, ${unit} ${before} → ${now}`,
+  appsGrew: (rows: string) => ` grew: ${rows};`,
+  appsFell: (rows: string) => ` fell: ${rows};`,
+  appsFlat: (rows: string) => ` about the same: ${rows};`,
+  appsScope: (source: string) =>
+    `The page follows some ${source} tools, not all: never call one of them the largest on ${source}.`,
+  appsGap: (source: string, first: string, second: string, now: string, before: string) =>
+    `Of the ${source} tools this page follows, ${first} is ahead of ${second} by ${now}; on the previous page the same gap was ${before}`,
+  appsGapReversed: (source: string, first: string, second: string, now: string, before: string) =>
+    `Of the ${source} tools this page follows, ${first} is ahead of ${second} by ${now}; on the previous page ${second} was ahead by ${before}`,
+  modelsScope: (now: string, before: string | undefined) =>
+    `OpenRouter model usage is one day's snapshot, on ${now}${before ? `; the previous one is of ${before}` : ""}. It lists the top models only.`,
+  modelFirst: (row: string, tokens: string) => `OpenRouter models: the most used is ${row}, ${tokens} tokens`,
+  modelRatio: (ratio: string, second: string, tokens: string) => `, ${ratio}× ${second} (${tokens})`,
+  modelShare: (provider: string, now: string, before: string | undefined) =>
+    `OpenRouter models: ${provider}'s models hold ${now} of the tokens of the models listed${before ? `, against ${before} in the previous snapshot` : ""}`,
+  modelReplaced: (provider: string, fresh: string, others: string, before: string, now: string) =>
+    `OpenRouter models: ${provider}: newly listed: ${fresh}; its models listed both times: ${others}; all its listed models together: ${before} → ${now}`,
+  modelRise: (rows: string) => `OpenRouter models: up five places or more: ${rows}`,
+  modelFall: (rows: string) => `OpenRouter models: down five places or more: ${rows}`,
+  modelNew: (rows: string) => `OpenRouter models: listed now, not in the previous snapshot: ${rows}`,
+  modelLeft: (rows: string) =>
+    `OpenRouter models: listed in the previous snapshot, no longer in the top: ${rows}`,
   /** A slug with no provider prefix (no "/"). */
-  openRouterNoProvider: "no provider prefix",
-  hfOrder: (t: string) =>
-    `${t}: rows are in the Hub's order by likes gained in the last 7 days, a figure the page does not show. ` +
-    `Likes is each model's total and Downloads its last 30 days: neither is a gain, so no row "gained" likes or downloads.`,
-  hfLeaders: (t: string, first: string, likes: string, downloads: string) =>
-    `${t}: #1 in the Hub's order is ${first}; most total likes: ${likes}; most downloads in 30 days: ${downloads}.`,
+  noProvider: "no provider prefix",
+  hfOrder:
+    "Hugging Face models are in the Hub's order by likes gained in the last 7 days, a figure the page does not show. " +
+    `Likes are totals and downloads cover 30 days: neither is a gain, so no model "gained" likes or downloads.`,
+  hfNew: (rows: string) => `Hugging Face trending: not on the previous page: ${rows}`,
+  hfStayed: (rows: string) => `Hugging Face trending: also on the previous page: ${rows}`,
 };

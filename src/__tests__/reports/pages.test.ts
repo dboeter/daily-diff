@@ -231,8 +231,44 @@ describe("buildTrendsReport", () => {
     // The prose call reads the data tables and their facts.
     const prose = generateBody.mock.calls.map((c) => c[0] as string).find(isProse)!;
     expect(prose).toContain(`### ${TRENDS_REPORT.categoryTitles.data_engines}`);
+    expect(prose).toMatch(/- Data tools: largest star gain: \[d\/engine\]/);
+  });
+
+  it("gives the prose call last week's figures, and keeps the digest's own items out of its prompt", async () => {
+    generateBody.mockReset();
+    const DATE = "2026-10-26";
+    const signal = "**[d/engine](https://github.com/d/engine) sped up.** *This suggests interest.*";
+    generateBody.mockImplementation(async (p: string) =>
+      isProse(p) ? `## Highlights\n\n- A.\n\n<!-- tables -->\n\n## Signals\n\n${signal}` : reply(p),
+    );
+    const engine = { ...githubRow(3, "d/engine", false), url: "https://github.com/d/engine", gain: 700 };
+    const earlier = new Date(Date.parse(DATE) - 7 * 86_400_000).toISOString().slice(0, 10);
+    const report = {
+      ...data.report!,
+      categories: [{ category: "data_engines" as const, rows: [engine] }],
+      nextStarHistory: {
+        repos: {},
+        reported: { [earlier]: [], [DATE]: [] },
+        gains: { [earlier]: { "d/engine": 7 }, [DATE]: { "d/engine": 700 } },
+      },
+    };
+    const release = {
+      kind: "release" as const,
+      title: "Engine 2.0",
+      url: "https://github.com/d/engine/r",
+      date: DATE,
+    };
+    const content = (await build({
+      trending: { ...data, report },
+      context: new Map([["d/engine", [release]]]),
+    }))!.content;
+    const prose = generateBody.mock.calls.map((c) => c[0] as string).find(isProse)!;
     expect(prose).toMatch(
-      /- 🗄️ Query engines & databases \(stars gained in the last 7 days\): .*\[d\/engine\]/,
+      new RegExp(`\\+700.* stars in the 7 days to ${DATE}, against \\+7 in the 7 days to ${earlier}`),
+    );
+    expect(prose).not.toContain("Engine 2.0");
+    expect(content).toContain(
+      `${signal}\n\nAlso in the digest: [Engine 2.0](https://github.com/d/engine/r), released ${DATE}.`,
     );
   });
 
@@ -2043,6 +2079,11 @@ describe("checkTrendsLinks", () => {
     expect(out).toContain("## Highlights\n\n- [A](https://a) rose.");
     expect(log).toHaveBeenCalledWith("  [trends] Signal without a link: Stars rose overall.");
     log.mockRestore();
+  });
+
+  it("keeps the sentence on a quiet part of the page without a link", () => {
+    const p = prose(["[a/b](https://x) gained most.", "Little moved in streaming tools."]);
+    expect(checkTrendsLinks(p)).toBe(p);
   });
 
   it("keeps every Signal when none has a link, so the section never goes empty", () => {

@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
-import { MSG, NO_HIGHLIGHT_NOTE, SECTIONS, SECURITY, TRENDS_REPORT } from "../../core/strings.ts";
+import {
+  MSG,
+  NO_HIGHLIGHT_NOTE,
+  SECTIONS,
+  SECURITY,
+  TRENDS_FACTS,
+  TRENDS_REPORT,
+} from "../../core/strings.ts";
 import type { ReleaseRow } from "../../reports/pages.ts";
 import {
   buildDataProsePrompt,
@@ -672,11 +679,11 @@ describe("source fidelity rules", () => {
 
   // 2026-10-27 forced weekly run: "DeepSeek's model family dominates", "half the OpenRouter top 20"
   // with MiniMax (a Hugging Face row only), and "harnesses are converging" from shared descriptions.
-  it("each Signal rests on a fact and its rows' figures, with no unsupported trend verb", () => {
+  it("each Signal rests on the facts' figures, with no unsupported trend verb", () => {
     expect(prompts.trends).toContain(
-      "links the rows that fact names; every other name and figure in it appears in those rows",
+      "figures from the facts block that show it, and links every item it names",
     );
-    expect(prompts.trends).toContain("never on what their summaries, descriptions or titles have in common");
+    expect(prompts.trends).toContain("never on what summaries, descriptions or titles have in common");
     expect(prompts.trends).toContain(
       "uses no trend verb the figures cannot show (dominates, is accelerating, is converging)",
     );
@@ -686,7 +693,7 @@ describe("source fidelity rules", () => {
 
   it("usage claims keep the table's window, in Highlights too", () => {
     expect(prompts.trends).toContain(
-      'in Highlights too: OpenRouter usage is one day\'s snapshot, so say "on <its date>", never "this week"',
+      'in Highlights too: OpenRouter model usage is one day\'s snapshot, so say "on <its date>", never "this week"',
     );
   });
 });
@@ -787,11 +794,10 @@ describe("buildTrendsProsePrompt", () => {
       [],
       "- Agent Tooling: largest absolute gain: [a/b](u).",
     );
-    expect(p).toContain("Facts computed in code from the tables above");
+    expect(p).toContain("Facts computed in code, from this page and the previous one");
     expect(p).toContain("- Agent Tooling: largest absolute gain: [a/b](u).");
     expect(p).toContain('Comparisons ("largest", "most"');
-    expect(p).toContain("come only from the facts block, quoted as given");
-    expect(p).toContain("opens with one fact from the facts block");
+    expect(p).toContain("come only from the facts block, with their dates");
     expect(buildTrendsProsePrompt("page", "2026-10-26")).not.toContain("Facts computed in code");
   });
 });
@@ -856,5 +862,21 @@ describe("dropNoHighlightRows", () => {
     expect(
       isGroupOrAbsenceBullet("- dbt-core 1.12, a minor version, drops Python 3.9: test before upgrading."),
     ).toBe(false);
+  });
+});
+
+describe("the Trends prose tells changes, not tables", () => {
+  const p = buildTrendsProsePrompt("## Data tools", "2026-12-21");
+
+  it("asks each Signal for a change, its figures and a marked reading, and forbids a cause", () => {
+    expect(p).toContain("opens with one sentence in **bold** that states a change or a contrast");
+    expect(p).toContain("closes with one or two sentences in *italics*: your reading of those figures");
+    expect(p).toContain("Never give a cause for a change");
+  });
+
+  it("bans table narration and a figure told twice, and asks for the quiet parts", () => {
+    expect(p).toContain("Never describe the page: no row numbers");
+    expect(p).toContain("Highlights and Signals do not repeat each other");
+    expect(p).toContain(`starts with "${TRENDS_FACTS.quietLead}"`);
   });
 });
