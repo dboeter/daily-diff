@@ -293,7 +293,7 @@ describe("buildTrendsReport", () => {
     });
     expect(prose).toMatch(/largest star gain: \[o\/fast\].* stars in the 7 days to 2026-10-26\./);
     expect(prose).not.toContain("against +7");
-    expect(prose).not.toContain("npm tools this page follows, downloads");
+    expect(prose).not.toContain("npm tools with figures, downloads");
     expect(prose).not.toContain("2026-10-11");
   });
 

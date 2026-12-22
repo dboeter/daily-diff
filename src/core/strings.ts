@@ -509,20 +509,20 @@ export const TRENDS_FACTS = {
   quietTable: (title: string, row: string) => `${title} (largest gain in this group: ${row})`,
   quietTableNoGain: (title: string) => `${title} (no project gained stars)`,
   apps: (source: string, unit: string, now: string, before: string) =>
-    `${source} tools this page follows, ${unit} ${before} → ${now}`,
+    `${source} tools with figures, ${unit} ${before} → ${now}`,
   appsGrew: (rows: string) => ` grew: ${rows};`,
   appsFell: (rows: string) => ` fell: ${rows};`,
   appsFlat: (rows: string) => ` about the same: ${rows};`,
   /** Named, so that "the only one that fell" is not said of tools whose change nobody measured. */
   appsUnknown: (source: string, unit: string, before: string, rows: string) =>
-    `${source} tools this page follows without a figure for their ${unit} ${before}: ${rows}. Whether they grew or fell is not known, so never write that a tool is "the only one" that grew or fell, or that all the others did`,
+    `${source} tools without a figure for their ${unit} ${before}: ${rows}. Whether they grew or fell is not known, so never write that a tool is "the only one" that grew or fell, or that all the others did`,
   appsScope: (source: string) =>
-    `The page follows some ${source} tools, not all: never call one of them the largest on ${source}. A tool with several ${source} listings counts them together.`,
+    `These are some ${source} tools, not all: never call one of them the largest on ${source}. A tool with several ${source} listings counts them together.`,
   /** `now` and `before`: a gap and its window. */
   appsGap: (source: string, first: string, second: string, now: string, before: string) =>
-    `Of the ${source} tools this page follows, ${first} is ahead of ${second} by ${now}; the same gap was ${before}`,
+    `Of the ${source} tools with figures, ${first} is ahead of ${second} by ${now}; the same gap was ${before}`,
   appsGapReversed: (source: string, first: string, second: string, now: string, before: string) =>
-    `Of the ${source} tools this page follows, ${first} is ahead of ${second} by ${now}; ${second} was ahead by ${before}`,
+    `Of the ${source} tools with figures, ${first} is ahead of ${second} by ${now}; ${second} was ahead by ${before}`,
   modelsScope: (now: string, before: string | undefined) =>
     `OpenRouter model usage is one day's snapshot, on ${now}${before ? `; the previous one is of ${before}` : ""}. It lists the top models only.`,
   onDay: (date: string) => `on ${date}`,

@@ -220,7 +220,7 @@ describe("trendsFacts: apps", () => {
   it("never mixes tokens and downloads, and says nothing without a previous page", () => {
     const apps = [app("a", 5 * T, 4 * T), app("p", 20_549, 10_000, "npm")];
     const facts = trendsFacts(input({ apps }));
-    expect(facts).toContain("npm tools this page follows, downloads");
+    expect(facts).toContain("npm tools with figures, downloads");
     for (const line of facts.split("\n")) expect(line.includes("[a]") && line.includes("[p]")).toBe(false);
     expect(trendsFacts({ ...input({ apps }), previousDate: undefined })).toBe("");
   });
