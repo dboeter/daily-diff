@@ -13,7 +13,207 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-data.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 22 Dec 2026 06:39:57 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 05:57:23 +0000</lastBuildDate>
+    <item>
+      <title>Data Platforms 2026-12-23</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-23/data-platforms</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-23/data-platforms</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Data Platforms 2026-12-23 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs Vendor items: 12 | Also new: 1 | Projects: 11 | Active today: 2 | Stable releases: 2 | Prereleases skipped: 0 | Spotted: 0 | Generated: 2026-12-23 05:49 UTC Highlights − Databricks users of DeepSeek V4.1 Flash (1017) face its retirement on February 19, 2027; DeepSeek V4.1 Flash (1214) is the recommended replacement. Terraform provider for Databricks v1.149.0 causes a breaking change ...</description>
+      <content:encoded><![CDATA[<h1>Data Platforms 2026-12-23</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-23">⬛ Overview</a> · <strong>🟨 Data Platforms</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-23/data-stack">🟡 Data Stack</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-23/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-23/ai-models">🟦 AI Models &amp; Labs</a></p>
+<blockquote>
+<p>Vendor items: 12 | Also new: 1 | Projects: 11 | Active today: 2 | Stable releases: 2 | Prereleases skipped: 0 | Spotted: 0 | Generated: 2026-12-23 05:49 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>− Databricks users of DeepSeek V4.1 Flash (1017) face its retirement on February 19, 2027; DeepSeek V4.1 Flash (1214) is the recommended replacement.</li>
+<li>Terraform provider for Databricks v1.149.0 causes a breaking change for Lakewatch content library rule data source users by removing <code>release_notes</code> and <code>revision</code>.</li>
+</ul>
+<hr>
+<h2>Action required</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Platform</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2027-01-01</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#lakewatch-explorations">Lakewatch Explorations</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Migrate any queries you want to keep before January 1, 2027: the query page is retired then and a new query experience saves SQL with results and a revision for each run so results can be refined, shared, and permalinked.</td>
+</tr>
+<tr>
+<td align="left">2027-01-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-breaking-change-array_contains-with-a-constant-empty-array-will-return-null-for-a-null-value">Upcoming breaking change: array_contains with a constant empty array will return NULL for a NULL value</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Use <code>size(arr) &gt; 0 AND array_contains(arr, value)</code> to keep prior results: starting on or after January 15, 2027, with ANSI mode enabled in Databricks Runtime 19 and above, <code>array_contains(arr, value)</code> returns NULL instead of false when arr is a constant empty array and value is NULL. <code>map_contains_key(map, key)</code> with a constant empty map changes the same way, so <code>NOT array_contains(arr, value)</code> no longer matches rows where value is NULL.</td>
+</tr>
+<tr>
+<td align="left">2027-01-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-to-the-personal-access-token-auto-scoping-observation-period">Upcoming change to the personal access token auto-scoping observation period</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Starting January 15, 2027, personal access token auto-scoping will observe API usage for 14 days instead of 30 before applying inferred scopes, and the reminder email will arrive 3 days before enforcement instead of 7. The rollout is gradual by user cohort, so tokens might keep the 30-day observation period after that date.</td>
+</tr>
+<tr>
+<td align="left">2027-01-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#web-search-in-genie-code-and-genie-one-will-soon-be-on-by-default-for-hipaa-only-workspaces">Web search in Genie Code and Genie One will soon be on by default for HIPAA-only workspaces</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Turn the <code>Web search in Genie Code and Genie One</code> setting on and then off before January 15, 2027 to keep web search off, because it will otherwise be on by default for HIPAA-only compliance-security-profile workspaces; other compliance standards still cannot use web search.</td>
+</tr>
+<tr>
+<td align="left">2027-01-31</td>
+<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_06_2026">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will no longer support the following fields</a></td>
+<td align="left">BigQuery</td>
+<td align="left">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will drop support for the <code>legacyMode</code> field in the DeliveryProfile dataset schema and the <code>permitSkuSharing</code> field in the FulfillmentService dataset schema.</td>
+</tr>
+<tr>
+<td align="left">2027-01-31</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-the-ai-functions-asynchronous-api-will-no-longer-accept-text-and-path-row-keys">Upcoming change: The AI Functions Asynchronous API will no longer accept text and path row keys</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Rename the <code>text</code> or <code>path</code> row key in each JSONL input line to <code>content</code> before January 31, 2027. The AI Functions Asynchronous API will no longer accept <code>text</code> for <code>ai_classify</code> and <code>ai_extract</code> or <code>path</code> for <code>ai_parse_document</code>, though <code>ai_parse_document</code> batches reading a volume directory need no changes.</td>
+</tr>
+<tr>
+<td align="left">2027-02-04</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#zhipu-ai-glm-52-is-scheduled-for-retirement">Zhipu AI GLM 5.2 is scheduled for retirement</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Zhipu AI GLM 5.2 is deprecated and will be retired on February 4, 2027, requiring migration to GLM 5.3 per the Legacy, deprecated, and retired models guidance.</td>
+</tr>
+<tr>
+<td align="left">2027-02-19</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#deepseek-v41-flash-1017-will-be-retired-on-february-19-2027">DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">DeepSeek V4.1 Flash (1017) will stop working on February 19, 2027; DeepSeek V4.1 Flash (1214) is the recommended replacement.</td>
+</tr>
+<tr>
+<td align="left">2027-02-25</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#latest-automatic-expiration-date-for-legacy-opensharing-open-recipient-tokens-moved-to-february-25-2027">Latest automatic expiration date for legacy OpenSharing open recipient tokens moved to February 25, 2027</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Recommended: rotate these tokens before February 25, 2027: OpenSharing open recipient tokens issued before February 25, 2026, with expiration dates after February 25, 2027, or with no expiration now auto-expire on February 25, 2027 (previously December 8, 2026), and rotated tokens use the new recipient-specific URL format.</td>
+</tr>
+<tr>
+<td align="left">2027-03-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#delivered-spark-event-logs-will-soon-record-fewer-job-and-stage-properties">Delivered Spark event logs will soon record fewer job and stage properties</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Recommended: add Spark configuration to test log-analysis tools: Starting March 15, 2027, Spark event logs from classic compute on Databricks Runtime 14.3 LTS+ will no longer record SQL configuration properties and custom local properties set via setLocalProperty in SparkListenerJobStart and SparkListenerStageSubmitted events.</td>
+</tr>
+<tr>
+<td align="left">2027-03-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-14-day-default-lifetime-for-personal-access-tokens-and-oauth-secrets">Upcoming change: 14-day default lifetime for personal access tokens and OAuth secrets</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">Check scripts, CI/CD pipelines, and Terraform for the new token lifetimes: new personal access tokens (PATs) and service principal OAuth secrets created without a lifetime expire after 14 days, with that default applying immediately to accounts created on or after December 17, 2026 and to existing accounts from March 15, 2027; from March 15, 2027 new PATs and OAuth secrets are capped at one year, and OAuth-secret requests longer than one year fail.</td>
+</tr>
+<tr>
+<td align="left">2027-03-15</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-requirement-network-access-controls-for-api-access">Upcoming requirement: network access controls for API access</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">API requests not governed by context-based ingress, IP access lists, or frontend private connectivity with public access disabled will be denied; accounts created on or after December 17, 2026 have default policies that deny API access until an admin adds allow rules, and existing accounts face enforcement starting March 15, 2027 (Premium tier in public regions only).</td>
+</tr>
+<tr>
+<td align="left">2027-08-19</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#all-unity-catalog-managed-tables-will-be-upgraded-to-catalog-commits">All Unity Catalog managed tables will be upgraded to catalog commits</a></td>
+<td align="left">Azure Databricks</td>
+<td align="left">After Databricks Runtime 15.4 LTS end of support on August 19, 2027, all Unity Catalog managed tables will be automatically upgraded to <code>catalog commits</code>, making Unity Catalog the system of coordination and enabling multi-statement transactions, external engine writes, and consistent governance; clients must plan for this breaking change before the 2027 deadline.</td>
+</tr>
+<tr>
+<td align="left">2027-08-31</td>
+<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026">The BigQuery Storage API v1beta1 is deprecated and will be shut down on August 31, 2027</a></td>
+<td align="left">BigQuery</td>
+<td align="left">Migrate workloads from <code>v1beta1</code> to <code>v1</code> by August 31, 2027: after that date calls to the <code>v1beta1</code> endpoint fail with a <code>NOT_FOUND</code> error, so update connectors and client libraries to versions that default to the <code>v1</code> API.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Databricks</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-22</td>
+<td align="left">⚠️ 🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#deepseek-v41-flash-1017-will-be-retired-on-february-19-2027">DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027</a></td>
+<td align="left">DeepSeek V4.1 Flash (1017) will stop working on February 19, 2027; DeepSeek V4.1 Flash (1214) is the recommended replacement.</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left">⚠️ 🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-the-ai-functions-asynchronous-api-will-no-longer-accept-text-and-path-row-keys">Upcoming change: The AI Functions Asynchronous API will no longer accept text and path row keys</a></td>
+<td align="left">Rename the <code>text</code> or <code>path</code> row key in each JSONL input line to <code>content</code> before January 31, 2027. The AI Functions Asynchronous API will no longer accept <code>text</code> for <code>ai_classify</code> and <code>ai_extract</code> or <code>path</code> for <code>ai_parse_document</code>, though <code>ai_parse_document</code> batches reading a volume directory need no changes.</td>
+</tr>
+<tr>
+<td align="left">2026-12-23</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#zerobus-ingest-persistent-streams-are-in-beta">Zerobus Ingest persistent streams are in Beta</a></td>
+<td align="left">Persistent streams for Zerobus Ingest in Lakeflow Connect support exactly-once semantics and let a client resume ingestion after a failure.</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#oracle-integrated-change-data-capture-cdc-connector-is-now-generally-available">Oracle integrated change data capture (CDC) connector is now generally available</a></td>
+<td align="left">The Oracle integrated CDC connector in Lakeflow Connect can read changes from Oracle with LogMiner and apply them to Unity Catalog tables in one pipeline.</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#restrict-workspace-admins-across-every-workspace-in-an-account">Restrict workspace admins across every workspace in an account</a></td>
+<td align="left">Account admins can set <code>RestrictWorkspaceAdmins</code> at the account level to apply it to every workspace in the account, including new workspaces. The setting can also prevent workspace admins from creating domains in Public Preview.</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#ai-functions-asynchronous-api-is-now-generally-available">AI Functions Asynchronous API is now generally available</a></td>
+<td align="left">The AI Functions Asynchronous API supports <code>ai_decide</code> and can run batch workloads from external applications and orchestrators. For batch pipelines on Azure Databricks, the text recommends <code>AI Function</code> tasks (Beta) in Lakeflow Jobs for <code>ai_parse_document</code>, <code>ai_extract</code>, and <code>ai_classify</code>.</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#send-lakewatch-alerts-to-microsoft-teams-and-pagerduty">Send Lakewatch alerts to Microsoft Teams and PagerDuty</a></td>
+<td align="left">Lakewatch can send alerts and system errors to Microsoft Teams and PagerDuty through a workspace notification destination. The destination is configured in Lakewatch Settings &gt; Alerts as a Databricks notification destination; Lakewatch posts at most one Teams card per new alert and opens one PagerDuty incident per new alert.</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#tiktok-ads-connector-ga">TikTok Ads connector (GA)</a></td>
+<td align="left">The managed TikTok Ads connector in Lakeflow Connect can ingest data from TikTok Ads into Azure Databricks.</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/data-classification#skip-tables-and-columns-in-data-classification-scans-beta">Skip tables and columns in Data Classification scans (Beta)</a></td>
+<td align="left">Data Classification scans now skip tables and columns whose <code>system.data_classification_scan_strategy</code> system tag is set to <code>skip</code>. The tag can be assigned to a table, column, schema, or catalog; skipped objects aren&#39;t scanned or classified and keep existing results.</td>
+</tr>
+<tr>
+<td align="left">2026-12-21</td>
+<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#send-model-serving-endpoint-metrics-to-datadog-or-new-relic">Send Model Serving endpoint metrics to Datadog or New Relic</a></td>
+<td align="left">Model Serving endpoints can send health metrics such as request counts and latency directly to Datadog or New Relic. The vendor&#39;s key is stored in a Unity Catalog connection.</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/sql/release-notes/2026#databricks-sql-version-202649-is-rolling-out-in-current">Databricks SQL version 2026.49 is rolling out in Current</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-16</td>
+<td align="left"><a href="https://learn.microsoft.com/azure/databricks/sql/release-notes/2026#databricks-sql-version-202651-is-now-available-in-preview">Databricks SQL version 2026.51 is now available in Preview</a></td>
+<td align="left">—</td>
+</tr>
+</tbody></table>
+<p><em>Also new:</em> <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#ai_parse_document-returns-word-level-bounding-boxes">ai_parse_document returns word-level bounding boxes</a></p>
+<h3>Databricks CLI</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/databricks/cli/releases/tag/v1.33.0">v1.33.0</a> changes <code>bundle deploy</code> to adopt existing grants when a <code>grants</code> block is first added and revoke principals and privileges not in configuration, with revocations requiring approval or <code>--auto-approve</code>. It also changes <code>bundle deploy</code> to leave secret scope ACLs unchanged when the configuration has no <code>permissions</code> block.</li>
+</ul>
+<h3>Terraform provider for Databricks</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.149.0">v1.149.0</a> removes the <code>release_notes</code> and <code>revision</code> attributes from the <code>databricks_lakewatch_content_library_rule</code> and <code>databricks_lakewatch_content_library_rules</code> data sources as breaking changes. It adds per-trigger job parameter overrides via <code>triggers.overrides.job_parameters</code> in <code>databricks_job</code>.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/delta-io/delta">Delta Lake</a>, <a href="https://github.com/delta-io/delta-rs">delta-rs</a>, <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/mlflow/mlflow">MLflow</a>, <a href="https://github.com/databricks/dbt-databricks">dbt-databricks</a></p>
+<hr>
+<p>Nothing new from Snowflake (<a href="https://github.com/snowflakedb/snowpark-python">Snowpark Python</a>, <a href="https://github.com/snowflakedb/snowflake-connector-python">Snowflake Connector for Python</a>, <a href="https://github.com/apache/polaris">Apache Polaris</a>, <a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a>) or Azure / Fabric, AWS &amp; GCP today.</p>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Data Platforms 2026-12-22</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-22/data-platforms</link>
@@ -5759,203 +5959,6 @@
 <td align="left">Lobste.rs</td>
 <td align="left"><a href="https://lobste.rs/s/kxoqww/mysql_development_as_it_happens_part_2">2 points, 0 comments</a></td>
 <td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Data Platforms 2026-11-17</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-17/ai-data</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-17/ai-data</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Data Engineering 2026-11-17 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Vendor items: 12 | Also new: 4 | Projects: 26 | Active today: 1 | Stable releases: 1 | Prereleases (not covered): 1 | Generated: 2026-11-17 07:44 UTC Highlights Databricks users starting new streaming queries in real-time mode on Runtime 19 now filter late events against the live watermark and evict state sooner by default; to keep the previous behavior, set spark.databricks.strea...</description>
-      <content:encoded><![CDATA[<h1>Data Engineering 2026-11-17</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-17">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-17/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-17/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-17/ai-policy">🟧 AI Policy</a> · <strong>🟨 Data Engineering</strong></p>
-<blockquote>
-<p>Vendor items: 12 | Also new: 4 | Projects: 26 | Active today: 1 | Stable releases: 1 | Prereleases (not covered): 1 | Generated: 2026-11-17 07:44 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Databricks users starting new streaming queries in real-time mode on Runtime 19 now filter late events against the live watermark and evict state sooner by default; to keep the previous behavior, set <code>spark.databricks.streaming.realTimeMode.realTimeWatermark.enabled</code> to false before starting the query (checkpoint restarts are unaffected).</li>
-<li>Azure Databricks users ingesting PostgreSQL change data can now do so with the PostgreSQL integrated CDC pipeline (Beta), which needs no separate ingestion gateway.</li>
-</ul>
-<hr>
-<h2>Action required</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Platform</th>
-<th align="left">Item</th>
-<th align="left">What to do</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-19</td>
-<td align="left">Azure Databricks</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#gemini-36-flash-will-be-retired-on-november-19-2026">Gemini 3.6 Flash will be retired on November 19, 2026</a></td>
-<td align="left">API calls to <code>Gemini 3.6 Flash</code> will be automatically redirected to <code>Gemini 3.8 Flash</code> on 2026-11-19; migrate to <code>Gemini 3.8 Flash</code> using the Legacy, deprecated, and retired models guide.</td>
-</tr>
-<tr>
-<td align="left">2026-11-30</td>
-<td align="left">Azure Databricks</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-end-of-life-for-the-genie-one-mcp-beta-endpoint">Upcoming end of life for the Genie One MCP Beta endpoint</a></td>
-<td align="left">The Genie One MCP Beta endpoint at <code>https://&lt;workspace-hostname&gt;/api/2.0/mcp/genie</code> reaches end of life on November 30, 2026, after which requests fail; migrate all workloads to the <code>system.ai.genie_one_mcp</code> MCP in Unity Gateway.</td>
-</tr>
-<tr>
-<td align="left">2027-01-31</td>
-<td align="left">BigQuery</td>
-<td align="left"><a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_06_2026">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will no longer support the following fields</a></td>
-<td align="left">Starting January 31, 2027, the BigQuery Data Transfer Service for Shopify connector will drop support for the <code>legacyMode</code> field in the DeliveryProfile dataset schema and the <code>permitSkuSharing</code> field in the FulfillmentService dataset schema.</td>
-</tr>
-<tr>
-<td align="left">2027-02-04</td>
-<td align="left">Azure Databricks</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#zhipu-ai-glm-52-is-scheduled-for-retirement">Zhipu AI GLM 5.2 is scheduled for retirement</a></td>
-<td align="left">Zhipu AI GLM 5.2 is deprecated and will be retired on February 4, 2027, requiring migration to GLM 5.3 per the Legacy, deprecated, and retired models guidance.</td>
-</tr>
-<tr>
-<td align="left">2027-08-19</td>
-<td align="left">Azure Databricks</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#all-unity-catalog-managed-tables-will-be-upgraded-to-catalog-commits">All Unity Catalog managed tables will be upgraded to catalog commits</a></td>
-<td align="left">After Databricks Runtime 15.4 LTS end of support on August 19, 2027, all Unity Catalog managed tables will be automatically upgraded to <code>catalog commits</code>, making Unity Catalog the system of coordination and enabling multi-statement transactions, external engine writes, and consistent governance; clients must plan for this breaking change before the 2027 deadline.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Databricks</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-16</td>
-<td align="left">⚠️ <a href="https://learn.microsoft.com/azure/databricks/release-notes/runtime/19#databricks-runtime-19-november-16-2026">Databricks Runtime 19: November 16, 2026</a></td>
-<td align="left">New streaming queries in real-time mode use real-time watermark propagation by default; stateful operators advance the event-time watermark within a batch, so late events are filtered against the live watermark and state is evicted sooner. Queries restarted from an existing checkpoint keep their original behavior, and to keep the previous behavior for a new query, set <code>spark.databricks.streaming.realTimeMode.realTimeWatermark.enabled</code> to false before starting it.</td>
-</tr>
-<tr>
-<td align="left">2026-11-18</td>
-<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#genie-code-cli-is-now-generally-available">Genie Code CLI is now generally available</a></td>
-<td align="left">Genie Code CLI is managed the same way as Genie Code in the workspace; admins manage one Genie Code budget across the CLI and workspace, and users can apply their free monthly Genie usage in the CLI.</td>
-</tr>
-<tr>
-<td align="left">2026-11-16</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#ip-functions-will-soon-be-available-by-default-for-workspaces-with-the-compliance-security-profile-enabled">IP functions will soon be available by default for workspaces with the compliance security profile enabled</a></td>
-<td align="left">IP functions will be available by default for workspaces with the compliance security profile enabled, letting users work with IP addresses and CIDR blocks, including joins on them.</td>
-</tr>
-<tr>
-<td align="left">2026-11-16</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#governed-tag-propagation-supports-classic-compute-beta">Governed tag propagation supports classic compute (Beta)</a></td>
-<td align="left">Governed tag propagation supports classic compute running Databricks Runtime 19 or above, in addition to serverless compute; governed tags on a source propagate to the tables and views derived from it on either compute type.</td>
-</tr>
-<tr>
-<td align="left">2026-11-16</td>
-<td align="left">🤖 <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#share-unity-catalog-agent-skills-with-opensharing-and-azure-databricks-marketplace-beta">Share Unity Catalog agent skills with OpenSharing and Azure Databricks Marketplace (Beta)</a></td>
-<td align="left">Providers can add Unity Catalog agent skills to OpenSharing shares and Azure Databricks Marketplace listings; Databricks-to-Databricks recipients get read-only access to each shared skill in the catalog they create from the share, and provider changes reach recipients asynchronously.</td>
-</tr>
-<tr>
-<td align="left">2026-11-15</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#postgresql-integrated-cdc-pipeline-is-now-in-beta">PostgreSQL integrated CDC pipeline is now in Beta</a></td>
-<td align="left">The PostgreSQL integrated CDC pipeline lets you ingest change data from PostgreSQL into Azure Databricks using a single integrated CDC pipeline with no separate ingestion gateway.</td>
-</tr>
-<tr>
-<td align="left">2026-11-13</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#external-access-to-views-through-the-iceberg-rest-catalog-is-in-beta">External access to views through the Iceberg REST catalog is in Beta</a></td>
-<td align="left">External Iceberg engines can query Unity Catalog views over Iceberg-compatible tables through the Iceberg REST catalog.</td>
-</tr>
-<tr>
-<td align="left">2026-11-12</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#budgets-now-support-daily-thresholds-in-addition-to-monthly-thresholds">Budgets now support daily thresholds in addition to monthly thresholds</a></td>
-<td align="left">Budgets scoped to Unity Gateway, including budgets for Genie, support daily per-user thresholds in addition to monthly per-user thresholds; you can set a daily threshold, a monthly threshold, or both, with separate alert, webhook, and block usage actions for each period, and daily thresholds reset at 00:00 UTC.</td>
-</tr>
-<tr>
-<td align="left">2026-11-11</td>
-<td align="left"><a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#serverless-rate-limits-are-now-in-beta">Serverless rate limits are now in Beta</a></td>
-<td align="left">Serverless rate limits let you limit Spark executor autoscaling for serverless jobs and pipelines by setting a size on an automated compute object.</td>
-</tr>
-</tbody></table>
-<p><em>Also new:</em> <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/november#submit-databricks-support-cases-from-your-workspace-with-the-get-support-form">Submit Databricks support cases from your workspace with the Get support form</a></p>
-<h3>Terraform provider for Databricks</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/databricks/terraform-provider-databricks/releases/tag/v1.143.0">v1.143.0</a> switches <code>databricks_app</code> to the asynchronous Apps update API, now applying <code>compute_size</code>, <code>compute_min_instances</code>, and <code>compute_max_instances</code> changes that were previously ignored; omitted fields are cleared or reset to defaults. Fixes perpetual diffs by retaining configured secret values (<code>pem_key_passphrase</code>, <code>ssl_keystore_key</code>, <code>ssl_key_password</code>, <code>schema_registry_api_secret</code>) and ignoring whitespace-only differences in PEM-encoded options for <code>databricks_connection</code>. Adds <code>databricks_assume_group_restricted_sharing_group</code> resource and data source, plus write-only attributes <code>personal_access_token_wo</code>/<code>personal_access_token_wo_version</code> for <code>databricks_git_credential</code> and <code>options_wo</code>/<code>options_wo_version</code> for <code>databricks_connection</code>.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/delta-io/delta">Delta Lake</a>, <a href="https://github.com/delta-io/delta-rs">delta-rs</a>, <a href="https://github.com/unitycatalog/unitycatalog">Unity Catalog</a>, <a href="https://github.com/mlflow/mlflow">MLflow</a>, <a href="https://github.com/databricks/cli">Databricks CLI</a>, <a href="https://github.com/databricks/dbt-databricks">dbt-databricks</a></p>
-<hr>
-<h2>Snowflake</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-16</td>
-<td align="left">🤖 <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-16-cortex-ai-function-studio-ga">Create, evaluate, and optimize Cortex AI Functions with Cortex AI Function Studio (General availability)</a></td>
-<td align="left">Cortex AI Function Studio enables organizations to create, evaluate, and optimize production-ready Cortex AI Functions for unstructured and multimodal data workflows, automating prompt engineering, model selection, benchmarking, and optimization.</td>
-</tr>
-<tr>
-<td align="left">2026-11-16</td>
-<td align="left">🤖 <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-16-ai-function-optimization-ga">Cortex AI Function Optimization for more efficient AI implementations (General availability)</a></td>
-<td align="left">Cortex AI Function Optimization automatically searches across prompts and models for improved implementations of custom AI Functions; using the <code>AIFUNCTIONOPTIMIZATION</code> experiment type, customers can evaluate multiple model candidates.</td>
-</tr>
-<tr>
-<td align="left">2026-11-16</td>
-<td align="left"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-16-show-grants-include-hierarchy">SHOW GRANTS TO ... INCLUDE HIERARCHY (General availability)</a></td>
-<td align="left">You can add <code>INCLUDE HIERARCHY</code> to <code>SHOW GRANTS TO</code> statements to list the grants held by every role in a grantee&#39;s role hierarchy, not only the grants made directly to that role or user.</td>
-</tr>
-</tbody></table>
-<p><em>Also new:</em> <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-16-organization-scim-private-preview">SCIM provisioning for organization users and organization user groups (Private preview)</a> · <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-12-gemini-4-carbon-hydrogen-preview">Google Gemini 4 Carbon and Hydrogen models (Preview)</a> · <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-16-ai-complete-pegasus-1-5-preview">AI_COMPLETE adds support for Twelve Labs Pegasus 1.5 (General availability)</a></p>
-<p><strong>Quiet today:</strong> <a href="https://github.com/snowflakedb/snowpark-python">Snowpark Python</a>, <a href="https://github.com/snowflakedb/snowflake-connector-python">Snowflake Connector for Python</a>, <a href="https://github.com/apache/polaris">Apache Polaris</a>, <a href="https://github.com/snowflakedb/terraform-provider-snowflake">Terraform provider for Snowflake</a></p>
-<hr>
-<p>Nothing new from Azure / Fabric &amp; GCP or Open-source stack (<a href="https://github.com/dbt-labs/dbt">dbt Core</a>, <a href="https://github.com/SQLMesh/sqlmesh">SQLMesh</a>, <a href="https://github.com/apache/airflow">Apache Airflow</a>, <a href="https://github.com/dagster-io/dagster">Dagster</a>, <a href="https://github.com/PrefectHQ/prefect">Prefect</a>, <a href="https://github.com/dlt-hub/dlt">dlt</a>, <a href="https://github.com/apache/iceberg">Apache Iceberg</a>, <a href="https://github.com/apache/iceberg-python">PyIceberg</a>, <a href="https://github.com/duckdb/duckdb">DuckDB</a>, <a href="https://github.com/pola-rs/polars">Polars</a>, <a href="https://github.com/trinodb/trino">Trino</a>, <a href="https://github.com/great-expectations/great_expectations">Great Expectations</a>, <a href="https://github.com/sodadata/soda-core">Soda Core</a>, <a href="https://github.com/OpenLineage/OpenLineage">OpenLineage</a>, <a href="https://github.com/open-metadata/OpenMetadata">OpenMetadata</a>) today.</p>
-<hr>
-<h2>News &amp; discussion</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Post</th>
-<th align="left">Source</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-17</td>
-<td align="left"><a href="https://medium.com/snowflake/from-streamlit-to-snowflake-app-runtime-a-demo-migration-19e6e81d9873">From Streamlit to Snowflake App Runtime: A Demo Migration</a></td>
-<td align="left">Snowflake on Medium</td>
-<td align="left">The author migrated the Apache Ossie demo from Streamlit in Snowflake to Snowflake App Runtime as a Next.js app; the Ossie YAML and a Snowflake semantic view kept metric definitions outside the interface, and the demo answered one question with 115,550 without a semantic view versus 103,200 with it.</td>
-</tr>
-<tr>
-<td align="left">2026-11-17</td>
-<td align="left"><a href="https://medium.com/snowflake/i-benchmarked-snowflake-postgres-mirroring-for-two-days-here-are-the-numbers-b50eba22b8de">I benchmarked Snowflake Postgres mirroring for two days. Here are the numbers.</a></td>
-<td align="left">Snowflake on Medium</td>
-<td align="left">The author benchmarked Snowflake Postgres mirroring for two days on the smallest instance that supports mirroring; new rows show up in <code>TABLE$live</code> after ~26 s median and ~37 s p90, regardless of whether the refresh interval is 30 seconds or 10 minutes, and the table lags behind <code>$live</code> by up to one refresh interval.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://tanelpoder.com/posts/generate-qr-code-with-pure-sql-in-postgres/">Generate QR Codes with Pure SQL in PostgreSQL - Tanel Poder Blog</a></td>
-<td align="left">Lobste.rs</td>
-<td align="left"><a href="https://lobste.rs/s/0ficdv/generate_qr_codes_with_pure_sql">1 point, 0 comments</a></td>
-<td align="left">The author describes building a QR-code generator for PostgreSQL as a single pure SQL statement, requiring no external libraries or Postgres extension.</td>
 </tr>
 </tbody></table>
 <hr>
