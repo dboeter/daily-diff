@@ -1,0 +1,14 @@
+{
+"models": ["jev-1.14.0"],
+"rankedBy": "jev",
+"about_min": 0.65,
+"not_about": 4,
+"items": [
+{"id":"hn:51010557#claude-code","title":"Anthropic is speedrunning the \"trust\" problem","project":"Claude Code","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.25},"decided":null},
+{"id":"hn:51002896#claude-code","title":"Ask HN: Where did you move to from Claude Code","project":"Claude Code","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.82},"decided":null},
+{"id":"post:getdbt.com/blog/dbt-charts-analytics-built-for-ai-agents#dbt-core","title":"dbt Charts: Analytics built for AI agents","project":"dbt Core","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.79},"decided":null},
+{"id":"post:dagster.io/blog/context-engineering-for-ai-agents#dagster","title":"The Trouble With Teaching Computers Things","project":"Dagster","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.27},"decided":null},
+{"id":"post:dagster.io/blog/testing-airflow-vs-dagster-locally#dagster","title":"How I caught a $60 mistake testing Airflow and Dagster locally","project":"Dagster","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.5},"decided":null},
+{"id":"post:jack-vanlightly.com/blog/2026/12/22/what-i-found-running-specular-on-slatedb#iceberg","title":"What I found running Specular on SlateDB","project":"Apache Iceberg","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.19},"decided":null}
+]
+}

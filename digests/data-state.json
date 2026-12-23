@@ -3,7 +3,6 @@
     "571509": "2026-12-18",
     "574535": "2026-11-24",
     "578291": "2026-12-08",
-    "579004": "2026-11-22",
     "580100": "2026-12-15",
     "582067": "2026-12-03",
     "582185": "2026-12-03",
@@ -392,7 +391,22 @@
     "register and unregister iceberg tables in unity catalog (beta)|2026-12-18": "2026-12-22",
     "view the stats of a single lakewatch datasource run|2026-12-21": "2026-12-22",
     "release:mlflow/mlflow@v3.19.0": "2026-12-22",
-    "post:medium.com/snowflake/snowflake-decision-claude-haiku-near-sonnet-accuracy-for-entity-resolution-at-about-5-of-the-fab2a69019fe": "2026-12-22"
+    "post:medium.com/snowflake/snowflake-decision-claude-haiku-near-sonnet-accuracy-for-entity-resolution-at-about-5-of-the-fab2a69019fe": "2026-12-22",
+    "deepseek v4.1 flash (1017) will be retired on february 19, 2027|2026-12-22": "2026-12-23",
+    "upcoming change: the ai functions asynchronous api will no longer accept text and path row keys|2026-12-22": "2026-12-23",
+    "oracle integrated change data capture (cdc) connector is now generally available|2026-12-22": "2026-12-23",
+    "restrict workspace admins across every workspace in an account|2026-12-22": "2026-12-23",
+    "zerobus ingest persistent streams are in beta|2026-12-23": "2026-12-23",
+    "tiktok ads connector (ga)|2026-12-21": "2026-12-23",
+    "skip tables and columns in data classification scans (beta)|2026-12-21": "2026-12-23",
+    "send model serving endpoint metrics to datadog or new relic|2026-12-21": "2026-12-23",
+    "ai functions asynchronous api is now generally available|2026-12-22": "2026-12-23",
+    "send lakewatch alerts to microsoft teams and pagerduty|2026-12-22": "2026-12-23",
+    "databricks sql version 2026.49 is rolling out in current|2026-12-16": "2026-12-23",
+    "databricks sql version 2026.51 is now available in preview|2026-12-16": "2026-12-23",
+    "ai_parse_document returns word-level bounding boxes|2026-12-17": "2026-12-23",
+    "release:databricks/cli@v1.33.0": "2026-12-23",
+    "release:databricks/terraform-provider-databricks@v1.149.0": "2026-12-23"
   },
   "stages": {
     "snowflake-bcr:2026_08": "2026-10-16 Introduced in the 10.37 release (October 8-16, 2026) as Disabled by Default; account admins can enable for testing."
@@ -485,6 +499,20 @@
       "source": "Azure Databricks",
       "summary": "Starting January 15, 2027, personal access token auto-scoping will observe API usage for 14 days instead of 30 before applying inferred scopes, and the reminder email will arrive 3 days before enforcement instead of 7. The rollout is gradual by user cohort, so tokens might keep the 30-day observation period after that date.",
       "urgentNamed": "2026-12-19"
+    },
+    "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#deepseek-v41-flash-1017-will-be-retired-on-february-19-2027": {
+      "date": "2027-02-19",
+      "title": "DeepSeek V4.1 Flash (1017) will be retired on February 19, 2027",
+      "link": "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#deepseek-v41-flash-1017-will-be-retired-on-february-19-2027",
+      "source": "Azure Databricks",
+      "summary": "DeepSeek V4.1 Flash (1017) will stop working on February 19, 2027; DeepSeek V4.1 Flash (1214) is the recommended replacement."
+    },
+    "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-the-ai-functions-asynchronous-api-will-no-longer-accept-text-and-path-row-keys": {
+      "date": "2027-01-31",
+      "title": "Upcoming change: The AI Functions Asynchronous API will no longer accept text and path row keys",
+      "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-the-ai-functions-asynchronous-api-will-no-longer-accept-text-and-path-row-keys",
+      "source": "Azure Databricks",
+      "summary": "Rename the `text` or `path` row key in each JSONL input line to `content` before January 31, 2027. The AI Functions Asynchronous API will no longer accept `text` for `ai_classify` and `ai_extract` or `path` for `ai_parse_document`, though `ai_parse_document` batches reading a volume directory need no changes."
     }
   }
 }

@@ -1,7 +1,5 @@
 {
   "reported": {
-    "000001a1-fafa-d4f2-aded-fafb338a0000": "2026-11-22",
-    "https://www.politico.eu/?post_type=pro&p=9367200": "2026-11-22",
     "17728 at https://digital-strategy.ec.europa.eu": "2026-11-23",
     "openstates:ocd-bill/381803b6-432a-4a22-a01a-bcdf8414f485": "2026-11-25",
     "tk:2026Z26262": "2026-11-26",
@@ -90,7 +88,8 @@
     "0c51d682-6896-495e-b23b-41f50113ceef": "2026-12-20",
     "internetconsultatie:verzamelwetwpgenwjsg": "2026-12-22",
     "https://www.insideprivacy.com/?p=16534": "2026-12-22",
-    "https://www.binnenlandsbestuur.nl/digitaal/adviesrapport-cloud-and-ai-development-act": "2026-12-22"
+    "https://www.binnenlandsbestuur.nl/digitaal/adviesrapport-cloud-and-ai-development-act": "2026-12-22",
+    "17900 at https://digital-strategy.ec.europa.eu": "2026-12-18"
   },
   "stages": {
     "celex:32026D2274": "2026-10-12 Decision adopted",
@@ -134,12 +133,6 @@
       "date": "2027-01-04",
       "title": "European Health Data Space – Data Quality and Utility Label",
       "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en",
-      "source": "Have your say"
-    },
-    "hys:19595": {
-      "date": "2026-12-22",
-      "title": "Common incident reporting templates under the NIS2 Directive",
-      "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en",
       "source": "Have your say"
     },
     "hys:18579": {

@@ -87,7 +87,19 @@
     "release:can1357/oh-my-pi@v19.8.9": "2026-12-22",
     "release:can1357/oh-my-pi@v19.8.8": "2026-12-22",
     "release:can1357/oh-my-pi@v19.8.7": "2026-12-22",
-    "release:apache/arrow@apache-arrow-27.0.0": "2026-12-22"
+    "release:apache/arrow@apache-arrow-27.0.0": "2026-12-22",
+    "release:anthropics/claude-code@v2.1.357": "2026-12-23",
+    "release:anthropics/claude-code@v2.1.356": "2026-12-23",
+    "release:openai/codex@rust-v0.180.0": "2026-12-23",
+    "release:Kilo-Org/kilocode@v7.11.2": "2026-12-23",
+    "release:anomalyco/opencode@v2.6.7": "2026-12-23",
+    "release:can1357/oh-my-pi@v19.8.11": "2026-12-23",
+    "release:can1357/oh-my-pi@v19.8.10": "2026-12-23",
+    "release:NVIDIA/OpenShell@v0.1.14": "2026-12-23",
+    "release:databricks/cli@v1.33.0": "2026-12-23",
+    "release:databricks/terraform-provider-databricks@v1.149.0": "2026-12-23",
+    "release:PrefectHQ/prefect@3.9.9": "2026-12-23",
+    "release:dlt-hub/dlt@1.34.0": "2026-12-23"
   },
   "stages": {}
 }

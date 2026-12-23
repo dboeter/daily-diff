@@ -50,6 +50,12 @@
     "hn:51001491#claude-code": {"title":"Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals","answers":{"about":{"type":"noul","noul":0.36}},"decided":"2026-12-22","model":"jev-1.14.0","lastSeen":"2026-12-22"},
     "hn:51001491#opencode": {"title":"Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals","answers":{"about":{"type":"noul","noul":0.84}},"decided":"2026-12-22","model":"jev-1.14.0","lastSeen":"2026-12-22"},
     "devto:5288084#claude-code": {"title":"Why AGENTS.md fails at Accessibility (and How to give your AI Persistent Memory)","answers":{"about":{"type":"noul","noul":0.29}},"decided":"2026-12-22","model":"jev-1.14.0","lastSeen":"2026-12-22"},
-    "post:dagster.io/blog/what-breaks-in-an-airflow-3-upgrade#dagster": {"title":"Upgrade to Airflow 3 or Migrate to Dagster? We Timed Both","answers":{"about":{"type":"noul","noul":0.84}},"decided":"2026-12-22","model":"jev-1.14.0","lastSeen":"2026-12-22"}
+    "post:dagster.io/blog/what-breaks-in-an-airflow-3-upgrade#dagster": {"title":"Upgrade to Airflow 3 or Migrate to Dagster? We Timed Both","answers":{"about":{"type":"noul","noul":0.84}},"decided":"2026-12-22","model":"jev-1.14.0","lastSeen":"2026-12-22"},
+    "hn:51010557#claude-code": {"title":"Anthropic is speedrunning the \"trust\" problem","answers":{"about":{"type":"noul","noul":0.25}},"decided":"2026-12-23","model":"jev-1.14.0","lastSeen":"2026-12-23"},
+    "hn:51002896#claude-code": {"title":"Ask HN: Where did you move to from Claude Code","answers":{"about":{"type":"noul","noul":0.82}},"decided":"2026-12-23","model":"jev-1.14.0","lastSeen":"2026-12-23"},
+    "post:getdbt.com/blog/dbt-charts-analytics-built-for-ai-agents#dbt-core": {"title":"dbt Charts: Analytics built for AI agents","answers":{"about":{"type":"noul","noul":0.79}},"decided":"2026-12-23","model":"jev-1.14.0","lastSeen":"2026-12-23"},
+    "post:dagster.io/blog/context-engineering-for-ai-agents#dagster": {"title":"The Trouble With Teaching Computers Things","answers":{"about":{"type":"noul","noul":0.27}},"decided":"2026-12-23","model":"jev-1.14.0","lastSeen":"2026-12-23"},
+    "post:dagster.io/blog/testing-airflow-vs-dagster-locally#dagster": {"title":"How I caught a $60 mistake testing Airflow and Dagster locally","answers":{"about":{"type":"noul","noul":0.5}},"decided":"2026-12-23","model":"jev-1.14.0","lastSeen":"2026-12-23"},
+    "post:jack-vanlightly.com/blog/2026/12/22/what-i-found-running-specular-on-slatedb#iceberg": {"title":"What I found running Specular on SlateDB","answers":{"about":{"type":"noul","noul":0.19}},"decided":"2026-12-23","model":"jev-1.14.0","lastSeen":"2026-12-23"}
   }
 }

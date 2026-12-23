@@ -1,0 +1,18 @@
+{
+  "data-platforms": [
+    "− Databricks users of DeepSeek V4.1 Flash (1017) face its retirement on February 19, 2027; DeepSeek V4.1 Flash (1214) is the recommended replacement.",
+    "Terraform provider for Databricks v1.149.0 causes a breaking change for Lakewatch content library rule data source users by removing release_notes and revision."
+  ],
+  "data-stack": [
+    "− Prefect users calling Task.submit with return_state face a deprecation in 3.9.9; it remains available with a warning.",
+    "dlt users merging into ClickHouse ReplicatedMergeTree tables with more than one replica fail before the load starts in 1.34.0 (ClickHouse Cloud is not affected by the merge failure); dbt users on dlt’s ClickHouse profile need dataset_mode = \"database\"."
+  ],
+  "ai-agents": [
+    "− OpenCode v2.6.7 removes the opt-in env_secrets feature, including its settings page, /secret command and stored values on upgrade.",
+    "OpenAI Codex rust-v0.180.0 makes automatic context compaction count incoming prompt text before starting a turn, reducing context overflows."
+  ],
+  "ai-models": [
+    "Claude Opus 5.6 requires data retention by default for businesses, while consumer plans remain unchanged.",
+    "OpenRouter says its new Verified ZDR tier is for providers that pass quarterly independent audits or stringent third-party risk reviews."
+  ]
+}

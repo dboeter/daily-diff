@@ -1,0 +1,181 @@
+{
+  "lead": null,
+  "stories": [
+    {
+      "ids": [
+        2,
+        6
+      ],
+      "subject": "AI Functions Asynchronous API reaches GA with a January 31 input-key migration",
+      "audience": "Teams using the Databricks AI Functions Asynchronous API or external batch orchestrators",
+      "reason": "Combines a new production capability with a near-term breaking input change affecting existing workloads",
+      "connection": "The same AI Functions Asynchronous API is now generally available and will stop accepting `text` or `path` row keys on January 31, 2027.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        4
+      ],
+      "subject": "Oracle integrated CDC connector is generally available in Lakeflow Connect",
+      "audience": "Oracle and Databricks engineers building ingestion into Unity Catalog",
+      "reason": "Production-ready managed CDC can remove a custom Oracle-to-Databricks pipeline",
+      "section": "data"
+    },
+    {
+      "ids": [
+        35
+      ],
+      "subject": "OpenRouter introduces a Verified Zero Data Retention provider tier",
+      "audience": "EU teams procuring or using hosted model APIs with data-retention constraints",
+      "reason": "Adds an audited zero-retention distinction relevant to vendor selection and compliance",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        1
+      ],
+      "subject": "DeepSeek V4.1 Flash (1017) retires on February 19, 2027",
+      "audience": "Teams running DeepSeek V4.1 Flash (1017)",
+      "reason": "A documented service cutoff with a named replacement warrants an alert even though the affected group is narrow",
+      "section": "attention",
+      "action": "DeepSeek V4.1 Flash (1214) is the recommended replacement.",
+      "consequence": "DeepSeek V4.1 Flash (1017) will stop working on February 19, 2027"
+    },
+    {
+      "ids": [
+        3
+      ],
+      "subject": "Zerobus Ingest persistent streams enter Beta",
+      "audience": "Databricks streaming-ingestion teams needing failure recovery and exactly-once delivery",
+      "reason": "New reliability semantics address common streaming failure modes, though availability remains Beta",
+      "section": "data"
+    },
+    {
+      "ids": [
+        11
+      ],
+      "subject": "Databricks CLI v1.33.0 changes bundle grant adoption and revocation behavior",
+      "audience": "Platform and CI engineers deploying Databricks bundles with grants blocks",
+      "reason": "Changes existing authorization behavior during bundle deployment and requires care around automatic approval",
+      "section": "data"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 5,
+      "reason": "Optional account-level admin control with lower immediate consequence than the selected changes"
+    },
+    {
+      "id": 7,
+      "reason": "Narrow notification integration for Teams and PagerDuty"
+    },
+    {
+      "id": 8,
+      "reason": "Niche managed connector GA with limited reach"
+    },
+    {
+      "id": 9,
+      "reason": "Optional Beta scan-exclusion control with limited immediate impact"
+    },
+    {
+      "id": 10,
+      "reason": "Observability integration rather than a broadly consequential capability change"
+    },
+    {
+      "id": 12,
+      "reason": "Narrow Terraform data-source breaking change without a documented migration step"
+    },
+    {
+      "id": 13,
+      "reason": "Deprecation warning without a cutoff or required migration"
+    },
+    {
+      "id": 14,
+      "reason": "dlt ClickHouse failure is limited to replicated multi-replica MergeTree users"
+    },
+    {
+      "id": 15,
+      "reason": "Research report on a specification-discoverable bug without affected-release or user action"
+    },
+    {
+      "id": 16,
+      "reason": "Educational blog anecdote, not a product or operational change"
+    },
+    {
+      "id": 17,
+      "reason": "How-to tutorial with no new capability or constraint"
+    },
+    {
+      "id": 18,
+      "reason": "Routine bug fixes and reliability updates"
+    },
+    {
+      "id": 19,
+      "reason": "Popularity-driven discussion thread rather than a new development"
+    },
+    {
+      "id": 20,
+      "reason": "Incremental context-compaction and approval-default improvement with modest operational consequence"
+    },
+    {
+      "id": 21,
+      "reason": "Narrow editor release fixes and policy-display change"
+    },
+    {
+      "id": 22,
+      "reason": "OpenCode feature removal lacks an explicit migration instruction and has limited reach"
+    },
+    {
+      "id": 23,
+      "reason": "GitHub Trending visibility confers no new capability"
+    },
+    {
+      "id": 24,
+      "reason": "Narrow bug fixes for retries and session resumption"
+    },
+    {
+      "id": 25,
+      "reason": "GitHub Trending visibility confers no new capability"
+    },
+    {
+      "id": 26,
+      "reason": "Niche runtime configuration break without migration guidance"
+    },
+    {
+      "id": 27,
+      "reason": "Description of internal safety-case practice with no immediate operational change"
+    },
+    {
+      "id": 28,
+      "reason": "Research application story rather than a usable tool or constraint"
+    },
+    {
+      "id": 29,
+      "reason": "Early project results and preview reporting, not yet an operational capability"
+    },
+    {
+      "id": 30,
+      "reason": "Early security-oversight research and white paper without a shipped capability"
+    },
+    {
+      "id": 31,
+      "reason": "Isolated user anecdote with no systematic capability or policy change"
+    },
+    {
+      "id": 32,
+      "reason": "Research-team announcement without an immediate tool or constraint"
+    },
+    {
+      "id": 33,
+      "reason": "Already covered on 2026-12-22 and adds no material operational fact"
+    },
+    {
+      "id": 34,
+      "reason": "Opinion and migration discussion without a new capability or requirement"
+    },
+    {
+      "id": 36,
+      "reason": "Retrospective organizational narrative with no concrete capability or constraint"
+    }
+  ]
+}

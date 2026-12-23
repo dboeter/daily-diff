@@ -1,0 +1,68 @@
+[
+  {
+    "id": "devto:5342748",
+    "source": "devto",
+    "title": "The ICO says a rubber stamp is not a human in the loop",
+    "url": "https://dev.to/ndcodes/the-ico-says-a-rubber-stamp-is-not-a-human-in-the-loop-1caa",
+    "discussionUrl": "https://dev.to/ndcodes/the-ico-says-a-rubber-stamp-is-not-a-human-in-the-loop-1caa",
+    "points": 31,
+    "comments": 8,
+    "topic": "policy",
+    "counts": "31 reactions, 8 comments"
+  },
+  {
+    "id": "hn:51004044",
+    "source": "hn",
+    "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+    "url": "https://news.ycombinator.com/item?id=51004044",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51004044",
+    "points": 1268,
+    "comments": 567,
+    "topic": "other",
+    "counts": "1268 points, 567 comments"
+  },
+  {
+    "id": "hn:50999499",
+    "source": "hn",
+    "title": "Opus 5.6 blocks any research in number theory and algebraic geometry",
+    "url": "https://twitter.com/littmath/status/2135122318204526837",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50999499",
+    "points": 705,
+    "comments": 141,
+    "topic": "other",
+    "counts": "705 points, 141 comments"
+  },
+  {
+    "id": "hn:51011848",
+    "source": "hn",
+    "title": "I do not consent to be governed by AI corporations",
+    "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51011848",
+    "points": 430,
+    "comments": 207,
+    "topic": "other",
+    "counts": "430 points, 207 comments"
+  },
+  {
+    "id": "lobsters:azcrgi",
+    "source": "lobsters",
+    "title": "AI in programming languages theory: a position paper",
+    "url": "https://www.irif.fr/~scherer/ai/position-paper/ai-position-paper.pdf",
+    "discussionUrl": "https://lobste.rs/s/azcrgi/ai_programming_languages_theory",
+    "points": 45,
+    "comments": 23,
+    "topic": "other",
+    "counts": "45 points, 23 comments"
+  },
+  {
+    "id": "devto:5319969",
+    "source": "devto",
+    "title": "ReptClip got a browser extension. No more Ctrl+C & Ctrl+V. 🦎",
+    "url": "https://dev.to/reptclip/reptclip-got-a-browser-extension-no-more-ctrlc-ctrlv-57ib",
+    "discussionUrl": "https://dev.to/reptclip/reptclip-got-a-browser-extension-no-more-ctrlc-ctrlv-57ib",
+    "points": 61,
+    "comments": 39,
+    "topic": "other",
+    "counts": "61 reactions, 39 comments"
+  }
+]
