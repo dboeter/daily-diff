@@ -266,7 +266,7 @@ async function sourceText(
 }
 
 /** An item a page showed: the candidate, the first day that showed it and the line it stands on. */
-interface ShownItem {
+export interface ShownItem {
   day: string;
   c: Candidate;
   on: PageLine;
@@ -278,7 +278,7 @@ interface ListedItem extends ShownItem {
 }
 
 /** The candidates the week's pages showed, each once, on the first day shown. */
-function shownItems(days: WeekDay[]): ShownItem[] {
+export function shownItems(days: WeekDay[]): ShownItem[] {
   const shown: ShownItem[] = [];
   const seen = new Set<string>();
   for (const day of days) {

@@ -1,3 +1,4 @@
+import type { Candidate } from "../../reports/candidates.ts";
 import { entryAnchor, numberEntries, type EntryIndex } from "../../reports/entries.ts";
 import fs from "node:fs";
 import os from "node:os";
@@ -231,9 +232,91 @@ describe("buildTrendsReport", () => {
     // The prose call reads the data tables and their facts.
     const prose = generateBody.mock.calls.map((c) => c[0] as string).find(isProse)!;
     expect(prose).toContain(`### ${TRENDS_REPORT.categoryTitles.data_engines}`);
-    expect(prose).toMatch(
-      /- 🗄️ Query engines & databases \(stars gained in the last 7 days\): .*\[d\/engine\]/,
+    expect(prose).toMatch(/- Data tools: largest star gain: \[d\/engine\]/);
+  });
+
+  it("gives the prose call last week's figures, and the digest's own items on its projects", async () => {
+    generateBody.mockReset();
+    const DATE = "2026-10-26";
+    const signal = "**[d/engine](https://github.com/d/engine) sped up.** This suggests interest.";
+    generateBody.mockImplementation(async (p: string) =>
+      isProse(p) ? `## Highlights\n\n- A.\n\n<!-- tables -->\n\n## Signals\n\n${signal}` : reply(p),
     );
+    const engine = { ...githubRow(3, "d/engine", false), url: "https://github.com/d/engine", gain: 700 };
+    const earlier = new Date(Date.parse(DATE) - 7 * 86_400_000).toISOString().slice(0, 10);
+    const report = {
+      ...data.report!,
+      categories: [{ category: "data_engines" as const, rows: [engine] }],
+      nextStarHistory: {
+        repos: {},
+        reported: { [earlier]: [], [DATE]: [] },
+        gains: { [earlier]: { "d/engine": 7 }, [DATE]: { "d/engine": 700 } },
+      },
+    };
+    const url = "https://github.com/d/engine/releases/tag/2";
+    const release = { page: "data-stack", kind: "release", source: "d/engine", title: "Engine 2.0", url };
+    const day = {
+      date: DATE,
+      candidates: [{ ...release, published: `${DATE}T00:00:00Z`, text: "A new planner." } as Candidate],
+      pages: { "data-stack": `## Releases\n\n- [Engine 2.0](${url})\n` },
+    };
+    const content = (await build({
+      trending: { ...data, report },
+      days: [day],
+    }))!.content;
+    const prose = generateBody.mock.calls.map((c) => c[0] as string).find(isProse)!;
+    expect(prose).toMatch(
+      new RegExp(`\\+700.* stars in the 7 days to ${DATE}, against \\+7 in the 7 days to ${earlier}`),
+    );
+    expect(prose).toContain(`- ${DATE} · release: [Engine 2.0](${url}) — A new planner.`);
+    expect(content).toContain(`${signal}\n\nAlso in the digest: [Engine 2.0](${url}), released ${DATE}.`);
+  });
+
+  /** The facts lines of the prose prompt for a page of 2026-10-26 with this Radar and state. */
+  const factsFor = async (report: Partial<NonNullable<TrendingData["report"]>>) => {
+    generateBody.mockReset();
+    generateBody.mockImplementation(async (p: string) => reply(p));
+    await build({ trending: { ...data, report: { ...data.report!, ...report } } });
+    return generateBody.mock.calls.map((c) => c[0] as string).find(isProse)!;
+  };
+
+  it("never dates an older run's figures as the previous page's when that run measured none", async () => {
+    const usage = (tokens: number) => ({ date: "2026-10-11", tokens: { "a/b": tokens } });
+    const prose = await factsFor({
+      nextStarHistory: {
+        repos: {},
+        reported: { "2026-10-12": [], "2026-10-19": [], "2026-10-26": [] },
+        gains: { "2026-10-12": { "o/fast": 7 }, "2026-10-26": { "o/fast": 800 } },
+        figures: { "2026-10-12": { "npm:kilo": 500 }, "2026-10-26": { "npm:kilo": 1000 } },
+        modelUsage: { "2026-10-12": usage(5e12) },
+      },
+    });
+    expect(prose).toMatch(/largest star gain: \[o\/fast\].* stars in the 7 days to 2026-10-26\./);
+    expect(prose).not.toContain("against +7");
+    expect(prose).not.toContain("npm tools with figures, downloads");
+    expect(prose).not.toContain("2026-10-11");
+  });
+
+  it("counts a tool merged from two npm packages once, and compares it with another tool", async () => {
+    const kilo = { ...data.report!.radar[0]!, keys: ["npm:kilo", "npm:@kilo/cli"], sources: ["npm", "npm"] };
+    const other = { ...data.report!.radar[0]!, keys: ["npm:pi"], name: "pi", url: "https://pi.dev/" };
+    const radar = [kilo, other] as NonNullable<TrendingData["report"]>["radar"];
+    const now = { "npm:kilo": 9000, "npm:@kilo/cli": 8000, "npm:pi": 1000 };
+    const history = (before: Record<string, number>) => ({
+      repos: {},
+      reported: { "2026-10-19": [], "2026-10-26": [] },
+      figures: { "2026-10-19": before, "2026-10-26": now },
+    });
+    const both = await factsFor({
+      radar,
+      nextStarHistory: history({ "npm:kilo": 6000, "npm:@kilo/cli": 4000, "npm:pi": 500 }),
+    });
+    expect(both).toContain("[Kilo](https://kilo.ai/) 10,000 → 17,000 (+70%)");
+    expect(both).toContain("[Kilo](https://kilo.ai/) is ahead of [pi](https://pi.dev/) by 16,000");
+    // One package without an earlier figure: the tool has none.
+    const one = await factsFor({ radar, nextStarHistory: history({ "npm:kilo": 6000, "npm:pi": 500 }) });
+    expect(one).toContain("grew: [pi](https://pi.dev/) 500 → 1,000 (+100%).");
+    expect(one).not.toMatch(/\[Kilo\]\([^)]*\) (?:[\d,]+ →|is ahead)/);
   });
 
   it("opens its meta line with the row counts of its table sections, then the sources", async () => {
@@ -2035,6 +2118,11 @@ describe("checkTrendsLinks", () => {
   const prose = (signals: string[], highlights = "- [A](https://a) rose.") =>
     `## Highlights\n\n${highlights}\n\n<!-- tables -->\n\n## Signals\n\n${signals.join("\n\n")}\n`;
 
+  it("keeps every story when none has a link, also beside a quiet paragraph without one", () => {
+    const p = prose(["**A rose.** So.", "**B fell.** So.", "Little moved in data tools."]);
+    expect(checkTrendsLinks(p)).toBe(p);
+  });
+
   it("drops a Signal without a link while a linked one remains, and logs it", () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     const out = checkTrendsLinks(prose(["[a/b](https://x) gained most.", "Stars rose overall."]));
@@ -2043,6 +2131,18 @@ describe("checkTrendsLinks", () => {
     expect(out).toContain("## Highlights\n\n- [A](https://a) rose.");
     expect(log).toHaveBeenCalledWith("  [trends] Signal without a link: Stars rose overall.");
     log.mockRestore();
+  });
+
+  it("keeps an unlinked paragraph or list that goes on with a Signal, and drops an unlinked Signal", () => {
+    const whole = "**[a/b](https://x) rose.** Others fell:\n- c by 3\n\nThis looks like one event.";
+    const out = checkTrendsLinks(prose([whole, "**Stars rose overall.** They did."]));
+    expect(out).toContain(whole);
+    expect(out).not.toContain("Stars rose overall.");
+  });
+
+  it("keeps the paragraph on a quiet part of the page without a link", () => {
+    const p = prose(["[a/b](https://x) gained most.", "Little moved in streaming tools."]);
+    expect(checkTrendsLinks(p)).toBe(p);
   });
 
   it("keeps every Signal when none has a link, so the section never goes empty", () => {

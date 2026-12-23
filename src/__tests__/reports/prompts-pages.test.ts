@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
-import { MSG, NO_HIGHLIGHT_NOTE, SECTIONS, SECURITY, TRENDS_REPORT } from "../../core/strings.ts";
+import {
+  MSG,
+  NO_HIGHLIGHT_NOTE,
+  SECTIONS,
+  SECURITY,
+  TRENDS_FACTS,
+  TRENDS_REPORT,
+} from "../../core/strings.ts";
 import type { ReleaseRow } from "../../reports/pages.ts";
 import {
   buildDataProsePrompt,
@@ -13,6 +20,7 @@ import {
   buildWeeklyArticlePrompt,
   buildTrendingSummariesPrompt,
   buildHfSummariesPrompt,
+  buildTrendsCheckPrompt,
   buildTrendsProsePrompt,
   buildTrendsSummariesPrompt,
   ledeHighlight,
@@ -29,6 +37,7 @@ import {
   goingAwayRule,
   IDENTIFIER_RULE,
   RELEASE_ORDER,
+  NO_TREND_RULE,
   SOURCE_FIDELITY_RULES,
 } from "../../reports/prompts.ts";
 import type { Story, StorySource } from "../../spotted/pool.ts";
@@ -110,7 +119,7 @@ describe("buildTrendsProsePrompt", () => {
     const order = [SECTIONS.highlights, TABLES_MARKER, SECTIONS.signals].map((s) => result.indexOf(s));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(result).toContain("the one place for trend claims");
+    expect(result).toContain("the week's news stories");
     expect(result).not.toContain("Worth a Look");
     expect(result).toContain("Do not reproduce or alter the tables");
   });
@@ -121,7 +130,7 @@ describe("buildTrendsProsePrompt", () => {
     expect(result).toContain("open-source data tools");
     expect(result).toContain(`The ${TRENDS_REPORT.dataHeading} section weighs the same as the AI sections`);
     expect(result).toContain(
-      `When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the Signals cover both.`,
+      `When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the stories and the QUIET paragraph together cover both.`,
     );
     expect(buildTrendingSummariesPrompt([], "2026-12-14")).toContain(
       "and open-source data engineering tools",
@@ -672,21 +681,17 @@ describe("source fidelity rules", () => {
 
   // 2026-10-27 forced weekly run: "DeepSeek's model family dominates", "half the OpenRouter top 20"
   // with MiniMax (a Hugging Face row only), and "harnesses are converging" from shared descriptions.
-  it("each Signal rests on a fact and its rows' figures, with no unsupported trend verb", () => {
-    expect(prompts.trends).toContain(
-      "links the rows that fact names; every other name and figure in it appears in those rows",
-    );
-    expect(prompts.trends).toContain("never on what their summaries, descriptions or titles have in common");
-    expect(prompts.trends).toContain(
-      "uses no trend verb the figures cannot show (dominates, is accelerating, is converging)",
-    );
-    expect(prompts.trends).toContain("The Research table has no figures, so it gives no Signal.");
+  it("each Signal rests on the facts' figures, with no unsupported trend verb", () => {
+    expect(prompts.trends).toContain("The basis of a story stays a figure of the facts block");
+    expect(prompts.trends).toContain("links every item it names");
+    expect(prompts.trends).toContain("A story's title or an issue is a claim: name who makes it");
+    expect(prompts.trends).toContain('"dominates", "is accelerating" or "is converging"');
     expect(prompts.trends).not.toContain("which model families lead usage");
   });
 
   it("usage claims keep the table's window, in Highlights too", () => {
     expect(prompts.trends).toContain(
-      'in Highlights too: OpenRouter usage is one day\'s snapshot, so say "on <its date>", never "this week"',
+      'in Highlights too: OpenRouter model usage is one day\'s snapshot, so say "on <its date>", never "this week"',
     );
   });
 });
@@ -787,11 +792,10 @@ describe("buildTrendsProsePrompt", () => {
       [],
       "- Agent Tooling: largest absolute gain: [a/b](u).",
     );
-    expect(p).toContain("Facts computed in code from the tables above");
+    expect(p).toContain("Facts computed in code, from this page and the previous one");
     expect(p).toContain("- Agent Tooling: largest absolute gain: [a/b](u).");
     expect(p).toContain('Comparisons ("largest", "most"');
-    expect(p).toContain("come only from the facts block, quoted as given");
-    expect(p).toContain("opens with one fact from the facts block");
+    expect(p).toContain("come only from the facts block, with their dates");
     expect(buildTrendsProsePrompt("page", "2026-10-26")).not.toContain("Facts computed in code");
   });
 });
@@ -856,5 +860,61 @@ describe("dropNoHighlightRows", () => {
     expect(
       isGroupOrAbsenceBullet("- dbt-core 1.12, a minor version, drops Python 3.9: test before upgrading."),
     ).toBe(false);
+  });
+});
+
+describe("buildTrendsCheckPrompt", () => {
+  it("narrows or cuts a claim that goes too far, and never adds a word of doubt", () => {
+    const p = buildTrendsCheckPrompt("DRAFT", "PAGE", "FACTS");
+    expect(p).toContain('Never correct by adding "probably"');
+    expect(p).toContain("cut the move and say what the figures do prove");
+    expect(p).not.toContain("X probably took volume");
+  });
+
+  it("keeps a story's conclusion, and cuts a list of movers after it (2026-12-21)", () => {
+    const p = buildTrendsCheckPrompt("DRAFT", "PAGE", "FACTS");
+    expect(p).toContain("Never cut the sentence that says what a story's figures add up to: narrow it");
+    expect(p).toContain("a story ends on a sentence that only lists what rose, fell or held");
+  });
+});
+
+describe("the Trends prose tells changes, not tables", () => {
+  const p = buildTrendsProsePrompt("## Data tools", "2026-12-21");
+
+  it("makes each Signal a news story: a factual headline, claims proven or left out, at most one doubt", () => {
+    expect(p).toContain("opens with a headline sentence in **bold**: the news itself, as a fact");
+    expect(p).toContain("Never soften a claim to keep it");
+    expect(p).toContain("At most one sentence of a story may hold an uncertainty");
+    expect(p).toContain("the biggest one for this reader first");
+    expect(p).toContain("A story that only lists what rose and what fell is a table in sentences");
+    expect(p).toContain("Most stories need no advice");
+    expect(p).toContain("An event and every figure come before the conclusion, never after it");
+    expect(p).toContain("the last sentence of each story is its conclusion or its advice");
+    expect(p).toContain("No italics anywhere");
+    expect(p).toContain(
+      '"The only one", "the one X that" and "all others" are claims about every member too',
+    );
+    expect(p).toContain("Its basis is always a figure from the facts block");
+    expect(p).toContain('write "its OpenRouter tokens rose", never "its use rose"');
+    expect(p).toContain("Stars gained in 7 days are a gain, not a total");
+    expect(p).toContain("Never state a cause as a fact");
+    expect(p).toContain(`In ${SECTIONS.highlights}: ${NO_TREND_RULE}`);
+  });
+
+  it("gets the week's news with its rule against causes, and so does the check of its claims", () => {
+    const news = "- 2026-12-16 · release: [Cat 2](https://c/2)";
+    const withNews = buildTrendsProsePrompt("page", "2026-12-21", [], "FACTS", news);
+    expect(withNews).toContain(news);
+    expect(withNews).toContain("Never write that the event moved the figure");
+    const check = buildTrendsCheckPrompt("DRAFT", "PAGE", "FACTS", news);
+    expect(check).toContain(news);
+    expect(check).toContain("an event is told as the cause of a figure");
+    expect(p).not.toContain("News the digest showed");
+  });
+
+  it("bans table narration and a figure told twice, and asks for the quiet parts", () => {
+    expect(p).toContain("Never describe the page: no row numbers");
+    expect(p).toContain("Highlights and Signals do not repeat each other");
+    expect(p).toContain(`starts with "${TRENDS_FACTS.quietLead}"`);
   });
 });

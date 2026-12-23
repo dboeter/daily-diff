@@ -130,6 +130,16 @@ export interface StarHistory {
   figures?: Record<string, Record<string, number>>;
   /** UTC date → OpenRouter usage's model slugs in rank order, for next week's Last week column. */
   modelRanking?: Record<string, string[]>;
+  /** UTC date → every ranked repo's `gain` by lowercased name: next week's "against last week" (`trendsFacts`). */
+  gains?: Record<string, Record<string, number>>;
+  /** UTC date → OpenRouter usage as that page showed it: the snapshot's date and each model's tokens. */
+  modelUsage?: Record<string, ModelUsage>;
+}
+
+/** One day's OpenRouter rankings snapshot. */
+export interface ModelUsage {
+  date: string;
+  tokens: Record<string, number>;
 }
 
 // ---------------------------------------------------------------------------
@@ -223,16 +233,19 @@ export function loadStarHistory(file = STAR_HISTORY_FILE): StarHistory {
     if (typeof parsed?.repos !== "object" || parsed.repos === null || Array.isArray(parsed.repos)) {
       throw new Error("no `repos` object");
     }
-    const { reported, figures, modelRanking } = parsed;
+    const { reported, figures, modelRanking, gains, modelUsage } = parsed;
     const isRecord = (v: unknown): v is Record<string, unknown> =>
       typeof v === "object" && v !== null && !Array.isArray(v);
     const isStrings = (v: unknown) => Array.isArray(v) && v.every((k) => typeof k === "string");
     // A missing or malformed field costs one week of its comparison (🔥, figures, ranks), nothing else.
     const validReported = isRecord(reported) && Object.values(reported).every(isStrings);
-    const validFigures =
-      isRecord(figures) &&
-      Object.values(figures).every(
-        (f) => isRecord(f) && Object.values(f).every((v) => typeof v === "number"),
+    const isNumbers = (v: unknown) => isRecord(v) && Object.values(v).every((n) => typeof n === "number");
+    const validFigures = isRecord(figures) && Object.values(figures).every(isNumbers);
+    const validGains = isRecord(gains) && Object.values(gains).every(isNumbers);
+    const validUsage =
+      isRecord(modelUsage) &&
+      Object.values(modelUsage).every(
+        (u) => isRecord(u) && typeof u["date"] === "string" && isNumbers(u["tokens"]),
       );
     const validRanking = isRecord(modelRanking) && Object.values(modelRanking).every(isStrings);
     return {
@@ -240,6 +253,8 @@ export function loadStarHistory(file = STAR_HISTORY_FILE): StarHistory {
       ...(validReported ? { reported } : {}),
       ...(validFigures ? { figures } : {}),
       ...(validRanking ? { modelRanking } : {}),
+      ...(validGains ? { gains } : {}),
+      ...(validUsage ? { modelUsage } : {}),
     };
   } catch (err) {
     // Unlike the match file, starting over is safe: the history is never
@@ -268,7 +283,9 @@ export function saveStarHistory(history: StarHistory, file = STAR_HISTORY_FILE):
   const rest =
     byDate("reported", history.reported) +
     byDate("figures", history.figures) +
-    byDate("modelRanking", history.modelRanking);
+    byDate("modelRanking", history.modelRanking) +
+    byDate("gains", history.gains) +
+    byDate("modelUsage", history.modelUsage);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `{\n  "repos": ${body}${rest}\n}\n`, "utf-8");
 }
@@ -333,7 +350,7 @@ export function nextStarHistory(
   dateStr: string,
   reported?: string[],
   /** Today's shown Radar figures (`StarHistory.figures`) and OpenRouter usage slugs. */
-  today: { figures?: Record<string, number>; modelRanking?: string[] } = {},
+  today: { figures?: Record<string, number>; modelRanking?: string[]; modelUsage?: ModelUsage } = {},
 ): StarHistory {
   const repos: Record<string, [string, number][]> = {};
   for (const [name, points] of Object.entries(history.repos)) {
@@ -359,6 +376,13 @@ export function nextStarHistory(
   if (keptReported) next.reported = keptReported;
   if (keptFigures) next.figures = keptFigures;
   if (keptRanking) next.modelRanking = keptRanking;
+  const measured = githubRows.flatMap((r): [string, number][] =>
+    r.gain === null ? [] : [[r.fullName.toLowerCase(), r.gain]],
+  );
+  const keptGains = byDate(history.gains, measured.length ? Object.fromEntries(measured) : undefined);
+  const keptUsage = byDate(history.modelUsage, today.modelUsage);
+  if (keptGains) next.gains = keptGains;
+  if (keptUsage) next.modelUsage = keptUsage;
   for (const [name, points] of Object.entries(repos)) {
     const kept = points
       .filter(([date]) => daysBetween(date, dateStr) <= STAR_HISTORY_DAYS)

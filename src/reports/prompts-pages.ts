@@ -17,6 +17,7 @@ import {
   SECTIONS,
   SECURITY,
   SPOTTED,
+  TRENDS_FACTS,
   TRENDS_REPORT,
   currentReportId,
 } from "../core/strings.ts";
@@ -103,50 +104,137 @@ ${summaryOutputRule(rows.length)}
 `;
 }
 
+const TRENDS_NEWS_INTRO =
+  "News the digest showed in the last two weeks about these projects and models. An announcement, release or release note is its maker's own text; a story's title and an issue are the claim of whoever wrote them:";
+
 /**
  * Weekly Trends, the second round: Highlights and Signals around the page
  * rendered from the first round's calls. The model places TABLES_MARKER where
- * spliceTables inserts the page. Signals rest on row figures: the row summaries are
- * written from descriptions without figures, so "summaries support it" let the model
- * build trends from shared wording (forced weekly run, 2026-10-27). Comparisons come
- * from `facts` (`trendsFacts`): derived by the model, they misread the tables.
+ * spliceTables inserts the page. Every comparison comes from `facts`
+ * (`trendsFacts`): derived by the model, they misread the tables. Up to
+ * 2026-12-21 a Signal had to quote one fact "as given", and the section retold
+ * the tables. Asked on 2026-12-22 to word every view as a possibility, the
+ * Signals read as unsure of themselves. Now a Signal is a news story: it says
+ * plainly what the figures prove, and leaves out what they do not. `news` gives
+ * it the week's events: without them it guessed at reasons. An event beside a
+ * figure is still no cause.
  */
 export function buildTrendsProsePrompt(
   pageMd: string,
   dateStr: string,
   /** Rows with neither a summary nor a description ("—"): the page says nothing about them, so no Highlight. */
   noSummaryNames: string[] = [],
-  /** `trendsFacts`: the comparisons computed in code from the tables' rows. */
+  /** `trendsFacts`: the changes and comparisons computed in code. */
   facts = "",
+  /** `trendsNews`: what the digest showed about the facts' projects and models. */
+  news = "",
 ): string {
   return `You are the editor of a weekly trends report for data and AI practitioners: agents and coding tools, open-source data tools, models, research and the community's most discussed stories. Below is this week's page, week ending ${dateStr}. Its tables were selected and ranked in code from GitHub Trending (weekly), GitHub topic search, OpenRouter app and model rankings, npm downloads, Hugging Face, arXiv (ranked by relevance) and Hacker News, Lobste.rs and Dev.to. 🆕 before a name means created or listed in the last 14 days; 🔥 before a name means the item was also in last week's report.
 
+The reader has the tables on the same page. Your text is worth reading only for what the tables do not show at a glance: what changed since the previous page, how far apart things are, and what that means.
+
 ${pageMd || "(The page has no sections this week.)"}
-${facts ? `\nFacts computed in code from the tables above (each names its table, row and window):\n\n${facts}\n` : ""}
+${facts ? `\nFacts computed in code, from this page and the previous one:\n\n${facts}\n` : ""}${news ? `\n${TRENDS_NEWS_INTRO}\n\n${news}\n` : ""}
 ---
 
 Write only these parts, in this order:
 
-1. \`## ${SECTIONS.highlights}\` — 1-3 bullets on the most noteworthy items of the week for a data or AI engineer, most relevant first, across the page's sections. The ${TRENDS_REPORT.dataHeading} section weighs the same as the AI sections: the most noteworthy item can come from either.
+1. \`## ${SECTIONS.highlights}\` — 1-3 bullets on the most noteworthy items of the week for a data or AI engineer, most relevant first, across the page's sections. A Highlight says what happened and what the thing is, with at most two figures. The ${TRENDS_REPORT.dataHeading} section weighs the same as the AI sections: the most noteworthy item can come from either.
 2. The line \`${TABLES_MARKER}\` exactly once, on its own line. The page is inserted there.
-3. \`## ${SECTIONS.signals}\` — 100-300 words, 2-4 short paragraphs: what the tables' figures show, such as the largest star gains, rank moves against last week's page and the usage leaders. This is the one place for trend claims, and each Signal:
-   - opens with one fact from the facts block, as given, and links the rows that fact names; every other name and figure in it appears in those rows, and it lists no rows beyond them;
-   - rests on those rows' figures (stars gained, %, rank, tokens, downloads, likes), never on what their summaries, descriptions or titles have in common: three tools that all support Codex are not a signal;
-   - uses no trend verb the figures cannot show (dominates, is accelerating, is converging): one snapshot shows no change over time.
-   The Research table has no figures, so it gives no Signal. Fewer Signals beat an unsupported one. When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the Signals cover both.
+3. \`## ${SECTIONS.signals}\` — the week's news stories: 2-4 stories, the biggest one for this reader first, 200-350 words in all. Write them as a reporter who knows the field and has checked the figures. Each story is one paragraph of 50-110 words of running prose that:
+   - opens with a headline sentence in **bold**: the news itself, as a fact, the way you would tell a colleague what happened. An active verb, at most one figure, no list of figures and no "from X to Y". No "appears to", "suggests" or "probably" in it;
+   - then tells what happened, with two to four more figures from the facts block in the whole story. Every figure has a job: it proves the headline or limits it. A figure that does neither stays in the tables. It links every item it names;
+   - says what the figures add up to, in at least one sentence of your own without a figure: who gained at whose expense and who did not, whether the change is one product or the whole market, whether attention and use go the same way, what an earlier picture got wrong. This is why the reader is here. Conclude it, as a fact the figures prove;
+   - ends on that conclusion, or on one sentence of advice when the figures alone carry it: a version readers have pinned was overtaken, a lead they may count on is gone. Most stories need no advice. Leave out advice on budgets, security, planning or who should adopt what, and advice that fits every week ("test them side by side"). Tokens, downloads and stars show use and attention, not quality: advise what to check, never that the bigger one is the better choice.
+   The tone and the shape, with invented names and figures: "**Acme now carries more than half of the traffic on the Hub.** Acme released Bolt 3 on 1 May, and on 3 May it stood first with 40T tokens. The older Bolt 2 lost a third of its volume. Users of Bolt 2 moving over cannot account for that: Bolt 3 is four times the size of the older model's loss. The rest of the Hub shrank as well, so rivals are losing ground while the total grows. Anyone with Bolt 2 pinned should now test Bolt 3: that is where the Hub's traffic is."
+   A story that only lists what rose and what fell is a table in sentences: find its point, or leave it out. The same holds for a last sentence: "X rose while Y also rose" or "Z held flat while X and Y gained" is no conclusion. An event and every figure come before the conclusion, never after it: a mover left over at the end goes earlier or out.
+   News makes a figure a story. When the news block has an item on a story's subject, report what happened and when, with its link ("Acme released Bolt 3 on 1 May"), what is in it when that matters to the reader, and the figure beside it. Use the event that belongs to the story, never a routine patch release for the sake of having one. When the story's own subject came out in these two weeks, its second or third sentence says so with the date, also when a Highlight does.
+   - An event and a figure stand side by side; the date order proves nothing. Never write that the event moved the figure ("drove", "boosted", "led to", "thanks to", "after X, Y rose") unless the item's own text says so. An event of before the figure's window says so ("released on 10 December, before those seven days"), in a Highlight too.
+   - A story's title or an issue is a claim: name who makes it ("a benchmark by X reports"), or leave it out.
+   - The basis of a story stays a figure of the facts block. No item, no event: never write that there was no news.
+   Say it or leave it out:
+   - What the figures prove, state plainly. What they do not prove, narrow until they do, or leave out. Never soften a claim to keep it.
+   - A guess at a reason is not a story. At most one sentence of a story may hold an uncertainty ("may", "suggests", "probably", "looks like", "one explanation is"), and only where the open question is the interesting part. Most stories need none.
+   - No sentence about what next week may show, and no closing disclaimer.
+   - A headline claims no more than its figures. One or two projects are not their category, and one project's stars beside another's tokens are not one trend: name the projects, or make them two stories. A group ("the X clients", "other agents") or a general rule needs the change for each of its members, and none that moved the other way. "The only one", "the one X that" and "all others" are claims about every member too: when the facts name members without an earlier figure, say only what the item itself did ("while X lost tokens").
+   - Go through every fact on the same subject before you write a claim. When one contradicts it, change the claim. Volume can have moved from one model to another only as far as the others lost it: compare with the total of all listed models.
+   - You may use general knowledge of the field to explain a figure (stars measure attention, tokens measure use). Do not bring in events, releases, prices, benchmarks or company plans that you were not given, nor a property the page does not state ("cheap", "popular with enterprises").
+   - Two dates show one change, not where it goes: no "dominates", "is accelerating" or "is converging".
+   - Its basis is always a figure from the facts block. Fewer stories beat a weak one. When both ${TRENDS_REPORT.agentsHeading} and ${TRENDS_REPORT.dataHeading} have rows, the stories and the QUIET paragraph together cover both.
+   A fact marked QUIET is news too: write one paragraph of one to three sentences for each QUIET line, the groups it names included, that starts with "${TRENDS_FACTS.quietLead}" and links the exception or the largest gain it names. Never start a second paragraph for its groups. It needs no bold opening; keep it as plain as the rest.
+
+Highlights and Signals do not repeat each other, apart from the date of an event a story needs. A Highlight's subject is a row of the page, never a news item alone. A Signal is about a pattern over several items or two dates. When an item of a Highlight belongs to one, the story gives other figures about it.
 
 Rules:
 - ${NO_TITLE_RULE}
 - In ${SECTIONS.highlights}: ${goingAwayRule("bullet")} ${HIGHLIGHTS_PICK_RULE}${noSummaryNames.length ? `\n- These rows have no summary or description: no Highlight for them. ${noSummaryNames.map((t) => `"${t}"`).join(", ")}` : ""}
 - Do not reproduce or alter the tables, and write no other sections.
-- Each table gives its window in its intro line, and a claim keeps it, in Highlights too: OpenRouter usage is one day's snapshot, so say "on <its date>", never "this week".
-- Base every claim on the page. It shows descriptions, summaries and counts only, so do not describe releases, adoption or community reactions it does not show.
-- Mention only items that appear on the page, and link every item you mention: each Signal and each Highlight carries the link of every row it names.
-- Comparisons ("largest", "most", "leads", "nearly double", counts and shares such as "3 of the top 10") come only from the facts block, quoted as given, with its table and window. Compute none yourself, and compare no rows the facts block does not compare.
-${sourceFidelityRules()}
-- English, professional and concise.
+- In ${SECTIONS.signals}: no bullet or numbered list anywhere, not for three figures of one kind either. Put them in a sentence.
+- Write a date as "14 December", not "2026-12-14", and link one page for an item once in a bullet or story.
+- Never describe the page: no row numbers, no number of rows or tables, no "category tables", "the table shows" or "ranks #1 in the table". Nor what it follows or lacks, or how you work ("the tools this page follows", "the page does not show", "my inference"). Write about the projects and models.
+- Never state a cause as a fact ("because", "driven by"): the page and the facts show that something moved, not why; the news shows what happened, not what it did. In ${SECTIONS.highlights}, give no cause at all.
+- A claim keeps its window, in Highlights too: OpenRouter model usage is one day's snapshot, so say "on <its date>", never "this week". OpenRouter tokens cover that marketplace only, not a tool's or a model's total use: write "its OpenRouter tokens rose", never "its use rose", in a bold opening too. Stars gained in 7 days are a gain, not a total: "its weekly gain fell from 7,594 to 2,263 stars", never "it fell from 7,594 to 2,263 stars".
+- Report only what the page, the facts and the news state. Do not describe releases, adoption or community reactions they do not show.
+- Mention only items that appear on the page, in the facts or in the news, and link every item you mention: each Signal and each Highlight carries the link of every item it names.
+- Comparisons ("largest", "most", "leads", "nearly double", changes since the previous page, counts and shares) come only from the facts block, with their dates. Compute no figure yourself. In a story you may weigh two figures of the facts block in words when it holds beyond doubt ("more than", "only part of", "both rose"). The largest star gain does not make a project the largest: say what was largest.
+- In ${SECTIONS.highlights}: ${NO_TREND_RULE}
+- The next rules cover what you report, in both sections. A story's conclusion and its advice are yours: there the rule against added advice and conclusions does not hold, but the figures must carry them.
+${articleFidelityRules}
+- English, professional and concise: short sentences, active verbs. No italics anywhere.
+
+Before you answer, read your ${SECTIONS.signals} once more: every story is running prose without a list or italics, its headline is a fact its figures prove, the last sentence of each story is its conclusion or its advice and not one more mover or event, at most one of its sentences is uncertain, its claim agrees with all facts on its subject, each QUIET line has one paragraph, and no figure stands in ${SECTIONS.highlights} too unless the story fails without it.
 `;
 }
+
+/**
+ * The second look at the Trends prose, by the writer itself. The drafts read on
+ * 2026-12-22 kept a claim wider than its figures ("took most of its predecessor's traffic" for a
+ * drop of 40%), whatever rule the first prompt gained: writing a story and testing it are two
+ * jobs. It narrows or cuts such a claim and never hedges it: "probably" in its place made the
+ * prose sound unsure (2026-12-23).
+ */
+export const buildTrendsCheckPrompt = (
+  draft: string,
+  pageMd: string,
+  facts: string,
+  news = "",
+): string => `You are the fact checker of a weekly trends report for data and AI practitioners. Below are the page's tables, the facts computed in code,${news ? " the week's news," : ""} and a draft of the page's prose. The prose is news: it states plainly what the figures prove. Keep its stories, its advice and its voice. Correct only what goes beyond the figures.
+
+Tables:
+
+${pageMd}
+
+Facts:
+
+${facts}
+${news ? `\n${TRENDS_NEWS_INTRO}\n\n${news}\n` : ""}
+Draft:
+
+${draft}
+
+---
+
+Go through the draft sentence by sentence, the bold openings first, and find the figures each claim rests on. Correct a sentence when:
+- a word of size or number does not hold when you work it out ("most", "largely", "more than doubled", "the only one", "all others", "nearly closed"): a fall from 83.79T to 50.66T is 40%, not "most";
+- it states a cause, or a move of users or volume from one item to another, that the figures do not prove: cut the move and say what the figures do prove ("Y's loss covers only part of X's gain", when it does);
+- a date or "that day" points to another day than its figure's, or an event of before a figure's 7 days stands beside it without saying it came before;
+- a story has more than one uncertain sentence ("may", "suggests", "probably", "looks like"), or its bold headline is uncertain: state what the figures prove, or cut the sentence;
+- a claim about a group or a category rests on one or two projects: name the projects instead;
+- a fact on the same subject contradicts the claim and the draft does not say so;
+- OpenRouter tokens are told as a tool's total use, one day's snapshot as a week, or a weekly gain of stars as a total;
+- a figure, a name, a property or an event is not in the tables, the facts or the news, or an event has another date there;
+- an event is told as the cause of a figure ("drove", "thanks to", "after X, Y rose") and the news item does not say so: tell both, side by side;
+- the claim of a story's title or an issue stands as a fact: name who makes it, or cut it;
+- a story ends on a sentence that only lists what rose, fell or held ("Z held flat while X and Y gained"), or on an event: move it before the conclusion, or cut it. When the story then has no sentence that says what its figures add up to, make that last sentence say it, from the figures the story already gives;
+- a story ends on advice its figures do not carry (budgets, security, planning, who should adopt what): cut that sentence;
+- a story has a list or italics: make it running prose. Two paragraphs that start with "${TRENDS_FACTS.quietLead}" for one QUIET fact become one.
+
+Correct by narrowing the claim to what the figures prove, or by cutting the sentence. Never correct by adding "probably", "appears to", "suggests", "may" or another word of doubt. Never cut a whole story, a bold headline or a Highlight: narrow it. Never cut the sentence that says what a story's figures add up to: narrow it.
+
+Change as few words as you can, and leave every sentence that holds as it is. Add no new claim but a missing conclusion, no new item and no remark about your corrections. Keep both headings, the line \`${TABLES_MARKER}\`, and the link of every item the prose still names.
+
+Return the whole prose, corrected, and nothing else.
+`;
 
 /**
  * Policy report, call 1 of 2: one 1-2 sentence summary per numbered table row.
@@ -809,8 +897,8 @@ export function pageHighlights(reportContents: Record<string, string>): ReportHi
 /** How the article's source (`buildWeekSource`, src/weekly/source.ts) is laid out. */
 export const WEEK_SOURCE_NOTE = `Each item has its kind, source, date and link, a "digest:" line, and a "text:" line with what its source gave: release notes, an issue's body, a feed entry, a page's description. The "digest:" line is written by the digest's code, not by a model: the section that showed the item, 🔓 for a security event, ⚠️ for a deprecation, retirement or behavior change, 🤖 for an AI feature in a data platform, a story's points and comments, a hot issue's totals and gain. A text that ends with "[…cut]" is incomplete.`;
 
-// One fidelity rule forbids a trend claim over co-occurring items. The article may make one as
-// a marked reading, so its Analysis rules replace it.
+// One fidelity rule forbids a trend claim over co-occurring items. The article and Trends' Signals
+// may make one as an interpretation, so their own rules replace it.
 const articleFidelityRules = SOURCE_FIDELITY_RULES.filter((rule) => rule !== NO_TREND_RULE)
   .map((r) => `- ${r}`)
   .join("\n");

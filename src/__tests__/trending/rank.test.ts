@@ -1219,6 +1219,27 @@ describe("loadStarHistory / saveStarHistory", () => {
     expect(loadStarHistory(file)).toEqual(hist({}));
   });
 
+  it("saves each ranked repo's star gain and the models' tokens for next week, and drops a malformed field", () => {
+    const file = path.join(tmp(), "s.json");
+    const usage = { date: "2026-10-04", tokens: { "a/one": 2e12 } };
+    const h = { ...hist({}), gains: { [DATE]: { "a/x": 7 } }, modelUsage: { [DATE]: usage } };
+    saveStarHistory(h, file);
+    expect(loadStarHistory(file)).toEqual(h);
+    const row = (fullName: string, gain: number | null) =>
+      ({ fullName, gain, totalStars: 5000 }) as Parameters<typeof nextStarHistory>[1][number];
+    const later = { date: "2026-10-11", tokens: { "a/one": 3e12 } };
+    const next = nextStarHistory(h, [row("A/X", 722), row("b/unknown", null)], "2026-10-12", [], {
+      modelUsage: later,
+    });
+    expect(next.gains).toEqual({ [DATE]: { "a/x": 7 }, "2026-10-12": { "a/x": 722 } });
+    expect(next.modelUsage).toEqual({ [DATE]: usage, "2026-10-12": later });
+    fs.writeFileSync(
+      file,
+      JSON.stringify({ repos: {}, gains: { [DATE]: { x: "1" } }, modelUsage: { [DATE]: { tokens: {} } } }),
+    );
+    expect(loadStarHistory(file)).toEqual(hist({}));
+  });
+
   // Promotion stopped in October 2026: the committed `promoted` field is ignored, and the next save drops it.
   it("ignores a saved `promoted` record", () => {
     const file = path.join(tmp(), "s.json");

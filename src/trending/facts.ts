@@ -1,199 +1,352 @@
 /**
- * Trends' facts block: the comparisons the Signals and Highlights may make, computed in
- * code from the rows the tables render. Left to the model, the free model called a
- * likes total "likes gained", gave a +45% row "the largest relative gain on the page"
- * beside a +98% one, and counted a provider over 19 rows after "3 of the top 10" (2026-10-27
- * check). Each fact names its table, row and window; nothing compares across tables
- * with different units, or across the agents' and the data tables.
+ * Trends' facts block: the comparisons the Highlights and Signals may make, computed in code
+ * from the rows the tables render and the figures the previous weekly run saved. Left to the
+ * model, the free model called a likes total "likes gained", gave a +45% row "the largest
+ * relative gain on the page" beside a +98% one, and counted a provider over 19 rows after "3 of
+ * the top 10" (2026-10-27 check).
+ *
+ * The facts are changes and shares, which no single row shows. Up to 2026-12-21 they were the
+ * tables' leaders with their row numbers, and the prose read as a tour of the tables. Nothing
+ * compares figures with different units, or the agents' tables with the data tables.
  */
 
 import { TRENDS_FACTS as F, TRENDS_REPORT } from "../core/strings.ts";
+import { daysBetween } from "../core/date.ts";
+import { STAR_GAIN_DAYS } from "../core/github.ts";
 import { formatTokens } from "../sources/openrouter.ts";
+import { fmtPercent } from "./rank.ts";
 
 export interface FactsGithubRow {
   fullName: string;
   url: string;
   gain: number | null;
   relative: number | null;
-  /** The Stars cell as the table shows it, quoted as the figure. */
-  starsCell: string;
+  /** The gain on the previous page's date; null when it was not measured. */
+  before: number | null;
 }
 
-export interface FactsRadarRow {
+export interface FactsAppRow {
   name: string;
   url: string;
-  sources: string[];
-  /** The Signal cell's parts, one per source, as buildRadarCandidates writes them. */
-  signals: string[];
+  source: "OpenRouter" | "npm";
+  /** Tokens (OpenRouter) or downloads (npm) in the last 7 days. */
+  now: number;
+  before: number | null;
+}
+
+interface FactsModel {
+  slug: string;
+  tokens: number;
 }
 
 export interface TrendsFactsInput {
-  radar: FactsRadarRow[];
+  /** The page's UTC date. */
+  date: string;
+  /** The date of the page every `before` comes from; absent on a first run. */
+  previousDate?: string;
+  apps: FactsAppRow[];
   /** The category tables; `data` marks the data radar's (Data tools), absent for the agents'. */
   tables: { title: string; rows: FactsGithubRow[]; data?: boolean }[];
-  openrouter: { models: { slug: string; tokens: number }[]; date: string };
-  hf: { id: string; url: string; likes: number; downloads: number }[];
+  /** `previous`: the snapshot the previous page showed. */
+  openrouter: { models: FactsModel[]; date: string; previous?: { date: string; models: FactsModel[] } };
+  /** `returning`: also on the previous page (🔥). */
+  hf: { id: string; url: string; returning: boolean }[];
 }
 
-/** Provider counts are given within this many top OpenRouter models. */
-export const PROVIDER_TOP_N = 10;
+/** A gain counts as faster or slower from this many stars of difference, at twice or half the pace. */
+const PACE_MIN_STARS = 50;
+const PACE_RATIO = 2;
+const MAX_FASTER = 3;
+const MAX_SLOWER = 2;
+/** A half is quiet when its median project's stars grew less than this in 7 days (data tools 0.2%, agents 8% on 2026-12-21). */
+const QUIET_MEDIAN = 0.01;
+/** The growth that stands out in a quiet half. */
+const QUIET_FLOOR = 0.05;
+/** A table is quiet when its largest gain is under this many stars. */
+const QUIET_TABLE_STARS = 50;
+/** An app's change under this share is "about the same". */
+const FLAT_CHANGE = 0.01;
+/** A rank move worth a fact. */
+const RANK_MOVE = 5;
 
 const fmt = (n: number) => n.toLocaleString("en-US");
+const signed = (n: number) => `${n >= 0 ? "+" : ""}${fmt(n)}`;
+const share = (part: number, whole: number) => `${Math.round((part / whole) * 100)}%`;
 /** A table heading as the facts name it: without its leading emoji. */
-const tableName = (heading: string) => heading.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, "");
+const tableName = (heading: string) => heading.replace(/^\P{L}+/u, "");
 const link = (name: string, url: string) => (url ? `[${name}](${url})` : name);
-const maxBy = <T>(rows: T[], value: (r: T) => number | null): T | undefined => {
-  let best: T | undefined;
-  let bestValue = -Infinity;
-  for (const r of rows) {
-    const v = value(r);
-    if (v !== null && v > bestValue) [best, bestValue] = [r, v];
-  }
-  return best;
-};
+const sum = (ns: number[]) => ns.reduce((a, b) => a + b, 0);
 
-const TOKEN_UNIT: Record<string, number> = { T: 1e12, B: 1e9, M: 1e6 };
-
-/**
- * A Radar Signal part's figures, parsed from the cell buildRadarCandidates writes
- * ("week #2 / month #2, 12.67T tokens/week (+12% vs previous week)", "20,549 downloads/week",
- * "2,718 (+1,233, +83%)"): the row carries no number, and the cell is what the reader sees.
- */
-function radarFigures(signal: string) {
-  const tokens = /([\d.]+)([TBM]) tokens\/week/.exec(signal);
-  const downloads = /([\d,]+) downloads\/week/.exec(signal);
-  const change = /\(([+-]?[\d.]+)% vs previous week\)/.exec(signal);
-  const stars = /\(([+-][\d,]+)(?:, ([+-]?[\d.]+)%)?\)/.exec(signal);
-  return {
-    tokens: tokens ? Number(tokens[1]) * TOKEN_UNIT[tokens[2]!]! : null,
-    tokensText: tokens ? `${tokens[1]}${tokens[2]} tokens/week` : "",
-    downloads: downloads ? Number(downloads[1]!.replace(/,/g, "")) : null,
-    downloadsText: downloads ? `${downloads[1]} downloads/week` : "",
-    change: change ? Number(change[1]) : null,
-    changeText: change ? `${change[1]}% vs previous week` : "",
-    stars: !change && stars ? Number(stars[1]!.replace(/,/g, "")) : null,
-    starsText: !change && stars ? signal.replace(/^🆕 /, "") : "",
-  };
+function median(ns: number[]): number {
+  const s = [...ns].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid]! : (s[mid - 1]! + s[mid]!) / 2;
 }
 
-function radarFacts(radar: FactsRadarRow[]): string[] {
-  if (!radar.length) return [];
-  const T = tableName(TRENDS_REPORT.radarHeading);
-  // One entry per source part, with its position in the table; sources are not compared.
-  const parts = radar.flatMap((r, i) =>
-    r.signals.map((s, j) => ({
-      row: r,
-      pos: i + 1,
-      source: r.sources[j] ?? r.sources[0] ?? "",
-      f: radarFigures(s),
-    })),
-  );
-  const out: string[] = [];
-  const at = (p: (typeof parts)[number]) => `${link(p.row.name, p.row.url)} (row ${p.pos})`;
-  const ofSource = (s: string) => parts.filter((p) => p.source === s);
-  const topTokens = maxBy(ofSource("OpenRouter"), (p) => p.f.tokens);
-  if (topTokens) out.push(F.radarTop(T, "OpenRouter", "tokens", at(topTokens), topTokens.f.tokensText));
-  const topDownloads = maxBy(ofSource("npm"), (p) => p.f.downloads);
-  if (topDownloads)
-    out.push(F.radarTop(T, "npm", "downloads", at(topDownloads), topDownloads.f.downloadsText));
-  const topStars = maxBy(ofSource("GitHub"), (p) => p.f.stars);
-  if (topStars) out.push(F.radarTop(T, "GitHub", "stars gained", at(topStars), topStars.f.starsText));
-  const topChange = maxBy(parts, (p) => p.f.change);
-  // A fall is no rise: with every change negative, the "largest" one is the smallest fall.
-  out.push(
-    !topChange
-      ? F.radarNoChange(T)
-      : topChange.f.change! > 0
-        ? F.radarRise(T, at(topChange), topChange.source, topChange.f.changeText)
-        : F.radarNoRise(T),
-  );
-  out.push(F.radarUnits(T));
-  return out;
-}
+type Gained = FactsGithubRow & { gain: number };
+const hasGain = (r: FactsGithubRow): r is Gained => r.gain !== null;
 
-function gainFacts(tables: TrendsFactsInput["tables"]): string[] {
+function gainFacts({ tables, date, previousDate }: TrendsFactsInput, data: boolean): string[] {
+  const half = data ? TRENDS_REPORT.dataHeading : TRENDS_REPORT.agentsHeading;
+  const own = tables.filter((t) => (t.data === true) === data);
+  const rows = own.flatMap((t) => t.rows.filter(hasGain)).sort((a, b) => b.gain - a.gain);
+  const [first, second] = rows;
+  if (!first) return [];
+
+  const window = F.window(date);
+  const at = (r: Gained) => link(r.fullName, r.url);
+  const grown = (r: Gained) =>
+    `${at(r)}, ${signed(r.gain)}${r.relative !== null ? ` (${fmtPercent(r.relative)})` : ""}`;
+  const pace = (r: Gained) => `${at(r)}, ${signed(r.gain)} against ${signed(r.before!)}`;
   const out: string[] = [];
-  const pair = (where: string, rows: (FactsGithubRow & { at: string })[]) => {
-    const abs = maxBy(rows, (r) => r.gain);
-    const rel = maxBy(rows, (r) => r.relative);
-    if (!abs) return;
-    const quote = (r: FactsGithubRow & { at: string }) =>
-      `${link(r.fullName, r.url)} (${r.at}), ${r.starsCell}`;
+
+  const leader = first.gain > 0 ? first : undefined;
+  if (leader) {
+    const total = sum(rows.map((r) => Math.max(0, r.gain)));
     out.push(
-      abs === rel
-        ? F.gainBoth(where, F.gainWindow, quote(abs))
-        : F.gainSplit(where, F.gainWindow, quote(abs), rel ? quote(rel) : null),
+      F.gainLeader(half, grown(leader), window) +
+        (leader.before !== null && previousDate
+          ? F.against(signed(leader.before), F.window(previousDate))
+          : "") +
+        (second && second.gain > 0
+          ? F.gainNext((leader.gain / second.gain).toFixed(1), `${at(second)}, ${signed(second.gain)}`) +
+            F.gainShare(share(leader.gain, total))
+          : "") +
+        ".",
     );
-  };
-  const located = tables
-    .filter((t) => t.rows.length)
-    .map((t) => ({
-      title: t.title,
-      data: t.data === true,
-      rows: t.rows.map((r, i) => ({ ...r, at: `${t.title}, row ${i + 1}` })),
-    }));
-  for (const t of located) pair(t.title, t.rows);
-  // Across one half's tables only: an agent repo and a data repo are no rivals.
-  for (const data of [false, true]) {
-    const half = located.filter((t) => t.data === data);
-    const all = half.flatMap((t) => t.rows);
-    if (half.length > 1) pair(F.gainAcross(half.length, all.length, data), all);
+    const fastest = rows.filter((r) => r.relative !== null).sort((a, b) => b.relative! - a.relative!)[0];
+    if (fastest && fastest !== leader) out.push(`${F.gainGrowth(half, grown(fastest), window)}.`);
   }
-  return out;
-}
 
-function openRouterFacts({ models, date }: TrendsFactsInput["openrouter"]): string[] {
-  if (!models.length) return [];
-  const T = F.openRouterTitle(tableName(TRENDS_REPORT.openRouterHeading), date);
-  const out = [F.openRouterRows(T, models.length)];
-  const [first, second] = models;
-  const at = (slug: string) => link(slug, `https://openrouter.ai/${slug}`);
-  out.push(
-    F.openRouterFirst(T, at(first!.slug), formatTokens(first!.tokens)) +
-      (second
-        ? F.openRouterSecond(at(second.slug), formatTokens(second.tokens)) +
-          (second.tokens > 0 ? F.openRouterRatio((first!.tokens / second.tokens).toFixed(1)) : "") +
-          "."
-        : "."),
+  // The leader's own change is in its fact.
+  const compared = rows.filter(
+    (r) => r !== leader && r.before !== null && Math.abs(r.gain - r.before) >= PACE_MIN_STARS,
   );
-  const top = models.slice(0, PROVIDER_TOP_N);
-  const counts = new Map<string, number>();
-  for (const m of top) {
-    // "~anthropic/claude-x" is an alias slug of the same provider.
-    const slug = m.slug.replace(/^~/, "");
-    const provider = slug.includes("/") ? slug.split("/")[0]! : F.openRouterNoProvider;
-    counts.set(provider, (counts.get(provider) ?? 0) + 1);
+  const byChange = (a: Gained, b: Gained) => Math.abs(b.gain - b.before!) - Math.abs(a.gain - a.before!);
+  const faster = compared.filter((r) => r.gain > 0 && r.gain >= r.before! * PACE_RATIO && r.gain > r.before!);
+  const slower = compared.filter((r) => r.before! > 0 && r.gain * PACE_RATIO <= r.before!);
+  const paces = (list: Gained[], max: number) => list.sort(byChange).slice(0, max).map(pace).join("; ");
+  if (previousDate) {
+    const earlier = F.window(previousDate);
+    if (faster.length) out.push(`${F.gainFaster(half, window, earlier, paces(faster, MAX_FASTER))}.`);
+    if (slower.length) out.push(`${F.gainSlower(half, window, earlier, paces(slower, MAX_SLOWER))}.`);
   }
-  const listed = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  out.push(F.openRouterProviders(T, top.length, listed.map(([p, n]) => `${p} ${n}`).join(", ")));
+
+  // One fact for the half, so the prose has one sentence on it. A project whose gain was not
+  // measured may have moved, so nothing is said of a group that holds one.
+  const measured = (t: TrendsFactsInput["tables"][number]) => t.rows.every(hasGain);
+  const allMeasured = own.every(measured);
+  if (!leader && !allMeasured) return out;
+  if (!leader) return [...out, `${F.quiet(half, F.quietNoGain(window))}.`];
+  const quiet: string[] = [];
+  const relative = rows.filter((r) => r.relative !== null);
+  const middle = relative.length ? median(relative.map((r) => r.relative!)) : QUIET_MEDIAN;
+  if (allMeasured && middle < QUIET_MEDIAN) {
+    const standouts = relative.filter((r) => r.relative! >= QUIET_FLOOR);
+    const floor = share(QUIET_FLOOR, 1);
+    const except = standouts.length
+      ? F.quietExcept(floor, standouts.map(grown).join("; "))
+      : F.quietNone(floor, grown(leader));
+    quiet.push(F.quietHalf(fmtPercent(middle).replace(/^\+/, ""), window, except));
+  }
+  const still = own.filter(measured).flatMap((t) => {
+    const top = t.rows.filter(hasGain).sort((a, b) => b.gain - a.gain)[0];
+    if (!top || top.gain >= QUIET_TABLE_STARS) return [];
+    const name = tableName(t.title);
+    return [top.gain > 0 ? F.quietTable(name, `${at(top)}, ${signed(top.gain)}`) : F.quietTableNoGain(name)];
+  });
+  if (still.length) quiet.push(F.quietTables(still.join("; ")));
+  if (quiet.length) out.push(`${F.quiet(half, quiet.join(". Also "))}.`);
   return out;
 }
 
-function hfFacts(hf: TrendsFactsInput["hf"]): string[] {
+/** " grew: a 1 → 2 (+100%); fell: …": every row's figure before and now, grouped by direction. */
+function changeList(
+  rows: { at: string; now: number; before: number }[],
+  figure: (n: number) => string,
+): string {
+  const list = (pick: (change: number) => boolean) =>
+    rows
+      .map((r) => ({ ...r, change: r.now / r.before - 1 }))
+      .filter((r) => pick(r.change))
+      .map((r) => `${r.at} ${figure(r.before)} → ${figure(r.now)} (${fmtPercent(r.change)})`)
+      .join(", ");
+  const grew = list((c) => c >= FLAT_CHANGE);
+  const fell = list((c) => c <= -FLAT_CHANGE);
+  const flat = list((c) => Math.abs(c) < FLAT_CHANGE);
+  return `${grew && F.appsGrew(grew)}${fell && F.appsFell(fell)}${flat && F.appsFlat(flat)}`.replace(
+    /;$/,
+    ".",
+  );
+}
+
+function appFacts({ apps, date, previousDate }: TrendsFactsInput, source: FactsAppRow["source"]): string[] {
+  if (!previousDate) return [];
+  const [unit, figure] = source === "OpenRouter" ? ["tokens", formatTokens] : ["downloads", fmt];
+  const at = (a: FactsAppRow) => link(a.name, a.url);
+  const [window, earlier] = [F.window(date), F.window(previousDate)];
+  const rows = apps
+    .filter((a) => a.source === source && a.before !== null && a.before > 0 && a.now > 0)
+    .sort((a, b) => b.now - a.now)
+    .map((a) => ({ at: at(a), now: a.now, before: a.before! }));
+  if (!rows.length) return [];
+  const out = [`${F.apps(source, unit, window, earlier)}:${changeList(rows, figure)}`];
+  const unknown = apps.filter((a) => a.source === source && !a.before).sort((a, b) => b.now - a.now);
+  if (unknown.length) out.push(`${F.appsUnknown(source, unit, earlier, unknown.map(at).join(", "))}.`);
+  // The two largest of every row, so a tool without a figure for the previous page stops the comparison.
+  const [first, second] = apps.filter((a) => a.source === source).sort((a, b) => b.now - a.now);
+  if (first?.before && second?.before) {
+    const before = first.before - second.before;
+    const fact = before >= 0 ? F.appsGap : F.appsGapReversed;
+    out.push(
+      `${fact(
+        source,
+        at(first),
+        at(second),
+        `${figure(first.now - second.now)} ${window}`,
+        `${figure(Math.abs(before))} ${earlier}`,
+      )}.`,
+    );
+  }
+  out.push(F.appsScope(source));
+  return out;
+}
+
+/** "~anthropic/claude-x" is an alias slug of the same provider. */
+function providerOf(slug: string): string {
+  const name = slug.replace(/^~/, "");
+  return name.includes("/") ? name.split("/")[0]! : F.noProvider;
+}
+
+function modelFacts({ models, date, previous }: TrendsFactsInput["openrouter"]): string[] {
+  const [first, second] = models;
+  if (!first) return [];
+  const at = (slug: string) => link(slug, `https://openrouter.ai/${slug}`);
+  const before = new Map(previous?.models.map((m, i) => [m.slug, { ...m, rank: i + 1 }]));
+  const day = F.onDay(date);
+  const earlier = previous ? F.onDay(previous.date) : "";
+  const firstBefore = before.get(first.slug)?.tokens;
+  const out = [
+    F.modelsScope(date, previous?.date),
+    F.modelFirst(at(first.slug), formatTokens(first.tokens), day) +
+      (firstBefore ? F.against(formatTokens(firstBefore), earlier) : "") +
+      (second && second.tokens > 0
+        ? F.modelRatio(
+            (first.tokens / second.tokens).toFixed(1),
+            at(second.slug),
+            formatTokens(second.tokens),
+          )
+        : "") +
+      ".",
+  ];
+  const ofProvider = (list: FactsModel[], provider: string) =>
+    list.filter((m) => providerOf(m.slug) === provider);
+  const tokens = (list: FactsModel[]) => sum(list.map((m) => m.tokens));
+
+  // The provider with the most tokens listed.
+  const provider = [...new Set(models.map((m) => providerOf(m.slug)))]
+    .map((p) => ({ p, tokens: tokens(ofProvider(models, p)) }))
+    .sort((a, b) => b.tokens - a.tokens)[0]!.p;
+  const total = tokens(models);
+  const totalBefore = tokens(previous?.models ?? []);
+  // 0 when the earlier snapshot listed none of its models: no figure to compare with.
+  const ownBefore = tokens(ofProvider(previous?.models ?? [], provider));
+  if (total > 0) {
+    out.push(
+      F.modelShare(provider, share(tokens(ofProvider(models, provider)), total), day) +
+        (ownBefore > 0 ? F.against(share(ownBefore, totalBefore), earlier) : "") +
+        ".",
+    );
+  }
+  if (!previous?.models.length) return out;
+
+  const days = `${earlier} → ${day}`;
+  // Whether one model's rise can have come from the others: only when the others lost as much.
+  if (totalBefore > 0) {
+    const others = (all: number, own: number) => formatTokens(all - own);
+    const own = tokens(ofProvider(models, provider));
+    const onlyIn = (list: FactsModel[], than: FactsModel[]) =>
+      tokens(list.filter((m) => providerOf(m.slug) !== provider && !than.some((o) => o.slug === m.slug)));
+    const [left, joined] = [onlyIn(previous.models, models), onlyIn(models, previous.models)];
+    out.push(
+      F.modelTotal(days, `${formatTokens(totalBefore)} → ${formatTokens(total)}`) +
+        (ownBefore > 0 && total > own && totalBefore > ownBefore
+          ? F.modelOthers(provider, `${others(totalBefore, ownBefore)} → ${others(total, own)}`) +
+            (left > 0 ? F.modelsLeftList(formatTokens(left)) : "") +
+            (joined > 0 ? F.modelsJoinedList(formatTokens(joined)) : "")
+          : "") +
+        ".",
+    );
+  }
+  const kept = models.flatMap((m) => {
+    const old = before.get(m.slug)?.tokens;
+    return old ? [{ at: at(m.slug), now: m.tokens, before: old }] : [];
+  });
+  if (kept.length) out.push(`${F.modelChanges(days)}:${changeList(kept, formatTokens)}`);
+  const now = new Set(models.map((m) => m.slug));
+  const fresh = models.filter((m) => !before.has(m.slug));
+  const own = ofProvider(models, provider);
+  const ownFresh = own.filter((m) => fresh.includes(m));
+  if (ownFresh.length && ownBefore > 0) {
+    out.push(
+      `${F.modelReplaced(
+        provider,
+        days,
+        ownFresh.map((m) => `${at(m.slug)} at ${formatTokens(m.tokens)}`).join(", "),
+        formatTokens(ownBefore),
+        formatTokens(tokens(own)),
+      )}.`,
+    );
+  }
+  // Positive: places won.
+  const moved = models.flatMap((m, i) => {
+    const old = before.get(m.slug);
+    return old ? [{ by: old.rank - (i + 1), text: `${at(m.slug)} #${old.rank} → #${i + 1}` }] : [];
+  });
+  const rise = moved.filter((r) => r.by >= RANK_MOVE).map((r) => r.text);
+  const fall = moved.filter((r) => r.by <= -RANK_MOVE).map((r) => r.text);
+  if (rise.length) out.push(`${F.modelRise(days, rise.join("; "))}.`);
+  if (fall.length) out.push(`${F.modelFall(days, fall.join("; "))}.`);
+  if (fresh.length)
+    out.push(
+      `${F.modelNew(day, earlier, fresh.map((m) => `${at(m.slug)} (${formatTokens(m.tokens)})`).join(", "))}.`,
+    );
+  const left = previous.models.filter((m) => !now.has(m.slug));
+  if (left.length)
+    out.push(
+      `${F.modelLeft(day, earlier, left.map((m) => `${at(m.slug)} (${formatTokens(m.tokens)} then)`).join(", "))}.`,
+    );
+  return out;
+}
+
+function hfFacts({ hf, date, previousDate }: TrendsFactsInput): string[] {
   if (!hf.length) return [];
-  const T = tableName(TRENDS_REPORT.hfHeading);
-  const likes = maxBy(hf, (r) => r.likes)!;
-  const downloads = maxBy(hf, (r) => r.downloads)!;
-  const pos = (r: (typeof hf)[number]) => `#${hf.indexOf(r) + 1}`;
+  if (!previousDate) return [F.hfOrder];
+  const list = (returning: boolean) =>
+    hf
+      .filter((r) => r.returning === returning)
+      .map((r) => link(r.id, r.url))
+      .join(", ");
+  const [fresh, stayed] = [list(false), list(true)];
   return [
-    F.hfOrder(T),
-    F.hfLeaders(
-      T,
-      link(hf[0]!.id, hf[0]!.url),
-      `${link(likes.id, likes.url)} (${pos(likes)}), ${fmt(likes.likes)}`,
-      `${link(downloads.id, downloads.url)} (${pos(downloads)}), ${fmt(downloads.downloads)}`,
-    ),
+    F.hfOrder,
+    ...(fresh ? [`${F.hfNew(date, previousDate, fresh)}.`] : []),
+    ...(stayed ? [`${F.hfStayed(date, previousDate, stayed)}.`] : []),
   ];
 }
 
 /** The facts block for the Trends prose prompt, one `- ` line per fact; "" when no table has rows. */
 export function trendsFacts(input: TrendsFactsInput): string {
-  return [
-    ...radarFacts(input.radar),
-    ...gainFacts(input.tables),
-    ...openRouterFacts(input.openrouter),
-    ...hfFacts(input.hf),
-  ]
-    .map((f) => `- ${f}`)
-    .join("\n");
+  const facts = [
+    ...gainFacts(input, false),
+    ...gainFacts(input, true),
+    ...appFacts(input, "OpenRouter"),
+    ...appFacts(input, "npm"),
+    ...modelFacts(input.openrouter),
+    ...hfFacts(input),
+  ];
+  const apart = input.previousDate ? daysBetween(input.previousDate, input.date) : STAR_GAIN_DAYS;
+  if (facts.length && apart < STAR_GAIN_DAYS)
+    facts.unshift(F.overlap(input.previousDate!, STAR_GAIN_DAYS - apart));
+  return facts.map((f) => `- ${f}`).join("\n");
 }

@@ -16,6 +16,7 @@ import {
   REPORT_META,
   SECTIONS,
   MODELS_PAGE,
+  TRENDS_FACTS,
   TRENDS_REPORT,
   WEEKLY_REPORT,
   reportHeading,
@@ -25,6 +26,7 @@ import {
   buildPolicySummariesPrompt,
   buildTrendingSummariesPrompt,
   buildHfSummariesPrompt,
+  buildTrendsCheckPrompt,
   buildTrendsProsePrompt,
   buildTrendsSummariesPrompt,
   buildPolicyProsePrompt,
@@ -65,11 +67,15 @@ import {
   isDataCategory,
   lastWeekKeys,
   previousRun,
+  previousRunDate,
   saveStarHistory,
   summaryRows,
   type Category,
 } from "../trending/rank.ts";
-import { trendsFacts } from "../trending/facts.ts";
+import { trendsFacts, type FactsAppRow, type TrendsFactsInput } from "../trending/facts.ts";
+import { repoContext, withRepoContext } from "../trending/context.ts";
+import { trendsNews } from "../trending/news.ts";
+import { continuesSignal, sameShape, trendsProseIssues } from "../trending/prose.ts";
 import {
   AGENTS_HIGHLIGHTS_FOCUS,
   MODELS_HIGHLIGHTS_FOCUS,
@@ -119,7 +125,7 @@ import {
   TABLES_MARKER,
   tidyTrendsSummaries,
 } from "./summarized-table.ts";
-import { hfKeys, hfReleaseRows, type HfData } from "../sources/huggingface.ts";
+import { hfKeys, hfReleaseRows, type HfData, type HfRow } from "../sources/huggingface.ts";
 import type { ResearchPaper } from "../trending/research.ts";
 import { POLICY_STATE_FILE, type PolicyData, type PolicyItem } from "../policy/items.ts";
 import { POLICY_VERDICTS_FILE } from "../policy/relevance.ts";
@@ -180,6 +186,8 @@ export interface TrendsInput {
   papers: ResearchPaper[];
   /** The week's most discussed stories (`mostDiscussed`), summarized in main()'s Spotted call. */
   stories: { rows: StoryRow[]; summaries: Map<number, string> };
+  /** The days before, of `CONTEXT_DAYS`: the news for the prose and the lines under its Signals. */
+  days?: WeekDay[];
   /** null: no key, so the run's own model writes the page. A test passes its own. */
   writer?: LlmProvider | null;
 }
@@ -218,6 +226,7 @@ async function writtenOr<T>(
   prompt: string,
   fallback: T,
   maxTokens?: number,
+  onReroute?: () => void,
 ): Promise<string | T> {
   if (writer) {
     console.log(`  [${tag}] Calling the writer...`);
@@ -225,6 +234,7 @@ async function writtenOr<T>(
       return await generateBody(prompt, LLM_TOKENS_WRITER, tag, writer);
     } catch (err) {
       markLlmRerouted(tag);
+      onReroute?.();
       warnStep(
         `[${tag}] The writer's call failed, the run's own model writes it: ${String(err).split("\n")[0]}`,
       );
@@ -234,9 +244,35 @@ async function writtenOr<T>(
 }
 
 /**
+ * The Trends prose after the writer's own check of its claims (`buildTrendsCheckPrompt`). The draft
+ * stands when there is no writer, when the check fails, and when its answer is not the same page
+ * with other words (`sameShape`).
+ */
+async function checkedClaims(
+  draft: string,
+  page: string,
+  facts: string,
+  news: string,
+  writer: LlmProvider | null,
+): Promise<string> {
+  if (!writer) return draft;
+  console.log("  [trends] Checking the claims...");
+  try {
+    const prompt = buildTrendsCheckPrompt(draft, page, facts, news);
+    const checked = await generateBody(prompt, LLM_TOKENS_WRITER, "trends-check", writer);
+    if (sameShape(draft, checked, `${page}\n${facts}\n${news}`)) return checked;
+    warnStep("[trends] The check's answer is not the draft with corrections: the draft stands");
+  } catch (err) {
+    markLlmRerouted("trends-check");
+    warnStep(`[trends] The check of the claims failed, the draft stands: ${String(err).split("\n")[0]}`);
+  }
+  return draft;
+}
+
+/**
  * The Trends prose's link check: a Signals paragraph without a Markdown link is logged and
  * dropped while a linked one remains, so the section never goes empty; a Highlights bullet
- * without one is logged only. The prompt asks for links, and the free model left 2 of 3
+ * without one is logged only. The paragraph on a quiet part of the page is kept without one. The prompt asks for links, and the free model left 2 of 3
  * Highlights and all but one Signal without one (2026-10-27 check).
  */
 export function checkTrendsLinks(prose: string): string {
@@ -252,20 +288,24 @@ export function checkTrendsLinks(prose: string): string {
   const h = tail.indexOf(heading);
   if (h === -1) return prose;
   // A Signal is a list item (with its indented continuation lines) or a paragraph; a heading is
-  // never one, and is always kept.
+  // never one, and is always kept. What goes on with a Signal shares its link (`continuesSignal`).
   const lines = tail.slice(h + heading.length).split("\n");
   const signals: number[][] = [];
   let open: number[] | null = null;
   lines.forEach((line, n) => {
     const text = line.trim();
+    const last = signals.at(-1);
     if (!text || text.startsWith("#")) open = null;
+    else if (last && continuesSignal(lines[last[0]!]!.trim(), text)) last.push(n);
     else if (/^([-*]|\d+[.)])\s/.test(text) || !open) signals.push((open = [n]));
     else open.push(n);
   });
   const textOf = (s: number[]) => s.map((n) => lines[n]!.trim()).join(" ");
-  const unlinked = signals.filter((s) => !hasLink(textOf(s)));
+  const unlinked = signals.filter(
+    (s) => !hasLink(textOf(s)) && !textOf(s).startsWith(TRENDS_FACTS.quietLead),
+  );
   for (const s of unlinked) console.log(`  [trends] Signal without a link: ${textOf(s).slice(0, 80)}`);
-  if (!unlinked.length || unlinked.length === signals.length) return prose;
+  if (!unlinked.length || !signals.some((s) => hasLink(textOf(s)))) return prose;
   const dropped = new Set(unlinked.flat());
   const body = lines
     .filter((_, n) => !dropped.has(n))
@@ -273,6 +313,112 @@ export function checkTrendsLinks(prose: string): string {
     .replace(/\n{3,}/g, "\n\n")
     .trim();
   return `${prose.slice(0, at + TABLES_MARKER.length)}${tail.slice(0, h)}${heading}\n\n${body}\n`;
+}
+
+/** What the prose call and its checks need, from a built page or a saved one (`scripts/trends-prose.ts`). */
+export interface TrendsProseInput {
+  page: string;
+  dateStr: string;
+  facts: TrendsFactsInput;
+  noHighlight: readonly NoHighlightRow[];
+  /** The days before, whose items give the writer the week's news and code its context lines. */
+  days: WeekDay[];
+  writer: LlmProvider | null;
+}
+
+/**
+ * The page with its Highlights and Signals: the prose call over the page and the code-computed
+ * facts, checked (`checkTrendsLinks`, `trendsProseIssues`), with the context lines code adds. A
+ * failed call leaves the notice under Highlights.
+ */
+export async function writeTrendsProse(input: TrendsProseInput): Promise<string> {
+  const { page, dateStr, noHighlight, days, writer } = input;
+  const facts = trendsFacts(input.facts);
+  const news = trendsNews(days, dateStr, facts);
+  let checker = writer;
+  const draft = await writtenOr(
+    writer,
+    "trends",
+    buildTrendsProsePrompt(
+      page,
+      dateStr,
+      noHighlight.map((r) => r.name),
+      facts,
+      news,
+    ),
+    null,
+    LLM_TOKENS_LISTING,
+    // A writer that just failed is not asked again: its retries take minutes.
+    () => (checker = null),
+  );
+  const tables = `---\n\n${page}\n\n---`;
+  if (draft === null) return spliceTables(`## ${SECTIONS.highlights}\n\n${MSG.summaryFailed}`, tables);
+  const prose = await checkedClaims(draft, page, facts, news, checker);
+  // Signed first: a Highlight opened with the sign but no marker is a bullet only after it.
+  // Tightened, not capped: the prompt's own limit stands for Trends.
+  const checked = checkTrendsLinks(
+    dropNoHighlightRows(tidyHighlights(signListItems(prose), "trends", Infinity), noHighlight, "trends"),
+  );
+  for (const issue of trendsProseIssues(checked, facts)) console.log(`  [trends] ${issue}`);
+  return spliceTables(withRepoContext(checked, repoContext(days, dateStr), dateStr), tables);
+}
+
+/** The facts' input: the rows the page shows, each beside its figure of the previous weekly run. */
+function trendsFactsInput(
+  { trending }: TrendsInput,
+  hfTableRows: readonly HfRow[],
+  dateStr: string,
+): TrendsFactsInput {
+  const report = trending.report;
+  const history = report?.nextStarHistory;
+  // One date for every earlier figure: a field that run could not measure stays without a
+  // comparison, and never falls back to an older run's figures under this date.
+  const previousDate = previousRunDate(Object.keys(history?.reported ?? {}), dateStr);
+  const ofPrevious = <T>(byDate: Record<string, T> | undefined): T | undefined =>
+    previousDate === undefined ? undefined : byDate?.[previousDate];
+  const gains = ofPrevious(history?.gains) ?? {};
+  const figures = history?.figures?.[dateStr] ?? {};
+  const figuresBefore = ofPrevious(history?.figures) ?? {};
+  const usage = ofPrevious(history?.modelUsage);
+  const reportedBefore = new Set(ofPrevious(history?.reported));
+  // One entry per tool and source: a tool merged from two npm packages counts them together, and
+  // has an earlier figure only when each of them has one.
+  const apps = (report?.radar ?? []).flatMap((r) =>
+    (["OpenRouter", "npm"] as const).flatMap((source): FactsAppRow[] => {
+      const keys = r.keys
+        .map((k) => k.toLowerCase())
+        .filter((k) => k.startsWith(`${source.toLowerCase()}:`) && figures[k] !== undefined);
+      if (!keys.length) return [];
+      const total = (of: Record<string, number>) => keys.reduce((n, k) => n + of[k]!, 0);
+      const before = keys.every((k) => figuresBefore[k] !== undefined) ? total(figuresBefore) : null;
+      return [{ name: r.name, url: r.url, source, now: total(figures), before }];
+    }),
+  );
+  return {
+    date: dateStr,
+    ...(previousDate !== undefined && { previousDate }),
+    apps,
+    tables: (report?.categories ?? []).map((c) => ({
+      title: TRENDS_REPORT.categoryTitles[c.category],
+      rows: c.rows.map((r) => ({ ...r, before: gains[r.fullName.toLowerCase()] ?? null })),
+      ...(isDataCategory(c.category) && { data: true }),
+    })),
+    openrouter: {
+      models: trending.openrouter.topModels,
+      date: trending.openrouter.topModelsDate,
+      ...(usage && {
+        previous: {
+          date: usage.date,
+          models: Object.entries(usage.tokens).map(([slug, tokens]) => ({ slug, tokens })),
+        },
+      }),
+    },
+    hf: hfTableRows.map((r) => ({
+      id: r.id,
+      url: r.url,
+      returning: hfKeys(r).some((k) => reportedBefore.has(k)),
+    })),
+  };
 }
 
 /**
@@ -283,9 +429,9 @@ export function checkTrendsLinks(prose: string): string {
  * row summaries, the Hugging Face row summaries and the Research rows'
  * call (the Most discussed rows come summarized from main()'s Spotted call).
  * Second round: the prose call over the page rendered from them and the
- * code-computed comparisons (`trendsFacts`) writes Highlights and Signals,
- * checkTrendsLinks drops a Signal (a list item or paragraph) without a link, and spliceTables puts the
- * page between them; a row
+ * code-computed changes (`trendsFacts`) writes Highlights and Signals (`writeTrendsProse`),
+ * checkTrendsLinks drops a Signal (a list item or paragraph) without a link, code adds what the
+ * digest showed about a Signal's repositories, and spliceTables puts the page between them; a row
  * showing "—" is named to it as no Highlight. A failed summaries call shows the
  * descriptions (Hugging Face: task and size), a failed prose call the notice
  * under Highlights.
@@ -372,41 +518,14 @@ export async function buildTrendsReport(
   const noHighlight = unsummarizedRows(report, trendingSummaries, hfTableRows, hfSummaries);
   const tableRows = (pick: (c: Category) => boolean) =>
     (report?.categories ?? []).filter((c) => pick(c.category)).reduce((n, c) => n + c.rows.length, 0);
-  const prose = await writtenOr(
+  const body = await writeTrendsProse({
+    page,
+    dateStr,
+    facts: trendsFactsInput(input, hfTableRows, dateStr),
+    noHighlight,
+    days: input.days ?? [],
     writer,
-    "trends",
-    buildTrendsProsePrompt(
-      page,
-      dateStr,
-      noHighlight.map((r) => r.name),
-      trendsFacts({
-        radar: report?.radar ?? [],
-        tables: (report?.categories ?? []).map((c) => ({
-          title: T.categoryTitles[c.category],
-          rows: c.rows,
-          ...(isDataCategory(c.category) && { data: true }),
-        })),
-        openrouter: { models: trending.openrouter.topModels, date: trending.openrouter.topModelsDate },
-        hf: hfTableRows,
-      }),
-    ),
-    null,
-    LLM_TOKENS_LISTING,
-  );
-  const body = spliceTables(
-    prose === null
-      ? `## ${SECTIONS.highlights}\n\n${MSG.summaryFailed}`
-      : // Signed first: a Highlight opened with the sign but no marker is a bullet only after it.
-        // Tightened, not capped: the prompt's own limit stands for Trends.
-        checkTrendsLinks(
-          dropNoHighlightRows(
-            tidyHighlights(signListItems(prose), "trends", Infinity),
-            noHighlight,
-            "trends",
-          ),
-        ),
-    `---\n\n${page}\n\n---`,
-  );
+  });
   const content = assembleReport(
     "trends",
     dateStr,

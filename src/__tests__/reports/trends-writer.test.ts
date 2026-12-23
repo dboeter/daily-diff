@@ -72,6 +72,7 @@ describe("buildTrendsReport's writer", () => {
     expect(w.call.mock.calls.map(([, maxTokens]) => maxTokens)).toEqual([
       LLM_TOKENS_WRITER,
       LLM_TOKENS_WRITER,
+      LLM_TOKENS_WRITER,
     ]);
     expect(runProvider).not.toHaveBeenCalled();
     expect(report?.content).toContain("Highlight by the writer.");
@@ -106,5 +107,38 @@ describe("buildTrendsReport's writer", () => {
       ["trends", "ok"],
     ]);
     expect(llmStats).toEqual({ attempted: 2, failed: 0 });
+  });
+
+  const DRAFT = "## Highlights\n\n- [a](https://a) rose.\n\n<!-- tables -->\n\n## Signals\n\n";
+  const isCheck = (prompt: string) => prompt.startsWith("You are the fact checker");
+  /** The page when the writer's draft says "took most" and its own check answers `check`. */
+  const checkedBy = async (check: () => Promise<string>) => {
+    const w = writer((prompt) =>
+      isCheck(prompt)
+        ? check()
+        : isProse(prompt)
+          ? Promise.resolve(`${DRAFT}**[a](https://a) took most.** So.`)
+          : answers("the writer")(prompt),
+    );
+    const content = (await build(w))!.content;
+    return { content, prompt: w.call.mock.calls.map(([p]) => p).find(isCheck)! };
+  };
+
+  it("publishes the draft as its own check corrected it, against the tables and the facts", async () => {
+    const { content, prompt } = await checkedBy(() =>
+      Promise.resolve(`${DRAFT}**[a](https://a) took some.** So.`),
+    );
+    expect(content).toContain("took some");
+    expect(content).not.toContain("took most");
+    expect(prompt).toContain("took most");
+    expect(prompt).toContain("Model by the writer.");
+  });
+
+  it("keeps the draft when the check fails or loses a part of the page, and counts no lost call", async () => {
+    const failed = await checkedBy(() => Promise.reject(new Error("401 invalid x-api-key")));
+    expect(failed.content).toContain("took most");
+    expect(llmStats.failed).toBe(0);
+    const cut = await checkedBy(() => Promise.resolve("## Signals\n\nOnly [a](https://a) took some."));
+    expect(cut.content).toContain("took most");
   });
 });
