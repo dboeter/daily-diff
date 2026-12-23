@@ -305,7 +305,7 @@ export function checkTrendsLinks(prose: string): string {
     (s) => !hasLink(textOf(s)) && !textOf(s).startsWith(TRENDS_FACTS.quietLead),
   );
   for (const s of unlinked) console.log(`  [trends] Signal without a link: ${textOf(s).slice(0, 80)}`);
-  if (!unlinked.length || unlinked.length === signals.length) return prose;
+  if (!unlinked.length || !signals.some((s) => hasLink(textOf(s)))) return prose;
   const dropped = new Set(unlinked.flat());
   const body = lines
     .filter((_, n) => !dropped.has(n))

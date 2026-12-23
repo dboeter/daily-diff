@@ -2118,6 +2118,11 @@ describe("checkTrendsLinks", () => {
   const prose = (signals: string[], highlights = "- [A](https://a) rose.") =>
     `## Highlights\n\n${highlights}\n\n<!-- tables -->\n\n## Signals\n\n${signals.join("\n\n")}\n`;
 
+  it("keeps every story when none has a link, also beside a quiet paragraph without one", () => {
+    const p = prose(["**A rose.** So.", "**B fell.** So.", "Little moved in data tools."]);
+    expect(checkTrendsLinks(p)).toBe(p);
+  });
+
   it("drops a Signal without a link while a linked one remains, and logs it", () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     const out = checkTrendsLinks(prose(["[a/b](https://x) gained most.", "Stars rose overall."]));
