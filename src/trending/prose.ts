@@ -1,7 +1,7 @@
 /**
  * What the Trends prose still gets wrong after its prompt: a tour of the tables, a figure told
- * twice, italics, a list in a Signal, words of doubt. Logged and never repaired: a sentence cut by code leaves its
- * neighbours hanging.
+ * twice, italics, a list in a Signal, a paragraph that opens no story, words of doubt. Logged and
+ * never repaired: a sentence cut by code leaves its neighbours hanging.
  */
 
 import { SECTIONS, TRENDS_FACTS } from "../core/strings.ts";
@@ -128,6 +128,11 @@ export function trendsProseIssues(prose: string, facts = ""): string[] {
   const quietFacts = facts.match(/^- QUIET:/gm)?.length ?? 0;
   if (quietFacts && quiet > quietFacts)
     issues.push(`${quiet} paragraphs on quiet parts for ${quietFacts} QUIET fact(s)`);
+  // Any wording: a second paragraph on a quiet part need not start with `quietLead`.
+  for (const p of signals.split(/\n{2,}/).map((b) => b.trim())) {
+    if (p && !p.startsWith(TRENDS_FACTS.quietLead) && !/^(?:\*\*|#|[-*] |\d+[.)] )/.test(p))
+      issues.push(`Signals paragraph without a headline: ${p.slice(0, 80)}`);
+  }
   for (const p of paragraphs) {
     const hit = ITALICS.exec(plain(p));
     if (hit) issues.push(`Italics: ${hit[0].slice(0, 80)}`);

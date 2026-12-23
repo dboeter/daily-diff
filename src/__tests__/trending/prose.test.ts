@@ -12,8 +12,10 @@ describe("trendsProseIssues", () => {
         "Across the 5 agent category tables (34 rows), [b](https://b) (row 1) gained most. This suggests demand.",
       ),
     );
-    expect(issues).toHaveLength(1);
-    expect(issues[0]).toContain("Table narration");
+    expect(issues).toEqual([
+      expect.stringContaining("Table narration"),
+      expect.stringContaining("Signals paragraph without a headline"),
+    ]);
   });
 
   it("finds a figure told in both sections, and ignores digits in names and links", () => {
@@ -98,6 +100,22 @@ describe("trendsProseIssues", () => {
     const fact = "- QUIET: Data tools: the median grew.";
     expect(trendsProseIssues(text, fact)).toEqual(["2 paragraphs on quiet parts for 1 QUIET fact(s)"]);
     expect(trendsProseIssues(text, `${fact}\n- QUIET: Agents: no gain.`)).toEqual([]);
+  });
+
+  it("finds a second quiet paragraph whatever its opening words, and any other without a headline", () => {
+    const issues = (more: string) =>
+      trendsProseIssues(
+        prose(
+          "- [a](https://a) rose.",
+          `**[b](https://b) fell.** It lost users.\n\nLittle moved in data tools.${more}`,
+        ),
+        "- QUIET: Data tools: the median grew.",
+      );
+    expect(issues("")).toEqual([]);
+    expect(issues("\n\nStreaming was quiet too.")).toEqual([
+      "Signals paragraph without a headline: Streaming was quiet too.",
+    ]);
+    expect(issues("\n\n- [c](https://c) fell.")).toEqual(["List in Signals: - [c](https://c) fell."]);
   });
 
   it("finds italics, and takes neither bold text nor a list marker nor a name for them", () => {
