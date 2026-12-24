@@ -1,0 +1,18 @@
+{
+  "data-platforms": [
+    {"text":"Azure Databricks workspace admins can enable the Beta Adobe Analytics connector in Lakeflow Connect to ingest custom reports at a chosen aggregation window.","entry":"e1606p3c"}
+  ],
+  "ai-agents": [
+    {"text":"Hermes Agent v1.1.0 prevents terminal commands from accessing Hermes, plugin, or MCP-header secrets.","entry":"e62erq5"},
+    {"text":"Oh My Pi v19.8.12–v19.8.14 makes agents refuse text-form tool calls unless textToolCalls is enabled.","entry":"e1afqfh"},
+    {"text":"Kilo Code v7.11.3 updates dependencies to address high-severity Dependabot security alerts.","entry":"exnq8mr"}
+  ],
+  "ai-models": [
+    {"text":"Tencent’s open-weight Hy4.1 flash is listed on OpenRouter with 1M context and text-and-image input for multimodal reasoning.","entry":"eldkk3s"},
+    {"text":"GLM-5.4’s weights are released on Hugging Face; the release describes a move toward generalized coding and its first Loop Transformer.","entry":"e13d7sli"},
+    {"text":"Devin says it routed live sessions to Gemini 4 Neon and Opus 5.5 to examine why many users report better experiences with Neon despite similar coding benchmark scores.","entry":"e61nvbi"}
+  ],
+  "policy": [
+    {"text":"U.S. government cybersecurity agencies urge an accelerated transition to post-quantum cryptography amid advances in artificial intelligence.","entry":"e5dfsak"}
+  ]
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "hn:51019938",
+    "source": "hn",
+    "title": "Tell HN: Claude is stopping my everything",
+    "url": "https://news.ycombinator.com/item?id=51019938",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51019938",
+    "points": 1595,
+    "comments": 721,
+    "topic": "models",
+    "counts": "1595 points, 721 comments"
+  },
+  {
+    "id": "hn:51016411",
+    "source": "hn",
+    "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+    "url": "https://news.ycombinator.com/item?id=51016411",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51016411",
+    "points": 819,
+    "comments": 107,
+    "topic": "models",
+    "counts": "819 points, 107 comments"
+  },
+  {
+    "id": "hn:50999769",
+    "source": "hn",
+    "title": "We are entering the software singularity",
+    "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+    "discussionUrl": "https://news.ycombinator.com/item?id=50999769",
+    "points": 567,
+    "comments": 844,
+    "topic": "other",
+    "counts": "567 points, 844 comments"
+  },
+  {
+    "id": "lobsters:efuanp",
+    "source": "lobsters",
+    "title": "Investigating Pangram's false positives and building my own AI detector",
+    "url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
+    "discussionUrl": "https://lobste.rs/s/efuanp/investigating_pangram_s_false_positives",
+    "points": 49,
+    "comments": 11,
+    "topic": "other",
+    "counts": "49 points, 11 comments"
+  },
+  {
+    "id": "devto:5336007",
+    "source": "devto",
+    "title": "Why AI Makes Solo Devs Faster but Teams Slower",
+    "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
+    "discussionUrl": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
+    "points": 85,
+    "comments": 50,
+    "topic": "agents",
+    "counts": "85 reactions, 50 comments"
+  }
+]

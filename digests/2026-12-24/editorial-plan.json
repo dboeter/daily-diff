@@ -1,0 +1,133 @@
+{
+  "lead": null,
+  "stories": [
+    {
+      "ids": [
+        24
+      ],
+      "subject": "GLM-5.4 open weights released with a Loop Transformer architecture",
+      "audience": "AI engineers evaluating open-weight coding models for self-hosting or fine-tuning",
+      "reason": "Substantial new open-weight model capability with broad relevance to coding-AI work; no prior coverage.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        20
+      ],
+      "subject": "Tencent Hy4.1 Flash available on OpenRouter as an open-weight multimodal reasoning model",
+      "audience": "AI developers selecting text-and-image reasoning models through OpenRouter or self-hosting",
+      "reason": "A new accessible multimodal model broadens practical model choice, though it has little urgency.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        1,
+        3
+      ],
+      "subject": "Azure Databricks external notification recipient controls become account-wide on 1 February 2027",
+      "audience": "Azure Databricks account admins and teams notifying external recipients about jobs, pipelines and alerts",
+      "reason": "Concrete governance change with a near deadline affecting how external email recipients are managed.",
+      "connection": "Both notices concern the `Notification Recipient Admin Controls` preview; the deadline makes those recipient controls apply to every account and says turning the preview off stops further recipient changes.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        11
+      ],
+      "subject": "Hermes Agent v1.1.0 blocks terminal access to Hermes, plugin and MCP-header secrets and prevents force-loading revoked skills",
+      "audience": "Teams using Hermes Agent with plugins, MCP headers or revoked skills",
+      "reason": "Security-relevant immediate behavior change; strong for affected users despite narrower reach.",
+      "section": "ai"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 2,
+      "reason": "Optional beta connector; narrow Adobe Analytics integration with no deadline."
+    },
+    {
+      "id": 4,
+      "reason": "Niche Cribl log-format support with limited operational reach."
+    },
+    {
+      "id": 5,
+      "reason": "GitHub trending activity, not a material MLflow change."
+    },
+    {
+      "id": 6,
+      "reason": "Routine Windows auto-mode fix in Claude Code."
+    },
+    {
+      "id": 7,
+      "reason": "Unverified anecdote about Codex; no concrete ability or policy change."
+    },
+    {
+      "id": 8,
+      "reason": "Routine speech-to-text restoration and dependency patch."
+    },
+    {
+      "id": 9,
+      "reason": "GitHub trending activity, not a material release."
+    },
+    {
+      "id": 10,
+      "reason": "Narrow Oh My Pi breaking behavior affecting too small a group relative to retained stories."
+    },
+    {
+      "id": 12,
+      "reason": "Describes an assessment scope without concrete findings or operational change."
+    },
+    {
+      "id": 13,
+      "reason": "Comparison article rather than a new release or constraint."
+    },
+    {
+      "id": 14,
+      "reason": "Describes an agent setup without a concrete new availability or requirement."
+    },
+    {
+      "id": 15,
+      "reason": "Explainer for an existing capability; no new release."
+    },
+    {
+      "id": 16,
+      "reason": "Holiday demo with no practical work consequence."
+    },
+    {
+      "id": 17,
+      "reason": "Observational blog about long sessions; no new tool or requirement."
+    },
+    {
+      "id": 18,
+      "reason": "Exploratory research report without a concrete product or policy change."
+    },
+    {
+      "id": 19,
+      "reason": "Niche formal-mathematics toolkit with limited practitioner audience."
+    },
+    {
+      "id": 21,
+      "reason": "Anecdotal model-refusal report, not a confirmed change."
+    },
+    {
+      "id": 22,
+      "reason": "Personal sentiment-tracking experiment with no operational relevance."
+    },
+    {
+      "id": 23,
+      "reason": "Humorous model leaderboard item."
+    },
+    {
+      "id": 25,
+      "reason": "Unverified experimental Show HN inference engine; niche and not an established availability change."
+    },
+    {
+      "id": 26,
+      "reason": "Vendor model-comparison report without a new capability or constraint."
+    },
+    {
+      "id": 27,
+      "reason": "Broad US advocacy without a binding EU/NL requirement or concrete dated action."
+    }
+  ]
+}

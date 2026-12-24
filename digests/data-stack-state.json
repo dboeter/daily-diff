@@ -1,6 +1,5 @@
 {
   "reported": {
-    "release:delta-io/delta-rs@python-v1.7.0": "2026-11-23",
     "release:databricks/terraform-provider-databricks@v1.145.0": "2026-11-24",
     "release:PrefectHQ/prefect@3.9.5": "2026-11-25",
     "release:pola-rs/polars@py-2.2.0": "2026-11-25",

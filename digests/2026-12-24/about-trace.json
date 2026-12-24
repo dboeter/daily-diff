@@ -1,0 +1,11 @@
+{
+"models": ["jev-1.14.0"],
+"rankedBy": "jev",
+"about_min": 0.65,
+"not_about": 2,
+"items": [
+{"id":"hn:51033607#codex","title":"OpenAI just banned Codex from composing music through code","project":"OpenAI Codex","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.94},"decided":null},
+{"id":"hn:51010557#claude-code","title":"Anthropic is speedrunning the \"trust\" problem","project":"Claude Code","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.25},"decided":"2026-12-23"},
+{"id":"post:dagster.io/blog/context-engineering-for-ai-agents#dagster","title":"The Trouble With Teaching Computers Things","project":"Dagster","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.27},"decided":"2026-12-23"}
+]
+}

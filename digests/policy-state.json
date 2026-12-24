@@ -1,6 +1,5 @@
 {
   "reported": {
-    "17728 at https://digital-strategy.ec.europa.eu": "2026-11-23",
     "openstates:ocd-bill/381803b6-432a-4a22-a01a-bcdf8414f485": "2026-11-25",
     "tk:2026Z26262": "2026-11-26",
     "17829 at https://digital-strategy.ec.europa.eu": "2026-12-03",
@@ -89,7 +88,8 @@
     "internetconsultatie:verzamelwetwpgenwjsg": "2026-12-22",
     "https://www.insideprivacy.com/?p=16534": "2026-12-22",
     "https://www.binnenlandsbestuur.nl/digitaal/adviesrapport-cloud-and-ai-development-act": "2026-12-22",
-    "17900 at https://digital-strategy.ec.europa.eu": "2026-12-18"
+    "17900 at https://digital-strategy.ec.europa.eu": "2026-12-18",
+    "https://www.insideprivacy.com/?p=16540": "2026-12-24"
   },
   "stages": {
     "celex:32026D2274": "2026-10-12 Decision adopted",
@@ -155,6 +155,7 @@
     }
   },
   "zeroSince": {
+    "European Commission": "2026-12-24",
     "EDPB": "2026-12-04"
   },
   "titles": {

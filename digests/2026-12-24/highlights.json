@@ -1,0 +1,16 @@
+{
+  "data-platforms": [
+    "Azure Databricks workspace admins can enable the Beta Adobe Analytics connector in Lakeflow Connect to ingest custom reports at a chosen aggregation window."
+  ],
+  "ai-agents": [
+    "Hermes Agent v1.1.0 prevents terminal commands from accessing Hermes, plugin, or MCP-header secrets.",
+    "Oh My Pi v19.8.12–v19.8.14 makes agents refuse text-form tool calls unless textToolCalls is enabled."
+  ],
+  "ai-models": [
+    "Tencent’s open-weight Hy4.1 flash is listed on OpenRouter with 1M context and text-and-image input for multimodal reasoning.",
+    "GLM-5.4’s weights are released on Hugging Face; the release describes a move toward generalized coding and its first Loop Transformer."
+  ],
+  "policy": [
+    "U.S. government cybersecurity agencies urge an accelerated transition to post-quantum cryptography amid advances in artificial intelligence."
+  ]
+}

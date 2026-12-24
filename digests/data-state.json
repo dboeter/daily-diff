@@ -12,7 +12,6 @@
     "583252": "2026-12-15",
     "583697": "2026-12-22",
     "583702": "2026-12-22",
-    "release:delta-io/delta-rs@python-v1.7.0": "2026-11-23",
     "gpt-5 nano will be retired on december 11, 2026|2026-11-17": "2026-11-24",
     "ai_forecast version 2 will soon be available by default for workspaces with the compliance security profile enabled|2026-11-23": "2026-11-24",
     "data classification no longer rescans recreated tables or scans short-lived temporary tables|2026-11-17": "2026-11-24",
@@ -406,7 +405,11 @@
     "databricks sql version 2026.51 is now available in preview|2026-12-16": "2026-12-23",
     "ai_parse_document returns word-level bounding boxes|2026-12-17": "2026-12-23",
     "release:databricks/cli@v1.33.0": "2026-12-23",
-    "release:databricks/terraform-provider-databricks@v1.149.0": "2026-12-23"
+    "release:databricks/terraform-provider-databricks@v1.149.0": "2026-12-23",
+    "notification recipient controls apply to every account starting february 1, 2027|2026-12-22": "2026-12-24",
+    "adobe analytics connector is available in beta|2026-12-21": "2026-12-24",
+    "control who receives email notifications from your account (beta)|2026-12-21": "2026-12-24",
+    "unwrap cribl text logs in lakewatch|2026-12-21": "2026-12-24"
   },
   "stages": {
     "snowflake-bcr:2026_08": "2026-10-16 Introduced in the 10.37 release (October 8-16, 2026) as Disabled by Default; account admins can enable for testing."
@@ -513,6 +516,13 @@
       "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#upcoming-change-the-ai-functions-asynchronous-api-will-no-longer-accept-text-and-path-row-keys",
       "source": "Azure Databricks",
       "summary": "Rename the `text` or `path` row key in each JSONL input line to `content` before January 31, 2027. The AI Functions Asynchronous API will no longer accept `text` for `ai_classify` and `ai_extract` or `path` for `ai_parse_document`, though `ai_parse_document` batches reading a volume directory need no changes."
+    },
+    "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#notification-recipient-controls-apply-to-every-account-starting-february-1-2027": {
+      "date": "2027-02-01",
+      "title": "Notification recipient controls apply to every account starting February 1, 2027",
+      "link": "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#notification-recipient-controls-apply-to-every-account-starting-february-1-2027",
+      "source": "Azure Databricks",
+      "summary": "Turning off the `Notification Recipient Admin Controls` preview stops changing who receives Azure Databricks email notifications on February 1, 2027, when recipient controls apply to every account."
     }
   }
 }
