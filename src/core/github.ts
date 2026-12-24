@@ -502,6 +502,14 @@ function issueBody(body: string): string {
   return body;
 }
 
+interface TitledIssue {
+  number: number;
+  title: string;
+  html_url: string;
+  /** Present only on pull requests, as in `OpenIssue`. */
+  pull_request?: unknown;
+}
+
 /**
  * Replace the body of the issue titled `title` with label `label` (a replayed day,
  * `scripts/replay.ts`). Returns its URL, or null when no such issue exists or DIGEST_REPO is unset:
@@ -510,16 +518,19 @@ function issueBody(body: string): string {
 export async function editGitHubIssue(title: string, body: string, label: string): Promise<string | null> {
   const digestRepo = process.env["DIGEST_REPO"] ?? "";
   if (!digestRepo) return null;
-  const issues = await githubGet<
-    { number: number; title: string; html_url: string; pull_request?: unknown }[]
-  >(`https://api.github.com/repos/${digestRepo}/issues`, {
-    state: "all",
-    labels: label,
-    sort: "created",
-    direction: "desc",
-    per_page: "100",
-  });
-  const issue = issues.find((i) => i.title === title && !i.pull_request);
+  let issue: TitledIssue | undefined;
+  for (let page = 1; page <= MAX_ISSUE_PAGES && !issue; page++) {
+    const batch = await githubGet<TitledIssue[]>(`https://api.github.com/repos/${digestRepo}/issues`, {
+      state: "all",
+      labels: label,
+      sort: "created",
+      direction: "desc",
+      per_page: "100",
+      page: String(page),
+    });
+    issue = batch.find((i) => i.title === title && !i.pull_request);
+    if (batch.length < 100) break;
+  }
   if (!issue) return null;
   const resp = await fetch(`https://api.github.com/repos/${digestRepo}/issues/${issue.number}`, {
     method: "PATCH",

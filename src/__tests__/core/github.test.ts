@@ -538,6 +538,23 @@ describe("editGitHubIssue", () => {
     );
   });
 
+  it("finds an issue behind the newest 100 of its label", async () => {
+    const patches: string[] = [];
+    const newer = Array.from({ length: 100 }, (_, i) => ({ number: 200 - i, title: `Newer ${i}` }));
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      if (init?.method === "PATCH") {
+        patches.push(String(input));
+        return new Response("{}", { status: 200 });
+      }
+      const page = new URL(String(input)).searchParams.get("page") ?? "1";
+      const issues =
+        page === "1" ? newer : [{ number: 5, title: "Agents 2026-06-21", html_url: "https://x/5" }];
+      return new Response(JSON.stringify(issues), { status: 200 });
+    });
+    expect(await editGitHubIssue("Agents 2026-06-21", "New body", "agents")).toBe("https://x/5");
+    expect(patches).toEqual(["https://api.github.com/repos/owner/repo/issues/5"]);
+  });
+
   it("returns null and opens no issue when none has that title", async () => {
     const patches = stubIssues([{ number: 4, title: "Agents 2026-11-20" }]);
     expect(await editGitHubIssue("Agents 2026-11-21", "New body", "agents")).toBeNull();
