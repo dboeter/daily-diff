@@ -1,0 +1,82 @@
+{
+  "scripts/jev-lab.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/same-event-lab.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/trends-prose.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "site/daily.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "site/trends.js": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/core/jev.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/daily/editor.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/index.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/reports/entries.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/reports/overview-data.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/reports/pages.ts": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "src/spotted/pool.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/trending/compose.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/trending/facts.ts": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/trending/prose.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/trending/rank.ts": {
+    "complexity": {
+      "count": 1
+    }
+  }
+}
