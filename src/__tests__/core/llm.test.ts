@@ -133,44 +133,22 @@ describe("saveFile", () => {
 // ---------------------------------------------------------------------------
 
 describe("autoGenFooter", () => {
-  const originalEnv = process.env["DIGEST_REPO"];
-  const originalFooterEnv = process.env["DIGEST_FOOTER_REPO"];
-
-  beforeEach(() => {
-    delete process.env["DIGEST_FOOTER_REPO"];
-  });
+  const originalRepo = process.env["DIGEST_FOOTER_REPO"];
 
   afterEach(() => {
-    if (originalEnv !== undefined) {
-      process.env["DIGEST_REPO"] = originalEnv;
-    } else {
-      delete process.env["DIGEST_REPO"];
-    }
-    if (originalFooterEnv !== undefined) {
-      process.env["DIGEST_FOOTER_REPO"] = originalFooterEnv;
-    } else {
-      delete process.env["DIGEST_FOOTER_REPO"];
-    }
+    if (originalRepo === undefined) delete process.env["DIGEST_FOOTER_REPO"];
+    else process.env["DIGEST_FOOTER_REPO"] = originalRepo;
   });
 
-  it("links DIGEST_FOOTER_REPO when DIGEST_REPO is unset (a replay)", () => {
-    delete process.env["DIGEST_REPO"];
-    process.env["DIGEST_FOOTER_REPO"] = "owner/replayed";
-    expect(autoGenFooter()).toContain("github.com/owner/replayed");
-  });
-
-  it("returns empty string when DIGEST_REPO is not set", () => {
-    delete process.env["DIGEST_REPO"];
+  it("returns empty string when DIGEST_FOOTER_REPO is unset or empty", () => {
+    delete process.env["DIGEST_FOOTER_REPO"];
+    expect(autoGenFooter()).toBe("");
+    process.env["DIGEST_FOOTER_REPO"] = "";
     expect(autoGenFooter()).toBe("");
   });
 
-  it("returns empty string when DIGEST_REPO is empty", () => {
-    process.env["DIGEST_REPO"] = "";
-    expect(autoGenFooter()).toBe("");
-  });
-
-  it("returns footer when DIGEST_REPO is set", () => {
-    process.env["DIGEST_REPO"] = "user/repo";
+  it("links the repo DIGEST_FOOTER_REPO names", () => {
+    process.env["DIGEST_FOOTER_REPO"] = "user/repo";
     const result = autoGenFooter();
     expect(result).toContain("auto-generated");
     expect(result).toContain("Daily Diff");

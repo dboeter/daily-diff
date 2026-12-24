@@ -14,6 +14,7 @@
     "site": "bash scripts/build-site.sh",
     "readme": "tsx src/cli/readme.ts",
     "notify": "tsx src/cli/notify.ts",
+    "publish-issues": "tsx src/cli/publish-issues.ts",
     "close-stale": "tsx src/cli/close-stale.ts",
     "feeds:check": "tsx src/cli/check-feeds.ts",
     "test": "vitest run",

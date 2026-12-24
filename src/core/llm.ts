@@ -541,8 +541,7 @@ export function saveFile(content: string, ...segments: string[]): string {
 }
 
 export function autoGenFooter(): string {
-  // A replay unsets DIGEST_REPO so it opens no issue, and names the repo here instead.
-  const digestRepo = process.env["DIGEST_FOOTER_REPO"] || process.env["DIGEST_REPO"] || "";
-  if (!digestRepo) return "";
-  return `\n\n---\n*${FOOTER.autoGen} [Daily Diff](https://github.com/${digestRepo}).*`;
+  const repo = process.env["DIGEST_FOOTER_REPO"];
+  if (!repo) return "";
+  return `\n\n---\n*${FOOTER.autoGen} [Daily Diff](https://github.com/${repo}).*`;
 }
