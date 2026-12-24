@@ -59,9 +59,9 @@ describe("the daily workflow's secret check", () => {
 
 // On 2026-12-15 a failed Telegram send skipped the step, and the day before's issues stayed open.
 describe("the daily workflow's stale issues step", () => {
-  it("runs whenever the push succeeded, a failed notification included", () => {
+  it("runs whenever all of the day's issues were published, a failed notification included", () => {
     expect(stepOf("daily-digest.yml", "Close stale issues")?.if).toBe(
-      "${{ !cancelled() && steps.push.outcome == 'success' }}",
+      "${{ !cancelled() && steps.publish.outcome == 'success' }}",
     );
   });
 });

@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { createGitHubIssue, editGitHubIssue } from "../core/github.ts";
-import { LIVE_REPORT_IDS, REPORTS, reportIssueTitle } from "../core/strings.ts";
+import { LIVE_REPORT_IDS, REPORTS, reportFileIds, reportIssueTitle } from "../core/strings.ts";
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -33,8 +33,10 @@ export async function publishIssues(date?: string, digestsDir = "digests"): Prom
   if (!day || !days.includes(day)) throw new Error(`No digest of ${day ?? "any day"} in ${digestsDir}/`);
 
   for (const id of LIVE_REPORT_IDS) {
-    const file = path.join(digestsDir, day, `${id}.md`);
-    if (!fs.existsSync(file)) continue;
+    const file = reportFileIds(id)
+      .map((name) => path.join(digestsDir, day, `${name}.md`))
+      .find((f) => fs.existsSync(f));
+    if (!file) continue;
     const page = [reportIssueTitle(id, day), fs.readFileSync(file, "utf8"), REPORTS[id].label] as const;
     const edited = await editGitHubIssue(...page);
     if (edited) {

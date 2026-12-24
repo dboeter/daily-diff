@@ -66,6 +66,13 @@ describe("publishIssues", () => {
     expect(writes).toEqual([`PATCH /repos/owner/repo/issues/1 Agents of ${OLDER}`]);
   });
 
+  it("reads a page saved under its id from before the rename", async () => {
+    fs.renameSync(path.join(digests, OLDER, "ai-agents.md"), path.join(digests, OLDER, "ai-policy.md"));
+    const writes = stubGitHub([reportIssueTitle("policy", OLDER)]);
+    await publishIssues(OLDER, digests);
+    expect(writes).toEqual([`PATCH /repos/owner/repo/issues/1 Agents of ${OLDER}`]);
+  });
+
   it("opens no issue for an older day", async () => {
     const writes = stubGitHub([]);
     await publishIssues(OLDER, digests);

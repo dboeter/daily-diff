@@ -19,27 +19,27 @@ agents:
 
 Repository secrets (**Settings → Secrets and variables → Actions**); Actions provides `GITHUB_TOKEN`. Unset optional keys skip their source and the run continues.
 
-| Secret                                   | Purpose                                                                                                                                                                                            |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ANTHROPIC_API_KEY`                      | Weekly writer (Claude Opus): Weekly Diff's article (~$0.80) and Trends' five calls. Each call's use and cost is in `llm-trace.json`. Without it: no Weekly Diff, and the run's model writes Trends |
-| `TYPESAFE_API_KEY`                       | Jev judgments (without it: keyword fallbacks and no Trends Research)                                                                                                                               |
-| `USA_GOV_API_KEY`                        | [api.data.gov](https://api.data.gov/signup/) key for Congress.gov and Regulations.gov                                                                                                              |
-| `PLURAL_API_KEY`                         | [Open States](https://open.pluralpolicy.com) key for US state bills                                                                                                                                |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Telegram notifications                                                                                                                                                                             |
-| `TEAMS_WEBHOOK_URL`                      | Power Automate Workflows webhook for the Teams card                                                                                                                                                |
-| `CLOUDFLARE_API_TOKEN`                   | `Deploy MCP` workflow only                                                                                                                                                                         |
+| Secret | Purpose |
+| --- | --- |
+| `ANTHROPIC_API_KEY` | Weekly writer (Claude Opus): Weekly Diff's article (~$0.80) and Trends' five calls. Each call's use and cost is in `llm-trace.json`. Without it: no Weekly Diff, and the run's model writes Trends |
+| `TYPESAFE_API_KEY` | Jev judgments (without it: keyword fallbacks and no Trends Research) |
+| `USA_GOV_API_KEY` | [api.data.gov](https://api.data.gov/signup/) key for Congress.gov and Regulations.gov |
+| `PLURAL_API_KEY` | [Open States](https://open.pluralpolicy.com) key for US state bills |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Telegram notifications |
+| `TEAMS_WEBHOOK_URL` | Power Automate Workflows webhook for the Teams card |
+| `CLOUDFLARE_API_TOKEN` | `Deploy MCP` workflow only |
 
 ## LLM providers
 
-| Provider       | `LLM_PROVIDER`        | Key                  | Default model                 | Override               |
-| -------------- | --------------------- | -------------------- | ----------------------------- | ---------------------- |
-| Anthropic      | `anthropic` (default) | `ANTHROPIC_API_KEY`  | `claude-sonnet-5-5`           | `ANTHROPIC_MODEL`      |
-| OpenAI         | `openai`              | `OPENAI_API_KEY`     | `gpt-4o`                      | `OPENAI_MODEL`         |
-| GitHub Copilot | `github-copilot`      | `GITHUB_TOKEN`       | `gpt-4o`                      | `GITHUB_COPILOT_MODEL` |
-| OpenRouter     | `openrouter`          | `OPENROUTER_API_KEY` | `anthropic/claude-sonnet-5.5` | `OPENROUTER_MODEL`     |
-| DeepSeek       | `deepseek`            | `DEEPSEEK_API_KEY`   | `deepseek-v4-flash`           | `DEEPSEEK_MODEL`       |
-| Qwen           | `qwen`                | `DASHSCOPE_API_KEY`  | `qwen-flash`                  | `QWEN_MODEL`           |
-| OpenCode Go    | `opencode-go`         | `OPENCODE_API_KEY`   | `deepseek-v4.1-flash`         | `OPENCODE_MODEL`       |
+| Provider | `LLM_PROVIDER` | Key | Default model | Override |
+| --- | --- | --- | --- | --- |
+| Anthropic | `anthropic` (default) | `ANTHROPIC_API_KEY` | `claude-sonnet-5-5` | `ANTHROPIC_MODEL` |
+| OpenAI | `openai` | `OPENAI_API_KEY` | `gpt-4o` | `OPENAI_MODEL` |
+| GitHub Copilot | `github-copilot` | `GITHUB_TOKEN` | `gpt-4o` | `GITHUB_COPILOT_MODEL` |
+| OpenRouter | `openrouter` | `OPENROUTER_API_KEY` | `anthropic/claude-sonnet-5.5` | `OPENROUTER_MODEL` |
+| DeepSeek | `deepseek` | `DEEPSEEK_API_KEY` | `deepseek-v4-flash` | `DEEPSEEK_MODEL` |
+| Qwen | `qwen` | `DASHSCOPE_API_KEY` | `qwen-flash` | `QWEN_MODEL` |
+| OpenCode Go | `opencode-go` | `OPENCODE_API_KEY` | `deepseek-v4.1-flash` | `OPENCODE_MODEL` |
 
 `ANTHROPIC_BASE_URL`, `OPENAI_BASE_URL` and `DASHSCOPE_BASE_URL` override endpoints. The scheduled run uses `deepseek-v4.1-flash` on OpenCode Go with `OPENCODE_REASONING_EFFORT=high`; its workflow step trades the job's GitHub identity token for an OpenCode token, so no key is stored. A fork needs its own OpenCode service account (`client_id`) or another provider and key in both workflows. At least half the LLM calls failing aborts the run before publishing.
 

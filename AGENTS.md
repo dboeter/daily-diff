@@ -60,19 +60,19 @@ Every chat-model call goes through `callLlm` (`src/core/llm.ts`, at most 5 concu
 
 ## Where to find the detail
 
-| Topic                                                                               | Document                                                         |
-| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Pipeline phases, source-file table, report outputs, traces, labs and helper scripts | [docs/agents/architecture.md](docs/agents/architecture.md)       |
-| Per-report rules, Jev verdict caches, reported state, same-event repeats, Spotted   | [docs/agents/tracked-sources.md](docs/agents/tracked-sources.md) |
-| Page grammar, highlights, notifications, morning edition, adding a new report type  | [docs/agents/conventions.md](docs/agents/conventions.md)         |
-| Web UI routes and layout, search, styling, feeds, MCP server, deployment            | [docs/agents/web-ui.md](docs/agents/web-ui.md)                   |
-| Reports and data sources overview                                                   | [docs/reports.md](docs/reports.md)                               |
-| Configuration, secrets, providers, local runs, schedule                             | [docs/configuration.md](docs/configuration.md)                   |
-| Reading, RSS, latest pages, MCP server                                              | [docs/reading.md](docs/reading.md)                               |
-| Morning edition editorial policy and offline evaluation                             | [docs/editorial.md](docs/editorial.md)                           |
-| How code in this repo must be written                                               | [CODING_STANDARDS.md](CODING_STANDARDS.md)                       |
-| Domain vocabulary (Spotted, hot issue, stage, verdict)                              | [GLOSSARY.md](GLOSSARY.md)                                       |
-| Tracked repos, tables generated from `config.yml`                                   | [README.md](README.md)                                           |
+| Topic | Document |
+| --- | --- |
+| Pipeline phases, source-file table, report outputs, traces, labs and helper scripts | [docs/agents/architecture.md](docs/agents/architecture.md) |
+| Per-report rules, Jev verdict caches, reported state, same-event repeats, Spotted | [docs/agents/tracked-sources.md](docs/agents/tracked-sources.md) |
+| Page grammar, highlights, notifications, morning edition, adding a new report type | [docs/agents/conventions.md](docs/agents/conventions.md) |
+| Web UI routes and layout, search, styling, feeds, MCP server, deployment | [docs/agents/web-ui.md](docs/agents/web-ui.md) |
+| Reports and data sources overview | [docs/reports.md](docs/reports.md) |
+| Configuration, secrets, providers, local runs, schedule | [docs/configuration.md](docs/configuration.md) |
+| Reading, RSS, latest pages, MCP server | [docs/reading.md](docs/reading.md) |
+| Morning edition editorial policy and offline evaluation | [docs/editorial.md](docs/editorial.md) |
+| How code in this repo must be written | [CODING_STANDARDS.md](CODING_STANDARDS.md) |
+| Domain vocabulary (Spotted, hot issue, stage, verdict) | [GLOSSARY.md](GLOSSARY.md) |
+| Tracked repos, tables generated from `config.yml` | [README.md](README.md) |
 
 ## Key rules
 
