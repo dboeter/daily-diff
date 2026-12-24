@@ -13,7 +13,113 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-agents.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 23 Dec 2026 05:57:23 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 05:59:21 +0000</lastBuildDate>
+    <item>
+      <title>AI Agents 2026-12-24</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-24/ai-agents</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-24/ai-agents</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Agents 2026-12-24 ⬛ Overview · 🟨 Data Platforms · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Projects: 17 | Active today: 6 | Stable releases: 6 | Prereleases skipped: 18 | Spotted: 6 | Generated: 2026-12-24 05:53 UTC Highlights Hermes Agent v1.1.0 prevents terminal commands from accessing Hermes, plugin, or MCP-header secrets. Oh My Pi v19.8.12–v19.8.14 makes agents refuse text-form tool calls unless textToolCalls is enabled. Kilo Code v7.11.3 updates dependencies to a...</description>
+      <content:encoded><![CDATA[<h1>AI Agents 2026-12-24</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-24">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-24/data-platforms">🟨 Data Platforms</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-24/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-24/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Projects: 17 | Active today: 6 | Stable releases: 6 | Prereleases skipped: 18 | Spotted: 6 | Generated: 2026-12-24 05:53 UTC</p>
+</blockquote>
+<hr>
+<h2>Highlights</h2>
+<ul>
+<li>Hermes Agent v1.1.0 prevents terminal commands from accessing Hermes, plugin, or MCP-header secrets.</li>
+<li>Oh My Pi v19.8.12–v19.8.14 makes agents refuse text-form tool calls unless <code>textToolCalls</code> is enabled.</li>
+<li>Kilo Code v7.11.3 updates dependencies to address high-severity Dependabot security alerts.</li>
+</ul>
+<hr>
+<h2>Coding agents &amp; assistants</h2>
+<h3>Claude Code</h3>
+<ul>
+<li><strong>Release:</strong> Claude Code <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">v2.1.358</a> improves Windows auto mode by checking an <code>rm</code> in Git Bash whose target isn&#39;t written out, such as <code>cd out &amp;&amp; rm -rf *</code>, instead of asking or refusing.</li>
+</ul>
+<h3>OpenAI Codex</h3>
+<ul>
+<li><strong>News:</strong> A Hacker News item is titled <a href="https://news.ycombinator.com/item?id=51033607">OpenAI just banned Codex from composing music through code</a>.</li>
+</ul>
+<h3>Kilo Code</h3>
+<ul>
+<li><strong>Release:</strong> Kilo Code <a href="https://github.com/Kilo-Org/kilocode/releases/tag/v7.11.3">v7.11.3</a> restores speech-to-text transcription for managed accounts by routing audio transcription requests through the Kilo Gateway. The release updates dependencies to address high-severity Dependabot security alerts.</li>
+</ul>
+<h3>Pi</h3>
+<ul>
+<li><strong>News:</strong> A GitHub Trending item is titled <a href="https://github.com/earendil-works/pi">earendil-works/pi — AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI</a>.</li>
+</ul>
+<h3>Oh My Pi</h3>
+<ul>
+<li><strong>Release:</strong> The <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.8.12">v19.8.12</a>–<a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.8.14">v19.8.14</a> releases make agents ignore <code>dialect</code> and <code>dialectResolver</code> and refuse tool calls written as text unless <code>textToolCalls</code> is <code>true</code>. All files in an <code>@@</code> or magic edit call must now be in the same repository.</li>
+</ul>
+<h3>Hermes Agent</h3>
+<ul>
+<li><strong>Release:</strong> Hermes Agent <a href="https://github.com/nousresearch/hermes-agent/releases/tag/v1.1.0">v1.1.0</a> no longer lets terminal commands see Hermes, plugin or MCP-header secrets. Revoked skills stop loading, and <code>--force</code> does not override it.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/microsoft/FreeHand">FreeHand</a></p>
+<hr>
+<p>Nothing new from Agent tooling (<a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/microsoft/conductor">Conductor</a>, <a href="https://github.com/pingdotgg/t3code">T3 Code</a>) today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-23</td>
+<td align="left"><a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">Independent Assessment of Anthropic’s Agent Control and Monitoring Systems</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51019266">215 points, 182 comments</a></td>
+<td align="left">METR researchers embedded at Anthropic assessed whether its internal agents could get away with serious harm despite the company&#39;s monitoring and control systems.</td>
+</tr>
+<tr>
+<td align="left">2026-12-23</td>
+<td align="left"><a href="https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes">Firecracker vs. GVisor for AI Agent Sandboxes</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51028083">146 points, 75 comments</a></td>
+<td align="left">The e2b.dev post compares Firecracker and gVisor for AI agent sandboxes across isolation, Linux and Docker compatibility, 2026 security disclosures, GPU support and pause/resume.</td>
+</tr>
+<tr>
+<td align="left">2026-12-23</td>
+<td align="left"><a href="https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering">Perplexity for Engineering</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51028620">68 points, 31 comments</a></td>
+<td align="left">Perplexity describes a coding agent that switches among frontier models mid-task, runs on any machine and keeps working after the laptop closes.</td>
+</tr>
+<tr>
+<td align="left">2026-12-23</td>
+<td align="left"><a href="https://compilecad.com/claude-3d-builds">What Claude 3D Builds produces</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51023248">34 points, 29 comments</a></td>
+<td align="left">compilecad.com explains what Claude 3D Builds exports in STEP and 3MF files, what its Try it and stress test compute, and its plans and limits.</td>
+</tr>
+<tr>
+<td align="left">2026-12-24</td>
+<td align="left"><a href="https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2">A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2">38 reactions, 3 comments</a></td>
+<td align="left">The author built A Gitmas Carol, a holiday gift for developers with three ghosts, using GitHub Copilot Fusion; the third ghost reads TODOs.</td>
+</tr>
+<tr>
+<td align="left">2026-12-23</td>
+<td align="left"><a href="https://dev.to/debashish_ghosal/your-agent-gets-dumber-at-a-specific-turn-heres-how-to-find-it-5ajj">Your Agent Gets Dumber at a Specific Turn. Here&#39;s How to Find It.</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/debashish_ghosal/your-agent-gets-dumber-at-a-specific-turn-heres-how-to-find-it-5ajj">26 reactions, 7 comments</a></td>
+<td align="left">The author reports that around turn 30 of a long session, an agent can start quietly lying by summarizing work it contradicted, and gives a way to locate that turn.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Agents 2026-12-23</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-23/ai-agents</link>
@@ -2391,78 +2497,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/googleai/agentic-engineering-a-smart-home-energy-system-with-antigravity-and-gemini-4-53md">28 reactions, 5 comments</a></td>
 <td align="left">The author describes an agentic smart-home energy system using Antigravity and Gemini 4 to operate rooftop solar, a home battery, two electric vehicles, and dynamic hourly electricity.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-11-21</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-21/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-21/ai-agents</guid>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-11-21 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Projects: 15 | Active today: 5 | Stable releases: 8 | Prereleases skipped: 5 | Spotted: 2 | Generated: 2026-11-21 06:55 UTC Highlights Pi v1.6.0 makes render() return readonly string[] and makes Container return the same cached array while children are unchanged, so extensions that modify render output in place must copy it first. Cline CLI v3.0.75 starts one-shot runs in yolo mode rathe...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-11-21</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-21">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-21/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-21/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-21/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Projects: 15 | Active today: 5 | Stable releases: 8 | Prereleases skipped: 5 | Spotted: 2 | Generated: 2026-11-21 06:55 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Pi v1.6.0 makes render() return readonly string[] and makes Container return the same cached array while children are unchanged, so extensions that modify render output in place must copy it first.</li>
-<li>Cline CLI v3.0.75 starts one-shot runs in yolo mode rather than act mode unless auto-approve is disabled, a mode flag is supplied, plan mode is saved, or the prompt is a /team prompt.</li>
-<li>Conductor v0.1.47 returns a non-retryable error when COPILOT_CLI_PATH or runtime_url points at a protocol-3 Copilot CLI, naming the CLI to update.</li>
-</ul>
-<hr>
-<h2>Coding agents &amp; assistants</h2>
-<h3>Claude Code</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.330">v2.1.330</a> fixes <code>ExitWorktree</code> and the worktree exit dialog deleting a worktree that another running Claude Code session was working in.</li>
-</ul>
-<h3>Kilo Code</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/Kilo-Org/kilocode/releases/tag/v7.8.32">v7.8.32</a> fixes worktree deletion confirmation in Agent Manager so held keys and repeated close commands do not confirm it.</li>
-</ul>
-<h3>Pi</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/earendil-works/pi/releases/tag/v1.6.0">v1.6.0</a> breaks extension components: <code>render()</code> now returns <code>readonly string[]</code>, and <code>Container</code> returns the same cached array while its children are unchanged, so extensions that modify render output in place must copy it first.</li>
-</ul>
-<h3>Cline</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/cline/cline/releases/tag/v4.1.27">v4.1.27</a> fixes <code>read_files</code> results being cut to 8k characters on the way to the model; reads now arrive in full up to the tool&#39;s own limit of 2000 lines or about 48k characters. <a href="https://github.com/cline/cline/releases/tag/cli-v3.0.75">cli-v3.0.75</a> changes one-shot runs to start in yolo mode instead of act mode, unless auto-approve is off (<code>--auto-approve false</code> or the saved setting), a mode flag is passed, plan mode is saved, or the prompt is a <code>/team</code> prompt.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/can1357/oh-my-pi">Oh My Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></p>
-<hr>
-<h2>Agent tooling</h2>
-<h3>Conductor</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/microsoft/conductor/releases/tag/v0.1.47">v0.1.47</a> fixes Copilot agents failing at startup on Copilot CLI 1.0.113 and later by switching to <code>microsoft-copilot-sdk&gt;=2.0.1,&lt;3</code>, which speaks protocol 4. That SDK cannot talk to protocol-3 CLIs (Copilot CLI 1.0.112 and earlier): <code>COPILOT_CLI_PATH</code> or <code>runtime_url</code> pointing at one now stops with a non-retryable error naming the CLI to update, and self-managed upgrades need <code>pip uninstall github-copilot-sdk</code> first.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a></p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://spectrum.ieee.org/epic-games-unreal-engine-ai">Epic Games Turns to AI Coding for the Unreal Engine</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50573681">58 points, 60 comments</a></td>
-<td align="left">Epic Games, the maker of the Unreal Engine, is turning to AI coding for the engine to keep pace with standalone AI coding tools.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://hubspot.engineering/blog/aviator-hubspots-agent-harness/">Aviator: HubSpot&#39;s Agent Harness</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50562442">30 points, 3 comments</a></td>
-<td align="left">HubSpot describes Aviator, the Java agent harness behind its Breeze Assistant, as running the agent loop, supporting any model, scaling to thousands of tools, and giving agents a sandboxed computer.</td>
 </tr>
 </tbody></table>
 <hr>
