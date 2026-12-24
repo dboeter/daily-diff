@@ -9,7 +9,7 @@ How the digest is built. Per-report rules and state live in [tracked-sources.md]
 1. **`fetchAllData`**: all network I/O in parallel. No fetcher throws; a failure is its empty value with `fetchSuccess: false`. Weekly-only fetches (OpenRouter apps and rankings, npm, Hugging Face, the trending topic search and ranking, `composeTrendingReport`) are gated on `isWeeklyRun`.
 2. **Matching and routing**: the same-event check over Tracked lines (`dropLineRepeats`), story repeat filtering (`dropShownRepeats`), the security judgment (`judgeSecurityStories`), community feed and about judgments, `matchProjectNews`, same-day news repeats, topic routing, Spotted selection and same-day repeats, and `attachAlso` for the "also on" links.
 3. **Summaries**: one LLM call per agents-report section and one for every page's Spotted rows (and Trends' Most discussed rows on a weekly run), before the page builders so Highlights calls see them.
-4. **Save phase**: the `buildXxxReport` builders in `src/reports/pages.ts` make the other LLM calls (row summaries, then Highlights/prose) and return `SavedReport`s. Then the LLM health gate runs, Weekly Diff is written on a weekly run, report bars are added, reports and state are written, `highlights.json` and `coming-up.json` are generated, and GitHub Issues are opened.
+4. **Save phase**: the `buildXxxReport` builders in `src/reports/pages.ts` make the other LLM calls (row summaries, then Highlights/prose) and return `SavedReport`s. Then the LLM health gate runs, Weekly Diff is written on a weekly run, report bars are added, reports and state are written, and `highlights.json` and `coming-up.json` are generated. The pipeline never touches GitHub Issues: `pnpm publish-issues` (`src/cli/publish-issues.ts`) publishes the saved pages, in the daily workflow after the push.
 
 Every chat-model call goes through `callLlm` (`src/core/llm.ts`, at most 5 concurrent). Its `via` argument targets another provider for the weekly writer (`src/weekly/writer.ts`, Claude Opus). Jev judgments except ArXiv's go through `judgeItems` (`src/core/jev.ts`) with a committed verdict cache and trace.
 
@@ -50,7 +50,7 @@ Every chat-model call goes through `callLlm` (`src/core/llm.ts`, at most 5 concu
 | `src/policy/` | Data & AI Policy fetch, sources, relevance, deadlines |
 | `src/data/` | Vendor feeds, Snowflake/BigQuery adapters, data relevance, community feeds |
 | `src/providers/` | `LlmProvider` implementations and factory |
-| `src/cli/` | `notify`, `close-stale`, `manifest`, `readme`, `check-feeds` |
+| `src/cli/` | `publish-issues`, `notify`, `close-stale`, `manifest`, `readme`, `check-feeds` |
 
 ## Report outputs
 

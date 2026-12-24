@@ -21,7 +21,7 @@ pnpm start                               # run the full digest locally
 
 No `.env` loading: export variables in your shell. A run needs `GITHUB_TOKEN` and a model provider key; optional source keys degrade gracefully. [AGENTS.md](AGENTS.md) maps the details.
 
-A local run writes reports and changes state under `digests/`. Leave `DIGEST_REPO` unset to skip issue creation. Undo with `git restore digests/` and `git clean -fd digests/`.
+A local run writes reports and changes state under `digests/`. It opens no issue and sends nothing. Undo with `git restore digests/` and `git clean -fd digests/`.
 
 ## Make a change
 

@@ -17,7 +17,8 @@ Use plain words, and write in clear, understandable full sentences. Do not use a
 ## Commands
 
 ```bash
-pnpm start          # run the full digest locally
+pnpm start          # run the full digest locally: only writes files under digests/
+pnpm publish-issues # edit or open the newest digest day's GitHub Issues (or pass YYYY-MM-DD); needs DIGEST_REPO
 pnpm test           # vitest (unit tests)
 pnpm typecheck      # tsc --noEmit (src and scripts)
 pnpm lint           # ESLint (src scripts site/*.js)
@@ -30,7 +31,7 @@ bash scripts/preview-site.sh  # build the site, render the newest day's pages he
 pnpm feeds:check    # fetch every data.feeds and data.community source and list status and item count
 ```
 
-A local run needs `GITHUB_TOKEN` and a model provider key (`LLM_PROVIDER`, default `anthropic` with `ANTHROPIC_API_KEY`); `DIGEST_REPO` sets the issue repository and `DIGEST_FORCE_WEEKLY=1` builds the weekly pages on a non-Monday. Every optional source degrades without its key. See [docs/configuration.md](docs/configuration.md) for every variable, secret and provider.
+A local run needs `GITHUB_TOKEN` and a model provider key (`LLM_PROVIDER`, default `anthropic` with `ANTHROPIC_API_KEY`); `DIGEST_FOOTER_REPO` sets the repository the page footer links and `DIGEST_FORCE_WEEKLY=1` builds the weekly pages on a non-Monday. Every optional source degrades without its key. See [docs/configuration.md](docs/configuration.md) for every variable, secret and provider.
 
 ## Definition of done
 
@@ -53,7 +54,7 @@ The pipeline runs in four sequential phases in `src/index.ts`:
 1. `fetchAllData`: all network I/O in parallel. No fetcher throws: a failure is its empty value with `fetchSuccess: false`.
 2. News matching and Spotted routing: the same-event check, the security judgment, project-news matching, topic routing and selection.
 3. Agents and Spotted summaries: one LLM call per agents-report section and one for every page's Spotted rows.
-4. Save phase: the `buildXxxReport` functions make every other LLM call, then `main()` runs the LLM health gate, writes reports and state, builds `highlights.json` and `coming-up.json`, and opens GitHub Issues (and Weekly Diff on a weekly run).
+4. Save phase: the `buildXxxReport` functions make every other LLM call, then `main()` runs the LLM health gate, writes reports and state, and builds `highlights.json` and `coming-up.json` (and Weekly Diff on a weekly run). It never touches GitHub Issues: `pnpm publish-issues` publishes the saved pages, in the daily workflow after the push.
 
 Every chat-model call goes through `callLlm` (`src/core/llm.ts`, at most 5 concurrent); the writer (`src/weekly/writer.ts`, Claude Opus) is reached through its `via` argument. Every Jev judgment except ArXiv's goes through `judgeItems` (`src/core/jev.ts`) with a committed verdict cache and a trace. Code owns facts: numbers, dates, legal stages, links and ranks are rendered in code, and models write only prose and row summaries.
 

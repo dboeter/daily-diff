@@ -132,7 +132,7 @@ jobs:
           USA_GOV_API_KEY: ${{ secrets.USA_GOV_API_KEY }}
           # AgentMail inbox subscribed to the Commission's digital-strategy mailing (Data & AI Policy, EU); unset skips it.
           AGENTMAIL_API_KEY: ${{ secrets.AGENTMAIL_API_KEY }}
-          DIGEST_REPO: ${{ github.repository }}
+          DIGEST_FOOTER_REPO: ${{ github.repository }}
           DIGEST_FORCE_WEEKLY: ${{ inputs.force_weekly && '1' || '' }}
           # Every LLM prompt and answer, uploaded below, for replaying the day on another model
           # (scripts/model-compare.ts).
@@ -227,7 +227,18 @@ jobs:
           fi
           git push
 
+      # After the push, so the issues never show a digest the repo does not hold. A re-run edits the
+      # day's issues instead of opening a second set.
+      - name: Publish the issues
+        id: publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIGEST_REPO: ${{ github.repository }}
+        run: pnpm publish-issues
+
+      # Also after a failed issue request: the digest itself is published by the push.
       - name: Send Telegram notification
+        if: ${{ !cancelled() && steps.push.outcome == 'success' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -236,9 +247,10 @@ jobs:
           # so notify.ts derives the URL from GITHUB_REPOSITORY instead.
         run: pnpm notify
 
-      # Also after a failed notification: the new issues are open once the digest is pushed.
+      # Also after a failed notification, but only with all of today's issues open: after a failed
+      # request it would close yesterday's issue of a page that has none today.
       - name: Close stale issues
-        if: ${{ !cancelled() && steps.push.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.publish.outcome == 'success' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DIGEST_REPO: ${{ github.repository }}

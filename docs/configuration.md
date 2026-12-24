@@ -49,12 +49,22 @@ Repository secrets (**Settings → Secrets and variables → Actions**); Actions
 pnpm install
 export GITHUB_TOKEN=ghp_xxxxx
 export ANTHROPIC_API_KEY=sk-ant-xxxxx   # or LLM_PROVIDER + its key
-# export DIGEST_REPO=dboeter/daily-diff  # open GitHub Issues; omit to only write files
+# export DIGEST_FOOTER_REPO=dboeter/daily-diff  # the repo the page footer links; omit for no footer
 # export DIGEST_FORCE_WEEKLY=1           # build Trends and Weekly Diff on a non-Monday
 pnpm start
 ```
 
 Without `DIGEST_FORCE_WEEKLY`, the weekly pages are built on Mondays; Weekly Diff uses Claude Opus via `ANTHROPIC_API_KEY`. A local run writes reports and state under `digests/`; [CONTRIBUTING.md](../CONTRIBUTING.md#set-up) shows how to undo it.
+
+### Publishing a local run
+
+`pnpm start` never publishes. Set `DIGEST_FOOTER_REPO` for a run you may publish, so its pages carry the footer. Review the run with `git status digests/` and `git diff digests/`, then on an up-to-date `main`:
+
+1. Commit all of `digests/`: the next run builds on the state files, so they belong with the pages.
+2. Run `pnpm manifest`, commit `site/` and push. The push deploys the site.
+3. Run `DIGEST_REPO=dboeter/daily-diff pnpm publish-issues`, which edits the day's issues or opens the missing ones.
+
+A scheduled run skips a day whose folder is already on `main`, and with it that day's messages and issue cleanup: run `pnpm notify` and `DIGEST_REPO=dboeter/daily-diff pnpm close-stale` yourself.
 
 ## Schedule
 

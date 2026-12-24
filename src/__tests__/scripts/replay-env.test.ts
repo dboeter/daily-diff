@@ -25,13 +25,12 @@ afterEach(() => {
 });
 
 describe("childEnv", () => {
-  it("names the repo for the footer while the pipeline gets no DIGEST_REPO", () => {
+  it("names the repo for the footer", () => {
     process.env["DIGEST_REPO"] = "owner/repo";
 
     const env = childEnv("rec.json.gz", rec, false);
 
     expect(env["DIGEST_FOOTER_REPO"]).toBe("owner/repo");
-    expect(env["DIGEST_REPO"]).toBeUndefined();
     expect(execFileSync).not.toHaveBeenCalled();
   });
 

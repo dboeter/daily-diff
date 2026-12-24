@@ -9,13 +9,18 @@ interface Step {
   if?: string;
 }
 
-/** The step named `stepName` in a workflow's jobs. */
-function stepOf(workflow: string, stepName: string): Step | undefined {
+/** Every step of a workflow's jobs, in order. */
+function stepsOf(workflow: string): Step[] {
   const doc: unknown = yaml.load(fs.readFileSync(`.github/workflows/${workflow}`, "utf8"));
-  return Object.values((doc as { jobs: Record<string, { steps: Step[] }> }).jobs)
-    .flatMap((j) => j.steps)
-    .find((s) => s.name === stepName);
+  return Object.values((doc as { jobs: Record<string, { steps: Step[] }> }).jobs).flatMap((j) => j.steps);
 }
+
+/** The names of a workflow's steps, in order. */
+const stepNames = (workflow: string): (string | undefined)[] => stepsOf(workflow).map((s) => s.name);
+
+/** The step named `stepName` in a workflow's jobs. */
+const stepOf = (workflow: string, stepName: string): Step | undefined =>
+  stepsOf(workflow).find((s) => s.name === stepName);
 
 /** The `env:` of the step named `stepName` in a workflow's only job. */
 function stepEnv(workflow: string, stepName: string): Record<string, unknown> {
@@ -54,8 +59,28 @@ describe("the daily workflow's secret check", () => {
 
 // On 2026-12-15 a failed Telegram send skipped the step, and the day before's issues stayed open.
 describe("the daily workflow's stale issues step", () => {
-  it("runs whenever the push succeeded, a failed notification included", () => {
+  it("runs whenever all of the day's issues were published, a failed notification included", () => {
     expect(stepOf("daily-digest.yml", "Close stale issues")?.if).toBe(
+      "${{ !cancelled() && steps.publish.outcome == 'success' }}",
+    );
+  });
+});
+
+// Issues come from the committed pages, so a failed push must leave none behind, and a failed issue
+// request must not cost the readers their notification.
+describe("the daily workflow's issue publishing", () => {
+  it("is a step of its own after the push, which the pipeline step cannot do", () => {
+    const names = stepNames("daily-digest.yml");
+    const publish = names.indexOf("Publish the issues");
+    expect(publish).toBeGreaterThan(names.indexOf("Commit and push digest, manifest and feed"));
+    expect(publish).toBeLessThan(names.indexOf("Close stale issues"));
+    expect(stepOf("daily-digest.yml", "Publish the issues")?.run).toBe("pnpm publish-issues");
+    expect(stepEnv("daily-digest.yml", "Run daily digest")).not.toHaveProperty("DIGEST_REPO");
+    expect(stepEnv("daily-digest.yml", "Run daily digest")).toHaveProperty("DIGEST_FOOTER_REPO");
+  });
+
+  it("does not skip the notification when it fails", () => {
+    expect(stepOf("daily-digest.yml", "Send Telegram notification")?.if).toBe(
       "${{ !cancelled() && steps.push.outcome == 'success' }}",
     );
   });

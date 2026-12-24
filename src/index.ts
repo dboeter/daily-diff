@@ -4,20 +4,15 @@
  *
  * Env vars:
  *   LLM_PROVIDER        - "anthropic" | "openai" | "github-copilot" | "openrouter" (default: anthropic)
- *   GITHUB_TOKEN        - GitHub token for API access and issue creation
- *   DIGEST_REPO         - owner/repo where digest issues are posted (optional)
- *   DIGEST_FOOTER_REPO  - owner/repo the page footer links, before DIGEST_REPO (set by scripts/replay.ts)
+ *   GITHUB_TOKEN        - GitHub token for API access
+ *   DIGEST_FOOTER_REPO  - owner/repo the page footer links (optional; no footer without it)
+ *
+ * Only writes files: `pnpm publish-issues` puts the pages on GitHub Issues (src/cli/publish-issues.ts).
  *
  * Provider-specific env vars — see src/providers/ for full list.
  */
 
-import {
-  type RepoConfig,
-  fetchRecentReleases,
-  isPrerelease,
-  type GitHubRelease,
-  createGitHubIssue,
-} from "./core/github.ts";
+import { type RepoConfig, fetchRecentReleases, isPrerelease, type GitHubRelease } from "./core/github.ts";
 import {
   type HotIssue,
   type HotIssueRun,
@@ -213,16 +208,7 @@ import {
   saveTagReleasesState,
   type TagReleasesState,
 } from "./core/tag-releases.ts";
-import {
-  LIVE_REPORT_IDS,
-  MSG,
-  PROJECT_SCOPE,
-  REPORTS,
-  reportIssueTitle,
-  type ReportId,
-  SECURITY,
-  SPOTTED,
-} from "./core/strings.ts";
+import { LIVE_REPORT_IDS, MSG, PROJECT_SCOPE, type ReportId, SECURITY, SPOTTED } from "./core/strings.ts";
 
 // ---------------------------------------------------------------------------
 // Repo config — loaded from config.yml (throws when a section is missing)
@@ -458,7 +444,6 @@ async function main(): Promise<void> {
   const dateStr = fetchLog?.replayDate ?? toUtcDateStr(now);
   const utcStr = toUtcStr(now);
   fetchLog?.begin(now.toISOString(), dateStr);
-  const digestRepo = process.env["DIGEST_REPO"] ?? "";
 
   const providerName = process.env["LLM_PROVIDER"] ?? "anthropic";
   const weekly = isWeeklyRun(dateStr, process.env["DIGEST_FORCE_WEEKLY"] === "1");
@@ -1406,14 +1391,6 @@ async function main(): Promise<void> {
   console.log(`  Saved ${saveFile(highlightEntriesFile(pages), dateStr, "highlight-entries.json")}`);
   await publishDaily(dateStr, saved, comingUp, bannerMarkdown);
   console.log(`  Saved ${saveFile(llmTraceFile(), dateStr, "llm-trace.json")}`);
-
-  // 5. Create the GitHub issues
-  if (digestRepo) {
-    for (const r of published) {
-      const url = await createGitHubIssue(reportIssueTitle(r.id, dateStr), r.content, REPORTS[r.id].label);
-      console.log(`  Created ${r.id} issue: ${url}`);
-    }
-  }
 
   reportLlmHealth();
   console.log("Done!");

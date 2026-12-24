@@ -152,14 +152,8 @@ export function childEnv(file: string, rec: Recording, liveJev: boolean): NodeJS
   } catch {
     console.log("[replay] Repository unknown: the pages have no footer");
   }
-  // No issue, no new recording, no capture into the worktree.
-  for (const k of [
-    "DIGEST_REPO",
-    "DIGEST_RECORD",
-    "DIGEST_REPLAY_LIVE_JEV",
-    "LLM_CAPTURE_DIR",
-    "DIGEST_FORCE_WEEKLY",
-  ])
+  // No new recording, no capture into the worktree.
+  for (const k of ["DIGEST_RECORD", "DIGEST_REPLAY_LIVE_JEV", "LLM_CAPTURE_DIR", "DIGEST_FORCE_WEEKLY"])
     delete env[k];
   if (rec.forceWeekly) env["DIGEST_FORCE_WEEKLY"] = "1";
   const liveKey = env["TYPESAFE_API_KEY"];

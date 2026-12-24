@@ -1,0 +1,96 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { publishIssues } from "../../cli/publish-issues.ts";
+import { reportIssueTitle } from "../../core/strings.ts";
+
+const NEWEST = "2026-12-21";
+const OLDER = "2026-12-20";
+const originalRepo = process.env["DIGEST_REPO"];
+let digests: string;
+
+beforeEach(() => {
+  digests = fs.mkdtempSync(path.join(os.tmpdir(), "publish-issues-"));
+  for (const day of [OLDER, NEWEST]) {
+    fs.mkdirSync(path.join(digests, day));
+    fs.writeFileSync(path.join(digests, day, "ai-agents.md"), `Agents of ${day}`);
+    fs.writeFileSync(path.join(digests, day, "daily.md"), "No issue of its own");
+  }
+  process.env["DIGEST_REPO"] = "owner/repo";
+  vi.spyOn(console, "log").mockImplementation(() => {});
+});
+
+afterEach(() => {
+  fs.rmSync(digests, { recursive: true, force: true });
+  if (originalRepo === undefined) delete process.env["DIGEST_REPO"];
+  else process.env["DIGEST_REPO"] = originalRepo;
+  vi.restoreAllMocks();
+});
+
+/** Serves `titles` as the repo's issues and returns the issue writes made: "METHOD path body". */
+function stubGitHub(titles: string[]): string[] {
+  const writes: string[] = [];
+  vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+    const url = new URL(String(input));
+    const method = init?.method ?? "GET";
+    if (method !== "GET" && !url.pathname.endsWith("/labels")) {
+      const { body } = JSON.parse(String(init?.body)) as { body: string };
+      writes.push(`${method} ${url.pathname} ${body}`);
+    }
+    const issues = titles.map((title, i) => ({ number: i + 1, title, html_url: `https://x/${i + 1}` }));
+    return new Response(JSON.stringify(method === "GET" ? issues : { html_url: "https://x/new" }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  });
+  return writes;
+}
+
+describe("publishIssues", () => {
+  it("opens an issue for a page of the newest day that has none", async () => {
+    const writes = stubGitHub([]);
+    await publishIssues(NEWEST, digests);
+    expect(writes).toEqual([`POST /repos/owner/repo/issues Agents of ${NEWEST}`]);
+  });
+
+  it("edits the page's issue instead of opening a second one", async () => {
+    const writes = stubGitHub([reportIssueTitle("ai-agents", NEWEST)]);
+    await publishIssues(NEWEST, digests);
+    expect(writes).toEqual([`PATCH /repos/owner/repo/issues/1 Agents of ${NEWEST}`]);
+  });
+
+  it("edits an older day's issue", async () => {
+    const writes = stubGitHub([reportIssueTitle("ai-agents", OLDER)]);
+    await publishIssues(OLDER, digests);
+    expect(writes).toEqual([`PATCH /repos/owner/repo/issues/1 Agents of ${OLDER}`]);
+  });
+
+  it("reads a page saved under its id from before the rename", async () => {
+    fs.renameSync(path.join(digests, OLDER, "ai-agents.md"), path.join(digests, OLDER, "ai-policy.md"));
+    const writes = stubGitHub([reportIssueTitle("policy", OLDER)]);
+    await publishIssues(OLDER, digests);
+    expect(writes).toEqual([`PATCH /repos/owner/repo/issues/1 Agents of ${OLDER}`]);
+  });
+
+  it("opens no issue for an older day", async () => {
+    const writes = stubGitHub([]);
+    await publishIssues(OLDER, digests);
+    expect(writes).toEqual([]);
+  });
+
+  it("publishes the newest day when no date is given", async () => {
+    const writes = stubGitHub([]);
+    await publishIssues(undefined, digests);
+    expect(writes).toEqual([`POST /repos/owner/repo/issues Agents of ${NEWEST}`]);
+  });
+
+  it("throws on a day without a digest, a malformed date and an unset DIGEST_REPO", async () => {
+    const writes = stubGitHub([]);
+    await expect(publishIssues("2026-12-19", digests)).rejects.toThrow("No digest of 2026-12-19");
+    await expect(publishIssues("../x", digests)).rejects.toThrow("YYYY-MM-DD");
+    delete process.env["DIGEST_REPO"];
+    await expect(publishIssues(NEWEST, digests)).rejects.toThrow("DIGEST_REPO");
+    expect(writes).toEqual([]);
+  });
+});
