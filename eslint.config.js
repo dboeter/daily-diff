@@ -3,7 +3,8 @@ import tseslint from "typescript-eslint";
 import eslintConfigPrettier from "eslint-config-prettier";
 
 export default tseslint.config(
-  { ignores: ["node_modules", "dist"] },
+  // .claude/skills holds third-party skills installed by `npx skills`; edits there are lost on update.
+  { ignores: ["node_modules", "dist", ".claude/skills"] },
   js.configs.recommended,
   tseslint.configs.recommended,
   eslintConfigPrettier,
