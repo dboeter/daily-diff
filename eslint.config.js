@@ -17,6 +17,9 @@ export default tseslint.config(
       "@typescript-eslint/explicit-function-return-type": "off",
       // Allow non-null assertions where we know data exists
       "@typescript-eslint/no-non-null-assertion": "off",
+      // Functions that were over the limit when the rule was added are counted per file in
+      // eslint-suppressions.json. Lower those counts; never raise them.
+      complexity: ["error", 20],
     },
   },
 );

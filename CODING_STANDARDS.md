@@ -27,6 +27,7 @@ The pre-commit hook runs every check except tests. Don't skip it with `--no-veri
 - One responsibility per module under `src/`, grouped by area with the area prefix dropped (`policy/relevance.ts`).
 - Separate decisions from I/O: ranking, selection, rendering and state transitions are pure functions over plain data; fetching and saving are thin wrappers.
 - One thing per function at one abstraction level; split at natural part boundaries.
+- ESLint limits a function's complexity to 20. `eslint-suppressions.json` counts the older functions above it, per file. When you simplify one, lint fails until you run `pnpm lint --prune-suppressions`; commit the lower count. Never raise a count or suppress a new function.
 - Export only what other modules use.
 - Reuse shared helpers: `fetchOk`, `githubGet`, `callLlm`, `judgeItems`, `ReportedState`, `parseFeedItems`, `escapeRegex`. Don't write second versions.
 
