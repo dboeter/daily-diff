@@ -1,0 +1,19 @@
+{
+  "data-platforms": [
+    {"text":"− Azure Databricks users: migrate queries you want to keep before January 1, 2027, when Lakewatch Explorations' query page is retired.","entry":"ekw1jw3"}
+  ],
+  "ai-agents": [
+    {"text":"Pi v1.12.0 fixes a moderate ReDoS in version-range parsing by updating semver to 7.8.6.","entry":"ej3i63f"},
+    {"text":"An issue reports that two banked Ultra resets showing a January 3 expiration disappeared before the weekly reset, locking the subscriber out for four days.","entry":"e19o4ys"},
+    {"text":"An issue reports that the new Sound integration makes models refuse direct MIDI or music-notation generation even for non-copyrighted material, blocking editable composition.","entry":"e1jh18sw"}
+  ],
+  "ai-models": [
+    {"text":"Anthropic says Claude Opus 5.6 and Sonnet 5.6 are more thorough and perceptive for everyday team work, with Opus 5.6 adding depth for complex coding and 3D design.","entry":"e1y6c6vw"},
+    {"text":"Moonshot AI's Kimi K3.2 Flash is listed on OpenRouter with a 1M context, the Kimi family's first Flash-tier model for high-volume, latency-sensitive multimodal reasoning.","entry":"e4xpuz9"},
+    {"text":"Jensen Huang says Nvidia is now a frontier AI model company and will rent rather than sell chips where questions exist.","entry":"eby91p3"}
+  ],
+  "policy": [
+    {"text":"CalPrivacy published a checklist of key requirements for risk assessments.","entry":"e1gyslqt"},
+    {"text":"The Centraal Toegangspunt Data (CTD) offers access to Rijkswaterstaat data, metadata and data services across several layers.","entry":"epseild"}
+  ]
+}

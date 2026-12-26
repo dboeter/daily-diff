@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hn:51027595",
+    "source": "hn",
+    "title": "Open-source AI backers are organizing for a Washington fight",
+    "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51027595",
+    "points": 1888,
+    "comments": 672,
+    "topic": "policy",
+    "counts": "1888 points, 672 comments"
+  },
+  {
+    "id": "hn:51017768",
+    "source": "hn",
+    "title": "The bitter lesson is still upon us",
+    "url": "https://plicara.ai/essays/bitter-lesson-still-upon-us/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51017768",
+    "points": 307,
+    "comments": 189,
+    "topic": "other",
+    "counts": "307 points, 189 comments"
+  },
+  {
+    "id": "hn:51050528",
+    "source": "hn",
+    "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+    "url": "https://news.ycombinator.com/item?id=51050528",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51050528",
+    "points": 218,
+    "comments": 152,
+    "topic": "models",
+    "counts": "218 points, 152 comments"
+  },
+  {
+    "id": "hn:51022204",
+    "source": "hn",
+    "title": "A Former Student Tricked Me for a NYT Story About AI. He Missed the Point",
+    "url": "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51022204",
+    "points": 191,
+    "comments": 138,
+    "topic": "other",
+    "counts": "191 points, 138 comments"
+  },
+  {
+    "id": "lobsters:aawbfo",
+    "source": "lobsters",
+    "title": "What if I told you Matrix can be 100% metadata private?",
+    "url": "https://matrix.org/blog/2026/12/24/metadata-private-matrix/",
+    "discussionUrl": "https://lobste.rs/s/aawbfo/what_if_i_told_you_matrix_can_be_100",
+    "points": 13,
+    "comments": 10,
+    "topic": "other",
+    "counts": "13 points, 10 comments"
+  },
+  {
+    "id": "devto:5356216",
+    "source": "devto",
+    "title": "My account got suspended, because of my own tool 😢",
+    "url": "https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7",
+    "discussionUrl": "https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7",
+    "points": 90,
+    "comments": 136,
+    "topic": "other",
+    "counts": "90 reactions, 136 comments"
+  }
+]

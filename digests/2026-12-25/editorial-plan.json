@@ -1,0 +1,89 @@
+{
+  "lead": null,
+  "stories": [
+    {
+      "ids": [
+        16
+      ],
+      "subject": "Anthropic's Claude Opus 5.6 and Sonnet 5.6 model update",
+      "audience": "AI practitioners choosing models for complex coding, 3D design, reports, reviews and bug fixes",
+      "reason": "Broad relevance to everyday coding and knowledge work; not covered in earlier editions.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        11
+      ],
+      "subject": "Kimi K3.2 Flash available on OpenRouter",
+      "audience": "AI practitioners evaluating latency-sensitive, high-volume multimodal reasoning models",
+      "reason": "Newly accessible model with a distinct cost/latency-oriented positioning; absent from prior coverage.",
+      "section": "ai"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 1,
+      "reason": "Trending popularity signal only; no substantive change."
+    },
+    {
+      "id": 2,
+      "reason": "Release artifact notice without feature, compatibility or migration detail."
+    },
+    {
+      "id": 3,
+      "reason": "User-reported access bug; no documented workaround or required action."
+    },
+    {
+      "id": 4,
+      "reason": "User-reported subscription bug; no documented workaround or required action."
+    },
+    {
+      "id": 5,
+      "reason": "Narrow music-generation bug report without a verified operational change."
+    },
+    {
+      "id": 6,
+      "reason": "Routine security patch and timeout-message fix."
+    },
+    {
+      "id": 7,
+      "reason": "GitHub trending popularity only."
+    },
+    {
+      "id": 8,
+      "reason": "Opinion and commentary, not a change affecting work."
+    },
+    {
+      "id": 9,
+      "reason": "Anecdotal early-version post without a concrete capability or constraint."
+    },
+    {
+      "id": 10,
+      "reason": "Anecdotal tool-use report, not a verified change."
+    },
+    {
+      "id": 12,
+      "reason": "Strategic executive statement without concrete availability or work consequence."
+    },
+    {
+      "id": 13,
+      "reason": "Vague early-access startup announcement; limited verifiable detail."
+    },
+    {
+      "id": 14,
+      "reason": "Roundup post naming local models but lacking a specific verified change."
+    },
+    {
+      "id": 15,
+      "reason": "Niche Show HN model-editing project with limited production relevance."
+    },
+    {
+      "id": 17,
+      "reason": "California compliance checklist; no near deadline or immediate change for EU/NL practitioners."
+    },
+    {
+      "id": 18,
+      "reason": "Commentary on existing Dutch open-data access; no operational change."
+    }
+  ]
+}
