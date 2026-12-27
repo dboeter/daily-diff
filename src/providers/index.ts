@@ -54,8 +54,8 @@ export const VALID_PROVIDER_NAMES = Object.keys(PROVIDERS) as ProviderName[];
  * Log safety: only the provider *name* is logged — never API keys or
  * endpoint URLs.
  */
-export function createProvider(name?: ProviderName): LlmProvider {
-  const providerName = name ?? (process.env["LLM_PROVIDER"] as ProviderName | undefined) ?? "anthropic";
+export function createProvider(name?: string): LlmProvider {
+  const providerName = name ?? process.env["LLM_PROVIDER"] ?? "anthropic";
 
   const factory = (PROVIDERS as Record<string, ProviderFactory | undefined>)[providerName];
   if (!factory) {

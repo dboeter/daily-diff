@@ -22,6 +22,7 @@ Repository secrets (**Settings → Secrets and variables → Actions**); Actions
 | Secret | Purpose |
 | --- | --- |
 | `ANTHROPIC_API_KEY` | Weekly writer (Claude Opus): Weekly Diff's article (~$0.80) and Trends' five calls. Each call's use and cost is in `llm-trace.json`. Without it: no Weekly Diff, and the run's model writes Trends |
+| `OPENROUTER_API_KEY` | The scheduled run's fallback model provider (without it: no fallback, and an OpenCode outage aborts the run) |
 | `TYPESAFE_API_KEY` | Jev judgments (without it: keyword fallbacks and no Trends Research) |
 | `USA_GOV_API_KEY` | [api.data.gov](https://api.data.gov/signup/) key for Congress.gov and Regulations.gov |
 | `PLURAL_API_KEY` | [Open States](https://open.pluralpolicy.com) key for US state bills |
@@ -42,6 +43,8 @@ Repository secrets (**Settings → Secrets and variables → Actions**); Actions
 | OpenCode Go | `opencode-go` | `OPENCODE_API_KEY` | `deepseek-v4.1-flash` | `OPENCODE_MODEL` |
 
 `ANTHROPIC_BASE_URL`, `OPENAI_BASE_URL` and `DASHSCOPE_BASE_URL` override endpoints. The scheduled run uses `deepseek-v4.1-flash` on OpenCode Go with `OPENCODE_REASONING_EFFORT=high`; its workflow step trades the job's GitHub identity token for an OpenCode token, so no key is stored. A fork needs its own OpenCode service account (`client_id`) or another provider and key in both workflows. At least half the LLM calls failing aborts the run before publishing.
+
+`LLM_FALLBACK_PROVIDER` (optional) names a second provider from the table, with its own key and model variables. It answers each call `LLM_PROVIDER` fails after its retries, and the rest of the run once that provider is down or has no key. The scheduled run falls back to the same model on OpenRouter (`deepseek/deepseek-v4.1-flash-1214`), billed per token. The run page shows a warning when it takes over.
 
 ## Running locally
 

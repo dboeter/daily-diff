@@ -4,6 +4,7 @@
  *
  * Env vars:
  *   LLM_PROVIDER        - "anthropic" | "openai" | "github-copilot" | "openrouter" (default: anthropic)
+ *   LLM_FALLBACK_PROVIDER - the provider that takes over when LLM_PROVIDER fails (optional)
  *   GITHUB_TOKEN        - GitHub token for API access
  *   DIGEST_FOOTER_REPO  - owner/repo the page footer links (optional; no footer without it)
  *
