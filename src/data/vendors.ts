@@ -222,9 +222,9 @@ export const stackVendorData = (state: DataState): VendorData => ({
  * The state's StateItem: it dates an item by `published`. A note is keyed
  * on dedupeKey, not its id: Databricks lists a note under two guids and the run
  * keeps whichever comes first. A `stable_id` feed's note (Fabric, Azure
- * updates) and a bundle keep their id: an edited date or title, or a bundle's
- * stage, is what moves. Such a note's title + date key, saved before
- * 2026-10-22, is its alias, as is the title + date key of each `formerTitles`.
+ * updates, AWS What's New) and a bundle keep their id: an edited date or title,
+ * or a bundle's stage, is what moves. Such a note's title + date key, saved
+ * before its feed had `stable_id`, is its alias, as is the title + date key of each `formerTitles`.
  */
 const stateId = (i: VendorItem): string => (i.stage === undefined && !i.stableId ? dedupeKey(i) : i.id);
 export const asStateItem = (i: VendorItem): StateItem => {

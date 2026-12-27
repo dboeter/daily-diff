@@ -114,12 +114,12 @@ agent_tooling:
 # new is left out of its page; a page is skipped when all its sections are.
 # Checked 2026-10-17, not tracked: dbt-snowflake (archived; dbt adapters have
 # published no GitHub release since 2024), dbt-fusion (no releases, issues off),
-# Apache Spark, Kafka and Flink (tags only, no GitHub releases), databricks-sdk-py
-# (14 generated releases in 30 days).
+# databricks-sdk-py (14 generated releases in 30 days).
 # Checked 2026-10-30, not tracked: DataHub (9 of 10 releases are rc prereleases,
 # ~1 stable a quarter), Kestra (three parallel patch lines, ~8 releases a month),
-# Marquez (OpenLineage's reference server; OpenLineage itself is tracked),
-# DataFusion and DuckLake (tags only, no GitHub releases).
+# Marquez (OpenLineage's reference server; OpenLineage itself is tracked).
+# Not tracked yet: Kafka, Flink, DataFusion and DuckLake. They publish tags but no
+# GitHub releases, so each would need `releases: tags`, as Apache Spark has.
 
 databricks:
   title: Databricks
@@ -357,11 +357,13 @@ data:
     # <category> joins the values with commas. The analytics architecture plus
     # the data products: 42 of 500 items from 2026-11-16 to 12-11 (the site's
     # directory API). Not amazon-s3 (27, mostly storage) or SageMaker (the AI
-    # half); not RDS or Aurora (operational databases).
+    # half); not RDS or Aurora (operational databases). stable_id: AWS edits dates
+    # too (a Clean Rooms note moved from 2026-12-16 to 12-18 and was shown twice).
     - name: AWS What's New
       vendor: aws
       url: https://aws.amazon.com/about-aws/whats-new/recent/feed/
       parser: rss
+      stable_id: true
       categories:
         - marketing:marchitecture/analytics
         - general:products/amazon-redshift
