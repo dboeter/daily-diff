@@ -1184,6 +1184,7 @@ async function main(): Promise<void> {
           ...shownRepeats.repeats.map((s) => ({
             step: "earlier_days" as const,
             story: s,
+            of: shownRepeats.matches.get(s.id),
             fields: shownRepeats.traceFields(s),
           })),
           ...[
@@ -1193,13 +1194,13 @@ async function main(): Promise<void> {
           ].map((s) => ({
             step: "news" as const,
             story: s,
-            of: agentsNewsRepeats.of.get(s.id) ?? dataNewsRepeats.of.get(s.id),
+            of: agentsNewsRepeats.matches.get(s.id) ?? dataNewsRepeats.matches.get(s.id),
           })),
           ...banner.drops,
           ...sameDay.repeats.map((s) => ({
             step: "same_day" as const,
             story: s,
-            of: sameDay.of.get(s.id),
+            of: sameDay.matches.get(s.id),
             fields: sameDay.traceFields(s),
           })),
           ...discussedCheck.repeats.flatMap((id) => {
@@ -1209,7 +1210,7 @@ async function main(): Promise<void> {
                   {
                     step: "discussed" as const,
                     story: s,
-                    of: discussedCheck.of.get(id),
+                    of: discussedCheck.matches.get(id),
                     fields: discussedCheck.trace.get(id),
                   },
                 ]
@@ -1223,7 +1224,7 @@ async function main(): Promise<void> {
                     {
                       step: "discussion" as const,
                       story: p,
-                      of: check.of.get(id),
+                      of: check.matches.get(id),
                       fields: check.trace.get(id),
                     },
                   ]

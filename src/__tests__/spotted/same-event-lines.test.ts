@@ -51,23 +51,26 @@ const story = (id: string, title: string, extra: Partial<Story> = {}): Story => 
   ...extra,
 });
 
+const picked = (choice: string) => ({ choice, confidence: 0.9, probabilities: { [choice]: 0.9 } });
+
 /**
  * A stub Jev: an item repeats one of its `earlier` list when both titles are in one event group,
- * with the group's answer (`no`: no new development, `yes`: a new development).
+ * with the group's answer (`no`: no new development, `yes`: a new development), and names that line.
  */
 function truth(groups: { titles: string[]; development: "no" | "yes" }[]): AskJev {
   return async (state) => {
     const { title, earlier } = state as { title: string; earlier: { title: string }[] };
     const group = groups.find((g) => g.titles.includes(title));
-    const same = group && earlier.some((e) => group.titles.includes(e.title) && e.title !== title);
-    const choice = !same
-      ? "new_event"
-      : group.development === "yes"
-        ? "same_event_new_development"
-        : "same_event_no_development";
+    const at = earlier.findIndex((e) => group?.titles.includes(e.title) && e.title !== title);
+    const choice =
+      at < 0
+        ? "new_event"
+        : group?.development === "yes"
+          ? "same_event_new_development"
+          : "same_event_no_development";
     return {
       model: "jev-test",
-      answers: { same_event: { choice, confidence: 0.9, probabilities: { [choice]: 0.9 } } },
+      answers: { same_event: picked(choice), repeated_item: picked(at < 0 ? "none" : `item_${at + 1}`) },
     };
   };
 }

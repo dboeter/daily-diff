@@ -13,8 +13,8 @@
  * (`dropSameDayRepeats`). Comparing only with lines that show means a drop never loses an event.
  * On 2026-11-01 three outlets' stories on Claude blocking game reverse-engineering took three
  * Spotted rows; on 2026-12-06 two hot issues reported one bug. Saved verdicts always apply; a line
- * without one is kept. A repeat of a line shown today names it (`of`): the kept line links the
- * dropped one ("also on Hacker News").
+ * without one is kept. Jev also names the line a repeat repeats (`repeated_item`): a line shown today
+ * links the dropped one ("also on Hacker News"), and a repeat that names no line is kept.
  */
 
 import { createHash } from "node:crypto";
@@ -38,6 +38,7 @@ import {
   type LineKind,
   type SameItem,
 } from "../core/lines.ts";
+import { isMakerPage } from "../sources/labs.ts";
 import {
   linkKey,
   siteOf,
@@ -49,60 +50,131 @@ import {
   type StorySource,
 } from "./pool.ts";
 
-const SAME_EVENT_QUESTIONS = {
-  same_event: {
-    type: "choice",
-    instructions:
-      "Does the item described by `title` (and `description` when present), a `kind` linked from `site`, " +
-      "report the same event as one of the items in `earlier` (each a title, its site, its kind and whether it is from the same day)?",
-    criteria: {
-      new_event: {
-        what: "No item in `earlier` reports the same event",
-        examples: [
-          "a different announcement by the same company",
-          "an item on the same topic about another event",
-          "another release of the same project",
-        ],
-      },
-      same_event_no_development: {
-        what: "An item in `earlier` reports the same event, and this one adds no later development—including another outlet's coverage of the same announcement that mentions extra details from that same decision or release",
-        examples: [
-          "another outlet's article on the same announcement",
-          "a news article covering the same fine, ruling or announcement as an official notice, even if its summary mentions another detail of that same decision",
-          "a community story on a release, model or post an earlier item already shows",
-          "the same release, note or policy item listed again in other words",
-          "a second issue reporting the same bug",
-          "a how-to, audit checklist or commentary on an incident already reported",
-        ],
-      },
-      same_event_new_development: {
-        what:
-          "An item in `earlier` reports the same event, and this one reports a subsequent development or later update—" +
-          "not simply extra details or another angle in coverage of the same announcement, nor advice, a guide or a checklist prompted by it",
-        examples: [
-          "a fix, reversal, appeal or official response that followed",
-          "new findings on an incident's cause or scale",
-          "a feature that became generally available after a note announced it was coming",
-          "a bill or procedure advancing to a later legislative stage",
-        ],
-      },
+/**
+ * Hashed into every fingerprint. Raise it when a question changes, so saved verdicts on the old one
+ * are asked again.
+ */
+const QUESTION_VERSION = 2;
+
+const SAME_EVENT_QUESTION = {
+  type: "choice",
+  instructions:
+    "Does the item described by `title` (and `description` when present), a `kind` linked from `site`, " +
+    "report the same event as one of the items in `earlier` (each a title, its site, its kind and whether it is from the same day)?",
+  criteria: {
+    new_event: {
+      what: "No item in `earlier` reports the same event",
+      examples: [
+        "a different announcement by the same company",
+        "an item on the same topic about another event",
+        "another release of the same project",
+        "a story on what a model, release or product does wrong, refuses, breaks or costs, when `earlier` only announces or lists that model, release or product",
+        "a reaction to a company or its model, when `earlier` holds only that company's own announcements or a tool that uses the model",
+      ],
+    },
+    same_event_no_development: {
+      what: "An item in `earlier` reports the same event, and this one adds no later development—including another outlet's coverage of the same announcement that mentions extra details from that same decision or release",
+      examples: [
+        "another outlet's article on the same announcement",
+        "a news article covering the same fine, ruling or announcement as an official notice, even if its summary mentions another detail of that same decision",
+        "a community story that only links or announces a release, model or post an earlier item already shows",
+        "the same release, note or policy item listed again in other words",
+        "a second issue reporting the same bug",
+        "a how-to, audit checklist or commentary on an incident already reported",
+      ],
+    },
+    same_event_new_development: {
+      what:
+        "An item in `earlier` reports the same event, and this one reports a subsequent development or later update—" +
+        "not simply extra details or another angle in coverage of the same announcement, nor advice, a guide or a checklist prompted by it",
+      examples: [
+        "a fix, reversal, appeal or official response that followed",
+        "new findings on an incident's cause or scale",
+        "a feature that became generally available after a note announced it was coming",
+        "a bill or procedure advancing to a later legislative stage",
+      ],
     },
   },
 };
 
-type SameEvent = keyof typeof SAME_EVENT_QUESTIONS.same_event.criteria;
+type SameEvent = keyof typeof SAME_EVENT_QUESTION.criteria;
+
+/** The `repeated_item` option for "none of them", and the one for the list's nth line. */
+const NO_ITEM = "none";
+const itemOption = (i: number): string => `item_${i + 1}`;
+
+/**
+ * Which earlier line the item repeats, an option per line. Asked beside `same_event`, which answers for the
+ * whole list: until December 2026 the line was guessed by shared words, so on 12-24 "Claude 5.6 kills
+ * guaranteed JSON outputs" was dropped for, and linked from, a Databricks note on unwrapping Cribl logs.
+ */
+const repeatedItemQuestion = (earlier: Earlier[]) => ({
+  type: "choice",
+  instructions:
+    "Which item in `earlier` reports the same event as the item described by `title` (and `description` when present): " +
+    "the same announcement, release, post, decision, incident or bug? The same company, product or topic is not enough.",
+  criteria: {
+    ...Object.fromEntries(
+      earlier.map((e, i) => [
+        itemOption(i),
+        { title: e.title, site: siteOf(e.url), kind: KIND_LABEL[e.kind] },
+      ]),
+    ),
+    [NO_ITEM]:
+      "None of them: the item reports another event, or something none of them says about a model, release or company they mention",
+  },
+});
 
 export interface SameEventAnswers {
   same_event: ChoiceAnswer;
+  /** Absent from an entry written by hand. */
+  repeated_item?: ChoiceAnswer;
 }
 
-/** Whether the story is a repeat; throws on a key outside the list, so the call counts as failed. */
-export function isRepeatEvent(answers: SameEventAnswers): boolean {
+/** Whether a line is a repeat, and of which line of its list, when the answers name one. */
+export interface RepeatDecision {
+  repeat: boolean;
+  of?: Earlier;
+}
+
+/**
+ * Under this confidence `same_event` is a guess, and the line is kept: a repeat shown twice costs a row, a
+ * dropped event is lost. In December 2026 four wrong drops were under it (0.11, 0.26, 0.28, 0.28) and
+ * no right one.
+ */
+const MIN_CONFIDENCE = 0.3;
+/** Over this probability that no earlier line is on the event, `same_event`'s "same" is not believed. */
+const MAX_NO_ITEM = 0.5;
+
+/**
+ * The earlier line `repeated_item` names: the likeliest one, since two lines on one event share the
+ * probability. Null when it is none of them; undefined when its option is not in the list, as a pinned
+ * answer's may be after the list changed.
+ */
+function namedItem(answer: ChoiceAnswer, earlier: Earlier[]): Earlier | null | undefined {
+  // An entry written by hand may have the choice alone.
+  const probability = (option: string): number =>
+    answer.probabilities?.[option] ?? (answer.choice === option ? 1 : 0);
+  if (probability(NO_ITEM) > MAX_NO_ITEM) return null;
+  return earlier
+    .map((line, i) => ({ line, p: probability(itemOption(i)) }))
+    .filter(({ p }) => p > 0)
+    .sort((a, b) => b.p - a.p)[0]?.line;
+}
+
+/** The decision on one line's answers; throws on an unexpected shape, so the call counts as failed. */
+export function repeatDecision(answers: SameEventAnswers, earlier: Earlier[]): RepeatDecision {
   const choice = answers?.same_event?.choice;
-  if (typeof choice !== "string" || !Object.hasOwn(SAME_EVENT_QUESTIONS.same_event.criteria, choice)) {
+  if (typeof choice !== "string" || !Object.hasOwn(SAME_EVENT_QUESTION.criteria, choice)) {
     throw new Error(`Unexpected Jev answers: ${JSON.stringify(answers)}`);
   }
-  return choice === ("same_event_no_development" satisfies SameEvent);
+  const { confidence } = answers.same_event;
+  // An entry written by hand may have no confidence, and always applies.
+  const guess = typeof confidence === "number" && confidence < MIN_CONFIDENCE;
+  if (choice !== ("same_event_no_development" satisfies SameEvent) || guess) return { repeat: false };
+  const of = answers.repeated_item && namedItem(answers.repeated_item, earlier);
+  if (of === null) return { repeat: false };
+  return of ? { repeat: true, of } : { repeat: true };
 }
 
 /**
@@ -173,13 +245,19 @@ const isSameLink = (item: Pick<Earlier, "kind" | "url">, e: Pick<Earlier, "kind"
  * `item`'s `earlier` list: the candidates that are no copy of it (its id, or a story on its link),
  * trimmed to the SAME_EVENT_MAX_EARLIER most similar (`mostSimilar`, rarity over `corpus`), most
  * similar first; a line of another kind on its link (`isSameLink`) heads it, and makes it a repeat
- * unasked.
+ * unasked. The maker's own page on a model is not compared with OpenRouter's listing of it: from 14 to 22
+ * December 2026 the listings took the place of the announcements of DeepSeek, Mistral, Google and Anthropic.
  */
 function earlierFor(item: Judged, candidates: Earlier[], corpus: string[]): Earlier[] {
   const own = linkKey(item.url);
+  const fromMaker = isMakerPage(item.url);
   const linked = candidates.find((e) => e.id !== item.id && isSameLink(item, e));
   const others = candidates.filter(
-    (e) => e.id !== item.id && e !== linked && !(areCopies(item, e) && linkKey(e.url) === own),
+    (e) =>
+      e.id !== item.id &&
+      e !== linked &&
+      !(areCopies(item, e) && linkKey(e.url) === own) &&
+      !(fromMaker && e.kind === "openrouter_model"),
   );
   const similar = mostSimilar(prefilterText(item), others, prefilterText, corpus).map((c) => c.item);
   return linked ? [linked, ...similar].slice(0, SAME_EVENT_MAX_EARLIER) : similar;
@@ -196,14 +274,23 @@ const FINGERPRINT_HASH_CHARS = 8;
 /**
  * A hash of what Jev reads, the line and its `earlier` list, without the date: a verdict is reused
  * on a later day while both are unchanged, and asked again when the line's text changes (an AI
- * Policy item keeps its id across stages) or a re-run's ranking or shown lines changed its list.
+ * Policy item keeps its id across stages), a re-run's ranking or shown lines changed its list, or the
+ * questions changed.
  */
 export function sameEventFingerprint(
   line: Pick<Judged, "title" | "description" | "kind">,
   earlier: Earlier[],
 ): string {
   return createHash("sha1")
-    .update(JSON.stringify([line.title, line.description ?? "", KIND_LABEL[line.kind], earlier.map(sent)]))
+    .update(
+      JSON.stringify([
+        QUESTION_VERSION,
+        line.title,
+        line.description ?? "",
+        KIND_LABEL[line.kind],
+        earlier.map(sent),
+      ]),
+    )
     .digest("hex")
     .slice(0, FINGERPRINT_HASH_CHARS);
 }
@@ -237,20 +324,15 @@ interface JudgeOpts {
 }
 
 /**
- * The line a repeat repeats, when it shows today: the most similar line of its list (the list is
- * sorted so), if that one is today's. Jev answers whether a line repeats one of its list, not which.
- */
-const todayMatch = (earlier: Earlier[]): Earlier | undefined =>
-  earlier[0] && earlier[0].day === undefined ? earlier[0] : undefined;
-
-/**
  * Judge each line against its `earlier` list. Saved verdicts apply whatever the key or Jev's health
  * (`judgeItems` keeps them in `verdicts`); a line without a verdict is no repeat.
  */
 async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts: JudgeOpts, key = "") {
   // A line whose list opens with a line of another kind on its link (`earlierFor`) is the same item.
-  const linked = new Set(
-    asked.filter((a) => a.earlier[0] && isSameLink(a.line, a.earlier[0])).map((a) => a.line.id),
+  const linked = new Map(
+    asked.flatMap(({ line, earlier: [first] }) =>
+      first && isSameLink(line, first) ? [[line.id, first] as const] : [],
+    ),
   );
   const keyed = asked
     .filter((a) => !linked.has(a.line.id))
@@ -266,9 +348,9 @@ async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts:
         kind: KIND_LABEL[line.kind],
         earlier: line.earlier.map(sent),
       },
-      questions: SAME_EVENT_QUESTIONS,
+      questions: { same_event: SAME_EVENT_QUESTION, repeated_item: repeatedItemQuestion(line.earlier) },
     }),
-    decide: (a: SameEventAnswers) => ({ repeat: isRepeatEvent(a) }),
+    decide: (a: SameEventAnswers, line) => repeatDecision(a, line.earlier),
     fingerprint: (line) => sameEventFingerprint(line, line.earlier),
     unseenDays: SAME_EVENT_UNSEEN_DAYS,
   });
@@ -277,9 +359,18 @@ async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts:
       `  [same-event] Saved verdicts only (fallback: ${opts.apiKey ? "too many Jev failures" : "no TYPESAFE_API_KEY"})`,
     );
   }
+  const named = keyed.flatMap((line): [string, Earlier][] => {
+    const verdict = judgment.verdicts.get(line.id);
+    // A pinned verdict outlives the list its answer names a place in.
+    const saved = verdict?.decided === undefined ? undefined : opts.cache?.items[line.id];
+    const sameList = !saved || saved.fingerprint === sameEventFingerprint(line, line.earlier);
+    return verdict?.of && sameList ? [[line.id.slice(0, line.id.length - key.length), verdict.of]] : [];
+  });
   return {
     isRepeat: (l: { id: string }) =>
       linked.has(l.id) || judgment.verdicts.get(`${l.id}${key}`)?.repeat === true,
+    /** The line of its list each repeat repeats; none for a verdict written by hand that names no line. */
+    matches: new Map([...linked, ...named]),
     traceFields: (l: Judged) =>
       linked.has(l.id)
         ? { same_link: true, decided: null }
@@ -288,11 +379,30 @@ async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts:
   };
 }
 
+/**
+ * Each repeat's line on today's pages: the one it names, or the one that line repeats when it was
+ * dropped too. A list holds only lines above its own, so the chain ends.
+ */
+function shownToday(
+  matches: ReadonlyMap<string, Earlier>,
+  repeats: ReadonlySet<string>,
+): Map<string, Earlier> {
+  const today = new Map<string, Earlier>();
+  for (const [id, first] of matches) {
+    let line: Earlier | undefined = first;
+    while (line && repeats.has(line.id)) line = matches.get(line.id);
+    if (line && line.day === undefined) today.set(id, line);
+  }
+  return today;
+}
+
 export interface SameEventCheck {
   repeats: Story[];
   /** A repeat's line shown today, which keeps it: its "also on" link goes there. */
   of: Map<string, Earlier>;
-  /** A judged story's `same_event` answers and `decided`, for the Spotted trace. */
+  /** The line each repeat names, an earlier day's too: for the trace. */
+  matches: Map<string, Earlier>;
+  /** A judged story's answers and `decided`, for the Spotted trace. */
   traceFields(story: Story): Record<string, unknown>;
   /** The cache to save, null when the file was malformed. */
   nextCache: SameEventVerdicts | null;
@@ -343,6 +453,7 @@ export async function dropShownRepeats(
     kept: fresh.filter((s) => !repeatIds.has(s.id)),
     repeats,
     of: new Map(),
+    matches: judged.matches,
     traceFields: (s) => judged.traceFields(storyLine(s)),
     nextCache: judged.nextCache,
   };
@@ -374,8 +485,8 @@ export async function dropBannerRepeats(
   return {
     kept,
     repeats: ranked.filter((s) => judged.isRepeat(s)),
-    // Jev answers whether a story repeats one above it, not which: the trace lists them all.
     of: new Map(),
+    matches: judged.matches,
     traceFields: (s) => ({
       earlier: (earlierOf.get(s.id) ?? []).map((e) => `${e.title} (${e.kind}, ${opts.dateStr})`),
       ...judged.traceFields(storyLine(s)),
@@ -405,6 +516,7 @@ export async function dropSameDayNewsRepeats(
   /** The ids of the `posts` removed. */
   postRepeats: string[];
   of: Map<string, Earlier>;
+  matches: Map<string, Earlier>;
   nextCache: SameEventVerdicts | null;
 }> {
   const above = opts.above ?? [];
@@ -425,7 +537,8 @@ export async function dropSameDayNewsRepeats(
       };
     })
     .filter((a) => a.earlier.length > 0);
-  if (!asked.length) return { repeats: [], postRepeats: [], of: new Map(), nextCache: opts.cache };
+  if (!asked.length)
+    return { repeats: [], postRepeats: [], of: new Map(), matches: new Map(), nextCache: opts.cache };
   const judged = await judgeAgainst(asked, opts, `#news-${pool}`);
   const repeated = asked.filter((a) => judged.isRepeat(a.line));
   const ids = new Set(repeated.map((a) => a.line.id));
@@ -437,19 +550,10 @@ export async function dropSameDayNewsRepeats(
   return {
     repeats,
     postRepeats,
-    of: matchesOf(repeated),
+    of: shownToday(judged.matches, ids),
+    matches: judged.matches,
     nextCache: opts.cache ? judged.nextCache : null,
   };
-}
-
-/** Each repeat's line shown today, when its best match is one. */
-function matchesOf(repeated: { line: Judged; earlier: Earlier[] }[]): Map<string, Earlier> {
-  return new Map(
-    repeated.flatMap((a) => {
-      const m = todayMatch(a.earlier);
-      return m ? [[a.line.id, m] as const] : [];
-    }),
-  );
 }
 
 /**
@@ -467,7 +571,7 @@ export async function dropSameDayRepeats<T>(
 ): Promise<SameEventCheck & { selection: T }> {
   const above = opts.above ?? [];
   const removed = new Map<string, Story>();
-  const of = new Map<string, Earlier>();
+  const matches = new Map<string, Earlier>();
   const decided = new Set<string>();
   const traces = new Map<string, Record<string, unknown>>();
   let cache = opts.cache;
@@ -494,13 +598,14 @@ export async function dropSameDayRepeats<T>(
       traces.set(a.story.id, judged.traceFields(a.line));
     }
     for (const a of repeated) removed.set(a.story.id, a.story);
-    for (const [id, m] of matchesOf(repeated)) of.set(id, m);
+    for (const [id, m] of judged.matches) matches.set(id, m);
     if (repeated.length === 0) {
       console.log(`  [same-event] Removed ${removed.size} of today's rows as repeats of a higher one`);
       return {
         selection,
         repeats: [...removed.values()],
-        of,
+        of: shownToday(matches, new Set(removed.keys())),
+        matches,
         traceFields: (s) => traces.get(s.id) ?? {},
         nextCache: cache,
       };
@@ -520,6 +625,7 @@ export async function dropPostRepeats(
 ): Promise<{
   repeats: string[];
   of: Map<string, Earlier>;
+  matches: Map<string, Earlier>;
   trace: Map<string, Record<string, unknown>>;
   nextCache: SameEventVerdicts | null;
 }> {
@@ -531,7 +637,8 @@ export async function dropPostRepeats(
       earlier: earlierFor(line, [...opts.above, ...order.slice(0, i), ...opts.earlierLines], corpus),
     }))
     .filter((a) => a.earlier.length > 0);
-  if (!asked.length) return { repeats: [], of: new Map(), trace: new Map(), nextCache: opts.cache };
+  if (!asked.length)
+    return { repeats: [], of: new Map(), matches: new Map(), trace: new Map(), nextCache: opts.cache };
   const judged = await judgeAgainst(asked, opts, opts.key ?? "#post");
   const repeated = asked.filter((a) => judged.isRepeat(a.line));
   console.log(
@@ -539,7 +646,8 @@ export async function dropPostRepeats(
   );
   return {
     repeats: repeated.map((a) => a.line.id),
-    of: matchesOf(repeated),
+    of: shownToday(judged.matches, new Set(repeated.map((a) => a.line.id))),
+    matches: judged.matches,
     trace: new Map(repeated.map((a) => [a.line.id, judged.traceFields(a.line)])),
     nextCache: opts.cache ? judged.nextCache : null,
   };
@@ -554,7 +662,7 @@ export interface LineTraceRow {
   /** The compared lines, most similar first: "<title> (<kind>, <date or today>)". */
   earlier: string[];
   repeat: boolean;
-  /** A repeat's best match, which keeps it when it shows today. */
+  /** The line a repeat names, which keeps it when it shows today. */
   of?: { id: string; title: string; day: string };
   [answers: string]: unknown;
 }
@@ -634,12 +742,8 @@ export async function dropLineRepeats(
       extra = dropped;
       continue;
     }
-    // A repeat's today match must itself be kept, else its "also on" link would go nowhere.
-    const of = new Map(
-      [...matchesOf(asked.filter((a) => repeatIds.has(a.line.id)))].filter(([, m]) => !repeatIds.has(m.id)),
-    );
     const trace = active.map((l, i): LineTraceRow => {
-      const best = lists[i]![0];
+      const match = judged.matches.get(l.id);
       const repeat = repeatIds.has(l.id);
       return {
         id: l.id,
@@ -649,7 +753,9 @@ export async function dropLineRepeats(
         earlier: lists[i]!.map((e) => `${e.title} (${e.kind}, ${e.day ?? opts.dateStr})`),
         ...(lists[i]!.length ? judged.traceFields(today[i]!) : {}),
         repeat,
-        ...(repeat && best ? { of: { id: best.id, title: best.title, day: best.day ?? opts.dateStr } } : {}),
+        ...(repeat && match
+          ? { of: { id: match.id, title: match.title, day: match.day ?? opts.dateStr } }
+          : {}),
       };
     });
     const activeIds = new Set(active.map((l) => l.id));
@@ -657,20 +763,20 @@ export async function dropLineRepeats(
     return {
       kept: lines.filter((l) => activeIds.has(l.id) && !repeatIds.has(l.id)),
       repeats: lines.filter((l) => repeatIds.has(l.id)),
-      of,
+      of: shownToday(judged.matches, repeatIds),
       trace,
       nextCache: opts.cache ? cache : null,
     };
   }
 }
 
-/** A story a step dropped, with the line it repeats when that line shows today. */
+/** A story a step dropped, with the line it repeats, today's or an earlier day's. */
 export interface StoryDrop {
   step: "earlier_days" | "news" | "same_day" | "discussion" | "discussed" | "banner";
   /** A story, or a feed post the news step dropped. */
   story: Pick<Story, "id" | "title">;
   of?: Earlier;
-  /** Its `same_event` answers and `decided`, where the step keeps them. */
+  /** Its answers and `decided`, where the step keeps them. */
   fields?: Record<string, unknown>;
 }
 
@@ -678,7 +784,7 @@ export interface StoryDrop {
  * `same-event-trace.json`: every drop with its reason, one row per line. `same_item` rows (the code
  * layer: `reason` says what it is the same as), then each Tracked line (`tracked`, asked or not,
  * with its compared lines, answers and `repeat`), then the stories the other steps dropped
- * (`earlier_days`, `news`, `same_day`; `of` names the line shown today that keeps it).
+ * (`earlier_days`, `news`, `same_day`; `of` names the line it repeats and the day that showed it).
  */
 export function sameEventTraceFile(parts: {
   sameItems: SameItem[];

@@ -93,7 +93,12 @@ export async function bannerLines(
   const check = await dropBannerRepeats(stories, opts);
   return {
     lines: check.kept.flatMap(lineOf),
-    drops: check.repeats.map((s) => ({ step: "banner", story: s, fields: check.traceFields(s) })),
+    drops: check.repeats.map((s) => ({
+      step: "banner",
+      story: s,
+      of: check.matches.get(s.id),
+      fields: check.traceFields(s),
+    })),
     nextCache: check.nextCache,
   };
 }

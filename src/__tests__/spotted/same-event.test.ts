@@ -6,8 +6,8 @@ import {
   dropSameDayNewsRepeats,
   dropSameDayRepeats,
   dropShownRepeats,
-  isRepeatEvent,
   rankFresh,
+  repeatDecision,
   type SameEventVerdicts,
 } from "../../spotted/same-event.ts";
 import { routeStories, spottedTraceFile } from "../../spotted/topics.ts";
@@ -53,12 +53,12 @@ const lane =
     return { selection: shown.map((s) => s.id), shown };
   };
 
-describe("isRepeatEvent", () => {
+describe("repeatDecision", () => {
   it("is a repeat only for the same event without a new development; throws on an unknown key", () => {
-    expect(isRepeatEvent(choice("same_event_no_development"))).toBe(true);
-    expect(isRepeatEvent(choice("same_event_new_development"))).toBe(false);
-    expect(isRepeatEvent(choice("new_event"))).toBe(false);
-    expect(() => isRepeatEvent(choice("maybe"))).toThrow(/Unexpected/);
+    expect(repeatDecision(choice("same_event_no_development"), []).repeat).toBe(true);
+    expect(repeatDecision(choice("same_event_new_development"), []).repeat).toBe(false);
+    expect(repeatDecision(choice("new_event"), []).repeat).toBe(false);
+    expect(() => repeatDecision(choice("maybe"), [])).toThrow(/Unexpected/);
   });
 });
 

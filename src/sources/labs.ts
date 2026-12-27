@@ -132,6 +132,37 @@ const SITE_CONFIGS: Record<LabSite, SiteConfig> = {
   },
 };
 
+/**
+ * Sites, subdomains included, on which the makers of listed models publish. A maker that is missing
+ * only loses `isMakerPage`'s precedence over its OpenRouter listing.
+ */
+const MAKER_SITES = [
+  "anthropic.com",
+  "claude.com",
+  "openai.com",
+  "blog.google",
+  "deepmind.google",
+  "ai.google.dev",
+  "meta.ai",
+  "ai.meta.com",
+  "mistral.ai",
+  "deepseek.com",
+  "qwen.ai",
+  "kimi.ai",
+  "kimi.com",
+  "moonshot.ai",
+  "minimax.io",
+  "z.ai",
+  "x.ai",
+];
+
+/** Whether a link is a model maker's own page (`mistral.ai/news/…`, `api-docs.deepseek.com/…`). */
+export function isMakerPage(url: string): boolean {
+  if (!URL.canParse(url)) return false;
+  const { hostname } = new URL(url);
+  return MAKER_SITES.some((site) => hostname === site || hostname.endsWith(`.${site}`));
+}
+
 /** Max articles to fetch full content for on the very first run (per site). */
 const MAX_CONTENT_FETCH_FIRST_RUN = 25;
 /** Characters of page text forwarded to the LLM per article. */

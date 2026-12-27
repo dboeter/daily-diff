@@ -58,7 +58,7 @@ A digest generator for data & AI, in two equal halves: it turns releases, vendor
 
 **Repeat**: a line reporting an event another line shows today or on the last two published days, with no new development; dropped by the Same-event Check. A follow-up with new facts is not a Repeat. _Avoid_: Duplicate (that is one item listed twice).
 
-**Same-event Check**: keeps one line per event across pages (not prose, standing tables or Trends' ranking tables): in code for identical items, by Jev for the same event. A primary source stays over a Hot Issue, and a Hot Issue over a community story; the kept line links each Repeat as "also on Hacker News". _Avoid_: Dedup.
+**Same-event Check**: keeps one line per event across pages (not prose, standing tables or Trends' ranking tables): in code for identical items, by Jev for the same event. A primary source stays over a Hot Issue, and a Hot Issue over a community story, but a model maker's own page also stays beside its price listing. The check names the line each Repeat repeats, and that line links it as "also on Hacker News"; a line it cannot match to one is kept. _Avoid_: Dedup.
 
 **Vendor Feed**: a data platform's release notes (Databricks, Snowflake, Azure / Fabric, BigQuery) read by Data Platforms; a Snowflake behavior-change bundle is one item. _Avoid_: Blog, vendor news.
 
