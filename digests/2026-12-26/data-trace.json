@@ -1,0 +1,9 @@
+{
+"models": [],
+"rankedBy": "jev",
+"sources": {"Azure Databricks":{"fetched":1913,"judged":1},"Microsoft Fabric":{"fetched":20,"judged":0},"Azure updates":{"fetched":60,"judged":0},"AWS What's New":{"fetched":4,"judged":0},"Snowflake":{"fetched":59,"judged":0},"Snowflake behavior changes":{"fetched":1,"judged":0},"BigQuery":{"fetched":74,"judged":0}},
+"weights": {"real_change":0.4,"significance":0.4,"deprecation":0.2},
+"items": [
+{"id":"https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#custom-model-serving-is-now-available-in-southafricanorth","title":"Custom Model Serving is now available in southafricanorth","source":"Azure Databricks","kept":false,"rendered":false,"rank":null,"dropped_reason":"threshold","deprecation":{"type":"noul","noul":0.01},"relevance":0.41,"real_change":{"type":"noul","noul":0.98},"ai_in_data":{"type":"noul","noul":0.93},"significance":{"type":"score","score":0.08,"confidence":0.9,"legend":{"0":{"what":"Minor: niche, or little changes for client projects","examples":["a region rollout","a new model on a model gateway","a documentation update"]},"1":{"what":"Notable: data engineers should know about it","examples":["a new feature in preview","a connector update","a new SQL capability"]},"2":{"what":"Major: changes how client platforms are built or run","examples":["a core feature generally available","a retirement that forces a migration","a pricing or default change"]}},"probabilities":{"0":0.94,"1":0.05,"2":0.01}},"decided":"2026-12-23","keyword":{"keep":true,"deprecation":false}}
+]
+}

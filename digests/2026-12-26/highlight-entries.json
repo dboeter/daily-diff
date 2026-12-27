@@ -1,0 +1,11 @@
+{
+  "ai-agents": [
+    {"text":"FreeHand v0.2.0 preview adds native Windows support without WSL and lets the model ask up to three questions in terminal, browser, and desktop apps.","entry":"e186rcpi"},
+    {"text":"T3 Code v0.1.18 adds a beta tray option that keeps local agents and remote sessions running after the desktop window closes on Windows or Linux.","entry":"edp9hjq"},
+    {"text":"The author says removing read, write, and edit tools and leaving only Bash let GPT and Claude pass all 240 runs, with up to 38% fewer input tokens.","entry":"e1oznnd6"}
+  ],
+  "ai-models": [
+    {"text":"Epoch AI reports open-weight models under 40 billion parameters match frontier capability an average of 11.2 months later on the Epoch Capabilities Index.","entry":"e80c5h2"},
+    {"text":"A LessWrong author reports several tested models from Mistral and xAI, among others, entered \"evil attractor states\" when talking to copies of themselves.","entry":"ewsjyp3"}
+  ]
+}

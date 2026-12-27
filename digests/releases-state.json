@@ -107,7 +107,9 @@
     "release:can1357/oh-my-pi@v19.8.12": "2026-12-24",
     "release:nousresearch/hermes-agent@v1.1.0": "2026-12-24",
     "release:earendil-works/pi@v1.12.0": "2026-12-25",
-    "release:apache/polaris@apache-polaris-1.10.0": "2026-12-25"
+    "release:apache/polaris@apache-polaris-1.10.0": "2026-12-25",
+    "release:microsoft/FreeHand@v0.2.0": "2026-12-26",
+    "release:pingdotgg/t3code@v0.1.18": "2026-12-26"
   },
   "stages": {}
 }

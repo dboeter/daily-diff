@@ -1,14 +1,5 @@
 {
   "reported": {
-    "release:PrefectHQ/prefect@3.9.5": "2026-11-25",
-    "release:pola-rs/polars@py-2.2.0": "2026-11-25",
-    "release:open-metadata/OpenMetadata@2.0.10-release": "2026-11-25",
-    "release:databricks/cli@v1.28.0": "2026-11-25",
-    "release:snowflakedb/terraform-provider-snowflake@v2.24.0": "2026-11-25",
-    "release:open-metadata/OpenMetadata@2.1.0-release": "2026-11-25",
-    "post:medium.com/snowflake/evaluating-ai-systems-in-production-on-snowflake-6fdac4f33988": "2026-11-25",
-    "post:pola.rs/posts/polars-2-2": "2026-11-25",
-    "post:dlthub.com/blog/dlthub-pay-as-you-go": "2026-11-25",
     "release:sodadata/soda-core@v4.32.0": "2026-11-26",
     "post:medium.com/snowflake/lessons-from-getting-an-spcs-native-app-onto-the-snowflake-marketplace-6b1d1426d70c": "2026-11-26",
     "post:medium.com/snowflake/from-scanned-homeowner-tax-records-to-a-governed-ai-agent-entirely-in-sql-8aa4b8fee8f0": "2026-11-26",

@@ -1,0 +1,70 @@
+{
+  "lead": null,
+  "stories": [
+    {
+      "ids": [
+        4
+      ],
+      "subject": "Bash-only coding-agent tool policy passes all 240 runs with up to 38% fewer input tokens",
+      "audience": "AI coding-agent builders and teams evaluating agent tool configurations",
+      "reason": "Concrete evidence with a direct implication for agent design and token budgets, though based on a single published experiment.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        9
+      ],
+      "subject": "Epoch AI estimates open-weight models under 40B trail frontier capability by about 11.2 months",
+      "audience": "AI and ML practitioners planning open-weight model adoption",
+      "reason": "Novel quantitative benchmark with broad strategic relevance, despite no immediate action.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        2
+      ],
+      "subject": "T3 Code beta tray option keeps local agents and remote sessions running after the desktop window closes",
+      "audience": "T3 Code users on Windows and Linux",
+      "reason": "Direct workflow change for an affected user group, but reach is limited to one client and the option is in beta.",
+      "section": "ai"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 1,
+      "reason": "Narrow prerelease app update with limited cross-practitioner consequence."
+    },
+    {
+      "id": 3,
+      "reason": "Correction to an earlier report; no direct capability or operational consequence."
+    },
+    {
+      "id": 5,
+      "reason": "Descriptive platform architecture without a new release or constraint."
+    },
+    {
+      "id": 6,
+      "reason": "User question seeking usage suggestions, not a development."
+    },
+    {
+      "id": 7,
+      "reason": "Generic workflow pattern without a concrete new capability or deadline."
+    },
+    {
+      "id": 8,
+      "reason": "Opinion and argument rather than a concrete change or constraint."
+    },
+    {
+      "id": 10,
+      "reason": "Research-level model behaviour report with no immediate operational step."
+    },
+    {
+      "id": 11,
+      "reason": "Single benchmark discrepancy with limited direct work impact."
+    },
+    {
+      "id": 12,
+      "reason": "Niche research report with no near-term tooling impact."
+    }
+  ]
+}
