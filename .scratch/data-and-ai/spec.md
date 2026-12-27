@@ -52,14 +52,18 @@ Milestones 3 and 4 do not depend on 1 and 2 and can run beside them. 5 comes aft
 
 Measured from the committed archive by `pnpm tsx scripts/data-baseline.ts FROM TO` (no network, no LLM call; the script's header defines each measure). Per week is per 7 digest days. A "quiet" project-day is a tracked project named in a "Quiet today" line or a "Nothing new from …" group on a published data page.
 
-| Measure                                        | Baseline, 2026-11-10..2026-12-10 | Two weeks after the sources ship |
-| ---------------------------------------------- | -------------------------------- | -------------------------------- |
-| Digest days (with a data page)                 | 28 (27)                          | not yet measured                 |
-| Data Spotted rows per week                     | 9.0 (36 rows)                    | not yet measured                 |
-| Data News & discussion rows per week           | 4.8 (19 rows)                    | not yet measured                 |
-| Open-source stack project-days "Quiet today"   | 90% (365 of 405)                 | not yet measured                 |
-| All tracked data project-days "Quiet today"    | 91% (637 of 702)                 | not yet measured                 |
-| Data page's share of `highlights.json` entries | 24% (44 of 187)                  | not yet measured                 |
+| Measure                                        | Baseline, 2026-11-10..2026-12-10 | After, 2026-12-13..2026-12-26 |
+| ---------------------------------------------- | -------------------------------- | ----------------------------- |
+| Digest days (with a data page)                 | 28 (27)                          | 14 (11)                       |
+| Data Spotted rows per week                     | 9.0 (36 rows)                    | 5.0 (10 rows)                 |
+| Data News & discussion rows per week           | 4.8 (19 rows)                    | 6.5 (13 rows)                 |
+| Open-source stack project-days "Quiet today"   | 90% (365 of 405)                 | 89% (136 of 153)              |
+| All tracked data project-days "Quiet today"    | 91% (637 of 702)                 | 89% (244 of 274)              |
+| Data pages' share of `highlights.json` entries | 24% (44 of 187)                  | 28% (28 of 99)                |
+
+The sources shipped with PR #386, merged on 2026-12-12; the re-measure covers the 14 digest days after it, measured on 2026-12-27. Two things changed besides the sources, so the two columns do not isolate them. The data page split into Data Platforms and Data Stack in that window (milestone 2), so from 2026-12-14 every measure sums both pages. And the window holds Christmas: on 2026-12-13, 12-21 and 12-26 no data page was published, as nothing passed the keep bar (the fetches answered), and Data Stack was skipped on 12-24 and 12-25.
+
+Against the baseline, News & discussion rose from 4.8 to 6.5 rows a week and the data pages' share of highlights from 24% to 28%; Spotted fell from 9.0 to 5.0 rows a week; the quiet shares moved by 1–2 points (90% to 89%, 91% to 89%). Of the new sources, in those 14 days: 4 AWS What's New rows in the cloud section; 5 News & discussion rows from the new feeds (Jack Vanlightly 3, Apache DataFusion 1, Apache Hudi 1; none from Postgres Weekly or Andy Pavlo); 1 Apache Arrow section; no Apache Spark section (no new stable tag).
 
 The "4 data rows" under Why counted only rows that open with a date: Spotted tables got their Date column on 2026-12-08. Counting every row, the data page held 36.
 
