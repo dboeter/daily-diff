@@ -13,7 +13,45 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 24 Dec 2026 05:59:21 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 07:16:12 +0000</lastBuildDate>
+    <item>
+      <title>Daily Diff 2026-12-27</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-27</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Data A Hacker News item describes querying local Git history, diffs, blame and files with DuckDB SQL, using DuckDB as a SQL layer over Git data. AI A Hacker News item describes Thinking Machines&amp;#39; new Inkling Interaction model as a full-duplex system for real-time voice, video and screen. jcode v1.12.0 lets users continue an eligible hosted OpenAI or Claude reply on a phone when their computer goes offline, in the same chat. It also adds jcode server share --session to give one trusted Cloud ...</description>
+      <content:encoded><![CDATA[<h2>Data</h2>
+<p>A Hacker News item describes <a href="https://news.ycombinator.com/item?id=51068851">querying local Git history, diffs, blame and files with DuckDB SQL</a>, using DuckDB as a SQL layer over Git data.</p>
+<h2>AI</h2>
+<p>A Hacker News item describes Thinking Machines&#39; <a href="https://thinkingmachines.ai/news/inkling-interaction/">new Inkling Interaction model</a> as a full-duplex system for real-time voice, video and screen.</p>
+<p><a href="https://github.com/1jehuang/jcode/releases/tag/v1.12.0">jcode v1.12.0</a> lets users continue an eligible hosted OpenAI or Claude reply on a phone when their computer goes offline, in the same chat. It also adds <code>jcode server share --session</code> to give one trusted Cloud chat shell and file access as the user until Ctrl+C.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Daily Diff 2026-12-26</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-26</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI A report says removing read, write, and edit tools from GPT and Claude and leaving only Bash let all 240 runs pass, with up to 38% fewer input tokens. Epoch AI reports that open-weight models under 40 billion parameters match frontier capability an average of 11.2 months later on the Epoch Capabilities Index. T3 Code v0.1.18 adds built-in GitHub Copilot sign-in and a beta tray option that keeps local agents and remote sessions running after the desktop window closes on Windows or Linux.</description>
+      <content:encoded><![CDATA[<h2>AI</h2>
+<p>A <a href="https://ytimesy.com/blog/bash-only">report</a> says removing read, write, and edit tools from GPT and Claude and leaving only Bash let all 240 runs pass, with up to 38% fewer input tokens.</p>
+<p><a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">Epoch AI reports</a> that open-weight models under 40 billion parameters match frontier capability an average of 11.2 months later on the Epoch Capabilities Index.</p>
+<p><a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.18">T3 Code v0.1.18</a> adds built-in GitHub Copilot sign-in and a beta tray option that keeps local agents and remote sessions running after the desktop window closes on Windows or Linux.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Daily Diff 2026-12-25</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-25</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI A Hacker News report says Anthropic describes Claude Opus 5.6 and Sonnet 5.6 as more thorough and perceptive for everyday team work. Opus 5.6 adds depth for complex coding and 3D design, while Sonnet 5.6 can raise quality for routine reports, reviews and bug fixes. Moonshot AI says Kimi K3.2 Flash is available on OpenRouter as the first Flash-tier model in its Kimi family, suited for high-volume and latency-sensitive multimodal reasoning work. Coming up 1 January: Lakewatch Explorations.</description>
+      <content:encoded><![CDATA[<h2>AI</h2>
+<p>A Hacker News report says Anthropic describes <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Claude Opus 5.6 and Sonnet 5.6</a> as more thorough and perceptive for everyday team work. Opus 5.6 adds depth for complex coding and 3D design, while Sonnet 5.6 can raise quality for routine reports, reviews and bug fixes.</p>
+<p>Moonshot AI says <a href="https://openrouter.ai/moonshotai/kimi-k3.2-flash">Kimi K3.2 Flash</a> is available on OpenRouter as the first Flash-tier model in its Kimi family, suited for high-volume and latency-sensitive multimodal reasoning work.</p>
+<h2>Coming up</h2>
+<p><strong>1 January:</strong> <a href="https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#lakewatch-explorations">Lakewatch Explorations</a>.</p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Daily Diff 2026-12-24</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-24</link>
@@ -4234,425 +4272,6 @@
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50853105">52 points, 16 comments</a></td>
 <td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-12-12</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents</guid>
-      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-12-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy · 🟨 Data Platforms · 🟡 Data Stack Projects: 15 | Active today: 9 | Stable releases: 7 | Prereleases skipped: 3 | Spotted: 1 | Generated: 2026-12-12 14:40 UTC Highlights Pi v1.10.0 breaks the codemode tool&amp;#39;s reachesTools to return no tools, requiring extensions to declare late-registered tools via pi.registerPendingNamespace(). OpenAI Codex makes GPT-6.3 Astra the default model in its bundled ...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-12-12</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-12">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy">🟧 Data &amp; AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-data">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/data-stack">🟡 Data Stack</a></p>
-<blockquote>
-<p>Projects: 15 | Active today: 9 | Stable releases: 7 | Prereleases skipped: 3 | Spotted: 1 | Generated: 2026-12-12 14:40 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Pi v1.10.0 breaks the <code>codemode</code> tool&#39;s <code>reachesTools</code> to return no tools, requiring extensions to declare late-registered tools via <code>pi.registerPendingNamespace()</code>.</li>
-<li>OpenAI Codex makes GPT-6.3 Astra the default model in its bundled catalog and adds availability on Amazon Bedrock and Google Vertex AI.</li>
-<li>DeepSeek Harness prerelease dsh-v0.3.0-rc.1 adds a code review page with agent collaboration, MCP and CLI connectors for Linear, Notion, and Chinese platforms (腾讯文档, 飞书, 企业微信, 腾讯会议, 钉钉), QR-code remote connection, voice I/O, and a plugin market with Git sources.</li>
-</ul>
-<hr>
-<h2>Coding agents &amp; assistants</h2>
-<h3>Claude Code</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">v2.1.346</a> fixes Claude ignoring the next message after pressing Esc on <code>/compact</code> or <code>!</code> commands, &quot;Summarize from here&quot; losing conversation history, long conversations failing with &quot;Prompt is too long&quot; after large <code>CLAUDE.md</code> changes, and subagents ending early without a result after starting a Monitor; adds <code>sandbox.allowNewRepositories</code> for macOS to allow sandboxed commands to clone or create git repositories.</li>
-</ul>
-<h3>OpenAI Codex</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/openai/codex/releases/tag/rust-v0.177.3">rust-v0.177.3</a> makes GPT-6.3 Astra the default model in the bundled catalog and adds availability on Amazon Bedrock and Google Vertex AI; hides unsupported persistent reasoning options on Bedrock and Vertex AI and Fast mode on Vertex AI.</li>
-</ul>
-<p>Also on <a href="https://openrouter.ai/openai/gpt-6.3-astra">OpenRouter</a>.</p>
-<h3>OpenCode</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/process-daemon-v0.6.1">process-daemon-v0.6.1</a> publishes opencode-pty 0.6.1 (protocol 9) as <code>@opencode/pty@0.6.1</code>.</li>
-</ul>
-<h3>Pi</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/earendil-works/pi/releases/tag/v1.10.0">v1.10.0</a> breaks <code>codemode</code> tool&#39;s <code>reachesTools</code> to return no tools, requiring extensions to declare late-registered tools via <code>pi.registerPendingNamespace()</code>; adds GPT-6.3 Astra on <code>openai</code> and <code>openai-codex</code> providers, llama.cpp thinking levels from chat templates, and faster rendering of long transcripts (50,000 lines in ~8 ms vs 57 ms).</li>
-</ul>
-<h3>Oh My Pi</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.5.1">v19.5.1</a> adds <code>continuesTurn</code> flag to <code>onTurnEnd</code> hooks in <code>@oh-my-pi/pi-agent-core</code>, fixes watchdog timeout preserving streamed output, and improves context compaction token counting; updates <code>@oh-my-pi/pi-ai</code> with per-credential request caps and fixes for Cowork HTTPS abort, Antigravity CLI history compaction, and Qwen-Coder tool calls on Ollama; adds CoralBricks subscription provider for DeepSeek V4.1 Flash Value, DeepSeek V4.1 Flash Abliterated, and Amazon Ergo 1.0 Value in <code>@oh-my-pi/pi-catalog</code>.</li>
-</ul>
-<h3>jcode</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/1jehuang/jcode/releases/tag/v1.6.1">v1.6.1</a> fixes serverless sessions so mid-turn messages reach the agent immediately, adds fallback to local runtime when the serverless gateway is unreachable, and prevents long serverless turns from failing mid-way with authorization errors; improves ACP client reattachment after daemon restart with account failover, and ensures OpenAI never defaults to internal-only models like <code>codex-auto-review</code>.</li>
-</ul>
-<h3>DeepSeek Harness</h3>
-<ul>
-<li><strong>Prerelease:</strong> <a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1">dsh-v0.3.0-rc.1</a> adds a code review page with agent collaboration, MCP and CLI connector management (Linear, Notion, 腾讯文档, 飞书, 企业微信, 腾讯会议, 钉钉), Web remote connection via QR code/device pairing, session status panel, read/unread status, DeepSeek session import with chat mode, voice input/output, plugin market with Git repository sources, and experimental plugins for session resume, timeline, sidebar chat, and IM (QQ, Telegram, 飞书, Lark).</li>
-</ul>
-<h3>Hermes Agent</h3>
-<ul>
-<li><strong>News:</strong> [GitHub Trending] NousResearch/hermes-agent — The agent that grows with you](<a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a>) gained 336 stars today on GitHub Trending.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a></p>
-<hr>
-<h2>Agent tooling</h2>
-<h3>Conductor</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/microsoft/conductor/releases/tag/v0.1.54">v0.1.54</a> fixes Claude agents with structured output to work with models that reject forced tool calls (Opus 5.5, Sonnet 5.5) without workflow YAML changes, and makes the <code>claude</code> and <code>openai</code> providers distinguish exhausted quota and context-window limits from transient failures so they honor server-provided retry delays.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a></p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-11</td>
-<td align="left"><a href="https://blog.nginx.org/blog/i-asked-my-agent-for-a-kubernetes-cluster-it-built-me-buubernetes-complete-with-nginx-gateway-fabric-your-agent-can-do-it-to">I asked my agent for a Kubernetes cluster. It built me Buubernetes</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50855832">60 points, 52 comments</a></td>
-<td align="left">The author asked an AI agent for a Kubernetes cluster and received &quot;Buubernetes&quot; instead, as they wanted to evaluate architectures with only basic NGINX skills.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-12-12</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-12/ai-models</guid>
-      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-12-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy · 🟨 Data Platforms · 🟡 Data Stack Lab posts: 2 | New models: 0 | Spotted: 7 | Generated: 2026-12-12 14:40 UTC Highlights OpenAI released GPT‑6.3 Astra, its new flagship model for the hardest tasks Artificial Analysis reports GPT‑6.3 Astra ranks #2 on its Intelligence Index, one point behind Claude Fable 5.2 at roughly four times lower cost per task Google raised Gemini 4 prices by 25 p...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-12</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-12">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy">🟧 Data &amp; AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-data">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/data-stack">🟡 Data Stack</a></p>
-<blockquote>
-<p>Lab posts: 2 | New models: 0 | Spotted: 7 | Generated: 2026-12-12 14:40 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>OpenAI released GPT‑6.3 Astra, its new flagship model for the hardest tasks</li>
-<li>Artificial Analysis reports GPT‑6.3 Astra ranks #2 on its Intelligence Index, one point behind Claude Fable 5.2 at roughly four times lower cost per task</li>
-<li>Google raised Gemini 4 prices by 25 percent</li>
-</ul>
-<hr>
-<h2>Lab announcements</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Post</th>
-<th align="left">Lab</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-11</td>
-<td align="left"><a href="https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/">Easing Power Grid Congestion with CANOS-PST &amp; CANOS-Switch</a></td>
-<td align="left">Google DeepMind</td>
-<td align="left">Google DeepMind introduced CANOS-PST and CANOS-Switch, two machine learning models that help grid operators relieve power congestion in a fraction of the time traditional tools take.</td>
-</tr>
-<tr>
-<td align="left">—</td>
-<td align="left"><a href="https://openai.com/index/introducing-gpt-6-3-astra/">Introducing Gpt 6 3 Astra</a></td>
-<td align="left">OpenAI</td>
-<td align="left">OpenAI introduced GPT‑6.3 Astra, a flagship model for the hardest work.</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from OpenRouter&#39;s new listings or OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-11</td>
-<td align="left"><a href="https://cryptography-letter.ai">A Statement from Cryptography Researchers</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50852427">482 points, 145 comments</a></td>
-<td align="left">Cryptography researchers called on Anthropic and OpenAI to provide the cryptography community access to state-of-the-art models under narrow safeguards against misuse.</td>
-</tr>
-<tr>
-<td align="left">2026-12-11</td>
-<td align="left"><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50859326">457 points, 211 comments</a></td>
-<td align="left">Artificial Analysis reports OpenAI&#39;s GPT-6.3 Astra ranks #2 on their Intelligence Index, one point behind Claude Fable 5.2 at roughly four times lower cost per task.</td>
-</tr>
-<tr>
-<td align="left">2026-12-11</td>
-<td align="left"><a href="https://arxiv.org/abs/2509.24372">Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50855968">214 points, 40 comments</a></td>
-<td align="left">An arXiv paper examines evolution strategies as a fine-tuning alternative to reinforcement learning for large language models at scale, noting the approach has been largely overlooked.</td>
-</tr>
-<tr>
-<td align="left">2026-12-11</td>
-<td align="left"><a href="https://aistudio.google.com/docs/changelog">Google raises Gemini 4 prices by 25%</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50858149">38 points, 8 comments</a></td>
-<td align="left">Google raised Gemini 4 prices by 25 percent according to the AI Studio announcement.</td>
-</tr>
-<tr>
-<td align="left">2026-12-12</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50864361">One-shot fifteen minute game creation as an AI benchmark</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50864361">30 points, 15 comments</a></td>
-<td align="left">The author created a fully procedural 2D pixel art game in 15 minutes using a single Astra 6.3 prompt with no follow-ups or external assets as a benchmark.</td>
-</tr>
-<tr>
-<td align="left">2026-12-11</td>
-<td align="left"><a href="https://dev.to/necoz/the-research-colony-pheromones-genomes-and-negative-memory-1p2j">The Research Colony: Pheromones, Genomes, and Negative Memory</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/necoz/the-research-colony-pheromones-genomes-and-negative-memory-1p2j">39 reactions, 9 comments</a></td>
-<td align="left">The author&#39;s first Dev.to post presents &quot;The Research Colony&quot; exploring pheromones, genomes, and negative memory with LLM-generated content.</td>
-</tr>
-<tr>
-<td align="left">2026-12-12</td>
-<td align="left"><a href="https://dev.to/necoz/i-built-a-neuroplastic-ai-from-scratch-in-pure-python-no-pytorch-heres-how-it-learns-on-the-fly-5h26">I Built a Neuroplastic AI from Scratch in Pure Python (No PyTorch). Here’s How It Learns on the Fly.</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/necoz/i-built-a-neuroplastic-ai-from-scratch-in-pure-python-no-pytorch-heres-how-it-learns-on-the-fly-5h26">29 reactions, 2 comments</a></td>
-<td align="left">The author implemented a neuroplastic AI in pure Python without PyTorch that learns continuously on the fly, unlike static models with frozen weights.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Data &amp; AI Policy 2026-12-12</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-12/ai-policy</guid>
-      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Data &amp;amp; AI Policy 2026-12-12 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy · 🟨 Data Platforms · 🟡 Data Stack New items: 19 | Sources: European Commission + Have your say + Internetconsultatie + Tweede Kamer + Transformer + Politico US + Covington Inside Privacy + Politico Europe + Binnenlands Bestuur | Generated: 2026-12-12 14:40 UTC Highlights The European Commission designated Amazon&amp;#39;s and Microsoft&amp;#39;s cloud services under the Digital Markets Act, br...</description>
-      <content:encoded><![CDATA[<h1>Data &amp; AI Policy 2026-12-12</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-12-12">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-models">🟦 AI Models &amp; Labs</a> · <strong>🟧 Data &amp; AI Policy</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/ai-data">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-12/data-stack">🟡 Data Stack</a></p>
-<blockquote>
-<p>New items: 19 | Sources: European Commission + Have your say + Internetconsultatie + Tweede Kamer + Transformer + Politico US + Covington Inside Privacy + Politico Europe + Binnenlands Bestuur | Generated: 2026-12-12 14:40 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<p>The European Commission designated Amazon&#39;s and Microsoft&#39;s cloud services under the <a href="https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act">Digital Markets Act</a>, bringing them under gatekeeper obligations. The Commission also published <a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act">FAQs on implementing the Cyber Resilience Act&#39;s conformity assessment regime</a> to facilitate compliance. A Dutch parliamentary <a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28193&did=2026D65275">motion calls for digital sovereignty for the ICC through full use of European digital services</a>. Rights groups filed a <a href="https://www.politico.eu/article/microsoft-israel-palestinian-surveillance-data-netherlands/">request for a privacy probe alleging Microsoft&#39;s Dutch data center enables large-scale surveillance of Palestinians</a>.</p>
-<hr>
-<h2>EU</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Source</th>
-<th align="left">Stage</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-11</td>
-<td align="left"><a href="https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act">Frequently asked questions on the implementation of the conformity assessment regime under the Cyber Resilience Act</a></td>
-<td align="left">European Commission</td>
-<td align="left">—</td>
-<td align="left">The European Commission published FAQs to facilitate implementation of the Cyber Resilience Act&#39;s conformity assessment regime.</td>
-</tr>
-<tr>
-<td align="left">2026-12-08</td>
-<td align="left"><a href="https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act">Commission designates Amazon&#39;s and Microsoft&#39;s cloud services under the Digital Markets Act</a> · also on <a href="https://www.politico.eu/article/eu-amazon-microsoft-cloud-big-tech-law/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Politico Europe</a></td>
-<td align="left">European Commission</td>
-<td align="left">—</td>
-<td align="left">The European Commission designated AWS and Microsoft Azure as gatekeepers under the Digital Markets Act, giving them six months to comply with DMA obligations.</td>
-</tr>
-<tr>
-<td align="left">2026-12-02</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en">European Health Data Space – Data Quality and Utility Label</a></td>
-<td align="left">Have your say</td>
-<td align="left">Draft act</td>
-<td align="left">A draft act establishes the European Health Data Space&#39;s Data Quality and Utility Label to inform health data users about dataset quality and utility characteristics.</td>
-</tr>
-<tr>
-<td align="left">2026-11-23</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en">European Health Data Space – European Electronic Health Exchange Format specifications</a></td>
-<td align="left">Have your say</td>
-<td align="left">Draft act</td>
-<td align="left">A draft act sets out specifications for the European Electronic Health Record Exchange Format to be used for cross-border exchanges of electronic health data.</td>
-</tr>
-<tr>
-<td align="left">2026-11-23</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en">European Health Data Space - Requirements for Secure Processing Environments</a></td>
-<td align="left">Have your say</td>
-<td align="left">Draft act</td>
-<td align="left">A draft act defines requirements for Secure Processing Environments that enable health data users to securely access, process, and analyse electronic health data for secondary use via Health Data Access Bodies.</td>
-</tr>
-<tr>
-<td align="left">2026-11-24</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en">Common incident reporting templates under the NIS2 Directive</a></td>
-<td align="left">Have your say</td>
-<td align="left">Draft act</td>
-<td align="left">A draft act provides common incident reporting templates for entities in 18 critical sectors to report significant cybersecurity incidents under the NIS2 Directive.</td>
-</tr>
-<tr>
-<td align="left">2026-12-09</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18579_en">European Health Data Space – common specifications for the harmonised software components of EHR systems</a></td>
-<td align="left">Have your say</td>
-<td align="left">Draft act</td>
-<td align="left">A draft act establishes common specifications for harmonised software components of EHR systems to support cross-border health data exchange, individuals&#39; rights, and reduce market fragmentation.</td>
-</tr>
-<tr>
-<td align="left">2026-11-19</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en">European Health Data Space – common specifications for the European digital testing environment</a></td>
-<td align="left">Have your say</td>
-<td align="left">Draft act</td>
-<td align="left">A draft act sets common specifications for the European digital testing environment under the European Health Data Space.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Netherlands</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Source</th>
-<th align="left">Stage</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-30</td>
-<td align="left"><a href="https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1">Wet verwerking persoonsgegevens COA</a></td>
-<td align="left">Internetconsultatie</td>
-<td align="left">Open for consultation</td>
-<td align="left">A Dutch legislative proposal open for consultation regulates processing grounds for personal data by the COA, data sharing with other authorities, and designates the Inspectorate of Justice and Security as supervisor.</td>
-</tr>
-<tr>
-<td align="left">2026-12-10</td>
-<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28216&did=2026D65338">Beantwoording vragen commissie over de basisbescherming van persoonsgegevens in het Koninkrijk n.a.v. Interparlementair Koninkrijksoverleg (IPKO) juni 2026</a></td>
-<td align="left">Tweede Kamer</td>
-<td align="left">—</td>
-<td align="left">The Dutch government answered parliamentary questions on basic personal data protection in the Kingdom following the June 2026 Interparliamentary Kingdom Consultation.</td>
-</tr>
-<tr>
-<td align="left">2026-12-10</td>
-<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z28193&did=2026D65275">Motie van het lid Dassen over digitale soevereiniteit voor het ICC door volledig gebruik van Europese digitale dienstverlening</a></td>
-<td align="left">Tweede Kamer</td>
-<td align="left">—</td>
-<td align="left">MP Dassen submitted a motion on digital sovereignty for the International Criminal Court through full use of European digital services.</td>
-</tr>
-<tr>
-<td align="left">2026-12-08</td>
-<td align="left"><a href="https://www.tweedekamer.nl/kamerstukken/detail?id=2026Z27880&did=2026D64633">Motie van het lid Martens-America over de persoonsgegevens van winkeldieven door een onafhankelijke organisatie laten verstrekken aan ondernemers</a></td>
-<td align="left">Tweede Kamer</td>
-<td align="left">—</td>
-<td align="left">MP Martens-America submitted a motion on providing shoplifters&#39; personal data to entrepreneurs via an independent organization.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>News &amp; commentary</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Source</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-11</td>
-<td align="left"><a href="https://www.transformernews.ai/p/california-state-ai-bills-have-federal-sb-27-antrhopic-risk-update-lutnick-bessent-bonta">California’s new AI bills have federal implications</a></td>
-<td align="left">Transformer</td>
-<td align="left">Transformer Weekly reports that California&#39;s new AI bills have federal implications.</td>
-</tr>
-<tr>
-<td align="left">2026-12-11</td>
-<td align="left"><a href="https://www.politico.com/news/2026/12/11/white-house-weighs-ai-safety-01207240">White House weighs new industry-backed AI safety group</a></td>
-<td align="left">Politico US</td>
-<td align="left">The White House is weighing a new industry-backed AI safety group that would require companies to fund an independent institute to set technical standards and evaluate safety practices.</td>
-</tr>
-<tr>
-<td align="left">2026-12-10</td>
-<td align="left"><a href="https://www.insideprivacy.com/data-privacy/unanimous-supreme-court-adopts-broad-reading-of-vppa-consumer-in-salazar-v-paramount-global/">Unanimous Supreme Court Adopts Broad Reading of VPPA “Consumer” in Salazar v. Paramount Global</a></td>
-<td align="left">Covington Inside Privacy</td>
-<td align="left">The US Supreme Court unanimously adopted a broad reading of &quot;consumer&quot; under the Video Privacy Protection Act, covering anyone who rents, purchases, or subscribes to goods or services from a video tape service provider.</td>
-</tr>
-<tr>
-<td align="left">2026-12-07</td>
-<td align="left"><a href="https://www.politico.eu/article/us-encryption-push-unnerves-europe-cybersecurity-apparatus/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">US encryption push unnerves Europe’s cybersecurity apparatus</a></td>
-<td align="left">Politico Europe</td>
-<td align="left">Politico Europe reports that a US encryption push unnerves Europe&#39;s cybersecurity apparatus, suggesting digital security may ultimately wind up fully in Washington&#39;s hands.</td>
-</tr>
-<tr>
-<td align="left">2026-12-10</td>
-<td align="left"><a href="https://www.binnenlandsbestuur.nl/digitaal/burgers-krijgen-vaak-geen-antwoord-op-verzoek-inzage">Burgers krijgen vaak geen antwoord op verzoek inzage, klaagt AP</a></td>
-<td align="left">Binnenlands Bestuur</td>
-<td align="left">The Dutch Data Protection Authority finds citizens often receive no response to data access requests and will enforce compliance more strictly going forward.</td>
-</tr>
-<tr>
-<td align="left">2026-12-09</td>
-<td align="left"><a href="https://www.politico.eu/article/un-warns-big-tech-influence-over-ireland-regulators/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">UN expert warns about risks of Big Tech’s ‘undue influence’ on Irish regulators</a></td>
-<td align="left">Politico Europe</td>
-<td align="left">A UN expert warns about Big Tech&#39;s undue influence on Irish regulators following the appointment of a former Meta lobbyist to Ireland&#39;s Data Protection Commission.</td>
-</tr>
-<tr>
-<td align="left">2026-12-07</td>
-<td align="left"><a href="https://www.politico.eu/article/microsoft-israel-palestinian-surveillance-data-netherlands/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication">Microsoft enabling ‘large-scale’ surveillance of Palestinians via Dutch data center, complaint claims</a></td>
-<td align="left">Politico Europe</td>
-<td align="left">Rights groups filed a request for a privacy probe into Microsoft&#39;s alleged large-scale surveillance of Palestinians via a Dutch data center holding biometric data.</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Coming up</h2>
-<p>Deadlines and dates in the next 30 days.</p>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Item</th>
-<th align="left">Source</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-12-17</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17513_en">European Health Data Space – common specifications for the European digital testing environment</a></td>
-<td align="left">Have your say</td>
-</tr>
-<tr>
-<td align="left">2026-12-21</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en">European Health Data Space - Requirements for Secure Processing Environments</a></td>
-<td align="left">Have your say</td>
-</tr>
-<tr>
-<td align="left">2026-12-21</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17512_en">European Health Data Space – European Electronic Health Exchange Format specifications</a></td>
-<td align="left">Have your say</td>
-</tr>
-<tr>
-<td align="left">2026-12-22</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19595_en">Common incident reporting templates under the NIS2 Directive</a></td>
-<td align="left">Have your say</td>
-</tr>
-<tr>
-<td align="left">2027-01-04</td>
-<td align="left"><a href="https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en">European Health Data Space – Data Quality and Utility Label</a></td>
-<td align="left">Have your say</td>
-</tr>
-<tr>
-<td align="left">2027-01-10</td>
-<td align="left"><a href="https://www.internetconsultatie.nl/verwerkingpersoonsgegevenscoa/b1">Wet verwerking persoonsgegevens COA</a></td>
-<td align="left">Internetconsultatie</td>
 </tr>
 </tbody></table>
 <hr>
