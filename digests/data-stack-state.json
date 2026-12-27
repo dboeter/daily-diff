@@ -1,10 +1,5 @@
 {
   "reported": {
-    "release:sodadata/soda-core@v4.32.0": "2026-11-26",
-    "post:medium.com/snowflake/lessons-from-getting-an-spcs-native-app-onto-the-snowflake-marketplace-6b1d1426d70c": "2026-11-26",
-    "post:medium.com/snowflake/from-scanned-homeowner-tax-records-to-a-governed-ai-agent-entirely-in-sql-8aa4b8fee8f0": "2026-11-26",
-    "post:duckdb.org/2026/11/25/star-trek-queries-duckdb.html": "2026-11-26",
-    "post:dlthub.com/blog/dlthub-on-snowpark-container-services": "2026-11-26",
     "release:open-metadata/OpenMetadata@1.12.15-release": "2026-11-27",
     "release:open-metadata/OpenMetadata@1.13.7-release": "2026-11-27",
     "release:open-metadata/OpenMetadata@2.1.1-release": "2026-11-27",
@@ -80,6 +75,7 @@
     "release:dlt-hub/dlt@1.34.0": "2026-12-23",
     "post:jack-vanlightly.com/blog/2026/12/22/what-i-found-running-specular-on-slatedb": "2026-12-23",
     "post:dagster.io/blog/testing-airflow-vs-dagster-locally": "2026-12-23",
-    "post:getdbt.com/blog/dbt-charts-analytics-built-for-ai-agents": "2026-12-23"
+    "post:getdbt.com/blog/dbt-charts-analytics-built-for-ai-agents": "2026-12-23",
+    "post:dagster.io/blog/context-engineering-for-ai-agents": "2026-12-27"
   }
 }

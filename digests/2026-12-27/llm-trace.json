@@ -1,0 +1,19 @@
+{
+"attempted": 9,
+"failed": 0,
+"cost_usd": 0.001871,
+"usage": {
+"deepseek/deepseek-v4.1-flash-1214": {"calls":9,"input_tokens":11609,"output_tokens":10608,"reasoning_tokens":9459,"cost_usd":0.001871}
+},
+"calls": [
+{"label":"agents","outcome":"ok","chars":342,"model":"deepseek/deepseek-v4.1-flash-1214","input_tokens":1641,"output_tokens":531,"reasoning_tokens":440,"cost_usd":0.000086},
+{"label":"spotted-summaries","outcome":"ok","chars":883,"model":"deepseek/deepseek-v4.1-flash-1214","input_tokens":1134,"output_tokens":1167,"reasoning_tokens":957,"cost_usd":0.000241},
+{"label":"data-data_stack","outcome":"ok","chars":230,"model":"deepseek/deepseek-v4.1-flash-1214","input_tokens":1289,"output_tokens":400,"reasoning_tokens":334,"cost_usd":0.000059},
+{"label":"agents-highlights","outcome":"ok","chars":150,"model":"deepseek/deepseek-v4.1-flash-1214","input_tokens":969,"output_tokens":745,"reasoning_tokens":705,"cost_usd":0.000181},
+{"label":"stack-summaries","outcome":"ok","chars":165,"model":"deepseek/deepseek-v4.1-flash-1214","input_tokens":689,"output_tokens":290,"reasoning_tokens":249,"cost_usd":0.000043},
+{"label":"stack-highlights","outcome":"ok","chars":41,"model":"deepseek/deepseek-v4.1-flash-1214","input_tokens":1278,"output_tokens":215,"reasoning_tokens":203,"cost_usd":0.000162},
+{"label":"models-highlights","outcome":"ok","chars":331,"model":"deepseek/deepseek-v4.1-flash-1214","input_tokens":1646,"output_tokens":1374,"reasoning_tokens":1289,"cost_usd":0.000306},
+{"label":"daily-editor","outcome":"ok","chars":1718,"model":"deepseek/deepseek-v4.1-flash-1214","input_tokens":1608,"output_tokens":3150,"reasoning_tokens":2747,"cost_usd":0.000492},
+{"label":"daily-writer","outcome":"ok","chars":739,"model":"deepseek/deepseek-v4.1-flash-1214","input_tokens":1355,"output_tokens":2736,"reasoning_tokens":2535,"cost_usd":0.000301}
+]
+}

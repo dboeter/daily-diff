@@ -1,0 +1,54 @@
+{
+  "lead": null,
+  "stories": [
+    {
+      "ids": [
+        6
+      ],
+      "subject": "Inkling Interaction full-duplex voice, video and screen model",
+      "audience": "AI practitioners building real-time multimodal systems",
+      "reason": "A new full-duplex interaction capability with broad significance; uncovered in earlier editions.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        1
+      ],
+      "subject": "Querying local Git history, diffs, blame and files through DuckDB SQL",
+      "audience": "Data engineers and analytics engineers who analyze Git history",
+      "reason": "Practical SQL access to Git data can change local repository analysis and is immediately useful.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        3
+      ],
+      "subject": "jcode offline continuation of hosted replies and shared chat sessions",
+      "audience": "Coding-agent users and jcode practitioners",
+      "reason": "An official release adds concrete remote-work continuity and delegated session access.",
+      "section": "ai"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 2,
+      "reason": "Anecdotal context-engineering lesson rather than a material change or constraint."
+    },
+    {
+      "id": 4,
+      "reason": "Follow-on benchmark coverage of Claude Opus 5.6 already covered on 25 December; no material new capability."
+    },
+    {
+      "id": 5,
+      "reason": "Single anecdotal safeguard report with no general operating change or required action."
+    },
+    {
+      "id": 7,
+      "reason": "Review of Claude-authored notes, with no new practitioner capability or constraint."
+    },
+    {
+      "id": 8,
+      "reason": "Research curiosity with no near-term operational consequence for most practitioners."
+    }
+  ]
+}

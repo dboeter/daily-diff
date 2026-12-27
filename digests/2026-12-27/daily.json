@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-27",
+  "words": 97,
+  "stories": [
+    {
+      "role": "story",
+      "section": "ai",
+      "text": "A Hacker News item describes Thinking Machines' new Inkling Interaction model as a full-duplex system for real-time voice, video and screen.",
+      "ids": [
+        6
+      ]
+    },
+    {
+      "role": "story",
+      "section": "data",
+      "text": "A Hacker News item describes querying local Git history, diffs, blame and files with DuckDB SQL, using DuckDB as a SQL layer over Git data.",
+      "ids": [
+        1
+      ]
+    },
+    {
+      "role": "story",
+      "section": "ai",
+      "text": "jcode v1.12.0 lets users continue an eligible hosted OpenAI or Claude reply on a phone when their computer goes offline, in the same chat. It also adds `jcode server share --session` to give one trusted Cloud chat shell and file access as the user until Ctrl+C.",
+      "ids": [
+        3
+      ]
+    }
+  ],
+  "calendar": [],
+  "entries": [
+    {
+      "page": "data-stack",
+      "section": "data",
+      "place": "Open-source stack › DuckDB",
+      "title": "DuckDB Query Git with SQL",
+      "text": "News: A Hacker News item describes querying local Git history, diffs, blame, and files with DuckDB SQL, using DuckDB as a SQL layer over Git data. Query Git with SQL",
+      "url": "https://news.ycombinator.com/item?id=51068851",
+      "coverage": "#2026-12-27/data-stack/eq5b5ra",
+      "source": "DuckDB",
+      "date": "",
+      "basis": "published report",
+      "attention": false,
+      "id": 1,
+      "covered": false,
+      "rendered": true
+    },
+    {
+      "page": "data-stack",
+      "section": "data",
+      "place": "News & discussion",
+      "title": "The Trouble With Teaching Computers Things",
+      "text": "The author changed a company's free trial from 30 days to 14 days, and Claude kept offering 30 days, illustrating context-engineering and RAG lessons for Dagster.",
+      "url": "https://dagster.io/blog/context-engineering-for-ai-agents",
+      "coverage": "#2026-12-27/data-stack/e1a3yjx5",
+      "source": "Dagster blog",
+      "date": "2026-12-21",
+      "basis": "published report",
+      "attention": false,
+      "id": 2,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-agents",
+      "section": "ai",
+      "place": "Coding agents & assistants › jcode",
+      "title": "jcode v1.12.0",
+      "text": "Release: v1.12.0 lets you continue an eligible hosted OpenAI or Claude reply on your phone when your computer goes offline, in the same chat. It also adds `jcode server share --session` for giving one trusted Cloud chat shell and file access as your user until Ctrl+C.",
+      "url": "https://github.com/1jehuang/jcode/releases/tag/v1.12.0",
+      "coverage": "#2026-12-27/ai-agents/e1hiu7nd",
+      "source": "jcode",
+      "date": "",
+      "basis": "official notice",
+      "attention": false,
+      "id": 3,
+      "covered": false,
+      "rendered": true
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
+      "text": "Artificial Analysis reports that Claude Opus 5.6 takes the top spot on its Intelligence Index, with the max setting scoring 65. It says the xhigh setting matches Claude Fable 5.2 (max) at about 10% of the cost per task, and Sonnet 5.6 max scores 59.",
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "coverage": "#2026-12-27/ai-models/e5v859d",
+      "source": "Hacker News",
+      "date": "2026-12-26",
+      "basis": "published report",
+      "attention": false,
+      "id": 4,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
+      "text": "The author reports that Opus 5.6's safeguards blocked a family-tree research response when running a linked gist verbatim.",
+      "url": "https://news.ycombinator.com/item?id=51000903",
+      "coverage": "#2026-12-27/ai-models/e1ix0qcb",
+      "source": "Hacker News",
+      "date": "2026-12-22",
+      "basis": "published report",
+      "attention": false,
+      "id": 5,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "New Inkling Interaction Model",
+      "text": "Thinking Machines presents its new Inkling Interaction model, a full-duplex system for real-time voice, video, and screen.",
+      "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+      "coverage": "#2026-12-27/ai-models/ewmfh57",
+      "source": "Hacker News",
+      "date": "2026-12-22",
+      "basis": "published report",
+      "attention": false,
+      "id": 6,
+      "covered": false,
+      "rendered": true
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "Making sense of Anthropic's crypto dump",
+      "text": "The authors review 222 Claude-authored cryptography notes and pick apart the ten worst cases, noting that most are backed by Lean 4 proofs.",
+      "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
+      "coverage": "#2026-12-27/ai-models/e17qmf4k",
+      "source": "Hacker News",
+      "date": "2026-12-23",
+      "basis": "published report",
+      "attention": false,
+      "id": 7,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "A Language Model Built by Hand",
+      "text": "Vals.ai describes how 200 agents hand-built a 1,024-layer transformer without training, including its enwik8 and standard benchmark scores. The article also covers what the weights look like and how it performs on new problems.",
+      "url": "https://www.vals.ai/research/hand-built-language-model",
+      "coverage": "#2026-12-27/ai-models/e1apoqyl",
+      "source": "Hacker News",
+      "date": "2026-12-22",
+      "basis": "published report",
+      "attention": false,
+      "id": 8,
+      "covered": false,
+      "rendered": false
+    }
+  ]
+}

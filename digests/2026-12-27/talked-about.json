@@ -1,0 +1,46 @@
+[
+  {
+    "id": "hn:51068225",
+    "source": "hn",
+    "title": "US bill would require identity checks to download certain AI models",
+    "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51068225",
+    "points": 118,
+    "comments": 57,
+    "topic": "policy",
+    "counts": "118 points, 57 comments"
+  },
+  {
+    "id": "hn:51014394",
+    "source": "hn",
+    "title": "Ugly (but fast) dot product",
+    "url": "https://fedemagnani.github.io/llm/2026/12/07/ugly-but-fast-dot-product.html",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51014394",
+    "points": 133,
+    "comments": 47,
+    "topic": "other",
+    "counts": "133 points, 47 comments"
+  },
+  {
+    "id": "hn:51048822",
+    "source": "hn",
+    "title": "How Perplexity made sessions faster",
+    "url": "https://www.perplexity.ai/hub/blog/how-perplexity-made-sessions-faster",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51048822",
+    "points": 57,
+    "comments": 20,
+    "topic": "other",
+    "counts": "57 points, 20 comments"
+  },
+  {
+    "id": "devto:5357033",
+    "source": "devto",
+    "title": "Free Coffee for Anyone Who Doesn't Ask",
+    "url": "https://dev.to/thethirdcup/free-coffee-for-anyone-who-doesnt-ask-2d1e",
+    "discussionUrl": "https://dev.to/thethirdcup/free-coffee-for-anyone-who-doesnt-ask-2d1e",
+    "points": 59,
+    "comments": 28,
+    "topic": "other",
+    "counts": "59 reactions, 28 comments"
+  }
+]
