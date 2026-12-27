@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { DataFeed } from "../../core/config.ts";
+import { type DataFeed, loadConfig } from "../../core/config.ts";
 import { type ReportedState, newItems, nextReportedState } from "../../core/report-state.ts";
 import {
   loadDataStackState,
@@ -222,6 +222,29 @@ describe("fetchVendorData across days", () => {
     const first = await run("2026-10-20", [{ ...retiring, date: "2026-10-19" }], [], null);
     expect(first.items.map((i) => i.title)).toEqual([retiring.title]);
     const second = await run("2026-10-21", [{ ...retiring, date: "2026-10-20" }], [], first.nextState);
+    expect(second.items).toEqual([]);
+  });
+
+  it("does not report an AWS announcement again when AWS edits its date, with the feed as configured", async () => {
+    const aws = loadConfig().data.feeds.filter((f) => f.vendor === "aws");
+    // A title the keyword rules keep: no Jev key here.
+    const xml = fixture("aws-whats-new.xml").replace(
+      "Amazon Redshift simplifies federated permissions setup across multiple warehouses",
+      "Amazon Redshift federated permissions are now generally available",
+    );
+    const runAws = (day: string, body: string, state: DataState | null) => {
+      vi.spyOn(console, "log").mockImplementation(() => {});
+      vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(body));
+      return fetchVendorData({ feeds: aws, community: [] }, new Date(`${day}T01:00:00Z`), {
+        state,
+        jev: { cache: { items: {} } },
+      });
+    };
+    const first = await runAws("2026-12-10", xml, null);
+    expect(first.items.map((i) => i.id)).toEqual(["b1"]);
+    const edited = xml.replace("Wed, 09 Dec 2026", "Fri, 11 Dec 2026");
+    expect(edited).not.toBe(xml);
+    const second = await runAws("2026-12-12", edited, first.nextState);
     expect(second.items).toEqual([]);
   });
 
