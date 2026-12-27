@@ -73,6 +73,17 @@ describe("publishIssues", () => {
     expect(writes).toEqual([`PATCH /repos/owner/repo/issues/1 Agents of ${OLDER}`]);
   });
 
+  it.each([
+    ["ai-policy.md", "🟧 AI Policy"],
+    ["ai-data.md", "🟨 Data Engineering"],
+    ["ai-data.md", "🗄️ Data Engineering Watch"],
+  ])("edits the issue of an archived %s under its old title, %s", async (file, name) => {
+    fs.renameSync(path.join(digests, OLDER, "ai-agents.md"), path.join(digests, OLDER, file));
+    const writes = stubGitHub([`${name} ${NEWEST}`, `${name} ${OLDER}`]);
+    await publishIssues(OLDER, digests);
+    expect(writes).toEqual([`PATCH /repos/owner/repo/issues/2 Agents of ${OLDER}`]);
+  });
+
   it("opens no issue for an older day", async () => {
     const writes = stubGitHub([]);
     await publishIssues(OLDER, digests);

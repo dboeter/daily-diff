@@ -107,6 +107,24 @@ export const reportIssueTitle = (id: ReportId, dateStr: string) =>
   `${REPORTS[id].emoji} ${REPORTS[id].name} ${dateStr}`;
 
 /**
+ * The marks and names a report's issues carried before today's, newest first: the archived issues keep
+ * them. Read from the repository's issues on 2026-12-27; an issue without the report's label is left
+ * out, since `editGitHubIssue` finds an issue by its label too.
+ */
+const OLD_ISSUE_NAMES: Partial<Record<ReportId, readonly string[]>> = {
+  "data-platforms": ["🟨 Data Engineering", "🗄️ Data Engineering", "🗄️ Data Engineering Watch"],
+  "ai-agents": ["🤖 AI Agents", "🤖 AI Agents Digest"],
+  "ai-models": ["🧠 AI Models & Labs"],
+  policy: ["🟧 AI Policy", "⚖️ AI Policy", "⚖️ Policy Watch"],
+};
+
+/** Every title a report's issue of that day can have: today's (`reportIssueTitle`), then the old ones. */
+export const reportIssueTitles = (id: ReportId, dateStr: string): string[] => [
+  reportIssueTitle(id, dateStr),
+  ...(OLD_ISSUE_NAMES[id] ?? []).map((name) => `${name} ${dateStr}`),
+];
+
+/**
  * Wording of the repo sections (config.yml agents and agent_tooling in the
  * agents report, the data sections in the data report), all daily: an infra
  * report was a weekly one of its own until October 2026. What a
