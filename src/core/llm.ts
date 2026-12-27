@@ -42,19 +42,27 @@ function runProviders(): { provider: LlmProvider; fallback?: LlmProvider } {
   if (!fallbackName) return { provider: createProvider() };
   let fallback: LlmProvider;
   try {
-    fallback = createProvider(fallbackName);
+    fallback = createKeyedProvider(fallbackName);
   } catch (err) {
     warnStep(`[llm] No fallback provider, ${fallbackName} cannot be used: ${firstLine(err)}`);
     return { provider: createProvider() };
   }
   try {
-    return { provider: createProvider(), fallback };
+    return { provider: createKeyedProvider(), fallback };
   } catch (err) {
     warnStep(
       `[llm] The run's own provider cannot be used, ${fallback.name} answers every call: ${firstLine(err)}`,
     );
     return { provider: fallback };
   }
+}
+
+/** `createProvider`, which throws for any provider without its key but Anthropic: its SDK fails at the first call. */
+function createKeyedProvider(name?: string): LlmProvider {
+  const made = createProvider(name);
+  if (made.name === "anthropic" && !process.env["ANTHROPIC_API_KEY"] && !process.env["ANTHROPIC_AUTH_TOKEN"])
+    throw new Error("the provider's own API key is not set");
+  return made;
 }
 
 const firstLine = (err: unknown): string => String(err).split("\n")[0] ?? "";
@@ -254,11 +262,18 @@ export function llmTraceFile(): string {
 /**
  * With `LLM_CAPTURE_DIR` set, every answered call's prompt and output go to `<dir>/NNN-<label>.json`,
  * so a later replay can send the same prompts to another model (`scripts/model-compare.ts`).
- * `via` names the provider of a call that did not go to the run's own, which the replay skips.
+ * `via` names the provider of a call its caller sent elsewhere (the writer), which the replay skips;
+ * `fallback` the one that answered for the run's own, which the replay compares like any other.
  * Off by default; the daily workflow sets it and uploads the folder as an artifact.
  */
 let capturedCalls = 0;
-function captureCall(label: string, maxTokens: number, prompt: string, output: string, via?: string): void {
+function captureCall(
+  label: string,
+  maxTokens: number,
+  prompt: string,
+  output: string,
+  answeredBy: { via?: string; fallback?: string },
+): void {
   const dir = process.env.LLM_CAPTURE_DIR;
   if (!dir) return;
   capturedCalls++;
@@ -271,7 +286,7 @@ function captureCall(label: string, maxTokens: number, prompt: string, output: s
     }
     fs.writeFileSync(
       path.join(dir, name),
-      JSON.stringify({ label, maxTokens, prompt, output, via }, null, 2),
+      JSON.stringify({ label, maxTokens, prompt, output, ...answeredBy }, null, 2),
     );
   } catch (err) {
     console.error(`[llm] could not capture ${name}: ${err}`);
@@ -531,7 +546,9 @@ async function callProvider(
       if (ownProviderDown && via === provider) throw new Error(`${via.name} is down, call skipped`);
       const text = await via.call(prompt, budget, onUsage);
       llmCalls.push({ label, outcome: "ok", chars: text.length, ...usageFields(attempts) });
-      captureCall(label, budget, prompt, text, via === provider ? undefined : via.name);
+      const answeredBy =
+        via === provider ? {} : via === fallback ? { fallback: via.name } : { via: via.name };
+      captureCall(label, budget, prompt, text, answeredBy);
       return text;
     } catch (err) {
       // A cut-off response gets one retry at double the budget, apart from the

@@ -26,8 +26,10 @@ interface Captured {
   maxTokens: number;
   prompt: string;
   output: string;
-  /** The provider of a call that did not go to the run's own (the writer). */
+  /** The provider of a call its caller sent elsewhere (the writer). */
   via?: string;
+  /** The fallback provider that answered for the run's own: still the production answer. */
+  fallback?: string;
 }
 
 interface Claim {

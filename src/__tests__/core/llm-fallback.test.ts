@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EmptyResponseError, type LlmUsage } from "../../providers/index.ts";
 
@@ -106,6 +109,25 @@ describe("callLlm with a fallback provider", () => {
     expect(() => assertLlmHealthy("report")).toThrow(/appears to be down/);
   });
 
+  it("captures a fallback's answer under `fallback`, not under the `via` that marks the writer's calls", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "llm-capture-"));
+    vi.stubEnv("LLM_CAPTURE_DIR", dir);
+    try {
+      ownCall.mockRejectedValue(Object.assign(new Error("refused"), { status: 401 }));
+      await callLlm("p", 100, "agents");
+      expect(JSON.parse(fs.readFileSync(path.join(dir, "001-agents.json"), "utf8"))).toEqual({
+        label: "agents",
+        maxTokens: 100,
+        prompt: "p",
+        output: "from the fallback",
+        fallback: "second",
+      });
+    } finally {
+      vi.unstubAllEnvs();
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("does not reroute a call made through another provider: its caller decides", async () => {
     const writer = { name: "writer", call: vi.fn(() => Promise.reject(new Error("writer failed"))) };
     await expect(callLlm("p", 100, "weekly", writer)).rejects.toThrow("writer failed");
@@ -124,7 +146,10 @@ describe("the run's providers", () => {
   beforeEach(() => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.spyOn(console, "log").mockImplementation(() => {});
-    vi.stubEnv("OPENAI_API_KEY", undefined);
+    // Set, because the OpenAI SDK reads it for any provider that passes no key of its own.
+    vi.stubEnv("OPENAI_API_KEY", "openai-secret");
+    vi.stubEnv("ANTHROPIC_API_KEY", undefined);
+    vi.stubEnv("ANTHROPIC_AUTH_TOKEN", undefined);
     vi.stubEnv("LLM_PROVIDER", "opencode-go");
     vi.stubEnv("OPENCODE_API_KEY", undefined);
     vi.stubEnv("OPENROUTER_API_KEY", undefined);
@@ -154,6 +179,27 @@ describe("the run's providers", () => {
     vi.stubEnv("OPENCODE_API_KEY", "test-key");
     await expect(freshCallLlm()).resolves.toBeTypeOf("function");
   });
+
+  it.each(["openrouter", "deepseek", "qwen", "opencode-go", "anthropic"])(
+    "never calls a %s fallback without its own key, nor sends it the OpenAI key",
+    async (name) => {
+      vi.stubEnv("LLM_PROVIDER", "openai");
+      vi.stubEnv("LLM_FALLBACK_PROVIDER", name);
+      vi.stubEnv("DEEPSEEK_API_KEY", undefined);
+      // What Actions passes for a secret that is not set.
+      vi.stubEnv("DASHSCOPE_API_KEY", "");
+      const urls: string[] = [];
+      vi.stubGlobal("fetch", (url: string | URL | Request) => {
+        urls.push(url instanceof Request ? url.url : String(url));
+        return Promise.resolve(Response.json({ error: { message: "refused" } }, { status: 401 }));
+      });
+      const call = await freshCallLlm();
+
+      await expect(call("p", 100, "one")).rejects.toThrow("refused");
+      expect(urls).toEqual(["https://api.openai.com/v1/chat/completions"]);
+      expect(console.warn).toHaveBeenCalledWith(expect.stringContaining(`No fallback provider, ${name}`));
+    },
+  );
 
   it("throws when neither provider can be made", async () => {
     await expect(freshCallLlm()).rejects.toThrow();
