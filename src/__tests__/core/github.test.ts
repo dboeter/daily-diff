@@ -520,7 +520,7 @@ describe("editGitHubIssue", () => {
       { number: 5, title: "Agents 2026-11-21" },
       { number: 4, title: "Agents 2026-11-20" },
     ]);
-    expect(await editGitHubIssue("Agents 2026-11-21", "New body", "agents")).toBe(
+    expect(await editGitHubIssue(["Agents 2026-11-21"], "New body", "agents")).toBe(
       "https://github.com/owner/repo/issues/5",
     );
     expect(patches).toEqual([
@@ -532,7 +532,7 @@ describe("editGitHubIssue", () => {
     const patches = stubIssues([{ number: 5, title: "Trends 2026-12-10" }]);
     const body =
       "entered at #11 on 2026-12-09; week #9 / month #11. (#3) [#115029](https://example.com/a#12) &#35;2 ## Models [top](#4) see openai/codex#7";
-    await editGitHubIssue("Trends 2026-12-10", body, "trends");
+    await editGitHubIssue(["Trends 2026-12-10"], body, "trends");
     expect((JSON.parse(patches[0]!.body) as { body: string }).body).toBe(
       "entered at #\u200B11 on 2026-12-09; week #\u200B9 / month #\u200B11. (#\u200B3) [#\u200B115029](https://example.com/a#12) &#35;2 ## Models [top](#4) see openai/codex#\u200B7",
     );
@@ -551,19 +551,19 @@ describe("editGitHubIssue", () => {
         page === "1" ? newer : [{ number: 5, title: "Agents 2026-06-21", html_url: "https://x/5" }];
       return new Response(JSON.stringify(issues), { status: 200 });
     });
-    expect(await editGitHubIssue("Agents 2026-06-21", "New body", "agents")).toBe("https://x/5");
+    expect(await editGitHubIssue(["Agents 2026-06-21"], "New body", "agents")).toBe("https://x/5");
     expect(patches).toEqual(["https://api.github.com/repos/owner/repo/issues/5"]);
   });
 
   it("returns null and opens no issue when none has that title", async () => {
     const patches = stubIssues([{ number: 4, title: "Agents 2026-11-20" }]);
-    expect(await editGitHubIssue("Agents 2026-11-21", "New body", "agents")).toBeNull();
+    expect(await editGitHubIssue(["Agents 2026-11-21"], "New body", "agents")).toBeNull();
     expect(patches).toEqual([]);
   });
 
   it("throws when the edit fails", async () => {
     stubIssues([{ number: 5, title: "Agents 2026-11-21" }], false);
-    await expect(editGitHubIssue("Agents 2026-11-21", "New body", "agents")).rejects.toThrow(
+    await expect(editGitHubIssue(["Agents 2026-11-21"], "New body", "agents")).rejects.toThrow(
       "Failed to edit #5",
     );
   });
@@ -571,7 +571,7 @@ describe("editGitHubIssue", () => {
   it("is a no-op when DIGEST_REPO is unset", async () => {
     delete process.env["DIGEST_REPO"];
     const fetchSpy = vi.spyOn(globalThis, "fetch");
-    expect(await editGitHubIssue("Agents 2026-11-21", "New body", "agents")).toBeNull();
+    expect(await editGitHubIssue(["Agents 2026-11-21"], "New body", "agents")).toBeNull();
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

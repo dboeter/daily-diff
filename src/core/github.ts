@@ -511,11 +511,11 @@ interface TitledIssue {
 }
 
 /**
- * Replace the body of the issue titled `title` with label `label` (a replayed day,
- * `scripts/replay.ts`). Returns its URL, or null when no such issue exists or DIGEST_REPO is unset:
+ * Replace the body of the issue with label `label` and one of `titles` (`reportIssueTitles`: an archived
+ * issue keeps its report's old name). Returns its URL, or null when no such issue exists or DIGEST_REPO is unset:
  * none is opened. Throws when the edit fails.
  */
-export async function editGitHubIssue(title: string, body: string, label: string): Promise<string | null> {
+export async function editGitHubIssue(titles: string[], body: string, label: string): Promise<string | null> {
   const digestRepo = process.env["DIGEST_REPO"] ?? "";
   if (!digestRepo) return null;
   let issue: TitledIssue | undefined;
@@ -528,7 +528,7 @@ export async function editGitHubIssue(title: string, body: string, label: string
       per_page: "100",
       page: String(page),
     });
-    issue = batch.find((i) => i.title === title && !i.pull_request);
+    issue = batch.find((i) => titles.includes(i.title) && !i.pull_request);
     if (batch.length < 100) break;
   }
   if (!issue) return null;

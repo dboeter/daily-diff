@@ -29,7 +29,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { type Recording, readRecording, SOURCE_KEYS } from "../src/core/recording.ts";
 import { editGitHubIssue } from "../src/core/github.ts";
-import { currentReportId, LIVE_REPORT_IDS, REPORTS, reportIssueTitle } from "../src/core/strings.ts";
+import { currentReportId, LIVE_REPORT_IDS, REPORTS, reportIssueTitles } from "../src/core/strings.ts";
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 /** Never sent: the replay serves these sources from the recording; set so the code still asks them. */
@@ -227,7 +227,7 @@ async function publish(root: string, date: string, day: string, push: boolean): 
     const file = path.join(target, `${id}.md`);
     if (!fs.existsSync(file)) continue;
     const url = await editGitHubIssue(
-      reportIssueTitle(id, date),
+      reportIssueTitles(id, date),
       fs.readFileSync(file, "utf8"),
       REPORTS[id].label,
     );

@@ -13,7 +13,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { createGitHubIssue, editGitHubIssue } from "../core/github.ts";
-import { LIVE_REPORT_IDS, REPORTS, reportFileIds, reportIssueTitle } from "../core/strings.ts";
+import {
+  LIVE_REPORT_IDS,
+  REPORTS,
+  reportFileIds,
+  reportIssueTitle,
+  reportIssueTitles,
+} from "../core/strings.ts";
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -37,12 +43,14 @@ export async function publishIssues(date?: string, digestsDir = "digests"): Prom
       .map((name) => path.join(digestsDir, day, `${name}.md`))
       .find((f) => fs.existsSync(f));
     if (!file) continue;
-    const page = [reportIssueTitle(id, day), fs.readFileSync(file, "utf8"), REPORTS[id].label] as const;
-    const edited = await editGitHubIssue(...page);
+    const page = [fs.readFileSync(file, "utf8"), REPORTS[id].label] as const;
+    const edited = await editGitHubIssue(reportIssueTitles(id, day), ...page);
     if (edited) {
       console.log(`[publish-issues] Edited ${id}: ${edited}`);
     } else if (day === newest) {
-      console.log(`[publish-issues] Opened ${id}: ${await createGitHubIssue(...page)}`);
+      console.log(
+        `[publish-issues] Opened ${id}: ${await createGitHubIssue(reportIssueTitle(id, day), ...page)}`,
+      );
     } else {
       // close-stale keeps the issues created last, so an old day's new issue would close the current ones.
       console.log(`[publish-issues] No ${id} issue of ${day}: none opened for an older day`);
