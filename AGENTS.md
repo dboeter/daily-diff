@@ -78,7 +78,7 @@ Every chat-model call goes through `callLlm` (`src/core/llm.ts`, at most 5 concu
 
 - Fixed report strings live in `src/core/strings.ts`. `config.yml` holds what the maintainer tunes per source or section; it is loaded and validated in `src/core/config.ts` with no hidden defaults. After editing `config.yml`, run `pnpm readme` (pre-commit and CI fail while the README tables are stale).
 - Every state in `digests/` keeps today's items new, so a same-day re-run reports the same items. A missing or malformed state or cache reads as empty and is logged. State is saved only after the step it records has succeeded.
-- The LLM health gate (`assertLlmHealthy`) runs before reports are written: a provider outage exits non-zero with nothing committed, no issues opened and no Telegram message sent.
+- The LLM health gate (`assertLlmHealthy`) runs before reports are written: an outage of the provider and its fallback (`LLM_FALLBACK_PROVIDER`) exits non-zero with nothing committed, no issues opened and no Telegram message sent.
 - Retired reports stay in `REPORT_LABELS` only so their archive stays reachable: do not add generation code back. Four page ids were renamed on 2026-12-13 (`data-platforms`, `policy`, `trends`, `weekly`); old ids (`ai-data`, `ai-policy`, `ai-trends`, `ai-weekly`) must keep working in links, feeds, the web UI and the MCP server.
 - `site/llms.txt` and the manifest both come from `pnpm manifest`; a test fails when the committed `llms.txt` is stale. Edit the brand SVG sources under `scripts/brand/`, then run `bash scripts/render-brand.sh`; don't edit the rendered PNGs by hand.
 - Update the docs in the same change as the behavior they describe. Docs describe the current state, never a changelog.

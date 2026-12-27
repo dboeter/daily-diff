@@ -89,6 +89,9 @@ jobs:
       # OpenCode key. The client_id names the service account; it is no secret. replay-digest.yml has
       # the same step.
       - name: Sign in to OpenCode
+        # Without a token the run goes to LLM_FALLBACK_PROVIDER.
+        continue-on-error: true
+        timeout-minutes: 2
         shell: bash # with pipefail, so a failed request fails the step
         env:
           AUDIENCE: https://opencode.ai/console
@@ -109,13 +112,18 @@ jobs:
       - name: Run daily digest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # OpenCode Go, signed in above. Its deepseek-v4.1-flash is DeepSeek V4.1 Flash 1214. No
-          # fallback model: when it is down, the run aborts at the LLM health gate.
+          # OpenCode Go, signed in above. Its deepseek-v4.1-flash is DeepSeek V4.1 Flash 1214.
           LLM_PROVIDER: opencode-go
           OPENCODE_MODEL: deepseek-v4.1-flash
           # Reasoning counts against a call's token budget; callLlm retries a cut-off answer once at
           # double budget.
           OPENCODE_REASONING_EFFORT: high
+          # Answers the calls OpenCode Go fails, and the rest of the run once it is down (src/core/llm.ts):
+          # the same model, billed per token. Without the key there is no fallback.
+          LLM_FALLBACK_PROVIDER: openrouter
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: deepseek/deepseek-v4.1-flash-1214
+          OPENROUTER_REASONING_EFFORT: high
           # Claude Opus on the Anthropic API writes Weekly Diff's article and Trends' own calls
           # (src/weekly/writer.ts); unset, the weekly run publishes no Weekly Diff page and the model
           # above writes Trends. The base URL is for a key that works through a gateway only; unset,
@@ -177,10 +185,11 @@ jobs:
           S5: ${{ secrets.PLURAL_API_KEY }}
           S6: ${{ secrets.USA_GOV_API_KEY }}
           S7: ${{ secrets.AGENTMAIL_API_KEY }}
+          S8: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           f=digest-recording.json.gz
           [ -f "$f" ] || exit 0
-          for v in "$S1" "$S2" "$S3" "$S4" "$S5" "$S6" "$S7"; do
+          for v in "$S1" "$S2" "$S3" "$S4" "$S5" "$S6" "$S7" "$S8"; do
             if [ -n "$v" ] && zcat "$f" | grep -qF -- "$v"; then
               echo "::error::The network recording holds a secret's value: deleted, not uploaded"
               rm "$f"

@@ -63,6 +63,9 @@ jobs:
       # OpenCode key. The client_id names the service account; it is no secret. daily-digest.yml has
       # the same step.
       - name: Sign in to OpenCode
+        # Without a token the run goes to LLM_FALLBACK_PROVIDER.
+        continue-on-error: true
+        timeout-minutes: 2
         shell: bash # with pipefail, so a failed request fails the step
         env:
           AUDIENCE: https://opencode.ai/console
@@ -92,6 +95,10 @@ jobs:
           LLM_PROVIDER: opencode-go
           OPENCODE_MODEL: deepseek-v4.1-flash
           OPENCODE_REASONING_EFFORT: high
+          LLM_FALLBACK_PROVIDER: openrouter
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: deepseek/deepseek-v4.1-flash-1214
+          OPENROUTER_REASONING_EFFORT: high
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
           TYPESAFE_API_KEY: ${{ inputs.live_jev && secrets.TYPESAFE_API_KEY || '' }}

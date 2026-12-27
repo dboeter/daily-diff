@@ -32,7 +32,45 @@ import {
   TruncatedResponseError,
 } from "../providers/index.ts";
 
-const provider: LlmProvider = createProvider();
+/**
+ * The run's own provider, and the one that takes over when it fails (`LLM_FALLBACK_PROVIDER`,
+ * optional). A provider without its key cannot be made: a missing fallback leaves the run without
+ * one, and a missing own provider (a failed OpenCode sign-in) leaves the fallback as the run's own.
+ */
+function runProviders(): { provider: LlmProvider; fallback?: LlmProvider } {
+  const fallbackName = process.env["LLM_FALLBACK_PROVIDER"];
+  if (!fallbackName) return { provider: createProvider() };
+  let fallback: LlmProvider;
+  try {
+    fallback = createKeyedProvider(fallbackName);
+  } catch (err) {
+    warnStep(`[llm] No fallback provider, ${fallbackName} cannot be used: ${firstLine(err)}`);
+    return { provider: createProvider() };
+  }
+  try {
+    return { provider: createKeyedProvider(), fallback };
+  } catch (err) {
+    warnStep(
+      `[llm] The run's own provider cannot be used, ${fallback.name} answers every call: ${firstLine(err)}`,
+    );
+    return { provider: fallback };
+  }
+}
+
+/** `createProvider`, which throws for any provider without its key but Anthropic: its SDK fails at the first call. */
+function createKeyedProvider(name?: string): LlmProvider {
+  const made = createProvider(name);
+  if (made.name === "anthropic" && !process.env["ANTHROPIC_API_KEY"] && !process.env["ANTHROPIC_AUTH_TOKEN"])
+    throw new Error("the provider's own API key is not set");
+  return made;
+}
+
+const firstLine = (err: unknown): string => String(err).split("\n")[0] ?? "";
+
+const { provider, fallback } = runProviders();
+
+/** The run's own provider is down and a fallback took over, for the rest of the run. */
+let ownProviderDown = false;
 
 // ---------------------------------------------------------------------------
 // Concurrency limiter — prevents rate-limit (429) errors when many LLM calls
@@ -224,11 +262,18 @@ export function llmTraceFile(): string {
 /**
  * With `LLM_CAPTURE_DIR` set, every answered call's prompt and output go to `<dir>/NNN-<label>.json`,
  * so a later replay can send the same prompts to another model (`scripts/model-compare.ts`).
- * `via` names the provider of a call that did not go to the run's own, which the replay skips.
+ * `via` names the provider of a call its caller sent elsewhere (the writer), which the replay skips;
+ * `fallback` the one that answered for the run's own, which the replay compares like any other.
  * Off by default; the daily workflow sets it and uploads the folder as an artifact.
  */
 let capturedCalls = 0;
-function captureCall(label: string, maxTokens: number, prompt: string, output: string, via?: string): void {
+function captureCall(
+  label: string,
+  maxTokens: number,
+  prompt: string,
+  output: string,
+  answeredBy: { via?: string; fallback?: string },
+): void {
   const dir = process.env.LLM_CAPTURE_DIR;
   if (!dir) return;
   capturedCalls++;
@@ -241,7 +286,7 @@ function captureCall(label: string, maxTokens: number, prompt: string, output: s
     }
     fs.writeFileSync(
       path.join(dir, name),
-      JSON.stringify({ label, maxTokens, prompt, output, via }, null, 2),
+      JSON.stringify({ label, maxTokens, prompt, output, ...answeredBy }, null, 2),
     );
   } catch (err) {
     console.error(`[llm] could not capture ${name}: ${err}`);
@@ -259,6 +304,7 @@ export function resetLlmStats(): void {
   llmStats.failed = 0;
   llmCalls.length = 0;
   capturedCalls = 0;
+  ownProviderDown = false;
 }
 
 /**
@@ -439,14 +485,54 @@ export function isRetryable(err: unknown): boolean {
 }
 
 /**
+ * True when the provider will fail the run's other calls too: a rate limit or used-up quota that
+ * outlasts its retries, a refused key or payment, no connection, a gateway error. An empty,
+ * cut-off or rejected answer is about one call.
+ */
+function isProviderDown(err: unknown): boolean {
+  if (err instanceof EmptyResponseError || err instanceof TruncatedResponseError) return false;
+  const status = (err as { status?: number } | null)?.status;
+  return isRetryable(err) || status === 401 || status === 402 || status === 403;
+}
+
+/**
+ * The model's answer; throws when the call is lost. A call the run's own provider fails goes to
+ * the fallback provider, and once that provider is down so does every later call: waiting out its
+ * retries again in each phase would run into the job's time limit.
+ *
  * `via`: another provider than the run's own, for the calls a stronger model makes (the writer,
- * `src/weekly/writer.ts`). They share the limiter, the retries, the tally and the trace.
+ * `src/weekly/writer.ts`). They share the limiter, the retries, the tally and the trace, and
+ * their callers handle a failure.
  */
 export async function callLlm(
   prompt: string,
   maxTokens = LLM_TOKENS_DEFAULT,
   label = "unlabelled",
   via: LlmProvider = provider,
+): Promise<string> {
+  if (via !== provider || !fallback) return callProvider(prompt, maxTokens, label, via);
+  try {
+    return await callProvider(prompt, maxTokens, label, provider);
+  } catch (err) {
+    markLlmRerouted(label);
+    if (!ownProviderDown && isProviderDown(err)) {
+      ownProviderDown = true;
+      warnStep(
+        `[llm] ${provider.name} is down, ${fallback.name} answers the rest of the run: ${firstLine(err)}`,
+      );
+    } else {
+      console.warn(`  [llm] ${label} goes to ${fallback.name}: ${firstLine(err)}`);
+    }
+    return callProvider(prompt, maxTokens, label, fallback);
+  }
+}
+
+/** One call to one provider, with its retries, tally and trace. */
+async function callProvider(
+  prompt: string,
+  maxTokens: number,
+  label: string,
+  via: LlmProvider,
 ): Promise<string> {
   llmStats.attempted++;
   let budget = maxTokens;
@@ -456,9 +542,13 @@ export async function callLlm(
     await acquireSlot();
     let released = false;
     try {
+      // Here and not in callLlm, so calls queued or waiting to retry when it went down stop too.
+      if (ownProviderDown && via === provider) throw new Error(`${via.name} is down, call skipped`);
       const text = await via.call(prompt, budget, onUsage);
       llmCalls.push({ label, outcome: "ok", chars: text.length, ...usageFields(attempts) });
-      captureCall(label, budget, prompt, text, via === provider ? undefined : via.name);
+      const answeredBy =
+        via === provider ? {} : via === fallback ? { fallback: via.name } : { via: via.name };
+      captureCall(label, budget, prompt, text, answeredBy);
       return text;
     } catch (err) {
       // A cut-off response gets one retry at double the budget, apart from the

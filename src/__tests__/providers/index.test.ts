@@ -651,23 +651,26 @@ describe("QwenProvider", () => {
 describe("OpenCodeGoProvider", () => {
   it(
     "sends a session id and its own user agent, which Go requires, and the reasoning effort",
-    withEnv({ OPENCODE_REASONING_EFFORT: "high", OPENCODE_MODEL: undefined }, async () => {
-      const mockCreate = await getOpenAIMockCreate();
-      mockCreate.mockResolvedValueOnce({ choices: [{ message: { content: "ok" } }] });
-      await createProvider("opencode-go").call("p", 100);
-      expect(clientOptions).toHaveBeenLastCalledWith(
-        expect.objectContaining({
-          baseURL: "https://opencode.ai/inference/go/openai/v1",
-          defaultHeaders: {
-            "x-opencode-session": expect.stringMatching(/^[0-9a-f-]{36}$/) as string,
-            "User-Agent": "daily-diff/1.0",
-          },
-        }),
-      );
-      expect(mockCreate).toHaveBeenLastCalledWith(
-        expect.objectContaining({ model: "deepseek-v4.1-flash", reasoning_effort: "high" }),
-      );
-    }),
+    withEnv(
+      { OPENCODE_REASONING_EFFORT: "high", OPENCODE_MODEL: undefined, OPENCODE_API_KEY: "k" },
+      async () => {
+        const mockCreate = await getOpenAIMockCreate();
+        mockCreate.mockResolvedValueOnce({ choices: [{ message: { content: "ok" } }] });
+        await createProvider("opencode-go").call("p", 100);
+        expect(clientOptions).toHaveBeenLastCalledWith(
+          expect.objectContaining({
+            baseURL: "https://opencode.ai/inference/go/openai/v1",
+            defaultHeaders: {
+              "x-opencode-session": expect.stringMatching(/^[0-9a-f-]{36}$/) as string,
+              "User-Agent": "daily-diff/1.0",
+            },
+          }),
+        );
+        expect(mockCreate).toHaveBeenLastCalledWith(
+          expect.objectContaining({ model: "deepseek-v4.1-flash", reasoning_effort: "high" }),
+        );
+      },
+    ),
   );
 
   it("is made by name", () => {
@@ -678,7 +681,19 @@ describe("OpenCodeGoProvider", () => {
 describe("createProvider", () => {
   const original = process.env["LLM_PROVIDER"];
 
+  beforeEach(() => {
+    for (const key of [
+      "OPENAI_API_KEY",
+      "GITHUB_TOKEN",
+      "OPENROUTER_API_KEY",
+      "DEEPSEEK_API_KEY",
+      "DASHSCOPE_API_KEY",
+    ])
+      vi.stubEnv(key, "test-key");
+  });
+
   afterEach(() => {
+    vi.unstubAllEnvs();
     if (original !== undefined) {
       process.env["LLM_PROVIDER"] = original;
     } else {

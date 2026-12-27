@@ -31,10 +31,12 @@ function stepEnv(workflow: string, stepName: string): Record<string, unknown> {
 
 // A replay writes every LLM text again, with the models the daily run uses.
 describe("the replay workflow", () => {
-  it("sets the daily run's LLM provider, models and reasoning effort", () => {
+  it("sets the daily run's LLM providers, models and reasoning effort", () => {
     const daily = stepEnv("daily-digest.yml", "Run daily digest");
     const replay = stepEnv("replay-digest.yml", "Replay");
-    const llmKeys = Object.keys(daily).filter((k) => k === "LLM_PROVIDER" || k.startsWith("OPENCODE_"));
+    const llmKeys = Object.keys(daily).filter((k) =>
+      /^(LLM_(FALLBACK_)?PROVIDER$|OPENCODE_|OPENROUTER_)/.test(k),
+    );
     expect(llmKeys.length).toBeGreaterThan(1);
     for (const k of llmKeys) expect([k, replay[k]]).toEqual([k, daily[k]]);
   });
@@ -43,6 +45,16 @@ describe("the replay workflow", () => {
     const daily = stepOf("daily-digest.yml", "Sign in to OpenCode");
     expect(daily?.run).toBeTruthy();
     expect(stepOf("replay-digest.yml", "Sign in to OpenCode")).toEqual(daily);
+  });
+});
+
+describe("the daily workflow's OpenCode sign-in", () => {
+  it("does not stop the run, which has a fallback provider", () => {
+    expect(stepOf("daily-digest.yml", "Sign in to OpenCode")).toMatchObject({
+      "continue-on-error": true,
+      "timeout-minutes": 2,
+    });
+    expect(stepEnv("daily-digest.yml", "Run daily digest")).toHaveProperty("LLM_FALLBACK_PROVIDER");
   });
 });
 

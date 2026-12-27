@@ -47,6 +47,9 @@ export abstract class OpenAICompatibleProvider implements LlmProvider {
     /** Headers sent with every request. */
     headers?: Record<string, string>;
   }) {
+    // Without a key the SDK takes OPENAI_API_KEY from the environment, and would send that secret to
+    // whichever provider this is.
+    if (!opts.apiKey) throw new Error("the provider's own API key is not set");
     this.model = opts.model;
     this.extraBody = opts.extraBody ?? {};
     this.client = new OpenAI({
