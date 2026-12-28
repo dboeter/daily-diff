@@ -25,6 +25,7 @@ import {
   type Earlier,
 } from "../../spotted/same-event.ts";
 import type { SpottedLog, Story } from "../../spotted/pool.ts";
+import { withPairAnswer } from "./answer-pairs.ts";
 
 // Lines from the pairs the spec counted (.scratch/same-event-all/pairs.json), 2026-11-23 to 12-06.
 const DATE = "2026-12-06";
@@ -51,28 +52,36 @@ const story = (id: string, title: string, extra: Partial<Story> = {}): Story => 
   ...extra,
 });
 
+const picked = (choice: string) => ({ choice, confidence: 0.9, probabilities: { [choice]: 0.9 } });
+
 /**
  * A stub Jev: an item repeats one of its `earlier` list when both titles are in one event group,
- * with the group's answer (`no`: no new development, `yes`: a new development).
+ * with the group's answer (`no`: no new development, `yes`: a new development), and names that line.
  */
 function truth(groups: { titles: string[]; development: "no" | "yes" }[]): AskJev {
   return async (state) => {
     const { title, earlier } = state as { title: string; earlier: { title: string }[] };
     const group = groups.find((g) => g.titles.includes(title));
-    const same = group && earlier.some((e) => group.titles.includes(e.title) && e.title !== title);
-    const choice = !same
-      ? "new_event"
-      : group.development === "yes"
-        ? "same_event_new_development"
-        : "same_event_no_development";
+    const at = earlier.findIndex((e) => group?.titles.includes(e.title) && e.title !== title);
+    const choice =
+      at < 0
+        ? "new_event"
+        : group?.development === "yes"
+          ? "same_event_new_development"
+          : "same_event_no_development";
     return {
       model: "jev-test",
-      answers: { same_event: { choice, confidence: 0.9, probabilities: { [choice]: 0.9 } } },
+      answers: { same_event: picked(choice), repeated_item: picked(at < 0 ? "none" : `item_${at + 1}`) },
     };
   };
 }
 
-const opts = (ask: AskJev) => ({ apiKey: "k", cache: { items: {} }, dateStr: DATE, ask });
+const opts = (ask: AskJev) => ({
+  apiKey: "k",
+  cache: { items: {} },
+  dateStr: DATE,
+  ask: withPairAnswer(ask),
+});
 
 describe("the prefilter", () => {
   it("keeps distinctive words: versions and dotted names, no stop word or date", () => {
@@ -353,9 +362,9 @@ describe("dropLineRepeats: the Tracked lines", () => {
 });
 
 describe("the story steps against the Tracked lines", () => {
-  it("OpenRouter row × Spotted story: the story goes, the row it repeats is named", async () => {
+  it("lab post × Spotted story: the story goes, the row it repeats is named", async () => {
     const row = lineEarlier(
-      line("openrouter:minimax/minimax-m4", "openrouter_model", "MiniMax: MiniMax M4", {
+      line("lab:minimax-m4", "lab_post", "MiniMax M4", {
         page: "ai-models",
         description: "open-weight natively multimodal mixture-of-experts model",
       }),
@@ -421,9 +430,9 @@ describe("the story steps against the Tracked lines", () => {
     expect(check.of.get(post.id)?.id).toBe(release.id);
   });
 
-  it("Spotted story × an earlier day's OpenRouter row: the fresh story leaves the pool", async () => {
+  it("Spotted story × an earlier day's lab post: the fresh story leaves the pool", async () => {
     const row: Earlier = {
-      ...lineEarlier(line("openrouter:qwen/qwen4-35b-a3b", "openrouter_model", "Qwen: Qwen4 35B A3B")),
+      ...lineEarlier(line("lab:qwen4-35b-a3b", "lab_post", "Qwen4 35B A3B")),
       day: "2026-12-05",
     };
     const fresh = story("hn:3", "Qwen4-35B-A3B");
@@ -658,7 +667,7 @@ describe("review round 2", () => {
     });
     expect(check.repeats).toEqual(["hn:1", "hn:3"]);
     expect(check.of.get("hn:3")?.id).toBe("hn:2");
-    expect(Object.keys(check.nextCache!.items).every((k) => k.endsWith("#discussed"))).toBe(true);
+    expect(Object.keys(check.nextCache!.items).every((k) => /#discussed(#pair)?$/.test(k))).toBe(true);
   });
 });
 

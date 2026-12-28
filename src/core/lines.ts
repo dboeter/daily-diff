@@ -101,8 +101,12 @@ const STOP_WORDS = new Set(
   ).split(" "),
 );
 
-/** A line's prefilter text is cut here: a long description would outweigh the title. */
-const PREFILTER_TEXT_CHARS = 300;
+/**
+ * What is used and kept of a line's description. For the prefilter: a longer one would outweigh the title.
+ * In the committed logs: enough for a summary, without growing them much. Two lines set side by side are
+ * cut to the same, or today's would show more than an earlier day's.
+ */
+export const LINE_TEXT_CHARS = 300;
 
 const DATE_WORD = /^20\d\d-\d\d-\d\d$/;
 /** A word worth comparing: 4+ characters, or a short one mixing letters and digits ("m4", "35b"). */
@@ -116,7 +120,7 @@ const isDistinctive = (w: string) =>
 export function distinctiveWords(text: string): Set<string> {
   const tokens =
     text
-      .slice(0, PREFILTER_TEXT_CHARS)
+      .slice(0, LINE_TEXT_CHARS)
       .toLowerCase()
       .match(/[a-z0-9][a-z0-9.-]*/g) ?? [];
   const words = tokens
@@ -170,7 +174,7 @@ export interface ShownLine {
   page: string;
   title: string;
   url: string;
-  /** Cut at PREFILTER_TEXT_CHARS: the prefilter reads it, Jev does not. */
+  /** Cut at LINE_TEXT_CHARS: the prefilter reads it, and Jev when a line is set beside this one alone. */
   description?: string;
   /** UTC date of the page. */
   shown: string;
@@ -251,7 +255,7 @@ export function nextShownLines(log: ShownLinesLog | null, lines: Line[], dateStr
       page: l.page,
       title: l.title,
       url: l.url,
-      ...(l.description ? { description: l.description.slice(0, PREFILTER_TEXT_CHARS) } : {}),
+      ...(l.description ? { description: l.description.slice(0, LINE_TEXT_CHARS) } : {}),
       shown: dateStr,
     };
   }

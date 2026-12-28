@@ -24,13 +24,14 @@ import { MSG, TRENDS_REPORT } from "../../core/strings.ts";
 import { NO_MODEL_NEWS_NOTE, type ProjectActivity } from "../../reports/prompts.ts";
 import type { PolicyData, PolicyItem } from "../../policy/items.ts";
 import { isDataLaw } from "../../policy/relevance.ts";
-import type { LabsFetchResult, LabPost } from "../../sources/labs.ts";
+import { emptyState, type LabsFetchResult, type LabPost, type LabsState } from "../../sources/labs.ts";
 import type { ModelCatalog } from "../../sources/openrouter.ts";
 import type { VendorData, VendorItem } from "../../data/vendors.ts";
 import type { CommunityPost } from "../../data/community.ts";
 import type { AskJev } from "../../core/jev.ts";
 import { selectVendorItems } from "../../data/relevance.ts";
 import { type DataState, fetchVendorData } from "../../data/vendors.ts";
+import type { Advisory } from "../../data/advisories.ts";
 import { numberRows } from "../../reports/summarized-table.ts";
 import type { SpottedRow, SpottedSection, Story } from "../../spotted/pool.ts";
 
@@ -59,10 +60,10 @@ vi.mock("../../core/llm.ts", async (importOriginal) => ({
   saveFile: (...args: unknown[]) => saveFile(...(args as [string, string, string])),
 }));
 // buildModelsPage writes digests/labs-state.json: keep the tests off the real file.
-const saveLabsState = vi.fn();
+const saveLabsState = vi.fn<(state: LabsState) => void>();
 vi.mock("../../sources/labs.ts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../../sources/labs.ts")>()),
-  saveLabsState: () => saveLabsState(),
+  saveLabsState: (state: LabsState) => saveLabsState(state),
 }));
 /** A vendor result with these items and nothing to save but the pruned state. */
 const vendorOf = (items: VendorData["items"]): VendorData => ({
@@ -279,6 +280,17 @@ describe("buildTrendsReport", () => {
     await build({ trending: { ...data, report: { ...data.report!, ...report } } });
     return generateBody.mock.calls.map((c) => c[0] as string).find(isProse)!;
   };
+
+  it("tells the prose of a data group whose rows all gained too little to be on the page", async () => {
+    const flink = { ...githubRow(9, "apache/flink", false), gain: 9, relative: 0.0003 };
+    const slow = [{ category: "data_streaming" as const, rows: [flink] }];
+    const prose = await factsFor({ slow });
+    expect(prose).toContain("- QUIET: Data tools: no project compared there gained 50 stars");
+    expect(prose).not.toContain("apache/flink");
+    const { content } = (await build({ trending: { ...data, report: { ...data.report!, slow } } }))!;
+    expect(content).not.toContain("apache/flink");
+    expect(headings(content)).not.toContain(TRENDS_REPORT.dataHeading);
+  });
 
   it("never dates an older run's figures as the previous page's when that run measured none", async () => {
     const usage = (tokens: number) => ({ date: "2026-10-11", tokens: { "a/b": tokens } });
@@ -579,7 +591,7 @@ describe("buildAgentsReport", () => {
 
   it("reads Highlights, the active group, then Spotted, and names the quiet group in one line", async () => {
     generateBody.mockReset();
-    generateBody.mockImplementation(async () => "## Highlights\n\n- Codex shipped v1.");
+    generateBody.mockImplementation(async () => "## Highlights\n\n- Codex v1 adds a sandbox.");
     const report = await build();
     expect(report.id).toBe("ai-agents");
     expect(report.content).toMatch(/^# AI Agents 2026-10-22\n/);
@@ -613,7 +625,7 @@ describe("buildAgentsReport", () => {
       // The Spotted row's number, as the prompt gives it.
       const n = /\| \[E(\d+)\] [^|]+\| \[Story 1\]/.exec(prompt)?.[1];
       // The Codex section here has no link, so no number: E99 is unknown.
-      return `## Highlights\n\n- Codex shipped v1. [E99]\n- A spotted tool. [E${n}]\n- Something else.`;
+      return `## Highlights\n\n- Codex v1 adds a sandbox. [E99]\n- A spotted tool. [E${n}]\n- Something else.`;
     });
     const report = await build();
     // The Spotted row's anchor, from its line in the prompt (its story and discussion links).
@@ -624,11 +636,11 @@ describe("buildAgentsReport", () => {
       return index.get(1);
     };
     expect(report.content).toContain(
-      "## Highlights\n\n- Codex shipped v1.\n- A spotted tool.\n- Something else.\n",
+      "## Highlights\n\n- Codex v1 adds a sandbox.\n- A spotted tool.\n- Something else.\n",
     );
     expect(report.content).not.toMatch(/\[E\d+\]/);
     expect(report.highlightLinks).toEqual([
-      { text: "Codex shipped v1.", entry: null },
+      { text: "Codex v1 adds a sandbox.", entry: null },
       { text: "A spotted tool.", entry: anchorOf(/^\| \[E\d+\] .*\[Story 1\].*$/m) },
       { text: "Something else.", entry: null },
     ]);
@@ -661,7 +673,7 @@ describe("buildAgentsReport", () => {
   it("names a Spotted row that shows only a title as no Highlight, and drops one about it", async () => {
     generateBody.mockReset();
     generateBody.mockImplementation(
-      async () => "## Highlights\n\n- AegisKernel is a kernel for agents.\n- Codex shipped v1.",
+      async () => "## Highlights\n\n- AegisKernel is a kernel for agents.\n- Codex v1 adds a sandbox.",
     );
     const rows = [
       { ...spottedRow(1, "agents"), title: "AegisKernel: a kernel for agents" },
@@ -680,14 +692,14 @@ describe("buildAgentsReport", () => {
     );
     expect(prompt).not.toContain('"Story 2"');
     expect(report.content).not.toContain("- AegisKernel is a kernel");
-    expect(report.content).toContain("- Codex shipped v1.");
+    expect(report.content).toContain("- Codex v1 adds a sandbox.");
   });
 
   it("does the same for a project's News story without a description (Goldman Sachs under Claude Code, 2026-11-09)", async () => {
     generateBody.mockReset();
     generateBody.mockImplementation(
       async () =>
-        "## Highlights\n\n- Goldman Sachs is pulling Claude Code from its bankers and traders.\n- Codex shipped v1.",
+        "## Highlights\n\n- Goldman Sachs is pulling Claude Code from its bankers and traders.\n- Codex v1 adds a sandbox.",
     );
     const title = "Goldman Sachs is pulling Claude Code from its bankers and traders";
     const g = groups(true);
@@ -699,20 +711,22 @@ describe("buildAgentsReport", () => {
         detail: "600 points",
         id: "hn:1",
       },
-      // The project's own repo on GitHub Trending is no story: its name would match every bullet on the project.
-      {
-        source: "GitHub Trending",
-        title: "Codex",
-        url: "https://github.com/org/codex",
-        detail: "+500 stars today",
-      },
     ];
     const report = await build(g, NO_SPOTTED);
     const prompt = generateBody.mock.calls[0]![0] as string;
     expect(prompt).toContain(`only a title, no description: no Highlight for them. "${title}"`);
-    expect(prompt).not.toContain('"Codex"');
     expect(report.content).not.toContain("- Goldman Sachs is pulling");
-    expect(report.content).toContain("- Codex shipped v1.");
+    expect(report.content).toContain("- Codex v1 adds a sandbox.");
+  });
+
+  // 2026-12-22: "Apache Arrow users gain the major 27.0.0 release." was Data Stack's only Highlight.
+  it("drops a Highlight that only announces a project's new version", async () => {
+    generateBody.mockImplementationOnce(
+      async () => "## Highlights\n\n- Codex users gain the major 27.0.0 release.\n- Codex drops Node 18.",
+    );
+    const { content } = await build(groups(true), NO_SPOTTED);
+    expect(content).not.toContain("gain the major");
+    expect(content).toContain("- Codex drops Node 18.");
   });
 });
 
@@ -738,7 +752,14 @@ describe("labPostsWithStoryText", () => {
     ...(description ? { description } : {}),
   });
   const labs = (items: LabPost[]): LabsFetchResult[] => [
-    { site: "openai", isFirstRun: false, newItems: items, totalDiscovered: 900, fetchSuccess: true },
+    {
+      site: "openai",
+      isFirstRun: false,
+      newItems: items,
+      totalDiscovered: 900,
+      fetchSuccess: true,
+      missed: [],
+    },
   ];
 
   it("gives a post without page text the description of a story with the same link", () => {
@@ -791,6 +812,7 @@ describe("buildModelsPage", () => {
     newItems,
     totalDiscovered: 400,
     fetchSuccess: true,
+    missed: [],
     ...extra,
   });
   const model = {
@@ -814,7 +836,8 @@ describe("buildModelsPage", () => {
     stateFile = path.join(dir, `state-${++n}.json`),
     dateStr = "2026-10-22",
     now = NOW,
-  ) => buildModelsPage(labs, {} as never, cat, spotted, "00:00", dateStr, stateFile, now);
+    labsState = emptyState(),
+  ) => buildModelsPage(labs, labsState, cat, spotted, "00:00", dateStr, stateFile, now);
   const stub = () => {
     generateBody.mockReset();
     generateBody.mockImplementation(async (prompt: string) =>
@@ -923,7 +946,20 @@ describe("buildModelsPage", () => {
         .reverse(),
     );
     expect(report?.content).toContain("2 more posts not shown.");
-    expect(report?.content).toContain("> Lab posts: 17 |");
+    expect(report?.content).toContain(`> Lab posts: ${LAB_POSTS_MAX + 2} |`);
+  });
+
+  it("lists the Claude changelog's entries after the labs' own posts, so a full list cuts them first", async () => {
+    stub();
+    const entry = {
+      ...post(9),
+      url: "https://claude.com/changelog/structured-outputs-v2",
+      title: "Structured outputs change on Claude Opus 5.6",
+    };
+    const report = await build([site([entry, post(1)])], catalog());
+    const rows = report!.content.split("\n").filter((l) => /^\| 2026-/.test(l));
+    expect(rows).toHaveLength(2);
+    expect(rows[1]).toContain(entry.title);
   });
 
   it("shows one line with the count on a first crawl, with no summaries call for the posts", async () => {
@@ -964,6 +1000,24 @@ describe("buildModelsPage", () => {
     expect(generateBody).not.toHaveBeenCalled();
     expect(saveLabsState).toHaveBeenCalledOnce();
     expect(fs.existsSync(stateFile)).toBe(false);
+  });
+
+  it("makes a post that only the day's earlier page listed unread, once it replaces that page", async () => {
+    stub();
+    const { url } = post(1);
+    const labsState = emptyState();
+    labsState.anthropic = { lastChecked: "", seenUrls: { [url]: "seen", "/old": "seen" } };
+    labsState.anthropic.newOn = { date: "2026-10-22", urls: [url] };
+    const failed = site([], { fetchSuccess: false, missed: [url] });
+    const seenAfter = async (spotted: Parameters<typeof build>[2]) => {
+      saveLabsState.mockClear();
+      const page = await build([failed], catalog(), spotted, undefined, undefined, undefined, labsState);
+      expect(saveLabsState).toHaveBeenCalledOnce();
+      return { page: page !== null, seen: Object.keys(saveLabsState.mock.lastCall![0].anthropic.seenUrls) };
+    };
+    expect(await seenAfter(NO_SPOTTED)).toEqual({ page: false, seen: [url, "/old"] });
+    const story = { rows: [spottedRow(1, "models")], summaries: new Map<number, string>() };
+    expect(await seenAfter(story)).toEqual({ page: true, seen: ["/old"] });
   });
 
   it("names its empty tracked sections in one line (2026-10-26: three placeholder sections)", async () => {
@@ -1285,6 +1339,46 @@ describe("buildDataReport", () => {
     expect(generateBody).toHaveBeenCalledTimes(2);
   });
 
+  const advisory = (n: number, over: Partial<Advisory> = {}): Advisory => ({
+    id: `advisory:GHSA-${n}`,
+    page: "data-platforms",
+    title: `Driver flaw ${n}`,
+    url: `https://github.com/advisories/GHSA-${n}`,
+    number: `CVE-2026-${n}`,
+    date: "2026-10-16",
+    severity: "high",
+    step: "Update driver to 4.7.3 (affected: `< 4.7.3`). It leaks | tokens.",
+    ...over,
+  });
+
+  it("is made for a security advisory alone, above the sections, and shows each one once", async () => {
+    generateBody.mockReset();
+    generateBody.mockImplementation(async (prompt: string) => reply(prompt));
+    const vendor = {
+      ...vendorOf([]),
+      nextState: { reported: { "advisory:GHSA-0": "2026-10-10" } },
+      advisories: [advisory(1, { severity: "critical" }), ...[2, 3, 4, 5, 6].map((n) => advisory(n))],
+    };
+    const content = (await build(sections(false, false), vendor))!.content;
+    expect(content).toContain(
+      "## Security advisories\n\n| Date | Item | Severity | What to do |\n| :--- | :--- | :--- | :--- |\n" +
+        "| 2026-10-16 | 🔓 [Driver flaw 1](https://github.com/advisories/GHSA-1) (CVE-2026-1) | Critical | " +
+        "Update driver to 4.7.3 (affected: `< 4.7.3`). It leaks \\| tokens. |\n",
+    );
+    // Five rows, the rest as links.
+    expect(content.match(/^\| 2026-10-16 /gm)).toHaveLength(5);
+    expect(content).toContain(
+      "*Also new:* 🔓 [Driver flaw 6](https://github.com/advisories/GHSA-6) (CVE-2026-6)",
+    );
+    expect(content.indexOf("## Highlights")).toBeLessThan(content.indexOf("## Security advisories"));
+    // The Highlights call sees them.
+    const prose = generateBody.mock.calls.map((c) => c[0] as string).find((p) => p.startsWith("You are the"));
+    expect(prose).toContain("Driver flaw 1");
+    expect(Object.keys(JSON.parse(fs.readFileSync(stateFile, "utf-8")).reported).sort()).toEqual(
+      [0, 1, 2, 3, 4, 5, 6].map((n) => `advisory:GHSA-${n}`),
+    );
+  });
+
   it("has news from a vendor item, a release of the week no report showed or an active project", () => {
     const weekOnly: DataSection[] = [
       {
@@ -1477,7 +1571,7 @@ describe("buildDataReport", () => {
     const table = content.slice(at("## Action required"), at("## Databricks"));
     expect(table).toContain("| Date | Item | Platform | What to do |");
     expect(table).toContain(
-      "| 2026-11-19 | [Retirement: legacy runtime](https://example.com/dbx-old) | Azure Databricks | Retiring soon. |\n| 2026-12-01 | [Old retirement](https://example.com/saved) | Microsoft Fabric | Move to Fabric IQ. |",
+      "| 2026-11-19 | 🆕 [Retirement: legacy runtime](https://example.com/dbx-old) | Azure Databricks | Retiring soon. |\n| 2026-12-01 | [Old retirement](https://example.com/saved) | Microsoft Fabric | Move to Fabric IQ. |",
     );
     expect(table).not.toContain("Gone");
     // Today's summary is saved with the end date, for the later report days.
@@ -1826,7 +1920,7 @@ describe("buildDataReport", () => {
     const fetchWith = async (resp: () => Response, state: DataState | null) => {
       vi.spyOn(console, "log").mockImplementation(() => {});
       const spy = vi.spyOn(globalThis, "fetch").mockImplementation(async () => resp());
-      const data = await fetchVendorData({ feeds, community: [] }, new Date("2026-10-17T00:00:00Z"), {
+      const data = await fetchVendorData({ feeds }, new Date("2026-10-17T00:00:00Z"), {
         state,
         jev: { cache: { items: {} } },
       });
@@ -2072,19 +2166,25 @@ describe("buildDataReport", () => {
         if (prompt.startsWith("You are the editor")) return PROSE;
         return reply(prompt);
       });
-      const seen: string[][] = [];
+      const seen: unknown[] = [];
       const report = await withCommunity(
         sections(true),
         { reported: {} },
         community({
-          dropRepeats: async (rows) => {
-            seen.push(rows.map((r) => r.id));
+          dropRepeats: async (rows, leftOut) => {
+            seen.push({ rows: rows.map((r) => r.id), leftOut: [...leftOut] });
             return new Set(["post:example.com/a"]);
           },
         }),
       );
-      // Only the selected rows are checked (the recap never was a row).
-      expect(seen).toEqual([["post:example.com/a", "post:example.com/b"]]);
+      // Only the selected rows are checked (the recap never was a row). No section links a matched
+      // post here, so neither shows above the rows.
+      expect(seen).toEqual([
+        {
+          rows: ["post:example.com/a", "post:example.com/b"],
+          leftOut: ["post:example.com/news", "post:example.com/passing"],
+        },
+      ]);
       expect(report!.content).not.toContain("Iceberg table");
       expect(report!.content).toContain(
         "| [dbt and Polars](https://example.com/b) | dbt Developer blog | Native Polars conversion. |",

@@ -52,15 +52,15 @@ A digest generator for data & AI, in two equal halves: it turns releases, vendor
 
 **Hot Issue**: an open issue on a Tracked Project's repo with real engagement (comments plus 👍), or less on a regression or security issue, however old; counted without bots and bare slash commands; shown once. _Avoid_: Popular issue.
 
-**News Item**: a community story or Community Feed post naming a Tracked Project that Jev judges is about it (not a passing mention), or a Tracked Project's own repo on GitHub Trending. Lab posts are not News Items. _Avoid_: Mention.
+**News Item**: a community story or Community Feed post naming a Tracked Project that Jev judges is about it (not a passing mention). Lab posts and a project's place on GitHub Trending are not News Items. _Avoid_: Mention.
 
 **News Match**: the link between a News Item and the Tracked Project it names. _Avoid_: Match (bare).
 
 **Repeat**: a line reporting an event another line shows today or on the last two published days, with no new development; dropped by the Same-event Check. A follow-up with new facts is not a Repeat. _Avoid_: Duplicate (that is one item listed twice).
 
-**Same-event Check**: keeps one line per event across pages (not prose, standing tables or Trends' ranking tables): in code for identical items, by Jev for the same event. A primary source stays over a Hot Issue, and a Hot Issue over a community story; the kept line links each Repeat as "also on Hacker News". _Avoid_: Dedup.
+**Same-event Check**: keeps one line per event across pages (not prose, standing tables or Trends' ranking tables): in code for identical items, by Jev for the same event. A primary source stays over a Hot Issue, and a Hot Issue over a community story, but a story on a model also stays beside its price listing. The check names the line each Repeat repeats, and that line links it as "also on Hacker News"; a line it cannot match to one, or that has news of its own beside it, is kept. _Avoid_: Dedup.
 
-**Vendor Feed**: a data platform's release notes (Databricks, Snowflake, Azure / Fabric, BigQuery) read by Data Platforms; a Snowflake behavior-change bundle is one item. _Avoid_: Blog, vendor news.
+**Vendor Feed**: a data platform's release notes (Databricks, Snowflake, Azure / Fabric / Power BI, BigQuery) read by Data Platforms; a Snowflake behavior-change bundle is one item. _Avoid_: Blog, vendor news.
 
 **Community Feed**: an engineering blog or newsletter (RSS/Atom) a data page reads via `config.yml`'s `page`; a post about a Tracked Project is its News Item, the rest Jev judges for News & discussion. _Avoid_: Blog feed, source.
 
@@ -72,15 +72,17 @@ A digest generator for data & AI, in two equal halves: it turns releases, vendor
 
 ### Trending
 
-**New**: an item that first appeared recently, marked 🆕. _Avoid_: Fresh, hot (for an existing item).
+**New**: an item that first appeared recently, marked 🆕; in Action required, a date the page shows for the first time. _Avoid_: Fresh, hot (for an existing item).
 
 **Rising**: an existing item whose usage jumped recently; not New. _Avoid_: New, trending (for momentum alone).
 
 **Trending**: an item in the weekly Trends page's agent, data or Hugging Face tables two weeks in a row or more. Only Hugging Face shows 🔥. _Avoid_: Hot, popular.
 
-**Security Marker**: 🔓 before a story's title: Jev flagged it as a security or privacy event in an AI tool, AI provider or data tool. Unconfirmed claims also read "Not confirmed by the vendor, a researcher or the press" and make no Highlight. _Avoid_: Alert, warning.
+**Security Marker**: 🔓 before a story's title: Jev flagged it as a security or privacy event in an AI tool, AI provider or data tool. A Security Advisory carries it too. Unconfirmed claims also read "Not confirmed by the vendor, a researcher or the press" and make no Highlight. _Avoid_: Alert, warning.
 
-**Security Banner**: 🚨 lines above Highlights on every page published that day and at the top of the Overview, one per severe security event: Jev severity ≥ 1.15, claimed by vendor, researcher or press, and about an AI lab, another AI tool/service or a data platform/tool. Code-written, shown once the day its story is first seen; several stories on one event are one line. _Avoid_: Alert, Security section.
+**Security Advisory**: a published flaw of high or critical severity in a package of the data stack (`data.advisories` in `config.yml`), from GitHub's advisory database. A data page lists it once, in its Security advisories section, with the version to update to. _Avoid_: Vulnerability, Security event (that is a community story).
+
+**Security Banner**: 🚨 lines above Highlights on every page published that day and at the top of the Overview, one per severe security event: Jev severity ≥ 1.15, claimed by vendor, researcher or press, and about an AI lab, another AI tool/service or a data platform/tool. Code-written, shown once the day its story is first seen; several stories on one event are one line. Under it stands its **advice**: the source's own sentences on who is affected and what to do about the event. _Avoid_: Alert, Security section.
 
 **Established Repo**: a repo that is not New; only Established Repos appear in the agent category tables. Data tables also take New repos with enough stars.
 

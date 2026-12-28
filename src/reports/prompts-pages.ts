@@ -21,14 +21,7 @@ import {
   TRENDS_REPORT,
   currentReportId,
 } from "../core/strings.ts";
-import {
-  TABLES_MARKER,
-  contentWords,
-  rowList,
-  summaryLine,
-  summaryOutputRule,
-  type Numbered,
-} from "./summarized-table.ts";
+import { TABLES_MARKER, rowList, summaryLine, summaryOutputRule, type Numbered } from "./summarized-table.ts";
 import {
   goingAwayRule,
   ENTRY_NUMBERS_NOTE,
@@ -44,6 +37,7 @@ import {
   releaseNotes,
   sourceFidelityRules,
   SOURCE_FIDELITY_RULES,
+  NO_ADVICE_RULE,
   NO_TREND_RULE,
 } from "./prompts.ts";
 import type { ReleaseRow } from "./pages.ts";
@@ -59,7 +53,9 @@ import type { KeptVendorItem } from "../data/relevance.ts";
 import { cell, policyTitleLabel, signHighlight, URGENT_ACTION_DAYS, vendorTitleLabel } from "./markdown.ts";
 import type { VendorAction } from "../data/vendors.ts";
 import { escapeRegex } from "../core/regex.ts";
+import { contentWords } from "../core/words.ts";
 import { siteOf, type StoryRow } from "../spotted/pool.ts";
+import { ARTICLE_SECTIONS, ARTICLE_WORDS } from "../weekly/article.ts";
 import {
   addEntry,
   entryMarker,
@@ -179,7 +175,7 @@ Rules:
 - Comparisons ("largest", "most", "leads", "nearly double", changes since the previous page, counts and shares) come only from the facts block, with their dates. Compute no figure yourself. In a story you may weigh two figures of the facts block in words when it holds beyond doubt ("more than", "only part of", "both rose"). The largest star gain does not make a project the largest: say what was largest.
 - In ${SECTIONS.highlights}: ${NO_TREND_RULE}
 - The next rules cover what you report, in both sections. A story's conclusion and its advice are yours: there the rule against added advice and conclusions does not hold, but the figures must carry them.
-${articleFidelityRules}
+${trendsFidelityRules}
 - English, professional and concise: short sentences, active verbs. No italics anywhere.
 
 Before you answer, read your ${SECTIONS.signals} once more: every story is running prose without a list or italics, its headline is a fact its figures prove, the last sentence of each story is its conclusion or its advice and not one more mover or event, at most one of its sentences is uncertain, its claim agrees with all facts on its subject, each QUIET line has one paragraph, and no figure stands in ${SECTIONS.highlights} too unless the story fails without it.
@@ -298,6 +294,7 @@ ${deadlineBlock}
 Write only \`## ${SECTIONS.highlights}\`: 2-4 sentences in one paragraph on the most consequential items today. The table goes below it.
 
 Rules:
+- Choose for this reader. EU and Dutch items come first; a US item follows them, and only when it changes what this reader or the US vendors they build on must do. Never only US items when the table has an EU or Dutch one.
 - ${NO_TITLE_RULE}
 - Do not reproduce or alter the table.
 - ${ownWordsRule("item")}
@@ -311,12 +308,12 @@ ${sourceFidelityRules()}
 }
 
 /**
- * A story's line in a summaries prompt: title, source, site, counts and its description, else its
- * article's opening under the same label: labelled "opening:" with a rule of its own, the model wrote
+ * A story's line in a summaries prompt: title, source, site, counts and its article's opening, else its
+ * description, under the same label: labelled "opening:" with a rule of its own, the model wrote
  * about its input ("the opening does not yet describe…", 2026-11-28 test).
  */
 const storyLine = (r: StoryRow): string => {
-  const text = r.description ?? r.opening;
+  const text = r.opening ?? r.description;
   return `${r.title} (${SPOTTED.sources[r.source]}, ${siteOf(r.url) || r.url}, ${SPOTTED.counts(r.source, r.points, r.comments)}) — ${text ? `description: ${text}` : "(no description)"}`;
 };
 
@@ -636,6 +633,31 @@ export const isGroupOrAbsenceBullet = (bullet: string): boolean =>
     bullet,
   );
 
+/** A Highlight about the page's own entries, or about what they lack. */
+const PAGE_TALK =
+  /\bspotted (?:entry|row|story)\b|\b(?:adding|adds|giving|offering|with) no (?:further |more |other )?details?\b/i;
+
+/** What a Highlight on a release says besides the project and the version when it says nothing. */
+const RELEASE_WORDS = new Set(
+  "arrive available bring gain get land latest major minor new now out publish published release released ship shipped stable update updated user version".split(
+    " ",
+  ),
+);
+
+/**
+ * A Highlight that says nothing: talk of the page's own entries, or no more than that one of these
+ * projects has a new version ("Apache Arrow users gain the major 27.0.0 release.", 2026-12-22, from
+ * release notes that are one link).
+ */
+export function isEmptyHighlight(projects: readonly string[]): (bullet: string) => boolean {
+  const names = new Set(projects.flatMap(contentWords));
+  return (bullet) =>
+    PAGE_TALK.test(bullet) ||
+    contentWords(stripEntryMarkers(bullet)).every(
+      (w) => names.has(w) || RELEASE_WORDS.has(w) || /^v?\d+$/.test(w),
+    );
+}
+
 // A title of at least this many content words also matches a bullet restating most of them
 // (4 words of 3+ letters before stopwords were dropped).
 const RESTATED_NAME_MIN_WORDS = 3;
@@ -646,7 +668,7 @@ const RESTATED_NAME_MIN_WORDS = 3;
  * name's words (`restatesLead`). The prompt names these rows as no Highlight; this is the net for
  * a model that writes one anyway. Each drop is logged; when every bullet goes, NO_HIGHLIGHT_NOTE
  * stands in, so the section never reads empty. `alsoDrop` drops a
- * bullet for its own text (the data page's `isGroupOrAbsenceBullet`).
+ * bullet for its own text (`isEmptyHighlight`, the data page's `isGroupOrAbsenceBullet`).
  */
 export function dropNoHighlightRows(
   prose: string,
@@ -895,21 +917,25 @@ export function pageHighlights(reportContents: Record<string, string>): ReportHi
 // ---------------------------------------------------------------------------
 
 /** How the article's source (`buildWeekSource`, src/weekly/source.ts) is laid out. */
-export const WEEK_SOURCE_NOTE = `Each item has its kind, source, date and link, a "digest:" line, and a "text:" line with what its source gave: release notes, an issue's body, a feed entry, a page's description. The "digest:" line is written by the digest's code, not by a model: the section that showed the item, 🔓 for a security event, ⚠️ for a deprecation, retirement or behavior change, 🤖 for an AI feature in a data platform, a story's points and comments, a hot issue's totals and gain. A text that ends with "[…cut]" is incomplete.`;
+export const WEEK_SOURCE_NOTE = `Each item has its kind, source, date and link, a "digest:" line, and a "text:" line with what its source gave: release notes, an issue's body, a feed entry, a page's description. The "digest:" line is written by the digest's code, not by a model: the section that showed the item, 🔓 for a security event, ⚠️ for a deprecation, retirement or behavior change, 🤖 for an AI feature in a data platform, a story's points and comments, a hot issue's totals and gain. A community story "shown under Overview" stood on no page: it is one of its day's most discussed. A claim marked "not confirmed" is its author's alone. A text that ends with "[…cut]" is incomplete.`;
 
+const fidelityRulesWithout = (...left: string[]): string =>
+  SOURCE_FIDELITY_RULES.filter((rule) => !left.includes(rule))
+    .map((r) => `- ${r}`)
+    .join("\n");
 // One fidelity rule forbids a trend claim over co-occurring items. The article and Trends' Signals
-// may make one as an interpretation, so their own rules replace it.
-const articleFidelityRules = SOURCE_FIDELITY_RULES.filter((rule) => rule !== NO_TREND_RULE)
-  .map((r) => `- ${r}`)
-  .join("\n");
+// may make one as an interpretation, so their own rules replace it. The article also ends its
+// sections with advice, which another rule forbids: with it in the prompt, few did.
+const trendsFidelityRules = fidelityRulesWithout(NO_TREND_RULE);
+const articleFidelityRules = fidelityRulesWithout(NO_TREND_RULE, NO_ADVICE_RULE);
 
 /**
  * Weekly Diff: one article on the week, written from the source texts of the shown items by a
  * stronger model than the rest of the pipeline uses (src/weekly/writer.ts). Facts rest on rows
- * and link them; the writer's reading is set in italics, and only that. This is the prompt the
- * experiment of 2026-11-16 measured (`.scratch/weekly-diff/`, prompt v3): at high effort three
- * articles drew 0 to 2 major flags each from two judges. A change here is not measured until
- * the lab runs it again.
+ * and link them; the writer's reading is set in italics, and only that. The lab
+ * (`.scratch/weekly-diff/`) measured prompt v3 on 2026-11-16: at high effort three articles drew 0 to
+ * 2 major flags each from two judges. This is v4 (advice at the end of a section, every start date, the
+ * talked-about stories), which it has not measured.
  */
 export const buildWeeklyArticlePrompt = (
   source: string,
@@ -919,19 +945,22 @@ export const buildWeeklyArticlePrompt = (
 
 Below are the items the digest showed from ${from} to ${dateStr}, by day and page. ${WEEK_SOURCE_NOTE} After the items come the weekly Trends tables and the open Data & AI Policy dates. They are your only source. A "row" in the rules below is one such item or one table row. State nothing about the part of a text that was cut. An issue's body is its reporter's account, and a story's text is its page's own description.
 
-Write one article of 700–1000 words on what changed this week and what it means for this reader.
+Write one article of ${ARTICLE_WORDS.min}–${ARTICLE_WORDS.max} words on what changed this week and what it means for this reader.
 
 Shape:
 - No title. Open with a lede of 2–3 sentences that names the week's main developments. The lede only reports: it links two developments ("followed", "after", "ahead of", "in response to") only when a row states that link.
-- Then 3–5 sections, each under a \`## \` heading that names its subject in a plain noun phrase. Choose the sections by what mattered this week, not one per page: a section may draw on several pages and days, and a page with nothing that matters is left out. Data and AI have equal standing: neither half is the default subject, and a data development is not framed as an AI story.
-- Paragraphs of prose only. No bullet or numbered list anywhere, no bold labels, no tables, no closing summary.
+- Then ${ARTICLE_SECTIONS.min}–${ARTICLE_SECTIONS.max} sections, each under a \`## \` heading that names its subject in a plain noun phrase. Choose the sections by what mattered this week, not one per page: a section may draw on several pages and days, and a page with nothing that matters is left out. Data and AI have equal standing: neither half is the default subject, and a data development is not framed as an AI story.
+- Paragraphs of prose only. No bullet or numbered list anywhere, not for three changes or figures of one kind either: put them in sentences. No bold text, no tables, no closing summary.
 - Select. Most rows do not belong in the article. Prefer what changes what the reader does or decides (breaking changes, deprecations with a date, deadlines, changed prices or defaults, security events), a development with rows on several days, and the movements the Trends tables show in figures.
+- Rules of the EU and the Netherlands bind this reader. When the week's rows hold a decision, fine, ruling or guidance of theirs on data or AI, or a rule of theirs starts to apply within a month, tell the main ones in a section of their own.
+- Several community stories on one subject, on several days, are a development too: tell it once, with its largest stories and their points, as what their authors say and what readers voted for, never as a fact about the company. When a figure of the week concerns the same tool or company, put the two in one section, side by side: neither is the cause of the other. Such a section gives way to changes the reader must act on and to EU and Dutch rules.
 
 Facts:
 - Every factual statement rests on a row of the source and links it once, with that row's own link, on the name of the thing.
 - Nothing from your own knowledge: state nothing about a company, product, model or law that the source does not say, however well known.
 - Copy figures exactly, with their unit and their window ("in the last 7 days", "on 2026-11-15"). A rank or a change keeps the basis its row gives ("week #3", "+46% vs previous week").
 - Make a comparison ("the largest", "more than") only when one table of the source shows it. Before you state a count ("3 of the top 20", "four releases"), go through every row you count.
+- Give every date on which something starts to apply, ends or becomes a duty, with what it covers: when a row gives one date for new accounts and another for existing ones, or a limit that starts later, state each. "On or after" a date stays "on or after".
 - Give an event's date only when its row states one, and write every date as an ISO date (2026-11-30), also when the source spells it out. The date of a page is the day the digest reported the item, not the day it happened.
 - Describe a model, product, company or document in the source's words only: no "low-cost", "frontier", "flagship" or "draft" that its row does not use.
 - A description belongs to the page it comes from: a listing's or a story's text is that page's wording, not the statement of the company it describes.
@@ -939,11 +968,11 @@ Facts:
 ${articleFidelityRules}
 
 Analysis:
-- The article interprets: what a development means for this reader, how items connect, where a market moves. End each section with 1–3 sentences of interpretation.
+- The article interprets: what a development means for this reader, how items connect, where a market moves. End each section with 1–3 sentences of interpretation, of which the last says who should do what: the teams its facts concern ("teams that create tokens from CI/CD") and the step those facts call for, before the date that matters. When they call for no step, it says who should watch what.
 - Set every sentence of interpretation in *italics*, and nothing else in italics. The reader tells your reading from the reported facts by the italics alone.
-- An interpretation rests on facts stated in its own section. Word it as a reading ("this suggests", "a likely reason", "worth watching"), no stronger than its facts: one week of figures shows a movement in that week, not a lasting shift.
+- An interpretation rests on facts stated in its own section. Word it as a reading ("this suggests", "a likely reason", "worth watching"), no stronger than its facts: the figures of one week carry a reading about that week. When a figure is too thin for a reading, give none, instead of saying what it does not show.
 - Check each premise against its row before you write the reading: its date (an event dated before a change does not follow from it, and a date months away is not "this month"), its count, and its scope (a few items in two projects are not a whole market).
-- No forecast stated as certain, no advice the facts do not support, and no interpretation that needs a fact from outside the source to hold.
+- No forecast stated as certain, no advice its section's facts do not support ("audit now", "upgrade immediately"), and no interpretation that needs a fact from outside the source to hold.
 
 Style:
 - Plain words, short sentences, active voice. No hype, no scene-setting ("In a week where …"), no rhetorical questions.
@@ -951,7 +980,33 @@ Style:
 
 SOURCE
 
-${source}`;
+${source}
+
+END OF THE SOURCE
+
+Write the article now. Before you answer, check it: at most ${ARTICLE_WORDS.max} words; no list and no bold text; every start and end date of the changes you tell; each section ends in italics with who should do what.`;
+
+/**
+ * The writer's one revision of an article that breaks its format (`articleIssues`). Without the
+ * source: it may reword and cut, and `isRevisionOf` refuses a figure or link the draft does not have.
+ */
+export const buildArticleRevisionPrompt = (
+  article: string,
+  issues: string[],
+): string => `Below is "Weekly Diff", the weekly article of a digest for data and AI practitioners. Its format is wrong in ${issues.length === 1 ? "one point" : `${issues.length} points`}:
+
+${issues.map((i) => `- ${i}`).join("\n")}
+
+Put that right and change nothing else:
+- Add no fact, figure, date, link, heading or opinion. Copy what stays word for word where you can.
+- Keep every date on which something starts, ends or becomes a duty, and what it covers.
+- Keep each fact's link on the name it stands on, and the sentences of interpretation in *italics*: each section ends with them.
+
+Return the whole article, and nothing else.
+
+ARTICLE
+
+${article}`;
 
 // ---------------------------------------------------------------------------
 // Trends: Models
@@ -979,6 +1034,7 @@ export function buildHfSummariesPrompt(rows: Numbered<HfRow>[], dateStr: string)
 ${list}
 
 ${summaryLine("one sentence")}: what the model is, from its task, size, license and name only (e.g. "27B image-text-to-text model, Apache-2.0 license."). You have no model card: say nothing else about it.
+- Keep both sizes of a model that has two: "35B (56B in its files)" is "35B image-text-to-text model (56B in its files)".
 - No use the task does not name (not "style transfer" for image-to-image) and no quality or speed word ("high-quality", "sophisticated", "efficient", "powerful").
 - Never name a base model, architecture, family or version the model's name does not state.
 - No likes, download or rank figures: the table shows them.

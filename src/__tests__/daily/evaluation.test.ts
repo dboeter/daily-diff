@@ -22,3 +22,22 @@ it("flags the duplicated 2026-12-18 TikTok fine paragraph and accepts a merged o
   expect(evaluateEdition("2026-12-18", duplicated).map((r) => r.pass)).toEqual([true, true, false, false]);
   expect(evaluateEdition("2026-12-18", merged).map((r) => r.pass)).toEqual([true, true, true, true]);
 });
+
+it("flags a maker's page credited to the forum, not a post on the forum itself", () => {
+  const post = "A Hacker News item describes querying local Git history with DuckDB SQL.";
+  const page = "A Hacker News item describes Thinking Machines' new Inkling Interaction model.";
+  const passes = (...paragraphs: string[]) =>
+    evaluateEdition("2026-12-27", ["# Today", ...paragraphs].join("\n\n"))[0]?.pass;
+  expect(passes(post, "Thinking Machines says its new model is full-duplex.")).toBe(true);
+  expect(passes(post, page)).toBe(false);
+});
+
+it.each([
+  ["A Hacker News report says Anthropic describes Claude Opus 5.6 and Sonnet 5.6.", false],
+  ["A Hacker News item with 1.2k points covers Opus 5.6.", false],
+  ["Anthropic's Claude Opus 5.6, reported on Hacker News, is out.", false],
+  ["A Hacker News story criticises Anthropic's rate limits.", true],
+  ["A Hacker News story is about rate limits. Anthropic launched Opus 5.6.", true],
+])("looks for the credited story within one sentence: %s", (text, expected) => {
+  expect(evaluateEdition("2026-12-25", `# Today\n\n${text}`)[0]?.pass).toBe(expected);
+});

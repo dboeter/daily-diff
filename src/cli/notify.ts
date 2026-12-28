@@ -2,13 +2,16 @@
  * Notifications — reads manifest.json and sends the latest day's edition (daily.md) as a Telegram
  * message and a Teams card. On a day without an edition, Telegram gets links to the reports with
  * their highlights, and Teams the two data pages' highlights. Both carry the day's security banner lines (`highlights.json`'s banner key), Teams only those its readers use.
- * Each channel skips silently if its secrets are not set.
+ * Each channel skips silently if its secrets are not set. An edition ends with the question whether it
+ * was useful, linked to its GitHub issue (`publish-issues.ts` opens it first), where a reader can react.
  *
  * Env vars:
  *   TELEGRAM_BOT_TOKEN  — bot token from @BotFather
  *   TELEGRAM_CHAT_ID    — channel/group/user chat ID
  *   TEAMS_WEBHOOK_URL   — Teams Workflows "When a Teams webhook request is received" URL
  *   PAGES_URL           — GitHub Pages base URL (defaults to the public deployment)
+ *   DIGEST_REPO         — owner/repo of the edition's issue; without it the question is left out
+ *   GITHUB_TOKEN        — token to find that issue
  */
 
 import fs from "node:fs";
@@ -30,10 +33,11 @@ import {
   type ReportId,
 } from "../core/strings.ts";
 import { sleep } from "../core/date.ts";
+import { findIssueUrl } from "../core/github.ts";
 import { FETCH_TIMEOUT_MS } from "../core/http.ts";
 import type { ComingUpEntry } from "../reports/coming-up.ts";
 import type { ReportHighlights } from "../reports/prompts-pages.ts";
-import type { BannerLine } from "../security/banner.ts";
+import { bannerOf, type BannerLine } from "../security/banner.ts";
 import type { About } from "../security/stories.ts";
 import { MANIFEST_FILE, absoluteUrl, readDaily } from "./manifest.ts";
 
@@ -65,8 +69,6 @@ function gutterLine(h: string, format: (s: string) => string = (s) => s): string
 }
 
 const COMING_UP_MAX = 5;
-
-const isText = (v: unknown): v is string => typeof v === "string";
 
 /** A stretch of an edition's text in one style. */
 interface Run {
@@ -162,16 +164,6 @@ function dailyTitle(markdown: string, pagesUrl: string): string | undefined {
   );
 }
 
-/** `highlights.json`'s banner lines (`SECURITY.bannerKey`); none when absent, a malformed line left out. */
-export function bannerOf(file: unknown): BannerLine[] {
-  const lines = (file as Record<string, unknown> | null)?.[SECURITY.bannerKey];
-  if (!Array.isArray(lines)) return [];
-  return lines.filter((l): l is BannerLine => {
-    const b = l as Partial<BannerLine> | null;
-    return !!b && [b.id, b.title, b.url, b.source, b.date, b.about].every(isText);
-  });
-}
-
 /**
  * The banner lines the Teams post carries: about an AI lab (a lab's own product included) or a data
  * platform or tool (maintainer, 2026-11-13 and 11-14). Its colleagues use those; another AI tool's
@@ -235,7 +227,8 @@ function postTelegram(text: string): Promise<Response> {
 }
 
 const telegramBannerLine = (b: BannerLine): string =>
-  `${SECURITY.bannerMarker}<a href="${escapeHtml(b.url)}">${escapeHtml(b.title)}</a> · ${escapeHtml(b.source)} · ${b.date}`;
+  `${SECURITY.bannerMarker}<a href="${escapeHtml(b.url)}">${escapeHtml(b.title)}</a> · ${escapeHtml(b.source)} · ${b.date}` +
+  (b.advice ? `\n${escapeHtml(b.advice)}` : "");
 
 function telegramRun({ text, bold, italic, url }: Run): string {
   let html = escapeHtml(text);
@@ -252,7 +245,8 @@ const telegramLength = (html: string): number => decodeEntities(html.replace(/<[
 
 /**
  * The day's edition as a Telegram message: every banner line, the edition, then links to the
- * overview and the day's weekly reports, which the edition does not cover. An edition too long for
+ * overview and the day's weekly reports, which the edition does not cover, and the question whether it
+ * was useful with a link to `issueUrl`. An edition too long for
  * one message is cut after a whole paragraph and says so in its overview link. Null when no
  * paragraph can be shown: the caller sends `buildMessage` instead.
  */
@@ -262,6 +256,7 @@ export function buildDailyMessage(
   reports: string[],
   pagesUrl?: string,
   banner: BannerLine[] = [],
+  issueUrl: string | null = null,
 ): string | null {
   const PAGES_URL = resolvePagesUrl(pagesUrl);
   const blocks = dailyBlocks(daily, PAGES_URL);
@@ -280,6 +275,11 @@ export function buildDailyMessage(
         ...weekly,
         `<a href="${PAGES_URL}/feed.xml">RSS</a>`,
       ].join("  ·  "),
+      ...(issueUrl
+        ? [
+            `${DAILY_EDITION.feedback.question} <a href="${escapeHtml(issueUrl)}">${DAILY_EDITION.feedback.link}</a>`,
+          ]
+        : []),
     ].join("\n\n");
   const shown = fitBlocks(blocks, (b) => telegramLength(render(b)) <= TELEGRAM_MAX_CHARS);
   return shown.length ? render(shown) : null;
@@ -342,7 +342,7 @@ const highlightsOf = (highlights: ReportHighlights | null, id: ReportId) =>
  * one Adaptive Card (connectors/teams, "Microsoft Teams - Webhook": contentUrl
  * must be null). Version 1.2 matches Microsoft's webhook samples and is the
  * first with RichTextBlock. It opens with the banner lines Teams carries (`teamsBanner`), each title
- * a link (a TextRun's `selectAction`).
+ * a link (a TextRun's `selectAction`), each with its advice in a block below it.
  */
 function teamsMessage<Content, Action>(
   date: string,
@@ -363,20 +363,31 @@ function teamsMessage<Content, Action>(
           body: [
             { type: "TextBlock", text: WORDMARK, isSubtle: true, size: "Small", wrap: true },
             { type: "TextBlock", text: date, isSubtle: true, spacing: "None", wrap: true },
-            ...teamsBanner(banner).map((b, i) => ({
-              type: "RichTextBlock",
-              ...(i === 0 ? { spacing: "Medium" } : {}),
-              inlines: [
-                { type: "TextRun", text: SECURITY.bannerMarker, weight: "Bolder" },
-                {
-                  type: "TextRun",
-                  text: b.title,
-                  weight: "Bolder",
-                  selectAction: { type: "Action.OpenUrl", url: b.url },
-                },
-                { type: "TextRun", text: ` · ${b.source} · ${b.date}`, isSubtle: true },
-              ],
-            })),
+            ...teamsBanner(banner).flatMap((b, i) => [
+              {
+                type: "RichTextBlock",
+                ...(i === 0 ? { spacing: "Medium" } : {}),
+                inlines: [
+                  { type: "TextRun", text: SECURITY.bannerMarker, weight: "Bolder" },
+                  {
+                    type: "TextRun",
+                    text: b.title,
+                    weight: "Bolder",
+                    selectAction: { type: "Action.OpenUrl", url: b.url },
+                  },
+                  { type: "TextRun", text: ` · ${b.source} · ${b.date}`, isSubtle: true },
+                ],
+              },
+              ...(b.advice
+                ? [
+                    {
+                      type: "RichTextBlock",
+                      spacing: "None",
+                      inlines: [{ type: "TextRun", text: b.advice }],
+                    },
+                  ]
+                : []),
+            ]),
             ...content,
           ],
           actions,
@@ -401,10 +412,17 @@ const teamsBlock = ({ heading, runs }: Block) => ({
 });
 
 /**
- * The day's edition as a Teams card that opens the overview, cut after a whole paragraph when it is
- * too large for the webhook. Null when no paragraph can be shown: the caller sends `buildTeamsCard`.
+ * The day's edition as a Teams card that opens the overview, with a button that asks at `issueUrl`
+ * whether it was useful, cut after a whole paragraph when it is too large for the webhook. Null when no
+ * paragraph can be shown: the caller sends `buildTeamsCard`.
  */
-export function buildDailyCard(date: string, daily: string, pagesUrl?: string, banner: BannerLine[] = []) {
+export function buildDailyCard(
+  date: string,
+  daily: string,
+  pagesUrl?: string,
+  banner: BannerLine[] = [],
+  issueUrl: string | null = null,
+) {
   const PAGES_URL = resolvePagesUrl(pagesUrl);
   const blocks = dailyBlocks(daily, PAGES_URL);
   const headline = dailyTitle(daily, PAGES_URL);
@@ -417,6 +435,15 @@ export function buildDailyCard(date: string, daily: string, pagesUrl?: string, b
         title: overviewLabel(shown.length < blocks.length),
         url: `${PAGES_URL}/#${date}`,
       },
+      ...(issueUrl
+        ? [
+            {
+              type: "Action.OpenUrl",
+              title: `${DAILY_EDITION.feedback.question} ${DAILY_EDITION.feedback.link}`,
+              url: issueUrl,
+            },
+          ]
+        : []),
     ]);
   const shown = fitBlocks(blocks, (b) => Buffer.byteLength(JSON.stringify(render(b))) <= TEAMS_MAX_BYTES);
   return shown.length ? render(shown) : null;
@@ -478,10 +505,11 @@ export async function sendTeams(
   highlights: ReportHighlights | null,
   banner: BannerLine[] = [],
   daily: string | null = null,
+  issueUrl: string | null = null,
 ): Promise<void> {
   const webhookUrl = process.env["TEAMS_WEBHOOK_URL"] ?? "";
   if (!webhookUrl) return;
-  const dailyCard = daily ? buildDailyCard(date, daily, undefined, banner) : null;
+  const dailyCard = daily ? buildDailyCard(date, daily, undefined, banner, issueUrl) : null;
   if (
     !dailyCard &&
     !TEAMS_REPORT_IDS.some((id) => highlightsOf(highlights, id)) &&
@@ -511,6 +539,16 @@ export async function sendTeams(
   const summaryPath = process.env["GITHUB_STEP_SUMMARY"];
   if (summaryPath) {
     fs.appendFileSync(summaryPath, `⚠️ **Teams notification failed** — ${error}\n`, "utf-8");
+  }
+}
+
+/** The issue of the day's edition; null, and logged, when it cannot be found: the message matters more. */
+export async function feedbackUrl(date: string): Promise<string | null> {
+  try {
+    return await findIssueUrl([DAILY_EDITION.issueTitle(date)], DAILY_EDITION.issueLabel);
+  } catch (err) {
+    console.error(`[notify] No feedback link: ${err instanceof Error ? err.message : err}`);
+    return null;
   }
 }
 
@@ -556,9 +594,10 @@ async function main(): Promise<void> {
   }
 
   const daily = readDaily(date);
+  const issueUrl = daily ? await feedbackUrl(date) : null;
 
   // Teams first: it never throws, so a Telegram failure cannot skip it.
-  await sendTeams(date, highlights, banner, daily);
+  await sendTeams(date, highlights, banner, daily, issueUrl);
 
   if (!process.env["TELEGRAM_BOT_TOKEN"]) {
     console.log("[notify] TELEGRAM_BOT_TOKEN not set — skipping.");
@@ -570,7 +609,7 @@ async function main(): Promise<void> {
   }
 
   const text =
-    (daily && buildDailyMessage(date, daily, reports, undefined, banner)) ||
+    (daily && buildDailyMessage(date, daily, reports, undefined, banner, issueUrl)) ||
     buildMessage(date, reports, undefined, highlights, comingUp, banner);
 
   console.log(`[notify] Sending Telegram message for ${date} (${reports.length} reports)…`);

@@ -26,6 +26,7 @@ import { hfDescription, hfKeys, type HfRow } from "../sources/huggingface.ts";
 import type { PolicyItem } from "../policy/items.ts";
 import type { KeptVendorItem } from "../data/relevance.ts";
 import type { VendorAction } from "../data/vendors.ts";
+import type { Advisory } from "../data/advisories.ts";
 import { daysBefore } from "../core/date.ts";
 import type { CommunityRow } from "../data/community.ts";
 import { linkKey, type StoryRow } from "../spotted/pool.ts";
@@ -235,17 +236,18 @@ function withHotIssueLinks(section: string, g: ProjectGroup): string {
 /**
  * A news link in one form, written by code: a bare news URL in the section becomes
  * `[<title>](<url>)`. The prompt asks for a Markdown link, but most News bullets of 2026-10-20 to
- * 10-31 ended in a bare URL (15 of 24), next to linked ones on the same page.
+ * 10-31 ended in a bare URL (15 of 24), next to linked ones on the same page. A link around the prompt's
+ * "[<source>] <title>" gets that form too: on 2026-12-12 and 12-25 it had no opening bracket of its own.
  */
 function withNewsLinks(section: string, g: ProjectGroup): string {
   const a = projectOf(section, g);
   return (a?.news ?? []).reduce((text, n) => {
-    // A trending repo's title is "owner/repo — description": the repo names the link.
-    const label = (n.source === "GitHub Trending" ? n.title.split(" — ")[0]! : n.title).replace(/[[\]]/g, "");
+    const label = n.title.replace(/[[\]]/g, "");
     // Bare: not a Markdown link's text or target, an autolink or code, and not the start of a longer
     // URL ("x.html" continues "x"). A URL in plain parentheses is bare too.
     const bare = new RegExp(`(?<![[<\`]|\\]\\()${escapeRegex(n.url)}(?![\\w/?#=&%\`-]|\\.\\w)`, "g");
-    return text.replace(bare, () => `[${label}](${n.url})`);
+    const withSource = new RegExp(`\\[?${escapeRegex(`[${n.source}] ${n.title}](${n.url})`)}`, "g");
+    return text.replace(withSource, () => `[${label}](${n.url})`).replace(bare, () => `[${label}](${n.url})`);
   }, section);
 }
 
@@ -736,13 +738,12 @@ export function unconfirmedClaims(rows: StoryRow[], groups: ProjectGroup[]): NoH
 /**
  * The community stories matched as a project's News that show only a title: the lead agents
  * Highlight of 2026-11-09, "Goldman Sachs is pulling Claude Code from its bankers and traders",
- * was one. A news item without an `id` is the project's own repo on GitHub Trending, whose
- * title is the project's name.
+ * was one.
  */
 export function titleOnlyNews(groups: ProjectGroup[]): NoHighlightRow[] {
   return groups
     .flatMap((g) => g.activities.flatMap((a) => a.news))
-    .filter((n) => n.id !== undefined && !n.description?.trim())
+    .filter((n) => !n.description?.trim())
     .map((n) => ({ name: n.title, url: n.url, story: true }));
 }
 
@@ -878,17 +879,45 @@ export function renderReleaseTable(rows: Numbered<ReleaseRow>[], summaries: Map<
  * The data report's Action required section: the open end dates (on or after
  * `dateStr`), nearest first. Empty when none is open.
  */
-export function renderVendorActions(actions: Record<string, VendorAction>, dateStr: string): string {
-  const rows = Object.values(actions)
-    .filter((a) => a.date >= dateStr)
-    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title))
+export function renderVendorActions(
+  actions: Record<string, VendorAction>,
+  dateStr: string,
+  /** The ids of the notes this report shows for the first time: their rows are marked. */
+  newIds: ReadonlySet<string> = new Set(),
+): string {
+  const rows = Object.entries(actions)
+    .filter(([, a]) => a.date >= dateStr)
+    .sort(([, a], [, b]) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title))
     .map(
-      (a) =>
-        `| ${a.date} | [${vendorTitleLabel(a.title)}](${cell(a.link)}) | ${cell(a.source)} | ${cell(a.summary ?? "—")} |`,
+      ([id, a]) =>
+        `| ${a.date} | ${newIds.has(id) ? `${DATA_REPORT.newMarker} ` : ""}[${vendorTitleLabel(a.title)}](${cell(a.link)}) | ` +
+        `${cell(a.source)} | ${cell(a.summary ?? "—")} |`,
     );
   return rows.length
     ? `## ${DATA_REPORT.actionHeading}\n\n${DATA_REPORT.actionTableHeader}\n${rows.join("\n")}`
     : "";
+}
+
+/** Rows the table shows; a package's burst (Airflow published 12 at once on 2026-08-12) goes on as links. */
+const MAX_ADVISORY_ROWS = 5;
+
+/** A data page's Security advisories section, in the given order (most severe first). Empty without one. */
+export function renderAdvisories(advisories: Advisory[]): string {
+  if (!advisories.length) return "";
+  const link = (a: Advisory) =>
+    `${SECURITY.marker}[${vendorTitleLabel(a.title)}](${cell(a.url)}) (${a.number})`;
+  const rows = advisories
+    .slice(0, MAX_ADVISORY_ROWS)
+    .map(
+      (a) =>
+        `| ${a.date} | ${link(a)} | ${a.severity[0]?.toUpperCase()}${a.severity.slice(1)} | ${cell(a.step)} |`,
+    );
+  const rest = advisories.slice(MAX_ADVISORY_ROWS).map(link);
+  return [
+    `## ${DATA_REPORT.advisoryHeading}`,
+    `${DATA_REPORT.advisoryTableHeader}\n${rows.join("\n")}`,
+    ...(rest.length ? [`*${DATA_REPORT.alsoNew}* ${rest.join(" · ")}`] : []),
+  ].join("\n\n");
 }
 
 /**
@@ -973,7 +1002,7 @@ const claimLabel = (r: Pick<StoryRow, "security">): string =>
 /**
  * A page's Spotted section (or Trends' Most discussed, under `heading`): each
  * story linked to its article, its discussion linked with its counts, and the
- * summary for its own number (else its description, truncated). A Date column
+ * summary for its own number (else its text, truncated). A Date column
  * (the publish date, UTC) opens it when every row has one: a Spotted row may be
  * up to SPOTTED_MAX_AGE_DAYS old; a Most discussed row, from the log, has none.
  * Empty when the page has no rows.
@@ -989,7 +1018,7 @@ export function renderSpottedTable(
     (r) =>
       `| ${dated ? `${(r.published ?? "").slice(0, 10)} | ` : ""}${storyLink(r)}${alsoText(r.also)} | ${SPOTTED.sources[r.source]} | ` +
       `[${SPOTTED.counts(r.source, r.points, r.comments)}](${cell(r.discussionUrl)}) | ` +
-      `${claimLabel(r)}${cell(summaryText(summaries, { n: r.n, description: r.description ?? "" }))} |`,
+      `${claimLabel(r)}${cell(summaryText(summaries, { n: r.n, description: r.opening ?? r.description ?? "" }))} |`,
   );
   return `## ${heading}\n\n${dated ? SPOTTED.datedTableHeader : SPOTTED.tableHeader}\n${lines.join("\n")}`;
 }

@@ -5,7 +5,7 @@ import type { HotIssue } from "../../core/hot-issues.ts";
 import type { Story } from "../../spotted/pool.ts";
 import type { LabsFetchResult } from "../../sources/labs.ts";
 import type { ModelCatalog } from "../../sources/openrouter.ts";
-import type { TrendingRepo } from "../../trending/compose.ts";
+import type { Advisory } from "../../data/advisories.ts";
 import type { CommunityPost } from "../../data/community.ts";
 import type { PolicyItem } from "../../policy/items.ts";
 import type { VendorItem } from "../../data/vendors.ts";
@@ -62,6 +62,7 @@ const labs: LabsFetchResult[] = [
     ],
     totalDiscovered: 400,
     fetchSuccess: true,
+    missed: [],
   },
 ];
 
@@ -77,16 +78,6 @@ const catalog: ModelCatalog = {
     },
   ],
   stealth: [{ id: "openrouter/bunny", name: "Bunny Alpha", created: "2026-11-03", expires: "2026-11-20" }],
-};
-
-const trendingRepo: TrendingRepo = {
-  fullName: "someone/agent-kit",
-  description: "A kit for agents.",
-  language: "TypeScript",
-  periodStars: 300,
-  totalStars: 5000,
-  forks: 40,
-  url: "https://github.com/someone/agent-kit",
 };
 
 const post: CommunityPost = {
@@ -143,12 +134,12 @@ const sources: CandidateSources = {
   stories: [story],
   labs,
   catalog,
-  trending: [trendingRepo],
   posts: [post],
   pageOfPost: () => "data-stack",
   policy: [policyItem],
   vendor: [vendorItem],
   actions: {},
+  advisories: [],
   modelsState: null,
   dateStr: "2026-11-05",
 };
@@ -159,17 +150,41 @@ const nothing: CandidateSources = {
   stories: [],
   labs: [],
   catalog: null,
-  trending: [],
   posts: [],
   pageOfPost: () => "data-stack",
   policy: [],
   vendor: [],
   actions: {},
+  advisories: [],
   modelsState: null,
   dateStr: "2026-11-05",
 };
 
 describe("buildCandidates", () => {
+  it("lists a new security advisory on its data page, with what to do as its text", () => {
+    const advisory: Advisory = {
+      id: "advisory:GHSA-1",
+      page: "data-stack",
+      title: "Airflow leaks secrets",
+      url: "https://github.com/advisories/GHSA-1",
+      number: "CVE-2026-1",
+      date: "2026-11-05",
+      severity: "high",
+      step: "Update apache-airflow to 3.2.2.",
+    };
+    expect(buildCandidates({ ...nothing, advisories: [advisory] })).toEqual([
+      {
+        page: "data-stack",
+        kind: "advisory",
+        source: "GitHub Advisory Database",
+        title: "Airflow leaks secrets (CVE-2026-1, high)",
+        url: "https://github.com/advisories/GHSA-1",
+        published: "2026-11-05",
+        text: "Update apache-airflow to 3.2.2.",
+      },
+    ]);
+  });
+
   it("lists one candidate per fetched item, each kind on its page", () => {
     expect(buildCandidates(sources)).toEqual([
       {
@@ -246,15 +261,6 @@ describe("buildCandidates", () => {
         text: "",
       },
       {
-        page: "ai-agents",
-        kind: "trending-repo",
-        source: "GitHub Trending",
-        title: "someone/agent-kit",
-        url: "https://github.com/someone/agent-kit",
-        published: "2026-11-05",
-        text: "A kit for agents.",
-      },
-      {
         page: "data-stack",
         kind: "community-post",
         source: "DuckDB blog",
@@ -310,12 +316,14 @@ describe("buildCandidates", () => {
     expect(out.map((c) => c.url)).toEqual(["https://openrouter.ai/o/a-pro", "https://openrouter.ai/o/b"]);
   });
 
-  it("gives a story with only an article opening that opening as its text, as its summary was written from it", () => {
-    const opened: Story = { ...story, description: undefined, opening: "The first lines." };
-    const [candidate] = buildCandidates({ ...sources, agents: [], data: [], stories: [opened] }).filter(
-      (c) => c.kind === "story",
-    );
-    expect(candidate!.text).toBe("The first lines.");
+  it("gives a story with an article opening that opening as its text, as its summary was written from it", () => {
+    const textOf = (opened: Story) => buildCandidates({ ...nothing, stories: [opened] }).map((c) => c.text);
+    expect(textOf({ ...story, description: undefined, opening: "The first lines." })).toEqual([
+      "The first lines.",
+    ]);
+    expect(textOf({ ...story, description: "A slogan.", opening: "The first lines." })).toEqual([
+      "The first lines.",
+    ]);
   });
 
   it("collapses whitespace and cuts the text to 1500 characters", () => {
@@ -352,7 +360,7 @@ describe("buildCandidates", () => {
 
   it("gives every candidate the same seven fields, a story also its discussion, with no score, verdict or count", () => {
     const out = buildCandidates(sources);
-    expect(out).toHaveLength(12);
+    expect(out).toHaveLength(11);
     for (const c of out) {
       const fields = ["kind", "page", "published", "source", "text", "title", "url"];
       expect(Object.keys(c).sort()).toEqual(c.kind === "story" ? [...fields, "discussion"].sort() : fields);

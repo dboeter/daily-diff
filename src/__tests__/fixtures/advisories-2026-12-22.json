@@ -1,0 +1,192 @@
+[
+  {
+    "cve_id": "CVE-2026-86600",
+    "description": "In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake for its remaining lifetime in accounts where that workload identity is already registered. On Azure, the token audience is also taken from connection configuration. Combined with an attacker-controlled host, the driver can request a Managed Identity access token scoped to a non-Snowflake Azure resource and deliver it to the attacker. That path is the only case in which impact extends beyond Snowflake; it is bounded by the token lifetime and the managed identity’s permissions. Successful exploitation requires WORKLOAD_IDENTITY authentication on a workload that already has an ambient cloud identity. Patched driver versions restrict this authenticator to recognized Snowflake hosts. Users must manually upgrade.",
+    "ghsa_id": "GHSA-q57w-g8rw-8595",
+    "github_reviewed_at": "2026-12-22T19:45:53Z",
+    "html_url": "https://github.com/advisories/GHSA-q57w-g8rw-8595",
+    "published_at": "2026-12-22T19:45:53Z",
+    "severity": "high",
+    "summary": "Snowflake drivers: Workload identity attestation generated before login host validation",
+    "vulnerabilities": [
+      {
+        "first_patched_version": "3.3.0",
+        "package": {
+          "ecosystem": "npm",
+          "name": "snowflake-sdk"
+        },
+        "vulnerable_version_range": ">= 2.1.1, < 3.3.0"
+      },
+      {
+        "first_patched_version": "4.7.3",
+        "package": {
+          "ecosystem": "pip",
+          "name": "snowflake-connector-python"
+        },
+        "vulnerable_version_range": ">= 3.14.1, < 4.7.3"
+      },
+      {
+        "first_patched_version": "4.3.4",
+        "package": {
+          "ecosystem": "maven",
+          "name": "net.snowflake:snowflake-jdbc"
+        },
+        "vulnerable_version_range": ">= 3.24.0, < 4.3.4"
+      },
+      {
+        "first_patched_version": "4.3.4",
+        "package": {
+          "ecosystem": "maven",
+          "name": "net.snowflake:snowflake-jdbc-thin"
+        },
+        "vulnerable_version_range": ">= 3.24.0, < 4.3.4"
+      },
+      {
+        "first_patched_version": "4.3.4",
+        "package": {
+          "ecosystem": "maven",
+          "name": "net.snowflake:snowflake-jdbc-fips"
+        },
+        "vulnerable_version_range": ">= 3.24.0, < 4.3.4"
+      },
+      {
+        "first_patched_version": null,
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/snowflakedb/gosnowflake"
+        },
+        "vulnerable_version_range": ">= 1.15.0, <= 1.19.1"
+      },
+      {
+        "first_patched_version": "6.1.0",
+        "package": {
+          "ecosystem": "nuget",
+          "name": "Snowflake.Data"
+        },
+        "vulnerable_version_range": ">= 4.7.0, < 6.1.0"
+      },
+      {
+        "first_patched_version": "2.2.0",
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/snowflakedb/gosnowflake/v2"
+        },
+        "vulnerable_version_range": "< 2.2.0"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": null,
+    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-q57w-g8rw-8595. This link is maintained to preserve external references.\n\n## Original Description\n\nIn affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake for its remaining lifetime in accounts where that workload identity is already registered. On Azure, the token audience is also taken from connection configuration. Combined with an attacker-controlled host, the driver can request a Managed Identity access token scoped to a non-Snowflake Azure resource and deliver it to the attacker. That path is the only case in which impact extends beyond Snowflake; it is bounded by the token lifetime and the managed identity’s permissions. Successful exploitation requires WORKLOAD_IDENTITY authentication on a workload that already has an ambient cloud identity. Patched driver versions restrict this authenticator to recognized Snowflake hosts. Users must manually upgrade.",
+    "ghsa_id": "GHSA-fhj9-24fm-m53p",
+    "github_reviewed_at": "2026-12-22T19:45:35Z",
+    "html_url": "https://github.com/advisories/GHSA-fhj9-24fm-m53p",
+    "published_at": "2026-09-08T18:31:52Z",
+    "severity": "high",
+    "summary": "Duplicate Advisory: Workload identity attestation generated before login host validation in Snowflake drivers",
+    "vulnerabilities": [
+      {
+        "first_patched_version": null,
+        "package": {
+          "ecosystem": "pip",
+          "name": "snowflake-connector-python"
+        },
+        "vulnerable_version_range": ">= 3.14.1, < 4.7.3"
+      }
+    ],
+    "withdrawn_at": "2026-12-22T19:45:35Z"
+  },
+  {
+    "cve_id": "CVE-2026-150441",
+    "description": "MLflow from 3.7.0 before 3.18.0 contains an authorization bypass vulnerability that allows authenticated users to read trace data from unauthorized experiments by overwriting the mlflow.artifactLocation trace tag. Attackers can use set-trace-tag endpoints to point their own trace's tag at another trace's artifact location, causing get-trace-artifact to return that trace's data and attachments.",
+    "ghsa_id": "GHSA-28fh-3wp4-rx6v",
+    "github_reviewed_at": "2026-12-22T00:24:12Z",
+    "html_url": "https://github.com/advisories/GHSA-28fh-3wp4-rx6v",
+    "published_at": "2026-12-11T21:32:53Z",
+    "severity": "high",
+    "summary": "MLflow has authorization bypass through writable mlflow.artifactLocation trace tag",
+    "vulnerabilities": [
+      {
+        "first_patched_version": "3.18.0",
+        "package": {
+          "ecosystem": "pip",
+          "name": "mlflow-skinny"
+        },
+        "vulnerable_version_range": ">= 3.7.0, < 3.18.0"
+      },
+      {
+        "first_patched_version": "3.18.0",
+        "package": {
+          "ecosystem": "pip",
+          "name": "mlflow"
+        },
+        "vulnerable_version_range": ">= 3.7.0, < 3.18.0"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-120506",
+    "description": "Out-of-bounds write in the compact serializer of orjson. In affected releases through 3.11.9 the flaw is in Formatter::end_array; in versions 3.12.0 and 3.13.0 it is in CompactFormatter::array_close. Affected versions include orjson 3.10.6 through 3.13.0 on all platforms, together with certain 3.8.x wheels published on PyPI: 3.8.4 through 3.8.9 on macOS and glibc-based Linux (manylinux), 3.8.4 through 3.8.6 on musl-based Linux (musllinux), and 3.8.4 and 3.8.6 on Windows. In versions 3.10.6 through 3.13.0 the buffer-capacity checks performed before writing each closing ] are implemented as debug_assert! calls, which are compiled out in release builds and provide no protection; the affected 3.8.x wheels omit the capacity check entirely. When nested JSON arrays are serialized, they can consume the pre-reserved buffer space, causing closing brackets to be written beyond the allocated buffer boundary and producing a heap buffer overflow.",
+    "ghsa_id": "GHSA-x24x-6cph-g679",
+    "github_reviewed_at": "2026-12-22T00:23:40Z",
+    "html_url": "https://github.com/advisories/GHSA-x24x-6cph-g679",
+    "published_at": "2026-12-08T18:33:23Z",
+    "severity": "critical",
+    "summary": "orjson: compact serializer can write past the output buffer when closing nested arrays",
+    "vulnerabilities": [
+      {
+        "first_patched_version": null,
+        "package": {
+          "ecosystem": "pip",
+          "name": "orjson"
+        },
+        "vulnerable_version_range": ">= 3.10.6, <= 3.13.0"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-111189",
+    "description": "Affects orjson 3.5.0 through 3.13.0. orjson.loads() reads the buffer address and length from a C-contiguous memoryview without checking whether the view has been released. If an application erroneously passes a released view after its backing storage has been freed, the decoder reads through a dangling pointer. This can crash the process or, if the allocator has reused the storage for another request, disclose that request’s data to the caller.\n\nUnfixed in upstream orjson as of 3.13.0. We are not aware of evidence of exploitation in the wild.",
+    "ghsa_id": "GHSA-xx49-6mph-j9xm",
+    "github_reviewed_at": "2026-12-22T00:23:06Z",
+    "html_url": "https://github.com/advisories/GHSA-xx49-6mph-j9xm",
+    "published_at": "2026-12-10T15:32:42Z",
+    "severity": "medium",
+    "summary": "orjson: Use-after-free in orjson.loads() when decoding a released memoryview",
+    "vulnerabilities": [
+      {
+        "first_patched_version": null,
+        "package": {
+          "ecosystem": "pip",
+          "name": "orjson"
+        },
+        "vulnerable_version_range": ">= 3.5.0, <= 3.13.0"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-69148",
+    "description": "### Affected / Patched\nAffected: MLflow deployments using the built-in basic-auth plugin, before 3.15.0. Fixed in **3.15.0** — `CreateModelVersion` now requires READ permission on the source `run_id`/`model_id` (https://github.com/mlflow/mlflow/pull/24293).\n\n\n### Summary\n\nThe `_validate_source_run` and `_validate_source_model` functions in `mlflow/server/handlers.py` verify that a model version source path is within the artifact directory of a specified run or logged model, but do not check whether the caller has READ permission on that run or model. An authenticated MLflow user can therefore reference another user's run_id in `CreateModelVersion`, creating a model version whose artifact URI points at the victim's artifact directory. If the calling user has MANAGE permission on the registered model (which they do after creation), they can then read arbitrary files from the victim's artifact directory via `GET /model-versions/get-artifact`, bypassing the experiment-level READ permission gate on `GET /get-artifact`.\n\n### Details\n\n`POST /api/2.0/mlflow/model-versions/create` is protected: the caller must have UPDATE permission on the registered model. However, the source/run_id validation performed inside `_validate_source_run` only verifies path containment, not caller authorization:\n\n```python\n# mlflow/server/handlers.py  _validate_source_run()\ndef _validate_source_run(source: str, run_id: str) -> None:\n    if is_local_uri(source):\n        if run_id:\n            store = _get_tracking_store()\n            run = store.get_run(run_id)          # <-- no permission check on run_id\n            source = pathlib.Path(local_file_uri_to_path(source)).resolve()\n            if is_local_uri(run.info.artifact_uri):\n                run_artifact_dir = pathlib.Path(...).resolve()\n                if run_artifact_dir in [source, *source.parents]:\n                    return                       # validation passes\n        raise MlflowException(...)\n```\n\nAfter creation, the model version's `source` and `run_id` point at the victim's artifact directory. The caller can read files from that directory via the model version artifact handler, which derives the artifact path from the stored `source`:\n\n```\nGET /model-versions/get-artifact?name=<model>&version=<v>&path=<file>\n```\n\nThis bypass matters in deployments where experiment-level permissions are explicitly restricted -- i.e., where the default_permission is NO_PERMISSIONS or the target experiment has no grant for the attacker. Without the bypass, `GET /get-artifact` for the victim's run would return 403; via the model version artifact handler it returns 200.\n\n### PoC\n\nPrerequisites: MLflow v3.13.0, `--app-name basic-auth`, default_permission=NO_PERMISSIONS (or alice's experiment restricted). Alice owns experiment 2 and run ALICE_RUN_ID. Bob owns experiment 4. Bob has READ on his own resources but NOT on alice's experiment.\n\n1. Alice uploads a private file:\n\n```bash\n# file is at /mlruns/2/ALICE_RUN_ID/artifacts/secret_weights.txt\necho \"ALICE_SECRET_MODEL_WEIGHTS=0.42\" > secret_weights.txt\n```\n\n2. Bob directly tries to read alice's artifact -- blocked:\n\n```\nGET /get-artifact?run_id=ALICE_RUN_ID&path=secret_weights.txt HTTP/1.1\nAuthorization: Basic <bob credentials>\n```\n\nResponse: HTTP 403 (when alice's experiment is private)\n\n3. Bob creates a model version referencing alice's run_id as source anchor:\n\n```\nPOST /api/2.0/mlflow/model-versions/create HTTP/1.1\nAuthorization: Basic <bob credentials>\nContent-Type: application/json\n\n{\"name\":\"bob-model\",\"source\":\"/mlruns/2/ALICE_RUN_ID/artifacts\",\"run_id\":\"ALICE_RUN_ID\"}\n```\n\nResponse: HTTP 200\n```json\n{\"model_version\":{\"name\":\"bob-model\",\"version\":\"1\",\"source\":\"/mlruns/2/ALICE_RUN_ID/artifacts\",\"run_id\":\"ALICE_RUN_ID\"}}\n```\n\n4. Bob reads alice's private file via the model version artifact handler:\n\n```\nGET /model-versions/get-artifact?name=bob-model&version=1&path=secret_weights.txt HTTP/1.1\nAuthorization: Basic <bob credentials>\n```\n\nResponse: HTTP 200 -- body contains `ALICE_SECRET_MODEL_WEIGHTS=0.42`\n\nLive-validated on v3.13.0 with default_permission=READ (the file download is confirmed 200 OK); impact escalates to a true bypass when default_permission=NO_PERMISSIONS.\n\n### Impact\n\nAn authenticated user who can create registered models can read arbitrary files from any other user's artifact directory, bypassing the experiment-level READ permission gate. Model weights, training data samples, and evaluation reports stored in a run's artifact directory are accessible. The attacker needs UPDATE (or MANAGE) permission on at least one registered model; with default_permission=READ, that is automatically granted to the model creator.",
+    "ghsa_id": "GHSA-gqch-g4w5-7qcw",
+    "github_reviewed_at": "2026-08-17T21:59:09Z",
+    "html_url": "https://github.com/advisories/GHSA-gqch-g4w5-7qcw",
+    "published_at": "2026-08-17T21:59:09Z",
+    "severity": "high",
+    "summary": "MLflow: CreateModelVersion source validation does not check READ permission on referenced run_id",
+    "vulnerabilities": [
+      {
+        "first_patched_version": "3.15.0",
+        "package": {
+          "ecosystem": "pip",
+          "name": "mlflow"
+        },
+        "vulnerable_version_range": "< 3.15.0"
+      }
+    ],
+    "withdrawn_at": null
+  }
+]

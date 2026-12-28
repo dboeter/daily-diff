@@ -119,7 +119,7 @@ const OLD_ISSUE_NAMES: Partial<Record<ReportId, readonly string[]>> = {
 };
 
 /** Every title a report's issue of that day can have: today's (`reportIssueTitle`), then the old ones. */
-export const reportIssueTitles = (id: ReportId, dateStr: string): string[] => [
+export const reportIssueTitles = (id: ReportId, dateStr: string): [string, ...string[]] => [
   reportIssueTitle(id, dateStr),
   ...(OLD_ISSUE_NAMES[id] ?? []).map((name) => `${name} ${dateStr}`),
 ];
@@ -189,6 +189,22 @@ export const DAILY_EDITION = {
     ai: "AI",
     policy: "Policy",
   },
+  /** Where an entry stands that is a big story of the past week, for the editor and the trace only. */
+  weekPlace: "Discussed this week",
+  weekText: "(title only)",
+  /** Ends Monday's opening, the Weekly Diff's first story. */
+  weeklyLink: "Read the Weekly Diff",
+  /** Its GitHub issue, where readers say whether it was useful. */
+  issueLabel: "daily",
+  issueTitle: (date: string) => `${OVERVIEW.emoji} Daily Diff ${date}`,
+  feedback: {
+    /** Closes the issue. */
+    issue:
+      "Was this edition useful? React to this issue with 👍 or 👎, or comment what was missing or not worth your time.",
+    /** Closes the message, followed by the link to the issue. */
+    question: "Was this useful?",
+    link: "👍 or 👎 on GitHub",
+  },
 } as const;
 
 /**
@@ -247,7 +263,7 @@ export const TRENDS_REPORT = {
   /** The data radar: the data category tables, rendered in code like the agents' (renderTrendingTables). */
   dataHeading: "Data tools",
   dataLegend:
-    "<details><summary>How to read this</summary>\n\nOpen-source projects with at least 1,000 stars. Growth compares stars gained in seven days with the starting total. 🆕 marks projects created in the last 14 days.\n\n</details>",
+    "<details><summary>How to read this</summary>\n\nOpen-source projects with at least 1,000 stars that gained 50 or more in seven days. Growth compares stars gained in seven days with the starting total. 🆕 marks projects created in the last 14 days.\n\n</details>",
   /** Retired heading, kept so weekly source parsing strips it from archived Trends pages. */
   candidatesHeading: "Candidates to track",
   modelsHeading: "Models",
@@ -275,7 +291,7 @@ export const TRENDS_REPORT = {
   radarLegend:
     "<details><summary>How to read this</summary>\n\n" +
     "🆕 tools were created or listed in the last 14 days and appear first. " +
-    "OpenRouter tokens and npm downloads compare with the previous report when available. Ranks are among OpenRouter apps. " +
+    "OpenRouter tokens and npm downloads compare with the previous report when available. Ranks are by tokens among OpenRouter's public apps. " +
     "GitHub growth is stars gained in seven days divided by the starting total.\n\n</details>",
   categoryHeader:
     "| Project | Stars gained (7 days) | Growth | Total stars | Summary |\n| :--- | ---: | ---: | ---: | :--- |",
@@ -314,6 +330,15 @@ export const SECURITY = {
   bannerPost: (source: string) => `a ${source} post`,
   /** The key of the banner lines in `highlights.json`, beside the pages' ids. */
   bannerKey: "banner",
+  /** Who is affected and what to do, in the source's own words (`src/security/advice.ts`). */
+  affected: (quote: string) => `Who is affected: “${quote}”`,
+  step: (quote: string) => `What to do: “${quote}”`,
+  /** The page was read and no sentence tells a reader what to do. */
+  noStep: "What to do: no step for readers found in the source.",
+  /** The page or the check on it gave no answer: apart from "no step", which is about the source. */
+  unreadStep: "What to do: not checked, open the source.",
+  /** Between a banner line's date and its advice: one Markdown line, so whatever reads the 🚨 line has both. */
+  adviceBreak: "<br>",
 };
 
 export const SPOTTED = {
@@ -387,6 +412,14 @@ export const DATA_REPORT = {
   /** Code-rendered after Highlights: the open end dates of reported deprecations. */
   actionHeading: "Action required",
   actionTableHeader: "| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |",
+  /** Before the link of an Action required row that the page shows for the first time. */
+  newMarker: "🆕",
+  /** Under the new rows, or alone without one, in the page's issue. */
+  openActions: (count: number, url: string) =>
+    `Dates reported earlier are on the page: [all ${count} open dates](${url}).`,
+  /** Code-rendered after Action required: new advisories for the packages of config.yml `data.advisories`. */
+  advisoryHeading: "Security advisories",
+  advisoryTableHeader: "| Date | Item | Severity | What to do |\n| :--- | :--- | :--- | :--- |",
   /** Marks an AI feature in a data platform (`aiInData`) in the Item cell. */
   aiMarker: "🤖",
   /** The last section, code only: links to today's Data & AI Policy items that are EU data law. */
@@ -510,22 +543,29 @@ export const TRENDS_FACTS = {
     `${half}: largest star gain: ${row} stars ${window}`,
   against: (figure: string, window: string) => `, against ${figure} ${window}`,
   gainNext: (ratio: string, row: string) => `; ${ratio}× the next largest, ${row}`,
-  gainShare: (percent: string) => `; ${percent} of all stars gained by the projects listed there`,
-  gainGrowth: (half: string, row: string, window: string) => `${half}: fastest growth ${window}: ${row}`,
+  gainShare: (percent: string) => `; ${percent} of all stars gained by the projects compared there`,
+  gainGrowth: (half: string, row: string, window: string) =>
+    `${half}: fastest growth of the projects listed ${window}: ${row}`,
+  gainScope: (half: string, min: number) =>
+    `${half}: the page leaves out the projects compared there that gained fewer than ${min} stars; the share of all stars and the median project count them`,
   gainFaster: (half: string, now: string, before: string, rows: string) =>
     `${half}: gained more stars ${now} than ${before}: ${rows}`,
   gainSlower: (half: string, now: string, before: string, rows: string) =>
     `${half}: gained fewer stars ${now} than ${before}: ${rows}`,
   quietHalf: (median: string, window: string, except: string) =>
     `the median project's stars grew ${median} ${window}; ${except}`,
-  quietNoGain: (window: string) => `no project listed there gained stars ${window}`,
-  quietExcept: (floor: string, rows: string) => `the only ones that grew ${floor} or more: ${rows}`,
-  quietNone: (floor: string, row: string) => `none grew ${floor} or more; largest gain: ${row}`,
+  quietNoGain: (window: string) => `no project compared there gained stars ${window}`,
+  quietLowGain: (min: number, window: string) => `no project compared there gained ${min} stars ${window}`,
+  quietExcept: (floor: string, rows: string) =>
+    `of the projects listed, only these grew ${floor} or more: ${rows}`,
+  quietNone: (floor: string, row: string) =>
+    `none of the projects listed grew ${floor} or more; largest gain: ${row}`,
   quiet: (half: string, parts: string) => `QUIET: ${half}: ${parts}`,
   quietTables: (tables: string) =>
-    `groups where little moved, each with its own largest gain (other groups gained more, so never "elsewhere"): ${tables}`,
+    `groups where little moved (other groups gained more, so never "elsewhere"): ${tables}`,
   quietTable: (title: string, row: string) => `${title} (largest gain in this group: ${row})`,
   quietTableNoGain: (title: string) => `${title} (no project gained stars)`,
+  quietTableLowGain: (title: string, min: number) => `${title} (no project gained ${min} stars)`,
   apps: (source: string, unit: string, now: string, before: string) =>
     `${source} tools with figures, ${unit} ${before} → ${now}`,
   appsGrew: (rows: string) => ` grew: ${rows};`,

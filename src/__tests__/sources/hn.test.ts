@@ -129,12 +129,36 @@ describe("fetchHnData", () => {
     ]);
   });
 
+  it("sets a popular story apart when its title names neither AI nor data (the Meta ruling, 2026-12-24)", async () => {
+    const items = [
+      { title: "Judge bans Meta glasses in the Netherlands", score: 1218 },
+      { title: "Shellvetica", score: 299 },
+      { title: "Claude Code 3 released", score: 900 },
+    ];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.endsWith("/topstories.json")) return jsonResponse([1, 2, 3]);
+      const id = Number(url.match(/item\/(\d+)\.json$/)?.[1]);
+      return id
+        ? jsonResponse({ id, type: "story", url: `https://e.com/${id}`, ...items[id - 1] })
+        : new Response('<meta name="description" content="What the page says.">', {
+            headers: { "Content-Type": "text/html" },
+          });
+    });
+
+    const { stories, popular } = await fetchHnData();
+    expect(stories.map((s) => s.title)).toEqual(["Claude Code 3 released"]);
+    expect(popular.map((s) => [s.title, s.description])).toEqual([
+      ["Judge bans Meta glasses in the Netherlands", "What the page says."],
+    ]);
+  });
+
   it("returns an unsuccessful result when the topstories request fails", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(jsonResponse({ error: "failed" }, 500));
 
     const result = await fetchHnData();
 
-    expect(result).toEqual({ stories: [], fetchSuccess: false });
+    expect(result).toEqual({ stories: [], popular: [], fetchSuccess: false });
   });
 });
 
@@ -208,9 +232,10 @@ describe("articleOpening", () => {
       articleOpening(`<title>Bloomberg - Are you a robot?</title><body><p>${notice}</p><p>${pitch}</p>`),
     ).toBe("");
     expect(articleOpening(`<title>Just a moment...</title><body><p>${pitch}</p>`)).toBe("");
-    expect(articleOpening(`<body><p>${notice}</p><p>${long("The real first paragraph.")}</p>`)).toMatch(
-      /^The real first paragraph\./,
-    );
+    const signUp = long("Sign up for Semafor Technology: What's next in the new era of tech.");
+    expect(
+      articleOpening(`<body><p>${notice}</p><p>${signUp}</p><p>${long("The real first paragraph.")}</p>`),
+    ).toMatch(/^The real first paragraph\./);
   });
 
   it("reads past an <article> without text of its own: a teaser in an aside, a card", () => {
@@ -312,6 +337,72 @@ describe("fetchHnData descriptions", () => {
 
   // 2026-12-13: "Claude Ultra Plan now only 10x Pro" linked claude.com/pricing, whose description
   // lists the plans; with it the summary said Ultra is priced at 10× Pro, which the story did not say.
+  // 2026-12-18: "Google suspended our whole GCP project on a suspected Gemini terms violation" (421 points)
+  // showed "—", while its article opened with Google having restored the project.
+  it("reads past a page description that is the story's title again", async () => {
+    const title = "Google suspended our AI project – a suspected Gemini terms violation";
+    const opening =
+      "Update, same evening. A human from Google wrote to me, and the project is back online again.";
+    const page = (body: string) =>
+      new Response(
+        `<meta name="description" content="Google suspended our AI project - a suspected Gemini terms violation.">${body}`,
+        { headers: { "Content-Type": "text/html" } },
+      );
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.endsWith("/topstories.json")) return jsonResponse([1, 2]);
+      if (url === "https://example.com/1") return page(`<article><p>${opening}</p></article>`);
+      if (url === "https://example.com/2") return page("");
+      const id = Number(url.match(/item\/(\d+)\.json$/)?.[1]);
+      return jsonResponse({ id, type: "story", title, score: 421, url: `https://example.com/${id}` });
+    });
+    const { stories } = await fetchHnData();
+    expect(stories.map((s) => [s.description, s.opening])).toEqual([
+      [undefined, opening],
+      [undefined, undefined],
+    ]);
+  });
+
+  describe("a page description off the story's subject", () => {
+    const SLOGAN = "The most powerful AI platform for enterprises. Customize and deploy AI assistants.";
+    const LEDE =
+      "Mistral AI unveils Mistral 5 Nano and Flash, two ultra-efficient open models for reasoning.";
+    /** The texts of one story on a page with this description, whose article opens after `before` bytes. */
+    async function textsOf(title: string, description: string, before = 0, url = "https://example.com/post") {
+      const html = `<meta name="description" content="${description}">${" ".repeat(before)}<article><p>${LEDE}</p></article>`;
+      vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+        if (String(input).endsWith("/topstories.json")) return jsonResponse([1]);
+        if (String(input) === url) return new Response(html, { headers: { "Content-Type": "text/html" } });
+        return jsonResponse({ id: 1, type: "story", title, score: 1691, url });
+      });
+      const { stories } = await fetchHnData();
+      return [stories[0]!.description, stories[0]!.opening];
+    }
+
+    // 2026-12-21: the launch (1,691 points) read "The story links to Mistral's site for Mistral 5 Nano and
+    // Flash.", written from this slogan; its article starts far into the page.
+    it("comes with the article's opening, also when that is past the first read", async () => {
+      expect(await textsOf("Mistral 5 Nano and Flash", SLOGAN, 200_000)).toEqual([SLOGAN, LEDE]);
+    });
+
+    it("stays alone when it names the subject, for a project's own post, and when the opening is off it too", async () => {
+      expect(await textsOf("AI assistants for enterprises", SLOGAN)).toEqual([SLOGAN, undefined]);
+      expect(await textsOf("Show HN: Mistral 5 Nano (AI) at 107 tok/s", "One line.")).toEqual([
+        "One line.",
+        undefined,
+      ]);
+      expect(await textsOf("Goodbye, Anthropic", SLOGAN)).toEqual([SLOGAN, undefined]);
+    });
+
+    it("gets no longer read of a GitHub repo, whose README opens with badges and links", async () => {
+      const repo = "https://github.com/mistralai/mistral-5";
+      expect(await textsOf("Mistral 5 Nano (AI)", "One line.", 200_000, repo)).toEqual([
+        "One line.",
+        undefined,
+      ]);
+    });
+  });
+
   it("gives a story linking a general page (pricing, home, docs) no description or opening", async () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
       const url = String(input);

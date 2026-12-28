@@ -30,6 +30,7 @@ import {
 } from "../../reports/markdown.ts";
 import { dropLineRepeats } from "../../spotted/same-event.ts";
 import { numberRows } from "../../reports/summarized-table.ts";
+import { withPairAnswer } from "../spotted/answer-pairs.ts";
 
 const DATE = "2026-12-06";
 
@@ -102,6 +103,7 @@ const day = (): Tracked => ({
       ],
       totalDiscovered: 1,
       fetchSuccess: true,
+      missed: [],
     } satisfies LabsFetchResult,
   ],
   catalog: {
@@ -289,18 +291,21 @@ describe("the kept line links the dropped one", () => {
     const [kept, dup] = [lines[0]!, lines[1]!];
     const ask: AskJev = async (state) => {
       const { title, earlier } = state as { title: string; earlier: { title: string }[] };
-      const same = title === dup.title && earlier.some((e) => e.title === kept.title);
-      const choice = same ? "same_event_no_development" : "new_event";
+      const at = title === dup.title ? earlier.findIndex((e) => e.title === kept.title) : -1;
+      const answer = (choice: string) => ({ choice, confidence: 1, probabilities: { [choice]: 1 } });
       return {
         model: "m",
-        answers: { same_event: { choice, confidence: 1, probabilities: { [choice]: 1 } } },
+        answers: {
+          same_event: answer(at < 0 ? "new_event" : "same_event_no_development"),
+          repeated_item: answer(at < 0 ? "none" : `item_${at + 1}`),
+        },
       };
     };
     const check = await dropLineRepeats(lines, {
       apiKey: "k",
       cache: { items: {} },
       dateStr: DATE,
-      ask,
+      ask: withPairAnswer(ask),
       earlierDays: [],
     });
     expect(check.repeats.map((l) => l.id)).toEqual([dup.id]);

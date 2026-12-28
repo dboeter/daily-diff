@@ -9,10 +9,10 @@ import path from "node:path";
 import { daysBefore, inDayWindow, MAX_WEEK_DAYS } from "../core/date.ts";
 import { loadItemsFile, saveItemsFile, type DroppedReason, type ItemsFile } from "../core/jev.ts";
 import { numberRows, type Numbered } from "../reports/summarized-table.ts";
-import type { HnData } from "../sources/hn.ts";
+import type { HnData, HnStory } from "../sources/hn.ts";
 import type { LobstersData } from "../sources/lobsters.ts";
 import type { DevtoData } from "../sources/devto.ts";
-import type { AlsoLink } from "../core/lines.ts";
+import { LINE_TEXT_CHARS, type AlsoLink } from "../core/lines.ts";
 import type { DataPageId } from "../core/config.ts";
 
 export type StorySource = "hn" | "lobsters" | "devto";
@@ -27,7 +27,7 @@ export interface Story {
   points: number; // HN points, Lobste.rs score, Dev.to positive reactions
   comments: number;
   description?: string; // HN page description or text post's text, Lobste.rs text or page description, Dev.to description
-  /** The article's opening when the page has no description (`storyText`): the summaries prompt reads it, news matching and Jev do not. */
+  /** The article's opening when the page has no description on the story's subject (`storyText`): the summaries prompt reads it, news matching and Jev do not. */
   opening?: string;
   published: string; // ISO
   /** Rebuilt from the log (`carriedStories`): never recent (`recentIn`), as an entry logged before 2026-11-16 has its first-seen date as `published`. */
@@ -116,21 +116,24 @@ const openedBy = (opening: string | undefined) => {
   return o ? { opening: o } : {};
 };
 
+/** A Hacker News story as a story of the pool. */
+export const hnStory = (s: HnStory): Story => ({
+  id: `hn:${s.id}`,
+  source: "hn",
+  title: s.title,
+  url: s.url,
+  discussionUrl: s.hnUrl,
+  points: s.points,
+  comments: s.comments,
+  ...describedBy(s.description),
+  ...openedBy(s.opening),
+  published: s.createdAt,
+});
+
 /** Every fetched story, shown before or not: the log takes the latest counts of each. */
-export function storiesFrom(hn: HnData, lobsters: LobstersData, devto: DevtoData): Story[] {
+export function storiesFrom(hn: Omit<HnData, "popular">, lobsters: LobstersData, devto: DevtoData): Story[] {
   return [
-    ...hn.stories.map((s): Story => ({
-      id: `hn:${s.id}`,
-      source: "hn",
-      title: s.title,
-      url: s.url,
-      discussionUrl: s.hnUrl,
-      points: s.points,
-      comments: s.comments,
-      ...describedBy(s.description),
-      ...openedBy(s.opening),
-      published: s.createdAt,
-    })),
+    ...hn.stories.map(hnStory),
     ...lobsters.stories.map((s): Story => ({
       id: `lobsters:${s.id}`,
       source: "lobsters",
@@ -168,7 +171,7 @@ export interface LoggedStory {
   discussionUrl: string;
   points: number; // latest fetched
   comments: number; // latest fetched
-  description?: string; // cut at LOGGED_DESCRIPTION_CHARS, for Trends' Most discussed summaries
+  description?: string; // cut at LINE_TEXT_CHARS, for Trends' Most discussed summaries
   published?: string; // ISO; absent in entries logged before 2026-11-16
   firstSeen: string; // UTC date
   lastSeen: string; // UTC date
@@ -186,9 +189,6 @@ export const SPOTTED_LOG_FILE = path.join("digests", "spotted-log.json");
  * story unseen this long does not return to any source's window.
  */
 const LOG_UNSEEN_DAYS = MAX_WEEK_DAYS + 1;
-
-/** A logged description's length: enough for a summary, without growing the committed log much. */
-const LOGGED_DESCRIPTION_CHARS = 300;
 
 /** Missing or malformed → empty: the log holds no hand edits, so a malformed one is overwritten. */
 export function loadSpottedLog(file = SPOTTED_LOG_FILE): SpottedLog {
@@ -300,7 +300,7 @@ export function nextLog(
       discussionUrl: s.discussionUrl,
       points: s.points,
       comments: s.comments,
-      ...(s.description ? { description: s.description.slice(0, LOGGED_DESCRIPTION_CHARS) } : {}),
+      ...(s.description ? { description: s.description.slice(0, LINE_TEXT_CHARS) } : {}),
       // A carried story's own publish time, not a stand-in, unless it was carried in already.
       ...(s.carried ? (prev?.published ? { published: prev.published } : {}) : { published: s.published }),
       firstSeen: prev?.firstSeen ?? dateStr,
@@ -417,6 +417,12 @@ export const SPOTTED_MAX_AGE_DAYS = 7;
  */
 export const SPOTTED_MIN_POINTS: Record<StorySource, number> = { hn: 30, lobsters: 15, devto: 25 };
 /**
+ * Comments a row needs. Dev.to's reactions reward promotion as much as experience: of its 62 rows from
+ * 2026-11-18 to 12-27, the 32 with fewer comments were mostly product posts, listicles and jokes, the 30
+ * others mostly practitioners' write-ups. A flagged story skips it.
+ */
+export const SPOTTED_MIN_COMMENTS: Record<StorySource, number> = { hn: 0, lobsters: 0, devto: 10 };
+/**
  * A story flagged as a security event needs this instead of SPOTTED_MIN_POINTS: a confirmed advisory
  * is news before it draws votes (a Postgres CVE at 12 points, a compromised PyPI package at 14, both
  * 2026-11). Dev.to keeps the Spotted floor: its flagged rows are personal accounts, not advisories.
@@ -447,11 +453,11 @@ export const isContestEntry = (s: Pick<Story, "title" | "description">): boolean
  * the day before `dateStr` (when given) first, a carried story never among them; numbered across pages in SPOTTED_PAGES order.
  * Left out before ranking (`threshold`): a topic probability under SPOTTED_MIN_TOPIC_PROBABILITY,
  * a story over SPOTTED_MAX_AGE_DAYS old (when `dateStr` is given) and a contest entry; while
- * ranking, a story under SPOTTED_MIN_POINTS, and one without a description or article opening once
- * its page has SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE rows.
- * A story Jev flagged as a security event (`security`) has its own slot: it skips the per-source cap
- * and the description rule and does not count toward either, and needs SECURITY_MIN_POINTS instead of
- * SPOTTED_MIN_POINTS. The topic bar stays on
+ * ranking, a story under SPOTTED_MIN_POINTS or SPOTTED_MIN_COMMENTS, and one without a description or
+ * article opening once its page has SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE rows.
+ * A story Jev flagged as a security event (`security`) has its own slot: it skips the per-source cap,
+ * the comments and the description rule, does not count toward the cap or the rule, and needs
+ * SECURITY_MIN_POINTS instead of SPOTTED_MIN_POINTS. The topic bar stays on
  * purpose: the maintainer deferred the page of a flagged story (.scratch/security-section/spec.md).
  * Each link once: a row claims its link in that order, so a copy below its source's cut, or on no
  * page, leaves the link to a copy that makes a row. `pageOf` is null for a story no page takes;
@@ -515,8 +521,9 @@ export function selectSpotted(
           (s, sourceRows) =>
             s.points >= (s.security ? SECURITY_MIN_POINTS : SPOTTED_MIN_POINTS)[source] &&
             (s.security !== undefined ||
-              rows.filter((r) => !r.security).length + sourceRows < SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE ||
-              Boolean(s.description?.trim() || s.opening?.trim())),
+              (s.comments >= SPOTTED_MIN_COMMENTS[source] &&
+                (rows.filter((r) => !r.security).length + sourceRows < SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE ||
+                  Boolean(s.description?.trim() || s.opening?.trim())))),
         );
         rows.push(...claimed);
       }
@@ -525,8 +532,12 @@ export function selectSpotted(
   );
 }
 
-/** The Overview's "Also talked about" stories per source, sources in this order; a flagged story is not counted. */
-export const TALKED_ABOUT_PER_SOURCE: Record<StorySource, number> = { hn: 3, lobsters: 1, devto: 1 };
+/**
+ * The Overview's "Also talked about" stories per source, sources in this order; a flagged story is not
+ * counted. None from Dev.to: 50 of its 58 from 2026-10-28 to 12-27 were on no page's subject ("Free Coffee
+ * for Anyone Who Doesn't Ask"), 11 by one serial author.
+ */
+export const TALKED_ABOUT_PER_SOURCE: Record<StorySource, number> = { hn: 3, lobsters: 1, devto: 0 };
 /**
  * Points a story routed to no page needs for the Overview, per source: 32 of 45 judged stories were
  * `other` on 2026-10-26, so only the much-discussed ones (an AI-found PHP RCE at 452 points) make it.
@@ -617,6 +628,50 @@ export function selectTalkedAbout(
     }));
 }
 
+/** One of the week's biggest stories as the morning edition's editor sees it: a title, nothing it says. */
+export interface WeekStory {
+  title: string;
+  url: string;
+  /** The day the digest first saw it, UTC. */
+  date: string;
+  /** Its Spotted topic; absent when it was never routed, as a dropped repeat is not. */
+  topic?: string;
+}
+
+const WEEK_TALK_DAYS = 7;
+/** The two weeks to 2026-12-27 had 40 to 60 stories over it; a quiet week's leading story is no theme. */
+export const WEEK_TALK_MIN_POINTS = 300;
+const WEEK_TALK_MAX = 20;
+
+/**
+ * The most voted stories of the week before `dateStr`, highest first, shown on a page or not: 40 of
+ * the 100 most voted stories of 2026-12-14 to 12-27 were on one theme that no single day showed.
+ * Without those routed to `other` and those in `exclude` (unconfirmed security claims).
+ */
+export function weekTalk(
+  log: SpottedLog,
+  dateStr: string,
+  topicOf: (id: string) => string | undefined,
+  exclude: ReadonlySet<string>,
+): WeekStory[] {
+  const since = daysBefore(dateStr, WEEK_TALK_DAYS);
+  return Object.entries(log.items)
+    .filter(
+      ([id, e]) =>
+        e.firstSeen >= since &&
+        e.firstSeen < dateStr &&
+        e.points >= WEEK_TALK_MIN_POINTS &&
+        topicOf(id) !== OTHER_TOPIC &&
+        !exclude.has(id),
+    )
+    .sort(([, a], [, b]) => b.points - a.points)
+    .slice(0, WEEK_TALK_MAX)
+    .map(([id, e]) => {
+      const topic = topicOf(id);
+      return { title: e.title, url: e.url, date: e.firstSeen, ...(topic ? { topic } : {}) };
+    });
+}
+
 /** Trends' Most discussed per source, sources in this order. */
 export const MOST_DISCUSSED_PER_SOURCE: Record<StorySource, number> = { hn: 5, lobsters: 3, devto: 3 };
 /** Comments a Most discussed row needs, per source: a 0-comment Lobste.rs row stood among 500-comment threads (2026-10-26). */
@@ -626,7 +681,8 @@ export const MOST_DISCUSSED_MIN_COMMENTS: Record<StorySource, number> = { hn: 20
  * Trends' Most discussed: the logged stories first seen from `since`
  * (`weekSince`) to the day before the run (the run's own stories enter the log
  * after the page is built, so each day counts in one week), per source the top MOST_DISCUSSED_PER_SOURCE
- * by comments, each with at least MOST_DISCUSSED_MIN_COMMENTS, routed to a topic other than `other`
+ * by comments, each with at least MOST_DISCUSSED_MIN_COMMENTS and SPOTTED_MIN_POINTS (three of the five
+ * rows of 2026-12-21 were Dev.to posts with 15 to 20 reactions), routed to a topic other than `other`
  * (`topicOf`: its saved Spotted verdict; a story without one is left out) and no same-event repeat
  * (`repeat` in the log). A story a page showed on an earlier day (`shown`: a same-day
  * re-run shows today's rows again) or a daily page shows today (`showing`: the
@@ -656,6 +712,7 @@ export function mostDiscussed(
         !shownEarlier(e.shown, dateStr) &&
         !showingIds.has(id) &&
         e.comments >= MOST_DISCUSSED_MIN_COMMENTS[e.source] &&
+        e.points >= SPOTTED_MIN_POINTS[e.source] &&
         !e.repeat &&
         topicOf(id) !== undefined &&
         topicOf(id) !== OTHER_TOPIC,

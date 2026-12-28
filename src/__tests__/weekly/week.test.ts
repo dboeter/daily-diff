@@ -38,6 +38,18 @@ describe("loadWeek", () => {
     // A same-day re-run: yesterday's run of today's folder is on disk, and is not today's input.
     save("2026-11-16", "ai-agents.md", "an earlier run of today");
     save("2026-11-16", "candidates.json", JSON.stringify([note("stale")]));
+    const talked = [
+      {
+        title: "T",
+        url: "https://x",
+        discussionUrl: "https://hn/1",
+        topic: "other",
+        points: 9,
+        counts: "9 points",
+      },
+    ];
+    save("2026-11-10", "talked-about.json", JSON.stringify([...talked, { title: "of another shape" }]));
+    vi.spyOn(console, "error").mockImplementation(() => {});
     // Last week's article is no source of this week's.
     save("2026-11-10", "weekly.md", "last week's article");
     const today = {
@@ -61,7 +73,11 @@ describe("loadWeek", () => {
       date: "2026-11-10",
       candidates: [story],
       pages: { "ai-agents": "agents of the 10th" },
+      talked,
     });
+    expect(console.error).toHaveBeenCalledWith(
+      "  [weekly] 2026-11-10/talked-about.json: 1 entries of another shape left out",
+    );
     // A day without a run: nothing, not an error.
     expect(days[1]).toEqual({ date: "2026-11-11", candidates: [], pages: {} });
     expect(days[5]?.pages).toEqual({ "data-platforms": "data of the 15th" });

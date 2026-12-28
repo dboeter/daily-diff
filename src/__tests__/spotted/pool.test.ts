@@ -11,6 +11,7 @@ import {
   carriedStories,
   cleanStoryDescription,
   mostDiscussed,
+  weekTalk,
   nextLog,
   selectSpotted,
   selectTalkedAbout,
@@ -28,7 +29,7 @@ const story = (id: string, source: StorySource = "hn", points = 10, extra: Parti
   url: `https://example.com/${id}`,
   discussionUrl: `https://news.ycombinator.com/item?id=${id}`,
   points,
-  comments: 3,
+  comments: 10,
   published: "2026-10-21T10:00:00Z",
   ...extra,
 });
@@ -240,13 +241,40 @@ describe("nextLog", () => {
   });
 });
 
+describe("weekTalk", () => {
+  it("takes the week's stories with the most points, whether a page showed them or not", () => {
+    const items: SpottedLog["items"] = {};
+    const add = (id: string, points: number, firstSeen: string, extra = {}) => {
+      const s = story(id);
+      items[s.id] = logged(s, { points, firstSeen, ...extra });
+    };
+    add("repeat", 2879, "2026-10-20", { repeat: "2026-10-20" });
+    add("shown", 1728, "2026-10-18", { shown: "2026-10-18" });
+    add("small", 299, "2026-10-20");
+    add("other", 5000, "2026-10-20");
+    add("unconfirmed", 5000, "2026-10-20");
+    add("old", 5000, "2026-10-14");
+    add("today", 5000, DATE);
+    const topicOf = (id: string) => ({ "hn:other": "other", "hn:shown": "policy" })[id];
+    expect(weekTalk({ items }, DATE, topicOf, new Set(["hn:unconfirmed"]))).toEqual([
+      {
+        title: items["hn:repeat"]!.title,
+        url: items["hn:repeat"]!.url,
+        date: "2026-10-20",
+        topic: undefined,
+      },
+      { title: items["hn:shown"]!.title, url: items["hn:shown"]!.url, date: "2026-10-18", topic: "policy" },
+    ]);
+  });
+});
+
 describe("mostDiscussed", () => {
   const onTopic = () => "agents";
 
   it("takes the stories first seen in the 7 days before the run, top 5 HN, 3 Lobste.rs, 3 Dev.to by comments", () => {
     const items: SpottedLog["items"] = {};
     const add = (id: string, source: StorySource, comments: number, firstSeen: string, extra = {}) => {
-      const s = story(id, source);
+      const s = story(id, source, 100);
       items[s.id] = logged(s, { comments, firstSeen, ...extra });
     };
     for (let i = 1; i <= 7; i++) add(`h${i}`, "hn", i * 10, "2026-10-20");
@@ -271,7 +299,7 @@ describe("mostDiscussed", () => {
   });
 
   it("reads back to `since`, the previous weekly run, after a missed Monday", () => {
-    const s = story("early");
+    const s = story("early", "hn", 100);
     const items: SpottedLog["items"] = { [s.id]: logged(s, { comments: 100, firstSeen: "2026-10-09" }) };
     expect(mostDiscussed({ items }, DATE, [], onTopic)).toEqual([]);
     expect(mostDiscussed({ items }, DATE, [], onTopic, "2026-10-09").map((r) => r.id)).toEqual([s.id]);
@@ -284,11 +312,25 @@ describe("mostDiscussed", () => {
       ["busy", "lobsters", 12],
       ["offtopic", "hn", 400],
     ] as const) {
-      const s = story(id, source);
+      const s = story(id, source, 100);
       items[s.id] = logged(s, { comments });
     }
     const rows = mostDiscussed({ items }, DATE, [], (id) => (id === "hn:offtopic" ? "other" : "agents"));
     expect(rows.map((r) => r.id)).toEqual(["lobsters:busy"]);
+  });
+
+  it("needs the votes a Spotted row needs: long threads under a story few voted for are no week's talk", () => {
+    // Three of the five rows of 2026-12-21.
+    const items: SpottedLog["items"] = {};
+    for (const [id, source, points, comments] of [
+      ["documenter", "devto", 20, 78],
+      ["ranking", "lobsters", 12, 3],
+      ["trust", "hn", 127, 59],
+    ] as const) {
+      const s = story(id, source, points);
+      items[s.id] = logged(s, { comments });
+    }
+    expect(mostDiscussed({ items }, DATE, [], onTopic).map((r) => r.id)).toEqual(["hn:trust"]);
   });
 
   it("leaves out a same-event repeat and a story without a topic verdict", () => {
@@ -298,7 +340,7 @@ describe("mostDiscussed", () => {
       ["repeat", { repeat: "2026-10-20" }],
       ["unrouted", {}],
     ] as const) {
-      const s = story(id);
+      const s = story(id, "hn", 100);
       items[s.id] = logged(s, { comments: 30, firstSeen: "2026-10-20", ...extra });
     }
     const rows = mostDiscussed({ items }, DATE, [], (id) => (id === "hn:unrouted" ? undefined : "agents"));
@@ -320,7 +362,7 @@ describe("mostDiscussed", () => {
       ["first", DATE],
       ["earlier", "2026-10-21"],
     ] as const) {
-      const s = story(id);
+      const s = story(id, "hn", 100);
       items[s.id] = logged(s, { comments: 30, firstSeen: "2026-10-20", shown });
     }
     expect(mostDiscussed({ items }, DATE, [], onTopic).map((r) => r.id)).toEqual(["hn:first"]);
@@ -329,7 +371,7 @@ describe("mostDiscussed", () => {
   it("skips a story a page showed or takes today, by id or link, and takes each link once", () => {
     const items: SpottedLog["items"] = {};
     const add = (id: string, source: StorySource, comments: number, url: string, extra = {}) => {
-      const s = story(id, source, 10, { url });
+      const s = story(id, source, 100, { url });
       items[s.id] = logged(s, { comments, firstSeen: "2026-10-20", ...extra });
     };
     add("shown", "hn", 90, "https://example.com/shown", { shown: "2026-10-20" });
@@ -353,7 +395,7 @@ describe("mostDiscussed", () => {
   it("claims a link only for a row: a copy below one source's cut can be the next source's row", () => {
     const items: SpottedLog["items"] = {};
     const add = (id: string, source: StorySource, comments: number, url: string) => {
-      const s = story(id, source, 10, { url });
+      const s = story(id, source, 100, { url });
       items[s.id] = logged(s, { comments, firstSeen: "2026-10-20" });
     };
     for (let i = 1; i <= 5; i++) add(`top${i}`, "hn", 100 - i, `https://example.com/top${i}`);
@@ -507,6 +549,19 @@ describe("selectSpotted floors", () => {
     expect(dropped.get("devto:d2")).toBe("threshold");
     // An empty page has no exemption: a lone story under its floor makes no row.
     expect(selectSpotted([story("q", "lobsters", 1)], agents)).toEqual([]);
+  });
+
+  // 2026-12-19: "Introducing Cometflow IDE" (33 reactions, 2 comments) took a row; the write-ups that taught
+  // something had a discussion ("Our AI Classifier Caught Every Malicious Operator…", 83 comments).
+  it("needs a discussion under a Dev.to story, except a flagged one", () => {
+    const promotion = described("ide", "devto", 90, { comments: 9 });
+    const writeUp = described("classifier", "devto", 31, { comments: 10 });
+    const breach = described("breach", "devto", 30, { comments: 0, security: { confirmed: true } });
+    const hn = described("quiet", "hn", 40, { comments: 0 });
+    const dropped = new Map<string, DroppedReason>();
+    const rows = selectSpotted([promotion, writeUp, breach, hn], agents, dropped);
+    expect(rows.map((r) => r.id)).toEqual([hn.id, writeUp.id, breach.id]);
+    expect(dropped.get(promotion.id)).toBe("threshold");
   });
 
   it("needs a description once a page has 3 rows, except a flagged story", () => {
@@ -775,6 +830,16 @@ describe("selectTalkedAbout", () => {
       const quiet = story("pq", "lobsters", 9);
       const topic = Object.fromEntries([...policy, quiet].map((s) => [s.id, "policy"]));
       expect(pick([...policy, quiet], topic).map((r) => r.id)).toEqual([policy[0]!.id, policy[1]!.id]);
+    });
+
+    // 2026-10-28 to 12-27: 50 of the 58 Dev.to stories here were on no page's subject ("Free Coffee for Anyone
+    // Who Doesn't Ask"), 11 of them by one serial author.
+    it("takes a Dev.to story only when it is on policy or a security event", () => {
+      const ico = story("ico", "devto", 31);
+      const coffee = story("coffee", "devto", 97);
+      const leak = story("leak", "devto", 20, { security: { confirmed: false } });
+      const topic = { [ico.id]: "policy", [coffee.id]: "other", [leak.id]: "other" };
+      expect(pick([ico, coffee, leak], topic).map((r) => r.id)).toEqual([ico.id, leak.id]);
     });
 
     it("gives a link both lanes have to the policy list", () => {

@@ -1,5 +1,5 @@
 /**
- * The Data & AI Policy sources that are not RSS feeds (RSS feeds are config-driven:
+ * The Data & AI Policy sources that need their own module (a plain RSS feed is config-driven:
  * config.yml `policy.feeds`). Adding a source = one module exporting a
  * `PolicySource["fetch"]`, one line in POLICY_SOURCES, and its config.
  */
@@ -15,6 +15,7 @@ import { fetchFederalRegister } from "./federalregister.ts";
 import { fetchCongress } from "./congress.ts";
 import { fetchInternetConsultatie } from "./internetconsultatie.ts";
 import { fetchCommissionMail } from "./commission-mail.ts";
+import { fetchCuria } from "./curia.ts";
 
 export interface PolicySourceContext {
   config: PolicyConfig;
@@ -50,4 +51,5 @@ export const POLICY_SOURCES: PolicySource[] = [
   { name: "Open States", fetch: fetchOpenStates },
   { name: "Internetconsultatie", fetch: fetchInternetConsultatie },
   { name: "Commission mail", fetch: fetchCommissionMail },
+  { name: "Court of Justice of the EU", fetch: fetchCuria },
 ];

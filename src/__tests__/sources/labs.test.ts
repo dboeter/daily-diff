@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { afterEach, describe, it, expect, vi } from "vitest";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import {
   loadLabsState,
   fetchSiteContent,
@@ -11,6 +11,8 @@ import {
   extractText,
   titleFromUrl,
   emptyState,
+  nextLabsState,
+  type LabsState,
 } from "../../sources/labs.ts";
 
 // ---------------------------------------------------------------------------
@@ -224,6 +226,7 @@ describe("fetchSiteContent", () => {
       newItems: [],
       totalDiscovered: 0,
       fetchSuccess: false,
+      missed: [],
     });
   });
 
@@ -260,11 +263,12 @@ describe("fetchSiteContent", () => {
     expect((await fetchSiteContent("anthropic", state, "2026-10-24")).isFirstRun).toBe(false);
   });
 
-  /** OpenAI's sub-sitemaps: `served` maps a sub-sitemap's name to its paths; every other one answers 404. */
-  function serveSubSitemaps(served: Record<string, string[]>) {
+  /** OpenAI's sub-sitemaps: `served` maps a sub-sitemap's name to its paths; every other one, and the feed without `feed`, answers 404. */
+  function serveSubSitemaps(served: Record<string, string[]>, feed?: string) {
     vi.spyOn(console, "log").mockImplementation(() => {});
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      if (feed && String(input) === "https://openai.com/news/rss.xml") return new Response(feed);
       const paths = served[String(input).match(/sitemap\.xml\/([^/]+)\/$/)?.[1] ?? ""];
       if (!paths) return new Response("", { status: 404 });
       return new Response(
@@ -285,6 +289,35 @@ describe("fetchSiteContent", () => {
     expect(newUrls(await fetchSiteContent("openai", state, "2026-10-23"))).toEqual(b);
   });
 
+  // 2026-12-14 to 12-27: 13 of OpenAI's 19 posts had a title like "Enterprise Ai In 2027" and no summary.
+  it("takes an OpenAI post's title and text from the feed, and the slug's title without an entry or a feed", async () => {
+    const state = emptyState();
+    state.openai.seenUrls = { "https://openai.com/index/a": "seen" };
+    const paths = { research: ["/index/enterprise-ai-in-2027/", "/index/pbc-impact-report-2026/"] };
+    serveSubSitemaps(
+      paths,
+      `<rss><channel><item>
+        <title><![CDATA[AI use is accelerating. So is the gap between companies.]]></title>
+        <description><![CDATA[<p>Enterprise AI use more than doubled in 2026.</p>]]></description>
+        <link>https://openai.com/index/enterprise-ai-in-2027</link>
+      </item></channel></rss>`,
+    );
+    const texts = async () =>
+      (await fetchSiteContent("openai", state, "2026-12-15")).newItems.map((p) => [p.title, p.content]);
+    expect(await texts()).toEqual([
+      [
+        "AI use is accelerating. So is the gap between companies.",
+        "Enterprise AI use more than doubled in 2026.",
+      ],
+      ["Pbc Impact Report 2026", ""],
+    ]);
+    serveSubSitemaps(paths);
+    expect(await texts()).toEqual([
+      ["Enterprise Ai In 2027", ""],
+      ["Pbc Impact Report 2026", ""],
+    ]);
+  });
+
   it("fails the fetch when every sub-sitemap fails, and leaves the state as it was", async () => {
     const state = emptyState();
     state.openai.seenUrls = { "https://openai.com/index/a": "seen" };
@@ -292,11 +325,52 @@ describe("fetchSiteContent", () => {
     await fetchSiteContent("openai", state, "2026-10-23");
     const before = structuredClone(state);
     serveSubSitemaps({});
-    expect(await fetchSiteContent("openai", state, "2026-10-23")).toMatchObject({
+    expect(await fetchSiteContent("openai", state, "2026-10-24")).toMatchObject({
       fetchSuccess: false,
       newItems: [],
+      // Yesterday's page still lists its post.
+      missed: [],
     });
     expect(state).toEqual(before);
+  });
+
+  describe("a day whose re-run fails", () => {
+    const FOUND = { research: ["/index/b"], release: ["/index/a"] };
+    const b = ["https://openai.com/index/b"];
+    let state: LabsState;
+    beforeEach(() => {
+      state = emptyState();
+      state.openai.seenUrls = { "https://openai.com/index/a": "seen" };
+    });
+    /** What a run lists; `saved` when its page replaces the day's earlier one. */
+    const run = async (date: string, served: Record<string, string[]>, { saved }: { saved: boolean }) => {
+      serveSubSitemaps(served);
+      const result = await fetchSiteContent("openai", state, date);
+      if (saved) state = nextLabsState(state, [result]);
+      return newUrls(result);
+    };
+
+    it("lists its posts the next day when the re-run's page replaced theirs", async () => {
+      expect(await run("2026-10-23", FOUND, { saved: true })).toEqual(b);
+      expect(await run("2026-10-23", {}, { saved: true })).toEqual([]);
+      expect(await run("2026-10-24", FOUND, { saved: true })).toEqual(b);
+      // A failed second run, then a third that lists b without finding it itself: not again the next day.
+      expect(await run("2026-10-24", {}, { saved: true })).toEqual([]);
+      expect(await run("2026-10-24", { release: ["/index/a"] }, { saved: true })).toEqual(b);
+      expect(await run("2026-10-25", FOUND, { saved: true })).toEqual([]);
+    });
+
+    it("lists them once when the re-run had no page, and the first one's stayed", async () => {
+      expect(await run("2026-10-23", FOUND, { saved: true })).toEqual(b);
+      expect(await run("2026-10-23", {}, { saved: false })).toEqual([]);
+      expect(await run("2026-10-24", FOUND, { saved: true })).toEqual([]);
+    });
+
+    it("lists them again in a third run of the day, whose page replaces the first one's", async () => {
+      expect(await run("2026-10-23", FOUND, { saved: true })).toEqual(b);
+      expect(await run("2026-10-23", {}, { saved: false })).toEqual([]);
+      expect(await run("2026-10-23", FOUND, { saved: true })).toEqual(b);
+    });
   });
 });
 

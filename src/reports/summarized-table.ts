@@ -10,6 +10,7 @@
  */
 
 import { escapeRegex } from "../core/regex.ts";
+import { contentWords } from "../core/words.ts";
 import type { TrendingReportData } from "../trending/rank.ts";
 
 /** A table row with its number in the report: the summaries call's `N:`. */
@@ -94,7 +95,7 @@ export function checkCodeTokens(
 
 /** A sentence about the model's input rather than the item: "The provided text does not specify …". */
 const INPUT_TALK_RE =
-  /\b(?:provided|given) (?:text|description)\b|\bthe (?:text|description) (?:does not|doesn't|did not|is empty)\b/i;
+  /\b(?:provided|given) (?:text|description)\b|\bthe (?:text|description) (?:does not|doesn't|did not|is empty)\b|^(?:the|this) (?:story|post|article|entry) links? to\b/i;
 
 /**
  * The summaries without their sentences about the model's input, each one logged. On 2026-10-28
@@ -114,28 +115,6 @@ export function dropInputTalk(summaries: Map<number, string>, tag: string): Map<
     if (rest.length) kept.set(n, rest.length === sentences.length ? text : rest.join(" "));
   }
   return kept;
-}
-
-const STOPWORDS = new Set(
-  "a an and are as at be by for from has have in is it its of on or that the their this to was with you your yours".split(
-    " ",
-  ),
-);
-
-/**
- * Lowercased words minus stopwords, a plural "s" cut so "agents" matches "agent", a possessive
- * dropped and hyphenated words split, so "OpenAI's open-source" matches "OpenAI open source": the
- * words two texts are compared by, here and for a Highlight about a no-Highlight row (`restatesLead`).
- */
-export function contentWords(text: string): string[] {
-  return (
-    text
-      .toLowerCase()
-      .replace(/['’]s\b/g, "")
-      .match(/[\p{L}\p{N}][\p{L}\p{N}+#]*/gu) ?? []
-  )
-    .filter((w) => !STOPWORDS.has(w))
-    .map((w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w));
 }
 
 /**

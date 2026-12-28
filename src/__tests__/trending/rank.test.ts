@@ -944,6 +944,61 @@ describe("selectTrendingReport: the data radar", () => {
     ).toEqual(["github:a/agent", "github:d/engine", "github:d/fresh"]);
   });
 
+  it("leaves out a data row that gained under DATA_MIN_GAIN, but keeps it for the facts", () => {
+    // Gains of 2026-12-21, and one no source measured.
+    const gains = { "apache/gravitino": 35, "duckdb/duckdb": 190, "apache/spark": 35, "a/agent": 12 };
+    const github = rankGithubRepos(
+      [],
+      [...Object.keys(gains), "d/unmeasured"].map((name) => search(name, { stargazersCount: 40_000 })),
+      DATE,
+      hist({}),
+      new Map(Object.entries(gains)),
+    );
+    const classifications = new Map<string, Classification>([
+      ["github:apache/gravitino", { category: "data_lakehouse", standalone: 0.9 }],
+      ["github:duckdb/duckdb", { category: "data_engines", standalone: 0.9 }],
+      ["github:apache/spark", { category: "data_engines", standalone: 0.9 }],
+      ["github:d/unmeasured", { category: "data_engines", standalone: 0.9 }],
+      ["github:a/agent", { category: "coding_agent", standalone: 0.9 }],
+    ]);
+    const dropped = new Map<string, DroppedReason>();
+    const report = selectTrendingReport(github, [], classifications, "jev", [], new Set(), dropped);
+    expect(report.categories.map((c) => [c.category, c.rows.map((r) => [r.fullName, r.n])])).toEqual([
+      ["coding_agent", [["a/agent", 1]]],
+      [
+        "data_engines",
+        [
+          ["duckdb/duckdb", 2],
+          ["d/unmeasured", 3],
+        ],
+      ],
+    ]);
+    expect(report.slow?.map((c) => [c.category, c.rows.map((r) => r.fullName)])).toEqual([
+      ["data_engines", ["apache/spark"]],
+      ["data_lakehouse", ["apache/gravitino"]],
+    ]);
+    expect(dropped.get("github:apache/spark")).toBe("threshold");
+  });
+
+  it("gives a data row under DATA_MIN_GAIN no slot of its table", () => {
+    const small = Array.from({ length: 8 }, (_, i) => `d/small-${i}`);
+    const github = rankGithubRepos(
+      [],
+      [...small, "d/unmeasured"].map((name) => search(name, { stargazersCount: 40_000 })),
+      DATE,
+      hist({}),
+      new Map(small.map((name, i) => [name, 33 + i])),
+    );
+    const classifications = new Map<string, Classification>(
+      github.map((r) => [r.key, { category: "data_engines", standalone: 0.9 }]),
+    );
+    const dropped = new Map<string, DroppedReason>();
+    const report = selectTrendingReport(github, [], classifications, "jev", [], new Set(), dropped);
+    expect(report.categories.map((c) => c.rows.map((r) => r.fullName))).toEqual([["d/unmeasured"]]);
+    expect(report.slow?.[0]?.rows).toHaveLength(8);
+    expect([...dropped.values()]).toEqual(small.map(() => "threshold"));
+  });
+
   it("lists a 🔥 data repo among the candidates with its data category", () => {
     const github = rankGithubRepos([], [search("d/engine", { stargazersCount: 5000, topic: "olap" })], DATE);
     const report = selectTrendingReport(

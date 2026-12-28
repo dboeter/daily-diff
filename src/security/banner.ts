@@ -5,6 +5,8 @@
  * No model prose: free prose is where security claims went wrong (issue 05 of the 11-10 review).
  */
 
+import fs from "node:fs";
+import path from "node:path";
 import { linkKey, recentIn, siteOf, type SpottedLog, type Story } from "../spotted/pool.ts";
 import {
   dropBannerRepeats,
@@ -28,6 +30,8 @@ export interface BannerLine {
   date: string;
   /** What the event concerns: the Teams post carries `ai_lab` and `data_tool` (`src/cli/notify.ts`). */
   about: About;
+  /** Who is affected and what to do, as shown (`withAdvice`); absent on a line `withAdvice` has not seen. */
+  advice?: string;
 }
 
 /**
@@ -93,10 +97,60 @@ export async function bannerLines(
   const check = await dropBannerRepeats(stories, opts);
   return {
     lines: check.kept.flatMap(lineOf),
-    drops: check.repeats.map((s) => ({ step: "banner", story: s, fields: check.traceFields(s) })),
+    drops: check.repeats.map((s) => ({
+      step: "banner",
+      story: s,
+      of: check.matches.get(s.id),
+      fields: check.traceFields(s),
+    })),
     nextCache: check.nextCache,
   };
 }
+
+/** `highlights.json`'s banner lines (`SECURITY.bannerKey`); none when absent, a malformed line left out. */
+export function bannerOf(file: unknown): BannerLine[] {
+  const lines = (file as Record<string, unknown> | null)?.[SECURITY.bannerKey];
+  if (!Array.isArray(lines)) return [];
+  return lines.filter((l): l is BannerLine => {
+    const b = l as Partial<BannerLine> | null;
+    const { advice = "" } = b ?? {};
+    const fields = [b?.id, b?.title, b?.url, b?.source, b?.date, b?.about, advice];
+    return fields.every((f) => typeof f === "string");
+  });
+}
+
+/** The banner lines an earlier run of the day published; none on the day's first run. */
+export function publishedBanner(dateStr: string, digestsDir = "digests"): BannerLine[] {
+  const file = path.join(digestsDir, dateStr, "highlights.json");
+  if (!fs.existsSync(file)) return [];
+  try {
+    return bannerOf(JSON.parse(fs.readFileSync(file, "utf-8")));
+  } catch (err) {
+    console.error(`  [security] ${file} not read: ${err instanceof Error ? err.message : err}`);
+    return [];
+  }
+}
+
+/**
+ * A character that Markdown, or GitHub's formulas between `$`, would take out of a text. A "(" behind a "]"
+ * too: in a link's text, marked reads "\[a\](b)" as a link. Not an underscore inside a name, which is no
+ * emphasis: `neutralizeGitHubRefs` has to recognize "acme/my_repo#12".
+ */
+const MARKUP = /[\\`*~<$[\]]|(?<=\])\(|&(?=#?\w+;)|_(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])_/gu;
+
+/**
+ * A web address without the mark, quote or bracket behind it; a pair of its own, as in "XZ_(software)", stays.
+ * It ends before what looks like a character code, which Markdown decodes in a link too.
+ */
+const ADDRESS = /https?:\/\/(?:\([^\s()<>]*\)|(?!&#?\w+;)[^\s()<>"`|\\^{}[\]])+(?<![.,:;!?'’”»*_~])/;
+const ADDRESS_OR_MARKUP = new RegExp(`${ADDRESS.source}|${MARKUP.source}`, "gu");
+
+/** A title as Markdown that shows it as written, "__pycache__" and "C:\.data\*.exe" too. */
+const titled = (text: string): string => cell(text.replace(MARKUP, "\\$&"));
+
+/** A quote the same, its addresses as links with a clear end: a bare one would take in the "`" behind it. */
+const quoted = (text: string): string =>
+  cell(text.replace(ADDRESS_OR_MARKUP, (found) => (found.length > 1 ? `<${found}>` : `\\${found}`)));
 
 /**
  * The banner as Markdown: one blockquote, a paragraph per line; "" without lines. A blockquote, as
@@ -105,10 +159,10 @@ export async function bannerLines(
  */
 export function renderBanner(lines: BannerLine[]): string {
   return lines
-    .map(
-      (l) =>
-        `> ${SECURITY.bannerMarker}[${cell(l.title).replace(/[[\]]/g, "")}](${linkUrl(l.url)}) · ${cell(l.source)} · ${l.date}`,
-    )
+    .map((l) => {
+      const facts = [`[${titled(l.title)}](${linkUrl(l.url)})`, cell(l.source), l.date].join(" · ");
+      return `> ${SECURITY.bannerMarker}${facts}${l.advice ? SECURITY.adviceBreak + quoted(l.advice) : ""}`;
+    })
     .join("\n>\n");
 }
 

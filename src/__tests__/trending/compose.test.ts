@@ -252,21 +252,9 @@ describe("fetchTrendingData", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("fetch failed"));
     vi.useFakeTimers();
-    const pending = fetchTrendingData("daily", "2026-10-19");
+    const pending = fetchTrendingData("2026-10-19");
     await vi.runAllTimersAsync();
     expect(await pending).toMatchObject({ trendingRepos: [], searchRepos: [], trendingFetchSuccess: false });
-  });
-
-  // Search results stopped counting as agent news on 2026-10-19, so the daily run asks only the trending page.
-  it("makes no search request on the daily run", async () => {
-    vi.spyOn(console, "log").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    const fetchSpy = vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("fetch failed"));
-    vi.useFakeTimers();
-    const pending = fetchTrendingData("daily", "2026-10-19");
-    await vi.runAllTimersAsync();
-    await pending;
-    expect(fetchSpy.mock.calls.some(([u]) => String(u).includes("/search/"))).toBe(false);
   });
 });
 

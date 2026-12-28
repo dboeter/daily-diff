@@ -1,11 +1,23 @@
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import vm from "node:vm";
+import { parse } from "marked";
 import { describe, expect, it, vi } from "vitest";
 import { SECURITY } from "../../core/strings.ts";
 import type { AskJev } from "../../core/jev.ts";
 import type { SpottedLog, Story } from "../../spotted/pool.ts";
 import type { SecurityDecision } from "../../security/stories.ts";
-import { bannerLine, bannerLines, bannerStories, renderBanner, withBanner } from "../../security/banner.ts";
+import {
+  bannerLine,
+  bannerLines,
+  bannerOf,
+  bannerStories,
+  publishedBanner,
+  renderBanner,
+  withBanner,
+  type BannerLine,
+} from "../../security/banner.ts";
 
 const DATE = "2026-11-22";
 
@@ -115,11 +127,14 @@ describe("bannerLines", () => {
   /** A stub Jev: a leak story repeats when its list holds another leak story. */
   const truth: AskJev = async (state) => {
     const { title, earlier } = state as { title: string; earlier: { title: string }[] };
-    const same = LEAK_TITLES.has(title) && earlier.some((e) => LEAK_TITLES.has(e.title));
-    const key = same ? "same_event_no_development" : "new_event";
+    const at = LEAK_TITLES.has(title) ? earlier.findIndex((e) => LEAK_TITLES.has(e.title)) : -1;
+    const picked = (choice: string) => ({ choice, confidence: 0.9, probabilities: { [choice]: 0.9 } });
     return {
       model: "jev-test",
-      answers: { same_event: { choice: key, confidence: 0.9, probabilities: { [key]: 0.9 } } },
+      answers: {
+        same_event: picked(at < 0 ? "new_event" : "same_event_no_development"),
+        repeated_item: picked(at < 0 ? "none" : `item_${at + 1}`),
+      },
     };
   };
 
@@ -207,7 +222,7 @@ describe("withBanner", () => {
         Math.min(p.indexOf("\n## "), p.indexOf("A lede") === -1 ? Infinity : p.indexOf("A lede")),
       );
       expect(p.match(/🚨/g)).toHaveLength(1);
-      expect(p).toContain("[Agent framework \\| backdoored](https://wiz.io/b) · wiz.io · 2026-11-22");
+      expect(p).toContain("[Agent \\[framework\\] \\| backdoored](https://wiz.io/b) · wiz.io · 2026-11-22");
     }
   });
 
@@ -216,6 +231,70 @@ describe("withBanner", () => {
       bannerLine(story("hn:9", { url: "https://en.wikipedia.org/wiki/XZ_(software)" }), "ai_tool"),
     ]);
     expect(md).toContain("](https://en.wikipedia.org/wiki/XZ_%28software%29) · ");
+  });
+
+  it("puts the advice under the line's facts, its quote as the source wrote it", () => {
+    const advice = SECURITY.step("Remove [skills] with a `node_modules` folder | check <host>.");
+    const md = renderBanner([{ ...lines[0]!, advice }]);
+    expect(md).toBe(
+      "> 🚨 [Agent \\[framework\\] \\| backdoored](https://wiz.io/b) · wiz.io · 2026-11-22<br>" +
+        "What to do: “Remove \\[skills\\] with a \\`node_modules\\` folder \\| check \\<host>.”",
+    );
+    const html = parse(md, { async: false });
+    expect(html).toContain(
+      "2026-11-22<br>What to do: “Remove [skills] with a `node_modules` folder | check &lt;host&gt;.”",
+    );
+  });
+
+  /** A page's text as a reader sees it. */
+  const shownText = (md: string): string =>
+    parse(md, { async: false })
+      .replace(/<[^>]+>/g, "")
+      .replace(/&(lt|gt|quot|#39|amp);/g, (e) => ENTITIES[e] ?? e);
+  const ENTITIES: Record<string, string> = {
+    "&lt;": "<",
+    "&gt;": ">",
+    "&quot;": '"',
+    "&#39;": "'",
+    "&amp;": "&",
+  };
+
+  it.each([
+    "Delete the __pycache__ folder and check __init__.py for _hidden_ code.",
+    "Delete C:\\.data\\*.exe, \\\\share\\_run and ~~/old~~.",
+    "Remove `*.py` for <host> | **all** hosts.",
+    "Set arr[0] of [acme/cli](x) to $HOME/_a_/$USER, not to a[1 or b]. [pdf]",
+    "Replace every <br> and &le; tag & check a &amp; b.",
+  ])("shows a title and a quote as the source wrote them: %s", (text) => {
+    const md = renderBanner([{ ...lines[0]!, title: text, advice: SECURITY.step(text) }]);
+    expect(shownText(md).trim()).toBe(`🚨 ${text} · wiz.io · 2026-11-22${SECURITY.step(text)}`);
+  });
+
+  it("links an address in a quote without the marks around it", () => {
+    const advice =
+      "Run `curl https://get.example/~team/_fix_.sh`, then read <https://docs.example/a?b=1&c=2>, " +
+      "https://wiki.example/XZ_(software) (or https://a.example/x)|https://b.example. " +
+      SECURITY.step("Set $HOME, not https://c.example/&lt;x, as in https://d.example/y.");
+    const md = renderBanner([{ ...lines[0]!, advice }]);
+    expect(shownText(md)).toContain(advice);
+    // GitHub reads text between two dollar signs as a formula.
+    expect(md).toContain("\\$HOME");
+    const targets = [...parse(md, { async: false }).matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
+    expect(targets.slice(1)).toEqual([
+      "https://get.example/~team/_fix_.sh",
+      "https://docs.example/a?b=1&c=2",
+      "https://wiki.example/XZ_(software)",
+      "https://a.example/x",
+      "https://b.example",
+      "https://c.example/",
+      "https://d.example/y",
+    ]);
+  });
+
+  it("leaves an underscore inside a name as it is", () => {
+    // `acme/my_repo#12` would else pass `neutralizeGitHubRefs` and link that repository's issue.
+    const advice = "Update to the fix for acme/my_repo#12.";
+    expect(renderBanner([{ ...lines[0]!, advice }])).toContain(advice);
   });
 
   it("leaves a page as it is without a banner line", () => {
@@ -257,5 +336,49 @@ describe("the web UI's search", () => {
       ]),
     );
     expect(context.lines!(two).map((l) => l.text)).not.toContain(">");
+  });
+
+  it("finds a quote as the page shows it", () => {
+    const quote =
+      "Delete __pycache__, *.pyc and `node_modules` for <host> in C:\\_run\\, a[0] and <br>: see https://a.example/_b_.";
+    const line = { ...bannerLine(story("hn:1"), "ai_tool"), advice: quote };
+    const md = withBanner(page("AI Agents", "## Highlights\n\n- One.\n"), renderBanner([line]));
+    expect(context.lines!(md).map((l) => l.text)).toContainEqual(expect.stringContaining(quote));
+  });
+});
+
+describe("the banner lines in highlights.json", () => {
+  const postgres: BannerLine = {
+    id: "hn:1",
+    title: "CVE-2026-6460 in Postgres",
+    url: "https://postgresql.org/support/security/CVE-2026-6460/",
+    source: "postgresql.org",
+    date: DATE,
+    about: "data_tool",
+  };
+  const advised: BannerLine = { ...postgres, id: "hn:2", advice: "What to do: “Update.”" };
+
+  it("are read without a malformed one", () => {
+    const banner = [postgres, { title: 1 }, null, { ...postgres, advice: 1 }, advised];
+    expect(bannerOf({ "ai-agents": ["x"], banner })).toEqual([postgres, advised]);
+    expect(bannerOf({ "ai-agents": ["x"] })).toEqual([]);
+    expect(bannerOf(null)).toEqual([]);
+    expect(bannerOf({ banner: "nope" })).toEqual([]);
+  });
+
+  it("are the day's own on a second run, and none on the first or from a broken file", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "banner-"));
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(publishedBanner(DATE, dir)).toEqual([]);
+    expect(errors).not.toHaveBeenCalled();
+    fs.mkdirSync(path.join(dir, DATE));
+    const file = path.join(dir, DATE, "highlights.json");
+    fs.writeFileSync(file, JSON.stringify({ banner: [advised] }));
+    expect(publishedBanner(DATE, dir)).toEqual([advised]);
+    fs.writeFileSync(file, "{");
+    expect(publishedBanner(DATE, dir)).toEqual([]);
+    expect(errors).toHaveBeenCalled();
+    fs.rmSync(dir, { recursive: true });
+    errors.mockRestore();
   });
 });

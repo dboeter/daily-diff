@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { describe, it, expect, afterEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import {
-  bannerOf,
   buildDailyCard,
   buildDailyMessage,
   buildMessage,
   buildTeamsCard,
+  feedbackUrl,
   resolvePagesUrl,
   sendTeams,
   sendTelegram,
@@ -15,7 +15,7 @@ import {
 import type { BannerLine } from "../../security/banner.ts";
 import type { ReportHighlights } from "../../reports/prompts-pages.ts";
 import type { ComingUpEntry } from "../../reports/coming-up.ts";
-import { REPORT_LABELS } from "../../core/strings.ts";
+import { DAILY_EDITION, REPORT_LABELS } from "../../core/strings.ts";
 
 const BASE_URL = "https://example.com/radar";
 
@@ -380,18 +380,6 @@ const claude = line({
   about: "ai_lab",
 });
 
-describe("bannerOf", () => {
-  it("reads highlights.json's banner lines and drops a malformed one", () => {
-    expect(bannerOf({ "ai-agents": ["x"], banner: [postgres, { title: 1 }, character] })).toEqual([
-      postgres,
-      character,
-    ]);
-    expect(bannerOf({ "ai-agents": ["x"] })).toEqual([]);
-    expect(bannerOf(null)).toEqual([]);
-    expect(bannerOf({ banner: "nope" })).toEqual([]);
-  });
-});
-
 describe("buildMessage with banner lines", () => {
   it("shows every banner line once, above the reports, linked and escaped", () => {
     const lines = buildMessage("2026-11-14", ["ai-agents", "data-stack"], BASE_URL, {}, null, [
@@ -408,6 +396,16 @@ describe("buildMessage with banner lines", () => {
     );
     expect(lines.findIndex((l) => l.includes(`#2026-11-14/ai-agents`))).toBeGreaterThan(first + 1);
     expect(lines.filter((l) => l.startsWith("🚨 "))).toHaveLength(2);
+  });
+
+  it("shows what to do under its line", () => {
+    const text = buildMessage("2026-11-14", ["ai-agents"], BASE_URL, {}, null, [
+      line({ advice: "What to do: “Update to <18.3>.”" }),
+      character,
+    ]);
+    expect(text).toContain(
+      '</a> · postgresql.org · 2026-11-14\nWhat to do: “Update to &lt;18.3&gt;.”\n🚨 <a href="https://chosun.com',
+    );
   });
 
   it("is the message it was without banner lines", () => {
@@ -438,6 +436,17 @@ describe("buildTeamsCard with banner lines", () => {
     const texts = JSON.stringify(c.body);
     expect(texts).not.toContain("Character.ai");
     expect(texts.indexOf("🚨")).toBeLessThan(texts.indexOf(REPORT_LABELS["data-stack"]!));
+  });
+
+  it("shows what to do in a block of its own under its line", () => {
+    const { body } = content([line({ advice: "What to do: “Update to 18.3.”" }), claude]);
+    const at = body.findIndex((b) => JSON.stringify(b).includes("CVE-2026-6460 in Postgres"));
+    expect(body[at + 1]).toEqual({
+      type: "RichTextBlock",
+      spacing: "None",
+      inlines: [{ type: "TextRun", text: "What to do: “Update to 18.3.”" }],
+    });
+    expect(JSON.stringify(body[at + 2])).toContain("Claude Code extension backdoored");
   });
 
   it("is the card it was without banner lines", () => {
@@ -492,6 +501,7 @@ with a [bad link](javascript:alert).
 
 - The *House* passed [a bill](#2026-12-16/policy).
 `;
+const ISSUE_URL = "https://github.com/owner/repo/issues/9";
 /** The text Telegram counts. */
 const visible = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&(amp|lt|gt|quot);/g, "x");
 const paragraphs = (n: number) =>
@@ -518,6 +528,16 @@ describe("buildDailyMessage", () => {
     expect(msg).toContain(`<a href="${BASE_URL}/#2026-12-16">Read the rest and all pages</a>`);
     expect(msg.match(/<a /g)).toHaveLength(msg.match(/<\/a>/g)?.length ?? 0);
     expect(msg.split("\n\n").at(-2)).toMatch(/^P\d+ .*<\/a>$/);
+  });
+
+  it("ends with the question whether it was useful, linked to the edition's issue", () => {
+    const msg = buildDailyMessage("2026-12-21", DAILY, [], BASE_URL, [], ISSUE_URL) ?? "";
+    expect(msg.split("\n\n").at(-1)).toBe(
+      `${DAILY_EDITION.feedback.question} <a href="${ISSUE_URL}">${DAILY_EDITION.feedback.link}</a>`,
+    );
+    expect(buildDailyMessage("2026-12-21", DAILY, [], BASE_URL)).not.toContain(
+      DAILY_EDITION.feedback.question,
+    );
   });
 
   it("is null without a paragraph that can be shown, so the caller falls back", () => {
@@ -552,6 +572,16 @@ describe("buildDailyCard", () => {
     ]);
   });
 
+  it("has a button to the edition's issue that asks whether it was useful", () => {
+    const actions = buildDailyCard("2026-12-16", DAILY, BASE_URL, [], ISSUE_URL)?.attachments[0]?.content
+      .actions;
+    expect(actions?.[1]).toEqual({
+      type: "Action.OpenUrl",
+      title: `${DAILY_EDITION.feedback.question} ${DAILY_EDITION.feedback.link}`,
+      url: ISSUE_URL,
+    });
+  });
+
   it("stays under the webhook's size limit", () => {
     const card = buildDailyCard("2026-12-16", paragraphs(200).join("\n\n"), BASE_URL, [postgres]);
     expect(Buffer.byteLength(JSON.stringify(card))).toBeLessThan(28_000);
@@ -583,5 +613,36 @@ describe("sendTeams with a daily edition", () => {
 
   it("posts the highlights when the edition has nothing to show", async () => {
     expect(await sentBody("# Only a title")).toContain("DuckDB 2.0.");
+  });
+});
+
+describe("feedbackUrl", () => {
+  const originalRepo = process.env["DIGEST_REPO"];
+
+  beforeEach(() => {
+    process.env["DIGEST_REPO"] = "owner/repo";
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    if (originalRepo === undefined) delete process.env["DIGEST_REPO"];
+    else process.env["DIGEST_REPO"] = originalRepo;
+  });
+
+  it("is the day's edition issue", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () =>
+      Response.json([
+        { number: 9, title: DAILY_EDITION.issueTitle("2026-12-21"), html_url: ISSUE_URL },
+        { number: 8, title: DAILY_EDITION.issueTitle("2026-12-20"), html_url: "https://x.example/8" },
+      ]),
+    );
+    expect(await feedbackUrl("2026-12-21")).toBe(ISSUE_URL);
+  });
+
+  it("is null when the search fails: the message goes out without the question", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response("no", { status: 401 }));
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(await feedbackUrl("2026-12-21")).toBeNull();
+    expect(errors).toHaveBeenCalledOnce();
   });
 });

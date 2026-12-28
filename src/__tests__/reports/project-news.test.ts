@@ -11,7 +11,7 @@ import { DATA_SECTION_KEYS, loadConfig } from "../../core/config.ts";
 import type { RepoConfig } from "../../core/github.ts";
 import type { Story } from "../../spotted/pool.ts";
 import type { CommunityPost } from "../../data/community.ts";
-import { EMPTY_NPM, EMPTY_OPENROUTER, type TrendingData } from "../../trending/compose.ts";
+import type { TrendingData } from "../../trending/compose.ts";
 import type { LabsFetchResult } from "../../sources/labs.ts";
 
 // ---------------------------------------------------------------------------
@@ -196,6 +196,7 @@ describe("matchProjectNews", () => {
         isFirstRun: false,
         totalDiscovered: 1,
         fetchSuccess: true,
+        missed: [],
         newItems: [
           {
             url: "https://www.anthropic.com/news/claude-code-on-the-web",
@@ -211,78 +212,24 @@ describe("matchProjectNews", () => {
     expect(news.get("claude-code")).toEqual([]);
   });
 
-  // 2026-10-19: vakandi/opencode-rust, vastsa/PI-Desktop and others made 10 of 16 projects "active".
-  it("does not count a third-party repo that names a project as its news", () => {
-    const trending: TrendingData = {
-      trendingFetchSuccess: true,
-      openrouter: EMPTY_OPENROUTER,
-      npm: EMPTY_NPM,
+  // 2026-12-24: "GitHub Trending lists mlflow/mlflow and notes 14 stars added today" was MLflow's only
+  // news, and on 12-23 such a bullet was a Highlight.
+  it("takes no trending repo as project news, the project's own included", () => {
+    const trending: Pick<TrendingData, "trendingRepos"> = {
       trendingRepos: [
         {
-          fullName: "someone/cc-skills",
-          description: "A skill pack for Claude Code",
-          language: "TypeScript",
-          periodStars: 300,
-          totalStars: 1000,
-          forks: 10,
-          url: "https://github.com/someone/cc-skills",
-        },
-      ],
-      searchRepos: [
-        {
-          fullName: "someone/claw-memory",
-          description: "Long-term memory for OpenClaw",
-          language: "TypeScript",
-          stargazersCount: 900,
-          pushedAt: "2026-10-04",
-          createdAt: "2025-01-01T00:00:00Z",
-          url: "https://github.com/someone/claw-memory",
-          topic: "ai-agent",
-        },
-      ],
-    };
-    const news = matchProjectNews([claudeCode, openclaw], { trending });
-    expect(news.get("claude-code")).toEqual([]);
-    expect(news.get("openclaw")).toEqual([]);
-  });
-
-  it("skips an agent's own repo in search results, not on GitHub Trending", () => {
-    const trending: TrendingData = {
-      trendingFetchSuccess: true,
-      openrouter: EMPTY_OPENROUTER,
-      npm: EMPTY_NPM,
-      trendingRepos: [],
-      searchRepos: [
-        {
           fullName: "openclaw/openclaw",
-          description: null,
+          description: "The agent for Claude Code users",
           language: "TypeScript",
-          stargazersCount: 90000,
-          pushedAt: "2026-10-04",
-          createdAt: "2025-01-01T00:00:00Z",
-          url: "https://github.com/OpenClaw/OpenClaw",
-          topic: "ai-agent",
+          periodStars: 800,
+          totalStars: 90000,
+          forks: 10,
+          url: "https://github.com/openclaw/openclaw",
         },
       ],
     };
-    expect(matchProjectNews([openclaw], { trending }).get("openclaw")).toEqual([]);
-
-    trending.trendingRepos = [
-      {
-        fullName: "openclaw/openclaw",
-        description: "",
-        language: "TypeScript",
-        periodStars: 800,
-        totalStars: 90000,
-        forks: 10,
-        url: "https://github.com/openclaw/openclaw",
-      },
-    ];
-    expect(
-      matchProjectNews([openclaw], { trending })
-        .get("openclaw")!
-        .map((n) => n.source),
-    ).toEqual(["GitHub Trending"]);
+    const news = matchProjectNews([claudeCode, openclaw], { trending } as NewsSources);
+    expect([...news.values()].flat()).toEqual([]);
   });
 
   it("de-duplicates by link and caps the list per agent", () => {

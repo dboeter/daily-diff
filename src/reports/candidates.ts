@@ -7,11 +7,11 @@
 import type { ProjectActivity } from "./prompts.ts";
 import type { PolicyItem } from "../policy/items.ts";
 import type { VendorAction, VendorItem } from "../data/vendors.ts";
+import type { Advisory } from "../data/advisories.ts";
 import type { CommunityPost } from "../data/community.ts";
 import type { LabsFetchResult } from "../sources/labs.ts";
 import { newModelRows, type ModelCatalog } from "../sources/openrouter.ts";
 import type { ReportedState } from "../core/report-state.ts";
-import type { TrendingRepo } from "../trending/compose.ts";
 import type { Story } from "../spotted/pool.ts";
 import { SPOTTED } from "../core/strings.ts";
 import type { DataPageId } from "../core/config.ts";
@@ -28,8 +28,8 @@ export interface Candidate {
     | "policy-item"
     | "vendor-note"
     | "open-action"
-    | "community-post"
-    | "trending-repo";
+    | "advisory"
+    | "community-post";
   /** Human source name: a repo's full name, "Hacker News", a feed's name, "OpenRouter", a lab's site. */
   source: string;
   title: string;
@@ -74,7 +74,6 @@ export interface CandidateSources {
   catalog: ModelCatalog | null;
   /** The models page's state after its run (today's ids included): models an earlier page listed are left out. */
   modelsState: ReportedState | null;
-  trending: TrendingRepo[];
   posts: CommunityPost[];
   /** A community post's data page: its feed's (config `page`). */
   pageOfPost: (post: CommunityPost) => DataPageId;
@@ -84,7 +83,9 @@ export interface CandidateSources {
   vendor: VendorItem[];
   /** The data report's open Action required rows by item id (`DataState.actions`), today's included. */
   actions: Record<string, VendorAction>;
-  /** The run's UTC date: a trending repo has no date of its own. */
+  /** The data pages' new security advisories. */
+  advisories: Advisory[];
+  /** The run's UTC date. */
   dateStr: string;
 }
 
@@ -152,9 +153,9 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
       url: story.url,
       discussion: story.discussionUrl,
       published: story.published,
-      // The opening, when its page had no description: a Spotted row's summary was written from it
-      // (a project's News bullet was not), and the Weekly Diff source reads it.
-      text: textOf(story.description ?? story.opening),
+      // The opening, when it has one: a Spotted row's summary was written from it (a project's News
+      // bullet was not), and the Weekly Diff source reads it.
+      text: textOf(story.opening ?? story.description),
     })),
     // A first crawl's posts are the lab's back catalogue, which the page only counts.
     ...labPosts(s.labs).map((post): Candidate => ({
@@ -171,15 +172,6 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
       modelCandidate(m, textOf(m.description)),
     ),
     ...(s.catalog?.stealth ?? []).map((m) => modelCandidate(m, "")),
-    ...s.trending.map((r): Candidate => ({
-      page: "ai-agents",
-      kind: "trending-repo",
-      source: "GitHub Trending",
-      title: r.fullName,
-      url: r.url,
-      published: s.dateStr,
-      text: textOf(r.description),
-    })),
     ...s.posts.map((p): Candidate => ({
       page: s.pageOfPost(p),
       kind: "community-post",
@@ -206,6 +198,15 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
       url: i.link,
       published: i.date,
       text: textOf(i.description),
+    })),
+    ...s.advisories.map((a): Candidate => ({
+      page: a.page,
+      kind: "advisory",
+      source: "GitHub Advisory Database",
+      title: `${a.title} (${a.number}, ${a.severity})`,
+      url: a.url,
+      published: a.date,
+      text: textOf(a.step),
     })),
     ...Object.entries(s.actions)
       .filter(([id]) => !fetchedToday.has(id))

@@ -27,6 +27,7 @@ import type { RepoConfig } from "../core/github.ts";
 import { agentMatcher } from "../reports/project-news.ts";
 import { daysBefore, toUtcDateStr } from "../core/date.ts";
 import type { AlsoLink } from "../core/lines.ts";
+import type { Advisory } from "./advisories.ts";
 
 export interface VendorItem {
   /** Stable per note: the guid, or the parser's own key. */
@@ -98,7 +99,7 @@ const dedupeKey = (i: VendorItem): string => `${i.title.toLowerCase().replace(/\
  * the age limit is applied by fetchVendorData (`recentVendorItems`), on the UTC date.
  */
 export async function fetchVendorFeeds(
-  config: DataConfig,
+  config: Pick<DataConfig, "feeds">,
   _now: Date,
 ): Promise<{ items: VendorItem[]; fetchSuccess: boolean; counts: Record<string, number | null> }> {
   const results = await Promise.allSettled(config.feeds.map((f) => PARSERS[f.parser](f)));
@@ -182,8 +183,8 @@ const VENDOR_MAX_AGE_DAYS = 7;
 export const loadDataState = (file = DATA_STATE_FILE): DataState | null => loadReportedState(file);
 
 /**
- * Data Stack's state: the releases (`release:<repo>@<tag>`) and community posts (`post:<linkKey>`)
- * it showed. It has no vendor items, so it holds no `actions`.
+ * Data Stack's state: the releases (`release:<repo>@<tag>`), community posts (`post:<linkKey>`) and
+ * security advisories (`advisory:<GHSA id>`) it showed. It has no vendor items, so it holds no `actions`.
  */
 export const DATA_STACK_STATE_FILE = path.join("digests", "data-stack-state.json");
 
@@ -208,11 +209,12 @@ export function loadDataStackState(
 }
 
 /**
- * Data Stack's `VendorData`: no vendor feed, so no item, trace or verdicts, only its state. The
- * data page builder reads the shown releases and posts from `nextState` and saves it.
+ * Data Stack's `VendorData`: no vendor feed, so no item, trace or verdicts, only its state and
+ * advisories. The data page builder reads the shown releases and posts from `nextState` and saves it.
  */
-export const stackVendorData = (state: DataState): VendorData => ({
+export const stackVendorData = (state: DataState, advisories: Advisory[] = []): VendorData => ({
   items: [],
+  advisories,
   fetchSuccess: true,
   nextState: state,
   observedState: state,
@@ -305,11 +307,14 @@ export type VendorData = NewItems<
   DataVerdicts,
   KeptVendorItem,
   VendorItem
->;
+> & {
+  /** The page's new security advisories (`unshownAdvisories`), recorded in its state once shown. */
+  advisories?: Advisory[];
+};
 
 /** Fetch every feed, keep the new items, and let Jev (or the keyword rules) select them. Never throws. */
 export async function fetchVendorData(
-  config: DataConfig,
+  config: Pick<DataConfig, "feeds">,
   now: Date,
   {
     state = loadDataState(),

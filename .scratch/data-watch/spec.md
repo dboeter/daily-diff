@@ -87,7 +87,6 @@ Deprecations and breaking changes come first. A day with nothing new produces no
 
 - A weekly data trending section (GitHub topic search for data topics). Candidate follow-up once the daily report has proven useful.
 - Reddit r/dataengineering and Substack newsletters (Substack answered HTTP 403 to every GitHub Actions run when tried for Policy Watch).
-- Security advisories (GitHub Advisory Database) for the tracked packages. Candidate follow-up.
 - Posting the other reports to Teams, or Teams threads, replies and mentions.
 - AWS data services and other warehouses (Redshift, ClickHouse Cloud, MotherDuck) beyond what the open-source repos cover.
 - A Dutch-language version.

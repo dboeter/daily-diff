@@ -290,6 +290,10 @@
     .edition strong { font-weight: 600; }
     .edition hr { display: none; }
     .edition blockquote:not(.ov-banner) { border-left: 2px solid var(--rule); padding-left: 16px; color: var(--muted); }
+    /* The day's first story follows the alert without a heading. */
+    .edition .ov-banner { margin-bottom: 20px; }
+    .edition .ov-banner p { margin-bottom: 4px; }
+    .edition .ov-banner p:last-child { margin-bottom: 0; }
     .edition code { font-family: var(--mono); font-size: 0.875em; background: var(--code-bg); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
     .edition .ed-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -8px 0 18px; font-size: 14px; line-height: 1.4; }
     .edition li .ed-links { margin: 4px 0 2px; }
@@ -972,18 +976,19 @@ function searchLines(md, report) {
     }
     if (isRow(raw) && (isHeaderRule(raw) || isHeaderRule(body[i + 1] ?? ''))) return;
     for (const part of isRow(raw) ? raw.split('|') : [raw]) {
-      // The page shows inline code as written (`https://<host>/api` keeps its <host>), so each
-      // code span is set aside while link targets, tags and emphasis marks are removed. A tag
-      // opens with a letter: "<20% to >85%" is text.
-      const codes = [];
+      // The page shows inline code as written (`https://<host>/api` keeps its <host>), an escaped
+      // character without its backslash and the address in "<https://…>", so each is set aside while link
+      // targets, tags and emphasis marks are removed. A tag opens with a letter: "<20% to >85%" is text.
+      const kept = [];
       const text = part
-        .replace(/`([^`]*)`/g, (_, code) => `\u0000${codes.push(code) - 1}\u0000`)
+        .replace(/\\([!-/:-@[-`{-~])|`([^`]*)`|<(https?:[^\s<>]+)>/g, (_, ...shown) =>
+          `\u0000${kept.push(shown.slice(0, 3).find((s) => s !== undefined)) - 1}\u0000`)
         .replace(/!?\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
         .replace(/<br\s*\/?>/gi, ' ')
         .replace(/<\/?[a-zA-Z][^>]*>/g, '')
         .replace(/(\*{1,3})(?=\S)([^*]*?\S)\1/g, '$2')
         .replace(/\*\*/g, '')
-        .replace(/\u0000(\d+)\u0000/g, (_, n) => codes[n])
+        .replace(/\u0000(\d+)\u0000/g, (_, n) => kept[n])
         // The list marker, and the going-away sign the page shows as a label.
         .replace(/^\s*(#{1,6}|[-*>]|\d+\.)\s+(− )?/, '')
         .trim();
@@ -1699,7 +1704,9 @@ async function renderOverview(date) {
     .filter((b) => b && typeof b.title === 'string' && typeof b.url === 'string');
   const banner = bannerLines.length
     ? `<ul class="ov-banner" aria-label="Security">${bannerLines.map((b) => `<li>${BANNER_MARKER} ${link(b.url, b.title)}` +
-        `<span class="meta">${[b.source, b.date].filter((v) => typeof v === 'string' && v).map((v) => ` · ${escapeHtml(v)}`).join('')}</span></li>`).join('')}</ul>`
+        `<span class="meta">${[b.source, b.date].filter((v) => typeof v === 'string' && v).map((v) => ` · ${escapeHtml(v)}`).join('')}</span>` +
+        // Who is affected and what to do, quoted from the source (src/security/advice.ts).
+        `${typeof b.advice === 'string' && b.advice ? `<br>${escapeHtml(b.advice)}` : ''}</li>`).join('')}</ul>`
     : '';
 
   if (edition) {

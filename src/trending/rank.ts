@@ -101,6 +101,8 @@ export interface TrendingReportData {
   radar: Numbered<RadarRow>[];
   /** Fixed CATEGORIES order (the agent categories, then the data radar's), empty ones omitted. */
   categories: { category: Category; rows: Numbered<GithubRow>[] }[];
+  /** The rows the data tables left out under DATA_MIN_GAIN: the facts behind the prose say which groups were quiet. */
+  slow?: { category: Category; rows: GithubRow[] }[];
   /**
    * GitHub repos that were in last week's report, with their category. Used by
    * the retired Candidates to track section; kept for tests and the archive.
@@ -181,6 +183,12 @@ export const RELATIVE_MIN_BASELINE = 100;
  * (138 stars, +19%) took a multi-agent slot that way.
  */
 const RELATIVE_MIN_GAIN = 50;
+/**
+ * New stars a row of a data table needs: 38 of the 48 rows of 2026-12-21 had fewer, down to +2 on
+ * 1,990 stars, which tells a reader nothing. An unmeasured gain passes. The agent tables need no bar:
+ * their lowest row that day had +54.
+ */
+export const DATA_MIN_GAIN = 50;
 
 /** In-scope candidates considered for merging. Merging happens before the cap, so a merged tool takes one slot. */
 const RADAR_POOL = 30;
@@ -830,15 +838,25 @@ export function selectTrendingReport(
       dropAll(dropped, [r.key], "routing");
     }
   }
-  const categories = CATEGORIES.map((category) => {
+  // Picked by absolute and relative gain, shown by the gain the row displays.
+  const pick = (rows: GithubRow[]) => interleaveGains(rows).sort((a, b) => (b.gain ?? -1) - (a.gain ?? -1));
+  const picked = CATEGORIES.map((category) => {
     const eligible = githubRows.filter(
       (r) => isCategoryRepo(r, category) && classifications.get(r.key)?.category === category,
     );
-    // Picked by absolute and relative gain, shown by the gain the row displays.
-    const rows = interleaveGains(eligible).sort((a, b) => (b.gain ?? -1) - (a.gain ?? -1));
-    for (const r of eligible) if (!rows.includes(r)) dropAll(dropped, [r.key], "cap");
-    return { category, rows };
-  })
+    const isSlow = (r: GithubRow): boolean =>
+      isDataCategory(category) && r.gain !== null && r.gain < DATA_MIN_GAIN;
+    // Slow rows go before the cap, so they take no slot. The facts get those the cap alone would list.
+    const rows = pick(eligible.filter((r) => !isSlow(r)));
+    for (const r of eligible) {
+      if (!rows.includes(r)) dropAll(dropped, [r.key], isSlow(r) ? "threshold" : "cap");
+    }
+    return { category, rows, slow: pick(eligible).filter(isSlow) };
+  });
+  const slow = picked
+    .map(({ category, slow: rows }) => ({ category, rows }))
+    .filter((g) => g.rows.length > 0);
+  const categories = picked
     .filter((g) => g.rows.length > 0)
     .map((g) => ({
       category: g.category,
@@ -859,7 +877,7 @@ export function selectTrendingReport(
   const tableFire = categories.flatMap((g) =>
     g.rows.filter((r) => r.onFire).map((r) => ({ fullName: r.fullName, category: g.category })),
   );
-  return { radar, categories, onFire: [...tableFire, ...radarFire], classifiedBy };
+  return { radar, categories, slow, onFire: [...tableFire, ...radarFire], classifiedBy };
 }
 
 /**

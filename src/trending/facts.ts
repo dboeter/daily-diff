@@ -7,14 +7,15 @@
  *
  * The facts are changes and shares, which no single row shows. Up to 2026-12-21 they were the
  * tables' leaders with their row numbers, and the prose read as a tour of the tables. Nothing
- * compares figures with different units, or the agents' tables with the data tables.
+ * compares figures with different units, or the agents' tables with the data tables. A project the
+ * page leaves out for a small gain counts in the shares and the median, and is never named.
  */
 
 import { TRENDS_FACTS as F, TRENDS_REPORT } from "../core/strings.ts";
 import { daysBetween } from "../core/date.ts";
 import { STAR_GAIN_DAYS } from "../core/github.ts";
 import { formatTokens } from "../sources/openrouter.ts";
-import { fmtPercent } from "./rank.ts";
+import { DATA_MIN_GAIN, fmtPercent } from "./rank.ts";
 
 export interface FactsGithubRow {
   fullName: string;
@@ -23,6 +24,8 @@ export interface FactsGithubRow {
   relative: number | null;
   /** The gain on the previous page's date; null when it was not measured. */
   before: number | null;
+  /** Compared, but not on the page: it gained fewer than DATA_MIN_GAIN stars. */
+  unlisted?: true;
 }
 
 export interface FactsAppRow {
@@ -90,6 +93,7 @@ function gainFacts({ tables, date, previousDate }: TrendsFactsInput, data: boole
   const half = data ? TRENDS_REPORT.dataHeading : TRENDS_REPORT.agentsHeading;
   const own = tables.filter((t) => (t.data === true) === data);
   const rows = own.flatMap((t) => t.rows.filter(hasGain)).sort((a, b) => b.gain - a.gain);
+  const listed = rows.filter((r) => !r.unlisted);
   const [first, second] = rows;
   if (!first) return [];
 
@@ -100,7 +104,7 @@ function gainFacts({ tables, date, previousDate }: TrendsFactsInput, data: boole
   const pace = (r: Gained) => `${at(r)}, ${signed(r.gain)} against ${signed(r.before!)}`;
   const out: string[] = [];
 
-  const leader = first.gain > 0 ? first : undefined;
+  const leader = first.gain > 0 && !first.unlisted ? first : undefined;
   if (leader) {
     const total = sum(rows.map((r) => Math.max(0, r.gain)));
     out.push(
@@ -108,18 +112,19 @@ function gainFacts({ tables, date, previousDate }: TrendsFactsInput, data: boole
         (leader.before !== null && previousDate
           ? F.against(signed(leader.before), F.window(previousDate))
           : "") +
-        (second && second.gain > 0
-          ? F.gainNext((leader.gain / second.gain).toFixed(1), `${at(second)}, ${signed(second.gain)}`) +
-            F.gainShare(share(leader.gain, total))
+        (second && second.gain > 0 && !second.unlisted
+          ? F.gainNext((leader.gain / second.gain).toFixed(1), `${at(second)}, ${signed(second.gain)}`)
           : "") +
+        (second && second.gain > 0 ? F.gainShare(share(leader.gain, total)) : "") +
         ".",
     );
-    const fastest = rows.filter((r) => r.relative !== null).sort((a, b) => b.relative! - a.relative!)[0];
+    const fastest = listed.filter((r) => r.relative !== null).sort((a, b) => b.relative! - a.relative!)[0];
     if (fastest && fastest !== leader) out.push(`${F.gainGrowth(half, grown(fastest), window)}.`);
+    if (listed.length < rows.length) out.push(`${F.gainScope(half, DATA_MIN_GAIN)}.`);
   }
 
   // The leader's own change is in its fact.
-  const compared = rows.filter(
+  const compared = listed.filter(
     (r) => r !== leader && r.before !== null && Math.abs(r.gain - r.before) >= PACE_MIN_STARS,
   );
   const byChange = (a: Gained, b: Gained) => Math.abs(b.gain - b.before!) - Math.abs(a.gain - a.before!);
@@ -137,12 +142,15 @@ function gainFacts({ tables, date, previousDate }: TrendsFactsInput, data: boole
   const measured = (t: TrendsFactsInput["tables"][number]) => t.rows.every(hasGain);
   const allMeasured = own.every(measured);
   if (!leader && !allMeasured) return out;
-  if (!leader) return [...out, `${F.quiet(half, F.quietNoGain(window))}.`];
+  if (!leader) {
+    const quiet = first.gain > 0 ? F.quietLowGain(DATA_MIN_GAIN, window) : F.quietNoGain(window);
+    return [...out, `${F.quiet(half, quiet)}.`];
+  }
   const quiet: string[] = [];
   const relative = rows.filter((r) => r.relative !== null);
   const middle = relative.length ? median(relative.map((r) => r.relative!)) : QUIET_MEDIAN;
   if (allMeasured && middle < QUIET_MEDIAN) {
-    const standouts = relative.filter((r) => r.relative! >= QUIET_FLOOR);
+    const standouts = relative.filter((r) => r.relative! >= QUIET_FLOOR && !r.unlisted);
     const floor = share(QUIET_FLOOR, 1);
     const except = standouts.length
       ? F.quietExcept(floor, standouts.map(grown).join("; "))
@@ -153,7 +161,9 @@ function gainFacts({ tables, date, previousDate }: TrendsFactsInput, data: boole
     const top = t.rows.filter(hasGain).sort((a, b) => b.gain - a.gain)[0];
     if (!top || top.gain >= QUIET_TABLE_STARS) return [];
     const name = tableName(t.title);
-    return [top.gain > 0 ? F.quietTable(name, `${at(top)}, ${signed(top.gain)}`) : F.quietTableNoGain(name)];
+    if (top.gain <= 0) return [F.quietTableNoGain(name)];
+    if (top.unlisted) return [F.quietTableLowGain(name, DATA_MIN_GAIN)];
+    return [F.quietTable(name, `${at(top)}, ${signed(top.gain)}`)];
   });
   if (still.length) quiet.push(F.quietTables(still.join("; ")));
   if (quiet.length) out.push(`${F.quiet(half, quiet.join(". Also "))}.`);

@@ -259,6 +259,9 @@ function tidyTitle(link) {
   }
 }
 
+/** Whether a row of Action required is one the page shows for the first time. */
+const isNewRow = (tr) => tr.querySelector("td.title")?.textContent.trim().startsWith("🆕") ?? false;
+
 /** A row's headline and, behind Details when long, the rest of its summary (summaryForm). */
 function foldRow(tr) {
   const title = tr.querySelector("td.title");
@@ -272,12 +275,15 @@ function foldRow(tr) {
   const missingStage = tr.cells[headers.indexOf("Stage")]?.classList.contains("blank");
   const fullLen = prose.textContent.replace(/\s+/g, " ").trim().length;
   if (tr.closest(".act-now")) {
-    // Keep imminent actions (<=7 days) inline; fold farther Action required instructions for compact scanning.
-    if (tr.dataset.urgency !== "soon") prose.append(makeDetail([...prose.childNodes], title.textContent));
+    // Keep imminent (<=7 days) and new actions inline; fold farther Action required instructions for compact scanning.
+    if (tr.dataset.urgency !== "soon" && !isNewRow(tr))
+      prose.append(makeDetail([...prose.childNodes], title.textContent));
     return;
   }
   const { first, rest } = splitBox(prose);
-  const form = link ? summaryForm(name, first, column, missingStage) : "folded";
+  // An advisory's first sentence is the step: in sight, however long what is wrong is.
+  const isStep = headers[prose.cellIndex] === "What to do";
+  const form = !link ? "folded" : isStep ? "explained" : summaryForm(name, first, column, missingStage);
   if (form === "folded") {
     // Keep concise summaries inline; fold only long summaries behind Details.
     if (fullLen > INLINE_SUMMARY_CHARS) prose.append(makeDetail([...prose.childNodes], title.textContent));
@@ -399,7 +405,7 @@ function presentUpdates({ heading, name, body }, shown) {
   ];
 }
 
-/** Action required: the dates of the next 30 days in sight, the later ones folded. */
+/** Action required: the new rows and the dates of the next 30 days in sight, the later ones folded. */
 function presentActions(body, date, todayIso) {
   const end = new Date(Date.parse(date) + 30 * 86400000).toISOString().slice(0, 10);
   return body.flatMap((el) => {
@@ -412,7 +418,7 @@ function presentActions(body, date, todayIso) {
       foldRow(row);
     });
     const later = [...table.tBodies[0].rows].filter(
-      (row) => row.querySelector("td.date time")?.dateTime > end,
+      (row) => row.querySelector("td.date time")?.dateTime > end && !isNewRow(row),
     );
     if (!later.length) return [el];
     const rest = moveRows(el, later);

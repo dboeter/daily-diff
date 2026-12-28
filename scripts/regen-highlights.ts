@@ -12,8 +12,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pageHighlights } from "../src/reports/prompts-pages.ts";
-import { bannerOf, buildMessage } from "../src/cli/notify.ts";
+import { buildMessage } from "../src/cli/notify.ts";
 import { REPORT_LABELS, SECURITY } from "../src/core/strings.ts";
+import { bannerOf } from "../src/security/banner.ts";
 
 const DATE = process.argv[2] && !process.argv[2].startsWith("-") ? process.argv[2] : null;
 const NOTIFY = process.argv.includes("--notify");

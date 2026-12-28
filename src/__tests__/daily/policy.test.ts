@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { actionable } from "../../daily/policy.ts";
+import { actionable, alreadyHappened, isForReader, isReminderDay } from "../../daily/policy.ts";
 
 it.each([
   "No breaking changes.",
@@ -29,4 +29,30 @@ it.each([
 ])("keeps an operational warning eligible: %s", (text) => {
   expect(actionable(text)).toBe(true);
   expect(actionable(text, true)).toBe(true);
+});
+
+it.each([
+  ["Web search will be on by default for HIPAA-only workspaces.", false],
+  ["The connector is available in AWS GovCloud and FedRAMP workspaces.", false],
+  ["Workspaces with the compliance security profile get Git commands.", true],
+  ["New tokens expire after 14 days by default.", true],
+])("tells what a Dutch practitioner is not under: %s", (text, expected) => {
+  expect(isForReader(text)).toBe(expected);
+});
+
+// 18 December: three models retired on the 11th led Needs attention a week later.
+it.each([
+  ["Recommended: migrate to X; GPT-5 is retired and no longer available.", "2026-12-11", true],
+  ["Recommended: migrate to X; GPT-5 is retired and no longer available.", "2026-12-16", false],
+  ["Migrate your queries before January 1, 2027: the page is retired then.", "2026-12-11", false],
+  ["GLM 5.2 is deprecated and will be retired.", "2026-12-11", false],
+  ["GPT-5 is retired.", "", false],
+])("knows a change that is over: %s (dated %s)", (text, changed, expected) => {
+  expect(alreadyHappened(text, changed, "2026-12-18")).toBe(expected);
+});
+
+it("reminds 60, 30 and 3 days ahead, each for three runs, and on the day itself", () => {
+  const days = Array.from({ length: 70 }, (_, left) => left).filter(isReminderDay);
+  expect(days).toEqual([0, 1, 2, 3, 28, 29, 30, 58, 59, 60]);
+  expect(isReminderDay(-1)).toBe(false);
 });

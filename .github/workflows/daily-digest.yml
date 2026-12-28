@@ -252,6 +252,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          # To find the edition's issue, which the message links for the readers' answer.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIGEST_REPO: ${{ github.repository }}
           # PAGES_URL deliberately unset: scheduled runs have no github.event.repository,
           # so notify.ts derives the URL from GITHUB_REPOSITORY instead.
         run: pnpm notify

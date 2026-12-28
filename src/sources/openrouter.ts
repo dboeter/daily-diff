@@ -7,7 +7,7 @@
  * scrape is undocumented and breaks when the frontend changes — every parser
  * returns empty instead of throwing, and the report degrades to its other
  * sources. Category pages (`/apps/category/cli-agent`) load data client-side,
- * so `/apps` (top 200 per day/week/month + trending) is the widest view.
+ * so `/apps` (the largest public apps per day/week/month, 60 each on 2026-12-28, + trending) is the widest view.
  *
  * Apps and model usage feed the weekly Trends page. New and stealth models come
  * from the official `/api/v1/models` catalog, fetched daily for the models
@@ -43,8 +43,9 @@ export interface OpenRouterApp {
   url: string;
   categories: string[];
   createdAt: string;
-  /** Tokens over the last 7 days; 0 when the app is not in the week top 200. */
+  /** Tokens over the last 7 days; 0 when the app is not in the week's list. */
   weekTokens: number;
+  /** Its place by tokens among the public apps of the period's list; null when it is not in it. */
   dayRank: number | null;
   weekRank: number | null;
   monthRank: number | null;
@@ -202,7 +203,6 @@ function parseArrayAt(text: string, from: number): unknown[] | null {
 interface RawAppEntry {
   app_id: number;
   total_tokens: string;
-  rank: number;
   app: {
     title: string;
     description: string | null;
@@ -219,10 +219,14 @@ interface RawTrendingEntry {
 
 function isAppEntry(x: unknown): x is RawAppEntry {
   const e = x as RawAppEntry;
-  return typeof e?.app_id === "number" && typeof e.rank === "number" && typeof e.app?.title === "string";
+  return typeof e?.app_id === "number" && typeof e.app?.title === "string";
 }
 
-/** Join the day/week/month top-200 lists and the trending list by app id. */
+/**
+ * Join the day/week/month lists and the trending list by app id. An app's rank is its place by tokens, the
+ * order the page lists them in: the entries' own `rank` contradicts the counts (on 2026-12-28 Hermes Agent
+ * had 14.0T and rank 5, pi 12.7T and rank 3).
+ */
 export function parseOpenRouterApps(html: string): OpenRouterApp[] {
   const text = extractRscPayload(html);
   const apps = new Map<number, OpenRouterApp>();
@@ -249,14 +253,17 @@ export function parseOpenRouterApps(html: string): OpenRouterApp[] {
   };
 
   for (const period of ["day", "week", "month"] as const) {
-    for (const e of (extractJsonArray(text, period) ?? []).filter(isAppEntry)) {
-      const app = upsert(e);
-      if (period === "day") app.dayRank = e.rank;
+    const listed = (extractJsonArray(text, period) ?? [])
+      .filter(isAppEntry)
+      .map((e) => ({ app: upsert(e), tokens: Number(e.total_tokens) || 0 }))
+      .sort((a, b) => b.tokens - a.tokens);
+    for (const [i, { app, tokens }] of listed.entries()) {
+      if (period === "day") app.dayRank = i + 1;
       if (period === "week") {
-        app.weekRank = e.rank;
-        app.weekTokens = Number(e.total_tokens) || 0;
+        app.weekRank = i + 1;
+        app.weekTokens = tokens;
       }
-      if (period === "month") app.monthRank = e.rank;
+      if (period === "month") app.monthRank = i + 1;
     }
   }
 

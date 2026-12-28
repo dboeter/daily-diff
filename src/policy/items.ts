@@ -1,6 +1,6 @@
 /**
  * Data & AI Policy fetching and state. Sources: the RSS feeds in config.yml
- * `policy.feeds`, and the registered non-RSS sources (`policy/sources.ts`).
+ * `policy.feeds`, and the registered sources with their own module (`policy/sources.ts`).
  * New items are scored by Jev (`policy/relevance.ts`). The state records which items
  * a run reported, so the daily report shows each item once, and a stage item
  * again when its stage moves. What a run observes (record-only stages, deadline
@@ -10,9 +10,9 @@
 
 import path from "node:path";
 import { fetchRssFeed, recentNewsItems, type FeedItem } from "../core/rss.ts";
-import type { Jurisdiction, PolicyConfig } from "../core/config.ts";
+import type { Jurisdiction, PolicyConfig, PolicyFeed } from "../core/config.ts";
 import { POLICY_SOURCES, type PolicySource } from "./sources.ts";
-import { loadPolicyVerdicts, selectPolicyItems, type PolicyVerdicts } from "./relevance.ts";
+import { keywordHit, loadPolicyVerdicts, selectPolicyItems, type PolicyVerdicts } from "./relevance.ts";
 import { sourceCounts, type AskJev } from "../core/jev.ts";
 import { daysBefore } from "../core/date.ts";
 import { warnStep } from "../core/llm.ts";
@@ -52,7 +52,7 @@ export interface PolicyItem extends FeedItem {
 export interface PolicyState extends ReportedState {
   /** Item id → the open deadline of a reported item; dropped once passed (policy/deadlines.ts). */
   deadlines?: Record<string, Deadline>;
-  /** Primary source name → the first day of its run of days with no fetched item (`nextZeroSince`). */
+  /** Watched source name → the first day of its run of days with no fetched item (`nextZeroSince`). */
   zeroSince?: Record<string, string>;
   /**
    * A reported Commission item's normalized title (`commissionTitle`) → its id. The mailing gives an
@@ -143,8 +143,16 @@ function nextTitles(state: PolicyState | null, kept: PolicyItem[]): Record<strin
 /** The `titles` field, left out while empty (a state without Commission items). */
 const titlesField = (titles: Record<string, string>) => (Object.keys(titles).length ? { titles } : {});
 
-/** A paid advertorial's link path. */
+/** A paid advertorial: Politico's link path, Rapporteur's title ("… [Partner Content]"). */
 const SPONSORED_LINK_RE = /\/sponsored-content\//;
+const SPONSORED_TITLE_RE = /\[(?:Partner|Promoted) Content\]/i;
+
+/** Whether a feed's item goes to Jev: no advertorial, and from a `keywords` feed only what names a subject of the report. */
+function worthJudging(item: FeedItem, feed: PolicyFeed): boolean {
+  if (SPONSORED_LINK_RE.test(item.link) || SPONSORED_TITLE_RE.test(item.title)) return false;
+  const description = [item.description, ...(item.categories ?? [])].join("; ");
+  return !feed.keywords || keywordHit({ title: item.title, description });
+}
 
 /** Every source and feed in parallel; one entry per source, null when it failed. Also used by `scripts/jev-lab.ts`. */
 export async function fetchPolicySources(
@@ -173,10 +181,12 @@ export async function fetchPolicySources(
       try {
         // Politico's feeds carry paid advertorials under /sponsored-content/; on 2026-10-18 Jev kept one
         // ("How can Europe leverage laws to secure cloud sovereignty?") once it read the full text.
-        const items = recentNewsItems(await fetchRssFeed(feed.url), now).filter(
-          (i) => !SPONSORED_LINK_RE.test(i.link),
+        const recent = recentNewsItems(await fetchRssFeed(feed.url), now);
+        const items = recent.filter((i) => worthJudging(i, feed));
+        console.log(
+          `  [policy] ${feed.name}: ${recent.length} items within the news age limit` +
+            (items.length < recent.length ? `, ${items.length} worth judging` : ""),
         );
-        console.log(`  [policy] ${feed.name}: ${items.length} items within the news age limit`);
         return items.map((i): PolicyItem => ({
           ...i,
           source: feed.name,
@@ -199,23 +209,23 @@ export async function fetchPolicySources(
 export const QUIET_SOURCE_WARN_DAYS = 7;
 
 /**
- * Each primary source (a registered source, or a feed without `kind: news`) that fetched no item
- * today keeps the first day of its quiet run; a source that fetched one leaves the map, judged or not
- * (a watchlist item already reported at its stage is not judged again). A failed fetch (null) counts
- * as quiet: a broken source is what the warning is for. A source that kept no item of the entries
- * it `listed` reached its site and is not quiet: Internetconsultatie ("32 open consultations",
- * "0 items") and Congress.gov warned daily from 2026-10-28 without being broken. Same-day re-runs
- * keep the date.
+ * Each watched source (a registered source, a feed without `kind: news`, a news feed whose fetch
+ * failed) that fetched no item today keeps the first day of its quiet run; a source that fetched one
+ * leaves the map, judged or not (a watchlist item already reported at its stage is not judged again).
+ * A failed fetch (null) counts as quiet: a broken source is what the warning is for. A source that
+ * kept no item of the entries it `listed` reached its site and is not quiet: Internetconsultatie
+ * ("32 open consultations", "0 items") and Congress.gov warned daily from 2026-10-28 without being
+ * broken. Same-day re-runs keep the date.
  */
 export function nextZeroSince(
   prev: Record<string, string> | undefined,
-  primary: string[],
+  watched: string[],
   fetched: Record<string, number | null>,
   dateStr: string,
   listed: Record<string, number> = {},
 ): Record<string, string> {
   const quiet = (n: string) => !fetched[n] && !(fetched[n] === 0 && listed[n]);
-  return Object.fromEntries(primary.filter(quiet).map((n) => [n, prev?.[n] ?? dateStr]));
+  return Object.fromEntries(watched.filter(quiet).map((n) => [n, prev?.[n] ?? dateStr]));
 }
 
 /** The sources quiet for QUIET_SOURCE_WARN_DAYS days or more, today included. */
@@ -239,6 +249,7 @@ export async function fetchPolicyData(
   // fields differ from the registry names ("Commission mail" fetches "European Commission" items).
   const names = [...sources.map((s) => s.name), ...config.feeds.map((f) => f.name)];
   const primary = [...sources.map((s) => s.name), ...config.feeds.filter((f) => !f.news).map((f) => f.name)];
+  const newsFeeds = config.feeds.filter((f) => f.news).map((f) => f.name);
   let fetched: Record<string, number | null> = {};
   const listed: Record<string, number> = {};
   const originOf = new Map<string, string>();
@@ -269,7 +280,10 @@ export async function fetchPolicyData(
     select: async (candidates) => {
       console.log(`  [policy] ${POLICY_REPORT.newItems(candidates.length)}`);
       const judged = candidates.map((c) => originOf.get(c.id) ?? c.source);
-      zeroSince = nextZeroSince(state?.zeroSince, primary, fetched, dateStr, listed);
+      // A news feed may have a quiet week, so it counts only while its fetch fails: Politico Europe answered
+      // HTTP 403 from 2026-12-24 on and nothing said so.
+      const watched = [...primary, ...newsFeeds.filter((n) => fetched[n] === null)];
+      zeroSince = nextZeroSince(state?.zeroSince, watched, fetched, dateStr, listed);
       for (const [name, since] of quietSources(zeroSince, dateStr)) {
         warnStep(`[policy] WARN ${name}: no item fetched since ${since}; check whether the source is broken`);
       }

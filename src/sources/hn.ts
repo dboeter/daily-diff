@@ -4,6 +4,7 @@
 
 import { fetchOk } from "../core/http.ts";
 import { plainText } from "../core/rss.ts";
+import { contentWords } from "../core/words.ts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -19,12 +20,14 @@ export interface HnStory {
   createdAt: string;
   /** The linked page's og:description or meta description, or a text post's own text; absent when none. */
   description?: string;
-  /** Its article's opening when the page has no meta description (`storyText`); for the summaries only. */
+  /** Its article's opening when the page has no meta description on its subject (`storyText`); for the summaries only. */
   opening?: string;
 }
 
 export interface HnData {
   stories: HnStory[];
+  /** Stories of HN_POPULAR_POINTS or more whose title names neither AI nor data: their topic decides (`popularOnTopic`). */
+  popular: HnStory[];
   fetchSuccess: boolean;
 }
 
@@ -36,6 +39,12 @@ export interface HnData {
 const HN_TOP_STORIES = 40;
 const HN_STORIES_TO_SCAN = 500;
 const HN_BATCH_SIZE = 50;
+/**
+ * Points past which a title need not name AI or data. The title filter dropped "Judge bans Meta glasses
+ * in the Netherlands" (1,218 points) and "Neutrino-2: Frontier 26B Reasoning in 4.8 GB" (759), both on
+ * 2026-12-24; 2026-12-14 to 12-27 had 6 to 20 such stories a day.
+ */
+const HN_POPULAR_POINTS = 300;
 
 const HN_TOPSTORIES_URL = "https://hacker-news.firebaseio.com/v0/topstories.json";
 const HN_ITEM_URL = (id: number) => `https://hacker-news.firebaseio.com/v0/item/${id}.json`;
@@ -174,8 +183,8 @@ export function metaDescription(html: string, maxChars = DESCRIPTION_MAX_CHARS):
   return "";
 }
 
-/** The first DESCRIPTION_MAX_BYTES of an HTML page, else null. */
-async function fetchHead(url: string): Promise<string | null> {
+/** The first `maxBytes` of an HTML page, null for another content type; throws when the request fails. */
+export async function fetchHtml(url: string, maxBytes = DESCRIPTION_MAX_BYTES): Promise<string | null> {
   const res = await fetchOk(url, { timeoutMs: DESCRIPTION_TIMEOUT_MS });
   if (!res.headers.get("content-type")?.includes("text/html") || !res.body) {
     await res.body?.cancel();
@@ -184,7 +193,7 @@ async function fetchHead(url: string): Promise<string | null> {
   const reader = res.body.getReader();
   const chunks: Uint8Array[] = [];
   let size = 0;
-  while (size < DESCRIPTION_MAX_BYTES) {
+  while (size < maxBytes) {
     const { done, value } = await reader.read();
     if (done) break;
     chunks.push(value);
@@ -193,7 +202,7 @@ async function fetchHead(url: string): Promise<string | null> {
   await reader.cancel();
   // Cut at the limit: the last chunk's size depends on the network, so without the cut a meta tag
   // just past it was read on one run and not another (and always on a replay, served as one chunk).
-  return Buffer.concat(chunks).subarray(0, DESCRIPTION_MAX_BYTES).toString("utf8");
+  return Buffer.concat(chunks).subarray(0, maxBytes).toString("utf8");
 }
 
 /**
@@ -206,8 +215,9 @@ export const OPENING_MAX_CHARS = 800;
 /** Under this a paragraph is a byline, caption or button label, not the article's text. */
 const OPENING_MIN_PARAGRAPH_CHARS = 80;
 /** Not `<form>`: an ASP.NET page wraps its whole body in one. */
-const NOT_ARTICLE = /<(script|style|noscript|svg|nav|header|footer|aside|figure|template)\b[\s\S]*?<\/\1>/gi;
-const ARTICLE_SCOPES = [
+export const NOT_ARTICLE =
+  /<(script|style|noscript|svg|nav|header|footer|aside|figure|template)\b[\s\S]*?<\/\1>/gi;
+export const ARTICLE_SCOPES = [
   /<article\b[\s\S]*?(?:<\/article>|$)/i,
   /<main\b[\s\S]*?(?:<\/main>|$)/i,
   /<body\b[\s\S]*$/i,
@@ -220,9 +230,15 @@ const ARTICLE_SCOPES = [
  */
 const BOT_CHECK_TITLE =
   /^\s*(?:.{0,30}\bare you a robot\??|just a moment\.*|access denied|attention required!?(?: \| cloudflare)?|verify you are human|captcha)\s*$/i;
-/** A notice on a page that lets the fetch through, not the article's text. */
+/** Whether a page is a bot check instead of the article it stands for. */
+export const isBotCheck = (html: string): boolean =>
+  BOT_CHECK_TITLE.test(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "");
+/** A page's request for JavaScript, which is not the article's text. */
+export const ASKS_FOR_SCRIPT =
+  /enable JavaScript|browser supports JavaScript|JavaScript is (?:disabled|required)/i;
+/** Another notice on a page that lets the fetch through. */
 const NOTICE_PARAGRAPH =
-  /(?:please )?enable JavaScript|browser supports JavaScript|JavaScript is (?:disabled|required)|cookie (?:policy|settings|preferences)|we use cookies|not a robot/i;
+  /^(?:sign up|subscribe)\b|cookie (?:policy|settings|preferences)|we use cookies|not a robot/i;
 
 /**
  * The first paragraphs of a page's article (`<article>`, else `<main>`, else `<body>`: the first
@@ -231,12 +247,15 @@ const NOTICE_PARAGRAPH =
  * a bot check.
  */
 export function articleOpening(html: string, maxChars = OPENING_MAX_CHARS): string {
-  if (BOT_CHECK_TITLE.test(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "")) return "";
+  if (isBotCheck(html)) return "";
   const page = html.replace(NOT_ARTICLE, " ");
   for (const scope of ARTICLE_SCOPES) {
     const paragraphs = [...(page.match(scope)?.[0] ?? "").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
       .map(([, p]) => plainText(p ?? "", Infinity))
-      .filter((p) => p.length >= OPENING_MIN_PARAGRAPH_CHARS && !NOTICE_PARAGRAPH.test(p));
+      .filter(
+        (p) =>
+          p.length >= OPENING_MIN_PARAGRAPH_CHARS && !NOTICE_PARAGRAPH.test(p) && !ASKS_FOR_SCRIPT.test(p),
+      );
     if (paragraphs.length) return plainText(paragraphs.join(" "), maxChars);
   }
   return "";
@@ -245,29 +264,67 @@ export function articleOpening(html: string, maxChars = OPENING_MAX_CHARS): stri
 /** A page's meta description (also the agents and data reports' release announcements); "" on any failure. */
 export async function pageDescription(url: string, maxChars = DESCRIPTION_MAX_CHARS): Promise<string> {
   try {
-    const html = await fetchHead(url);
+    const html = await fetchHtml(url);
     return html ? metaDescription(html, maxChars) : "";
   } catch {
     return "";
   }
 }
 
+/** A project's own post: its site, docs or pricing are what it shows, so they keep their description. */
+const SHOWS_ITS_SITE = /^(?:Show|Launch) HN\b/i;
+const GITHUB_PAGE = /^https?:\/\/(?:www\.)?github\.com\//i;
+
+/** A text's letters and digits alone, so a title compares equal whatever its punctuation and case. */
+const lettersOf = (text: string): string => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+
+/** Whether a text names something its story's title does; a site's slogan as the page description does not. */
+function isOnSubject(text: string, title: string): boolean {
+  const words = new Set(contentWords(title));
+  return contentWords(text).some((w) => words.has(w));
+}
+
 /**
- * A community story's page description, else the opening of its article, from the same request.
+ * How far a page is read again for its article's opening: 19 of 29 pages without one in the first
+ * DESCRIPTION_MAX_BYTES had one here (2026-12-28).
+ */
+const OPENING_MAX_BYTES = 512 * 1024;
+
+/** The opening of the article at `url`, whose first DESCRIPTION_MAX_BYTES are `html`; "" without one. */
+async function openingAt(url: string, html: string): Promise<string> {
+  const opening = articleOpening(html);
+  if (opening || GITHUB_PAGE.test(url)) return opening;
+  try {
+    return articleOpening((await fetchHtml(url, OPENING_MAX_BYTES)) ?? "");
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * A community story's page description and, without one on the story's subject, the opening of its
+ * article. A description that is the title again counts as none; one that shares no word with it (a
+ * site's slogan; 58 of 490 stories of 2026-12-08 to 12-27) comes with the opening.
  * The opening is a field of its own, for the summaries prompt only: news matching and Jev read the
  * description, and on 2026-11-26 an essay's opening named Claude Code and Codex in passing, which
  * would have made it News of both. Not for a release announcement or a site: a landing page's body
- * describes nothing. A GitHub repo gets no opening: its README starts past DESCRIPTION_MAX_BYTES
- * (five repos without a description, 2026-11-28).
+ * describes nothing. Nor for a GitHub repo: its README starts past DESCRIPTION_MAX_BYTES, with badges
+ * and links.
  */
-export async function storyText(url: string): Promise<{ description?: string; opening?: string }> {
+export async function storyText(
+  url: string,
+  title: string,
+): Promise<{ description?: string; opening?: string }> {
   try {
-    const html = await fetchHead(url);
+    const html = await fetchHtml(url);
     if (!html) return {};
-    const description = metaDescription(html);
-    if (description) return { description };
-    const opening = articleOpening(html);
-    return opening ? { opening } : {};
+    const own = metaDescription(html);
+    const description = lettersOf(own) === lettersOf(title) ? "" : own;
+    if (description && (SHOWS_ITS_SITE.test(title) || isOnSubject(description, title)))
+      return { description };
+    const opening = await openingAt(url, html);
+    if (!description) return opening ? { opening } : {};
+    return isOnSubject(opening, title) ? { description, opening } : { description };
   } catch {
     return {};
   }
@@ -299,13 +356,10 @@ export function isGeneralPage(url: string, withHome: boolean): boolean {
   return NAMED_PATH.test(page.pathname) || (withHome && HOME_PATH.test(page.pathname));
 }
 
-/** A project's own post: its site, docs or pricing are what it shows, so they keep their description. */
-const SHOWS_ITS_SITE = /^(?:Show|Launch) HN\b/i;
-
 async function withDescription(story: HnStory): Promise<HnStory> {
   if (story.url === story.hnUrl) return story;
   if (!SHOWS_ITS_SITE.test(story.title) && isGeneralPage(story.url, true)) return story;
-  return { ...story, ...(await storyText(story.url)) };
+  return { ...story, ...(await storyText(story.url, story.title)) };
 }
 
 // ---------------------------------------------------------------------------
@@ -313,8 +367,8 @@ async function withDescription(story: HnStory): Promise<HnStory> {
 // ---------------------------------------------------------------------------
 
 /**
- * The top AI and data stories. `isShown(story)`: a story a page showed, or a
- * copy of its link, stays in the result, for its latest counts, but does not
+ * The top AI and data stories, and separately the popular stories on any other subject. `isShown(story)`:
+ * a story a page showed, or a copy of its link, stays in the result, for its latest counts, but does not
  * count toward HN_TOP_STORIES, so the cut yields stories no page has shown.
  */
 export async function fetchHnData(isShown: (story: HnStory) => boolean = () => false): Promise<HnData> {
@@ -324,11 +378,12 @@ export async function fetchHnData(isShown: (story: HnStory) => boolean = () => f
     });
     if (!topResp.ok) {
       console.error(`  [hn] topstories: HTTP ${topResp.status}`);
-      return { stories: [], fetchSuccess: false };
+      return { stories: [], popular: [], fetchSuccess: false };
     }
 
     const topIds = ((await topResp.json()) as number[]).slice(0, HN_STORIES_TO_SCAN);
     const stories: HnStory[] = [];
+    const popular: HnStory[] = [];
     let unshown = 0;
 
     for (let i = 0; i < topIds.length && unshown < HN_TOP_STORIES; i += HN_BATCH_SIZE) {
@@ -355,19 +410,25 @@ export async function fetchHnData(isShown: (story: HnStory) => boolean = () => f
           const story = toHnStory(item);
           stories.push(story);
           if (!isShown(story)) unshown += 1;
+        } else if ((item.score ?? 0) >= HN_POPULAR_POINTS) {
+          popular.push(toHnStory(item));
         }
       }
     }
 
-    const described = await Promise.all(stories.map(withDescription));
+    const [described, describedPopular] = await Promise.all([
+      Promise.all(stories.map(withDescription)),
+      Promise.all(popular.map(withDescription)),
+    ]);
     console.log(
       `  [hn] ${stories.length} AI and data stories, ${unshown} not shown before (scanned ${topIds.length} topstories), ` +
+        `${popular.length} popular ones on another subject, ` +
         `${described.filter((s) => s.description).length} with a description, ` +
         `${described.filter((s) => !s.description && s.opening).length} with only an article opening`,
     );
-    return { stories: described, fetchSuccess: stories.length > 0 };
+    return { stories: described, popular: describedPopular, fetchSuccess: stories.length > 0 };
   } catch (err) {
     console.error(`  [hn] fetch failed: ${err}`);
-    return { stories: [], fetchSuccess: false };
+    return { stories: [], popular: [], fetchSuccess: false };
   }
 }

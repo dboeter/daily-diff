@@ -151,6 +151,47 @@ describe("buildWeeklyReport", () => {
     );
   });
 
+  describe("an article that breaks its format", () => {
+    const section = (n: number) => `## Section ${n}\n\n${"word ".repeat(260)}ends.\n\n*So watch it.*`;
+    const draft = [
+      "A [story](https://example.com/story) led the week.",
+      section(1),
+      section(2),
+      "## Section 3\n\n- **Label.** It says 14 things.\n\n*So watch it.*",
+    ].join("\n\n");
+    const prose = draft.replace("- **Label.** It says", "It says");
+    const build = async (revise: () => Promise<string>) => {
+      const w = writer((prompt) => (prompt.includes("\nARTICLE\n") ? revise() : Promise.resolve(draft)));
+      const input = { ...week([story]), writer: w };
+      const report = await buildWeeklyReport(() => input, "05:00", "2026-11-16");
+      return { body: report?.content ?? "", calls: w.call.mock.calls.map(([prompt]) => prompt) };
+    };
+
+    it("goes back to its writer once, with what is wrong and without the source", async () => {
+      const { body, calls } = await build(() => Promise.resolve(prose));
+      expect(body).toContain(`\n\n---\n\n${prose}`);
+      expect(calls).toHaveLength(2);
+      expect(calls[1]).toContain("- It has a list. Write its items as sentences.\n- It has bold text.");
+      expect(calls[1]).not.toContain("The story's own description.");
+      expect(llmCalls.map((c) => [c.label, c.outcome])).toEqual([
+        ["weekly", "ok"],
+        ["weekly-revision", "ok"],
+      ]);
+    });
+
+    it("stands when the revision says something new, and the run page says so", async () => {
+      const { body } = await build(() => Promise.resolve(prose.replace("14 things", "15 things")));
+      expect(body).toContain(draft);
+      expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("the draft stands: It has a list."));
+    });
+
+    it("stands when the call fails, which is no lost call", async () => {
+      const { body } = await build(() => Promise.reject(new Error("overloaded")));
+      expect(body).toContain(draft);
+      expect(llmCalls.map((c) => c.outcome)).toEqual(["ok", "rerouted"]);
+    });
+  });
+
   it("drops the title the model put above its lede", async () => {
     const w = writer(() => Promise.resolve(`# Weekly Diff\n\n${ARTICLE}`));
 

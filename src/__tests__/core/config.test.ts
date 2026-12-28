@@ -70,6 +70,7 @@ policy:
       jurisdiction: nl
       jev_only: true
       kind: news
+      keywords: true
   calendar:
     - date: 2026-12-02
       label: Milestone
@@ -122,6 +123,9 @@ data:
       page: data-platforms
       kind: blog
       cap: 2
+  advisories:
+    data-platforms: [maven/net.snowflake:snowflake-jdbc]
+    data-stack: [pip/duckdb]
 `;
 
   function load(yamlText: string) {
@@ -147,6 +151,7 @@ data:
             jurisdiction: "eu",
             jevOnly: false,
             news: false,
+            keywords: false,
           },
           {
             name: "Supervisor",
@@ -154,6 +159,7 @@ data:
             jurisdiction: "nl",
             jevOnly: true,
             news: true,
+            keywords: true,
           },
         ],
         dataLaw: ["Data Act", "2022/868"],
@@ -206,8 +212,24 @@ data:
             page: "data-platforms",
           },
         ],
+        advisories: [
+          { ecosystem: "maven", name: "net.snowflake:snowflake-jdbc", page: "data-platforms" },
+          { ecosystem: "pip", name: "duckdb", page: "data-stack" },
+        ],
       },
     });
+  });
+
+  it("throws when the advisory packages are missing, under no data page or without their ecosystem", () => {
+    expect(() => load(VALID.slice(0, VALID.indexOf("  advisories:")))).toThrow(
+      "data.advisories must map each data page to a list of packages",
+    );
+    expect(() => load(VALID.replace("    data-stack: [pip/duckdb]", "    ai-agents: [pip/duckdb]"))).toThrow(
+      "data.advisories needs a list under data-platforms or data-stack",
+    );
+    expect(() => load(VALID.replace("[pip/duckdb]", "[duckdb]"))).toThrow(
+      'data.advisories.data-stack: "duckdb" is not <ecosystem>/<package>',
+    );
   });
 
   it("throws when a community feed is malformed", () => {

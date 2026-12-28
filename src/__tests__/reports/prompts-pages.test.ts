@@ -27,6 +27,7 @@ import {
   pageHighlights,
   restatesLead,
   dropNoHighlightRows,
+  isEmptyHighlight,
   isGroupOrAbsenceBullet,
   storiesNoHighlightNote,
 } from "../../reports/prompts-pages.ts";
@@ -37,6 +38,7 @@ import {
   goingAwayRule,
   IDENTIFIER_RULE,
   RELEASE_ORDER,
+  NO_ADVICE_RULE,
   NO_TREND_RULE,
   SOURCE_FIDELITY_RULES,
 } from "../../reports/prompts.ts";
@@ -235,6 +237,12 @@ describe("buildPolicySummariesPrompt", () => {
 });
 
 describe("buildPolicyProsePrompt", () => {
+  // 2026-12-15: four sentences on Colorado, CISA and two House bills, none on the page's EU and Dutch items.
+  it("leads with the EU and the Netherlands", () => {
+    const result = buildPolicyProsePrompt("| Date |", "2026-12-15", "A Dutch AI practitioner.");
+    expect(result).toContain("EU and Dutch items come first");
+  });
+
   it("includes the table and asks for Highlights only: no Signals or Worth a Look", () => {
     const result = buildPolicyProsePrompt("| Date |\n| :--- |", "2026-10-14", "A Dutch AI practitioner.");
     expect(result).toContain("| Date |");
@@ -601,6 +609,9 @@ describe("buildSpottedSummariesPrompt", () => {
       { ...story("3"), opening: "The article's first lines.", page: "agents" as const },
     ]);
     expect(buildSpottedSummariesPrompt(opened, DATE)).toContain("— description: The article's first lines.");
+    // With both, the page's description is off the story's subject (`storyText`).
+    const both = numberRows(opened.map((r) => ({ ...r, description: "The site's slogan." })));
+    expect(buildSpottedSummariesPrompt(both, DATE)).toContain("— description: The article's first lines.");
     expect(prompt).toContain("`N: <1-2 sentences>`");
     expect(prompt).toContain("2 lines in total");
     expect(prompt).toMatch(/Describe no comment thread/);
@@ -622,6 +633,17 @@ describe("source fidelity rules", () => {
     // Row summaries too: 5 of the issue 05 overstatements were Spotted summaries.
     spotted: buildSpottedSummariesPrompt([], "2026-10-26"),
   };
+
+  it("the weekly article ends its sections with advice, which the other prose may not add", () => {
+    const article = buildWeeklyArticlePrompt("SOURCE", "2026-12-15", "2026-12-21");
+    for (const rule of SOURCE_FIDELITY_RULES)
+      expect(article.includes(rule)).toBe(rule !== NO_TREND_RULE && rule !== NO_ADVICE_RULE);
+    expect(article).toMatch(/the last says who should do what/);
+    // Tried on the week of 21 December, a section on the community's reaction took the place of EU policy.
+    expect(article).toMatch(/Rules of the EU and the Netherlands bind this reader/);
+    // Three of five issues closed a section on it: the model repeated its prompt.
+    expect(article).not.toContain("not a lasting shift");
+  });
 
   it.each(Object.entries(prompts))("the %s prompt carries every rule", (_, prompt) => {
     for (const rule of SOURCE_FIDELITY_RULES) expect(prompt).toContain(rule);
@@ -860,6 +882,21 @@ describe("dropNoHighlightRows", () => {
     expect(
       isGroupOrAbsenceBullet("- dbt-core 1.12, a minor version, drops Python 3.9: test before upgrading."),
     ).toBe(false);
+  });
+
+  it("knows a bullet that says nothing: a bare new version, or talk of the page's own entries", () => {
+    const isEmpty = isEmptyHighlight(["Apache Arrow", "Claude Code"]);
+    // Data Stack's only Highlight of 2026-12-22, and AI Models' first of 12-21.
+    expect(isEmpty("- Apache Arrow users gain the major 27.0.0 release. [E1]")).toBe(true);
+    expect(
+      isEmpty(
+        "- Mistral's post covers Mistral 5 Nano and Flash, with the spotted entry linking to the announcement and adding no details. [E4]",
+      ),
+    ).toBe(true);
+    expect(isEmpty("- Claude Code v2.1.351 is out now.")).toBe(true);
+    expect(isEmpty("- Apache Arrow 27.0.0 drops Python 3.10.")).toBe(false);
+    expect(isEmpty("- Google raised Gemini 4 prices by 25 percent.")).toBe(false);
+    expect(isEmpty("- Mistral gave no details about the breach at its supplier.")).toBe(false);
   });
 });
 

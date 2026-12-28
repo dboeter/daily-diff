@@ -255,6 +255,9 @@ describe("dropInputTalk", () => {
 
   it("drops a summary with nothing left, so its row shows the description", () => {
     expect(dropInputTalk(new Map([[1, "The given description is empty."]]), "test").has(1)).toBe(false);
+    // The Spotted row of the Mistral 5 launch on 2026-12-21.
+    const linking = "The story links to Mistral's site for Mistral 5 Nano and Flash.";
+    expect(dropInputTalk(new Map([[1, linking]]), "test").has(1)).toBe(false);
   });
 });
 

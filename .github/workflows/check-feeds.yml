@@ -1,8 +1,8 @@
 name: Check feeds
 
-# Fetches every data.feeds and data.community source from a GitHub runner and
-# lists its status and item count (src/cli/check-feeds.ts), so a feed that
-# answers 403 to Actions is found before a digest builds on it. Manual only.
+# Fetches every RSS feed the digest reads from a GitHub runner and lists its
+# status and item count (src/cli/check-feeds.ts), so a feed that answers 403 to
+# Actions is found before a digest builds on it. Manual only.
 on:
   workflow_dispatch:
 

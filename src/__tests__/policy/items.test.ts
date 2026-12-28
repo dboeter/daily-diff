@@ -1,5 +1,11 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { fetchPolicyData, nextZeroSince, quietSources, type PolicyItem } from "../../policy/items.ts";
+import {
+  fetchPolicyData,
+  fetchPolicySources,
+  nextZeroSince,
+  quietSources,
+  type PolicyItem,
+} from "../../policy/items.ts";
 import type { PolicyConfig } from "../../core/config.ts";
 
 const item = (id: string, published = "2026-10-13T08:00:00.000Z"): PolicyItem => ({
@@ -25,6 +31,7 @@ describe("fetchPolicyData", () => {
         jurisdiction: "eu",
         jevOnly: false,
         news: false,
+        keywords: false,
       },
     ],
     dataLaw: [],
@@ -119,6 +126,75 @@ describe("fetchPolicyData", () => {
       "sponsored-content/ad",
     );
     expect(data.items.map((i) => i.id)).toEqual(["new AI rules"]);
+  });
+
+  it("judges only the items of a general news feed that name AI or data, by category too, and no paid ones", async () => {
+    // Rapporteur's feed on 2026-12-24: some ten items a day on every subject.
+    const news = (title: string, categories: string[]) =>
+      `<item><title>${title}</title><link>https://x/${title}</link><pubDate>Thu, 24 Dec 2026 08:00:00 +0000</pubDate>` +
+      `${categories.map((c) => `<category><![CDATA[${c}]]></category>`).join("")}</item>`;
+    vi.spyOn(globalThis, "fetch").mockImplementation(
+      async () =>
+        new Response(
+          [
+            news("Dutch court bans Meta smart glasses", [
+              "General Data Protection Regulation (GDPR)",
+              "Meta",
+            ]),
+            news("New rules for general-purpose AI", []),
+            news("US mulls building warships in Turkey", ["Turkey", "USA"]),
+            news("AI for healthier hearts [Partner Content]", ["AI"]),
+          ].join(""),
+        ),
+    );
+    const feed = { url: "https://x/feed", jurisdiction: "eu" as const, jevOnly: false, news: true };
+    const [general, all] = await fetchPolicySources(
+      {
+        ...config,
+        feeds: [
+          { ...feed, name: "Rapporteur", keywords: true },
+          { ...feed, name: "Policy news", keywords: false },
+        ],
+      },
+      new Date("2026-12-25T01:00:00Z"),
+      "2026-12-25",
+      null,
+      [],
+    );
+    expect(general!.map((i) => i.title)).toEqual([
+      "Dutch court bans Meta smart glasses",
+      "New rules for general-purpose AI",
+    ]);
+    // A feed about policy keeps every item but the paid one: Jev reads what no keyword catches.
+    expect(all!.map((i) => i.title)).toEqual([
+      "Dutch court bans Meta smart glasses",
+      "New rules for general-purpose AI",
+      "US mulls building warships in Turkey",
+    ]);
+  });
+
+  it("counts the quiet days of a news feed only while its fetch fails", async () => {
+    // Politico Europe answered HTTP 403 from 2026-12-24 on; a feed that answers may have nothing new for a week.
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url) =>
+      String(url).includes("politico") ? new Response("", { status: 403 }) : new Response(rss([])),
+    );
+    const feed = { jurisdiction: "eu" as const, jevOnly: false, news: true, keywords: false };
+    const data = await fetchPolicyData(
+      {
+        ...config,
+        feeds: [
+          { ...feed, name: "Politico Europe", url: "https://politico/rss" },
+          { ...feed, name: "Transformer", url: "https://transformer/rss" },
+        ],
+      },
+      new Date("2026-12-28T05:00:00Z"),
+      "2026-12-28",
+      { reported: {}, zeroSince: { "Politico Europe": "2026-12-24", Transformer: "2026-12-24" } },
+      { apiKey: "k", cache: { items: {} }, ask },
+      [],
+    );
+    expect(data.observedState).toMatchObject({ zeroSince: { "Politico Europe": "2026-12-24" } });
+    expect(data.observedState.zeroSince).not.toHaveProperty("Transformer");
   });
 
   it("adds registered sources' items, groups them by jurisdiction and survives a failing source", async () => {
@@ -257,8 +333,16 @@ describe("fetchPolicyData", () => {
             jurisdiction: "us_federal",
             jevOnly: false,
             news: true,
+            keywords: false,
           },
-          { name: "Agency", url: "https://agency/rss", jurisdiction: "other", jevOnly: false, news: false },
+          {
+            name: "Agency",
+            url: "https://agency/rss",
+            jurisdiction: "other",
+            jevOnly: false,
+            news: false,
+            keywords: false,
+          },
         ],
       },
       new Date("2026-10-13T23:00:00Z"),

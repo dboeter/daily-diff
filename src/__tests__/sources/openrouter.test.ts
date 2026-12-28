@@ -82,19 +82,35 @@ describe("parseOpenRouterApps", () => {
     const apps = parseOpenRouterApps(rscHtml(payload, [50, 200]));
     expect(apps).toHaveLength(2);
     expect(apps.find((a) => a.title === "Old")).toMatchObject({
-      dayRank: 1,
+      dayRank: 2,
       weekRank: 1,
       monthRank: 1,
       weekTokens: 1e9,
       growthPercent: null,
     });
     expect(apps.find((a) => a.title === "New")).toMatchObject({
-      dayRank: 2,
+      dayRank: 1,
       weekRank: null,
       monthRank: null,
       growthPercent: 776,
       url: "https://2.example",
     });
+  });
+
+  // Trends of 2026-12-21: "14.71T tokens · week #5" (Hermes Agent) under "13.75T tokens · week #4" (pi).
+  it("ranks the apps by the tokens it shows, not by OpenRouter's own rank field", () => {
+    const week = [
+      { ...entry(3, 3, "pi"), total_tokens: "13750000000000" },
+      { ...entry(4, 4, "Claude Code"), total_tokens: "11840000000000" },
+      { ...entry(5, 5, "Hermes Agent"), total_tokens: "14710000000000" },
+    ];
+    const apps = parseOpenRouterApps(rscHtml(JSON.stringify({ globalRankingMap: { week } })));
+    const byRank = apps.sort((a, b) => a.weekRank! - b.weekRank!);
+    expect(byRank.map((a) => [a.title, a.weekRank])).toEqual([
+      ["Hermes Agent", 1],
+      ["pi", 2],
+      ["Claude Code", 3],
+    ]);
   });
 
   it("returns an empty list when the payload has no ranking data", () => {

@@ -17,6 +17,8 @@ export const WEEKLY_WRITER = { model: "claude-opus-5-5", effort: "high" } as con
 
 /** The article call's label in `llm-trace.json` and the prompt capture. */
 export const WEEKLY_CALL_LABEL = "weekly";
+/** The label of the call that puts the article's length and format right (`src/weekly/article.ts`). */
+export const WEEKLY_REVISION_LABEL = "weekly-revision";
 
 /**
  * The budget of a writer's call. Reasoning counts against it: at high effort an article took

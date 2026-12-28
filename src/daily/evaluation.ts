@@ -7,6 +7,13 @@ type Check = [
   reason: string,
   ...terms: RegExp[],
 ];
+
+/** One sentence, up to a stop before a space ("5.6" has none), that names both the forum and `story`. */
+const creditedToForum = (story: string): RegExp => {
+  const within = String.raw`(?:(?!\.\s)[\s\S])*`;
+  return new RegExp(`Hacker News${within}\\b(?:${story})|\\b(?:${story})${within}Hacker News`, "i");
+};
+
 const cases: Record<string, Check[]> = {
   "2026-12-10": [
     ["include", "Delta writes change today", /nested struct|source structs|delta (table )?writes/i],
@@ -59,6 +66,10 @@ const cases: Record<string, Check[]> = {
     ["omit", "A cosmetic rename belongs in the full report", /Genie Ontology|Unity Search/i],
     ["together", "Explain lineage support with the new warehouse", /Lakehouse|real.time/i, /lineage/i],
   ],
+  "2026-12-17": [
+    ["alert", "Redis asked users of its package repository to replace a signing key", /Redis/i, /key/i],
+    ["omit", "A setting for US health-care workspaces is not the reader's", /HIPAA/i],
+  ],
   "2026-12-18": [
     ["include", "The DSA fine against TikTok affects EU product teams", /TikTok/i, /1\.91\s*billion/i],
     ["once", "Cover the TikTok DSA fine in one paragraph", /TikTok/i],
@@ -73,6 +84,25 @@ const cases: Record<string, Check[]> = {
       /\bfined\s+TikTok\b[\s\S]*\bfined\s+TikTok\b/i,
     ],
   ],
+  "2026-12-19": [["omit", "Meta's own model page is no forum's report", creditedToForum("Muse Glimmer")]],
+  "2026-12-20": [["omit", "JetBrains' own post is no nameless report", /published report/i]],
+  "2026-12-21": [
+    ["lead", "The Weekly Diff's first story opens Monday: tokens expire by default from 15 March", /token/i],
+  ],
+  "2026-12-22": [
+    ["lead", "The Claude 5.6 launch is the day's largest change", /Opus 5\.6/i],
+    ["alert", "JFrog tells users to check which skills they installed", /skills/i, /check|remove/i],
+  ],
+  "2026-12-23": [["omit", "OpenRouter's own post is no nameless report", /published report/i]],
+  "2026-12-24": [["omit", "Zhipu's own model page is no forum's report", creditedToForum("GLM")]],
+  "2026-12-25": [
+    [
+      "omit",
+      "Anthropic's launch page is no forum's report",
+      creditedToForum(String.raw`(?:Opus|Sonnet) 5\.6`),
+    ],
+  ],
+  "2026-12-27": [["omit", "Thinking Machines' own page is no forum's item", creditedToForum("Inkling")]],
 };
 
 /** Check only narrative paragraphs. Old highlights have neither a lead nor an alert section. */

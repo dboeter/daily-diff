@@ -1,6 +1,7 @@
 /** Validate the editor's decisions before any entry is sent to the writer. */
-import { type DailyEntry, type DailySection } from "./entries.ts";
-import { MAX_ALERTS, MAX_OTHER_STORIES } from "./prompt.ts";
+import { DAILY_EDITION, DATA_REPORT } from "../core/strings.ts";
+import { PLACE_SEPARATOR, type DailyEntry, type DailySection } from "./entries.ts";
+import { MAX_ALERTS, MAX_OTHER_STORIES, MAX_STORIES_PER_VENDOR, THEME_MIN_TITLES } from "./prompt.ts";
 
 export interface Assignment {
   ids: number[];
@@ -14,6 +15,7 @@ export interface Assignment {
 }
 
 export interface EditorialPlan {
+  /** The first-ranked story; null only when there is no story. */
   lead: Assignment | null;
   stories: Assignment[];
   excluded: { id: number; reason: string }[];
@@ -44,6 +46,30 @@ export function replyObject(answer: string) {
   }
 }
 
+/** Whether a group is only old titles, too few or of one day to show a theme. */
+function isOldNews(sources: DailyEntry[]): boolean {
+  if (sources.some((e) => e.place !== DAILY_EDITION.weekPlace)) return false;
+  return sources.length < THEME_MIN_TITLES || new Set(sources.map((e) => e.date)).size < 2;
+}
+
+/** The data pages' sections in which a row's source is its platform. In any other it is who reported. */
+const PLATFORM_SECTIONS = new Set<string>([
+  DATA_REPORT.actionHeading,
+  ...Object.values(DATA_REPORT.headings),
+]);
+
+/**
+ * The platform a data entry is about: one of the two vendors with a section of their own, else the project
+ * it stands under or its row's source. Null for a story, a post and a package's release or advisory.
+ */
+function vendorOf({ place, source, title }: DailyEntry): string | null {
+  const name = `${place} ${source} ${title}`;
+  if (/databricks/i.test(name)) return "databricks";
+  if (/snowflake/i.test(name)) return "snowflake";
+  const [section = "", project] = place.split(PLACE_SEPARATOR);
+  return project ?? (PLATFORM_SECTIONS.has(section) ? source : null);
+}
+
 function assignment(raw: unknown, entries: DailyEntry[], used: Set<number>): Assignment | string {
   if (!record(raw) || !Array.isArray(raw.ids)) return "missing sources";
   const ids = entryIds(raw.ids);
@@ -62,6 +88,7 @@ function assignment(raw: unknown, entries: DailyEntry[], used: Set<number>): Ass
   const connection = field(raw.connection);
   if (!subject || !audience || !reason) return "missing subject, audience or reason";
   if (ids.length > 1 && !connection) return "missing connection";
+  if (isOldNews(sources)) return "titles of an earlier day alone";
   const decision = { ids, subject, audience, reason, ...(ids.length > 1 ? { connection } : {}) };
   // Both quotes must come from the same eligible source. A warning on an unrelated
   // entry in a group cannot turn the whole story into an alert.
@@ -87,28 +114,50 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
   if (!raw || !Array.isArray(raw.stories)) return null;
   const used = new Set<number>();
   const reasons = new Map<number, string>();
+  const perVendor = new Map<string, number>();
+  const vendorsOf = ({ section, ids }: Assignment): string[] =>
+    section === "data"
+      ? entries.filter((e) => e.section === "data" && ids.includes(e.id)).flatMap((e) => vendorOf(e) ?? [])
+      : [];
+  // A story on two platforms is not about the full one alone. A package or another's story is no second one.
+  function isOverVendorLimit(story: Assignment): boolean {
+    const vendors = vendorsOf(story);
+    return vendors.length > 0 && vendors.every((v) => (perVendor.get(v) ?? 0) >= MAX_STORIES_PER_VENDOR);
+  }
+  function take(story: Assignment): void {
+    for (const id of story.ids) used.add(id);
+    for (const v of new Set(vendorsOf(story))) perVendor.set(v, (perVendor.get(v) ?? 0) + 1);
+  }
   function review(candidate: unknown) {
-    const decision = assignment(candidate, entries, used);
+    const checked = assignment(candidate, entries, used);
+    const decision =
+      typeof checked !== "string" && isOverVendorLimit(checked) ? "over vendor limit" : checked;
     if (typeof decision !== "string") return decision;
     if (record(candidate) && Array.isArray(candidate.ids)) {
       for (const id of entryIds(candidate.ids)) reasons.set(id, decision);
     }
     return null;
   }
-  const lead = review(raw.lead);
-  lead?.ids.forEach((id) => used.add(id));
+  let lead = review(raw.lead);
+  if (lead) take(lead);
   const stories: Assignment[] = [];
   let alerts = 0,
     others = 0;
   for (const candidate of raw.stories) {
     const story = review(candidate);
     if (!story) continue;
+    // The writer gives a headline to the lead only, and a reader sees that story first.
+    if (!lead) {
+      lead = story;
+      take(story);
+      continue;
+    }
     if (story.section === "attention" ? ++alerts > MAX_ALERTS : ++others > MAX_OTHER_STORIES) {
       story.ids.forEach((id) => reasons.set(id, "over story limit"));
       continue;
     }
     stories.push(story);
-    story.ids.forEach((id) => used.add(id));
+    take(story);
   }
 
   if (Array.isArray(raw.excluded))

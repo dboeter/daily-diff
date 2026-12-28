@@ -4,18 +4,23 @@ The morning edition answers one question: what would a data engineer or AI pract
 
 ## How to decide
 
-The [policy](../src/daily/policy.ts) gives the editor five guides: consequences for real work 30%, audience reach 20%, novelty 20%, urgency 15%, significance 15%. They guide comparisons; there is no score threshold or minimum story count. An important change can lead even when no action is required.
+The [policy](../src/daily/policy.ts) gives the editor five guides: consequences for real work 30%, audience reach 20%, novelty 20%, urgency 15%, significance 15%. They guide comparisons; there is no score threshold or minimum story count. The first-ranked story is always the lead: it is printed first, under a headline of at most 12 words (the writer's, else the editor's subject), whatever its section. An important change can lead even when no action is required.
 
 | Evidence | Decision | Why |
 | --- | --- | --- |
 | A model launches and an agent adds support | Write one story about where the model is available | Support changes how readers can use the launch |
 | A provider announces unrelated network and database features | Evaluate independently | Shared vendor tells readers little |
 | A vendor renames a service and moves docs | Leave it on the topic page | Nothing changes in how it works |
+| A small tool removes an export that only other developers import | No alert | Few readers build on it |
 | An endpoint stops responding with a migration path | Tell users what to change and by when | Source states consequence and action |
 | A user reports a regression with no confirmed remedy | Attribute the report if it merits space | One report is not general advice |
 | A previously announced retirement takes effect today | State what changes today | The effective date matters even if known |
+| A retirement of a week ago appears in the release notes | No alert | Whoever it broke knows |
+| A setting for HIPAA or FedRAMP workspaces | No alert, no calendar date | The reader is not under that country's rules |
+| An action's date is 60, 30 or 3 days away | Tell it again, or list it in the calendar | It was first told months before |
+| A consultation closes for comments | Leave it on the policy page | Nothing changes in the reader's work |
 
-The editor reads the full daily reports and two earlier editions or their highlights. The writer gets only assigned groups: start with the change, use plain language, preserve limits and exceptions, and give advice only when a source does. For example, “Codex now preserves each chat’s permissions when you switch conversations” beats “The new version includes session management improvements.”
+The editor reads the full daily reports, two earlier editions or their highlights, the reader profile (`policy.reader_profile`) and the 20 most voted stories of the past week, by title. Those titles make a story only together: at least three over two or more days, or some with an entry of today, on one development that no edition told as a whole. At most two data stories, the lead included, are about one vendor's platform; alerts do not count, and a story on two platforms counts for both and is refused only when both are full. A project's news counts for that project; the site or feed a story or post comes from is no platform. On Monday the edition opens with the first story of the Weekly Diff, taken over by code, and the day's own stories follow in their sections. A report is credited to the site it links ("nvidia on huggingface.co" where a site hosts other people's pages), never to Hacker News, Lobste.rs or "a published report"; a page of the product's own maker counts as the company's announcement. The writer gets only assigned groups: start with the change, use plain language, preserve limits and exceptions, and give advice only when a source does. For example, “Codex now preserves each chat’s permissions when you switch conversations” beats “The new version includes session management improvements.”
 
 ## Inspecting a decision
 
@@ -34,4 +39,4 @@ Checks can verify quotes against reports, but a person must judge whether a quot
 - `pnpm editorial:eval --generate` makes up to two model calls per date with the configured provider (may incur charges). It reads saved reports, calendar and prior coverage, writes drafts/plans/traces/usage under `dist/editorial/YYYY-MM-DD/`, never fetches fresh news, changes the archive or sends notifications, and exits non-zero if any day fails while keeping others.
 - `pnpm editorial:eval --candidate dist/editorial` compares drafts offline; use `--from YYYY-MM-DD --to YYYY-MM-DD` to narrow either run. Dates without [review cases](../src/daily/evaluation.ts) have no score.
 
-The 31 checks match phrases in paragraphs; they can miss paraphrases or accept unrelated mentions. Treat misses as review prompts: read articles side by side, check source links, attribution, missed actions, unsupported urgency and unrelated grouping. Compare only checks applying to both formats, and add a dated case when a mistake recurs (keeping the expected decision out of prompts).
+The 46 checks match phrases in paragraphs; they can miss paraphrases or accept unrelated mentions. Treat misses as review prompts: read articles side by side, check source links, attribution, missed actions, unsupported urgency and unrelated grouping. Compare only checks applying to both formats, and add a dated case when a mistake recurs (keeping the expected decision out of prompts).

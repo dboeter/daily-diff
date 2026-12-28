@@ -37,8 +37,10 @@ import {
   storiesNoHighlightNote,
   modelSources,
   dropNoHighlightRows,
+  isEmptyHighlight,
   type NoHighlightRow,
   isGroupOrAbsenceBullet,
+  buildArticleRevisionPrompt,
   buildWeeklyArticlePrompt,
   takeEntryMarkers,
   type HighlightLink,
@@ -57,13 +59,27 @@ import type { LlmProvider } from "../providers/index.ts";
 import type { Candidate } from "./candidates.ts";
 import { buildWeekSource, type GitHubFetch, type WeekDay, type WeekSource } from "../weekly/source.ts";
 import { fetchGitHubObject } from "../weekly/week.ts";
-import { LLM_TOKENS_WRITER, WEEKLY_CALL_LABEL, weeklyWriter } from "../weekly/writer.ts";
-import { saveLabsState, type LabsFetchResult, type LabPost, type LabsState } from "../sources/labs.ts";
+import {
+  LLM_TOKENS_WRITER,
+  WEEKLY_CALL_LABEL,
+  WEEKLY_REVISION_LABEL,
+  weeklyWriter,
+} from "../weekly/writer.ts";
+import { articleIssues, isRevisionOf } from "../weekly/article.ts";
+import { isChangelogEntry } from "../sources/claude-changelog.ts";
+import {
+  nextLabsState,
+  saveLabsState,
+  type LabsFetchResult,
+  type LabPost,
+  type LabsState,
+} from "../sources/labs.ts";
 import { loadReportedState, newItems, nextReportedState, saveReportedState } from "../core/report-state.ts";
 import type { TrendingData } from "../trending/compose.ts";
 import { saveTrendingVerdicts } from "../trending/classify.ts";
 import { saveMatchState } from "../trending/match.ts";
 import {
+  CATEGORIES,
   isDataCategory,
   lastWeekKeys,
   previousRun,
@@ -71,6 +87,7 @@ import {
   saveStarHistory,
   summaryRows,
   type Category,
+  type GithubRow,
 } from "../trending/rank.ts";
 import { trendsFacts, type FactsAppRow, type TrendsFactsInput } from "../trending/facts.ts";
 import { repoContext, withRepoContext } from "../trending/context.ts";
@@ -108,6 +125,7 @@ import {
   nestHeadings,
   renderVendorTables,
   renderVendorActions,
+  renderAdvisories,
   renderReleaseTable,
   renderSpottedTable,
   urgentActions,
@@ -139,6 +157,7 @@ import {
   type VendorData,
 } from "../data/vendors.ts";
 import { DATA_VERDICTS_FILE } from "../data/relevance.ts";
+import type { Advisory } from "../data/advisories.ts";
 import {
   COMMUNITY_VERDICTS_FILE,
   judgeCommunityPosts,
@@ -193,8 +212,8 @@ export interface TrendsInput {
 }
 
 /**
- * A daily page's Highlights section from its prose call: only that section, without the bullets
- * about rows that make no Highlight, tidied (tidyHighlights), and without the entry markers, whose
+ * A daily page's Highlights section from its prose call: only that section, without the bullets that
+ * say nothing (`isEmptyHighlight`) or are about rows that make no Highlight, tidied (tidyHighlights), and without the entry markers, whose
  * entries are the bullets' links (`takeEntryMarkers`). A failed call leaves the failure notice.
  */
 function pageHighlights(
@@ -202,11 +221,19 @@ function pageHighlights(
   noHighlight: readonly NoHighlightRow[],
   tag: string,
   entries: EntryIndex,
+  /** The page's projects: that one has a new version is no Highlight yet. */
+  groups: readonly ProjectGroup[],
   alsoDrop?: (bullet: string) => boolean,
 ): { section: string; links: HighlightLink[] } {
+  const isEmpty = isEmptyHighlight(groups.flatMap((g) => g.activities.map((a) => a.config.name)));
   return takeEntryMarkers(
     tidyHighlights(
-      dropNoHighlightRows(highlightsOnly(prose ?? MSG.summaryFailed), noHighlight, tag, alsoDrop),
+      dropNoHighlightRows(
+        highlightsOnly(prose ?? MSG.summaryFailed),
+        noHighlight,
+        tag,
+        (bullet) => isEmpty(bullet) || alsoDrop?.(bullet) === true,
+      ),
       tag,
     ),
     entries,
@@ -363,7 +390,7 @@ export async function writeTrendsProse(input: TrendsProseInput): Promise<string>
   return spliceTables(withRepoContext(checked, repoContext(days, dateStr), dateStr), tables);
 }
 
-/** The facts' input: the rows the page shows, each beside its figure of the previous weekly run. */
+/** The facts' input: the rows compared for the page, each beside its figure of the previous weekly run. */
 function trendsFactsInput(
   { trending }: TrendsInput,
   hfTableRows: readonly HfRow[],
@@ -398,11 +425,21 @@ function trendsFactsInput(
     date: dateStr,
     ...(previousDate !== undefined && { previousDate }),
     apps,
-    tables: (report?.categories ?? []).map((c) => ({
-      title: TRENDS_REPORT.categoryTitles[c.category],
-      rows: c.rows.map((r) => ({ ...r, before: gains[r.fullName.toLowerCase()] ?? null })),
-      ...(isDataCategory(c.category) && { data: true }),
-    })),
+    // With the data rows left out for a small gain: that little moved in a group rests on them.
+    tables: CATEGORIES.flatMap((category) => {
+      const rowsOf = (groups: { category: Category; rows: GithubRow[] }[] | undefined) =>
+        groups?.find((g) => g.category === category)?.rows ?? [];
+      const rows = [
+        ...rowsOf(report?.categories),
+        ...rowsOf(report?.slow).map((r) => ({ ...r, unlisted: true as const })),
+      ];
+      if (!rows.length) return [];
+      return {
+        title: TRENDS_REPORT.categoryTitles[category],
+        rows: rows.map((r) => ({ ...r, before: gains[r.fullName.toLowerCase()] ?? null })),
+        ...(isDataCategory(category) && { data: true }),
+      };
+    }),
     openrouter: {
       models: trending.openrouter.topModels,
       date: trending.openrouter.topModelsDate,
@@ -581,6 +618,27 @@ export function linksOutside(article: string, source: string): string[] {
 }
 
 /**
+ * The article, revised once by its writer when it breaks its length or format (`articleIssues`). The
+ * draft stands, with a warning, when the call fails, puts nothing right or says something the draft
+ * does not (`isRevisionOf`).
+ */
+async function inFormat(draft: string, writer: LlmProvider): Promise<string> {
+  const issues = articleIssues(draft);
+  if (!issues.length) return draft;
+  console.log(`  [weekly] Revising the article: ${issues.join(" ")}`);
+  const prompt = buildArticleRevisionPrompt(draft, issues);
+  try {
+    const revised = (await generateBody(prompt, LLM_TOKENS_WRITER, WEEKLY_REVISION_LABEL, writer)).trim();
+    if (articleIssues(revised).length < issues.length && isRevisionOf(draft, revised)) return revised;
+    warnStep(`[weekly] The revision is not the draft put right, the draft stands: ${issues.join(" ")}`);
+  } catch (err) {
+    markLlmRerouted(WEEKLY_REVISION_LABEL);
+    warnStep(`[weekly] The revision failed, the draft stands: ${String(err).split("\n")[0]}`);
+  }
+  return draft;
+}
+
+/**
  * Weekly Diff: one article on the week, the model's own text from the lede to the last section.
  * It is built after the LLM health gate and by another provider, so no outcome of it fails the
  * run: without a key, without an item, with a failed call, or when `week` or the source builder
@@ -615,14 +673,15 @@ export async function buildWeeklyReport(
     return null;
   }
   console.log(`  [weekly] ${source.items} items, ${source.text.length} characters of source.`);
-  const article = await generateOr(
+  const draft = await generateOr(
     WEEKLY_CALL_LABEL,
     buildWeeklyArticlePrompt(source.text, from, dateStr),
     null,
     LLM_TOKENS_WRITER,
     writer,
   );
-  if (article === null) return null;
+  if (draft === null) return null;
+  const article = await inFormat(draft.trim(), writer);
   const outside = linksOutside(article, source.text);
   if (outside.length) warnStep(`[weekly] ${outside.length} link(s) not in the source: ${outside.join(", ")}`);
   const W = WEEKLY_REPORT;
@@ -631,7 +690,7 @@ export async function buildWeeklyReport(
     [W.items(source.items), REPORT_META.sources(W.sources(from, dateStr))],
     utcStr,
   );
-  return { id: "weekly", content: assembleReport("weekly", dateStr, meta, article.trim()) };
+  return { id: "weekly", content: assembleReport("weekly", dateStr, meta, article) };
 }
 
 // ---------------------------------------------------------------------------
@@ -680,6 +739,7 @@ export async function buildAgentsReport(
       [...titleOnly, ...claims],
       "agents",
       entries,
+      groups,
     ));
   }
   const content = buildProjectReportContent({
@@ -702,15 +762,26 @@ export async function buildAgentsReport(
 /** `digests/models-state.json`: the OpenRouter models a page listed (model id → UTC date). */
 export const MODELS_STATE_FILE = "digests/models-state.json";
 
-/** Lab announcements rows; the rest is one "N more posts not shown." line. */
-export const LAB_POSTS_MAX = 15;
+/**
+ * Lab announcements rows; the rest is one "N more posts not shown." line. A launch day fits: 22 December
+ * 2026 had 9 posts and 8 changelog entries.
+ */
+export const LAB_POSTS_MAX = 20;
 
-/** The labs' new posts (sitemaps, Meta AI's index page), newest first; a first-crawled lab only gets a count line: every URL it lists is new. */
+/**
+ * The labs' new posts (sitemaps, Meta AI's index page), newest first, then the Claude changelog's entries:
+ * of a launch page and its changelog note the same-event check keeps the first. A first-crawled lab only
+ * gets a count line: every URL it lists is new.
+ */
 export function labPosts(labs: LabsFetchResult[]): LabPost[] {
   return labs
     .filter((r) => !r.isFirstRun)
     .flatMap((r) => r.newItems)
-    .sort((a, b) => b.lastmod.localeCompare(a.lastmod));
+    .sort(
+      (a, b) =>
+        Number(isChangelogEntry(a.url)) - Number(isChangelogEntry(b.url)) ||
+        b.lastmod.localeCompare(a.lastmod),
+    );
 }
 
 /**
@@ -743,8 +814,8 @@ export function labPostsWithStoryText(labs: LabsFetchResult[], stories: Story[])
  * Highlights call the failure notice. A post without page text (after
  * `labPostsWithStoryText`) shows "—" and makes no Highlight
  * (`dropNoHighlightRows`). Null when there is no new post, new
- * model, 🆕 stealth model or Spotted row. The labs state is saved either way, the
- * models state only once the page is built.
+ * model, 🆕 stealth model or Spotted row. The labs state is saved either way (with
+ * a page as `nextLabsState`), the models state only once the page is built.
  */
 export async function buildModelsPage(
   labs: LabsFetchResult[],
@@ -756,8 +827,6 @@ export async function buildModelsPage(
   stateFile = MODELS_STATE_FILE,
   now = nowMs(),
 ): Promise<SavedReport | null> {
-  saveLabsState(labsState);
-  console.log("  [models] Labs state saved.");
   const P = MODELS_PAGE;
   const posts = labPosts(labs);
   const shownPosts = numberRows(posts.slice(0, LAB_POSTS_MAX));
@@ -778,7 +847,11 @@ export async function buildModelsPage(
   const firstCrawls = labs
     .filter((r) => r.isFirstRun && r.totalDiscovered)
     .map((r) => P.firstCrawl(P.labs[r.site], r.totalDiscovered));
-  if (!posts.length && !firstCrawls.length && !models.length && !newStealth && !spotted.rows.length) {
+  const isEmpty =
+    !posts.length && !firstCrawls.length && !models.length && !newStealth && !spotted.rows.length;
+  saveLabsState(isEmpty ? labsState : nextLabsState(labsState, labs));
+  console.log("  [models] Labs state saved.");
+  if (isEmpty) {
     console.log(`  [models] ${P.noContent}`);
     return null;
   }
@@ -884,6 +957,7 @@ export async function buildModelsPage(
     [...noText.map((p) => ({ name: p.title, url: p.url })), ...titleOnly, ...claims],
     "models",
     entries,
+    [],
   );
 
   const meta = REPORT_META.line(
@@ -1017,9 +1091,10 @@ export interface CommunityInput {
   taken: Set<string>;
   /**
    * The same-event check over the selected rows (main()'s `dropPostRepeats`): the ids it drops are
-   * not listed, and are recorded as shown with the rest, since their event showed.
+   * not listed, and are recorded as shown with the rest, since their event showed. `leftOut`: the ids of
+   * the `matchedPosts` no section links, which do not show above the rows.
    */
-  dropRepeats?: (rows: CommunityRow[]) => Promise<ReadonlySet<string>>;
+  dropRepeats?: (rows: CommunityRow[], leftOut: ReadonlySet<string>) => Promise<ReadonlySet<string>>;
   /** main()'s verdicts on every unshown post, made before news matching; without it the builder judges `posts`, with `jev`. */
   judgment?: CommunityJudgment;
   jev?: { apiKey?: string; cache: CommunityVerdicts | null; ask?: AskJev };
@@ -1060,14 +1135,15 @@ export function newReleases(
 }
 
 /**
- * A data page's skip rule: whether it has news, a kept vendor item (Data Platforms only), a release
- * of the week no earlier report of the page showed that no repo section lists, or an active project
- * of its sections. Without any it is skipped: Spotted rows, News & discussion and EU data law never
- * make one.
+ * A data page's skip rule: whether it has news, a kept vendor item (Data Platforms only), a new
+ * security advisory, a release of the week no earlier report of the page showed that no repo section
+ * lists, or an active project of its sections. Without any it is skipped: Spotted rows, News &
+ * discussion and EU data law never make one.
  */
 export function hasDataNews(sections: DataSection[], vendor: VendorData, dateStr: string): boolean {
   return (
     vendor.items.length > 0 ||
+    Boolean(vendor.advisories?.length) ||
     newReleases(sections, vendor.nextState.reported, dateStr).some((r) => !r.inSection) ||
     sections.some((s) => s.activities.some(hasActivity))
   );
@@ -1095,7 +1171,8 @@ const DATA_PAGES = {
  * Data Platforms (id data-platforms): Highlights, then Databricks, Snowflake and Azure / Fabric &
  * GCP (each its code-rendered vendor table, then the vendor's repo section),
  * with Action required (code-rendered: the open end dates of reported
- * deprecations, in the state until they pass) between Highlights and them,
+ * deprecations, in the state until they pass) and Security advisories (code-rendered: the new ones
+ * for its packages) between Highlights and them,
  * Releases this week (code-rendered: its repos'
  * stable releases of the last 7 days not shown before, summarized by the vendor
  * summaries call), News & discussion, Spotted and EU data law. A section with neither vendor items
@@ -1143,8 +1220,8 @@ export async function buildDataReport(
 }
 
 /**
- * Data Stack: Highlights, Open-source stack (the `data_stack` repos), Releases this week, News &
- * discussion and Spotted, made as Data Platforms' are, with no vendor feed: no vendor table,
+ * Data Stack: Highlights, Security advisories, Open-source stack (the `data_stack` repos), Releases
+ * this week, News & discussion and Spotted, made as Data Platforms' are, with no vendor feed: no vendor table,
  * Action required or EU data law. Its own state (`DATA_STACK_STATE_FILE`: the releases and posts it
  * showed), skip rule, LLM calls and community trace. Null without news (`hasDataNews`).
  */
@@ -1156,11 +1233,12 @@ export async function buildDataStackReport(
   dateStr: string,
   stateFile = DATA_STACK_STATE_FILE,
   community: CommunityInput = NO_COMMUNITY,
+  advisories: Advisory[] = [],
 ): Promise<SavedReport | null> {
   return buildDataPage(
     "data-stack",
     sections,
-    stackVendorData(state),
+    stackVendorData(state, advisories),
     [],
     spotted,
     utcStr,
@@ -1244,7 +1322,8 @@ async function buildDataPage(
     console.log(`  [${P.tag}] ${P.noNewItems}`);
     return null;
   }
-  const repeated = community.dropRepeats ? await community.dropRepeats(selection.rows) : new Set<string>();
+  const repeated =
+    (await community.dropRepeats?.(selection.rows, new Set(leftOut.map((p) => p.id)))) ?? new Set<string>();
   // Renumbered: the summaries call and the table read each row's number.
   const posts = numberRows(
     selection.rows.filter((r) => !repeated.has(r.id)),
@@ -1284,7 +1363,7 @@ async function buildDataPage(
     actions[i.id] = { ...actions[i.id]!, summary: summary === "—" ? summaryText(new Map(), i) : summary };
   }
   const urgent = urgentActions(actions, dateStr);
-  const actionTable = renderVendorActions(actions, dateStr);
+  const actionTable = renderVendorActions(actions, dateStr, new Set(items.map((i) => i.id)));
   const repo = (key: DataSectionKey) => {
     const r = repos.find((s) => s.key === key);
     return { activities: r?.activities ?? [], summary: r?.summary ?? "" };
@@ -1310,8 +1389,10 @@ async function buildDataPage(
 
   const spottedMd = renderSpottedTable(spotted.rows, spotted.summaries);
   const communityMd = renderCommunityTable(posts, summaries);
+  const advisories = vendor.advisories ?? [];
+  const advisoryMd = renderAdvisories(advisories);
   // The prose call sees what the reader sees below Highlights, except the over-cap links.
-  const sectionsMd = [...groupsMarkdown(groupsWith(proseTables)), communityMd, spottedMd]
+  const sectionsMd = [advisoryMd, ...groupsMarkdown(groupsWith(proseTables)), communityMd, spottedMd]
     .filter(Boolean)
     .join("\n\n");
   const minor = items.filter((i) => i.minor).map((i) => ({ name: i.title, url: i.link }));
@@ -1345,6 +1426,7 @@ async function buildDataPage(
     [...minor, ...titleOnly, ...claims],
     P.tag,
     entries,
+    groups,
     isGroupOrAbsenceBullet,
   );
   const lawLinks = dataLaw
@@ -1362,7 +1444,7 @@ async function buildDataPage(
     utcStr,
     groups,
     period: PROJECT_SCOPE.period,
-    preamble: [highlights, actionTable]
+    preamble: [highlights, actionTable, advisoryMd]
       .filter(Boolean)
       .map((s) => `${s}\n\n---\n\n`)
       .join(""),
@@ -1383,10 +1465,10 @@ async function buildDataPage(
       ...vendor.nextState.reported,
       ...Object.fromEntries(unshown.map((r) => [r.key, dateStr])),
       ...Object.fromEntries(
-        // The state keys a shown post on its id (`post:<linkKey>`).
+        // The state keys a shown post (`post:<linkKey>`) and advisory (`advisory:<GHSA id>`) on its id.
         // Every matched post, linked or left out: one left out had its News & discussion chance
         // today, and is not matched as news again on the next days.
-        [...selection.rows, ...community.matchedPosts].map((p) => [p.id, dateStr]),
+        [...advisories, ...selection.rows, ...community.matchedPosts].map((p) => [p.id, dateStr]),
       ),
     },
   };

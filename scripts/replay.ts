@@ -28,8 +28,9 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { type Recording, readRecording, SOURCE_KEYS } from "../src/core/recording.ts";
+import { dayIssues } from "../src/cli/publish-issues.ts";
 import { editGitHubIssue } from "../src/core/github.ts";
-import { currentReportId, LIVE_REPORT_IDS, REPORTS, reportIssueTitles } from "../src/core/strings.ts";
+import { currentReportId } from "../src/core/strings.ts";
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 /** Never sent: the replay serves these sources from the recording; set so the code still asks them. */
@@ -223,14 +224,8 @@ async function publish(root: string, date: string, day: string, push: boolean): 
     console.log("[replay] DIGEST_REPO not set: no issue edited");
     return;
   }
-  for (const id of LIVE_REPORT_IDS) {
-    const file = path.join(target, `${id}.md`);
-    if (!fs.existsSync(file)) continue;
-    const url = await editGitHubIssue(
-      reportIssueTitles(id, date),
-      fs.readFileSync(file, "utf8"),
-      REPORTS[id].label,
-    );
+  for (const { id, titles, body, label } of dayIssues(date, path.dirname(target))) {
+    const url = await editGitHubIssue(titles, body, label);
     console.log(
       url ? `[replay] Edited ${id} issue: ${url}` : `[replay] No ${id} issue of ${date}: none opened`,
     );

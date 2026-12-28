@@ -28,7 +28,7 @@ pnpm format:check   # Prettier --check src scripts site/*.js
 pnpm readme         # regenerate README's tracked-repo tables from config.yml (--check: fail if stale)
 pnpm site           # assemble the published site (site/ + digests/) in dist/site, for a local preview (needs jq)
 bash scripts/preview-site.sh  # build the site, render the newest day's pages headless, save screenshots in dist/preview
-pnpm feeds:check    # fetch every data.feeds and data.community source and list status and item count
+pnpm feeds:check    # fetch every RSS feed the digest reads and list status and item count
 ```
 
 A local run needs `GITHUB_TOKEN` and a model provider key (`LLM_PROVIDER`, default `anthropic` with `ANTHROPIC_API_KEY`); `DIGEST_FOOTER_REPO` sets the repository the page footer links and `DIGEST_FORCE_WEEKLY=1` builds the weekly pages on a non-Monday. Every optional source degrades without its key. See [docs/configuration.md](docs/configuration.md) for every variable, secret and provider.

@@ -8,7 +8,7 @@
  * The writer's source and prompt are the pipeline's own (`buildWeekSource` in
  * `src/weekly/source.ts`, `buildWeeklyArticlePrompt`), so the lab measures what the weekly run
  * sends. GitHub objects come through `gh api`, cached in `github-cache.json`. The source is
- * saved as `source-raw2.md` and reused, so every run has the same input, and the judge checks
+ * saved as `source-raw3.md` and reused, so every run has the same input, and the judge checks
  * each article against it. Until 2026-11-16 the lab also had a source made of the pages' own
  * rows (`source.md`, the `-digest` and `v1`/`v2` files): an article written from it repeated a
  * row summary's error, so the pipeline never used it.
@@ -31,7 +31,12 @@ import { daysBefore, toUtcDateStr, WEEK_DAYS } from "../../src/core/date.ts";
 import { currentReportId, reportFileIds } from "../../src/core/strings.ts";
 import type { Candidate } from "../../src/reports/candidates.ts";
 import { buildWeeklyArticlePrompt, WEEK_SOURCE_NOTE } from "../../src/reports/prompts-pages.ts";
-import { buildWeekSource, WEEK_PAGE_IDS, type GitHubFetch } from "../../src/weekly/source.ts";
+import {
+  buildWeekSource,
+  WEEK_PAGE_IDS,
+  type GitHubFetch,
+  type TalkedStory,
+} from "../../src/weekly/source.ts";
 import { loadWeek } from "../../src/weekly/week.ts";
 
 type Effort = "low" | "medium" | "high" | "xhigh" | "max";
@@ -62,15 +67,15 @@ const JUDGE_TAG =
 const RUN = option("--run", "");
 const ARTICLE = option("--article", "");
 const OUT = path.join(".scratch", "weekly-diff", DATE);
-/** The writer's source and the judge's reference. The 2 is its build: raise it when `buildWeekSource` changes. */
-const RAW_FILE = path.join(OUT, "source-raw2.md");
+/** The writer's source and the judge's reference. The 3 is its build: raise it when `buildWeekSource` changes. */
+const RAW_FILE = path.join(OUT, "source-raw3.md");
 const GITHUB_CACHE = path.join(OUT, "github-cache.json");
 const USAGE_LOG = path.join(OUT, "usage.jsonl");
 // Thinking counts against it. The models' own cap: Haiku at xhigh effort spent 100,000 tokens on reasoning alone.
 const ARTICLE_TOKENS = 128000;
 const JUDGE_TOKENS = 100000;
 /** In the article file names; raise it with each change to the article prompt, so runs stay comparable. */
-const PROMPT_VERSION = "v3";
+const PROMPT_VERSION = "v5";
 /** In the check file names; raise it with each change to the judge prompt: counts of two rubrics do not mix. */
 const JUDGE_VERSION = "j2";
 /** Supported verdicts listed in the check file for a reading by hand. */
@@ -111,7 +116,11 @@ async function buildSource(): Promise<string> {
       page: currentReportId(c.page) as Candidate["page"],
     }),
   );
-  const week = loadWeek({ date: DATE, candidates, pages });
+  const talkedFile = day("talked-about.json");
+  const talked = fs.existsSync(talkedFile)
+    ? (JSON.parse(fs.readFileSync(talkedFile, "utf8")) as TalkedStory[])
+    : [];
+  const week = loadWeek({ date: DATE, candidates, pages, talked });
   const source = await buildWeekSource(week.days, week.vendorNotes, github);
   console.error(`  source: ${source.items} items`);
   return source.text;
@@ -405,7 +414,7 @@ async function main(): Promise<void> {
   let rewritten = false;
   if (!ARTICLE) {
     const prompt = buildWeeklyArticlePrompt(reference, daysBefore(DATE, WEEK_DAYS - 1), DATE);
-    const tag = "raw2";
+    const tag = "raw3";
     fs.writeFileSync(path.join(OUT, `prompt-${PROMPT_VERSION}-${tag}.txt`), prompt);
     if (args.includes("--source-only")) return;
 

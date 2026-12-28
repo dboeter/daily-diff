@@ -129,12 +129,16 @@ export const goingAwayRule = (item: "bullet" | "highlight") =>
   `a breaking change or a call that now raises an error is not going away. Give every other ${item} no sign.`;
 
 /**
- * No trend from co-occurrence. Weekly Diff's article leaves this one rule out, and Trends
+ * No trend from co-occurrence. Weekly Diff's article leaves this rule out, and Trends
  * applies it to Highlights only: both may interpret (`buildWeeklyArticlePrompt`,
  * `buildTrendsProsePrompt`).
  */
 export const NO_TREND_RULE =
   "Several items on one theme in the same period are not a trend: a trend or causal claim needs rows that show it (a summary that states it, or figures such as gains or ranks), never titles, descriptions or co-occurrence alone.";
+
+/** No advice of the model's own. Weekly Diff's article leaves this rule out too: its sections end with who should do what. */
+export const NO_ADVICE_RULE =
+  "No call to action, audience or conclusion the source does not state: never add advice such as 'audit now' or 'upgrade immediately'.";
 
 /**
  * What a Highlights or Signals claim may say beyond its source: nothing. On
@@ -146,7 +150,7 @@ export const NO_TREND_RULE =
  */
 export const SOURCE_FIDELITY_RULES = [
   "Release-stage words (GA, generally available, preview, beta, deprecated) only when the item's own row or text uses them.",
-  "No call to action, audience or conclusion the source does not state: never add advice such as 'audit now' or 'upgrade immediately'.",
+  NO_ADVICE_RULE,
   "A vendor's or a self-published figure is that source's claim: attribute it ('X says', 'according to X'), and never state a target or estimate as achieved. An open issue is a report ('an issue reports'), not an established fact.",
   "Keep the attribution and scope a row gives: an item it words as a report ('a user reports', 'X reports that') stays a report, and one person's report never becomes 'users report', 'broad' or a company's policy.",
   "A study result keeps its scope when the source gives it: sample size, a single run, not peer reviewed.",
@@ -436,7 +440,7 @@ ${sections}
 ---
 
 Write the report in English: one section per project above that has something left to report, in the order given, headed \`## <Project name>\`, with at most 3 bullets, one or two sentences each. Write no other sections:
-- **Release**: exactly one bullet per project, however many releases or changes it has. It names the one or two changes that matter most to the reader, picked in this order: ${RELEASE_ORDER}. Leave the other changes out: the release link shows them. Never continue a release in a second bullet ("It also fixes …"). Several releases in a range: one bullet for the range, do not list each one. Link each release you name as a plain Markdown link, [tag](url), never inside backticks; a range as its oldest and newest, [v1.2.0](url)–[v1.2.5](url). A release with an Announcement: describe it from the announcement, not from its first changelog entries.
+- **Release**: exactly one bullet per project, however many releases or changes it has. It names the one or two changes that matter most to the reader, picked in this order: ${RELEASE_ORDER}. A changed default, a removal, or a new data or access term: also say whom it applies to or leaves out and the setting or step that keeps the old behavior, when the notes give them. Leave the other changes out: the release link shows them. Never continue a release in a second bullet ("It also fixes …"). Several releases in a range: one bullet for the range, do not list each one. Link each release you name as a plain Markdown link, [tag](url), never inside backticks; a range as its oldest and newest, [v1.2.0](url)–[v1.2.5](url). A release with an Announcement: describe it from the announcement, not from its first changelog entries.
 - **Prerelease**: only from a "Prereleases (no stable release yet)" list, and only when it adds notable features or breaking changes; skip routine alpha/rc bumps. Say it is a prerelease and link it.
 - **News**: what the news item says about the project and why it matters. Link it as a plain Markdown link, [<title>](<url>), never a bare URL. An item marked "${NEWS_TITLE_ONLY}": say only what its title says, with no consequence or reason it matters, and never describe a discussion ("discusses", "commenters").
 - **${HOT_ISSUE.label}**: one bullet per issue, written "- **${HOT_ISSUE.label}:** #<number>: <description>". The description says what the issue reports and how serious it is, worded as one report ("an issue reports"), never as an established fact, however many comments or 👍 it has. When the body shows a tracking, announcement or FAQ thread rather than a bug report, say so. For a security issue, say where the problem shows and who is affected, as far as the body says. Write no link, label, comment or 👍 count, gain or fix status: code links the issue, and the bullet shows no counts.
@@ -489,7 +493,7 @@ export const DAILY_HEADLINE_RULE =
 
 /** How every page's Highlights bullets are cut: one subject each, with its window. */
 export const HIGHLIGHTS_PICK_RULE =
-  "One subject per bullet. Keep an item's window as the sections give it ('this week', 'in 7 days'): never present a weekly figure as today's.";
+  "One subject per bullet, and what changed about it: an entry that gives only a name, a version or a link makes no bullet. Keep an item's window as the sections give it ('this week', 'in 7 days'): never present a weekly figure as today's.";
 
 /**
  * The models page's Highlights note on a day without a lab post or new model. No absence bullet:

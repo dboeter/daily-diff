@@ -2,8 +2,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { publishIssues } from "../../cli/publish-issues.ts";
-import { reportIssueTitle } from "../../core/strings.ts";
+import { dayIssues, publishIssues } from "../../cli/publish-issues.ts";
+import { DAILY_EDITION, reportIssueTitle } from "../../core/strings.ts";
 
 const NEWEST = "2026-12-21";
 const OLDER = "2026-12-20";
@@ -15,7 +15,6 @@ beforeEach(() => {
   for (const day of [OLDER, NEWEST]) {
     fs.mkdirSync(path.join(digests, day));
     fs.writeFileSync(path.join(digests, day, "ai-agents.md"), `Agents of ${day}`);
-    fs.writeFileSync(path.join(digests, day, "daily.md"), "No issue of its own");
   }
   process.env["DIGEST_REPO"] = "owner/repo";
   vi.spyOn(console, "log").mockImplementation(() => {});
@@ -46,6 +45,37 @@ function stubGitHub(titles: string[]): string[] {
   });
   return writes;
 }
+
+describe("dayIssues", () => {
+  const HEAD =
+    "## Action required\n\n| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |\n";
+  const open = (n: number) =>
+    `| 2027-0${n}-01 | [Old ${n}](https://x/${n}) | Azure Databricks | Migrate. |\n`;
+  const fresh =
+    "| 2027-03-15 | 🆕 [14-day tokens](https://x/tokens) | Azure Databricks | Check the scripts. |\n";
+  const page = (rows: string) =>
+    `# Data Platforms\n\n## Highlights\n\n- H.\n\n---\n\n${HEAD}${rows}\n---\n\n## Databricks\n\n| Date | Item |\n`;
+  const issueOf = (rows: string) => {
+    fs.writeFileSync(path.join(digests, NEWEST, "data-platforms.md"), page(rows));
+    return dayIssues(NEWEST, digests).find((i) => i.id === "data-platforms")!.body;
+  };
+  const link = (n: number) =>
+    `Dates reported earlier are on the page: [all ${n} open dates](https://dboeter.github.io/daily-diff/#2026-12-21/data-platforms).\n`;
+
+  it("shows only the new rows of Action required, and links the page for all of them", () => {
+    expect(issueOf(open(1) + fresh + open(4))).toBe(page("ROWS").replace("ROWS", `${fresh}\n${link(3)}`));
+  });
+
+  it("has the link alone on a day without a new row", () => {
+    expect(issueOf(open(1) + open(4))).toBe(page("").replace(HEAD, `## Action required\n\n${link(2)}`));
+  });
+
+  it("keeps a table of which every row is new, and a page without the section", () => {
+    expect(issueOf(fresh)).toBe(page(fresh));
+    fs.writeFileSync(path.join(digests, NEWEST, "data-platforms.md"), "## Databricks\n");
+    expect(dayIssues(NEWEST, digests).find((i) => i.id === "data-platforms")!.body).toBe("## Databricks\n");
+  });
+});
 
 describe("publishIssues", () => {
   it("opens an issue for a page of the newest day that has none", async () => {
@@ -94,6 +124,30 @@ describe("publishIssues", () => {
     const writes = stubGitHub([]);
     await publishIssues(undefined, digests);
     expect(writes).toEqual([`POST /repos/owner/repo/issues Agents of ${NEWEST}`]);
+  });
+
+  it("publishes the morning edition last, with links that work outside the site and a question", async () => {
+    fs.writeFileSync(
+      path.join(digests, NEWEST, "daily.md"),
+      `# A lead\n\n[Fabric](https://x.example/a) changes, says [the page](#${NEWEST}/policy).\n`,
+    );
+    const writes = stubGitHub([]);
+    await publishIssues(NEWEST, digests);
+    expect(writes).toEqual([
+      `POST /repos/owner/repo/issues Agents of ${NEWEST}`,
+      `POST /repos/owner/repo/issues # A lead\n\n[Fabric](https://x.example/a) changes, says ` +
+        `[the page](https://dboeter.github.io/daily-diff/#${NEWEST}/policy).\n\n---\n\n${DAILY_EDITION.feedback.issue}\n`,
+    ]);
+  });
+
+  it("edits the morning edition's issue on a second run", async () => {
+    fs.writeFileSync(path.join(digests, NEWEST, "daily.md"), "# A lead\n\nText.\n");
+    const writes = stubGitHub([reportIssueTitle("ai-agents", NEWEST), DAILY_EDITION.issueTitle(NEWEST)]);
+    await publishIssues(NEWEST, digests);
+    expect(writes.map((w) => w.split(" ").slice(0, 2).join(" "))).toEqual([
+      "PATCH /repos/owner/repo/issues/1",
+      "PATCH /repos/owner/repo/issues/2",
+    ]);
   });
 
   it("throws on a day without a digest, a malformed date and an unset DIGEST_REPO", async () => {
