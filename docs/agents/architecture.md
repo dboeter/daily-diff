@@ -29,6 +29,7 @@ Every chat-model call goes through `callLlm` (`src/core/llm.ts`, at most 5 concu
 | `src/core/date.ts` | UTC dates and `isWeeklyRun` |
 | `src/core/http.ts` | `fetchOk` (User-Agent, timeout, retry) and `apiKeyFor` |
 | `src/core/regex.ts` | `escapeRegex`, `dropInvisible` |
+| `src/core/entities.ts` | `decodeEntities`: HTML character references as text |
 | `src/core/lines.ts` | Same-event `Line` model, similarity prefilter, shown-lines log |
 | `src/core/shown-releases.ts` | Releases state (`withoutShownReleases`) |
 | `src/core/rss.ts` | RSS 2.0 and Atom parsing, 7-day news age limit |

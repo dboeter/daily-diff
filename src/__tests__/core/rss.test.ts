@@ -130,6 +130,21 @@ describe("parseAtomEntries", () => {
   });
 });
 
+describe("plainText", () => {
+  it.each([
+    ["Versions &ge; 1.0 and &le; 1.2.3 of Caf&eacute;", "Versions ≥ 1.0 and ≤ 1.2.3 of Café"],
+    ["Settings&nbsp;&rarr;&nbsp;Keys, &sect;&thinsp;3, &OElig;uvre", "Settings → Keys, § 3, Œuvre"],
+    ["&quot;a&apos;s&quot; &#8804; &#x2264; &lt;b&gt;", '"a\'s" ≤ ≤ <b>'],
+    // Each is read once, and what is no reference stays.
+    [
+      "&amp;lt; &#38;le; AT&T &unknown; &constructor; &#1114112;",
+      "&lt; &le; AT&T &unknown; &constructor; &#1114112;",
+    ],
+  ])("reads a page's character references: %s", (html, text) => {
+    expect(plainText(html)).toBe(text);
+  });
+});
+
 describe("vendorText", () => {
   const xml = fs.readFileSync(new URL("../fixtures/fabric-gateway.xml", import.meta.url), "utf-8");
   const [gateway] = parseRssItems(xml, vendorText);
