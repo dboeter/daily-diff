@@ -139,8 +139,8 @@ export interface RepeatDecision {
 
 /**
  * Under this confidence `same_event` is a guess, and the line is kept: a repeat shown twice costs a row, a
- * dropped event is lost. In December 2026 four wrong drops were under it (0.11, 0.26, 0.28, 0.28) and
- * no right one.
+ * dropped event is lost. Of December 2026's ten drops under it, read against the lines they were compared
+ * to, eight were wrong and one was right; the tenth could go either way.
  */
 const MIN_CONFIDENCE = 0.3;
 /** Over this probability that no earlier line is on the event, `same_event`'s "same" is not believed. */
