@@ -26,6 +26,7 @@ import { hfDescription, hfKeys, type HfRow } from "../sources/huggingface.ts";
 import type { PolicyItem } from "../policy/items.ts";
 import type { KeptVendorItem } from "../data/relevance.ts";
 import type { VendorAction } from "../data/vendors.ts";
+import type { Advisory } from "../data/advisories.ts";
 import { daysBefore } from "../core/date.ts";
 import type { CommunityRow } from "../data/community.ts";
 import { linkKey, type StoryRow } from "../spotted/pool.ts";
@@ -889,6 +890,28 @@ export function renderVendorActions(actions: Record<string, VendorAction>, dateS
   return rows.length
     ? `## ${DATA_REPORT.actionHeading}\n\n${DATA_REPORT.actionTableHeader}\n${rows.join("\n")}`
     : "";
+}
+
+/** Rows the table shows; a package's burst (Airflow published 12 at once on 2026-08-12) goes on as links. */
+const MAX_ADVISORY_ROWS = 5;
+
+/** A data page's Security advisories section, in the given order (most severe first). Empty without one. */
+export function renderAdvisories(advisories: Advisory[]): string {
+  if (!advisories.length) return "";
+  const link = (a: Advisory) =>
+    `${SECURITY.marker}[${vendorTitleLabel(a.title)}](${cell(a.url)}) (${a.number})`;
+  const rows = advisories
+    .slice(0, MAX_ADVISORY_ROWS)
+    .map(
+      (a) =>
+        `| ${a.date} | ${link(a)} | ${a.severity[0]?.toUpperCase()}${a.severity.slice(1)} | ${cell(a.step)} |`,
+    );
+  const rest = advisories.slice(MAX_ADVISORY_ROWS).map(link);
+  return [
+    `## ${DATA_REPORT.advisoryHeading}`,
+    `${DATA_REPORT.advisoryTableHeader}\n${rows.join("\n")}`,
+    ...(rest.length ? [`*${DATA_REPORT.alsoNew}* ${rest.join(" · ")}`] : []),
+  ].join("\n\n");
 }
 
 /**

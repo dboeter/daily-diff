@@ -311,6 +311,7 @@ data_stack:
 #               data-stack (Data Stack: the open-source stack); kind: blog
 #               (default) | newsletter (one row per issue); cap: rows the
 #               feed may take in one report (default 1)
+#   advisories  packages whose security advisories a data page lists, per page
 
 data:
   feeds:
@@ -325,6 +326,13 @@ data:
     - name: Microsoft Fabric
       vendor: azure
       url: https://blog.fabric.microsoft.com/en-us/blog/feed/
+      parser: rss
+      stable_id: true
+    # Power BI's updates blog, ~6 posts a month; the address redirects to the Fabric community site.
+    # The digest never saw the retirement of R and Python visuals (posted 2026-11-09) without it.
+    - name: Power BI
+      vendor: azure
+      url: https://powerbi.microsoft.com/en-us/blog/feed/
       parser: rss
       stable_id: true
     # All of Azure. Analytics and AI + machine learning are left out: every Azure
@@ -389,6 +397,49 @@ data:
       vendor: gcp
       url: https://cloud.google.com/feeds/bigquery-release-notes.xml
       parser: bigquery
+  # Packages whose high and critical security advisories a data page lists, each as
+  # <ecosystem>/<package> in GitHub's advisory database (src/data/advisories.ts; one request a run).
+  # The tracked projects' own packages and drivers, by their registry's name (checked 2026-12-28).
+  advisories:
+    data-platforms:
+      - pip/mlflow
+      - pip/databricks-sdk
+      - pip/databricks-sql-connector
+      - maven/com.databricks:databricks-jdbc
+      - go/github.com/databricks/cli
+      - pip/dbt-databricks
+      - pip/delta-spark
+      - pip/deltalake
+      - maven/io.unitycatalog:unitycatalog-server
+      - pip/snowflake-connector-python
+      - pip/snowflake-snowpark-python
+      - pip/snowflake-cli
+      - maven/net.snowflake:snowflake-jdbc
+      - maven/org.apache.polaris:polaris-core
+    data-stack:
+      - pip/dbt-core
+      - pip/sqlmesh
+      - pip/apache-airflow
+      - pip/apache-airflow-core
+      - pip/dagster
+      - pip/prefect
+      - pip/dlt
+      - maven/org.apache.iceberg:iceberg-core
+      - pip/pyiceberg
+      - pip/duckdb
+      - pip/polars
+      - maven/io.trino:trino-main
+      - pip/pyspark
+      - maven/org.apache.spark:spark-core_2.13
+      - pip/pyarrow
+      - pip/great-expectations
+      - pip/soda-core
+      - pip/openlineage-python
+      - maven/org.open-metadata:openmetadata-service
+      - maven/org.apache.kafka:kafka-clients
+      # No project of its own here, but many Python data tools pull it in: Dagster and Prefect dropped
+      # it in December 2026 over five flaws in every version, and the pages did not say why.
+      - pip/orjson
   community:
     # ~8 posts a month, all technical (Atom).
     - name: DuckDB blog

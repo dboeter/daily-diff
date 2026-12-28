@@ -6,6 +6,7 @@ import type { Story } from "../../spotted/pool.ts";
 import type { LabsFetchResult } from "../../sources/labs.ts";
 import type { ModelCatalog } from "../../sources/openrouter.ts";
 import type { TrendingRepo } from "../../trending/compose.ts";
+import type { Advisory } from "../../data/advisories.ts";
 import type { CommunityPost } from "../../data/community.ts";
 import type { PolicyItem } from "../../policy/items.ts";
 import type { VendorItem } from "../../data/vendors.ts";
@@ -149,6 +150,7 @@ const sources: CandidateSources = {
   policy: [policyItem],
   vendor: [vendorItem],
   actions: {},
+  advisories: [],
   modelsState: null,
   dateStr: "2026-11-05",
 };
@@ -165,11 +167,36 @@ const nothing: CandidateSources = {
   policy: [],
   vendor: [],
   actions: {},
+  advisories: [],
   modelsState: null,
   dateStr: "2026-11-05",
 };
 
 describe("buildCandidates", () => {
+  it("lists a new security advisory on its data page, with what to do as its text", () => {
+    const advisory: Advisory = {
+      id: "advisory:GHSA-1",
+      page: "data-stack",
+      title: "Airflow leaks secrets",
+      url: "https://github.com/advisories/GHSA-1",
+      number: "CVE-2026-1",
+      date: "2026-11-05",
+      severity: "high",
+      step: "Update apache-airflow to 3.2.2.",
+    };
+    expect(buildCandidates({ ...nothing, advisories: [advisory] })).toEqual([
+      {
+        page: "data-stack",
+        kind: "advisory",
+        source: "GitHub Advisory Database",
+        title: "Airflow leaks secrets (CVE-2026-1, high)",
+        url: "https://github.com/advisories/GHSA-1",
+        published: "2026-11-05",
+        text: "Update apache-airflow to 3.2.2.",
+      },
+    ]);
+  });
+
   it("lists one candidate per fetched item, each kind on its page", () => {
     expect(buildCandidates(sources)).toEqual([
       {

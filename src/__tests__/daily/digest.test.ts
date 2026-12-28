@@ -132,6 +132,23 @@ describe("dailyEntries", () => {
     ]);
   });
 
+  it("offers a security advisory for Needs attention: it names the package to update", () => {
+    const page =
+      "## Security advisories\n\n| Date | Item | Severity | What to do |\n| :--- | :--- | :--- | :--- |\n" +
+      "| 2026-12-22 | 🔓 [Attestation sent to any host](https://github.com/advisories/GHSA-q57w) (CVE-2026-86600) | High | " +
+      "Update snowflake-connector-python to 4.7.3 (affected: `< 4.7.3`). An attacker can replay the token. |";
+    expect(entriesOf({ "data-platforms": page })).toMatchObject([
+      {
+        title: "Attestation sent to any host (CVE-2026-86600)",
+        text: "Update snowflake-connector-python to 4.7.3 (affected: `< 4.7.3`). An attacker can replay the token.",
+        url: "https://github.com/advisories/GHSA-q57w",
+        section: "data",
+        basis: "official notice",
+        attention: true,
+      },
+    ]);
+  });
+
   it("caps eligible rows per page and numbers the remaining entries without gaps", () => {
     const rows = Array.from(
       { length: 61 },

@@ -48,7 +48,7 @@ Every chat-model call goes through `callLlm` (`src/core/llm.ts`, at most 5 concu
 | `src/weekly/` | Weekly Diff source, saved days, writer |
 | `src/security/` | Security story judgment, banner lines and their advice, quoted from the source |
 | `src/policy/` | Data & AI Policy fetch, sources, relevance, deadlines |
-| `src/data/` | Vendor feeds, Snowflake/BigQuery adapters, data relevance, community feeds |
+| `src/data/` | Vendor feeds, Snowflake/BigQuery adapters, security advisories, data relevance, community feeds |
 | `src/providers/` | `LlmProvider` implementations and factory |
 | `src/cli/` | `publish-issues`, `notify`, `close-stale`, `manifest`, `readme`, `check-feeds` |
 

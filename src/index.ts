@@ -133,11 +133,13 @@ import { fetchArxivData, saveArxivState, type ArxivData } from "./sources/arxiv.
 import { loadResearchState, nextResearchState, saveResearchState, weekPapers } from "./trending/research.ts";
 import { fetchPolicyData, loadPolicyState, type PolicyData } from "./policy/items.ts";
 import { isDataLaw } from "./policy/relevance.ts";
+import { fetchAdvisories, unshownAdvisories, type Advisory } from "./data/advisories.ts";
 import {
   fetchVendorData,
   loadDataStackState,
   loadDataState,
   stackVendorData,
+  type DataState,
   type VendorData,
 } from "./data/vendors.ts";
 import {
@@ -342,6 +344,8 @@ async function fetchAllData(
   arxivData: ArxivData;
   policyData: PolicyData;
   vendorData: VendorData;
+  /** The new advisories for the packages of `data.advisories`, shown before or not. */
+  advisories: Advisory[];
   /** The community feeds' posts of the last 7 days (`data.community`). */
   communityData: { posts: CommunityPost[]; fetchSuccess: boolean; counts: Record<string, number | null> };
   hfData: HfData;
@@ -368,6 +372,7 @@ async function fetchAllData(
     arxivData,
     policyData,
     vendorData,
+    { advisories },
     communityData,
     hfData,
     devtoData,
@@ -393,6 +398,7 @@ async function fetchAllData(
       dateStr,
       trackedProjects: DATA_SECTION_KEYS.flatMap((k) => CONFIG[k].repos),
     }),
+    fetchAdvisories(CONFIG.data.advisories, dateStr),
     fetchCommunityPosts(CONFIG.data.community, now),
     weekly ? fetchHfData() : Promise.resolve<HfData>({ models: [], fetchSuccess: false }),
     fetchDevtoData(),
@@ -411,6 +417,7 @@ async function fetchAllData(
     arxivData,
     policyData,
     vendorData,
+    advisories,
     communityData,
     hfData,
     devtoData,
@@ -489,6 +496,7 @@ async function main(): Promise<void> {
     arxivData,
     policyData: fetchedPolicy,
     vendorData: fetchedVendor,
+    advisories,
     communityData,
     hfData,
     devtoData,
@@ -737,10 +745,21 @@ async function main(): Promise<void> {
   const dataPageOfProject = new Map(
     dataSections.flatMap((s) => s.activities.map((a) => [a.config.id, DATA_PAGE_OF_SECTION[s.key]] as const)),
   );
-  const stackVendor = stackVendorData(dataStackState);
+  const newAdvisories = (page: DataPageId, state: DataState): Advisory[] =>
+    unshownAdvisories(
+      advisories.filter((a) => a.page === page),
+      state.reported,
+      dateStr,
+    );
+  const stackAdvisories = newAdvisories("data-stack", dataStackState);
+  const stackVendor = stackVendorData(dataStackState, stackAdvisories);
+  const platformVendor: VendorData = {
+    ...vendorData,
+    advisories: newAdvisories("data-platforms", vendorData.nextState),
+  };
   // Each data page's skip rule, known before the builders run: Spotted rows on a skipped page do not show.
   const dataPageHasNews: Record<DataPageId, boolean> = {
-    "data-platforms": hasDataNews(sectionsOf("data-platforms"), vendorData, dateStr),
+    "data-platforms": hasDataNews(sectionsOf("data-platforms"), platformVendor, dateStr),
     "data-stack": hasDataNews(sectionsOf("data-stack"), stackVendor, dateStr),
   };
 
@@ -1017,7 +1036,7 @@ async function main(): Promise<void> {
     buildPolicyReport(policyData, utcStr, dateStr),
     buildDataReport(
       sectionsOf("data-platforms"),
-      vendorData,
+      platformVendor,
       policyData.items.filter((i) => isDataLaw(i, CONFIG.policy.dataLaw)),
       { rows: spottedOf("data"), summaries: spottedSummaryMap },
       utcStr,
@@ -1034,6 +1053,7 @@ async function main(): Promise<void> {
       dateStr,
       undefined,
       communityOf("data-stack"),
+      stackAdvisories,
     ),
     ...(weekly
       ? [
@@ -1355,6 +1375,7 @@ async function main(): Promise<void> {
     policy: policyData.candidates ?? [],
     vendor: vendorData.candidates ?? [],
     actions: vendorData.nextState.actions ?? {},
+    advisories: [...(platformVendor.advisories ?? []), ...stackAdvisories],
     dateStr,
   });
   console.log(`  Saved ${saveFile(candidatesFile(candidates), dateStr, "candidates.json")}`);

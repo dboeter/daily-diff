@@ -80,9 +80,9 @@ A local run writes today's reports and updates state under `digests/`; [CONTRIBU
 
 ## What it tracks
 
-Daily Diff monitors **45 GitHub repositories**, **7 cloud & data platform changelog feeds**, **15 engineering blogs & newsletters**, **4 frontier AI labs**, **EU / Dutch / US registers**, **arXiv** (`cs.AI`, `cs.CL`, `cs.LG`, `cs.DB`), **OpenRouter**, **Hugging Face**, **npm**, and **3 developer communities**.
+Daily Diff monitors **45 GitHub repositories**, **8 cloud & data platform changelog feeds**, **15 engineering blogs & newsletters**, **4 frontier AI labs**, **EU / Dutch / US registers**, **arXiv** (`cs.AI`, `cs.CL`, `cs.LG`, `cs.DB`), **OpenRouter**, **Hugging Face**, **npm**, and **3 developer communities**.
 
-- **Cloud & data platforms**: Azure Databricks, Snowflake release notes and behavior changes, Microsoft Fabric, Azure updates, AWS What's New (analytics), Google BigQuery.
+- **Cloud & data platforms**: Azure Databricks, Snowflake release notes and behavior changes, Microsoft Fabric, Power BI, Azure updates, AWS What's New (analytics), Google BigQuery; GitHub's security advisories for the data tools' packages.
 - **Engineering blogs & newsletters**: DuckDB, Polars, Airflow, dbt, dltHub, Dagster, Confluent, OpenMetadata, DataFusion, Hudi, Snowflake on Medium, Postgres Weekly, Jack Vanlightly, Andy Pavlo.
 - **AI labs & model hubs**: Anthropic, OpenAI, Google DeepMind, Meta AI; OpenRouter new/stealth models and token rankings; Hugging Face trending; arXiv AI and database research.
 - **Data & AI policy**: EU (Commission, EDPB, EUR-Lex, Parliament, Have your say), Netherlands (Tweede Kamer, KOOP, Internetconsultatie, AP, Rijksoverheid, RDI, Digitale Overheid), US (Federal Register, Regulations.gov, Congress.gov, Open States), plus 6 policy news outlets.

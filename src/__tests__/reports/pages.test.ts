@@ -31,6 +31,7 @@ import type { CommunityPost } from "../../data/community.ts";
 import type { AskJev } from "../../core/jev.ts";
 import { selectVendorItems } from "../../data/relevance.ts";
 import { type DataState, fetchVendorData } from "../../data/vendors.ts";
+import type { Advisory } from "../../data/advisories.ts";
 import { numberRows } from "../../reports/summarized-table.ts";
 import type { SpottedRow, SpottedSection, Story } from "../../spotted/pool.ts";
 
@@ -1298,6 +1299,46 @@ describe("buildDataReport", () => {
     expect(generateBody).toHaveBeenCalledTimes(2);
   });
 
+  const advisory = (n: number, over: Partial<Advisory> = {}): Advisory => ({
+    id: `advisory:GHSA-${n}`,
+    page: "data-platforms",
+    title: `Driver flaw ${n}`,
+    url: `https://github.com/advisories/GHSA-${n}`,
+    number: `CVE-2026-${n}`,
+    date: "2026-10-16",
+    severity: "high",
+    step: "Update driver to 4.7.3 (affected: `< 4.7.3`). It leaks | tokens.",
+    ...over,
+  });
+
+  it("is made for a security advisory alone, above the sections, and shows each one once", async () => {
+    generateBody.mockReset();
+    generateBody.mockImplementation(async (prompt: string) => reply(prompt));
+    const vendor = {
+      ...vendorOf([]),
+      nextState: { reported: { "advisory:GHSA-0": "2026-10-10" } },
+      advisories: [advisory(1, { severity: "critical" }), ...[2, 3, 4, 5, 6].map((n) => advisory(n))],
+    };
+    const content = (await build(sections(false, false), vendor))!.content;
+    expect(content).toContain(
+      "## Security advisories\n\n| Date | Item | Severity | What to do |\n| :--- | :--- | :--- | :--- |\n" +
+        "| 2026-10-16 | 🔓 [Driver flaw 1](https://github.com/advisories/GHSA-1) (CVE-2026-1) | Critical | " +
+        "Update driver to 4.7.3 (affected: `< 4.7.3`). It leaks \\| tokens. |\n",
+    );
+    // Five rows, the rest as links.
+    expect(content.match(/^\| 2026-10-16 /gm)).toHaveLength(5);
+    expect(content).toContain(
+      "*Also new:* 🔓 [Driver flaw 6](https://github.com/advisories/GHSA-6) (CVE-2026-6)",
+    );
+    expect(content.indexOf("## Highlights")).toBeLessThan(content.indexOf("## Security advisories"));
+    // The Highlights call sees them.
+    const prose = generateBody.mock.calls.map((c) => c[0] as string).find((p) => p.startsWith("You are the"));
+    expect(prose).toContain("Driver flaw 1");
+    expect(Object.keys(JSON.parse(fs.readFileSync(stateFile, "utf-8")).reported).sort()).toEqual(
+      [0, 1, 2, 3, 4, 5, 6].map((n) => `advisory:GHSA-${n}`),
+    );
+  });
+
   it("has news from a vendor item, a release of the week no report showed or an active project", () => {
     const weekOnly: DataSection[] = [
       {
@@ -1839,7 +1880,7 @@ describe("buildDataReport", () => {
     const fetchWith = async (resp: () => Response, state: DataState | null) => {
       vi.spyOn(console, "log").mockImplementation(() => {});
       const spy = vi.spyOn(globalThis, "fetch").mockImplementation(async () => resp());
-      const data = await fetchVendorData({ feeds, community: [] }, new Date("2026-10-17T00:00:00Z"), {
+      const data = await fetchVendorData({ feeds }, new Date("2026-10-17T00:00:00Z"), {
         state,
         jev: { cache: { items: {} } },
       });

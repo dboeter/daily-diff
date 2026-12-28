@@ -40,7 +40,8 @@ The data repos add a **Releases this week** table of stable releases from the la
 | NL: Tweede Kamer OData + KOOP SRU, Internetconsultatie, AP, Rijksoverheid, RDI, Digitale Overheid RSS | Data & AI Policy: motions, letters, bills, consultations, government news |
 | US: Federal Register, Regulations.gov and Congress.gov (`USA_GOV_API_KEY`), Open States (`PLURAL_API_KEY`) | Data & AI Policy: rules, notices, federal and state bills |
 | Policy news RSS (`kind: news` in `config.yml`) | Data & AI Policy's News & commentary |
-| Vendor release notes (`data.feeds` in `config.yml`): Azure Databricks, Microsoft Fabric, Azure updates, AWS What's New (analytics), Snowflake release notes/behavior changes, BigQuery | Data Platforms vendor tables and Action required |
+| Vendor release notes (`data.feeds` in `config.yml`): Azure Databricks, Microsoft Fabric, Power BI, Azure updates, AWS What's New (analytics), Snowflake release notes/behavior changes, BigQuery | Data Platforms vendor tables and Action required |
+| [GitHub Advisory Database](https://github.com/advisories), for the packages in `data.advisories` | Data pages' Security advisories (high and critical) |
 | Engineering blogs and newsletters (`data.community` in `config.yml`) | Data pages' project news and News & discussion |
 
 ## Archive

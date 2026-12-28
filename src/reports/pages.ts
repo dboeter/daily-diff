@@ -109,6 +109,7 @@ import {
   nestHeadings,
   renderVendorTables,
   renderVendorActions,
+  renderAdvisories,
   renderReleaseTable,
   renderSpottedTable,
   urgentActions,
@@ -140,6 +141,7 @@ import {
   type VendorData,
 } from "../data/vendors.ts";
 import { DATA_VERDICTS_FILE } from "../data/relevance.ts";
+import type { Advisory } from "../data/advisories.ts";
 import {
   COMMUNITY_VERDICTS_FILE,
   judgeCommunityPosts,
@@ -1072,14 +1074,15 @@ export function newReleases(
 }
 
 /**
- * A data page's skip rule: whether it has news, a kept vendor item (Data Platforms only), a release
- * of the week no earlier report of the page showed that no repo section lists, or an active project
- * of its sections. Without any it is skipped: Spotted rows, News & discussion and EU data law never
- * make one.
+ * A data page's skip rule: whether it has news, a kept vendor item (Data Platforms only), a new
+ * security advisory, a release of the week no earlier report of the page showed that no repo section
+ * lists, or an active project of its sections. Without any it is skipped: Spotted rows, News &
+ * discussion and EU data law never make one.
  */
 export function hasDataNews(sections: DataSection[], vendor: VendorData, dateStr: string): boolean {
   return (
     vendor.items.length > 0 ||
+    Boolean(vendor.advisories?.length) ||
     newReleases(sections, vendor.nextState.reported, dateStr).some((r) => !r.inSection) ||
     sections.some((s) => s.activities.some(hasActivity))
   );
@@ -1107,7 +1110,8 @@ const DATA_PAGES = {
  * Data Platforms (id data-platforms): Highlights, then Databricks, Snowflake and Azure / Fabric &
  * GCP (each its code-rendered vendor table, then the vendor's repo section),
  * with Action required (code-rendered: the open end dates of reported
- * deprecations, in the state until they pass) between Highlights and them,
+ * deprecations, in the state until they pass) and Security advisories (code-rendered: the new ones
+ * for its packages) between Highlights and them,
  * Releases this week (code-rendered: its repos'
  * stable releases of the last 7 days not shown before, summarized by the vendor
  * summaries call), News & discussion, Spotted and EU data law. A section with neither vendor items
@@ -1155,8 +1159,8 @@ export async function buildDataReport(
 }
 
 /**
- * Data Stack: Highlights, Open-source stack (the `data_stack` repos), Releases this week, News &
- * discussion and Spotted, made as Data Platforms' are, with no vendor feed: no vendor table,
+ * Data Stack: Highlights, Security advisories, Open-source stack (the `data_stack` repos), Releases
+ * this week, News & discussion and Spotted, made as Data Platforms' are, with no vendor feed: no vendor table,
  * Action required or EU data law. Its own state (`DATA_STACK_STATE_FILE`: the releases and posts it
  * showed), skip rule, LLM calls and community trace. Null without news (`hasDataNews`).
  */
@@ -1168,11 +1172,12 @@ export async function buildDataStackReport(
   dateStr: string,
   stateFile = DATA_STACK_STATE_FILE,
   community: CommunityInput = NO_COMMUNITY,
+  advisories: Advisory[] = [],
 ): Promise<SavedReport | null> {
   return buildDataPage(
     "data-stack",
     sections,
-    stackVendorData(state),
+    stackVendorData(state, advisories),
     [],
     spotted,
     utcStr,
@@ -1322,8 +1327,10 @@ async function buildDataPage(
 
   const spottedMd = renderSpottedTable(spotted.rows, spotted.summaries);
   const communityMd = renderCommunityTable(posts, summaries);
+  const advisories = vendor.advisories ?? [];
+  const advisoryMd = renderAdvisories(advisories);
   // The prose call sees what the reader sees below Highlights, except the over-cap links.
-  const sectionsMd = [...groupsMarkdown(groupsWith(proseTables)), communityMd, spottedMd]
+  const sectionsMd = [advisoryMd, ...groupsMarkdown(groupsWith(proseTables)), communityMd, spottedMd]
     .filter(Boolean)
     .join("\n\n");
   const minor = items.filter((i) => i.minor).map((i) => ({ name: i.title, url: i.link }));
@@ -1374,7 +1381,7 @@ async function buildDataPage(
     utcStr,
     groups,
     period: PROJECT_SCOPE.period,
-    preamble: [highlights, actionTable]
+    preamble: [highlights, actionTable, advisoryMd]
       .filter(Boolean)
       .map((s) => `${s}\n\n---\n\n`)
       .join(""),
@@ -1395,10 +1402,10 @@ async function buildDataPage(
       ...vendor.nextState.reported,
       ...Object.fromEntries(unshown.map((r) => [r.key, dateStr])),
       ...Object.fromEntries(
-        // The state keys a shown post on its id (`post:<linkKey>`).
+        // The state keys a shown post (`post:<linkKey>`) and advisory (`advisory:<GHSA id>`) on its id.
         // Every matched post, linked or left out: one left out had its News & discussion chance
         // today, and is not matched as news again on the next days.
-        [...selection.rows, ...community.matchedPosts].map((p) => [p.id, dateStr]),
+        [...advisories, ...selection.rows, ...community.matchedPosts].map((p) => [p.id, dateStr]),
       ),
     },
   };

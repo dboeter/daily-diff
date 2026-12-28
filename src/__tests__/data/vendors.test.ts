@@ -59,7 +59,7 @@ describe("fetchVendorFeeds", () => {
 
   it("dedupes a note listed twice under two guids, keeps future dates, and tags vendor and source", async () => {
     stubFetch();
-    const { items } = await fetchVendorFeeds({ feeds, community: [] }, now);
+    const { items } = await fetchVendorFeeds({ feeds }, now);
     const dbx = items.filter((i) => i.vendor === "databricks");
     expect(dbx.map((i) => i.date)).toEqual(["2026-10-19", "2026-10-16", "2026-10-15"]);
     expect(dbx[0]).toMatchObject({
@@ -71,9 +71,7 @@ describe("fetchVendorFeeds", () => {
 
   it("keeps only the RSS items in the feed's categories", async () => {
     stubFetch();
-    const azure = (await fetchVendorFeeds({ feeds, community: [] }, now)).items.filter(
-      (i) => i.vendor === "azure",
-    );
+    const azure = (await fetchVendorFeeds({ feeds }, now)).items.filter((i) => i.vendor === "azure");
     expect(azure.map((i) => i.id)).toEqual(["573691"]);
     expect(azure[0]).toMatchObject({ source: "Azure updates", date: "2026-10-08" });
   });
@@ -88,13 +86,13 @@ describe("fetchVendorFeeds", () => {
       parser: "rss",
       categories: ["general:products/amazon-redshift"],
     };
-    const { items } = await fetchVendorFeeds({ feeds: [aws], community: [] }, now);
+    const { items } = await fetchVendorFeeds({ feeds: [aws] }, now);
     expect(items.map((i) => [i.id, i.vendor])).toEqual([["b1", "aws"]]);
   });
 
   it("logs and skips a failing feed", async () => {
     stubFetch();
-    const { items } = await fetchVendorFeeds({ feeds, community: [] }, now);
+    const { items } = await fetchVendorFeeds({ feeds }, now);
     expect(items.some((i) => i.vendor === "gcp")).toBe(false);
     expect(console.log).toHaveBeenCalledWith("  [data] BigQuery failed: HTTP 500");
   });
@@ -108,7 +106,7 @@ describe("fetchVendorData", () => {
   const run = (state: DataState | null) => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(fixture("snowflake-bcr.html")));
-    return fetchVendorData({ feeds, community: [] }, now, { state, jev: { cache: { items: {} } } });
+    return fetchVendorData({ feeds }, now, { state, jev: { cache: { items: {} } } });
   };
 
   it("records a bundle first seen at a stage over 30 days old without reporting it", async () => {
@@ -127,7 +125,7 @@ describe("fetchVendorData", () => {
   it("dates the state by the given run date, not now's UTC date: a replay of a CST-era recording", async () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(fixture("snowflake-bcr.html")));
-    const data = await fetchVendorData({ feeds, community: [] }, new Date("2026-10-16T21:00:00Z"), {
+    const data = await fetchVendorData({ feeds }, new Date("2026-10-16T21:00:00Z"), {
       state: null,
       jev: { cache: { items: {} } },
       dateStr: "2026-10-17",
@@ -141,7 +139,7 @@ describe("fetchVendorData", () => {
     const day = (date: string, planned: string, state: DataState | null) => {
       vi.spyOn(console, "log").mockImplementation(() => {});
       vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(page(planned)));
-      return fetchVendorData({ feeds, community: [] }, new Date(`${date}T01:00:00Z`), {
+      return fetchVendorData({ feeds }, new Date(`${date}T01:00:00Z`), {
         state,
         jev: { cache: { items: {} } },
       });
@@ -193,7 +191,7 @@ describe("fetchVendorData across days", () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(
       async (input) => new Response(rss(String(input).endsWith("fabric.xml") ? fabric : dbx)),
     );
-    return fetchVendorData({ feeds, community: [] }, new Date(`${day}T01:00:00Z`), {
+    return fetchVendorData({ feeds }, new Date(`${day}T01:00:00Z`), {
       state,
       jev: { cache: { items: {} } },
     });
@@ -235,7 +233,7 @@ describe("fetchVendorData across days", () => {
     const runAws = (day: string, body: string, state: DataState | null) => {
       vi.spyOn(console, "log").mockImplementation(() => {});
       vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(body));
-      return fetchVendorData({ feeds: aws, community: [] }, new Date(`${day}T01:00:00Z`), {
+      return fetchVendorData({ feeds: aws }, new Date(`${day}T01:00:00Z`), {
         state,
         jev: { cache: { items: {} } },
       });
@@ -371,24 +369,20 @@ describe("fetchVendorData across days", () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(rss(notes)));
     const jev = { apiKey: "k", cache: { items: {} }, ask };
-    const day1 = await fetchVendorData(
-      { feeds: [feeds[1]!], community: [] },
-      new Date("2026-10-21T01:00:00Z"),
-      {
-        state: null,
-        jev,
-      },
-    );
+    const day1 = await fetchVendorData({ feeds: [feeds[1]!] }, new Date("2026-10-21T01:00:00Z"), {
+      state: null,
+      jev,
+    });
     expect(day1.nextState.actions).toEqual({
       a: { date: "2026-11-19", title: notes[0]!.title, link: "https://x/a", source: "Azure Databricks" },
     });
     // A quiet day keeps it; the day after it passes drops it.
-    const quiet = await fetchVendorData({ feeds: [], community: [] }, new Date("2026-11-19T01:00:00Z"), {
+    const quiet = await fetchVendorData({ feeds: [] }, new Date("2026-11-19T01:00:00Z"), {
       state: day1.nextState,
       jev,
     });
     expect(Object.keys(quiet.observedState.actions ?? {})).toEqual(["a"]);
-    const after = await fetchVendorData({ feeds: [], community: [] }, new Date("2026-11-20T01:00:00Z"), {
+    const after = await fetchVendorData({ feeds: [] }, new Date("2026-11-20T01:00:00Z"), {
       state: day1.nextState,
       jev,
     });

@@ -7,6 +7,7 @@
 import type { ProjectActivity } from "./prompts.ts";
 import type { PolicyItem } from "../policy/items.ts";
 import type { VendorAction, VendorItem } from "../data/vendors.ts";
+import type { Advisory } from "../data/advisories.ts";
 import type { CommunityPost } from "../data/community.ts";
 import type { LabsFetchResult } from "../sources/labs.ts";
 import { newModelRows, type ModelCatalog } from "../sources/openrouter.ts";
@@ -28,6 +29,7 @@ export interface Candidate {
     | "policy-item"
     | "vendor-note"
     | "open-action"
+    | "advisory"
     | "community-post"
     | "trending-repo";
   /** Human source name: a repo's full name, "Hacker News", a feed's name, "OpenRouter", a lab's site. */
@@ -84,6 +86,8 @@ export interface CandidateSources {
   vendor: VendorItem[];
   /** The data report's open Action required rows by item id (`DataState.actions`), today's included. */
   actions: Record<string, VendorAction>;
+  /** The data pages' new security advisories. */
+  advisories: Advisory[];
   /** The run's UTC date: a trending repo has no date of its own. */
   dateStr: string;
 }
@@ -206,6 +210,15 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
       url: i.link,
       published: i.date,
       text: textOf(i.description),
+    })),
+    ...s.advisories.map((a): Candidate => ({
+      page: a.page,
+      kind: "advisory",
+      source: "GitHub Advisory Database",
+      title: `${a.title} (${a.number}, ${a.severity})`,
+      url: a.url,
+      published: a.date,
+      text: textOf(a.step),
     })),
     ...Object.entries(s.actions)
       .filter(([id]) => !fetchedToday.has(id))

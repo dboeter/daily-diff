@@ -156,11 +156,21 @@ export interface CommunityFeed {
   page: DataPageId;
 }
 
+/** A package whose security advisories a data page lists (config.yml `data.advisories`). */
+export interface AdvisoryPackage {
+  /** As GitHub's advisory database names it: pip, npm, maven, go, … */
+  ecosystem: string;
+  name: string;
+  page: DataPageId;
+}
+
 /** The data report's non-repo sources (config.yml `data`). */
 export interface DataConfig {
   feeds: DataFeed[];
   /** May be empty. */
   community: CommunityFeed[];
+  /** May be empty. */
+  advisories: AdvisoryPackage[];
 }
 
 export interface RadarConfig extends Record<SectionKey, SectionConfig> {
@@ -271,9 +281,31 @@ function toPolicy(raw: unknown, file: string): PolicyConfig {
   };
 }
 
+/** `<ecosystem>/<package>`; a package name can hold slashes (go) and colons (maven). */
+const ADVISORY_PACKAGE_RE = /^([a-z]+)\/(\S+)$/;
+
+function toAdvisoryPackages(raw: unknown, file: string): AdvisoryPackage[] {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new Error(`${file}: data.advisories must map each data page to a list of packages`);
+  }
+  return Object.entries(raw).flatMap(([pageKey, entries]: [string, unknown]) => {
+    const page = DATA_PAGE_IDS.find((id) => id === pageKey);
+    if (!page || !Array.isArray(entries)) {
+      throw new Error(`${file}: data.advisories needs a list under ${DATA_PAGE_IDS.join(" or ")}`);
+    }
+    return entries.map((entry: unknown): AdvisoryPackage => {
+      const [, ecosystem, name] = ADVISORY_PACKAGE_RE.exec(String(entry)) ?? [];
+      if (!ecosystem || !name) {
+        throw new Error(`${file}: data.advisories.${page}: "${entry}" is not <ecosystem>/<package>`);
+      }
+      return { ecosystem, name, page };
+    });
+  });
+}
+
 function toData(raw: unknown, file: string): DataConfig {
   if (!raw || typeof raw !== "object") throw new Error(`${file}: missing section "data"`);
-  const { feeds, community } = raw as Record<string, unknown>;
+  const { feeds, community, advisories } = raw as Record<string, unknown>;
   if (!Array.isArray(feeds)) throw new Error(`${file}: data.feeds must be a list`);
   if (!Array.isArray(community)) throw new Error(`${file}: data.community must be a list`);
   const rawCommunity: { name?: unknown; url?: unknown; kind?: unknown; cap?: unknown; page?: unknown }[] =
@@ -335,6 +367,7 @@ function toData(raw: unknown, file: string): DataConfig {
       };
     }),
     community: communityFeeds,
+    advisories: toAdvisoryPackages(advisories, file),
   };
 }
 

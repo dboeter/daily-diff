@@ -412,6 +412,9 @@ export const DATA_REPORT = {
   /** Code-rendered after Highlights: the open end dates of reported deprecations. */
   actionHeading: "Action required",
   actionTableHeader: "| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |",
+  /** Code-rendered after Action required: new advisories for the packages of config.yml `data.advisories`. */
+  advisoryHeading: "Security advisories",
+  advisoryTableHeader: "| Date | Item | Severity | What to do |\n| :--- | :--- | :--- | :--- |",
   /** Marks an AI feature in a data platform (`aiInData`) in the Item cell. */
   aiMarker: "🤖",
   /** The last section, code only: links to today's Data & AI Policy items that are EU data law. */
