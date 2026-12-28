@@ -918,7 +918,10 @@ async function main(): Promise<void> {
   // when the page is skipped) and compares with its rows too: the two builders run at the same time.
   const discussion: Record<DataPageId, CommunityRow[]> = { "data-platforms": [], "data-stack": [] };
   const discussionChecks: Awaited<ReturnType<typeof dropPostRepeats>>[] = [];
-  /** News posts that their section does not link: no line above a row, and often a row themselves. */
+  /**
+   * News posts that their section does not link: no line above a row, and often a row themselves. Data
+   * Stack's are not known yet when Data Platforms is checked.
+   */
   const postsLeftOut = new Set<string>();
   let platformsChecked = () => {};
   const platformsDone = new Promise<void>((resolve) => (platformsChecked = resolve));
