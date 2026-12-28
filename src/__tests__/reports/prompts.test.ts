@@ -172,6 +172,14 @@ describe("hasActivity", () => {
 });
 
 describe("buildProjectDigestPrompt", () => {
+  // 2026-12-22: Claude Code's new default Opus "requires data retention", without the setting that keeps
+  // Opus 5.5 and without the Enterprise plans it is off for; both stood in the notes.
+  it("asks a changed default for whom it applies to and how to keep the old one", () => {
+    const prompt = buildProjectDigestPrompt([makeActivity({ releases: [release] })], scope, "2026-12-22");
+    expect(prompt).toContain("whom it applies to or leaves out");
+    expect(prompt).toContain("the setting or step that keeps the old behavior");
+  });
+
   // 2026-11-01: a title-only HN story became "discusses … affecting how subscribers allocate their quota".
   it("marks a news item without a description as title only, and bars inferring from it", () => {
     const prompt = buildProjectDigestPrompt(
