@@ -31,6 +31,7 @@ import {
   isGroupOrAbsenceBullet,
   storiesNoHighlightNote,
 } from "../../reports/prompts-pages.ts";
+import { NO_TEXT } from "../../weekly/source.ts";
 import { TABLES_MARKER, numberRows, parseRowSummaries } from "../../reports/summarized-table.ts";
 import {
   AGENTS_HIGHLIGHTS_FOCUS,
@@ -639,10 +640,25 @@ describe("source fidelity rules", () => {
     for (const rule of SOURCE_FIDELITY_RULES)
       expect(article.includes(rule)).toBe(rule !== NO_TREND_RULE && rule !== NO_ADVICE_RULE);
     expect(article).toMatch(/the last says who should do what/);
-    // Tried on the week of 21 December, a section on the community's reaction took the place of EU policy.
+    // Tried on the week of 21 December, a section on the community's reaction took the place of EU policy;
+    // on that of 28 December, consultations on health records and police data filled a section of their own.
     expect(article).toMatch(/Rules of the EU and the Netherlands bind this reader/);
+    expect(article).toMatch(/Leave out rules and consultations that concern only others/);
+    expect(article).toContain(`whose text is "${NO_TEXT}"`);
     // Three of five issues closed a section on it: the model repeated its prompt.
     expect(article).not.toContain("not a lasting shift");
+  });
+
+  it("the weekly article is given the week's security events by name, after the source", () => {
+    const events = [{ title: "Malicious agent skills", url: "https://research.jfrog.com/skills" }];
+    const [, end] = buildWeeklyArticlePrompt("SOURCE", "2026-12-22", "2026-12-28", events).split(
+      "END OF THE SOURCE",
+    );
+    expect(end).toContain('"Malicious agent skills" (https://research.jfrog.com/skills)');
+    expect(end).toMatch(/check it:[^\n]*each security event above/);
+    expect(buildWeeklyArticlePrompt("SOURCE", "2026-12-22", "2026-12-28")).not.toContain(
+      "security event above",
+    );
   });
 
   it.each(Object.entries(prompts))("the %s prompt carries every rule", (_, prompt) => {

@@ -89,6 +89,17 @@ describe("buildWeeklyReport", () => {
     expect(llmCalls).toEqual([{ label: "weekly", outcome: "ok", chars: ARTICLE.length }]);
   });
 
+  it("tells the writer which of the items are security events", async () => {
+    const w = writer(() => Promise.resolve(ARTICLE));
+    const input = week([story]);
+    input.days[1]!.pages["ai-agents"] =
+      "## Spotted\n\n| 🔓 [A story](https://example.com/story) | Summary. |";
+
+    await buildWeeklyReport(() => ({ ...input, writer: w }), "05:00", "2026-11-16");
+
+    expect(w.call.mock.calls[0]![0]).toContain('"A story" (https://example.com/story)');
+  });
+
   it("makes no page without a writer: the key is not set", async () => {
     const report = await buildWeeklyReport(() => ({ ...week([story]), writer: null }), "05:00", "2026-11-16");
 

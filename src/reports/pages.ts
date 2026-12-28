@@ -675,7 +675,7 @@ export async function buildWeeklyReport(
   console.log(`  [weekly] ${source.items} items, ${source.text.length} characters of source.`);
   const draft = await generateOr(
     WEEKLY_CALL_LABEL,
-    buildWeeklyArticlePrompt(source.text, from, dateStr),
+    buildWeeklyArticlePrompt(source.text, from, dateStr, source.security),
     null,
     LLM_TOKENS_WRITER,
     writer,

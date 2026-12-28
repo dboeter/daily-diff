@@ -74,6 +74,13 @@ export function nearPolicyDeadlines(
   );
 }
 
+/**
+ * The sources whose date ends a round of comments, which changes nothing in the reader's work: the editions of
+ * 2026-12-16 to 12-21 listed health-data consultations as coming up, and the Weekly Diff replayed for 12-28
+ * gave two a section. The policy page and the overview keep them.
+ */
+export const CONSULTATION_SOURCES = new Set(["Have your say", "Internetconsultatie", "Federal Register"]);
+
 /** The section; empty when nothing is due. */
 export function renderDeadlines(deadlines: Deadline[]): string {
   if (deadlines.length === 0) return "";

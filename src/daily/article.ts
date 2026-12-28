@@ -6,6 +6,7 @@
 import { marked } from "marked";
 import { daysBetween } from "../core/date.ts";
 import { COMING_UP, DAILY_EDITION } from "../core/strings.ts";
+import { CONSULTATION_SOURCES } from "../policy/deadlines.ts";
 import { checkCodeTokens } from "../reports/summarized-table.ts";
 import { type Assignment, type EditorialPlan, entryIds, isWeekTitle, replyObject } from "./editor.ts";
 import {
@@ -26,11 +27,6 @@ const CALENDAR_DAYS = 7;
 const CALENDAR_MAX_ITEMS = 3;
 /** Longer than this is an explanation, for the page the date links. */
 const CALENDAR_ACTION_MAX_WORDS = 20;
-/**
- * Their dates end a round of comments, which changes nothing in the reader's work: the editions of
- * 2026-12-16 to 12-21 listed health-data consultations as coming up. The policy page and the overview keep them.
- */
-const CONSULTATION_SOURCES = new Set(["Have your say", "Internetconsultatie", "Federal Register"]);
 
 interface ModelStory {
   missing?: boolean;

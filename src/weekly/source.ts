@@ -22,6 +22,7 @@ import {
   TRENDS_REPORT,
   type ReportId,
 } from "../core/strings.ts";
+import { CONSULTATION_SOURCES } from "../policy/deadlines.ts";
 import { type Candidate, MAX_TEXT_CHARS } from "../reports/candidates.ts";
 import { linkTargets } from "../reports/markdown.ts";
 import { issueBody, releaseNotes } from "../reports/prompts.ts";
@@ -49,10 +50,15 @@ export interface WeekDay {
 /** A GitHub API object by its path (`repos/<repo>/releases/tags/<tag>`); undefined when the call failed. */
 export type GitHubFetch = (apiPath: string) => Promise<unknown>;
 
+/** A security event of the week that its source backs (`isSecurityEvent`). */
+export type SecurityEvent = Pick<Candidate, "title" | "url">;
+
 export interface WeekSource {
   text: string;
   /** The items listed: each shown item once. */
   items: number;
+  /** Named to the writer after the source: marked in it alone, they were lost among 213 items on 2026-12-28. */
+  security: SecurityEvent[];
 }
 
 /** A release's notes and an issue's body: enough for all but the longest (20 of 41 releases were cut on 2026-11-16). */
@@ -60,6 +66,8 @@ const RELEASE_CHARS = 6000;
 const ISSUE_CHARS = 3000;
 /** Closes a text that is not whole, so the writer states nothing about the missing part. */
 export const CUT_MARK = " […cut]";
+/** Stands for the text of an item that has its title alone. */
+export const NO_TEXT = "(the source gave no text)";
 
 /**
  * How many letters of a title tell apart two notes that share a link: BigQuery's notes of one
@@ -209,16 +217,17 @@ function talkedLine(t: TalkedStory): PageLine {
 const isUnconfirmed = (line: string): boolean =>
   line.includes(SECURITY.unconfirmed.trim()) || line.includes(SECURITY.unconfirmedTitle);
 
+const cellsOf = (row: string): string[] => row.replace(/^\|\s*|\s*\|$/g, "").split(/\s+\|\s+/);
+
 /** The Stage cell of a Data & AI Policy row: code-rendered, and not in `candidates.json`. */
 function policyStage(row: string): string {
-  const cells = row.replace(/^\|\s*|\s*\|$/g, "").split(/\s+\|\s+/);
+  const cells = cellsOf(row);
   const stage = (cells.length === POLICY_ROW_CELLS ? cells[POLICY_STAGE_CELL] : undefined) ?? "";
   return stage === "—" ? "" : stage;
 }
 
-/** What the digest's code put on the item's row: its section, markers, a story's counts. */
-function digestFacts(shown: PageLine, c: Candidate): string {
-  const { line } = shown;
+/** The markers right before the item's link on its row. */
+function markersOf({ line }: PageLine, c: Candidate): string[] {
   // The first of the item's links on the row: a story's title link comes before its counts link.
   const at = Math.min(
     ...[c.url, c.discussion]
@@ -228,10 +237,22 @@ function digestFacts(shown: PageLine, c: Candidate): string {
   const before = line.slice(0, at);
   const linkText = before.lastIndexOf("[");
   const lead = before.slice(Math.max(0, linkText - MARKER_LEAD_CHARS), linkText);
+  return MARKERS.filter((m) => lead.includes(m));
+}
+
+/** An advisory (high or critical, on a tracked package), a banner line, or a row marked 🔓 that is not its author's claim alone. */
+const isSecurityEvent = ({ c, on }: ShownItem): boolean =>
+  c.kind === "advisory" ||
+  on.h2 === SECURITY.bannerHeading ||
+  (markersOf(on, c).includes(SECURITY.marker.trim()) && !isUnconfirmed(on.line));
+
+/** What the digest's code put on the item's row: its section, markers, a story's counts. */
+function digestFacts(shown: PageLine, c: Candidate): string {
+  const { line } = shown;
   const stage = c.kind === "policy-item" ? policyStage(line) : "";
   const facts = [
     `shown under ${[PLACES[shown.page], shown.h2, shown.h3].filter(Boolean).join(" › ")}`,
-    ...MARKERS.filter((m) => lead.includes(m)),
+    ...markersOf(shown, c),
     isUnconfirmed(line) && UNCONFIRMED_FACT,
     /\[(\d[^\]]*?(?:comments?|points?|reactions?))\]/.exec(line)?.[1],
     stage && `stage: ${stage}`,
@@ -297,7 +318,7 @@ async function sourceText(
     if (!note) return `(the digest's own summary of this note; the vendor's text is not saved) ${c.text}`;
     return marked(note.text, note.text.length >= MAX_TEXT_CHARS);
   }
-  return marked(c.text.trim() || "(the source gave no text)", c.text.length >= MAX_TEXT_CHARS);
+  return marked(c.text.trim() || NO_TEXT, c.text.length >= MAX_TEXT_CHARS);
 }
 
 /** An item a page showed: the candidate, the first day that showed it and the line it stands on. */
@@ -376,12 +397,20 @@ async function itemBlock(
 const dayBlock = (date: string, name: string, body: string): string =>
   `===== ${date} · ${name} =====\n\n${body}`;
 
-/** Data & AI Policy's Coming up table of the last day that has one; "" when no day does. */
+/**
+ * Data & AI Policy's Coming up table of the last day that has one, without the days a round of comments
+ * closes; "" when no date is left.
+ */
 function latestComingUp(days: WeekDay[]): string {
   let block = "";
   for (const day of days) {
     const upcoming = section(day.pages["policy"] ?? "", POLICY_REPORT.deadlinesHeading);
-    if (upcoming) block = dayBlock(day.date, "Data & AI Policy: dates (code-rendered)", upcoming);
+    if (!upcoming) continue;
+    const rows = upcoming
+      .split("\n")
+      .filter((row) => !cellsOf(row).some((cell) => CONSULTATION_SOURCES.has(cell)));
+    const hasDate = rows.some((row) => /^\| \d{4}-\d{2}-\d{2} \|/.test(row));
+    block = hasDate ? dayBlock(day.date, "Data & AI Policy: dates (code-rendered)", rows.join("\n")) : "";
   }
   return block;
 }
@@ -424,5 +453,10 @@ export async function buildWeekSource(
   }
   const comingUp = latestComingUp(days);
   if (comingUp) blocks.push(comingUp);
-  return { text: blocks.join("\n\n"), items };
+  // Once per link: two sites' stories on one article are one event.
+  const byLink = new Map<string, SecurityEvent>();
+  for (const { c } of listed.filter(isSecurityEvent))
+    if (!byLink.has(c.url)) byLink.set(c.url, { title: c.title, url: c.url });
+  const security = [...byLink.values()];
+  return { text: blocks.join("\n\n"), items, security };
 }

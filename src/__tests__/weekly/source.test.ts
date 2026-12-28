@@ -122,6 +122,41 @@ describe("buildWeekSource", () => {
     expect(text).not.toContain("Security banner");
   });
 
+  // The article of the replayed 2026-12-28 left out 8,000 fake agent skills, marked 🔓 among 213 items.
+  it("names the week's security events that their source backs, once each", async () => {
+    const skills = candidate({ title: "Malicious agent skills", url: "https://research.jfrog.com/skills" });
+    const claim = candidate({ title: "My agent went for prod", url: "https://dev.to/prod" });
+    const breach = candidate({ title: "A breach", url: "https://wiz.io/breach" });
+    const advisory = candidate({
+      kind: "advisory",
+      title: "Trino: RCE",
+      url: "https://github.com/advisories/1",
+    });
+    const plain = candidate({ title: "A story", url: "https://example.com/story" });
+    // Two sites' stories on one article are one event.
+    const copy = candidate({ title: "Fake skills found", url: skills.url, source: "Lobste.rs" });
+    const page = [
+      "> 🚨 [A breach](https://wiz.io/breach) · wiz.io · 2026-11-10",
+      "",
+      "## Spotted",
+      "",
+      "| 🔓 [Malicious agent skills](https://research.jfrog.com/skills) | A summary. |",
+      "| 🔓 [Fake skills found](https://research.jfrog.com/skills) | A summary. |",
+      "| 🔓 [My agent went for prod](https://dev.to/prod) | *Not confirmed by the vendor, a researcher or the press.* A summary. |",
+      "| [A story](https://example.com/story) | A summary. |",
+      "| [Trino: RCE](https://github.com/advisories/1) | High |",
+    ].join("\n");
+    const week = [skills, copy, claim, breach, advisory, plain];
+
+    const { security } = await buildWeekSource(
+      [day("2026-11-10", week, { "ai-agents": page }), day("2026-11-11", week, { "ai-agents": page })],
+      [],
+      noGitHub,
+    );
+
+    expect(security).toEqual([skills, breach, advisory].map(({ title, url }) => ({ title, url })));
+  });
+
   it("leaves out a candidate no page showed, and one only a Highlight links", async () => {
     const unshown = candidate({ title: "Unshown", url: "https://example.com/unshown" });
     const highlighted = candidate({ title: "Highlighted", url: "https://example.com/highlighted" });
@@ -545,6 +580,26 @@ describe("buildWeekSource", () => {
         "| Date | Source | Item |",
         "| 2026-12-02 | EU | Art. 50(2) transition ends |",
       ].join("\n"),
+    );
+  });
+
+  // On 2026-12-28 it told two such days as "carry dates", without what happens on them.
+  it("leaves out the days on which a round of comments closes", async () => {
+    const rows = (...sources: string[]) =>
+      ["## Coming up", "", "| Date | Item | Source |", "| :--- | :--- | :--- |"]
+        .concat(sources.map((s) => `| 2027-01-12 | [A date](https://example.com/${s.length}) | ${s} |`))
+        .join("\n");
+    const comments = ["Have your say", "Internetconsultatie", "Federal Register"];
+    const source = async (policy: string) =>
+      (await buildWeekSource([day("2026-12-28", [], { policy })], [], noGitHub)).text;
+
+    expect(await source(rows(...comments, "Calendar"))).toBe(
+      `===== 2026-12-28 · Data & AI Policy: dates (code-rendered) =====\n\n${rows("Calendar")}`,
+    );
+    expect(await source(rows(...comments))).toBe("");
+    // The pages up to 2026-11-18 had the source before the item.
+    expect(await source("## Coming up\n\n| 2026-12-01 | Have your say | [A date](https://e.eu/1) |")).toBe(
+      "",
     );
   });
 });
