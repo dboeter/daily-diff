@@ -123,11 +123,22 @@ describe("fetchAdvisories", () => {
 
   it("asks nothing without packages, and gives none, logged, when GitHub refuses", async () => {
     const fetchSpy = answer("no", 403);
-    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    const warnings = vi.spyOn(console, "warn").mockImplementation(() => {});
     expect(await fetchAdvisories([], "2026-12-23")).toEqual({ advisories: [], fetchSuccess: true });
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(await fetchAdvisories(PACKAGES, "2026-12-23")).toEqual({ advisories: [], fetchSuccess: false });
-    expect(errors).toHaveBeenCalled();
+    expect(warnings).toHaveBeenCalledWith(expect.stringMatching(/\[advisories\] WARN .*403/));
+  });
+
+  it("warns when the answer is as long as GitHub gives, as advisories can be missing", async () => {
+    const warnings = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const [first] = JSON.parse(ANSWER) as object[];
+    answer(JSON.stringify(Array.from({ length: 99 }, () => first)));
+    await fetchAdvisories(PACKAGES, "2026-12-23");
+    expect(warnings).not.toHaveBeenCalled();
+    answer(JSON.stringify(Array.from({ length: 100 }, () => first)));
+    expect((await fetchAdvisories(PACKAGES, "2026-12-23")).fetchSuccess).toBe(true);
+    expect(warnings).toHaveBeenCalledWith(expect.stringMatching(/\[advisories\] WARN .*100/));
   });
 });
 

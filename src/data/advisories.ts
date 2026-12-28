@@ -7,6 +7,7 @@
 import type { AdvisoryPackage, DataPageId } from "../core/config.ts";
 import { daysBefore } from "../core/date.ts";
 import { githubGet } from "../core/github.ts";
+import { warnStep } from "../core/llm.ts";
 
 /** Most severe first. Without medium and low: 8 of Airflow's 12 advisories of 2026-08-12 were medium. */
 export const ADVISORY_SEVERITIES = ["critical", "high"] as const;
@@ -50,6 +51,7 @@ interface GitHubAdvisory {
 
 /** As the vendor feeds: a longer gap between runs is not made up for. */
 const ADVISORY_MAX_AGE_DAYS = 7;
+/** GitHub's largest page. The 35 packages of config.yml had 15 updated in the week to 2026-12-28. */
 const PAGE_SIZE = 100;
 const DESCRIPTION_MAX_CHARS = 400;
 
@@ -173,9 +175,13 @@ export async function fetchAdvisories(
       .flatMap((a) => toAdvisory(a, packages, oldest) ?? [])
       .sort((a, b) => rank(a) - rank(b) || b.date.localeCompare(a.date));
     console.log(`  [advisories] ${advisories.length} high or critical of ${found.length} updated`);
+    if (found.length >= PAGE_SIZE)
+      warnStep(
+        `[advisories] WARN GitHub gave ${found.length}, its most for one request: some may be missing`,
+      );
     return { advisories, fetchSuccess: true };
   } catch (err) {
-    console.error(`  [advisories] Failed: ${err instanceof Error ? err.message : err}`);
+    warnStep(`[advisories] WARN not read: ${err instanceof Error ? err.message : err}`);
     return { advisories: [], fetchSuccess: false };
   }
 }
