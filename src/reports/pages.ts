@@ -58,6 +58,7 @@ import type { Candidate } from "./candidates.ts";
 import { buildWeekSource, type GitHubFetch, type WeekDay, type WeekSource } from "../weekly/source.ts";
 import { fetchGitHubObject } from "../weekly/week.ts";
 import { LLM_TOKENS_WRITER, WEEKLY_CALL_LABEL, weeklyWriter } from "../weekly/writer.ts";
+import { isChangelogEntry } from "../sources/claude-changelog.ts";
 import { saveLabsState, type LabsFetchResult, type LabPost, type LabsState } from "../sources/labs.ts";
 import { loadReportedState, newItems, nextReportedState, saveReportedState } from "../core/report-state.ts";
 import type { TrendingData } from "../trending/compose.ts";
@@ -702,15 +703,26 @@ export async function buildAgentsReport(
 /** `digests/models-state.json`: the OpenRouter models a page listed (model id → UTC date). */
 export const MODELS_STATE_FILE = "digests/models-state.json";
 
-/** Lab announcements rows; the rest is one "N more posts not shown." line. */
-export const LAB_POSTS_MAX = 15;
+/**
+ * Lab announcements rows; the rest is one "N more posts not shown." line. A launch day fits: 22 December
+ * 2026 had 9 posts and 8 changelog entries.
+ */
+export const LAB_POSTS_MAX = 20;
 
-/** The labs' new posts (sitemaps, Meta AI's index page), newest first; a first-crawled lab only gets a count line: every URL it lists is new. */
+/**
+ * The labs' new posts (sitemaps, Meta AI's index page), newest first, then the Claude changelog's entries:
+ * of a launch page and its changelog note the same-event check keeps the first. A first-crawled lab only
+ * gets a count line: every URL it lists is new.
+ */
 export function labPosts(labs: LabsFetchResult[]): LabPost[] {
   return labs
     .filter((r) => !r.isFirstRun)
     .flatMap((r) => r.newItems)
-    .sort((a, b) => b.lastmod.localeCompare(a.lastmod));
+    .sort(
+      (a, b) =>
+        Number(isChangelogEntry(a.url)) - Number(isChangelogEntry(b.url)) ||
+        b.lastmod.localeCompare(a.lastmod),
+    );
 }
 
 /**

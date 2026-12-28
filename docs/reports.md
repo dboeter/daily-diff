@@ -33,7 +33,7 @@ The data repos add a **Releases this week** table of stable releases from the la
 | [GitHub API](https://github.com) | Stable releases and hot issues of tracked repos |
 | [GitHub Trending](https://github.com/trending) + Search API, [OpenRouter](https://openrouter.ai/apps) apps, npm registry | Trends' agent and data tables; daily Trending also feeds project news |
 | [Hacker News](https://github.com/HackerNews/API), [Lobste.rs](https://lobste.rs), [Dev.to](https://dev.to) | Project news, Spotted, Trends' Most discussed |
-| Anthropic, OpenAI, Google DeepMind sitemaps and Meta AI blog index | Lab announcements (new URL = new post) |
+| Anthropic, OpenAI, Google DeepMind sitemaps, [Claude changelog](https://claude.com/changelog) feed and Meta AI blog index | Lab announcements (new URL = new post) |
 | [OpenRouter](https://openrouter.ai) models API and rankings, [Hugging Face](https://huggingface.co) Hub API | New and stealth models (daily); token usage and trending models (weekly) |
 | [ArXiv](https://arxiv.org) API (cs.AI, cs.CL, cs.LG, cs.DB) | Daily ranked papers; weekly Research top 10 |
 | EU: Commission and EDPB RSS, digital-strategy mailing via AgentMail, EUR-Lex SPARQL, European Parliament API, Have your say | Data & AI Policy: acts, procedures, consultations |

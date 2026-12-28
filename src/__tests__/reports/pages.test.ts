@@ -923,7 +923,20 @@ describe("buildModelsPage", () => {
         .reverse(),
     );
     expect(report?.content).toContain("2 more posts not shown.");
-    expect(report?.content).toContain("> Lab posts: 17 |");
+    expect(report?.content).toContain(`> Lab posts: ${LAB_POSTS_MAX + 2} |`);
+  });
+
+  it("lists the Claude changelog's entries after the labs' own posts, so a full list cuts them first", async () => {
+    stub();
+    const entry = {
+      ...post(9),
+      url: "https://claude.com/changelog/structured-outputs-v2",
+      title: "Structured outputs change on Claude Opus 5.6",
+    };
+    const report = await build([site([entry, post(1)])], catalog());
+    const rows = report!.content.split("\n").filter((l) => /^\| 2026-/.test(l));
+    expect(rows).toHaveLength(2);
+    expect(rows[1]).toContain(entry.title);
   });
 
   it("shows one line with the count on a first crawl, with no summaries call for the posts", async () => {

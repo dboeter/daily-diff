@@ -3,7 +3,7 @@
  *
  * Strategy:
  *   - Discover article URLs via sitemaps, or (Meta AI, whose sitemap answers 403) the post
- *     links on its blog index page
+ *     links on its blog index page; Anthropic's also from the Claude changelog's feed
  *   - Compare with stored state to find new URLs (an edited post is not an announcement)
  *   - Fetch content only for new URLs; on first run, cap at MAX_CONTENT_FETCH_FIRST_RUN per site
  *   - After every run, mark ALL discovered URLs as seen so future runs stay incremental
@@ -17,6 +17,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { sleep } from "../core/date.ts";
 import type { AlsoLink } from "../core/lines.ts";
+import { fetchRssFeed } from "../core/rss.ts";
+import { CHANGELOG_FEED, changelogPost, isChangelogEntry } from "./claude-changelog.ts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -67,8 +69,8 @@ export interface LabsFetchResult {
 
 /** Where a site's post URLs come from. */
 type Discovery =
-  /** One sitemap; only the URLs under these path prefixes are posts. */
-  | { kind: "sitemap"; url: string; prefixes: string[] }
+  /** One sitemap; only the URLs under these path prefixes, and those whose path is a launch page's, are posts. */
+  | { kind: "sitemap"; url: string; prefixes: string[]; launchPages?: RegExp }
   /** Named sub-sitemaps of a sitemap index; `{name}` in the template is each name. */
   | { kind: "subSitemaps"; names: string[]; template: string }
   /** The post links of an HTML index page (no lastmod); group 1 of the pattern is the post URL. */
@@ -83,6 +85,8 @@ interface SiteConfig {
   titleSuffix?: RegExp;
   /** A failed page fetch keeps the post with its URL-slug title and no text, instead of dropping it. */
   slugOnFetchFailure?: boolean;
+  /** The site's posts include the Claude changelog's entries (`changelogPosts`). */
+  readsChangelog?: boolean;
 }
 
 const SITE_CONFIGS: Record<LabSite, SiteConfig> = {
@@ -91,7 +95,11 @@ const SITE_CONFIGS: Record<LabSite, SiteConfig> = {
       kind: "sitemap",
       url: "https://www.anthropic.com/sitemap.xml",
       prefixes: ["/news/", "/research/", "/engineering/", "/learn/"],
+      // A model's launch page is at the root of the site: "/claude-opus-5-6-and-sonnet-5-6". The digit
+      // leaves out the other root pages ("/claude-corps").
+      launchPages: /^\/claude-[a-z0-9-]*\d[a-z0-9-]*$/,
     },
+    readsChangelog: true,
   },
   openai: {
     discovery: {
@@ -295,6 +303,19 @@ export function titleFromUrl(url: string): string {
 // URL discovery
 // ---------------------------------------------------------------------------
 
+function isLaunchPage(site: LabSite, url: string): boolean {
+  const { discovery } = SITE_CONFIGS[site];
+  if (discovery.kind !== "sitemap" || !discovery.launchPages || !URL.canParse(url)) return false;
+  return discovery.launchPages.test(new URL(url).pathname);
+}
+
+/**
+ * Whether no page of a kind the site's earlier runs did not read is in its state yet. The pages online
+ * at that moment are old news: they are marked as seen, not listed.
+ */
+const isFirstSight = (seenUrls: Record<string, string>, isOfKind: (url: string) => boolean): boolean =>
+  !Object.keys(seenUrls).some(isOfKind);
+
 async function discoverUrls(site: LabSite): Promise<Array<{ loc: string; lastmod?: string }>> {
   const discovery = SITE_CONFIGS[site].discovery;
   const results: Array<{ loc: string; lastmod?: string }> = [];
@@ -331,13 +352,10 @@ async function discoverUrls(site: LabSite): Promise<Array<{ loc: string; lastmod
     const { prefixes } = discovery;
     results.push(
       ...all.filter(({ loc }) => {
-        try {
-          // The prefix itself is the section's index page (DeepMind lists "/blog/"), not a post.
-          const { pathname } = new URL(loc);
-          return prefixes.some((p) => pathname.startsWith(p) && pathname !== p);
-        } catch {
-          return false;
-        }
+        if (!URL.canParse(loc)) return false;
+        // The prefix itself is the section's index page (DeepMind lists "/blog/"), not a post.
+        const { pathname } = new URL(loc);
+        return prefixes.some((p) => pathname.startsWith(p) && pathname !== p) || isLaunchPage(site, loc);
       }),
     );
   }
@@ -438,6 +456,92 @@ export async function fetchSiteContent(
   }
 }
 
+type DiscoveredUrl = { loc: string; lastmod?: string };
+
+/**
+ * The URLs not seen before, and the ones new on an earlier run of the same day (`newToday`), which a failing
+ * sub-sitemap may hide from this run. A moved lastmod is not new: on 2026-10-21 Anthropic's sitemap moved
+ * the lastmod of all 476 URLs, and OpenAI's tracks sitemap generation.
+ */
+function newPostUrls(
+  site: LabSite,
+  { seenUrls }: SiteState,
+  discovered: DiscoveredUrl[],
+  newToday: ReadonlySet<string>,
+): DiscoveredUrl[] {
+  const oldLaunches = isFirstSight(seenUrls, (url) => isLaunchPage(site, url));
+  const isNew = (loc: string): boolean => !seenUrls[loc] && !(oldLaunches && isLaunchPage(site, loc));
+  const listed = new Set(discovered.map(({ loc }) => loc));
+  const hidden = [...newToday]
+    .filter((loc) => !listed.has(loc) && !isChangelogEntry(loc))
+    .map((loc) => ({ loc, lastmod: seenUrls[loc] === "seen" ? undefined : seenUrls[loc] }));
+  return [...discovered.filter(({ loc }) => newToday.has(loc) || isNew(loc)), ...hidden];
+}
+
+/** The posts at these URLs: from their pages, or from the sitemap alone for a site whose pages answer 403. */
+async function readPosts(site: LabSite, urls: DiscoveredUrl[]): Promise<LabPost[]> {
+  const cfg = SITE_CONFIGS[site];
+  const fromUrl = ({ loc, lastmod }: DiscoveredUrl): LabPost => ({
+    url: loc,
+    title: titleFromUrl(loc),
+    lastmod: lastmod ?? "",
+    content: "",
+    site,
+  });
+  if (cfg.metadataOnly) return urls.map(fromUrl);
+  const posts: LabPost[] = [];
+  // One page at a time, with a polite delay.
+  for (const url of urls) {
+    try {
+      const html = await httpGet(url.loc);
+      const title = cfg.titleSuffix
+        ? extractTitle(html).replace(cfg.titleSuffix, "").trim()
+        : extractTitle(html);
+      const post = fromUrl(url);
+      // A page with no title (a bot check or a script-only shell answers 200 too) keeps the slug's.
+      posts.push({ ...post, title: title || post.title, content: extractText(html) });
+    } catch (err) {
+      console.error(`  [labs/${site}] Failed to fetch ${url.loc}: ${err}`);
+      if (cfg.slugOnFetchFailure) posts.push(fromUrl(url));
+    }
+    await sleep(FETCH_DELAY_MS);
+  }
+  return posts;
+}
+
+/**
+ * The changelog entries new to `state` that count as posts (`changelogPost`), and the ones a same-day run
+ * listed (`newToday`). Marks the entries it read as seen; one whose page failed is asked again on the next
+ * run. On first sight only the entries since the last run are new. Never throws: the site's other posts
+ * do not depend on it.
+ */
+async function changelogPosts(state: SiteState, newToday: ReadonlySet<string>): Promise<LabPost[]> {
+  const since = isFirstSight(state.seenUrls, isChangelogEntry) ? state.lastChecked : "";
+  const posts: LabPost[] = [];
+  try {
+    for (const entry of await fetchRssFeed(CHANGELOG_FEED)) {
+      const { link, published } = entry;
+      const isNew = newToday.has(link) || (!state.seenUrls[link] && published > since);
+      if (isNew) {
+        try {
+          const post = changelogPost(await httpGet(link), entry);
+          if (post) posts.push(post);
+        } catch (err) {
+          console.error(`  [labs/anthropic] Failed to fetch ${link}: ${err}`);
+          continue;
+        } finally {
+          await sleep(FETCH_DELAY_MS);
+        }
+      }
+      state.seenUrls[link] = published || "seen";
+    }
+  } catch (err) {
+    console.error(`  [labs/anthropic] changelog failed: ${err}`);
+  }
+  console.log(`  [labs/anthropic] Changelog: ${posts.length} entries for developers and administrators`);
+  return posts;
+}
+
 async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Promise<LabsFetchResult> {
   const cfg = SITE_CONFIGS[site];
   const siteState = state[site];
@@ -468,20 +572,7 @@ async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Prom
     return b.lastmod.localeCompare(a.lastmod);
   });
 
-  // New = a URL not seen before. A moved lastmod is not: on 2026-10-21 Anthropic's sitemap moved
-  // the lastmod of all 476 URLs, and OpenAI's tracks sitemap generation.
-  // The day's earlier new URLs that a failing sub-sitemap hid from this run are listed again too.
-  const discovered = new Set(allDiscovered.map(({ loc }) => loc));
-  const hidden = [...newToday]
-    .filter((loc) => !discovered.has(loc))
-    .map((loc) => ({
-      loc,
-      lastmod: siteState.seenUrls[loc] === "seen" ? undefined : siteState.seenUrls[loc],
-    }));
-  const newUrls = [
-    ...allDiscovered.filter(({ loc }) => !siteState.seenUrls[loc] || newToday.has(loc)),
-    ...hidden,
-  ];
+  const newUrls = newPostUrls(site, siteState, allDiscovered, newToday);
 
   // Cap content fetches on first run to avoid excessive runtime
   const toFetch = isFirstRun ? newUrls.slice(0, MAX_CONTENT_FETCH_FIRST_RUN) : newUrls;
@@ -491,43 +582,9 @@ async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Prom
       `${newUrls.length} new URLs, fetching content for ${toFetch.length}`,
   );
 
-  // Build items — either from full page fetches or from sitemap metadata only
-  const items: LabPost[] = [];
-  if (cfg.metadataOnly) {
-    for (const { loc, lastmod } of toFetch) {
-      items.push({
-        url: loc,
-        title: titleFromUrl(loc),
-        lastmod: lastmod ?? "",
-        content: "",
-        site,
-      });
-    }
-  } else {
-    // Fetch page content sequentially with a polite delay
-    for (const { loc, lastmod } of toFetch) {
-      try {
-        const html = await httpGet(loc);
-        const title = cfg.titleSuffix
-          ? extractTitle(html).replace(cfg.titleSuffix, "").trim()
-          : extractTitle(html);
-        items.push({
-          url: loc,
-          // A page with no title (a bot check or a script-only shell answers 200 too) gets the slug's.
-          title: title || titleFromUrl(loc),
-          lastmod: lastmod ?? "",
-          content: extractText(html),
-          site,
-        });
-      } catch (err) {
-        console.error(`  [labs/${site}] Failed to fetch ${loc}: ${err}`);
-        if (cfg.slugOnFetchFailure) {
-          items.push({ url: loc, title: titleFromUrl(loc), lastmod: lastmod ?? "", content: "", site });
-        }
-      }
-      await sleep(FETCH_DELAY_MS);
-    }
-  }
+  const items = await readPosts(site, toFetch);
+  const changelog = cfg.readsChangelog && !isFirstRun ? await changelogPosts(siteState, newToday) : [];
+  items.push(...changelog);
 
   // Mark ALL discovered URLs as seen (not just fetched ones)
   // This ensures future runs are truly incremental
@@ -537,7 +594,7 @@ async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Prom
   siteState.lastChecked = new Date(nowMs()).toISOString();
   siteState.newOn = isFirstRun
     ? { date: dateStr, urls: [], firstRun: true }
-    : { date: dateStr, urls: newUrls.map(({ loc }) => loc) };
+    : { date: dateStr, urls: [...newUrls.map(({ loc }) => loc), ...changelog.map(({ url }) => url)] };
 
   return {
     site,
