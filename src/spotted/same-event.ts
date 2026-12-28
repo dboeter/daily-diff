@@ -469,7 +469,8 @@ async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts:
 
 /**
  * Each repeat's line on today's pages: the one it names, or the one that line repeats when it was
- * dropped too. A list holds only lines above its own, so the chain ends.
+ * dropped too. The chain ends, since a line of today is compared only with those above it, or with an
+ * earlier day's. That one is a stop, not a step: a policy item has the same id in today's list.
  */
 function shownToday(
   matches: ReadonlyMap<string, Earlier>,
@@ -478,7 +479,7 @@ function shownToday(
   const today = new Map<string, Earlier>();
   for (const [id, first] of matches) {
     let line: Earlier | undefined = first;
-    while (line && repeats.has(line.id)) line = matches.get(line.id);
+    while (line && line.day === undefined && repeats.has(line.id)) line = matches.get(line.id);
     if (line && line.day === undefined) today.set(id, line);
   }
   return today;

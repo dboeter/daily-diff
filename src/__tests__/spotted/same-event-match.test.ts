@@ -307,6 +307,25 @@ describe("the line a repeat repeats", () => {
     // The trace says what Jev answered.
     expect(check.trace.find((r) => r.id === third.id)?.of?.id).toBe(second.id);
   });
+
+  it("ends at an earlier day's line, also when that line's id is in today's list again", async () => {
+    // A policy item keeps its id across stages: the news repeats yesterday's notice, today's notice the news.
+    const label = { page: "policy", label: "Policy" };
+    const notice = shown("policy:ai-act", "policy_item", "AI Act guidelines adopted");
+    const news = { ...shown("policy:news", "policy_item", "Guidelines on the AI Act"), ...label };
+    const check = await dropLineRepeats([news, { ...notice, ...label }], {
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask: withPairAnswer(async (state) => {
+        const { title, earlier } = state as { title: string; earlier: { title: string }[] };
+        return answers(0.9, title === news.title ? notice.title : news.title)({ earlier }, {}, "");
+      }),
+      earlierDays: [{ ...notice, day: "2026-12-23" }],
+    });
+    expect(check.repeats.map((l) => l.id)).toEqual([news.id, notice.id]);
+    expect(check.of.size).toBe(0);
+  });
 });
 
 describe("repeatDecision", () => {
