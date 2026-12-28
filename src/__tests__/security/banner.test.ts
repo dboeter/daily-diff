@@ -273,9 +273,12 @@ describe("withBanner", () => {
   it("links an address in a quote without the marks around it", () => {
     const advice =
       "Run `curl https://get.example/~team/_fix_.sh`, then read <https://docs.example/a?b=1&c=2>, " +
-      "https://wiki.example/XZ_(software) (or https://a.example/x)|https://b.example.";
+      "https://wiki.example/XZ_(software) (or https://a.example/x)|https://b.example. " +
+      SECURITY.step("Set $HOME, not https://c.example/&lt;x, as in https://d.example/y.");
     const md = renderBanner([{ ...lines[0]!, advice }]);
     expect(shownText(md)).toContain(advice);
+    // GitHub reads text between two dollar signs as a formula.
+    expect(md).toContain("\\$HOME");
     const targets = [...parse(md, { async: false }).matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
     expect(targets.slice(1)).toEqual([
       "https://get.example/~team/_fix_.sh",
@@ -283,6 +286,8 @@ describe("withBanner", () => {
       "https://wiki.example/XZ_(software)",
       "https://a.example/x",
       "https://b.example",
+      "https://c.example/",
+      "https://d.example/y",
     ]);
   });
 

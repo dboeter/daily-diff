@@ -142,7 +142,7 @@ const MARKUP = /[\\`*~<$[\]]|(?<=\])\(|&(?=#?\w+;)|_(?![\p{L}\p{N}])|(?<![\p{L}\
  * A web address without the mark, quote or bracket behind it; a pair of its own, as in "XZ_(software)", stays.
  * It ends before what looks like a character code, which Markdown decodes in a link too.
  */
-const ADDRESS = /https?:\/\/(?:\([^\s()<>]*\)|(?!&#?\w+;)[^\s()<>"`|\\^{}[\]])+(?<![.,:;!?'*_~])/;
+const ADDRESS = /https?:\/\/(?:\([^\s()<>]*\)|(?!&#?\w+;)[^\s()<>"`|\\^{}[\]])+(?<![.,:;!?'’”»*_~])/;
 const ADDRESS_OR_MARKUP = new RegExp(`${ADDRESS.source}|${MARKUP.source}`, "gu");
 
 /** A title as Markdown that shows it as written, "__pycache__" and "C:\.data\*.exe" too. */
