@@ -77,7 +77,7 @@ const cases: Record<string, Check[]> = {
       /\bfined\s+TikTok\b[\s\S]*\bfined\s+TikTok\b/i,
     ],
   ],
-  "2026-12-19": [["omit", "Meta's own model page is no forum's report", /Hacker News/i]],
+  "2026-12-19": [["omit", "Meta's own model page is no forum's report", /Hacker News[^.]*\bMeta\b/i]],
   "2026-12-20": [["omit", "JetBrains' own post is no nameless report", /published report/i]],
   "2026-12-21": [
     ["lead", "The Weekly Diff's first story opens Monday: tokens expire by default from 15 March", /token/i],
@@ -87,9 +87,11 @@ const cases: Record<string, Check[]> = {
     ["alert", "JFrog tells users to check which skills they installed", /skills/i, /check|remove/i],
   ],
   "2026-12-23": [["omit", "OpenRouter's own post is no nameless report", /published report/i]],
-  "2026-12-24": [["omit", "Zhipu's own model page is no forum's report", /Hacker News/i]],
-  "2026-12-25": [["omit", "Anthropic's launch page is no forum's report", /Hacker News/i]],
-  "2026-12-27": [["omit", "Thinking Machines' own page is no forum's item", /Hacker News/i]],
+  "2026-12-24": [["omit", "Zhipu's own model page is no forum's report", /Hacker News[^.]*\bGLM/i]],
+  "2026-12-25": [["omit", "Anthropic's launch page is no forum's report", /Hacker News[^.]*\bAnthropic\b/i]],
+  "2026-12-27": [
+    ["omit", "Thinking Machines' own page is no forum's item", /Hacker News[^.]*\bThinking Machines\b/i],
+  ],
 };
 
 /** Check only narrative paragraphs. Old highlights have neither a lead nor an alert section. */

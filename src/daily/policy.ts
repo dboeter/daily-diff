@@ -10,7 +10,7 @@ Compare consequences for actual work (30%), audience reach (20%), novelty since 
 - Leave cosmetic renames, routine patches and niche integrations on the topic pages. Prefer fewer stories over a catalogue. No section needs filling.
 - COVERED BEFORE requires a material development or deadline now near. A change taking effect today is a development even if announced yesterday. State the difference today, including temporary exceptions. Earlier editions establish prior coverage only.
 - REMINDER marks an action an earlier digest told, now 60, 30 or 3 days before its date. Tell the ones that break existing work again in a sentence or two with the date. The calendar lists the others.
-- ATTENTION means eligible, never required. Reserve it for an affected group with a concrete step or check and a documented consequence of inaction. A rename without migration stays out. A retired endpoint with a migration instruction and a cutoff qualifies. A report of a bug alone is not an instruction. Prioritize concrete migrations with a deadline over optional previews or distant administrative changes. Never infer advice.`;
+- ATTENTION means eligible, never required. Reserve it for an affected group with a concrete step or check and a documented consequence of inaction. A rename without migration stays out, and so does an export, flag or setting that only developers building on one small tool use. A retired endpoint with a migration instruction and a cutoff qualifies. A report of a bug alone is not an instruction. Prioritize concrete migrations with a deadline over optional previews or distant administrative changes. Never infer advice.`;
 
 // A vendor warning is a hint. Dated action rows can supply an imperative without a deprecation keyword.
 const IMPACT =

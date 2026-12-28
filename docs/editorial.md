@@ -11,6 +11,7 @@ The [policy](../src/daily/policy.ts) gives the editor five guides: consequences 
 | A model launches and an agent adds support | Write one story about where the model is available | Support changes how readers can use the launch |
 | A provider announces unrelated network and database features | Evaluate independently | Shared vendor tells readers little |
 | A vendor renames a service and moves docs | Leave it on the topic page | Nothing changes in how it works |
+| A small tool removes an export that only other developers import | No alert | Few readers build on it |
 | An endpoint stops responding with a migration path | Tell users what to change and by when | Source states consequence and action |
 | A user reports a regression with no confirmed remedy | Attribute the report if it merits space | One report is not general advice |
 | A previously announced retirement takes effect today | State what changes today | The effective date matters even if known |

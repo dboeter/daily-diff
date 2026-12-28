@@ -22,3 +22,12 @@ it("flags the duplicated 2026-12-18 TikTok fine paragraph and accepts a merged o
   expect(evaluateEdition("2026-12-18", duplicated).map((r) => r.pass)).toEqual([true, true, false, false]);
   expect(evaluateEdition("2026-12-18", merged).map((r) => r.pass)).toEqual([true, true, true, true]);
 });
+
+it("flags a maker's page credited to the forum, not a post on the forum itself", () => {
+  const post = "A Hacker News item describes querying local Git history with DuckDB SQL.";
+  const page = "A Hacker News item describes Thinking Machines' new Inkling Interaction model.";
+  const passes = (...paragraphs: string[]) =>
+    evaluateEdition("2026-12-27", ["# Today", ...paragraphs].join("\n\n"))[0]?.pass;
+  expect(passes(post, "Thinking Machines says its new model is full-duplex.")).toBe(true);
+  expect(passes(post, page)).toBe(false);
+});
