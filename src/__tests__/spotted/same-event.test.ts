@@ -11,6 +11,7 @@ import {
   type SameEventVerdicts,
 } from "../../spotted/same-event.ts";
 import { routeStories, spottedTraceFile } from "../../spotted/topics.ts";
+import { withPairAnswer } from "./answer-pairs.ts";
 
 const DATE = "2026-11-01";
 
@@ -80,7 +81,7 @@ describe("dropShownRepeats: the 2026-11-01 pool against earlier days", () => {
       apiKey: "k",
       cache: { items: {} },
       dateStr: DATE,
-      ask,
+      ask: withPairAnswer(ask),
     });
     expect(check.repeats.map((s) => s.id)).toEqual(["devto:4945893"]);
     expect(check.kept.map((s) => s.id)).toEqual(
@@ -107,7 +108,13 @@ describe("dropShownRepeats: the 2026-11-01 pool against earlier days", () => {
       },
     };
     const ask = vi.fn(truth);
-    await dropShownRepeats([top], { log: window, apiKey: "k", cache: { items: {} }, dateStr: DATE, ask });
+    await dropShownRepeats([top], {
+      log: window,
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask: withPairAnswer(ask),
+    });
     const earlier = (ask.mock.calls[0]![0] as { earlier: { title: string }[] }).earlier.map((e) => e.title);
     expect(earlier).toEqual(["Six days ago"]);
   });
@@ -115,7 +122,13 @@ describe("dropShownRepeats: the 2026-11-01 pool against earlier days", () => {
   it("does not send a story's article opening", async () => {
     const top = { ...byId(TOP), opening: "The article's first lines." };
     const ask = vi.fn(truth);
-    await dropShownRepeats([top], { log, apiKey: "k", cache: { items: {} }, dateStr: DATE, ask });
+    await dropShownRepeats([top], {
+      log,
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask: withPairAnswer(ask),
+    });
     expect(ask.mock.calls[0]![0]).not.toHaveProperty("opening");
   });
 });
@@ -129,14 +142,17 @@ describe("dropSameDayRepeats: among what shows today", () => {
     const check = await dropSameDayRepeats([], lane([...games, byId(BYSTANDER)], 2), {
       ...opts,
       cache: { items: {} },
-      ask,
+      ask: withPairAnswer(ask),
     });
     expect(check.repeats.map((s) => s.id)).toEqual(["hn:50315987"]);
     expect(check.selection).toEqual([TOP, BYSTANDER]);
     // The second game story only: the bystander that took its slot shares no distinctive word with
     // the top story (the prefilter), so it is not asked; the third game story never showed.
     expect(ask).toHaveBeenCalledTimes(1);
-    expect(Object.keys(check.nextCache!.items)).toEqual(["hn:50315987#same-day"]);
+    expect(Object.keys(check.nextCache!.items)).toEqual([
+      "hn:50315987#same-day",
+      "hn:50315987#same-day#pair",
+    ]);
   });
 
   it("ranks a story from the day's window above an older one with more points, as Spotted does", async () => {
@@ -150,7 +166,7 @@ describe("dropSameDayRepeats: among what shows today", () => {
         const rows = shown.filter((s) => !removed.has(s.id));
         return { selection: rows.map((s) => s.id), shown: rows };
       },
-      { ...opts, cache: { items: {} }, ask: truth },
+      { ...opts, cache: { items: {} }, ask: withPairAnswer(truth) },
     );
     expect(check.repeats.map((s) => s.id)).toEqual([TOP]);
   });
@@ -159,7 +175,7 @@ describe("dropSameDayRepeats: among what shows today", () => {
     const check = await dropSameDayRepeats([], lane([byId("hn:50315987"), byId(BYSTANDER)], 2), {
       ...opts,
       cache: { items: {} },
-      ask: truth,
+      ask: withPairAnswer(truth),
     });
     expect(check.repeats).toEqual([]);
     expect(check.selection).toEqual(["hn:50315987", BYSTANDER]);
@@ -170,7 +186,7 @@ describe("dropSameDayRepeats: among what shows today", () => {
     const check = await dropSameDayRepeats([byId("hn:50316635")], lane([byId(TOP)], 2), {
       ...opts,
       cache: { items: {} },
-      ask,
+      ask: withPairAnswer(ask),
     });
     expect(check.repeats.map((s) => s.id)).toEqual([TOP]);
     expect(check.selection).toEqual([]);
@@ -184,7 +200,7 @@ describe("dropSameDayRepeats: among what shows today", () => {
     const first = await dropSameDayRepeats(news, lane(pair, 2), {
       ...opts,
       cache: { items: {} },
-      ask: truth,
+      ask: withPairAnswer(truth),
     });
     expect(first.selection).toEqual([TOP]);
     // Points moved overnight: the second story now ranks first. Its saved repeat verdict was made
@@ -195,7 +211,7 @@ describe("dropSameDayRepeats: among what shows today", () => {
     const again = await dropSameDayRepeats(news, lane(reordered, 2), {
       ...opts,
       cache: first.nextCache,
-      ask,
+      ask: withPairAnswer(ask),
     });
     expect(ask).toHaveBeenCalledTimes(1);
     expect(again.selection).toEqual(["hn:50315987"]);
@@ -204,12 +220,16 @@ describe("dropSameDayRepeats: among what shows today", () => {
 
   it("applies saved verdicts without a key, and keeps a story without one", async () => {
     const games = [...GAME].map(byId);
-    const first = await dropSameDayRepeats([], lane(games, 2), { ...opts, cache: { items: {} }, ask: truth });
+    const first = await dropSameDayRepeats([], lane(games, 2), {
+      ...opts,
+      cache: { items: {} },
+      ask: withPairAnswer(truth),
+    });
     const ask = vi.fn(truth);
     const noKey = await dropSameDayRepeats([], lane(games, 2), {
       dateStr: DATE,
       cache: first.nextCache,
-      ask,
+      ask: withPairAnswer(ask),
     });
     expect(ask).not.toHaveBeenCalled();
     // The fingerprint has no date: the next day, an unchanged list reuses the verdict.
@@ -217,7 +237,7 @@ describe("dropSameDayRepeats: among what shows today", () => {
       ...opts,
       dateStr: "2026-11-02",
       cache: first.nextCache,
-      ask,
+      ask: withPairAnswer(ask),
     });
     expect(ask).not.toHaveBeenCalled();
     expect(noKey.repeats.map((s) => s.id)).toEqual(first.repeats.map((s) => s.id));
@@ -239,12 +259,12 @@ describe("dropSameDayRepeats: among what shows today", () => {
       apiKey: "k",
       cache: { items: {} },
       dateStr: DATE,
-      ask: truth,
+      ask: withPairAnswer(truth),
     });
     const check = await dropSameDayRepeats([], lane(shown.kept, 3), {
       ...opts,
       cache: shown.nextCache,
-      ask: truth,
+      ask: withPairAnswer(truth),
     });
     const keys = Object.keys((check.nextCache as SameEventVerdicts).items);
     expect(keys).toContain("devto:4945893");
@@ -259,13 +279,13 @@ describe("spottedTraceFile: same-event repeats", () => {
       apiKey: "k",
       cache: { items: {} },
       dateStr: DATE,
-      ask: truth,
+      ask: withPairAnswer(truth),
     });
     const sameDay = await dropSameDayRepeats([], lane(shown.kept, 2), {
       apiKey: "k",
       cache: shown.nextCache,
       dateStr: DATE,
-      ask: truth,
+      ask: withPairAnswer(truth),
     });
     const routing = await routeStories(shown.kept, { cache: { items: {} }, dateStr: DATE });
     const dropped = new Map(sameDay.repeats.map((s) => [s.id, "repeat" as const]));
@@ -294,10 +314,12 @@ describe("dropSameDayNewsRepeats: two outlets on one event are one news bullet",
       apiKey: "k",
       cache: { items: {} },
       dateStr: DATE,
-      ask: truth,
+      ask: withPairAnswer(truth),
     });
     expect(check.repeats.map((s) => s.id)).toEqual(["hn:50316635"]);
-    expect(Object.keys(check.nextCache?.items ?? {}).every((k) => k.endsWith("#news-agents"))).toBe(true);
+    expect(Object.keys(check.nextCache?.items ?? {}).every((k) => /#news-agents(#pair)?$/.test(k))).toBe(
+      true,
+    );
   });
 
   it("asks nothing for a single news story", async () => {
@@ -306,7 +328,7 @@ describe("dropSameDayNewsRepeats: two outlets on one event are one news bullet",
       apiKey: "k",
       cache: { items: {} },
       dateStr: DATE,
-      ask,
+      ask: withPairAnswer(ask),
     });
     expect(check.repeats).toEqual([]);
     expect(ask).not.toHaveBeenCalled();

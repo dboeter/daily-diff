@@ -15,7 +15,8 @@
  * Spotted rows; on 2026-12-06 two hot issues reported one bug. Saved verdicts always apply; a line
  * without one is kept. Jev also names the line a repeat repeats (`repeated_item`): a line shown today
  * links the dropped one ("also on Hacker News"), and a repeat that names no line is kept unless its
- * verdict is pinned.
+ * verdict is pinned. A second call, on the two alone (`adds`), has the last word: a line with news of
+ * its own is kept.
  */
 
 import { createHash } from "node:crypto";
@@ -132,6 +133,37 @@ export interface SameEventAnswers {
   repeated_item?: ChoiceAnswer;
 }
 
+/**
+ * Asked about a likely repeat and the line it names, the two alone. Over a whole list Jev takes one company
+ * or one mood for one event: with the first two questions only, "Claude 5.6 kills guaranteed JSON outputs"
+ * (2026-12-24) still went for "Tell HN: Claude is stopping my everything", at 0.74.
+ */
+const ADDS_QUESTION = {
+  type: "choice",
+  instructions: "What does `item` bring to a reader who has already read `earlier`?",
+  criteria: {
+    same_report:
+      "The news `earlier` tells: the same announcement, release, decision, incident, finding or bug, told again by " +
+      "another outlet, by its maker or by another user, or linked, listed, documented, discussed or explained",
+    own_story:
+      "Its own news or its own point: a different fact, failure, complaint, test result, demand or argument, also " +
+      "when it is about the same company, model or policy, or reacts to what `earlier` announces",
+  },
+};
+
+export interface PairAnswers {
+  adds: ChoiceAnswer;
+}
+
+/** Throws on an unexpected shape, so the call counts as failed. */
+function pairDecision(answers: PairAnswers): { repeat: boolean } {
+  const choice = answers?.adds?.choice;
+  if (typeof choice !== "string" || !Object.hasOwn(ADDS_QUESTION.criteria, choice)) {
+    throw new Error(`Unexpected Jev answers: ${JSON.stringify(answers)}`);
+  }
+  return { repeat: choice === ("same_report" satisfies keyof typeof ADDS_QUESTION.criteria) };
+}
+
 /** Whether a line is a repeat, and of which line of its list, when the answers name one. */
 export interface RepeatDecision {
   repeat: boolean;
@@ -204,7 +236,7 @@ export interface Earlier {
   kind: LineKind;
   title: string;
   url: string;
-  /** For the prefilter only: Jev reads an earlier line's title, site, kind and whether it is from the same day. */
+  /** For the prefilter and the pair question: of a list, Jev reads each line's title, site, kind and whether it is from the same day. */
   description?: string;
   /** UTC date it showed; absent for a line of today. */
   day?: string;
@@ -230,6 +262,17 @@ const sent = (e: Earlier) => ({
   site: siteOf(e.url),
   kind: KIND_LABEL[e.kind],
   same_day: e.day === undefined,
+});
+
+/** A text is cut to this in the pair question, which is what the logs keep of an earlier day's. */
+const PAIR_TEXT_CHARS = 300;
+
+/** What Jev reads of the two lines of a pair. */
+const sentInPair = (l: Judged) => ({
+  title: l.title,
+  ...(l.description ? { description: l.description.slice(0, PAIR_TEXT_CHARS) } : {}),
+  site: siteOf(l.url),
+  kind: KIND_LABEL[l.kind],
 });
 
 /** Community stories: two sharing a link are copies, which the selection shows once. */
@@ -273,8 +316,14 @@ const corpusOf = (lines: Pick<Earlier, "id" | "title" | "description">[]): strin
   ...new Map(lines.map((l) => [l.id, prefilterText(l)])).values(),
 ];
 
-/** Hex digits of the list hash kept: enough to tell one line's lists apart, short in the cache file. */
+/** Hex digits of the hash kept: enough to tell one line's lists apart, short in the cache file. */
 const FINGERPRINT_HASH_CHARS = 8;
+
+const hashOf = (value: unknown[]): string =>
+  createHash("sha1")
+    .update(JSON.stringify([QUESTION_VERSION, ...value]))
+    .digest("hex")
+    .slice(0, FINGERPRINT_HASH_CHARS);
 
 /**
  * A hash of what Jev reads, the line and its `earlier` list, without the date: a verdict is reused
@@ -286,21 +335,11 @@ export function sameEventFingerprint(
   line: Pick<Judged, "title" | "description" | "kind">,
   earlier: Earlier[],
 ): string {
-  return createHash("sha1")
-    .update(
-      JSON.stringify([
-        QUESTION_VERSION,
-        line.title,
-        line.description ?? "",
-        KIND_LABEL[line.kind],
-        earlier.map(sent),
-      ]),
-    )
-    .digest("hex")
-    .slice(0, FINGERPRINT_HASH_CHARS);
+  return hashOf([line.title, line.description ?? "", KIND_LABEL[line.kind], earlier.map(sent)]);
 }
 
-export type SameEventVerdicts = VerdictCache<SameEventAnswers>;
+/** One file for both questions: a line's answers on its list, and on its pair under PAIR_KEY. */
+export type SameEventVerdicts = VerdictCache<SameEventAnswers | PairAnswers>;
 
 export const SAME_EVENT_VERDICTS_FILE = path.join("digests", "same-event-verdicts.json");
 /** Like the other verdict caches: a line is long out of every pool after 30 days unseen. */
@@ -310,6 +349,10 @@ const SAME_EVENT_UNSEEN_DAYS = 30;
  * different lists, and one key would make each step overwrite the other's verdict and a re-run ask twice.
  */
 const SAME_DAY_KEY = "#same-day";
+/** The banner step's verdicts: its lists hold banner stories only, so its own key, like `#same-day`. */
+const BANNER_KEY = "#banner";
+/** Added to a verdict's key for the answer on the line and the one it names. */
+const PAIR_KEY = "#pair";
 
 /** Missing file → empty cache. Unreadable or malformed → null: every line is asked and nothing is saved. */
 export function loadSameEventVerdicts(file = SAME_EVENT_VERDICTS_FILE): SameEventVerdicts | null {
@@ -328,9 +371,37 @@ interface JudgeOpts {
   ask?: AskJev;
 }
 
+/** Asks the pair question about likely repeats (`id`: the key of the list's verdict) and the lines they name. */
+async function judgePairs(likely: { id: string; line: Judged; of: Earlier }[], opts: JudgeOpts) {
+  const pairs = likely.map(({ id, line, of }) => ({
+    id: `${id}${PAIR_KEY}`,
+    title: line.title,
+    state: { item: sentInPair(line), earlier: sentInPair(of) },
+  }));
+  const judgment = await judgeItems(pairs, {
+    ...opts,
+    cache: opts.cache as VerdictCache<PairAnswers> | null,
+    tag: "same-event pair",
+    request: ({ state }) => ({ state, questions: { adds: ADDS_QUESTION } }),
+    decide: (a: PairAnswers) => pairDecision(a),
+    fingerprint: ({ state }) => hashOf([state]),
+    unseenDays: SAME_EVENT_UNSEEN_DAYS,
+  });
+  return {
+    rankedBy: judgment.rankedBy,
+    nextCache: judgment.nextCache as SameEventVerdicts | null,
+    isSameReport: (id: string): boolean => judgment.verdicts.get(`${id}${PAIR_KEY}`)?.repeat === true,
+    traceFields(id: string): Record<string, unknown> {
+      const pair = pairs.find((p) => p.id === `${id}${PAIR_KEY}`);
+      return pair ? { adds: judgment.traceFields(pair)["adds"] } : {};
+    },
+  };
+}
+
 /**
- * Judge each line against its `earlier` list. Saved verdicts apply whatever the key or Jev's health
- * (`judgeItems` keeps them in `verdicts`); a line without a verdict is no repeat.
+ * Judge each line against its `earlier` list, then a likely repeat against the line it names (not in the
+ * banner step, `dropBannerRepeats`). Saved verdicts apply whatever the key or Jev's health (`judgeItems`
+ * keeps them in `verdicts`); a line without a verdict is no repeat.
  */
 async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts: JudgeOpts, key = "") {
   // A line whose list opens with a line of another kind on its link (`earlierFor`) is the same item.
@@ -341,9 +412,11 @@ async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts:
   );
   const keyed = asked
     .filter((a) => !linked.has(a.line.id))
-    .map(({ line, earlier }) => ({ ...line, id: `${line.id}${key}`, earlier }));
+    .map(({ line, earlier }) => ({ ...line, id: `${line.id}${key}`, lineId: line.id, earlier }));
+  const isPinned = (verdictId: string): boolean => opts.cache?.items[verdictId]?.pinned === true;
   const judgment = await judgeItems(keyed, {
     ...opts,
+    cache: opts.cache as VerdictCache<SameEventAnswers> | null,
     tag: "same-event",
     request: (line) => ({
       state: {
@@ -355,33 +428,45 @@ async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts:
       },
       questions: { same_event: SAME_EVENT_QUESTION, repeated_item: repeatedItemQuestion(line.earlier) },
     }),
-    decide: (a: SameEventAnswers, line) =>
-      repeatDecision(a, line.earlier, opts.cache?.items[line.id]?.pinned === true),
+    decide: (a: SameEventAnswers, line) => repeatDecision(a, line.earlier, isPinned(line.id)),
     fingerprint: (line) => sameEventFingerprint(line, line.earlier),
     unseenDays: SAME_EVENT_UNSEEN_DAYS,
   });
-  if (judgment.rankedBy !== "jev") {
+  const isPairAsked = (line: { id: string }): boolean => key !== BANNER_KEY && !isPinned(line.id);
+  const likely = keyed.flatMap((line) => {
+    const of = judgment.verdicts.get(line.id)?.of;
+    return of && isPairAsked(line) ? [{ id: line.id, line, of }] : [];
+  });
+  const pairs = await judgePairs(likely, {
+    ...opts,
+    cache: judgment.nextCache as SameEventVerdicts | null,
+  });
+  if (judgment.rankedBy !== "jev" || pairs.rankedBy !== "jev") {
     console.log(
       `  [same-event] Saved verdicts only (fallback: ${opts.apiKey ? "too many Jev failures" : "no TYPESAFE_API_KEY"})`,
     );
   }
-  const named = keyed.flatMap((line): [string, Earlier][] => {
+  /** The line of its list each repeat repeats; undefined for a pinned verdict that names no line. */
+  const repeats = new Map<string, Earlier | undefined>(linked);
+  for (const line of keyed) {
     const verdict = judgment.verdicts.get(line.id);
+    if (!verdict?.repeat) continue;
+    if (isPairAsked(line) && !pairs.isSameReport(line.id)) continue;
     // A pinned verdict outlives the list its answer names a place in.
-    const saved = verdict?.decided === undefined ? undefined : opts.cache?.items[line.id];
-    const sameList = !saved || saved.fingerprint === sameEventFingerprint(line, line.earlier);
-    return verdict?.of && sameList ? [[line.id.slice(0, line.id.length - key.length), verdict.of]] : [];
-  });
+    const sameList =
+      !isPinned(line.id) ||
+      opts.cache?.items[line.id]?.fingerprint === sameEventFingerprint(line, line.earlier);
+    repeats.set(line.lineId, sameList ? verdict.of : undefined);
+  }
   return {
-    isRepeat: (l: { id: string }) =>
-      linked.has(l.id) || judgment.verdicts.get(`${l.id}${key}`)?.repeat === true,
-    /** The line of its list each repeat repeats; none for a pinned verdict that names no line. */
-    matches: new Map([...linked, ...named]),
-    traceFields: (l: Judged) =>
-      linked.has(l.id)
-        ? { same_link: true, decided: null }
-        : judgment.traceFields({ ...l, id: `${l.id}${key}`, earlier: [] }),
-    nextCache: judgment.nextCache,
+    isRepeat: (l: { id: string }) => repeats.has(l.id),
+    matches: new Map([...repeats].flatMap(([id, of]) => (of ? [[id, of] as const] : []))),
+    traceFields(l: Judged): Record<string, unknown> {
+      if (linked.has(l.id)) return { same_link: true, decided: null };
+      const id = `${l.id}${key}`;
+      return { ...judgment.traceFields({ ...l, id, lineId: l.id, earlier: [] }), ...pairs.traceFields(id) };
+    },
+    nextCache: pairs.nextCache,
   };
 }
 
@@ -465,14 +550,12 @@ export async function dropShownRepeats(
   };
 }
 
-/** The banner step's verdicts: its lists hold banner stories only, so its own key, like `#same-day`. */
-const BANNER_KEY = "#banner";
-
 /**
  * The security banner's stories (`bannerStories`, one per link), ranked (`rankFresh`), each against
  * every one above it: a story on the same event as a higher one, with no new development, is no line of its own. The
  * three prompt-leak stories of 2026-11-22 were one event. A fix or postmortem is a new development, so
- * a line. Today's Spotted and News rows are left out: the banner shows a story they show too.
+ * a line. Today's Spotted and News rows are left out: the banner shows a story they show too. The pair
+ * question is not asked: each story on a leak has facts of its own, and a dropped one keeps its row.
  */
 export async function dropBannerRepeats(
   stories: Story[],

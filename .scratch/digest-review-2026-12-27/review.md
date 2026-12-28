@@ -11,7 +11,7 @@ The fixes are on the branch `fix/digest-review-2026-12-27`, under the Roadbook t
 | Finding | Change                                                                                                                                                                    | Ticket     |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
 | 1       | The message asks whether the edition was useful, and the answer lands on the day's issue. The webhook is the maintainer's to create                                       | T-408      |
-| 2       | Jev names the line a story repeats; a story whose answer is unsure, or that repeats no named line, stays on the page                                                      | T-405      |
+| 2       | Jev names the line a story repeats, and a second question sets the two side by side; a story with news of its own, or with an unsure answer, stays on the page            | T-405      |
 | 3       | Anthropic's launch pages and the Claude changelog are read; a lab's own page wins over a price listing; a changed default comes with its exceptions and the way back      | T-405, 406 |
 | 4       | An alert quotes who is affected and what to do from its source, or says that the source gives no step or was not read                                                     | T-407      |
 | 5       | Monday's edition opens with the Weekly Diff's first story; dated actions return 60, 30 and 3 days ahead                                                                   | T-408      |

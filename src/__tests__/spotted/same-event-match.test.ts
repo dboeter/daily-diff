@@ -1,5 +1,6 @@
+import fs from "node:fs";
 import { describe, expect, it, vi } from "vitest";
-import type { AskJev } from "../../core/jev.ts";
+import type { AskJev, ChoiceAnswer } from "../../core/jev.ts";
 import type { LineKind } from "../../core/lines.ts";
 import type { Story } from "../../spotted/pool.ts";
 import {
@@ -10,7 +11,9 @@ import {
   sameEventTraceFile,
   type Earlier,
   type SameEventAnswers,
+  type SameEventVerdicts,
 } from "../../spotted/same-event.ts";
+import { withPairAnswer } from "./answer-pairs.ts";
 
 const DATE = "2026-12-24";
 
@@ -49,14 +52,19 @@ const answers = (confidence: number, named: string | null): AskJev =>
     };
   });
 
-const spotted = async (row: Story, above: Earlier[], ask: AskJev) =>
+const spotted = async (
+  row: Story,
+  above: Earlier[],
+  ask: AskJev,
+  cache: SameEventVerdicts | null = { items: {} },
+) =>
   dropSameDayRepeats(
     [],
     (removed) => {
       const rows = [row].filter((s) => !removed.has(s.id));
       return { selection: rows, shown: rows };
     },
-    { apiKey: "k", cache: { items: {} }, dateStr: DATE, ask, above },
+    { apiKey: "k", cache, dateStr: DATE, ask, above },
   );
 
 // The stories dropped from 20 to 27 December 2026 for a line that says something else, with the confidence
@@ -106,6 +114,131 @@ describe("a story no earlier line reports", () => {
   });
 });
 
+describe("a likely repeat beside the line it names", () => {
+  // 24 December 2026: over the whole list, Jev took these two for one event at 0.74.
+  const complaint = shown("hn:51019938", "talked_about", "Tell HN: Claude is stopping my everything", {
+    description: "Claude will no longer allow me, as the developer of my protocol to fuzz my protocol.",
+  });
+  const row = story("hn:51022703", "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails", {
+    description: "Claude 5.6 no longer guarantees structured JSON outputs.",
+  });
+  const list = answers(0.74, complaint.title);
+
+  it("stays when it has news of its own", async () => {
+    const check = await spotted(row, [complaint], withPairAnswer(list, "own_story"));
+    expect(check.repeats).toEqual([]);
+    expect(check.of.size).toBe(0);
+    expect(check.traceFields(row)).toMatchObject({ adds: { choice: "own_story" } });
+  });
+
+  it("goes when it tells the same news, and links the line", async () => {
+    const check = await spotted(row, [complaint], withPairAnswer(list));
+    expect(check.repeats).toEqual([row]);
+    expect(check.of.get(row.id)).toEqual(complaint);
+  });
+
+  it("stays when the second question fails", async () => {
+    const check = await spotted(row, [complaint], async (state, questions, key) => {
+      if ("adds" in questions) throw new Error("HTTP 500");
+      return list(state, questions, key);
+    });
+    expect(check.repeats).toEqual([]);
+  });
+
+  it("is asked with both texts, and once: a re-run uses the saved answer", async () => {
+    const ask = vi.fn(withPairAnswer(list));
+    const first = await spotted(row, [complaint], ask);
+    expect(ask).toHaveBeenCalledTimes(2);
+    expect(ask.mock.calls[1]![0]).toMatchObject({
+      item: { title: row.title, description: row.description },
+      earlier: { title: complaint.title, description: complaint.description },
+    });
+    const again = await spotted(row, [complaint], ask, first.nextCache);
+    expect(ask).toHaveBeenCalledTimes(2);
+    expect(again.repeats).toEqual([row]);
+  });
+});
+
+/**
+ * Stories the check dropped in December 2026, with the lines each was compared with (`p`: the probability
+ * that it is the one repeated) and Jev's answers of 28 December 2026 (jev-1.14.0) to today's questions.
+ * `adds` is there where the pair question was asked.
+ */
+interface Judged {
+  day: string;
+  story: Pick<Story, "id" | "title" | "url" | "description">;
+  same_event: Pick<ChoiceAnswer, "choice" | "confidence">;
+  none: number;
+  above: (Pick<Earlier, "kind" | "title" | "url" | "description"> & { p: number })[];
+  adds?: ChoiceAnswer;
+}
+const DECEMBER = JSON.parse(
+  fs.readFileSync(new URL("../fixtures/same-event-2026-12.json", import.meta.url), "utf-8"),
+) as Judged[];
+
+const asJevDid =
+  ({ same_event, none, above, adds }: Judged): AskJev =>
+  async (state, questions) => {
+    if ("adds" in questions) return { model: "jev-1.14.0", answers: { adds } };
+    const { earlier } = state as { earlier: { title: string }[] };
+    const lines = earlier.map((e, i) => [`item_${i + 1}`, above.find((l) => l.title === e.title)?.p ?? 0]);
+    const probabilities = Object.fromEntries([...lines, ["none", none]]) as Record<string, number>;
+    const [choice = "none"] = Object.entries(probabilities).sort((a, b) => b[1] - a[1])[0] ?? [];
+    return {
+      model: "jev-1.14.0",
+      answers: {
+        same_event: { ...same_event, probabilities: {} },
+        repeated_item: { choice, confidence: 0.5, probabilities },
+      },
+    };
+  };
+
+describe("December's drops, with Jev's answers to today's questions", () => {
+  const check = async (title: string) => {
+    const judged = DECEMBER.find((d) => d.story.title === title)!;
+    const row = story(judged.story.id, title, judged.story);
+    const above = judged.above.map((l, i) => shown(`line:${i}`, l.kind, l.title, l));
+    const ask = vi.fn(asJevDid(judged));
+    const { repeats, of } = await spotted(row, above, ask);
+    expect(ask.mock.calls.length).toBe(judged.adds ? 2 : 1);
+    return { isDropped: repeats.length > 0, of: of.get(row.id)?.title };
+  };
+
+  // The first five were merged into an unrelated line, the sixth is the month's most-voted story.
+  it.each([
+    "It's Time to Declaude",
+    "Opus 5.6 blocks any research in number theory and algebraic geometry",
+    "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+    "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+    'Anthropic is speedrunning the "trust" problem',
+    "Anthropic is becoming one of the greatest threats to scientific freedom",
+    "Mistral 5 Architecture Notes",
+    "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+  ])("keeps %s", async (title) => {
+    expect((await check(title)).isDropped).toBe(false);
+  });
+
+  it.each([
+    [
+      "OpenAI halts AI experiment after agents begin pursuing own goals",
+      "Unexpected goal drift during use of an internal model",
+    ],
+    ["Gemini Helium", "Gemini Helium"],
+    ["DeepSeek-v4.1-Flash-1214", "DeepSeek-v4.1-Flash-1214 weights are out"],
+    [
+      "Anthropic to block Claude from being used to pretrain new AI models",
+      "Expanding our safeguards on AI research",
+    ],
+    ["Moonshot Kimi 3.2 Flash", "Kimi K3.2 Flash"],
+    [
+      "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "OpenAI just banned Codex from composing music through code",
+    ],
+  ])("still drops %s", async (title, of) => {
+    expect(await check(title)).toEqual({ isDropped: true, of });
+  });
+});
+
 describe("the line a repeat repeats", () => {
   const issue = shown(
     "issue:openai/codex#61769",
@@ -116,7 +249,7 @@ describe("the line a repeat repeats", () => {
 
   it("is the one Jev names, not the one sharing the most words", async () => {
     const row = story("hn:2", "OpenAI Codex accounts get GPT-6.2 Cyber sandbox");
-    const check = await spotted(row, [issue, post], answers(0.94, post.title));
+    const check = await spotted(row, [issue, post], withPairAnswer(answers(0.94, post.title)));
     expect(check.of.get(row.id)).toEqual(post);
     expect(check.matches.get(row.id)).toEqual(post);
   });
@@ -127,7 +260,7 @@ describe("the line a repeat repeats", () => {
       apiKey: "k",
       cache: { items: {} },
       dateStr: DATE,
-      ask: answers(0.9, post.title),
+      ask: withPairAnswer(answers(0.9, post.title)),
       log: { items: {} },
       earlierLines: [{ ...post, day: "2026-12-22" }],
     });
@@ -157,7 +290,7 @@ describe("the line a repeat repeats", () => {
       apiKey: "k",
       cache: { items: {} },
       dateStr: DATE,
-      ask: namesPrevious,
+      ask: withPairAnswer(namesPrevious),
       earlierDays: [],
     });
     expect(check.repeats.map((l) => l.id)).toEqual([second.id, third.id]);
@@ -276,7 +409,7 @@ describe("the maker's own page and OpenRouter's listing of the model", () => {
 
   it("still drops another site's story on the launch", async () => {
     const row = story("hn:6", "Claude Opus 5.6 is out", { url: "https://notanthropic.com/opus" });
-    const check = await spotted(row, [listing], answers(0.9, listing.title));
+    const check = await spotted(row, [listing], withPairAnswer(answers(0.9, listing.title)));
     expect(check.repeats).toEqual([row]);
   });
 
@@ -292,7 +425,7 @@ describe("the maker's own page and OpenRouter's listing of the model", () => {
       apiKey: "k",
       cache: { items: {} },
       dateStr: DATE,
-      ask: answers(0.9, listing.title),
+      ask: withPairAnswer(answers(0.9, listing.title)),
       earlierDays: [{ ...listing, day: "2026-12-23" }],
     });
     expect(check.kept.map((l) => l.id)).toEqual([post.id]);

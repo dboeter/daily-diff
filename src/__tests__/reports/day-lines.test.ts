@@ -30,6 +30,7 @@ import {
 } from "../../reports/markdown.ts";
 import { dropLineRepeats } from "../../spotted/same-event.ts";
 import { numberRows } from "../../reports/summarized-table.ts";
+import { withPairAnswer } from "../spotted/answer-pairs.ts";
 
 const DATE = "2026-12-06";
 
@@ -303,7 +304,7 @@ describe("the kept line links the dropped one", () => {
       apiKey: "k",
       cache: { items: {} },
       dateStr: DATE,
-      ask,
+      ask: withPairAnswer(ask),
       earlierDays: [],
     });
     expect(check.repeats.map((l) => l.id)).toEqual([dup.id]);

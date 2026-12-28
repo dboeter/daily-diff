@@ -25,6 +25,7 @@ import {
   type Earlier,
 } from "../../spotted/same-event.ts";
 import type { SpottedLog, Story } from "../../spotted/pool.ts";
+import { withPairAnswer } from "./answer-pairs.ts";
 
 // Lines from the pairs the spec counted (.scratch/same-event-all/pairs.json), 2026-11-23 to 12-06.
 const DATE = "2026-12-06";
@@ -75,7 +76,12 @@ function truth(groups: { titles: string[]; development: "no" | "yes" }[]): AskJe
   };
 }
 
-const opts = (ask: AskJev) => ({ apiKey: "k", cache: { items: {} }, dateStr: DATE, ask });
+const opts = (ask: AskJev) => ({
+  apiKey: "k",
+  cache: { items: {} },
+  dateStr: DATE,
+  ask: withPairAnswer(ask),
+});
 
 describe("the prefilter", () => {
   it("keeps distinctive words: versions and dotted names, no stop word or date", () => {
@@ -661,7 +667,7 @@ describe("review round 2", () => {
     });
     expect(check.repeats).toEqual(["hn:1", "hn:3"]);
     expect(check.of.get("hn:3")?.id).toBe("hn:2");
-    expect(Object.keys(check.nextCache!.items).every((k) => k.endsWith("#discussed"))).toBe(true);
+    expect(Object.keys(check.nextCache!.items).every((k) => /#discussed(#pair)?$/.test(k))).toBe(true);
   });
 });
 

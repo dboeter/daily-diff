@@ -170,7 +170,7 @@ export interface ShownLine {
   page: string;
   title: string;
   url: string;
-  /** Cut at PREFILTER_TEXT_CHARS: the prefilter reads it, Jev does not. */
+  /** Cut at PREFILTER_TEXT_CHARS: the prefilter reads it, and Jev when a line is set beside this one alone. */
   description?: string;
   /** UTC date of the page. */
   shown: string;
