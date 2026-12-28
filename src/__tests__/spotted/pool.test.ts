@@ -29,7 +29,7 @@ const story = (id: string, source: StorySource = "hn", points = 10, extra: Parti
   url: `https://example.com/${id}`,
   discussionUrl: `https://news.ycombinator.com/item?id=${id}`,
   points,
-  comments: 3,
+  comments: 10,
   published: "2026-10-21T10:00:00Z",
   ...extra,
 });
@@ -551,6 +551,19 @@ describe("selectSpotted floors", () => {
     expect(selectSpotted([story("q", "lobsters", 1)], agents)).toEqual([]);
   });
 
+  // 2026-12-19: "Introducing Cometflow IDE" (33 reactions, 2 comments) took a row; the write-ups that taught
+  // something had a discussion ("Our AI Classifier Caught Every Malicious Operator…", 83 comments).
+  it("needs a discussion under a Dev.to story, except a flagged one", () => {
+    const promotion = described("ide", "devto", 90, { comments: 9 });
+    const writeUp = described("classifier", "devto", 31, { comments: 10 });
+    const breach = described("breach", "devto", 30, { comments: 0, security: { confirmed: true } });
+    const hn = described("quiet", "hn", 40, { comments: 0 });
+    const dropped = new Map<string, DroppedReason>();
+    const rows = selectSpotted([promotion, writeUp, breach, hn], agents, dropped);
+    expect(rows.map((r) => r.id)).toEqual([hn.id, writeUp.id, breach.id]);
+    expect(dropped.get(promotion.id)).toBe("threshold");
+  });
+
   it("needs a description once a page has 3 rows, except a flagged story", () => {
     // 2026-11-08: four of the eight models Spotted rows showed only a title.
     const said = { description: "What it is." };
@@ -817,6 +830,16 @@ describe("selectTalkedAbout", () => {
       const quiet = story("pq", "lobsters", 9);
       const topic = Object.fromEntries([...policy, quiet].map((s) => [s.id, "policy"]));
       expect(pick([...policy, quiet], topic).map((r) => r.id)).toEqual([policy[0]!.id, policy[1]!.id]);
+    });
+
+    // 2026-10-28 to 12-27: 50 of the 58 Dev.to stories here were on no page's subject ("Free Coffee for Anyone
+    // Who Doesn't Ask"), 11 of them by one serial author.
+    it("takes a Dev.to story only when it is on policy or a security event", () => {
+      const ico = story("ico", "devto", 31);
+      const coffee = story("coffee", "devto", 97);
+      const leak = story("leak", "devto", 20, { security: { confirmed: false } });
+      const topic = { [ico.id]: "policy", [coffee.id]: "other", [leak.id]: "other" };
+      expect(pick([ico, coffee, leak], topic).map((r) => r.id)).toEqual([ico.id, leak.id]);
     });
 
     it("gives a link both lanes have to the policy list", () => {

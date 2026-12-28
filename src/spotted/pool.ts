@@ -420,6 +420,12 @@ export const SPOTTED_MAX_AGE_DAYS = 7;
  */
 export const SPOTTED_MIN_POINTS: Record<StorySource, number> = { hn: 30, lobsters: 15, devto: 25 };
 /**
+ * Comments a row needs. Dev.to's reactions reward promotion as much as experience: of its 62 rows from
+ * 2026-11-18 to 12-27, the 32 with fewer comments were mostly product posts, listicles and jokes, the 30
+ * others mostly practitioners' write-ups. A flagged story skips it.
+ */
+export const SPOTTED_MIN_COMMENTS: Record<StorySource, number> = { hn: 0, lobsters: 0, devto: 10 };
+/**
  * A story flagged as a security event needs this instead of SPOTTED_MIN_POINTS: a confirmed advisory
  * is news before it draws votes (a Postgres CVE at 12 points, a compromised PyPI package at 14, both
  * 2026-11). Dev.to keeps the Spotted floor: its flagged rows are personal accounts, not advisories.
@@ -450,11 +456,11 @@ export const isContestEntry = (s: Pick<Story, "title" | "description">): boolean
  * the day before `dateStr` (when given) first, a carried story never among them; numbered across pages in SPOTTED_PAGES order.
  * Left out before ranking (`threshold`): a topic probability under SPOTTED_MIN_TOPIC_PROBABILITY,
  * a story over SPOTTED_MAX_AGE_DAYS old (when `dateStr` is given) and a contest entry; while
- * ranking, a story under SPOTTED_MIN_POINTS, and one without a description or article opening once
- * its page has SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE rows.
- * A story Jev flagged as a security event (`security`) has its own slot: it skips the per-source cap
- * and the description rule and does not count toward either, and needs SECURITY_MIN_POINTS instead of
- * SPOTTED_MIN_POINTS. The topic bar stays on
+ * ranking, a story under SPOTTED_MIN_POINTS or SPOTTED_MIN_COMMENTS, and one without a description or
+ * article opening once its page has SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE rows.
+ * A story Jev flagged as a security event (`security`) has its own slot: it skips the per-source cap,
+ * the comments and the description rule, does not count toward the cap or the rule, and needs
+ * SECURITY_MIN_POINTS instead of SPOTTED_MIN_POINTS. The topic bar stays on
  * purpose: the maintainer deferred the page of a flagged story (.scratch/security-section/spec.md).
  * Each link once: a row claims its link in that order, so a copy below its source's cut, or on no
  * page, leaves the link to a copy that makes a row. `pageOf` is null for a story no page takes;
@@ -518,8 +524,9 @@ export function selectSpotted(
           (s, sourceRows) =>
             s.points >= (s.security ? SECURITY_MIN_POINTS : SPOTTED_MIN_POINTS)[source] &&
             (s.security !== undefined ||
-              rows.filter((r) => !r.security).length + sourceRows < SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE ||
-              Boolean(s.description?.trim() || s.opening?.trim())),
+              (s.comments >= SPOTTED_MIN_COMMENTS[source] &&
+                (rows.filter((r) => !r.security).length + sourceRows < SPOTTED_ROWS_BEFORE_DESCRIPTION_RULE ||
+                  Boolean(s.description?.trim() || s.opening?.trim())))),
         );
         rows.push(...claimed);
       }
@@ -528,8 +535,12 @@ export function selectSpotted(
   );
 }
 
-/** The Overview's "Also talked about" stories per source, sources in this order; a flagged story is not counted. */
-export const TALKED_ABOUT_PER_SOURCE: Record<StorySource, number> = { hn: 3, lobsters: 1, devto: 1 };
+/**
+ * The Overview's "Also talked about" stories per source, sources in this order; a flagged story is not
+ * counted. None from Dev.to: 50 of its 58 from 2026-10-28 to 12-27 were on no page's subject ("Free Coffee
+ * for Anyone Who Doesn't Ask"), 11 by one serial author.
+ */
+export const TALKED_ABOUT_PER_SOURCE: Record<StorySource, number> = { hn: 3, lobsters: 1, devto: 0 };
 /**
  * Points a story routed to no page needs for the Overview, per source: 32 of 45 judged stories were
  * `other` on 2026-10-26, so only the much-discussed ones (an AI-found PHP RCE at 452 points) make it.
