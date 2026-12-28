@@ -980,6 +980,25 @@ describe("selectTrendingReport: the data radar", () => {
     expect(dropped.get("github:apache/spark")).toBe("threshold");
   });
 
+  it("gives a data row under DATA_MIN_GAIN no slot of its table", () => {
+    const small = Array.from({ length: 8 }, (_, i) => `d/small-${i}`);
+    const github = rankGithubRepos(
+      [],
+      [...small, "d/unmeasured"].map((name) => search(name, { stargazersCount: 40_000 })),
+      DATE,
+      hist({}),
+      new Map(small.map((name, i) => [name, 33 + i])),
+    );
+    const classifications = new Map<string, Classification>(
+      github.map((r) => [r.key, { category: "data_engines", standalone: 0.9 }]),
+    );
+    const dropped = new Map<string, DroppedReason>();
+    const report = selectTrendingReport(github, [], classifications, "jev", [], new Set(), dropped);
+    expect(report.categories.map((c) => c.rows.map((r) => r.fullName))).toEqual([["d/unmeasured"]]);
+    expect(report.slow?.[0]?.rows).toHaveLength(8);
+    expect([...dropped.values()]).toEqual(small.map(() => "threshold"));
+  });
+
   it("lists a 🔥 data repo among the candidates with its data category", () => {
     const github = rankGithubRepos([], [search("d/engine", { stargazersCount: 5000, topic: "olap" })], DATE);
     const report = selectTrendingReport(

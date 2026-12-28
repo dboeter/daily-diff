@@ -838,23 +838,25 @@ export function selectTrendingReport(
       dropAll(dropped, [r.key], "routing");
     }
   }
-  const isSlow = (r: GithubRow, category: Category): boolean =>
-    isDataCategory(category) && r.gain !== null && r.gain < DATA_MIN_GAIN;
+  // Picked by absolute and relative gain, shown by the gain the row displays.
+  const pick = (rows: GithubRow[]) => interleaveGains(rows).sort((a, b) => (b.gain ?? -1) - (a.gain ?? -1));
   const picked = CATEGORIES.map((category) => {
     const eligible = githubRows.filter(
       (r) => isCategoryRepo(r, category) && classifications.get(r.key)?.category === category,
     );
-    // Picked by absolute and relative gain, shown by the gain the row displays.
-    const rows = interleaveGains(eligible).sort((a, b) => (b.gain ?? -1) - (a.gain ?? -1));
-    for (const r of eligible) if (!rows.includes(r)) dropAll(dropped, [r.key], "cap");
-    return { category, rows };
+    const isSlow = (r: GithubRow): boolean =>
+      isDataCategory(category) && r.gain !== null && r.gain < DATA_MIN_GAIN;
+    // Slow rows go before the cap, so they take no slot. The facts get those the cap alone would list.
+    const rows = pick(eligible.filter((r) => !isSlow(r)));
+    for (const r of eligible) {
+      if (!rows.includes(r)) dropAll(dropped, [r.key], isSlow(r) ? "threshold" : "cap");
+    }
+    return { category, rows, slow: pick(eligible).filter(isSlow) };
   });
   const slow = picked
-    .map(({ category, rows }) => ({ category, rows: rows.filter((r) => isSlow(r, category)) }))
+    .map(({ category, slow: rows }) => ({ category, rows }))
     .filter((g) => g.rows.length > 0);
-  for (const g of slow) for (const r of g.rows) dropAll(dropped, [r.key], "threshold");
   const categories = picked
-    .map(({ category, rows }) => ({ category, rows: rows.filter((r) => !isSlow(r, category)) }))
     .filter((g) => g.rows.length > 0)
     .map((g) => ({
       category: g.category,
