@@ -337,6 +337,8 @@ describe("plainText", () => {
     ["A table's `a\\|b` and *c\\|d*.", "A table's `a|b` and c|d."],
     ["[A `link`](https://a.example/x) and https://b.example.", "A `link` and"],
     ["Read <https://a.example/x_(y)> first.", "Read first."],
+    // Databricks' notice of the Genie One endpoint, 2026-10-29.
+    ["Uses `https://<workspace-hostname>/api/2.0/mcp/genie`.", "Uses `/api/2.0/mcp/genie`."],
   ])("takes out Markdown, and no star that is text: %s", (markdown, text) => {
     expect(plainText(markdown)).toBe(text);
   });

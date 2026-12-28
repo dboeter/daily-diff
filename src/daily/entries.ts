@@ -107,7 +107,7 @@ export const plainText = (md: string): string =>
       (_, code?: string, escaped?: string, words?: string) =>
         escaped ?? (code ?? words ?? "").replaceAll("\\|", "|"),
     )
-    .replace(/<https?:\/\/[^\s<>]+>|https?:\/\/[^\s)>]+/g, "")
+    .replace(/<https?:\/\/[^\s<>]+>|https?:\/\/[^\s)>]+>?/g, "")
     .replace(/\s+/g, " ")
     .trim();
 
