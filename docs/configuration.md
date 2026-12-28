@@ -67,7 +67,7 @@ Without `DIGEST_FORCE_WEEKLY`, the weekly pages are built on Mondays; Weekly Dif
 2. Run `pnpm manifest`, commit `site/` and push. The push deploys the site.
 3. Run `DIGEST_REPO=dboeter/daily-diff pnpm publish-issues`, which edits the day's issues or opens the missing ones.
 
-A scheduled run skips a day whose folder is already on `main`, and with it that day's messages and issue cleanup: run `pnpm notify` and `DIGEST_REPO=dboeter/daily-diff pnpm close-stale` yourself.
+A scheduled run skips a day whose folder is already on `main`, and with it that day's messages and issue cleanup: run `DIGEST_REPO=dboeter/daily-diff pnpm notify` (after the issues, since the message links the edition's) and `DIGEST_REPO=dboeter/daily-diff pnpm close-stale` yourself.
 
 ## Schedule
 

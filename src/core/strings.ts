@@ -119,7 +119,7 @@ const OLD_ISSUE_NAMES: Partial<Record<ReportId, readonly string[]>> = {
 };
 
 /** Every title a report's issue of that day can have: today's (`reportIssueTitle`), then the old ones. */
-export const reportIssueTitles = (id: ReportId, dateStr: string): string[] => [
+export const reportIssueTitles = (id: ReportId, dateStr: string): [string, ...string[]] => [
   reportIssueTitle(id, dateStr),
   ...(OLD_ISSUE_NAMES[id] ?? []).map((name) => `${name} ${dateStr}`),
 ];
@@ -194,6 +194,17 @@ export const DAILY_EDITION = {
   weekText: "(title only)",
   /** Ends Monday's opening, the Weekly Diff's first story. */
   weeklyLink: "Read the Weekly Diff",
+  /** Its GitHub issue, where readers say whether it was useful. */
+  issueLabel: "daily",
+  issueTitle: (date: string) => `${OVERVIEW.emoji} Daily Diff ${date}`,
+  feedback: {
+    /** Closes the issue. */
+    issue:
+      "Was this edition useful? React to this issue with 👍 or 👎, or comment what was missing or not worth your time.",
+    /** Closes the message, followed by the link to the issue. */
+    question: "Was this useful?",
+    link: "👍 or 👎 on GitHub",
+  },
 } as const;
 
 /**

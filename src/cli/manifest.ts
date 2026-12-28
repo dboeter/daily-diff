@@ -50,7 +50,7 @@ export const FEED_DESCRIPTION = "What changed overnight in data & AI, every morn
 interface DateEntry {
   date: string;
   reports: string[];
-  /** The day has an edition (DAILY_FILE). Not one of `reports`: it has no label, topic feed or issue. */
+  /** The day has an edition (DAILY_FILE). Not one of `reports`: it has no page id or feed of its own. */
   daily?: true;
 }
 

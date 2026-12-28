@@ -3,6 +3,7 @@ import {
   closeSupersededIssues,
   createGitHubIssue,
   editGitHubIssue,
+  findIssueUrl,
   fetchRecentReleases,
   fetchWeeklyStarGain,
   gainFromHistory,
@@ -381,6 +382,17 @@ describe("closeSupersededIssues", () => {
     expect(closed).toEqual([1]);
   });
 
+  it("closes an older morning edition with the day's other issues", async () => {
+    const { closed } = mockIssues([
+      { number: 1, created_at: "2026-12-26T06:00:00Z", labels: ["daily"] },
+      { number: 2, created_at: "2026-12-27T06:00:00Z", labels: ["daily"] },
+      { number: 3, created_at: "2026-12-27T06:00:00Z" },
+    ]);
+
+    expect(await closeSupersededIssues()).toBe(1);
+    expect(closed).toEqual([1]);
+  });
+
   it("closes the retired discussions and lab reports' last issues as daily ones", async () => {
     const { closed } = mockIssues([
       { number: 1, created_at: "2026-10-21T23:10:00Z", labels: ["hn"] },
@@ -572,6 +584,16 @@ describe("editGitHubIssue", () => {
     delete process.env["DIGEST_REPO"];
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     expect(await editGitHubIssue(["Agents 2026-11-21"], "New body", "agents")).toBeNull();
+    expect(await findIssueUrl(["Agents 2026-11-21"], "agents")).toBeNull();
     expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("finds an issue's URL without editing it", async () => {
+    const patches = stubIssues([{ number: 5, title: "Daily Diff 2026-12-21" }]);
+    expect(await findIssueUrl(["Daily Diff 2026-12-21"], "daily")).toBe(
+      "https://github.com/owner/repo/issues/5",
+    );
+    expect(await findIssueUrl(["Daily Diff 2026-12-22"], "daily")).toBeNull();
+    expect(patches).toEqual([]);
   });
 });

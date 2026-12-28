@@ -1,13 +1,14 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { describe, it, expect, afterEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import {
   bannerOf,
   buildDailyCard,
   buildDailyMessage,
   buildMessage,
   buildTeamsCard,
+  feedbackUrl,
   resolvePagesUrl,
   sendTeams,
   sendTelegram,
@@ -15,7 +16,7 @@ import {
 import type { BannerLine } from "../../security/banner.ts";
 import type { ReportHighlights } from "../../reports/prompts-pages.ts";
 import type { ComingUpEntry } from "../../reports/coming-up.ts";
-import { REPORT_LABELS } from "../../core/strings.ts";
+import { DAILY_EDITION, REPORT_LABELS } from "../../core/strings.ts";
 
 const BASE_URL = "https://example.com/radar";
 
@@ -515,6 +516,7 @@ with a [bad link](javascript:alert).
 
 - The *House* passed [a bill](#2026-12-16/policy).
 `;
+const ISSUE_URL = "https://github.com/owner/repo/issues/9";
 /** The text Telegram counts. */
 const visible = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&(amp|lt|gt|quot);/g, "x");
 const paragraphs = (n: number) =>
@@ -541,6 +543,16 @@ describe("buildDailyMessage", () => {
     expect(msg).toContain(`<a href="${BASE_URL}/#2026-12-16">Read the rest and all pages</a>`);
     expect(msg.match(/<a /g)).toHaveLength(msg.match(/<\/a>/g)?.length ?? 0);
     expect(msg.split("\n\n").at(-2)).toMatch(/^P\d+ .*<\/a>$/);
+  });
+
+  it("ends with the question whether it was useful, linked to the edition's issue", () => {
+    const msg = buildDailyMessage("2026-12-21", DAILY, [], BASE_URL, [], ISSUE_URL) ?? "";
+    expect(msg.split("\n\n").at(-1)).toBe(
+      `${DAILY_EDITION.feedback.question} <a href="${ISSUE_URL}">${DAILY_EDITION.feedback.link}</a>`,
+    );
+    expect(buildDailyMessage("2026-12-21", DAILY, [], BASE_URL)).not.toContain(
+      DAILY_EDITION.feedback.question,
+    );
   });
 
   it("is null without a paragraph that can be shown, so the caller falls back", () => {
@@ -575,6 +587,16 @@ describe("buildDailyCard", () => {
     ]);
   });
 
+  it("has a button to the edition's issue that asks whether it was useful", () => {
+    const actions = buildDailyCard("2026-12-16", DAILY, BASE_URL, [], ISSUE_URL)?.attachments[0]?.content
+      .actions;
+    expect(actions?.[1]).toEqual({
+      type: "Action.OpenUrl",
+      title: `${DAILY_EDITION.feedback.question} ${DAILY_EDITION.feedback.link}`,
+      url: ISSUE_URL,
+    });
+  });
+
   it("stays under the webhook's size limit", () => {
     const card = buildDailyCard("2026-12-16", paragraphs(200).join("\n\n"), BASE_URL, [postgres]);
     expect(Buffer.byteLength(JSON.stringify(card))).toBeLessThan(28_000);
@@ -606,5 +628,36 @@ describe("sendTeams with a daily edition", () => {
 
   it("posts the highlights when the edition has nothing to show", async () => {
     expect(await sentBody("# Only a title")).toContain("DuckDB 2.0.");
+  });
+});
+
+describe("feedbackUrl", () => {
+  const originalRepo = process.env["DIGEST_REPO"];
+
+  beforeEach(() => {
+    process.env["DIGEST_REPO"] = "owner/repo";
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    if (originalRepo === undefined) delete process.env["DIGEST_REPO"];
+    else process.env["DIGEST_REPO"] = originalRepo;
+  });
+
+  it("is the day's edition issue", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () =>
+      Response.json([
+        { number: 9, title: DAILY_EDITION.issueTitle("2026-12-21"), html_url: ISSUE_URL },
+        { number: 8, title: DAILY_EDITION.issueTitle("2026-12-20"), html_url: "https://x.example/8" },
+      ]),
+    );
+    expect(await feedbackUrl("2026-12-21")).toBe(ISSUE_URL);
+  });
+
+  it("is null when the search fails: the message goes out without the question", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response("no", { status: 401 }));
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(await feedbackUrl("2026-12-21")).toBeNull();
+    expect(errors).toHaveBeenCalledOnce();
   });
 });

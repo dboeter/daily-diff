@@ -4,7 +4,7 @@
  */
 
 import { nowMs } from "./clock.ts";
-import { LIVE_REPORT_IDS, REPORTS, WEEKLY_REPORT_IDS } from "./strings.ts";
+import { DAILY_EDITION, LIVE_REPORT_IDS, REPORTS, WEEKLY_REPORT_IDS } from "./strings.ts";
 import { toUtcDateStr, sleep } from "./date.ts";
 import { FETCH_TIMEOUT_MS } from "./http.ts";
 import type { AlsoLink } from "./lines.ts";
@@ -327,6 +327,7 @@ const LABEL_COLORS: Record<string, string> = {
   "data-stack": "14b8a6",
   trends: "f9a825",
   weekly: "6b7280",
+  [DAILY_EDITION.issueLabel]: "171717",
 };
 
 /**
@@ -351,16 +352,13 @@ function neutralizeGitHubRefs(text: string): string {
 }
 
 /**
- * Close open issues created more than `days` days ago.
- * Uses pagination to handle large backlogs. Returns the number of issues closed.
- */
-/**
  * Every label the digest pipeline attaches, plus the discontinued rollup
  * labels that older archived issues still carry. Only issues bearing one of
  * these are eligible for auto-closing, so an issue a person opened is never
  * touched.
  */
-const DIGEST_ISSUE_LABELS = new Set([
+const DIGEST_ISSUE_LABELS = new Set<string>([
+  DAILY_EDITION.issueLabel,
   ...LIVE_REPORT_IDS.map((id) => REPORTS[id].label),
   // Issues from the former bilingual pipeline carried "-en" labels; keep them closable.
   ...LIVE_REPORT_IDS.map((id) => `${REPORTS[id].label}-en`),
@@ -510,16 +508,11 @@ interface TitledIssue {
   pull_request?: unknown;
 }
 
-/**
- * Replace the body of the issue with label `label` and one of `titles` (`reportIssueTitles`: an archived
- * issue keeps its report's old name). Returns its URL, or null when no such issue exists or DIGEST_REPO is unset:
- * none is opened. Throws when the edit fails.
- */
-export async function editGitHubIssue(titles: string[], body: string, label: string): Promise<string | null> {
+/** The newest issue with label `label` and one of `titles`; null when there is none or DIGEST_REPO is unset. */
+async function findIssue(titles: string[], label: string): Promise<TitledIssue | null> {
   const digestRepo = process.env["DIGEST_REPO"] ?? "";
   if (!digestRepo) return null;
-  let issue: TitledIssue | undefined;
-  for (let page = 1; page <= MAX_ISSUE_PAGES && !issue; page++) {
+  for (let page = 1; page <= MAX_ISSUE_PAGES; page++) {
     const batch = await githubGet<TitledIssue[]>(`https://api.github.com/repos/${digestRepo}/issues`, {
       state: "all",
       labels: label,
@@ -528,10 +521,27 @@ export async function editGitHubIssue(titles: string[], body: string, label: str
       per_page: "100",
       page: String(page),
     });
-    issue = batch.find((i) => titles.includes(i.title) && !i.pull_request);
+    const issue = batch.find((i) => titles.includes(i.title) && !i.pull_request);
+    if (issue) return issue;
     if (batch.length < 100) break;
   }
+  return null;
+}
+
+/** The URL of the issue `editGitHubIssue` would edit, or null when there is none. */
+export async function findIssueUrl(titles: string[], label: string): Promise<string | null> {
+  return (await findIssue(titles, label))?.html_url ?? null;
+}
+
+/**
+ * Replace the body of the issue with label `label` and one of `titles` (`reportIssueTitles`: an archived
+ * issue keeps its report's old name). Returns its URL, or null when no such issue exists or DIGEST_REPO is unset:
+ * none is opened. Throws when the edit fails.
+ */
+export async function editGitHubIssue(titles: string[], body: string, label: string): Promise<string | null> {
+  const issue = await findIssue(titles, label);
   if (!issue) return null;
+  const digestRepo = process.env["DIGEST_REPO"] ?? "";
   const resp = await fetch(`https://api.github.com/repos/${digestRepo}/issues/${issue.number}`, {
     method: "PATCH",
     headers: { ...headers(), "Content-Type": "application/json" },

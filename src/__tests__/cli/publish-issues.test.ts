@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { publishIssues } from "../../cli/publish-issues.ts";
-import { reportIssueTitle } from "../../core/strings.ts";
+import { DAILY_EDITION, reportIssueTitle } from "../../core/strings.ts";
 
 const NEWEST = "2026-12-21";
 const OLDER = "2026-12-20";
@@ -15,7 +15,6 @@ beforeEach(() => {
   for (const day of [OLDER, NEWEST]) {
     fs.mkdirSync(path.join(digests, day));
     fs.writeFileSync(path.join(digests, day, "ai-agents.md"), `Agents of ${day}`);
-    fs.writeFileSync(path.join(digests, day, "daily.md"), "No issue of its own");
   }
   process.env["DIGEST_REPO"] = "owner/repo";
   vi.spyOn(console, "log").mockImplementation(() => {});
@@ -94,6 +93,30 @@ describe("publishIssues", () => {
     const writes = stubGitHub([]);
     await publishIssues(undefined, digests);
     expect(writes).toEqual([`POST /repos/owner/repo/issues Agents of ${NEWEST}`]);
+  });
+
+  it("publishes the morning edition last, with links that work outside the site and a question", async () => {
+    fs.writeFileSync(
+      path.join(digests, NEWEST, "daily.md"),
+      `# A lead\n\n[Fabric](https://x.example/a) changes, says [the page](#${NEWEST}/policy).\n`,
+    );
+    const writes = stubGitHub([]);
+    await publishIssues(NEWEST, digests);
+    expect(writes).toEqual([
+      `POST /repos/owner/repo/issues Agents of ${NEWEST}`,
+      `POST /repos/owner/repo/issues # A lead\n\n[Fabric](https://x.example/a) changes, says ` +
+        `[the page](https://dboeter.github.io/daily-diff/#${NEWEST}/policy).\n\n---\n\n${DAILY_EDITION.feedback.issue}\n`,
+    ]);
+  });
+
+  it("edits the morning edition's issue on a second run", async () => {
+    fs.writeFileSync(path.join(digests, NEWEST, "daily.md"), "# A lead\n\nText.\n");
+    const writes = stubGitHub([reportIssueTitle("ai-agents", NEWEST), DAILY_EDITION.issueTitle(NEWEST)]);
+    await publishIssues(NEWEST, digests);
+    expect(writes.map((w) => w.split(" ").slice(0, 2).join(" "))).toEqual([
+      "PATCH /repos/owner/repo/issues/1",
+      "PATCH /repos/owner/repo/issues/2",
+    ]);
   });
 
   it("throws on a day without a digest, a malformed date and an unset DIGEST_REPO", async () => {
