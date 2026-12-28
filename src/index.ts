@@ -1393,6 +1393,7 @@ async function main(): Promise<void> {
               candidates,
               // With the banner: a story only the banner shows is in the week's source too.
               pages: Object.fromEntries(saved.map((r) => [r.id, withBanner(r.content, bannerMarkdown)])),
+              talked: talkedFile,
             },
             undefined,
             since,

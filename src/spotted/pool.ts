@@ -632,7 +632,7 @@ export interface WeekStory {
 
 const WEEK_TALK_DAYS = 7;
 /** The two weeks to 2026-12-27 had 40 to 60 stories over it; a quiet week's leading story is no theme. */
-const WEEK_TALK_MIN_POINTS = 300;
+export const WEEK_TALK_MIN_POINTS = 300;
 const WEEK_TALK_MAX = 20;
 
 /**

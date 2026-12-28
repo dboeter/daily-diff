@@ -18,18 +18,32 @@ import {
   SAME_EVENT,
   SECTIONS,
   SECURITY,
+  TALKED_ABOUT,
   TRENDS_REPORT,
   type ReportId,
 } from "../core/strings.ts";
 import { type Candidate, MAX_TEXT_CHARS } from "../reports/candidates.ts";
 import { linkTargets } from "../reports/markdown.ts";
 import { issueBody, releaseNotes } from "../reports/prompts.ts";
+import { WEEK_TALK_MIN_POINTS } from "../spotted/pool.ts";
+
+/** A story of a day's `talked-about.json`: among the day's most discussed, and on no page. */
+export interface TalkedStory {
+  title: string;
+  url: string;
+  discussionUrl: string;
+  topic: string;
+  points: number;
+  counts: string;
+}
 
 /** One day of the week: what it fetched and the pages it published, by report id. */
 export interface WeekDay {
   date: string;
   candidates: Candidate[];
   pages: Record<string, string>;
+  /** The Overview's lists of the day's most discussed stories; absent when it had none. */
+  talked?: TalkedStory[];
 }
 
 /** A GitHub API object by its path (`repos/<repo>/releases/tags/<tag>`); undefined when the call failed. */
@@ -70,6 +84,9 @@ const PAGES: Record<string, string> = {
 };
 /** The reports the source is read from. */
 export const WEEK_PAGE_IDS = Object.keys(PAGES) as ReportId[];
+/** Where a talked-about story stood: its lists are on the Overview, which is no report. */
+const OVERVIEW_PAGE = "overview";
+const PLACES: Record<string, string> = { ...PAGES, [OVERVIEW_PAGE]: OVERVIEW.name };
 const CANDIDATE_PAGES: Record<string, string> = { ...PAGES, spotted: "Community stories" };
 /** Model-written prose over the rows, and the maintainer's config list: not a source. "Across platforms" is in the pages up to 2026-11-15. */
 const CUT_SECTIONS = new Set<string>([
@@ -82,6 +99,8 @@ const CUT_SECTIONS = new Set<string>([
 const CUT_SUBSECTIONS = new Set(["Takeaway"]);
 /** Row markers the digest's code sets: a security event, a deprecation or behavior change, an AI feature in a data platform. */
 const MARKERS = [SECURITY.marker.trim(), DATA_REPORT.deprecationMarker, DATA_REPORT.aiMarker];
+/** 🔓 alone reads as a fact, and the claim of an unconfirmed story is its author's. */
+const UNCONFIRMED_FACT = "not confirmed by the vendor, a researcher or the press";
 
 /**
  * The "also on" links to the lines the same-event check dropped (`alsoText`, `withAlsoLinks`): a
@@ -175,6 +194,21 @@ function shownOn(lines: PageLine[], c: Candidate, byTitle: boolean): PageLine | 
   );
 }
 
+/** A talked-about story as a row of the Overview's lists, its marker before the link as on a page. */
+function talkedLine(t: TalkedStory): PageLine {
+  const marker = t.title.startsWith(SECURITY.marker) ? SECURITY.marker : "";
+  return {
+    page: OVERVIEW_PAGE,
+    h2: t.topic === "policy" ? TALKED_ABOUT.policyHeading : TALKED_ABOUT.heading,
+    h3: "",
+    line: `${marker}[${t.title.slice(marker.length)}](${t.url}) · [${t.counts}](${t.discussionUrl})`,
+  };
+}
+
+/** Whether a row marks its story as a claim only its author stands behind. */
+const isUnconfirmed = (line: string): boolean =>
+  line.includes(SECURITY.unconfirmed.trim()) || line.includes(SECURITY.unconfirmedTitle);
+
 /** The Stage cell of a Data & AI Policy row: code-rendered, and not in `candidates.json`. */
 function policyStage(row: string): string {
   const cells = row.replace(/^\|\s*|\s*\|$/g, "").split(/\s+\|\s+/);
@@ -196,8 +230,9 @@ function digestFacts(shown: PageLine, c: Candidate): string {
   const lead = before.slice(Math.max(0, linkText - MARKER_LEAD_CHARS), linkText);
   const stage = c.kind === "policy-item" ? policyStage(line) : "";
   const facts = [
-    `shown under ${[PAGES[shown.page], shown.h2, shown.h3].filter(Boolean).join(" › ")}`,
+    `shown under ${[PLACES[shown.page], shown.h2, shown.h3].filter(Boolean).join(" › ")}`,
     ...MARKERS.filter((m) => lead.includes(m)),
+    isUnconfirmed(line) && UNCONFIRMED_FACT,
     /\[(\d[^\]]*?(?:comments?|points?|reactions?))\]/.exec(line)?.[1],
     stage && `stage: ${stage}`,
   ];
@@ -277,16 +312,26 @@ interface ListedItem extends ShownItem {
   end: string | undefined;
 }
 
-/** The candidates the week's pages showed, each once, on the first day shown. */
+/**
+ * The candidates the week's pages showed, each once, on the first day shown, and the most voted
+ * stories of the Overview's talked-about lists: the article of 2026-12-21 told Claude Code's 23% fall
+ * in usage without the week's reaction against Anthropic, which stood only there.
+ */
 export function shownItems(days: WeekDay[]): ShownItem[] {
   const shown: ShownItem[] = [];
   const seen = new Set<string>();
   for (const day of days) {
     const lines = pageLines(day);
+    // By its discussion page: two sites' stories on one article share its link.
+    const talked = new Map(
+      day.talked
+        ?.filter((t) => t.points >= WEEK_TALK_MIN_POINTS)
+        .map((t) => [t.discussionUrl, talkedLine(t)]),
+    );
     const sharing = new Map<string, number>();
     for (const c of day.candidates) sharing.set(kindAndLink(c), (sharing.get(kindAndLink(c)) ?? 0) + 1);
     for (const c of day.candidates) {
-      const on = shownOn(lines, c, (sharing.get(kindAndLink(c)) ?? 0) > 1);
+      const on = shownOn(lines, c, (sharing.get(kindAndLink(c)) ?? 0) > 1) ?? talked.get(c.discussion ?? "");
       if (!on || seen.has(itemKey(c))) continue;
       seen.add(itemKey(c));
       shown.push({ day: day.date, c, on });
@@ -342,8 +387,8 @@ function latestComingUp(days: WeekDay[]): string {
 }
 
 /**
- * The items the week's pages showed, each once, on the first day it was shown, with its source
- * text and the digest's code-written facts; then the weekly Trends tables and Data & AI Policy's latest
+ * The items the week's pages and the Overview's talked-about lists showed, each once, on the first
+ * day it was shown, with its source text and the digest's code-written facts; then the weekly Trends tables and Data & AI Policy's latest
  * Coming up, which code renders. A vendor note that is also an open Action required row is
  * listed once, as the note, with the row's end date.
  *

@@ -37,6 +37,7 @@ import {
   goingAwayRule,
   IDENTIFIER_RULE,
   RELEASE_ORDER,
+  NO_ADVICE_RULE,
   NO_TREND_RULE,
   SOURCE_FIDELITY_RULES,
 } from "../../reports/prompts.ts";
@@ -622,6 +623,15 @@ describe("source fidelity rules", () => {
     // Row summaries too: 5 of the issue 05 overstatements were Spotted summaries.
     spotted: buildSpottedSummariesPrompt([], "2026-10-26"),
   };
+
+  it("the weekly article ends its sections with advice, which the other prose may not add", () => {
+    const article = buildWeeklyArticlePrompt("SOURCE", "2026-12-15", "2026-12-21");
+    for (const rule of SOURCE_FIDELITY_RULES)
+      expect(article.includes(rule)).toBe(rule !== NO_TREND_RULE && rule !== NO_ADVICE_RULE);
+    expect(article).toMatch(/the last says who should do what/);
+    // Three of five issues closed a section on it: the model repeated its prompt.
+    expect(article).not.toContain("not a lasting shift");
+  });
 
   it.each(Object.entries(prompts))("the %s prompt carries every rule", (_, prompt) => {
     for (const rule of SOURCE_FIDELITY_RULES) expect(prompt).toContain(rule);

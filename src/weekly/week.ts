@@ -1,7 +1,7 @@
 /**
  * Weekly Diff's input from disk: the six days before the run, and every saved day's vendor
- * notes. Today's pages and candidates are not saved yet when the article is written, so the
- * caller passes them.
+ * notes. Today's pages, candidates and talked-about stories are not all saved yet when the article
+ * is written, so the caller passes them.
  */
 
 import fs from "node:fs";
@@ -10,20 +10,20 @@ import { daysBefore, daysBetween, WEEK_DAYS } from "../core/date.ts";
 import { githubGet } from "../core/github.ts";
 import { currentReportId, reportFileIds } from "../core/strings.ts";
 import { type Candidate, isCandidate } from "../reports/candidates.ts";
-import { WEEK_PAGE_IDS, type GitHubFetch, type WeekDay } from "./source.ts";
+import { WEEK_PAGE_IDS, type GitHubFetch, type TalkedStory, type WeekDay } from "./source.ts";
 
 const DIGESTS_DIR = "digests";
 const DAY_FOLDER = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
- * A day's `candidates.json`. A day without one (before 2026-11-07, or without a run) reads as
- * none, silently. A file that cannot be read or parsed, or is no list, is logged and reads as
- * none; an entry of another shape is left out and counted in the log.
+ * A day's list of entries in a JSON file. A day without the file (`candidates.json` before
+ * 2026-11-07, or a day without a run) reads as none, silently. A file that cannot be read or parsed,
+ * or is no list, is logged and reads as none; an entry of another shape is left out and counted in the log.
  */
-function readCandidates(dir: string, date: string): Candidate[] {
-  const file = path.join(dir, date, "candidates.json");
+function readList<T>(dir: string, date: string, fileName: string, isEntry: (e: unknown) => e is T): T[] {
+  const file = path.join(dir, date, fileName);
   if (!fs.existsSync(file)) return [];
-  const name = `${date}/candidates.json`;
+  const name = `${date}/${fileName}`;
   let entries: unknown;
   try {
     entries = JSON.parse(fs.readFileSync(file, "utf-8"));
@@ -35,12 +35,27 @@ function readCandidates(dir: string, date: string): Candidate[] {
     console.error(`  [weekly] ${name}: not a list`);
     return [];
   }
-  const candidates = entries.filter(isCandidate);
-  const other = entries.length - candidates.length;
+  const known = entries.filter(isEntry);
+  const other = entries.length - known.length;
   if (other) console.error(`  [weekly] ${name}: ${other} entries of another shape left out`);
-  // A day before the page-id rename names its pages by their old ids.
-  return candidates.map((c) => ({ ...c, page: currentReportId(c.page) as Candidate["page"] }));
+  return known;
 }
+
+/** A day before the page-id rename names its pages by their old ids. */
+const readCandidates = (dir: string, date: string): Candidate[] =>
+  readList(dir, date, "candidates.json", isCandidate).map((c) => ({
+    ...c,
+    page: currentReportId(c.page) as Candidate["page"],
+  }));
+
+const isTalkedStory = (e: unknown): e is TalkedStory => {
+  if (typeof e !== "object" || e === null) return false;
+  const { title, url, discussionUrl, topic, points, counts } = e as Record<string, unknown>;
+  return (
+    [title, url, discussionUrl, topic, counts].every((v) => typeof v === "string") &&
+    typeof points === "number"
+  );
+};
 
 /** A day's saved pages, by report id; a day before the page-id rename has them under the old file names. */
 function readPages(dir: string, date: string): Record<string, string> {
@@ -88,7 +103,13 @@ export function loadWeek(
   const count = daysBetween(since, today.date) - 1;
   const earlier = Array.from({ length: count }, (_, i): WeekDay => {
     const date = daysBefore(today.date, count - i);
-    return { date, candidates: candidates.get(date) ?? [], pages: readPages(dir, date) };
+    const talked = readList(dir, date, "talked-about.json", isTalkedStory);
+    return {
+      date,
+      candidates: candidates.get(date) ?? [],
+      pages: readPages(dir, date),
+      ...(talked.length ? { talked } : {}),
+    };
   });
   const isNote = (c: Candidate) => c.kind === "vendor-note";
   return {

@@ -129,12 +129,16 @@ export const goingAwayRule = (item: "bullet" | "highlight") =>
   `a breaking change or a call that now raises an error is not going away. Give every other ${item} no sign.`;
 
 /**
- * No trend from co-occurrence. Weekly Diff's article leaves this one rule out, and Trends
+ * No trend from co-occurrence. Weekly Diff's article leaves this rule out, and Trends
  * applies it to Highlights only: both may interpret (`buildWeeklyArticlePrompt`,
  * `buildTrendsProsePrompt`).
  */
 export const NO_TREND_RULE =
   "Several items on one theme in the same period are not a trend: a trend or causal claim needs rows that show it (a summary that states it, or figures such as gains or ranks), never titles, descriptions or co-occurrence alone.";
+
+/** No advice of the model's own. Weekly Diff's article leaves this rule out too: its sections end with who should do what. */
+export const NO_ADVICE_RULE =
+  "No call to action, audience or conclusion the source does not state: never add advice such as 'audit now' or 'upgrade immediately'.";
 
 /**
  * What a Highlights or Signals claim may say beyond its source: nothing. On
@@ -146,7 +150,7 @@ export const NO_TREND_RULE =
  */
 export const SOURCE_FIDELITY_RULES = [
   "Release-stage words (GA, generally available, preview, beta, deprecated) only when the item's own row or text uses them.",
-  "No call to action, audience or conclusion the source does not state: never add advice such as 'audit now' or 'upgrade immediately'.",
+  NO_ADVICE_RULE,
   "A vendor's or a self-published figure is that source's claim: attribute it ('X says', 'according to X'), and never state a target or estimate as achieved. An open issue is a report ('an issue reports'), not an established fact.",
   "Keep the attribution and scope a row gives: an item it words as a report ('a user reports', 'X reports that') stays a report, and one person's report never becomes 'users report', 'broad' or a company's policy.",
   "A study result keeps its scope when the source gives it: sample size, a single run, not peer reviewed.",

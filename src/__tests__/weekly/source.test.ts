@@ -137,6 +137,100 @@ describe("buildWeekSource", () => {
     expect(items).toBe(0);
   });
 
+  it("lists the day's most discussed stories that stood on no page, with the Overview list and their counts", async () => {
+    // Two of 2026-12-24 and 12-21: the week's reaction against Anthropic was in these lists only.
+    const quit = candidate({
+      page: "spotted",
+      title: "Tell HN: Claude is stopping my everything",
+      url: "https://news.ycombinator.com/item?id=51019938",
+      discussion: "https://news.ycombinator.com/item?id=51019938",
+      text: "Claude has gotten out of control. I too am quitting it.",
+    });
+    const chats = candidate({
+      page: "spotted",
+      title: "I got a live feed of everyone's Gemini chat titles",
+      url: "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      discussion: "https://news.ycombinator.com/item?id=50980867",
+    });
+    // The same article on another site, on neither a page nor the lists.
+    const copy = candidate({ ...chats, source: "Lobste.rs", discussion: "https://lobste.rs/s/abc" });
+    // On a quiet day the lists hold small stories too.
+    const small = candidate({ title: "Go in the LLM era", discussion: "https://lobste.rs/s/go" });
+    const talked = [
+      {
+        title: quit.title,
+        url: quit.url,
+        discussionUrl: quit.url,
+        topic: "models",
+        points: 1595,
+        counts: "1595 points, 721 comments",
+      },
+      {
+        title: `🔓 ${chats.title} (not confirmed)`,
+        url: chats.url,
+        discussionUrl: "https://news.ycombinator.com/item?id=50980867",
+        topic: "policy",
+        points: 587,
+        counts: "587 points, 173 comments",
+      },
+      {
+        title: small.title,
+        url: small.url,
+        discussionUrl: "https://lobste.rs/s/go",
+        topic: "other",
+        points: 199,
+        counts: "199 points, 43 comments",
+      },
+    ];
+
+    const { text, items } = await buildWeekSource(
+      [{ ...day("2026-12-24", [quit, chats, copy, small], {}), talked }],
+      [],
+      noGitHub,
+    );
+
+    expect(items).toBe(2);
+    expect(text).toContain(
+      [
+        "===== 2026-12-24 · Community stories =====",
+        "",
+        "### Tell HN: Claude is stopping my everything",
+        "",
+        "kind: story · source: Hacker News · published: 2026-11-10 · link: https://news.ycombinator.com/item?id=51019938 · discussion: https://news.ycombinator.com/item?id=51019938",
+        "digest: shown under Overview › Also talked about · 1595 points, 721 comments",
+        "text: Claude has gotten out of control. I too am quitting it.",
+      ].join("\n"),
+    );
+    // Its claim is one person's: the writer must not read the marker as a fact.
+    expect(text).toContain(
+      "digest: shown under Overview › Policy talk · 🔓 · not confirmed by the vendor, a researcher or the press · 587 points, 173 comments",
+    );
+  });
+
+  it("credits a talked-about story to its row when a page shows it too", async () => {
+    const story = candidate({ page: "ai-agents", discussion: "https://news.ycombinator.com/item?id=1" });
+    const row = `| 🔓 [A story](https://example.com/story) · [335 points, 242 comments](https://news.ycombinator.com/item?id=1) | *Not confirmed by the vendor, a researcher or the press.* A summary. |`;
+    const talked = [
+      {
+        title: "A story",
+        url: story.url,
+        discussionUrl: story.discussion!,
+        topic: "agents",
+        points: 900,
+        counts: "900 points",
+      },
+    ];
+    const { text, items } = await buildWeekSource(
+      [{ ...day("2026-11-10", [story], { "ai-agents": `## Spotted\n\n${row}` }), talked }],
+      [],
+      noGitHub,
+    );
+    expect(items).toBe(1);
+    expect(text).toContain(
+      "digest: shown under AI Agents › Spotted · 🔓 · not confirmed by the vendor, a researcher or the press · 335 points, 242 comments",
+    );
+  });
+
   it("reads an 'also on' link as a reference: the row's own story is the one item, with its counts", async () => {
     const hn = candidate({ discussion: "https://news.ycombinator.com/item?id=1" });
     const lobsters = candidate({

@@ -39,6 +39,7 @@ import {
   dropNoHighlightRows,
   type NoHighlightRow,
   isGroupOrAbsenceBullet,
+  buildArticleRevisionPrompt,
   buildWeeklyArticlePrompt,
   takeEntryMarkers,
   type HighlightLink,
@@ -57,7 +58,13 @@ import type { LlmProvider } from "../providers/index.ts";
 import type { Candidate } from "./candidates.ts";
 import { buildWeekSource, type GitHubFetch, type WeekDay, type WeekSource } from "../weekly/source.ts";
 import { fetchGitHubObject } from "../weekly/week.ts";
-import { LLM_TOKENS_WRITER, WEEKLY_CALL_LABEL, weeklyWriter } from "../weekly/writer.ts";
+import {
+  LLM_TOKENS_WRITER,
+  WEEKLY_CALL_LABEL,
+  WEEKLY_REVISION_LABEL,
+  weeklyWriter,
+} from "../weekly/writer.ts";
+import { articleIssues, isRevisionOf } from "../weekly/article.ts";
 import { isChangelogEntry } from "../sources/claude-changelog.ts";
 import { saveLabsState, type LabsFetchResult, type LabPost, type LabsState } from "../sources/labs.ts";
 import { loadReportedState, newItems, nextReportedState, saveReportedState } from "../core/report-state.ts";
@@ -592,6 +599,27 @@ export function linksOutside(article: string, source: string): string[] {
 }
 
 /**
+ * The article, revised once by its writer when it breaks its length or format (`articleIssues`). The
+ * draft stands, with a warning, when the call fails, puts nothing right or says something the draft
+ * does not (`isRevisionOf`).
+ */
+async function inFormat(draft: string, writer: LlmProvider): Promise<string> {
+  const issues = articleIssues(draft);
+  if (!issues.length) return draft;
+  console.log(`  [weekly] Revising the article: ${issues.join(" ")}`);
+  const prompt = buildArticleRevisionPrompt(draft, issues);
+  try {
+    const revised = (await generateBody(prompt, LLM_TOKENS_WRITER, WEEKLY_REVISION_LABEL, writer)).trim();
+    if (articleIssues(revised).length < issues.length && isRevisionOf(draft, revised)) return revised;
+    warnStep(`[weekly] The revision is not the draft put right, the draft stands: ${issues.join(" ")}`);
+  } catch (err) {
+    markLlmRerouted(WEEKLY_REVISION_LABEL);
+    warnStep(`[weekly] The revision failed, the draft stands: ${String(err).split("\n")[0]}`);
+  }
+  return draft;
+}
+
+/**
  * Weekly Diff: one article on the week, the model's own text from the lede to the last section.
  * It is built after the LLM health gate and by another provider, so no outcome of it fails the
  * run: without a key, without an item, with a failed call, or when `week` or the source builder
@@ -626,14 +654,15 @@ export async function buildWeeklyReport(
     return null;
   }
   console.log(`  [weekly] ${source.items} items, ${source.text.length} characters of source.`);
-  const article = await generateOr(
+  const draft = await generateOr(
     WEEKLY_CALL_LABEL,
     buildWeeklyArticlePrompt(source.text, from, dateStr),
     null,
     LLM_TOKENS_WRITER,
     writer,
   );
-  if (article === null) return null;
+  if (draft === null) return null;
+  const article = await inFormat(draft.trim(), writer);
   const outside = linksOutside(article, source.text);
   if (outside.length) warnStep(`[weekly] ${outside.length} link(s) not in the source: ${outside.join(", ")}`);
   const W = WEEKLY_REPORT;
@@ -642,7 +671,7 @@ export async function buildWeeklyReport(
     [W.items(source.items), REPORT_META.sources(W.sources(from, dateStr))],
     utcStr,
   );
-  return { id: "weekly", content: assembleReport("weekly", dateStr, meta, article.trim()) };
+  return { id: "weekly", content: assembleReport("weekly", dateStr, meta, article) };
 }
 
 // ---------------------------------------------------------------------------
