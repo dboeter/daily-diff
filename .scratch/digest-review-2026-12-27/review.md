@@ -24,7 +24,15 @@ The fixes are on the branch `fix/digest-review-2026-12-27`, under the Roadbook t
 | 16      | New "Action required" rows are marked, and the issue shows only those                                                                                                     | T-411      |
 | Low     | Each item fixed, or fixed before the review where it says so                                                                                                              | T-412      |
 
-Still open: how the changed questions and prompts do on real model answers (only tested on saved or written ones), and whether the new feeds answer GitHub's runners. Both cost credits or need a push.
+Tried on 28 December with the real models:
+
+- **Jev, the same-event questions (finding 2).** The five wrongly merged stories stay on the page, and so does the most-voted one. Of the eight right merges tried, six still drop. Two analyses now stay, because the second question finds news of their own: Raschka's "Mistral 5 Architecture Notes" and Willison on Claude 5.6. The answers are the test's fixture, `src/__tests__/fixtures/same-event-2026-12.json`.
+- **Jev, the alert questions (finding 4).** The Redis alert quotes replacing the package signing key, the skills.sh alert removing the skills that came from the attacker's host.
+- **The daily model.** The morning edition for nine December days, and the whole run of 17 and 22 December replayed on recorded data.
+- **Claude Opus.** The Weekly Diff of 21 December, with the prompt before its last change: that article left out all EU and Dutch policy, so the prompt now asks for a section on it.
+- **The feeds.** Every feed answers GitHub's runners except Politico Europe, which refuses with a 403.
+
+Still open: the Weekly Diff's last prompt on Claude Opus. It was tried on the daily model only.
 
 ## Verdict
 
