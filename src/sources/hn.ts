@@ -233,9 +233,12 @@ const BOT_CHECK_TITLE =
 /** Whether a page is a bot check instead of the article it stands for. */
 export const isBotCheck = (html: string): boolean =>
   BOT_CHECK_TITLE.test(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "");
-/** A notice on a page that lets the fetch through, not the article's text. */
+/** A page's request for JavaScript, which is not the article's text. */
+export const ASKS_FOR_SCRIPT =
+  /enable JavaScript|browser supports JavaScript|JavaScript is (?:disabled|required)/i;
+/** Another notice on a page that lets the fetch through. */
 const NOTICE_PARAGRAPH =
-  /^(?:sign up|subscribe)\b|(?:please )?enable JavaScript|browser supports JavaScript|JavaScript is (?:disabled|required)|cookie (?:policy|settings|preferences)|we use cookies|not a robot/i;
+  /^(?:sign up|subscribe)\b|cookie (?:policy|settings|preferences)|we use cookies|not a robot/i;
 
 /**
  * The first paragraphs of a page's article (`<article>`, else `<main>`, else `<body>`: the first
@@ -249,7 +252,10 @@ export function articleOpening(html: string, maxChars = OPENING_MAX_CHARS): stri
   for (const scope of ARTICLE_SCOPES) {
     const paragraphs = [...(page.match(scope)?.[0] ?? "").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
       .map(([, p]) => plainText(p ?? "", Infinity))
-      .filter((p) => p.length >= OPENING_MIN_PARAGRAPH_CHARS && !NOTICE_PARAGRAPH.test(p));
+      .filter(
+        (p) =>
+          p.length >= OPENING_MIN_PARAGRAPH_CHARS && !NOTICE_PARAGRAPH.test(p) && !ASKS_FOR_SCRIPT.test(p),
+      );
     if (paragraphs.length) return plainText(paragraphs.join(" "), maxChars);
   }
   return "";

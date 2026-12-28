@@ -136,6 +136,22 @@ describe("withAdvice", () => {
     expect(lines.map((l) => l.advice)).toEqual([SECURITY.unreadStep, SECURITY.unreadStep]);
   });
 
+  // 28 December's alert linked a tweet: "enable JavaScript or switch to a supported browser" was the step on offer.
+  it("does not take a script's empty page for the article", async () => {
+    const tweet = line("https://twitter.com/a/status/1", "Engineer confirms a trojan in 3 desktop apps");
+    serve({
+      [tweet.url]:
+        "<title>X</title><body><h1>JavaScript is not available.</h1><p>We’ve detected that JavaScript is disabled in this browser. " +
+        "Please enable JavaScript or switch to a supported browser to continue using x.com.</p><p>Something went wrong, " +
+        "but don’t fret — let’s give it another shot.</p></body>",
+    });
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const ask = picks({});
+    const { lines } = await withAdvice([tweet], opts(ask));
+    expect(lines).toEqual([{ ...tweet, advice: SECURITY.unreadStep }]);
+    expect(ask).not.toHaveBeenCalled();
+  });
+
   it("takes no advice from the comments under a text post", async () => {
     const post = "https://news.ycombinator.com/item?id=1";
     const fetched = serve({

@@ -4,7 +4,14 @@
  */
 
 import { plainText } from "../core/rss.ts";
-import { ARTICLE_SCOPES, NOT_ARTICLE, fetchHtml, isBotCheck, metaDescription } from "./hn.ts";
+import {
+  ARTICLE_SCOPES,
+  ASKS_FOR_SCRIPT,
+  NOT_ARTICLE,
+  fetchHtml,
+  isBotCheck,
+  metaDescription,
+} from "./hn.ts";
 
 export interface Sentence {
   /** The last heading above it; "" before the first one. */
@@ -78,13 +85,21 @@ export function parseArticle(html: string): Article {
   };
 }
 
-/** The page at `url` as an article; null (logged) when it cannot be read or has no text. Never throws. */
+/** A page that asks for JavaScript and holds less text than this is empty without it: x.com's had 531 characters. */
+const SHELL_MAX_CHARS = 1_500;
+
+function isScriptShell({ sentences }: Article): boolean {
+  const text = sentences.map((s) => s.text).join(" ");
+  return text.length < SHELL_MAX_CHARS && ASKS_FOR_SCRIPT.test(text);
+}
+
+/** The page at `url` as an article; null (logged) when it cannot be read or has no text of its own. Never throws. */
 export async function readArticle(url: string): Promise<Article | null> {
   let reason = "no text on the page";
   try {
     const html = await fetchHtml(url, ARTICLE_MAX_BYTES);
     const article = html && !isBotCheck(html) ? parseArticle(html) : null;
-    if (article?.sentences.length) return article;
+    if (article?.sentences.length && !isScriptShell(article)) return article;
   } catch (err) {
     reason = err instanceof Error ? err.message : String(err);
   }
