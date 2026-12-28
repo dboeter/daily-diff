@@ -108,17 +108,18 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
   const used = new Set<number>();
   const reasons = new Map<number, string>();
   const perVendor = new Map<string, number>();
-  const vendorsOf = ({ section, ids }: Assignment): (string | null)[] =>
-    section === "data" ? entries.filter((e) => e.section === "data" && ids.includes(e.id)).map(vendorOf) : [];
-  // A story on two platforms is not about the full one alone.
+  const vendorsOf = ({ section, ids }: Assignment): string[] =>
+    section === "data"
+      ? entries.filter((e) => e.section === "data" && ids.includes(e.id)).flatMap((e) => vendorOf(e) ?? [])
+      : [];
+  // A story on two platforms is not about the full one alone. A package or a forum post is no second one.
   function isOverVendorLimit(story: Assignment): boolean {
     const vendors = vendorsOf(story);
-    const isFull = (v: string | null) => v !== null && (perVendor.get(v) ?? 0) >= MAX_STORIES_PER_VENDOR;
-    return vendors.length > 0 && vendors.every(isFull);
+    return vendors.length > 0 && vendors.every((v) => (perVendor.get(v) ?? 0) >= MAX_STORIES_PER_VENDOR);
   }
   function take(story: Assignment): void {
     for (const id of story.ids) used.add(id);
-    for (const v of new Set(vendorsOf(story))) if (v !== null) perVendor.set(v, (perVendor.get(v) ?? 0) + 1);
+    for (const v of new Set(vendorsOf(story))) perVendor.set(v, (perVendor.get(v) ?? 0) + 1);
   }
   function review(candidate: unknown) {
     const checked = assignment(candidate, entries, used);

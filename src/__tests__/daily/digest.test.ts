@@ -753,7 +753,7 @@ describe("the limit per vendor", () => {
     ]);
   });
 
-  it("counts a platform's advisory for it, and three of other packages for no vendor", async () => {
+  describe("with security advisories", () => {
     const names = [
       "Snowflake drivers leak tokens",
       "MLflow skips a check",
@@ -768,11 +768,28 @@ describe("the limit per vendor", () => {
     const all = { ...pages, "data-stack": advisories };
     const [drivers, ...others] = dailyEntries(DATE, all, []).filter((e) => e.place === "Security advisories");
     const story = (e?: { id: number }) => assignment([e!.id], "data");
-    expect(await taken(feature(4), [feature(5), story(drivers), ...others.map(story)], all)).toEqual([
-      "Feature 4",
-      "Feature 5",
-      ...others.map((e) => e.title),
-    ]);
+
+    it("counts a platform's own for it, and three of other packages for no vendor", async () => {
+      expect(await taken(feature(4), [feature(5), story(drivers), ...others.map(story)], all)).toEqual([
+        "Feature 4",
+        "Feature 5",
+        ...others.map((e) => e.title),
+      ]);
+    });
+
+    it("gives a full platform no room for being grouped with a package", async () => {
+      const [mlflow, orjson] = others;
+      const withPackage = (n: number, e?: { id: number }) => ({
+        ...assignment([id(`Feature ${n}`), e!.id], "data"),
+        connection: "The platform ships the package.",
+      });
+      const stories = [feature(2), withPackage(3, orjson), withPackage(4, mlflow)];
+      expect(await taken(feature(1), stories, all)).toEqual([
+        "Feature 1",
+        "Feature 2",
+        `Feature 4 + ${mlflow!.title}`,
+      ]);
+    });
   });
 });
 
