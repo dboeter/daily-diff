@@ -131,8 +131,15 @@ export function publishedBanner(dateStr: string, digestsDir = "digests"): Banner
   }
 }
 
-/** A quoted sentence as Markdown text: a `<host>` or `*.py` in it stays as the source wrote it. */
-const quoted = (text: string): string => cell(text).replace(/[`*<[\]]/g, "\\$&");
+/**
+ * A link, or a character that Markdown would take out of a text. A link stays whole. So does a name with an
+ * underscore inside, which is no emphasis: `neutralizeGitHubRefs` has to recognize "acme/my_repo#12".
+ */
+const LINK_OR_MARKUP = /https?:\/\/\S+|[\\`*~<[\]]|&(?=#?\w+;)|_(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])_/gu;
+
+/** A source's text as Markdown that shows it as written, "__pycache__" and "C:\.data\*.exe" too. */
+const quoted = (text: string): string =>
+  cell(text.replace(LINK_OR_MARKUP, (found) => (found.length > 1 ? found : `\\${found}`)));
 
 /**
  * The banner as Markdown: one blockquote, a paragraph per line; "" without lines. A blockquote, as
@@ -143,7 +150,7 @@ export function renderBanner(lines: BannerLine[]): string {
   return lines
     .map((l) => {
       const facts = [
-        `[${cell(l.title).replace(/[[\]]/g, "")}](${linkUrl(l.url)})`,
+        `[${quoted(l.title.replace(/[[\]]/g, ""))}](${linkUrl(l.url)})`,
         cell(l.source),
         l.date,
       ].join(" · ");

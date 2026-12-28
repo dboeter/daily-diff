@@ -246,6 +246,36 @@ describe("withBanner", () => {
     );
   });
 
+  /** A page's text as a reader sees it. */
+  const shownText = (md: string): string =>
+    parse(md, { async: false })
+      .replace(/<[^>]+>/g, "")
+      .replace(/&(lt|gt|quot|#39|amp);/g, (e) => ENTITIES[e] ?? e);
+  const ENTITIES: Record<string, string> = {
+    "&lt;": "<",
+    "&gt;": ">",
+    "&quot;": '"',
+    "&#39;": "'",
+    "&amp;": "&",
+  };
+
+  it.each([
+    "Delete the __pycache__ folder and check __init__.py for _hidden_ code.",
+    "Delete C:\\.data\\*.exe, \\\\share\\_run and ~~/old~~.",
+    "Remove `*.py` for <host> | **all** hosts.",
+  ])("shows a title and a quote as the source wrote them: %s", (text) => {
+    const md = renderBanner([{ ...lines[0]!, title: text, advice: SECURITY.step(text) }]);
+    expect(shownText(md).trim()).toBe(`🚨 ${text} · wiz.io · 2026-11-22${SECURITY.step(text)}`);
+  });
+
+  it("leaves a link in a quote whole, and an underscore inside a name as it is", () => {
+    // `acme/my_repo#12` would else pass `neutralizeGitHubRefs` and link that repository's issue.
+    const advice = "Read https://docs.example.com/~team/_next/a_b for acme/my_repo#12.";
+    const md = renderBanner([{ ...lines[0]!, advice }]);
+    expect(md).toContain(advice);
+    expect(parse(md, { async: false })).toContain('href="https://docs.example.com/~team/_next/a_b"');
+  });
+
   it("leaves a page as it is without a banner line", () => {
     const p = page("AI Agents", "## Highlights\n\n- One.\n");
     expect(renderBanner([])).toBe("");
@@ -285,6 +315,13 @@ describe("the web UI's search", () => {
       ]),
     );
     expect(context.lines!(two).map((l) => l.text)).not.toContain(">");
+  });
+
+  it("finds a quote as the page shows it", () => {
+    const quote = "Delete __pycache__, *.pyc and `node_modules` for <host> in C:\\_run\\.";
+    const line = { ...bannerLine(story("hn:1"), "ai_tool"), advice: quote };
+    const md = withBanner(page("AI Agents", "## Highlights\n\n- One.\n"), renderBanner([line]));
+    expect(context.lines!(md).map((l) => l.text)).toContainEqual(expect.stringContaining(quote));
   });
 });
 

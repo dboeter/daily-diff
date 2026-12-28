@@ -976,18 +976,18 @@ function searchLines(md, report) {
     }
     if (isRow(raw) && (isHeaderRule(raw) || isHeaderRule(body[i + 1] ?? ''))) return;
     for (const part of isRow(raw) ? raw.split('|') : [raw]) {
-      // The page shows inline code as written (`https://<host>/api` keeps its <host>), so each
-      // code span is set aside while link targets, tags and emphasis marks are removed. A tag
-      // opens with a letter: "<20% to >85%" is text.
-      const codes = [];
+      // The page shows inline code as written (`https://<host>/api` keeps its <host>) and an escaped
+      // character without its backslash, so each is set aside while link targets, tags and emphasis
+      // marks are removed. A tag opens with a letter: "<20% to >85%" is text.
+      const kept = [];
       const text = part
-        .replace(/`([^`]*)`/g, (_, code) => `\u0000${codes.push(code) - 1}\u0000`)
+        .replace(/\\([!-/:-@[-`{-~])|`([^`]*)`/g, (_, mark, code) => `\u0000${kept.push(mark ?? code) - 1}\u0000`)
         .replace(/!?\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
         .replace(/<br\s*\/?>/gi, ' ')
         .replace(/<\/?[a-zA-Z][^>]*>/g, '')
         .replace(/(\*{1,3})(?=\S)([^*]*?\S)\1/g, '$2')
         .replace(/\*\*/g, '')
-        .replace(/\u0000(\d+)\u0000/g, (_, n) => codes[n])
+        .replace(/\u0000(\d+)\u0000/g, (_, n) => kept[n])
         // The list marker, and the going-away sign the page shows as a label.
         .replace(/^\s*(#{1,6}|[-*>]|\d+\.)\s+(− )?/, '')
         .trim();

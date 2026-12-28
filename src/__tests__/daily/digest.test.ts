@@ -315,6 +315,8 @@ describe("dailyEntries", () => {
     "Remove the skills installed from *.surge.sh.",
     "Delete `*.py` and **all** hooks in <home>/.agents [sic].",
     "Turn off TLS_RSA_* ciphers, or set a|b.",
+    "Delete the __pycache__ folder, C:\\.data\\*.exe and ~~/old~~.",
+    "Search your logs with grep 'evil\\|malware'.",
   ])("gives the editor an alert's quote as the source wrote it: %s", (sentence) => {
     const advice = SECURITY.step(sentence);
     const alert = { id: "hn:1", title: "Keys leaked", url: "https://s.example/x", source: "socket.dev" };
@@ -331,6 +333,7 @@ describe("plainText", () => {
     ["Blocks *.surge.sh and *.vercel.app.", "Blocks *.surge.sh and *.vercel.app."],
     ["Drops TLS_RSA_* and ECDHE_* ciphers.", "Drops TLS_RSA_* and ECDHE_* ciphers."],
     ["Five \\*stars\\* in \\[brackets\\](x), a\\|b.", "Five *stars* in [brackets](x), a|b."],
+    ["A table's `a\\|b` and *c\\|d*.", "A table's `a|b` and c|d."],
     ["[A `link`](https://a.example/x) and https://b.example.", "A `link` and"],
   ])("takes out Markdown, and no star that is text: %s", (markdown, text) => {
     expect(plainText(markdown)).toBe(text);
