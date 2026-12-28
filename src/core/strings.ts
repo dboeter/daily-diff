@@ -556,8 +556,10 @@ export const TRENDS_FACTS = {
     `the median project's stars grew ${median} ${window}; ${except}`,
   quietNoGain: (window: string) => `no project compared there gained stars ${window}`,
   quietLowGain: (min: number, window: string) => `no project compared there gained ${min} stars ${window}`,
-  quietExcept: (floor: string, rows: string) => `the only ones that grew ${floor} or more: ${rows}`,
-  quietNone: (floor: string, row: string) => `none grew ${floor} or more; largest gain: ${row}`,
+  quietExcept: (floor: string, rows: string) =>
+    `of the projects listed, only these grew ${floor} or more: ${rows}`,
+  quietNone: (floor: string, row: string) =>
+    `none of the projects listed grew ${floor} or more; largest gain: ${row}`,
   quiet: (half: string, parts: string) => `QUIET: ${half}: ${parts}`,
   quietTables: (tables: string) =>
     `groups where little moved (other groups gained more, so never "elsewhere"): ${tables}`,
