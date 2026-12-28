@@ -42,7 +42,6 @@ import {
   type LineKind,
   type SameItem,
 } from "../core/lines.ts";
-import { isMakerPage } from "../sources/labs.ts";
 import {
   linkKey,
   siteOf,
@@ -152,9 +151,9 @@ export interface PairAnswers {
 }
 
 /**
- * The likelier answer decides, without a minimum: of December 2026's pairs, a line with news of its own got
- * at most 0.39 on `same_report` and a repeat at least 0.55. Throws on an unexpected shape, so the call
- * counts as failed.
+ * The likelier answer decides, without a minimum: of December 2026's pairs, no line with news of its own
+ * got over 0.39 on `same_report`, and nine of the eleven repeats got 0.55 or more; the other two stay.
+ * Throws on an unexpected shape, so the call counts as failed.
  */
 function pairDecision(answers: PairAnswers): { repeat: boolean } {
   const choice = answers?.adds?.choice;
@@ -290,19 +289,18 @@ const isSameLink = (item: Pick<Earlier, "kind" | "url">, e: Pick<Earlier, "kind"
  * `item`'s `earlier` list: the candidates that are no copy of it (its id, or a story on its link),
  * trimmed to the SAME_EVENT_MAX_EARLIER most similar (`mostSimilar`, rarity over `corpus`), most
  * similar first; a line of another kind on its link (`isSameLink`) heads it, and makes it a repeat
- * unasked. The maker's own page on a model has no OpenRouter listing in its list: from 14 to 22 December
- * 2026 the listings took the place of the announcements of DeepSeek, Mistral, Google and Anthropic.
+ * unasked. Only another listing has an OpenRouter listing in its list, which gives a price and no news:
+ * of the eight stories of December 2026 that Jev took for one, seven were the maker's own page and one a review.
  */
 function earlierFor(item: Judged, candidates: Earlier[], corpus: string[]): Earlier[] {
   const own = linkKey(item.url);
-  const fromMaker = isMakerPage(item.url);
   const linked = candidates.find((e) => e.id !== item.id && isSameLink(item, e));
   const others = candidates.filter(
     (e) =>
       e.id !== item.id &&
       e !== linked &&
       !(areCopies(item, e) && linkKey(e.url) === own) &&
-      !(fromMaker && e.kind === "openrouter_model"),
+      (e.kind !== "openrouter_model" || item.kind === "openrouter_model"),
   );
   const similar = mostSimilar(prefilterText(item), others, prefilterText, corpus).map((c) => c.item);
   return linked ? [linked, ...similar].slice(0, SAME_EVENT_MAX_EARLIER) : similar;

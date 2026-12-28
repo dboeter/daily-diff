@@ -417,7 +417,7 @@ describe("saved verdicts", () => {
   });
 });
 
-describe("the maker's own page and OpenRouter's listing of the model", () => {
+describe("a model's news and OpenRouter's listing of it", () => {
   const listing = shown(
     "openrouter:anthropic/claude-opus-5.6",
     "openrouter_model",
@@ -425,19 +425,56 @@ describe("the maker's own page and OpenRouter's listing of the model", () => {
   );
 
   it.each([
-    ["Opus 5.6 and Sonnet 5.6", "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"],
-    ["Claude Opus 5.6 on the API", "https://api-docs.deepseek.com/updates/"],
-  ])("keeps the maker's page: %s", async (title, url) => {
+    ["the maker's page", "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"],
+    ["the maker's page on Hugging Face", "https://huggingface.co/Qwen/Qwen4-35B-A3B"],
+    ["a news site", "https://news.example.com/opus"],
+  ])("keeps %s beside the listing", async (_name, url) => {
     const ask = answers(0.9, listing.title);
-    const check = await spotted(story("hn:5", title, { url }), [listing], ask);
+    const check = await spotted(story("hn:5", "Claude Opus 5.6 is out", { url }), [listing], ask);
     expect(ask).not.toHaveBeenCalled();
     expect(check.repeats).toEqual([]);
   });
 
-  it("still drops another site's story on the launch", async () => {
-    const row = story("hn:6", "Claude Opus 5.6 is out", { url: "https://notanthropic.com/opus" });
-    const check = await spotted(row, [listing], withPairAnswer(answers(0.9, listing.title)));
-    expect(check.repeats).toEqual([row]);
+  it("never leaves the listing alone: of two stories on the launch, the higher one stays", async () => {
+    const report = story("hn:6", "Claude Opus 5.6 is out", { points: 900 });
+    const page = story("hn:7", "Claude Opus 5.6", { url: "https://www.anthropic.com/claude-opus-5-6" });
+    // The report repeats the listing, and the page the report.
+    const namesTheOther: AskJev = async (state) => {
+      const { title, earlier } = state as { title: string; earlier: { title: string }[] };
+      return answers(0.9, title === page.title ? report.title : listing.title)({ earlier }, {}, "");
+    };
+    const check = await dropSameDayRepeats(
+      [],
+      (removed) => {
+        const rows = [report, page].filter((s) => !removed.has(s.id));
+        return { selection: rows, shown: rows };
+      },
+      {
+        apiKey: "k",
+        cache: { items: {} },
+        dateStr: DATE,
+        ask: withPairAnswer(namesTheOther),
+        above: [listing],
+      },
+    );
+    expect(check.selection).toEqual([report]);
+    expect(check.of.get(page.id)?.id).toBe(report.id);
+  });
+
+  it("still drops a second listing of the model", async () => {
+    const second = {
+      ...shown("openrouter:anthropic/claude-opus-5.6-fast", "openrouter_model", "Claude Opus 5.6 Fast"),
+      page: "ai-models",
+      label: "OpenRouter",
+    };
+    const check = await dropLineRepeats([second], {
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask: withPairAnswer(answers(0.9, listing.title)),
+      earlierDays: [{ ...listing, day: "2026-12-23" }],
+    });
+    expect(check.kept).toEqual([]);
   });
 
   it("keeps a lab post when an earlier day showed the listing", async () => {

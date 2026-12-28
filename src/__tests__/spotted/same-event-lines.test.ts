@@ -362,9 +362,9 @@ describe("dropLineRepeats: the Tracked lines", () => {
 });
 
 describe("the story steps against the Tracked lines", () => {
-  it("OpenRouter row × Spotted story: the story goes, the row it repeats is named", async () => {
+  it("lab post × Spotted story: the story goes, the row it repeats is named", async () => {
     const row = lineEarlier(
-      line("openrouter:minimax/minimax-m4", "openrouter_model", "MiniMax: MiniMax M4", {
+      line("lab:minimax-m4", "lab_post", "MiniMax M4", {
         page: "ai-models",
         description: "open-weight natively multimodal mixture-of-experts model",
       }),
@@ -430,9 +430,9 @@ describe("the story steps against the Tracked lines", () => {
     expect(check.of.get(post.id)?.id).toBe(release.id);
   });
 
-  it("Spotted story × an earlier day's OpenRouter row: the fresh story leaves the pool", async () => {
+  it("Spotted story × an earlier day's lab post: the fresh story leaves the pool", async () => {
     const row: Earlier = {
-      ...lineEarlier(line("openrouter:qwen/qwen4-35b-a3b", "openrouter_model", "Qwen: Qwen4 35B A3B")),
+      ...lineEarlier(line("lab:qwen4-35b-a3b", "lab_post", "Qwen4 35B A3B")),
       day: "2026-12-05",
     };
     const fresh = story("hn:3", "Qwen4-35B-A3B");
