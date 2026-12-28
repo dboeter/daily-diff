@@ -69,7 +69,7 @@ function questionsOf({ affected, step }: Candidates): object {
       ? {
           affected: {
             type: "choice",
-            instructions: `${OPTIONS_ARE} Which sentence best lets a reader tell whether the event can hit them: what they installed, run, use or did?`,
+            instructions: `${OPTIONS_ARE} Which sentence best lets a reader tell whether the event can hit them: what they installed, run, use or did? A sentence that does not say which product or action it is about is no answer.`,
             criteria: {
               ...affected,
               [NO_SENTENCE]: {
@@ -88,7 +88,7 @@ function questionsOf({ affected, step }: Candidates): object {
       ? {
           step: {
             type: "choice",
-            instructions: `${OPTIONS_ARE} Which sentence tells a reader who may be hit what to do first?`,
+            instructions: `${OPTIONS_ARE} Which sentence tells a reader who may be hit what to do because of this event? Choose a step that undoes or prevents its harm, such as replacing a key, removing a package, updating to a fixed version or not opening something, over advice that always holds, such as multi-factor authentication. Choose one a reader can follow without the rest of the page.`,
             criteria: {
               ...step,
               [NO_SENTENCE]: {
@@ -128,9 +128,18 @@ function pickedText(answer: ChoiceAnswer | undefined, from: Record<string, Sente
   return sentence.text;
 }
 
+/**
+ * Under this the choice is spread over sentences on different products: on 2026-12-28 Jev picked "Vulnerable
+ * in 3.34.14", said of one of three editors, at 0.12. The step has no such bar: the sentences it is spread
+ * over ask for the same thing.
+ */
+const MIN_AFFECTED_CONFIDENCE = 0.3;
+
 function quotedOf(answers: AdviceAnswers, { affected, step }: Candidates): Quoted {
+  const who = pickedText(answers.affected, affected);
   const quoted = {
-    affected: pickedText(answers.affected, affected),
+    // An entry written by hand may have the choice alone.
+    affected: (answers.affected?.confidence ?? 1) >= MIN_AFFECTED_CONFIDENCE ? who : null,
     step: pickedText(answers.step, step),
   };
   return quoted.affected === quoted.step ? { ...quoted, affected: null } : quoted;

@@ -89,6 +89,19 @@ describe("withAdvice", () => {
     expect(lines[0]!.advice).toBe(`${SECURITY.affected(MAY_BE_INFECTED)} ${SECURITY.step(CHECK_SKILLS)}`);
   });
 
+  it("leaves out who is affected when Jev is unsure which sentence says so", async () => {
+    // 28 December: "Vulnerable in 3.34.14", about one of three editors, was picked at 0.12.
+    serve(PAGES);
+    const sure = picks({ affected: MAY_BE_INFECTED, step: CHECK_SKILLS });
+    const ask: AskJev = async (state, questions, key) => {
+      const { model, answers } = await sure(state, questions, key);
+      const { affected, step } = answers as Record<"affected" | "step", object>;
+      return { model, answers: { affected: { ...affected, confidence: 0.12 }, step } };
+    };
+    const { lines } = await withAdvice([jfrog], opts(ask));
+    expect(lines[0]!.advice).toBe(SECURITY.step(CHECK_SKILLS));
+  });
+
   it("quotes a sentence that answers both questions once", async () => {
     serve(PAGES);
     const { lines } = await withAdvice([redis], opts(picks({ affected: REPLACE_KEY, step: REPLACE_KEY })));
