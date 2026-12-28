@@ -1541,7 +1541,7 @@ describe("buildDataReport", () => {
     const table = content.slice(at("## Action required"), at("## Databricks"));
     expect(table).toContain("| Date | Item | Platform | What to do |");
     expect(table).toContain(
-      "| 2026-11-19 | [Retirement: legacy runtime](https://example.com/dbx-old) | Azure Databricks | Retiring soon. |\n| 2026-12-01 | [Old retirement](https://example.com/saved) | Microsoft Fabric | Move to Fabric IQ. |",
+      "| 2026-11-19 | 🆕 [Retirement: legacy runtime](https://example.com/dbx-old) | Azure Databricks | Retiring soon. |\n| 2026-12-01 | [Old retirement](https://example.com/saved) | Microsoft Fabric | Move to Fabric IQ. |",
     );
     expect(table).not.toContain("Gone");
     // Today's summary is saved with the end date, for the later report days.

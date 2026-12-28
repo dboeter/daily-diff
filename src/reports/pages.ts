@@ -1338,7 +1338,7 @@ async function buildDataPage(
     actions[i.id] = { ...actions[i.id]!, summary: summary === "—" ? summaryText(new Map(), i) : summary };
   }
   const urgent = urgentActions(actions, dateStr);
-  const actionTable = renderVendorActions(actions, dateStr);
+  const actionTable = renderVendorActions(actions, dateStr, new Set(items.map((i) => i.id)));
   const repo = (key: DataSectionKey) => {
     const r = repos.find((s) => s.key === key);
     return { activities: r?.activities ?? [], summary: r?.summary ?? "" };

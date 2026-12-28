@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { publishIssues } from "../../cli/publish-issues.ts";
+import { dayIssues, publishIssues } from "../../cli/publish-issues.ts";
 import { DAILY_EDITION, reportIssueTitle } from "../../core/strings.ts";
 
 const NEWEST = "2026-12-21";
@@ -45,6 +45,37 @@ function stubGitHub(titles: string[]): string[] {
   });
   return writes;
 }
+
+describe("dayIssues", () => {
+  const HEAD =
+    "## Action required\n\n| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |\n";
+  const open = (n: number) =>
+    `| 2027-0${n}-01 | [Old ${n}](https://x/${n}) | Azure Databricks | Migrate. |\n`;
+  const fresh =
+    "| 2027-03-15 | 🆕 [14-day tokens](https://x/tokens) | Azure Databricks | Check the scripts. |\n";
+  const page = (rows: string) =>
+    `# Data Platforms\n\n## Highlights\n\n- H.\n\n---\n\n${HEAD}${rows}\n---\n\n## Databricks\n\n| Date | Item |\n`;
+  const issueOf = (rows: string) => {
+    fs.writeFileSync(path.join(digests, NEWEST, "data-platforms.md"), page(rows));
+    return dayIssues(NEWEST, digests).find((i) => i.id === "data-platforms")!.body;
+  };
+  const link = (n: number) =>
+    `Dates reported earlier are on the page: [all ${n} open dates](https://dboeter.github.io/daily-diff/#2026-12-21/data-platforms).\n`;
+
+  it("shows only the new rows of Action required, and links the page for all of them", () => {
+    expect(issueOf(open(1) + fresh + open(4))).toBe(page("ROWS").replace("ROWS", `${fresh}\n${link(3)}`));
+  });
+
+  it("has the link alone on a day without a new row", () => {
+    expect(issueOf(open(1) + open(4))).toBe(page("").replace(HEAD, `## Action required\n\n${link(2)}`));
+  });
+
+  it("keeps a table of which every row is new, and a page without the section", () => {
+    expect(issueOf(fresh)).toBe(page(fresh));
+    fs.writeFileSync(path.join(digests, NEWEST, "data-platforms.md"), "## Databricks\n");
+    expect(dayIssues(NEWEST, digests).find((i) => i.id === "data-platforms")!.body).toBe("## Databricks\n");
+  });
+});
 
 describe("publishIssues", () => {
   it("opens an issue for a page of the newest day that has none", async () => {

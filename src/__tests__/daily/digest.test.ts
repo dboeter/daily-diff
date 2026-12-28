@@ -182,6 +182,11 @@ describe("dailyEntries", () => {
     expect(entriesOf(PAGES).some((e) => e.title === "Storage API v1beta1")).toBe(false);
   });
 
+  it("reads the name of a new action without its marker", () => {
+    const page = `## Action required\n\n| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |\n| 2026-12-18 | 🆕 [Old tokens](https://docs.example/tokens) | Azure Databricks | Rotate the tokens. |\n`;
+    expect(entriesOf({ "data-platforms": page })).toMatchObject([{ title: "Old tokens", attention: true }]);
+  });
+
   it("offers an action again 60, 30 and 3 days before its date", () => {
     const page = `## Action required\n\n| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |\n| 2027-03-15 | [14-day tokens](https://docs.example/tokens) | Azure Databricks | Check the pipelines: new tokens will expire. |\n`;
     const on = (date: string) => dailyEntries(date, { "data-platforms": page }, []);

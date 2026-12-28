@@ -879,13 +879,19 @@ export function renderReleaseTable(rows: Numbered<ReleaseRow>[], summaries: Map<
  * The data report's Action required section: the open end dates (on or after
  * `dateStr`), nearest first. Empty when none is open.
  */
-export function renderVendorActions(actions: Record<string, VendorAction>, dateStr: string): string {
-  const rows = Object.values(actions)
-    .filter((a) => a.date >= dateStr)
-    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title))
+export function renderVendorActions(
+  actions: Record<string, VendorAction>,
+  dateStr: string,
+  /** The ids of the notes this report shows for the first time: their rows are marked. */
+  newIds: ReadonlySet<string> = new Set(),
+): string {
+  const rows = Object.entries(actions)
+    .filter(([, a]) => a.date >= dateStr)
+    .sort(([, a], [, b]) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title))
     .map(
-      (a) =>
-        `| ${a.date} | [${vendorTitleLabel(a.title)}](${cell(a.link)}) | ${cell(a.source)} | ${cell(a.summary ?? "—")} |`,
+      ([id, a]) =>
+        `| ${a.date} | ${newIds.has(id) ? `${DATA_REPORT.newMarker} ` : ""}[${vendorTitleLabel(a.title)}](${cell(a.link)}) | ` +
+        `${cell(a.source)} | ${cell(a.summary ?? "—")} |`,
     );
   return rows.length
     ? `## ${DATA_REPORT.actionHeading}\n\n${DATA_REPORT.actionTableHeader}\n${rows.join("\n")}`

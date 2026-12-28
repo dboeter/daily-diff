@@ -170,7 +170,12 @@ function rowDraft(line: string, header: string[], at: Place): Draft | null {
   const text = plainText(column(PROSE));
   const item = column(ITEM_COLUMNS).replace(ALSO_TAIL, "");
   if (!item || !text || text === NO_TEXT) return null;
-  const markers = [DATA_REPORT.deprecationMarker, DATA_REPORT.aiMarker, SECURITY.marker.trim()];
+  const markers = [
+    DATA_REPORT.newMarker,
+    DATA_REPORT.deprecationMarker,
+    DATA_REPORT.aiMarker,
+    SECURITY.marker.trim(),
+  ];
   const name = markers.reduce((t, m) => t.replace(m, ""), plainText(item)).trim();
   const stage = column(["Stage"]);
   const url = firstUrl(item, pageRoute(at.date, at.page));

@@ -412,6 +412,11 @@ export const DATA_REPORT = {
   /** Code-rendered after Highlights: the open end dates of reported deprecations. */
   actionHeading: "Action required",
   actionTableHeader: "| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |",
+  /** Before the link of an Action required row that the page shows for the first time. */
+  newMarker: "🆕",
+  /** Under the new rows, or alone without one, in the page's issue. */
+  openActions: (count: number, url: string) =>
+    `Dates reported earlier are on the page: [all ${count} open dates](${url}).`,
   /** Code-rendered after Action required: new advisories for the packages of config.yml `data.advisories`. */
   advisoryHeading: "Security advisories",
   advisoryTableHeader: "| Date | Item | Severity | What to do |\n| :--- | :--- | :--- | :--- |",

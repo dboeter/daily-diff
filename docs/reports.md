@@ -46,7 +46,7 @@ The data repos add a **Releases this week** table of stable releases from the la
 
 ## Archive
 
-Every day stays under [`digests/`](../digests/) and in the web UI. Issues use report labels (`agents`, `models`, `policy`, `data`, `data-stack`, `trends`, `weekly`), and the morning edition's uses `daily`; each run closes earlier-day issues (Trends and Weekly Diff stay open until the next Monday), leaving issues without a digest label and pull requests alone.
+Every day stays under [`digests/`](../digests/) and in the web UI. Issues use report labels (`agents`, `models`, `policy`, `data`, `data-stack`, `trends`, `weekly`), and the morning edition's uses `daily`. The Data Platforms issue lists only the new dates of Action required and links the page for the rest. Each run closes earlier-day issues (Trends and Weekly Diff stay open until the next Monday), leaving issues without a digest label and pull requests alone.
 
 On 2026-12-13 four page ids changed: `ai-data` → `data-platforms`, `ai-policy` → `policy`, `ai-trends` → `trends`, `ai-weekly` → `weekly`. Earlier days keep old file names and JSON keys; old links, feeds and MCP report types still reach the pages.
 

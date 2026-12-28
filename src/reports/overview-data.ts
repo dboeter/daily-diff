@@ -179,7 +179,8 @@ function parseDailyPage(markdown: string, digestDate: string, page: ReportId): P
       const isAction = section === DATA_REPORT.actionHeading;
       const cells = splitTableCells(raw);
 
-      // Action required and the stealth table are standing tables of carried rows: only a 🆕 stealth row is new.
+      // Action required and the stealth table are standing tables of carried rows: only a 🆕 stealth row
+      // counts, as a 🆕 action has a row in its vendor's table too.
       const isStealth = section === STEALTH_SECTION.title;
       const statusIdx = tableHeaders.indexOf("Status");
       const isNewStealth = isStealth && (cells[statusIdx] ?? "").trim() === STEALTH_SECTION.isNew;

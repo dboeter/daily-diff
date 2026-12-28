@@ -72,7 +72,7 @@ A digest generator for data & AI, in two equal halves: it turns releases, vendor
 
 ### Trending
 
-**New**: an item that first appeared recently, marked 🆕. _Avoid_: Fresh, hot (for an existing item).
+**New**: an item that first appeared recently, marked 🆕; in Action required, a date the page shows for the first time. _Avoid_: Fresh, hot (for an existing item).
 
 **Rising**: an existing item whose usage jumped recently; not New. _Avoid_: New, trending (for momentum alone).
 

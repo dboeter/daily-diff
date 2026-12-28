@@ -1,6 +1,6 @@
 /**
- * Publishes a digest day's pages and morning edition as GitHub Issues, from the files in `digests/<date>/`. Apart from the
- * pipeline (`pnpm start`), which only writes files, so a run can be reviewed before it is published.
+ * Publishes a digest day's pages and morning edition as GitHub Issues, from the files in `digests/<date>/`.
+ * Apart from the pipeline (`pnpm start`), which only writes files, so a run can be reviewed before it is published.
  *
  * Usage: pnpm publish-issues [YYYY-MM-DD]   (default: the newest digest day)
  *
@@ -15,6 +15,7 @@ import { pathToFileURL } from "node:url";
 import { createGitHubIssue, editGitHubIssue } from "../core/github.ts";
 import {
   DAILY_EDITION,
+  DATA_REPORT,
   LIVE_REPORT_IDS,
   REPORTS,
   reportFileIds,
@@ -46,6 +47,25 @@ function editionIssue(day: string, daily: string): DayIssue {
   };
 }
 
+/**
+ * Data Platforms with only the new rows of its Action required table, and a link to the page for the
+ * others: the open rows were 31 to 86% of the words of an issue, on five of the days of 2026-12-14 to
+ * 12-27 without a new one.
+ */
+function withNewActionsOnly(page: string, day: string): string {
+  const lines = page.split("\n");
+  const heading = lines.indexOf(`## ${DATA_REPORT.actionHeading}`);
+  if (heading === -1) return page;
+  const separator = lines.findIndex((l, i) => i > heading && /^\| :?-/.test(l));
+  const past = lines.findIndex((l, i) => i > separator && !l.startsWith("|"));
+  const rows = lines.slice(separator + 1, past);
+  const fresh = rows.filter((r) => r.includes(`| ${DATA_REPORT.newMarker} [`));
+  if (fresh.length === rows.length) return page;
+  const table = fresh.length ? [...lines.slice(heading + 1, separator + 1), ...fresh] : [];
+  const all = DATA_REPORT.openActions(rows.length, `${resolvePagesUrl()}/#${day}/data-platforms`);
+  return [...lines.slice(0, heading + 1), ...table, "", all, ...lines.slice(past)].join("\n");
+}
+
 /** A day's issues: its pages in reading order, then its morning edition, so the newest issue is the edition. */
 export function dayIssues(day: string, digestsDir = "digests"): DayIssue[] {
   const pages = LIVE_REPORT_IDS.flatMap((id): DayIssue[] => {
@@ -53,7 +73,8 @@ export function dayIssues(day: string, digestsDir = "digests"): DayIssue[] {
       .map((name) => path.join(digestsDir, day, `${name}.md`))
       .find((f) => fs.existsSync(f));
     if (!file) return [];
-    const body = fs.readFileSync(file, "utf8");
+    const page = fs.readFileSync(file, "utf8");
+    const body = id === "data-platforms" ? withNewActionsOnly(page, day) : page;
     return [{ id, titles: reportIssueTitles(id, day), body, label: REPORTS[id].label }];
   });
   const daily = readDaily(day, digestsDir);
