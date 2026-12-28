@@ -315,18 +315,32 @@ describe("fetchSiteContent", () => {
     ]);
   });
 
-  it("fails the fetch when every sub-sitemap fails, and leaves the state as it was", async () => {
+  it("fails the fetch when every sub-sitemap fails, and leaves the state of earlier days as it was", async () => {
     const state = emptyState();
     state.openai.seenUrls = { "https://openai.com/index/a": "seen" };
     serveSubSitemaps({ research: ["/index/b"] });
     await fetchSiteContent("openai", state, "2026-10-23");
     const before = structuredClone(state);
     serveSubSitemaps({});
-    expect(await fetchSiteContent("openai", state, "2026-10-23")).toMatchObject({
+    expect(await fetchSiteContent("openai", state, "2026-10-24")).toMatchObject({
       fetchSuccess: false,
       newItems: [],
     });
     expect(state).toEqual(before);
+  });
+
+  it("lists the day's new posts the next day when a re-run failed, whose page replaced theirs", async () => {
+    const state = emptyState();
+    state.openai.seenUrls = { "https://openai.com/index/a": "seen" };
+    const served = { research: ["/index/b"], release: ["/index/a"] };
+    const b = ["https://openai.com/index/b"];
+    serveSubSitemaps(served);
+    expect(newUrls(await fetchSiteContent("openai", state, "2026-10-23"))).toEqual(b);
+    serveSubSitemaps({});
+    expect(newUrls(await fetchSiteContent("openai", state, "2026-10-23"))).toEqual([]);
+    serveSubSitemaps(served);
+    expect(newUrls(await fetchSiteContent("openai", state, "2026-10-24"))).toEqual(b);
+    expect(newUrls(await fetchSiteContent("openai", state, "2026-10-25"))).toEqual([]);
   });
 });
 

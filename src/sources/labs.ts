@@ -457,7 +457,8 @@ export function saveLabsState(state: LabsState): void {
 
 /**
  * One site's new pages: URLs not seen before, or new on an earlier run of the
- * same UTC day. Never throws: a failed fetch is an empty result with `fetchSuccess: false`.
+ * same UTC day. Never throws: a failed fetch is an empty result with `fetchSuccess: false`, and makes that
+ * earlier run's URLs unseen, since this run's page replaces the one that listed them.
  */
 export async function fetchSiteContent(
   site: LabSite,
@@ -468,6 +469,8 @@ export async function fetchSiteContent(
     return await fetchSite(site, state, dateStr);
   } catch (err) {
     console.error(`  [labs/${site}] fetch failed: ${err}`);
+    const { newOn, seenUrls } = state[site];
+    if (newOn?.date === dateStr) for (const url of newOn.urls) delete seenUrls[url];
     const empty = { isFirstRun: false, newItems: [], totalDiscovered: 0, fetchSuccess: false };
     return { site, ...empty };
   }

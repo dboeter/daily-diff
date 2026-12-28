@@ -120,6 +120,7 @@ describe("Anthropic's launch pages and changelog", () => {
   it.each([
     ["an entry's page", entryUrl("structured-outputs-v2"), [entryUrl("claude-opus-5-6-data-retention")]],
     ["the changelog", "https://claude.com/changelog/rss.xml", []],
+    ["the sitemap", "https://www.anthropic.com/sitemap.xml", []],
   ])("lists an entry again after a re-run of the day on which %s failed", async (_name, url, left) => {
     const kept = [entryUrl("structured-outputs-v2"), entryUrl("claude-opus-5-6-data-retention")];
     for (const next of ["2026-12-22", "2026-12-23"]) {
