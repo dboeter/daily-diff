@@ -1,9 +1,10 @@
 /**
- * Fetches every feed in config.yml's `data.feeds` and `data.community` from
- * wherever it runs and prints, per feed, the HTTP outcome and the item count,
- * so a source that answers 403 to GitHub Actions (Substack did, for Policy
- * Watch) is found before the digest builds on it. Run from Actions by the
- * "Check feeds" workflow (`workflow_dispatch`); locally: `pnpm feeds:check`.
+ * Fetches every feed in config.yml's `data.feeds`, `data.community` and
+ * `policy.feeds` from wherever it runs and prints, per feed, the HTTP outcome
+ * and the item count, so a source that answers 403 to GitHub Actions (Substack
+ * did, for Policy Watch) is found before the digest builds on it. Run from
+ * Actions by the "Check feeds" workflow (`workflow_dispatch`); locally:
+ * `pnpm feeds:check`.
  *
  * Exit 1 when any feed failed or returned no item, so the Actions run shows
  * red; the per-feed lines (and `$GITHUB_STEP_SUMMARY`, when set) say which.
@@ -13,7 +14,7 @@
 import fs from "node:fs";
 import { loadConfig } from "../core/config.ts";
 import { fetchOk } from "../core/http.ts";
-import { parseFeedItems } from "../core/rss.ts";
+import { fetchRssFeed } from "../core/rss.ts";
 
 interface Check {
   list: string;
@@ -23,11 +24,12 @@ interface Check {
   items: number | null;
 }
 
-async function check(list: string, name: string, url: string): Promise<Check> {
+/** `feed` false: a vendor page with its own parser (Snowflake), of which only a non-empty body can be checked. */
+async function check(list: string, name: string, url: string, feed = true): Promise<Check> {
   try {
-    const text = await (await fetchOk(url)).text();
-    // The vendor pages (Snowflake, BigQuery) are not RSS/Atom: a non-empty body counts.
-    const items = /<(?:item|entry)[\s>]/.test(text) ? parseFeedItems(text).length : text.trim() ? 1 : 0;
+    const items = feed
+      ? (await fetchRssFeed(url)).length
+      : Number(!!(await (await fetchOk(url)).text()).trim());
     return { list, name, url, status: "ok", items };
   } catch (err) {
     return { list, name, url, status: err instanceof Error ? err.message : String(err), items: null };
@@ -36,8 +38,9 @@ async function check(list: string, name: string, url: string): Promise<Check> {
 
 const config = loadConfig();
 const checks = await Promise.all([
-  ...config.data.feeds.map((f) => check("data.feeds", f.name, f.url)),
+  ...config.data.feeds.map((f) => check("data.feeds", f.name, f.url, !f.parser.startsWith("snowflake"))),
   ...config.data.community.map((f) => check("data.community", f.name, f.url)),
+  ...config.policy.feeds.map((f) => check("policy.feeds", f.name, f.url)),
 ]);
 
 const rows = checks.map((c) => `| ${c.list} | ${c.name} | ${c.status} | ${c.items ?? "—"} |`);

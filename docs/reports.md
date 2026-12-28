@@ -36,7 +36,7 @@ The data repos add a **Releases this week** table of stable releases from the la
 | Anthropic, OpenAI, Google DeepMind sitemaps, [Claude changelog](https://claude.com/changelog) feed and Meta AI blog index | Lab announcements (new URL = new post) |
 | [OpenRouter](https://openrouter.ai) models API and rankings, [Hugging Face](https://huggingface.co) Hub API | New and stealth models (daily); token usage and trending models (weekly) |
 | [ArXiv](https://arxiv.org) API (cs.AI, cs.CL, cs.LG, cs.DB) | Daily ranked papers; weekly Research top 10 |
-| EU: Commission and EDPB RSS, digital-strategy mailing via AgentMail, EUR-Lex SPARQL, European Parliament API, Have your say | Data & AI Policy: acts, procedures, consultations |
+| EU: Commission and EDPB RSS, digital-strategy mailing via AgentMail, EUR-Lex SPARQL, European Parliament API, Have your say, Court of Justice press releases | Data & AI Policy: acts, procedures, consultations, enforcement, rulings |
 | NL: Tweede Kamer OData + KOOP SRU, Internetconsultatie, AP, Rijksoverheid, RDI, Digitale Overheid RSS | Data & AI Policy: motions, letters, bills, consultations, government news |
 | US: Federal Register, Regulations.gov and Congress.gov (`USA_GOV_API_KEY`), Open States (`PLURAL_API_KEY`) | Data & AI Policy: rules, notices, federal and state bills |
 | Policy news RSS (`kind: news` in `config.yml`) | Data & AI Policy's News & commentary |

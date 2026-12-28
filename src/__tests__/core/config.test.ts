@@ -70,6 +70,7 @@ policy:
       jurisdiction: nl
       jev_only: true
       kind: news
+      keywords: true
   calendar:
     - date: 2026-12-02
       label: Milestone
@@ -150,6 +151,7 @@ data:
             jurisdiction: "eu",
             jevOnly: false,
             news: false,
+            keywords: false,
           },
           {
             name: "Supervisor",
@@ -157,6 +159,7 @@ data:
             jurisdiction: "nl",
             jevOnly: true,
             news: true,
+            keywords: true,
           },
         ],
         dataLaw: ["Data Act", "2022/868"],

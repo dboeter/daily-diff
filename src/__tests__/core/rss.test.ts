@@ -1,6 +1,7 @@
 import fs from "node:fs";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import {
+  fetchRssFeed,
   parseAtomEntries,
   parseFeedItems,
   parseRssItems,
@@ -150,6 +151,29 @@ describe("vendorText", () => {
 
   it("leaves a note without headings as plainText left it, minus the space before punctuation", () => {
     expect(vendorText("<p>Now in <a>two regions</a>.</p>")).toBe("Now in two regions.");
+  });
+});
+
+describe("fetchRssFeed", () => {
+  afterEach(() => vi.restoreAllMocks());
+  const answer = (body: string) =>
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(body));
+
+  it("fails when a web page answers: a moved feed redirected to the home page is no feed without news", async () => {
+    // The EDPB's /rss.xml_en from 2026-12-04 on: every run logged "0 items".
+    answer(
+      '\n<!DOCTYPE html>\n<html lang="en"><head><title>EDPB | European Data Protection Board</title></head></html>',
+    );
+    await expect(fetchRssFeed("https://www.edpb.europa.eu/rss.xml_en")).rejects.toThrow(
+      "https://www.edpb.europa.eu/rss.xml_en answers a web page, not a feed",
+    );
+  });
+
+  it("reads a feed, also one that is empty", async () => {
+    answer(FEED);
+    expect(await fetchRssFeed("https://x/rss")).toHaveLength(2);
+    answer('<?xml version="1.0"?><rss version="2.0"><channel><title>News</title></channel></rss>');
+    expect(await fetchRssFeed("https://x/rss")).toEqual([]);
   });
 });
 

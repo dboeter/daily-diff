@@ -27,7 +27,7 @@ import type { Selection } from "../core/new-items.ts";
  * `stage` and `stage_date` for a stage item (an enacted bill is not the bill it was).
  * The scope is data & AI policy (`.scratch/data-and-ai/spec.md`, milestone 3): AI; data protection
  * and privacy; data sharing and access; cloud and data sovereignty; the cybersecurity rules that bind
- * data platforms. Until 2026-12 the topic question was `about_ai_policy`, AI only (`fromLegacyVerdicts`).
+ * data platforms. A court ruling on them counts like a regulator's decision. Until 2026-12 the topic question was `about_ai_policy`, AI only (`fromLegacyVerdicts`).
  */
 const BASE_QUESTIONS = {
   about_data_ai_policy: {
@@ -35,10 +35,11 @@ const BASE_QUESTIONS = {
     instructions: "Is the item described by `title` and `description` about data or AI policy?",
     criteria: {
       true: {
-        what: "Legislation, regulation, official guidance, enforcement or government policy on AI, algorithms or automated decision-making; on data protection and privacy; on data sharing and access to data; on cloud and data sovereignty; or the cybersecurity rules that bind data platforms (NIS2, the Cyber Resilience Act)",
+        what: "Legislation, regulation, official guidance, enforcement, a court ruling or government policy on AI, algorithms or automated decision-making; on data protection and privacy; on data sharing and access to data; on cloud and data sovereignty; or the cybersecurity rules that bind data platforms (NIS2, the Cyber Resilience Act)",
         examples: [
           "an AI Act implementing act",
           "a data protection fine for automated decision-making",
+          "a court ruling on training AI with copyrighted text, or on a product that collects personal data",
           "a bill on frontier AI models",
           "guidance on the Data Act's cloud switching rules",
           "a GDPR amendment",
@@ -51,7 +52,7 @@ const BASE_QUESTIONS = {
         examples: [
           "an AI research result",
           "a product launch",
-          "a data breach at a company, without a regulator's decision",
+          "a data breach at a company, without a regulator's or a court's decision",
           "a telecoms spectrum auction",
           "a cybersecurity grant",
         ],
@@ -64,12 +65,23 @@ const BASE_QUESTIONS = {
       "Does the item in `title` and `description` (at `stage`, when given) concern a legally binding measure?",
     criteria: {
       true: {
-        what: "A law, regulation, implementing or delegated act, executive order, or an enforcement decision",
-        examples: ["a regulation published in the Official Journal", "a fine", "a bill passed by a chamber"],
+        what: "A law, regulation, implementing or delegated act, executive order, an enforcement decision or a court ruling",
+        examples: [
+          "a regulation published in the Official Journal",
+          "a fine",
+          "a bill passed by a chamber",
+          "a judgment of the Court of Justice",
+        ],
       },
       false: {
-        what: "Guidance, a strategy, a consultation, a report, an event or a funding call",
-        examples: ["a code of practice", "a call for tenders", "a public consultation", "a conference"],
+        what: "Guidance, a strategy, a consultation, a report, an event, a funding call or an opinion that advises a court",
+        examples: [
+          "a code of practice",
+          "a call for tenders",
+          "a public consultation",
+          "a conference",
+          "an Advocate General's opinion",
+        ],
       },
     },
   },
@@ -85,6 +97,7 @@ const BASE_QUESTIONS = {
           "guidelines published",
           "a consultation launched",
           "a fine imposed",
+          "a court ruling",
         ],
       },
       false: {
@@ -108,6 +121,7 @@ const BASE_QUESTIONS = {
           "new guidance on an existing law",
           "a consultation on AI or data rules",
           "an enforcement decision",
+          "a court ruling on data or AI",
         ],
       },
       {

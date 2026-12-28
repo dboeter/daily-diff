@@ -85,6 +85,11 @@ export interface PolicyFeed {
   jevOnly: boolean;
   /** `kind: news`: news and commentary, reported in its own section, not the jurisdiction tables. */
   news: boolean;
+  /**
+   * `keywords: true`: a general news feed, of which only the items naming AI or a data subject in their
+   * title, description or categories are judged; the others would cost Jev tokens for nothing.
+   */
+  keywords: boolean;
 }
 
 /** A dated milestone for the policy report's Coming up section. */
@@ -240,6 +245,7 @@ function toPolicy(raw: unknown, file: string): PolicyConfig {
     jurisdiction?: string;
     jev_only?: unknown;
     kind?: unknown;
+    keywords?: unknown;
     query?: unknown;
   }[] = feeds;
   rawFeeds.forEach((f, i) => {
@@ -276,6 +282,7 @@ function toPolicy(raw: unknown, file: string): PolicyConfig {
       jurisdiction: f.jurisdiction as Jurisdiction,
       jevOnly: f.jev_only === true,
       news: f.kind === "news",
+      keywords: f.keywords === true,
     })),
     calendar: calendarEntries,
   };

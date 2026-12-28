@@ -171,15 +171,23 @@ export function parseFeedItems(xml: string, toText: (html: string) => string = p
 }
 
 /** The items no older than NEWS_MAX_AGE_DAYS at `now`; undated items are dropped. */
-export function recentNewsItems(items: FeedItem[], now: Date): FeedItem[] {
+export function recentNewsItems<T extends FeedItem>(items: T[], now: Date): T[] {
   const oldest = now.getTime() - NEWS_MAX_AGE_DAYS * DAY_MS;
   return items.filter((i) => Date.parse(i.published) >= oldest);
 }
 
-/** Fetch and parse a feed (RSS 2.0 or Atom). Throws on HTTP errors and after http.ts's FETCH_TIMEOUT_MS. */
+const HTML_PAGE_RE = /^\s*(?:<!doctype html|<html[\s>])/i;
+
+/**
+ * Fetch and parse a feed (RSS 2.0 or Atom). Throws on HTTP errors, after http.ts's FETCH_TIMEOUT_MS, and
+ * when a web page answers: a feed that moved can redirect to the site's home page, which would read as a
+ * feed without news (the EDPB's did from 2026-12-04 to 12-28).
+ */
 export async function fetchRssFeed(
   url: string,
   toText: (html: string) => string = plainText,
 ): Promise<FeedItem[]> {
-  return parseFeedItems(await (await fetchOk(url)).text(), toText);
+  const text = await (await fetchOk(url)).text();
+  if (HTML_PAGE_RE.test(text)) throw new Error(`${url} answers a web page, not a feed`);
+  return parseFeedItems(text, toText);
 }

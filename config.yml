@@ -512,8 +512,8 @@ data:
       page: data-stack
 
 # ── Policy ────────────────────────────────────────────────────────────────────
-# The daily Data & AI Policy report (policy): data and AI legislation, regulation
-# and official guidance in the EU, the Netherlands and the US. In scope: AI; data
+# The daily Data & AI Policy report (policy): data and AI legislation, regulation,
+# court rulings and official guidance in the EU, the Netherlands and the US. In scope: AI; data
 # protection and privacy; data sharing and access; cloud and data sovereignty; the
 # cybersecurity rules that bind data platforms (NIS2, the CRA).
 #   reader_profile  who the report is for; Jev's US impact question reads it
@@ -526,6 +526,8 @@ data:
 #                   jev_only: true for a low-volume feed whose items need not
 #                   name AI: every item goes to Jev, and without Jev the feed
 #                   is dropped for the run
+#                   keywords: true for a general news feed: only the items naming
+#                   AI or a data subject go to Jev
 #                   kind: news for a news & commentary outlet: its items get
 #                   their own section after the jurisdiction tables; the
 #                   jurisdiction still sets Jev's questions (US: impact)
@@ -612,9 +614,10 @@ policy:
       jurisdiction: eu
     # EU data protection board; ~10 items. AI-relevant items often name no AI
     # term (a fine for automated decision-making), so all go to Jev.
-    # Its old address, /feed/news_en, answers HTTP 503 since 2026-10-28, from any network.
+    # Its address has moved twice: /feed/news_en answered HTTP 503 from 2026-10-28, and /rss.xml_en, used
+    # from 2026-11-11, redirects to the home page since 2026-12-04. On 2026-12-28 this one works again.
     - name: EDPB
-      url: https://www.edpb.europa.eu/rss.xml_en
+      url: https://www.edpb.europa.eu/feed/news_en
       jurisdiction: eu
       jev_only: true
     # Dutch AI supervisor (data protection); ~1.4 a week, AI items often name no AI term.
@@ -647,14 +650,23 @@ policy:
       jurisdiction: nl
       jev_only: true
     # News & commentary (kind: news), measured 2026-09-29..10-13 and live-checked
-    # 2026-10-14; posts a week before Jev. Euractiv (403) and Lawfare had no
-    # usable feed; Tech Policy Press and IAPP feeds were not found. The EU AI Act
-    # Newsletter (Substack) was dropped 2026-10-16: HTTP 403 to every Actions run.
-    # ~12 a week, ~7 about AI; EU AI policy.
+    # 2026-10-14; posts a week before Jev. Lawfare had no usable feed; Tech Policy
+    # Press and IAPP feeds were not found. The EU AI Act Newsletter (Substack) was
+    # dropped 2026-10-16: HTTP 403 to every Actions run.
+    # ~12 a week, ~7 about AI; EU AI policy. Answers HTTP 403 (a Cloudflare challenge)
+    # to every client since 2026-12-24.
     - name: Politico Europe
       url: https://www.politico.eu/section/technology/feed/
       jurisdiction: eu
       kind: news
+    # The former Euractiv; ~70 a week on every EU subject. keywords: only the items that
+    # name AI or a data subject in their title, description or categories go to Jev, ~5 a
+    # week (measured 2026-12-18..28).
+    - name: Rapporteur
+      url: https://www.rapporteur.com/feed/
+      jurisdiction: eu
+      kind: news
+      keywords: true
     # ~12 a week, ~8 about AI; US federal and state attorneys general.
     - name: Politico US
       url: https://rss.politico.com/technology.xml
@@ -681,6 +693,14 @@ policy:
       url: https://www.binnenlandsbestuur.nl/feeds/articles.rss
       jurisdiction: nl
       kind: news
+    # The Dutch public broadcaster's technology news; ~7 a week. It carries what no official
+    # feed here does, such as Dutch court rulings (the sales ban on Meta's camera glasses,
+    # 2026-12-24), which often name no AI or data term.
+    - name: NOS Tech
+      url: https://feeds.nos.nl/nosnieuwstech
+      jurisdiction: nl
+      kind: news
+      jev_only: true
   # Dated milestones for the "Coming up" section, shown in the 30 days
   # before. AI Act dates as amended by the Digital Omnibus on AI (OJ 2026-07-24),
   # from the Commission's AI Act Service Desk timeline, read 2026-10-14.
