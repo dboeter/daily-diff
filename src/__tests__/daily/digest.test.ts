@@ -873,6 +873,10 @@ describe("editorial assignments", () => {
     expect(editor).toContain(
       "When an official notice and a report cover the same event, omit the report unless it adds a concrete operational fact the official notice lacks",
     );
+    // 28 December: an export Oh My Pi removed was an alert.
+    expect(editor).toMatch(
+      /ATTENTION means eligible[^\n]*stays out, and so does an export, flag or setting that only developers building on one small tool use/,
+    );
     const writer = callLlm.mock.calls[1]?.[0];
     expect(writer).toContain("110 words");
     expect(writer).toContain(

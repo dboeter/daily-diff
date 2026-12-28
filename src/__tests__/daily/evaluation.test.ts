@@ -31,3 +31,13 @@ it("flags a maker's page credited to the forum, not a post on the forum itself",
   expect(passes(post, "Thinking Machines says its new model is full-duplex.")).toBe(true);
   expect(passes(post, page)).toBe(false);
 });
+
+it.each([
+  ["A Hacker News report says Anthropic describes Claude Opus 5.6 and Sonnet 5.6.", false],
+  ["A Hacker News item with 1.2k points covers Opus 5.6.", false],
+  ["Anthropic's Claude Opus 5.6, reported on Hacker News, is out.", false],
+  ["A Hacker News story criticises Anthropic's rate limits.", true],
+  ["A Hacker News story is about rate limits. Anthropic launched Opus 5.6.", true],
+])("looks for the credited story within one sentence: %s", (text, expected) => {
+  expect(evaluateEdition("2026-12-25", `# Today\n\n${text}`)[0]?.pass).toBe(expected);
+});

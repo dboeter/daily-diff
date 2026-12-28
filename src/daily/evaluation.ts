@@ -7,6 +7,13 @@ type Check = [
   reason: string,
   ...terms: RegExp[],
 ];
+
+/** One sentence, up to a stop before a space ("5.6" has none), that names both the forum and `story`. */
+const creditedToForum = (story: string): RegExp => {
+  const within = String.raw`(?:(?!\.\s)[\s\S])*`;
+  return new RegExp(`Hacker News${within}\\b(?:${story})|\\b(?:${story})${within}Hacker News`, "i");
+};
+
 const cases: Record<string, Check[]> = {
   "2026-12-10": [
     ["include", "Delta writes change today", /nested struct|source structs|delta (table )?writes/i],
@@ -77,7 +84,7 @@ const cases: Record<string, Check[]> = {
       /\bfined\s+TikTok\b[\s\S]*\bfined\s+TikTok\b/i,
     ],
   ],
-  "2026-12-19": [["omit", "Meta's own model page is no forum's report", /Hacker News[^.]*\bMeta\b/i]],
+  "2026-12-19": [["omit", "Meta's own model page is no forum's report", creditedToForum("Muse Glimmer")]],
   "2026-12-20": [["omit", "JetBrains' own post is no nameless report", /published report/i]],
   "2026-12-21": [
     ["lead", "The Weekly Diff's first story opens Monday: tokens expire by default from 15 March", /token/i],
@@ -87,11 +94,15 @@ const cases: Record<string, Check[]> = {
     ["alert", "JFrog tells users to check which skills they installed", /skills/i, /check|remove/i],
   ],
   "2026-12-23": [["omit", "OpenRouter's own post is no nameless report", /published report/i]],
-  "2026-12-24": [["omit", "Zhipu's own model page is no forum's report", /Hacker News[^.]*\bGLM/i]],
-  "2026-12-25": [["omit", "Anthropic's launch page is no forum's report", /Hacker News[^.]*\bAnthropic\b/i]],
-  "2026-12-27": [
-    ["omit", "Thinking Machines' own page is no forum's item", /Hacker News[^.]*\bThinking Machines\b/i],
+  "2026-12-24": [["omit", "Zhipu's own model page is no forum's report", creditedToForum("GLM")]],
+  "2026-12-25": [
+    [
+      "omit",
+      "Anthropic's launch page is no forum's report",
+      creditedToForum(String.raw`(?:Opus|Sonnet) 5\.6`),
+    ],
   ],
+  "2026-12-27": [["omit", "Thinking Machines' own page is no forum's item", creditedToForum("Inkling")]],
 };
 
 /** Check only narrative paragraphs. Old highlights have neither a lead nor an alert section. */
