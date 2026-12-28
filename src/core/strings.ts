@@ -291,7 +291,7 @@ export const TRENDS_REPORT = {
   radarLegend:
     "<details><summary>How to read this</summary>\n\n" +
     "🆕 tools were created or listed in the last 14 days and appear first. " +
-    "OpenRouter tokens and npm downloads compare with the previous report when available. Ranks are among OpenRouter apps. " +
+    "OpenRouter tokens and npm downloads compare with the previous report when available. Ranks are by tokens among OpenRouter's public apps. " +
     "GitHub growth is stars gained in seven days divided by the starting total.\n\n</details>",
   categoryHeader:
     "| Project | Stars gained (7 days) | Growth | Total stars | Summary |\n| :--- | ---: | ---: | ---: | :--- |",

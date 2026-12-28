@@ -181,17 +181,8 @@ export function hfReleaseRows(models: HfModel[]): HfRow[] {
 const NAME_SIZE = /(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)([MBT])(?![A-Za-z0-9])/i;
 const SCALE: Record<string, number> = { M: 1e6, B: 1e9, T: 1e12 };
 
-/**
- * A parameter count as people write it. The size the model's name states when it is within 10% of
- * the count (Qwen3.8-27B counts 27.78B, and "28B" contradicted its name); else rounded down, as
- * names are: 1.2e12 → "1.2T", 27.4e9 → "27B", 7.6e9 → "7.6B", 6e8 → "600M".
- */
-export function formatParameters(n: number, name = ""): string {
-  const m = NAME_SIZE.exec(name.split("/").pop() ?? "");
-  if (m) {
-    const stated = Number(m[1]) * SCALE[m[2]!.toUpperCase()]!;
-    if (Math.abs(stated - n) <= 0.1 * n) return `${m[1]}${m[2]!.toUpperCase()}`;
-  }
+/** A count rounded down, as names are: 1.2e12 → "1.2T", 27.4e9 → "27B", 7.6e9 → "7.6B", 6e8 → "600M". */
+function roundedDown(n: number): string {
   const down = (x: number, digits: number) => Math.floor(x * 10 ** digits) / 10 ** digits;
   if (n >= 1e12) return `${down(n / 1e12, 1)}T`;
   if (n >= 1e9) return `${down(n / 1e9, n >= 1e10 ? 0 : 1)}B`;
@@ -200,12 +191,27 @@ export function formatParameters(n: number, name = ""): string {
 }
 
 /**
+ * A model's size as people write it: the one its name states when the count is within 10% of it
+ * (Qwen3.8-27B counts 27.78B, and "28B" contradicted its name), both when it is not (Qwen4-35B-A3B's
+ * files also hold 20B of n-gram embeddings), and the count alone without a size in the name.
+ */
+export function formatParameters(n: number, name = ""): string {
+  const m = NAME_SIZE.exec(name.split("/").pop() ?? "");
+  if (!m) return roundedDown(n);
+  const unit = m[2]!.toUpperCase();
+  const isClose = Math.abs(Number(m[1]) * SCALE[unit]! - n) <= 0.1 * n;
+  return isClose ? `${m[1]}${unit}` : `${m[1]}${unit} (${roundedDown(n)} in its files)`;
+}
+
+/**
  * What a row shows without a summary: its task and size ("Image text to text,
  * 763B parameters"); "" with neither, and then the row is never a Highlight.
  */
 export function hfDescription(m: Pick<HfModel, "id" | "pipelineTag" | "parameters">): string {
   const task = m.pipelineTag.replace(/-/g, " ");
-  const size = m.parameters !== null ? `${formatParameters(m.parameters, m.id)} parameters` : "";
+  // "35B parameters (56B in its files)": the word goes after the first size.
+  const size =
+    m.parameters !== null ? formatParameters(m.parameters, m.id).replace(/^\S+/, "$& parameters") : "";
   const text = [task, size].filter(Boolean).join(", ");
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

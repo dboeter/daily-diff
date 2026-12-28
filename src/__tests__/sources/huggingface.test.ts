@@ -165,8 +165,16 @@ describe("formatParameters", () => {
     expect(formatParameters(35.9e9, "unsloth/Qwen3.6-35B-A3B-GGUF")).toBe("35B");
   });
 
-  it("ignores a name size far from the count, and version or active-parameter tokens", () => {
-    expect(formatParameters(70.6e9, "a/Model-7B")).toBe("70B");
+  // "35B with 3B activated, plus 20B n-gram embedding and 2B MTP" (its model card); Trends of 2026-12-21
+  // called it a 56B model. 13 of 94 rows from 2026-11-02 to 12-21 had a count their name contradicts.
+  it("shows both sizes when the files hold more or less than the name states", () => {
+    expect(formatParameters(56.82e9, "Qwen/Qwen4-35B-A3B")).toBe("35B (56B in its files)");
+    expect(
+      hfDescription({ id: "Qwen/Qwen4-35B-A3B", pipelineTag: "image-text-to-text", parameters: 56.82e9 }),
+    ).toBe("Image text to text, 35B parameters (56B in its files)");
+  });
+
+  it("ignores version and active-parameter tokens", () => {
     expect(formatParameters(3.3e9, "a/Mix-A3B")).toBe("3.3B");
     expect(formatParameters(220e9, "MiniMaxAI/MiniMax-M3.1-Flash")).toBe("220B");
   });

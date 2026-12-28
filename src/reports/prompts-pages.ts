@@ -1013,6 +1013,7 @@ export function buildHfSummariesPrompt(rows: Numbered<HfRow>[], dateStr: string)
 ${list}
 
 ${summaryLine("one sentence")}: what the model is, from its task, size, license and name only (e.g. "27B image-text-to-text model, Apache-2.0 license."). You have no model card: say nothing else about it.
+- Keep both sizes of a model that has two: "35B (56B in its files)" is "35B image-text-to-text model (56B in its files)".
 - No use the task does not name (not "style transfer" for image-to-image) and no quality or speed word ("high-quality", "sophisticated", "efficient", "powerful").
 - Never name a base model, architecture, family or version the model's name does not state.
 - No likes, download or rank figures: the table shows them.
