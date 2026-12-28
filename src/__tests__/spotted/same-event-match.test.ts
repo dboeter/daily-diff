@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AskJev, ChoiceAnswer } from "../../core/jev.ts";
@@ -360,6 +361,24 @@ describe("repeatDecision", () => {
 });
 
 describe("saved verdicts", () => {
+  it("belong to all that Jev was sent, the wording of the questions too", async () => {
+    const title = "Xtool v1 ships offline mode";
+    const sent: object[] = [];
+    const list = answers(0.9, title);
+    const { nextCache } = await spotted(
+      story("hn:4", "Xtool offline mode is out", { description: "It works without a network." }),
+      [shown("release:x@v1", "release", title)],
+      async (state, questions, key) => {
+        sent.push({ state, questions });
+        return withPairAnswer(list)(state, questions, key);
+      },
+    );
+    expect(sent).toHaveLength(2);
+    expect(Object.values(nextCache?.items ?? {}).map((e) => e.fingerprint)).toEqual(
+      sent.map((request) => createHash("sha1").update(JSON.stringify(request)).digest("hex").slice(0, 8)),
+    );
+  });
+
   const line = shown("release:x@v1", "release", "Xtool v1 ships offline mode");
   const row = story("hn:4", "Xtool offline mode is out");
 

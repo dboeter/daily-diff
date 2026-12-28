@@ -54,12 +54,6 @@ import {
   type StorySource,
 } from "./pool.ts";
 
-/**
- * Hashed into every fingerprint. Raise it when a question changes, so saved verdicts on the old one
- * are asked again.
- */
-const QUESTION_VERSION = 2;
-
 const SAME_EVENT_QUESTION = {
   type: "choice",
   instructions:
@@ -157,7 +151,11 @@ export interface PairAnswers {
   adds: ChoiceAnswer;
 }
 
-/** Throws on an unexpected shape, so the call counts as failed. */
+/**
+ * The likelier answer decides, without a minimum: of December 2026's pairs, a line with news of its own got
+ * at most 0.39 on `same_report` and a repeat at least 0.55. Throws on an unexpected shape, so the call
+ * counts as failed.
+ */
 function pairDecision(answers: PairAnswers): { repeat: boolean } {
   const choice = answers?.adds?.choice;
   if (typeof choice !== "string" || !Object.hasOwn(ADDS_QUESTION.criteria, choice)) {
@@ -292,8 +290,8 @@ const isSameLink = (item: Pick<Earlier, "kind" | "url">, e: Pick<Earlier, "kind"
  * `item`'s `earlier` list: the candidates that are no copy of it (its id, or a story on its link),
  * trimmed to the SAME_EVENT_MAX_EARLIER most similar (`mostSimilar`, rarity over `corpus`), most
  * similar first; a line of another kind on its link (`isSameLink`) heads it, and makes it a repeat
- * unasked. The maker's own page on a model is not compared with OpenRouter's listing of it: from 14 to 22
- * December 2026 the listings took the place of the announcements of DeepSeek, Mistral, Google and Anthropic.
+ * unasked. The maker's own page on a model has no OpenRouter listing in its list: from 14 to 22 December
+ * 2026 the listings took the place of the announcements of DeepSeek, Mistral, Google and Anthropic.
  */
 function earlierFor(item: Judged, candidates: Earlier[], corpus: string[]): Earlier[] {
   const own = linkKey(item.url);
@@ -315,27 +313,37 @@ const corpusOf = (lines: Pick<Earlier, "id" | "title" | "description">[]): strin
   ...new Map(lines.map((l) => [l.id, prefilterText(l)])).values(),
 ];
 
+/** What Jev is sent about a line and its `earlier` list. */
+const listRequest = (line: Judged, earlier: Earlier[]) => ({
+  state: {
+    title: line.title,
+    ...(line.description ? { description: line.description } : {}),
+    site: siteOf(line.url),
+    kind: KIND_LABEL[line.kind],
+    earlier: earlier.map(sent),
+  },
+  questions: { same_event: SAME_EVENT_QUESTION, repeated_item: repeatedItemQuestion(earlier) },
+});
+
+/** What Jev is sent about a likely repeat and the line it names. */
+const pairRequest = (line: Judged, of: Earlier) => ({
+  state: { item: sentInPair(line), earlier: sentInPair(of) },
+  questions: { adds: ADDS_QUESTION },
+});
+
 /** Hex digits of the hash kept: enough to tell one line's lists apart, short in the cache file. */
 const FINGERPRINT_HASH_CHARS = 8;
 
-const hashOf = (value: unknown[]): string =>
-  createHash("sha1")
-    .update(JSON.stringify([QUESTION_VERSION, ...value]))
-    .digest("hex")
-    .slice(0, FINGERPRINT_HASH_CHARS);
+const hashOf = (request: object): string =>
+  createHash("sha1").update(JSON.stringify(request)).digest("hex").slice(0, FINGERPRINT_HASH_CHARS);
 
 /**
- * A hash of what Jev reads, the line and its `earlier` list, without the date: a verdict is reused
- * on a later day while both are unchanged, and asked again when the line's text changes (an AI
- * Policy item keeps its id across stages), a re-run's ranking or shown lines changed its list, or the
- * questions changed.
+ * A hash of all that Jev is sent, which holds no date: a verdict is reused on a later day while that is
+ * unchanged, and asked again when the line's text changes (an AI Policy item keeps its id across
+ * stages), a re-run's ranking or shown lines changed its list, or the questions are worded otherwise.
  */
-export function sameEventFingerprint(
-  line: Pick<Judged, "title" | "description" | "kind">,
-  earlier: Earlier[],
-): string {
-  return hashOf([line.title, line.description ?? "", KIND_LABEL[line.kind], earlier.map(sent)]);
-}
+export const sameEventFingerprint = (line: Judged, earlier: Earlier[]): string =>
+  hashOf(listRequest(line, earlier));
 
 /** One file for both questions: a line's answers on its list, and on its pair under PAIR_KEY. */
 export type SameEventVerdicts = VerdictCache<SameEventAnswers | PairAnswers>;
@@ -375,15 +383,15 @@ async function judgePairs(likely: { id: string; line: Judged; of: Earlier }[], o
   const pairs = likely.map(({ id, line, of }) => ({
     id: `${id}${PAIR_KEY}`,
     title: line.title,
-    state: { item: sentInPair(line), earlier: sentInPair(of) },
+    request: pairRequest(line, of),
   }));
   const judgment = await judgeItems(pairs, {
     ...opts,
     cache: opts.cache as VerdictCache<PairAnswers> | null,
     tag: "same-event pair",
-    request: ({ state }) => ({ state, questions: { adds: ADDS_QUESTION } }),
+    request: (pair) => pair.request,
     decide: (a: PairAnswers) => pairDecision(a),
-    fingerprint: ({ state }) => hashOf([state]),
+    fingerprint: (pair) => hashOf(pair.request),
     unseenDays: SAME_EVENT_UNSEEN_DAYS,
   });
   return {
@@ -417,16 +425,7 @@ async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts:
     ...opts,
     cache: opts.cache as VerdictCache<SameEventAnswers> | null,
     tag: "same-event",
-    request: (line) => ({
-      state: {
-        title: line.title,
-        ...(line.description ? { description: line.description } : {}),
-        site: siteOf(line.url),
-        kind: KIND_LABEL[line.kind],
-        earlier: line.earlier.map(sent),
-      },
-      questions: { same_event: SAME_EVENT_QUESTION, repeated_item: repeatedItemQuestion(line.earlier) },
-    }),
+    request: (line) => listRequest(line, line.earlier),
     decide: (a: SameEventAnswers, line) => repeatDecision(a, line.earlier, isPinned(line.id)),
     fingerprint: (line) => sameEventFingerprint(line, line.earlier),
     unseenDays: SAME_EVENT_UNSEEN_DAYS,
