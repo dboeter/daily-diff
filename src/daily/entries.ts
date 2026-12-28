@@ -27,6 +27,9 @@ export type DailySection = (typeof DAILY_SECTIONS)[number];
 /** What an entry rests on: the prompt words a report as a report. */
 export type Basis = "official notice" | "company announcement" | "user's open issue" | "published report";
 
+/** Between the headings of an entry's `place`. */
+export const PLACE_SEPARATOR = " › ";
+
 export interface DailyEntry {
   id: number;
   page: string;
@@ -232,7 +235,7 @@ function bulletDraft(line: string, at: Place): Draft | null {
   return {
     page: at.page,
     section: at.section,
-    place: [at.h2, at.h3].filter(Boolean).join(" › "),
+    place: [at.h2, at.h3].filter(Boolean).join(PLACE_SEPARATOR),
     title: [at.h3, plainText(lineLinks(body)[0]?.label ?? "")].filter(Boolean).join(" "),
     text: cut(text),
     url,

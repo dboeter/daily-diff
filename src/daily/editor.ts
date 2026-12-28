@@ -1,6 +1,6 @@
 /** Validate the editor's decisions before any entry is sent to the writer. */
-import { DAILY_EDITION } from "../core/strings.ts";
-import { isForum, type DailyEntry, type DailySection } from "./entries.ts";
+import { DAILY_EDITION, DATA_REPORT } from "../core/strings.ts";
+import { PLACE_SEPARATOR, type DailyEntry, type DailySection } from "./entries.ts";
 import { MAX_ALERTS, MAX_OTHER_STORIES, MAX_STORIES_PER_VENDOR, THEME_MIN_TITLES } from "./prompt.ts";
 
 export interface Assignment {
@@ -52,15 +52,22 @@ function isOldNews(sources: DailyEntry[]): boolean {
   return sources.length < THEME_MIN_TITLES || new Set(sources.map((e) => e.date)).size < 2;
 }
 
+/** The data pages' sections in which a row's source is its platform. In any other it is who reported. */
+const PLATFORM_SECTIONS = new Set<string>([
+  DATA_REPORT.actionHeading,
+  ...Object.values(DATA_REPORT.headings),
+]);
+
 /**
- * The platform a data entry is about: one of the two vendors with a section of their own, else its
- * source. Null for a forum post and for a package's advisory, whose section stands as its source.
+ * The platform a data entry is about: one of the two vendors with a section of their own, else the project
+ * it stands under or its row's source. Null for a story, a post and a package's release or advisory.
  */
 function vendorOf({ place, source, title }: DailyEntry): string | null {
   const name = `${place} ${source} ${title}`;
   if (/databricks/i.test(name)) return "databricks";
   if (/snowflake/i.test(name)) return "snowflake";
-  return source === place || isForum(source) ? null : source;
+  const [section = "", project] = place.split(PLACE_SEPARATOR);
+  return project ?? (PLATFORM_SECTIONS.has(section) ? source : null);
 }
 
 function assignment(raw: unknown, entries: DailyEntry[], used: Set<number>): Assignment | string {
@@ -112,7 +119,7 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
     section === "data"
       ? entries.filter((e) => e.section === "data" && ids.includes(e.id)).flatMap((e) => vendorOf(e) ?? [])
       : [];
-  // A story on two platforms is not about the full one alone. A package or a forum post is no second one.
+  // A story on two platforms is not about the full one alone. A package or another's story is no second one.
   function isOverVendorLimit(story: Assignment): boolean {
     const vendors = vendorsOf(story);
     return vendors.length > 0 && vendors.every((v) => (perVendor.get(v) ?? 0) >= MAX_STORIES_PER_VENDOR);

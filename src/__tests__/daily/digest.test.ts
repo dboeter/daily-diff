@@ -849,6 +849,74 @@ describe("the limit per vendor", () => {
       ]);
     });
   });
+
+  describe("with stories of others", () => {
+    const site = (n: number) => `https://reporter.example/${n}`;
+    const spotted =
+      `## Spotted\n\n| Date | Story | Source | Discussion | Summary |\n| :--- | :--- | :--- | :--- | :--- |\n` +
+      [1, 2, 3]
+        .map(
+          (n) =>
+            `| ${DATE} | [Story ${n}](${site(n)}) | Hacker News | [50 points](${site(n)}/hn) | Told. |\n`,
+        )
+        .join("");
+    const dagster =
+      `## Open-source stack\n\n### Dagster\n\n- **Release:** [1.13](https://dagster.example/1.13) adds a sensor.\n` +
+      `- **Hot issue:** [#1](https://dagster.example/1): Runs hang.\n- **News:** [A test](${site(4)}) compares it.\n\n`;
+    const all = { ...pages, "data-stack": dagster + spotted };
+    const entries = dailyEntries(DATE, all, []);
+    const story = (title: string) => assignment([entries.find((e) => e.title === title)!.id], "data");
+    const grouped = (n: number, title: string) => ({
+      ...assignment([...feature(n).ids, ...story(title).ids], "data"),
+      connection: "The reporter tested the feature.",
+    });
+
+    it("gives a full platform no room for being grouped with a site that reports", async () => {
+      const stories = [feature(2), grouped(3, "Story 1"), grouped(4, "Story 2")];
+      expect(await taken(feature(1), stories, all)).toEqual([
+        "Feature 1",
+        "Feature 2",
+        "Feature 4 + Story 2",
+      ]);
+    });
+
+    it("gives it none for a title of the week either", () => {
+      const talk = { title: "Backlash", url: site(5), date: "2026-12-11", section: "data" as const };
+      const week = dailyEntries(DATE, pages, [], [talk]);
+      const withTalk = {
+        ...assignment([...feature(3).ids, week.at(-1)!.id], "data"),
+        connection: "One backlash.",
+      };
+      const plan = readPlan(JSON.stringify({ lead: feature(1), stories: [feature(2), withTalk] }), week);
+      expect(plan?.stories.map((s) => s.ids)).toEqual([feature(2).ids]);
+    });
+
+    it("takes three stories one site reports", async () => {
+      const reports = ["Story 1", "Story 2", "Story 3"];
+      expect(await taken(feature(1), reports.map(story), all)).toEqual(["Feature 1", ...reports]);
+    });
+
+    it("counts a project's news for the project, not for the site that reports it", async () => {
+      const [release, issue, news] = entries.filter((e) => e.place.endsWith("Dagster")).map((e) => e.title);
+      expect(await taken(story(release!), [story(issue!), story(news!), feature(1)], all)).toEqual([
+        release,
+        issue,
+        "Feature 1",
+      ]);
+    });
+  });
+
+  it("holds for a table whose rows share one source, which it does not name", async () => {
+    const azure = [6, 7, 8].map(row);
+    const all = { "data-platforms": pages["data-platforms"] + table("Azure / Fabric, AWS & GCP", azure) };
+    const entries = dailyEntries(DATE, all, []);
+    const cloud = (n: number) => assignment([entries.find((e) => e.title === `Feature ${n}`)!.id], "data");
+    expect(await taken(cloud(6), [cloud(7), cloud(8), feature(1)], all)).toEqual([
+      "Feature 6",
+      "Feature 7",
+      "Feature 1",
+    ]);
+  });
 });
 
 describe("the calendar", () => {
