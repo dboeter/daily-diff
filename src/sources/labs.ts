@@ -40,6 +40,7 @@ export type LabSite = "anthropic" | "openai" | "deepmind" | "meta";
 export const LAB_SITES: LabSite[] = ["anthropic", "openai", "deepmind", "meta"];
 
 interface SiteState {
+  /** The last run. While the changelog has never been read, the last run before the first try. */
   lastChecked: string;
   /** url → lastmod string (or "seen" if no lastmod available) */
   seenUrls: Record<string, string>;
@@ -624,7 +625,10 @@ async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Prom
   for (const { loc, lastmod } of allDiscovered) {
     siteState.seenUrls[loc] = lastmod ?? "seen";
   }
-  siteState.lastChecked = new Date(nowMs()).toISOString();
+  // The changelog's first reading lists what came after `lastChecked`, so a failed one leaves that date.
+  if (isFirstRun || !cfg.readsChangelog || !isFirstSight(siteState.seenUrls, isChangelogEntry)) {
+    siteState.lastChecked = new Date(nowMs()).toISOString();
+  }
   siteState.newOn = isFirstRun
     ? { date: dateStr, urls: [], firstRun: true }
     : { date: dateStr, urls: [...newUrls.map(({ loc }) => loc), ...changelog.map(({ url }) => url)] };

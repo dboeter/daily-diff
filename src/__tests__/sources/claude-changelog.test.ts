@@ -116,6 +116,15 @@ describe("Anthropic's launch pages and changelog", () => {
     expect(await run(state, "2026-12-23")).toEqual([entryUrl("structured-outputs-v2")]);
   });
 
+  it("misses no entry when the changelog's first reading fails", async () => {
+    const state = before("2026-12-21T06:00:00.000Z");
+    failing.add("https://claude.com/changelog/rss.xml");
+    expect(await run(state, "2026-12-22")).toEqual([]);
+    failing.clear();
+    const kept = [entryUrl("structured-outputs-v2"), entryUrl("claude-opus-5-6-data-retention")];
+    expect(await run(state, "2026-12-23")).toEqual(kept);
+  });
+
   it("keeps the lab's posts when the changelog cannot be read", async () => {
     const state = before("2026-12-21T06:00:00.000Z");
     failing.add("https://claude.com/changelog/rss.xml");
