@@ -63,13 +63,24 @@ function sentencesOf(html: string): Sentence[] {
   return sentences;
 }
 
+/** The content of the page's `<meta property>` as plain text; "" when it has none. */
+function metaProperty(html: string, property: string): string {
+  const tag = new RegExp(String.raw`<meta\b[^>]*\bproperty=["']${property}["'][^>]*>`, "i").exec(html)?.[0];
+  const content = /\scontent=(?:"([^"]*)"|'([^']*)')/i.exec(tag ?? "");
+  return plainText(content?.[1] ?? content?.[2] ?? "", TITLE_MAX_CHARS);
+}
+
+/** What stands between a title and the site's name behind it: "… | Redis". */
+const SITE_NAME_SEPARATOR = /\s+[|·–—-]\s+$/;
+
 function titleOf(html: string): string {
-  const og = /<meta\b[^>]*\bproperty=["']og:title["'][^>]*>/i.exec(html)?.[0];
-  const content = /\scontent=(?:"([^"]*)"|'([^']*)')/i.exec(og ?? "");
   const tag = /<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1];
-  const title = plainText(content?.[1] ?? content?.[2] ?? tag ?? "", TITLE_MAX_CHARS);
+  const title = metaProperty(html, "og:title") || plainText(tag ?? "", TITLE_MAX_CHARS);
   const heading = textOf(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? "");
-  return heading && title.startsWith(heading) ? heading : title;
+  if (heading && title.startsWith(heading)) return heading;
+  const site = metaProperty(html, "og:site_name");
+  const own = site && title.endsWith(site) ? title.slice(0, -site.length) : "";
+  return SITE_NAME_SEPARATOR.test(own) ? own.replace(SITE_NAME_SEPARATOR, "") : title;
 }
 
 /** An HTML page as an article; its sentences come from the narrowest of `<article>`, `<main>` and `<body>` that holds the text. */

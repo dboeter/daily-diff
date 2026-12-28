@@ -220,6 +220,23 @@ describe("withAdvice", () => {
     ]);
   });
 
+  // 17 December: Redis' page has no heading of its own, and the alert read "… development systems | Redis".
+  it("leaves the site's name out of the page's own title", async () => {
+    const url = "https://redis.io/blog/incident";
+    const page = (site: string) =>
+      `<meta property="og:title" content="Security Incident: Redis development systems | Redis"/>${site}` +
+      "<article><p>Development systems were accessed.</p></article>";
+    const titleWith = async (site: string) => {
+      serve({ [url]: page(site) });
+      const { lines } = await withAdvice([line(url, "Redis breached, 99 systems")], opts(picks({})));
+      return lines[0]!.title;
+    };
+    expect(await titleWith('<meta property="og:site_name" content="Redis"/>')).toBe(
+      "Security Incident: Redis development systems",
+    );
+    expect(await titleWith("")).toBe("Security Incident: Redis development systems | Redis");
+  });
+
   it("reads 4k and 4,000 as one figure", async () => {
     const url = "https://example.com/skills";
     serve({ [url]: "<title>Skills</title><article><p>We found 4,000 malicious skills.</p></article>" });
