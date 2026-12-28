@@ -91,6 +91,9 @@ interface SiteConfig {
   readsChangelog?: boolean;
 }
 
+/** The titles and texts of OpenAI's posts (`postFeed`). */
+export const OPENAI_FEED = "https://openai.com/news/rss.xml";
+
 const SITE_CONFIGS: Record<LabSite, SiteConfig> = {
   anthropic: {
     discovery: {
@@ -122,7 +125,7 @@ const SITE_CONFIGS: Record<LabSite, SiteConfig> = {
     },
     // Article pages return 403 from datacenter IPs (Cloudflare WAF); the sitemaps do not. The feed is not
     // the discovery: it lacked 2 of the 19 posts of 2026-12-14 to 12-27. Unverified on CI.
-    postFeed: "https://openai.com/news/rss.xml",
+    postFeed: OPENAI_FEED,
   },
   deepmind: {
     discovery: { kind: "sitemap", url: "https://deepmind.google/sitemap.xml", prefixes: ["/blog/"] },

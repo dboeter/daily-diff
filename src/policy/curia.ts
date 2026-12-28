@@ -12,7 +12,7 @@ import { fetchOk } from "../core/http.ts";
 import { parseRssItems, plainText, recentNewsItems } from "../core/rss.ts";
 
 /** In English; in French when a release has no English version. */
-const FEED_URL = "https://curia.europa.eu/site/rss.jsp?lang=en&secondLang=fr";
+export const CURIA_FEED = "https://curia.europa.eu/site/rss.jsp?lang=en&secondLang=fr";
 
 const LINE_BREAK_RE = /<br\s*\/?>/i;
 /** What opens a feed title before the decision: "183/2026 : 17 December 2026 - ". */
@@ -45,7 +45,7 @@ export function parseReleases(xml: string): PolicyItem[] {
 
 /** The releases within the news age limit. `listed` counts the whole feed: the Court has weeks without a ruling. */
 export async function fetchCuria(ctx: PolicySourceContext): Promise<PolicyItem[]> {
-  const releases = parseReleases(await (await fetchOk(FEED_URL)).text());
+  const releases = parseReleases(await (await fetchOk(CURIA_FEED)).text());
   ctx.listed?.(releases.length);
   return recentNewsItems(releases, ctx.now);
 }
