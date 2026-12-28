@@ -153,9 +153,9 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
       url: story.url,
       discussion: story.discussionUrl,
       published: story.published,
-      // The opening, when its page had no description: a Spotted row's summary was written from it
-      // (a project's News bullet was not), and the Weekly Diff source reads it.
-      text: textOf(story.description ?? story.opening),
+      // The opening, when it has one: a Spotted row's summary was written from it (a project's News
+      // bullet was not), and the Weekly Diff source reads it.
+      text: textOf(story.opening ?? story.description),
     })),
     // A first crawl's posts are the lab's back catalogue, which the page only counts.
     ...labPosts(s.labs).map((post): Candidate => ({

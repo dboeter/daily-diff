@@ -79,13 +79,13 @@ describe("fetchLobstersData", () => {
       }
       if (url.endsWith(".json")) return Response.json([]);
       pages.push(url);
-      return new Response('<meta property="og:description" content="What the post says.">', {
+      return new Response('<meta property="og:description" content="What the link says.">', {
         headers: { "content-type": "text/html" },
       });
     });
     const { stories } = await fetchLobstersData();
     expect(stories.map((s) => [s.id, s.description])).toEqual([
-      ["link", "What the post says."],
+      ["link", "What the link says."],
       ["ask", undefined],
     ]);
     expect(pages).toEqual(["https://example.com/post"]);

@@ -4,6 +4,7 @@
 
 import { fetchOk } from "../core/http.ts";
 import { plainText } from "../core/rss.ts";
+import { contentWords } from "../core/words.ts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -19,7 +20,7 @@ export interface HnStory {
   createdAt: string;
   /** The linked page's og:description or meta description, or a text post's own text; absent when none. */
   description?: string;
-  /** Its article's opening when the page has no meta description (`storyText`); for the summaries only. */
+  /** Its article's opening when the page has no meta description on its subject (`storyText`); for the summaries only. */
   opening?: string;
 }
 
@@ -234,7 +235,7 @@ export const isBotCheck = (html: string): boolean =>
   BOT_CHECK_TITLE.test(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "");
 /** A notice on a page that lets the fetch through, not the article's text. */
 const NOTICE_PARAGRAPH =
-  /(?:please )?enable JavaScript|browser supports JavaScript|JavaScript is (?:disabled|required)|cookie (?:policy|settings|preferences)|we use cookies|not a robot/i;
+  /^(?:sign up|subscribe)\b|(?:please )?enable JavaScript|browser supports JavaScript|JavaScript is (?:disabled|required)|cookie (?:policy|settings|preferences)|we use cookies|not a robot/i;
 
 /**
  * The first paragraphs of a page's article (`<article>`, else `<main>`, else `<body>`: the first
@@ -264,17 +265,45 @@ export async function pageDescription(url: string, maxChars = DESCRIPTION_MAX_CH
   }
 }
 
+/** A project's own post: its site, docs or pricing are what it shows, so they keep their description. */
+const SHOWS_ITS_SITE = /^(?:Show|Launch) HN\b/i;
+const GITHUB_PAGE = /^https?:\/\/(?:www\.)?github\.com\//i;
+
 /** A text's letters and digits alone, so a title compares equal whatever its punctuation and case. */
 const lettersOf = (text: string): string => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
+/** Whether a text names something its story's title does; a site's slogan as the page description does not. */
+function isOnSubject(text: string, title: string): boolean {
+  const words = new Set(contentWords(title));
+  return contentWords(text).some((w) => words.has(w));
+}
+
 /**
- * A community story's page description, else the opening of its article, from the same request.
- * A description that is the title again (7 of December 2026's 754 stories) counts as none.
+ * How far a page is read again for its article's opening: 19 of 29 pages without one in the first
+ * DESCRIPTION_MAX_BYTES had one here (2026-12-28).
+ */
+const OPENING_MAX_BYTES = 512 * 1024;
+
+/** The opening of the article at `url`, whose first DESCRIPTION_MAX_BYTES are `html`; "" without one. */
+async function openingAt(url: string, html: string): Promise<string> {
+  const opening = articleOpening(html);
+  if (opening || GITHUB_PAGE.test(url)) return opening;
+  try {
+    return articleOpening((await fetchHtml(url, OPENING_MAX_BYTES)) ?? "");
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * A community story's page description and, without one on the story's subject, the opening of its
+ * article. A description that is the title again counts as none; one that shares no word with it (a
+ * site's slogan; 58 of 490 stories of 2026-12-08 to 12-27) comes with the opening.
  * The opening is a field of its own, for the summaries prompt only: news matching and Jev read the
  * description, and on 2026-11-26 an essay's opening named Claude Code and Codex in passing, which
  * would have made it News of both. Not for a release announcement or a site: a landing page's body
- * describes nothing. A GitHub repo gets no opening: its README starts past DESCRIPTION_MAX_BYTES
- * (five repos without a description, 2026-11-28).
+ * describes nothing. Nor for a GitHub repo: its README starts past DESCRIPTION_MAX_BYTES, with badges
+ * and links.
  */
 export async function storyText(
   url: string,
@@ -283,10 +312,13 @@ export async function storyText(
   try {
     const html = await fetchHtml(url);
     if (!html) return {};
-    const description = metaDescription(html);
-    if (description && lettersOf(description) !== lettersOf(title)) return { description };
-    const opening = articleOpening(html);
-    return opening ? { opening } : {};
+    const own = metaDescription(html);
+    const description = lettersOf(own) === lettersOf(title) ? "" : own;
+    if (description && (SHOWS_ITS_SITE.test(title) || isOnSubject(description, title)))
+      return { description };
+    const opening = await openingAt(url, html);
+    if (!description) return opening ? { opening } : {};
+    return isOnSubject(opening, title) ? { description, opening } : { description };
   } catch {
     return {};
   }
@@ -317,9 +349,6 @@ export function isGeneralPage(url: string, withHome: boolean): boolean {
   if (page.search || page.hash) return false;
   return NAMED_PATH.test(page.pathname) || (withHome && HOME_PATH.test(page.pathname));
 }
-
-/** A project's own post: its site, docs or pricing are what it shows, so they keep their description. */
-const SHOWS_ITS_SITE = /^(?:Show|Launch) HN\b/i;
 
 async function withDescription(story: HnStory): Promise<HnStory> {
   if (story.url === story.hnUrl) return story;

@@ -27,7 +27,7 @@ export interface Story {
   points: number; // HN points, Lobste.rs score, Dev.to positive reactions
   comments: number;
   description?: string; // HN page description or text post's text, Lobste.rs text or page description, Dev.to description
-  /** The article's opening when the page has no description (`storyText`): the summaries prompt reads it, news matching and Jev do not. */
+  /** The article's opening when the page has no description on the story's subject (`storyText`): the summaries prompt reads it, news matching and Jev do not. */
   opening?: string;
   published: string; // ISO
   /** Rebuilt from the log (`carriedStories`): never recent (`recentIn`), as an entry logged before 2026-11-16 has its first-seen date as `published`. */

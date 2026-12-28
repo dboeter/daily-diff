@@ -21,14 +21,7 @@ import {
   TRENDS_REPORT,
   currentReportId,
 } from "../core/strings.ts";
-import {
-  TABLES_MARKER,
-  contentWords,
-  rowList,
-  summaryLine,
-  summaryOutputRule,
-  type Numbered,
-} from "./summarized-table.ts";
+import { TABLES_MARKER, rowList, summaryLine, summaryOutputRule, type Numbered } from "./summarized-table.ts";
 import {
   goingAwayRule,
   ENTRY_NUMBERS_NOTE,
@@ -60,6 +53,7 @@ import type { KeptVendorItem } from "../data/relevance.ts";
 import { cell, policyTitleLabel, signHighlight, URGENT_ACTION_DAYS, vendorTitleLabel } from "./markdown.ts";
 import type { VendorAction } from "../data/vendors.ts";
 import { escapeRegex } from "../core/regex.ts";
+import { contentWords } from "../core/words.ts";
 import { siteOf, type StoryRow } from "../spotted/pool.ts";
 import { ARTICLE_SECTIONS, ARTICLE_WORDS } from "../weekly/article.ts";
 import {
@@ -313,12 +307,12 @@ ${sourceFidelityRules()}
 }
 
 /**
- * A story's line in a summaries prompt: title, source, site, counts and its description, else its
- * article's opening under the same label: labelled "opening:" with a rule of its own, the model wrote
+ * A story's line in a summaries prompt: title, source, site, counts and its article's opening, else its
+ * description, under the same label: labelled "opening:" with a rule of its own, the model wrote
  * about its input ("the opening does not yet describe…", 2026-11-28 test).
  */
 const storyLine = (r: StoryRow): string => {
-  const text = r.description ?? r.opening;
+  const text = r.opening ?? r.description;
   return `${r.title} (${SPOTTED.sources[r.source]}, ${siteOf(r.url) || r.url}, ${SPOTTED.counts(r.source, r.points, r.comments)}) — ${text ? `description: ${text}` : "(no description)"}`;
 };
 

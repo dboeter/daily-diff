@@ -315,12 +315,14 @@ describe("buildCandidates", () => {
     expect(out.map((c) => c.url)).toEqual(["https://openrouter.ai/o/a-pro", "https://openrouter.ai/o/b"]);
   });
 
-  it("gives a story with only an article opening that opening as its text, as its summary was written from it", () => {
-    const opened: Story = { ...story, description: undefined, opening: "The first lines." };
-    const [candidate] = buildCandidates({ ...sources, agents: [], data: [], stories: [opened] }).filter(
-      (c) => c.kind === "story",
-    );
-    expect(candidate!.text).toBe("The first lines.");
+  it("gives a story with an article opening that opening as its text, as its summary was written from it", () => {
+    const textOf = (opened: Story) => buildCandidates({ ...nothing, stories: [opened] }).map((c) => c.text);
+    expect(textOf({ ...story, description: undefined, opening: "The first lines." })).toEqual([
+      "The first lines.",
+    ]);
+    expect(textOf({ ...story, description: "A slogan.", opening: "The first lines." })).toEqual([
+      "The first lines.",
+    ]);
   });
 
   it("collapses whitespace and cuts the text to 1500 characters", () => {

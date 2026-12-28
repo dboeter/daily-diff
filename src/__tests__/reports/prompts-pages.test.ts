@@ -602,6 +602,9 @@ describe("buildSpottedSummariesPrompt", () => {
       { ...story("3"), opening: "The article's first lines.", page: "agents" as const },
     ]);
     expect(buildSpottedSummariesPrompt(opened, DATE)).toContain("— description: The article's first lines.");
+    // With both, the page's description is off the story's subject (`storyText`).
+    const both = numberRows(opened.map((r) => ({ ...r, description: "The site's slogan." })));
+    expect(buildSpottedSummariesPrompt(both, DATE)).toContain("— description: The article's first lines.");
     expect(prompt).toContain("`N: <1-2 sentences>`");
     expect(prompt).toContain("2 lines in total");
     expect(prompt).toMatch(/Describe no comment thread/);

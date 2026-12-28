@@ -1019,7 +1019,7 @@ export function renderSpottedTable(
     (r) =>
       `| ${dated ? `${(r.published ?? "").slice(0, 10)} | ` : ""}${storyLink(r)}${alsoText(r.also)} | ${SPOTTED.sources[r.source]} | ` +
       `[${SPOTTED.counts(r.source, r.points, r.comments)}](${cell(r.discussionUrl)}) | ` +
-      `${claimLabel(r)}${cell(summaryText(summaries, { n: r.n, description: r.description ?? "" }))} |`,
+      `${claimLabel(r)}${cell(summaryText(summaries, { n: r.n, description: r.opening ?? r.description ?? "" }))} |`,
   );
   return `## ${heading}\n\n${dated ? SPOTTED.datedTableHeader : SPOTTED.tableHeader}\n${lines.join("\n")}`;
 }
