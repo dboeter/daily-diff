@@ -285,7 +285,8 @@ describe("buildTrendsReport", () => {
     const flink = { ...githubRow(9, "apache/flink", false), gain: 9, relative: 0.0003 };
     const slow = [{ category: "data_streaming" as const, rows: [flink] }];
     const prose = await factsFor({ slow });
-    expect(prose).toMatch(/- QUIET: Data tools: .*Streaming \(largest gain in this group: \[apache\/flink\]/);
+    expect(prose).toContain("- QUIET: Data tools: no project compared there gained 50 stars");
+    expect(prose).not.toContain("apache/flink");
     const { content } = (await build({ trending: { ...data, report: { ...data.report!, slow } } }))!;
     expect(content).not.toContain("apache/flink");
     expect(headings(content)).not.toContain(TRENDS_REPORT.dataHeading);

@@ -84,7 +84,7 @@ describe("trendsFacts: star gains", () => {
       input({ tables: [{ title: "A", rows: [repo("a/lead", 9000, 0.1), repo("a/small", 90, 0.9)] }] }),
     );
     expect(facts).toContain(
-      "fastest growth in the 7 days to 2026-12-21: [a/small](https://github.com/a/small), +90 (+90%).",
+      "fastest growth of the projects listed in the 7 days to 2026-12-21: [a/small](https://github.com/a/small), +90 (+90%).",
     );
     expect(trendsFacts(input({ tables: [{ title: "A", rows: [repo("a/lead", 9000, 0.9)] }] }))).not.toContain(
       "fastest growth",
@@ -146,10 +146,35 @@ describe("trendsFacts: star gains", () => {
     const none = trendsFacts(input({ tables: [{ title: "🌊 Streaming", data: true, rows: quiet }] }));
     expect(none).toMatch(/none grew 5% or more; largest gain: \[q\/a\]/);
     expect(none).toMatch(
-      /Also groups where little moved, .*never "elsewhere"\): Streaming \(largest gain in this group: \[q\/a\]\([^)]*\), \+30\)/,
+      /Also groups where little moved \(.*never "elsewhere"\): Streaming \(largest gain in this group: \[q\/a\]\([^)]*\), \+30\)/,
     );
     expect(trendsFacts(input({ tables: [{ title: "A", rows: [repo("b/a", 900, 0.2)] }] }))).not.toContain(
       "QUIET",
+    );
+  });
+
+  it("counts a project left off the page for a small gain, and never names it", () => {
+    const off = (...of: Parameters<typeof repo>): FactsGithubRow => ({ ...repo(...of), unlisted: true });
+    const small = [off("slow/tiny", 40, 0.04, 2), off("slow/drop", 5, 0.002, 300)];
+    const facts = trendsFacts(
+      input({
+        tables: [
+          { title: "Engines", data: true, rows: [repo("d/big", 400, 0.01), ...small] },
+          { title: "🌊 Streaming", data: true, rows: [off("slow/flink", 9, 0.0003)] },
+        ],
+      }),
+    );
+    expect(facts).not.toContain("slow/");
+    expect(facts).toContain("[d/big](https://github.com/d/big), +400 (+1%) stars");
+    expect(facts).toContain("; 88% of all stars gained by the projects compared there.");
+    expect(facts).toContain("the median project's stars grew 0.6%");
+    expect(facts).toContain("Streaming (no project gained 50 stars)");
+    expect(facts).toContain(
+      "- Data tools: the page leaves out the projects compared there that gained fewer than 50 stars",
+    );
+    // A half with nothing else on the page.
+    expect(trendsFacts(input({ tables: [{ title: "Engines", data: true, rows: small }] }))).toBe(
+      "- QUIET: Data tools: no project compared there gained 50 stars in the 7 days to 2026-12-21.",
     );
   });
 

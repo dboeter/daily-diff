@@ -544,7 +544,10 @@ export const TRENDS_FACTS = {
   against: (figure: string, window: string) => `, against ${figure} ${window}`,
   gainNext: (ratio: string, row: string) => `; ${ratio}× the next largest, ${row}`,
   gainShare: (percent: string) => `; ${percent} of all stars gained by the projects compared there`,
-  gainGrowth: (half: string, row: string, window: string) => `${half}: fastest growth ${window}: ${row}`,
+  gainGrowth: (half: string, row: string, window: string) =>
+    `${half}: fastest growth of the projects listed ${window}: ${row}`,
+  gainScope: (half: string, min: number) =>
+    `${half}: the page leaves out the projects compared there that gained fewer than ${min} stars; the share of all stars and the median project count them`,
   gainFaster: (half: string, now: string, before: string, rows: string) =>
     `${half}: gained more stars ${now} than ${before}: ${rows}`,
   gainSlower: (half: string, now: string, before: string, rows: string) =>
@@ -552,13 +555,15 @@ export const TRENDS_FACTS = {
   quietHalf: (median: string, window: string, except: string) =>
     `the median project's stars grew ${median} ${window}; ${except}`,
   quietNoGain: (window: string) => `no project compared there gained stars ${window}`,
+  quietLowGain: (min: number, window: string) => `no project compared there gained ${min} stars ${window}`,
   quietExcept: (floor: string, rows: string) => `the only ones that grew ${floor} or more: ${rows}`,
   quietNone: (floor: string, row: string) => `none grew ${floor} or more; largest gain: ${row}`,
   quiet: (half: string, parts: string) => `QUIET: ${half}: ${parts}`,
   quietTables: (tables: string) =>
-    `groups where little moved, each with its own largest gain (other groups gained more, so never "elsewhere"): ${tables}`,
+    `groups where little moved (other groups gained more, so never "elsewhere"): ${tables}`,
   quietTable: (title: string, row: string) => `${title} (largest gain in this group: ${row})`,
   quietTableNoGain: (title: string) => `${title} (no project gained stars)`,
+  quietTableLowGain: (title: string, min: number) => `${title} (no project gained ${min} stars)`,
   apps: (source: string, unit: string, now: string, before: string) =>
     `${source} tools with figures, ${unit} ${before} → ${now}`,
   appsGrew: (rows: string) => ` grew: ${rows};`,

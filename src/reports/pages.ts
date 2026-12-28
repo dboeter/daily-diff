@@ -81,6 +81,7 @@ import {
   saveStarHistory,
   summaryRows,
   type Category,
+  type GithubRow,
 } from "../trending/rank.ts";
 import { trendsFacts, type FactsAppRow, type TrendsFactsInput } from "../trending/facts.ts";
 import { repoContext, withRepoContext } from "../trending/context.ts";
@@ -383,7 +384,7 @@ export async function writeTrendsProse(input: TrendsProseInput): Promise<string>
   return spliceTables(withRepoContext(checked, repoContext(days, dateStr), dateStr), tables);
 }
 
-/** The facts' input: the rows the page shows, each beside its figure of the previous weekly run. */
+/** The facts' input: the rows compared for the page, each beside its figure of the previous weekly run. */
 function trendsFactsInput(
   { trending }: TrendsInput,
   hfTableRows: readonly HfRow[],
@@ -420,9 +421,12 @@ function trendsFactsInput(
     apps,
     // With the data rows left out for a small gain: that little moved in a group rests on them.
     tables: CATEGORIES.flatMap((category) => {
-      const rows = [report?.categories, report?.slow].flatMap(
-        (groups) => groups?.find((g) => g.category === category)?.rows ?? [],
-      );
+      const rowsOf = (groups: { category: Category; rows: GithubRow[] }[] | undefined) =>
+        groups?.find((g) => g.category === category)?.rows ?? [];
+      const rows = [
+        ...rowsOf(report?.categories),
+        ...rowsOf(report?.slow).map((r) => ({ ...r, unlisted: true as const })),
+      ];
       if (!rows.length) return [];
       return {
         title: TRENDS_REPORT.categoryTitles[category],
