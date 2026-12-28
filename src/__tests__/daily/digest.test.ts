@@ -8,7 +8,9 @@ vi.mock("../../core/llm.ts", () => ({ callLlm, markLlmFallback, LLM_TOKENS_LISTI
 
 import { buildDaily, type DailyInput } from "../../daily/digest.ts";
 import { composeEdition, parseAnswer } from "../../daily/article.ts";
-import { dailyEntries } from "../../daily/entries.ts";
+import { dailyEntries, plainText } from "../../daily/entries.ts";
+import { SECURITY } from "../../core/strings.ts";
+import { renderBanner } from "../../security/banner.ts";
 
 const DATE = "2026-12-15";
 const UNCONFIRMED = "*Not confirmed by the vendor, a researcher or the press.*";
@@ -306,6 +308,31 @@ describe("dailyEntries", () => {
       text: `${row!.text} ${text}`,
       attention: true,
     });
+  });
+
+  it.each([
+    "Remove the skills installed from *.surge.sh.",
+    "Delete `*.py` and **all** hooks in <home>/.agents [sic].",
+    "Turn off TLS_RSA_* ciphers, or set a|b.",
+  ])("gives the editor an alert's quote as the source wrote it: %s", (sentence) => {
+    const advice = SECURITY.step(sentence);
+    const alert = { id: "hn:1", title: "Keys leaked", url: "https://s.example/x", source: "socket.dev" };
+    const banner = renderBanner([{ ...alert, date: DATE, about: "data_tool", advice }]);
+    const [entry] = entriesOf({ "ai-agents": `${banner}\n\n${agents}` }).filter((e) => e.url === alert.url);
+    expect(entry?.text).toBe(`Keys leaked. ${advice}`);
+  });
+});
+
+describe("plainText", () => {
+  it.each([
+    ["**Bold**, *italic text* and ***both***.", "Bold, italic text and both."],
+    ["Drops `TLS_RSA_*`, `dir/**` and `SELECT *`.", "Drops `TLS_RSA_*`, `dir/**` and `SELECT *`."],
+    ["Blocks *.surge.sh and *.vercel.app.", "Blocks *.surge.sh and *.vercel.app."],
+    ["Drops TLS_RSA_* and ECDHE_* ciphers.", "Drops TLS_RSA_* and ECDHE_* ciphers."],
+    ["Five \\*stars\\* in \\[brackets\\](x), a\\|b.", "Five *stars* in [brackets](x), a|b."],
+    ["[A `link`](https://a.example/x) and https://b.example.", "A `link` and"],
+  ])("takes out Markdown, and no star that is text: %s", (markdown, text) => {
+    expect(plainText(markdown)).toBe(text);
   });
 });
 

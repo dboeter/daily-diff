@@ -88,11 +88,20 @@ const DATE_COLUMNS = ["Date", "Listed"];
 const ALSO_TAIL = new RegExp(` · ${SAME_EVENT.alsoOn} \\[.*$`);
 const SEPARATOR_ROW = /^\|[\s:|-]+\|$/;
 
+/**
+ * Code and an escaped character, which stay, or emphasis, which goes: every `**`, and a pair of `*` around
+ * words. A `*` without a partner is text, such as the one in "*.surge.sh" or "TLS_RSA_*".
+ */
+const CODE_OR_EMPHASIS = /(`[^`]*`)|\\([`*<[\]])|\*{2,3}|(?<![\w*])\*(?=\S)([^*\n]*[^*\s])\*(?![\w*])/g;
+
 /** Markdown as text: links as their labels, no emphasis or bare URL; `code` stays. */
 export const plainText = (md: string): string =>
   md
-    .replace(/!?\[((?:[^[\]]|\[[^[\]]*\])*)\]\((?:[^()\s]|\([^()\s]*\))*\)/g, "$1")
-    .replace(/\*\*|(?<![\w*])\*(?=\S)|(?<=\S)\*(?![\w*])/g, "")
+    .replace(/(?<!\\)!?\[((?:[^[\]]|\[[^[\]]*\])*)\]\((?:[^()\s]|\([^()\s]*\))*\)/g, "$1")
+    .replace(
+      CODE_OR_EMPHASIS,
+      (_, code?: string, escaped?: string, words?: string) => code ?? escaped ?? words ?? "",
+    )
     .replace(/<?https?:\/\/[^\s)>]+>?/g, "")
     .replace(/\\\|/g, "|")
     .replace(/\s+/g, " ")
@@ -241,7 +250,7 @@ function bannerDraft(line: string, at: Place): Draft | null {
   if (!link) return null;
   const [source = "", date = ""] = facts.split(" · ").slice(-2);
   const title = plainText(link.label);
-  const advice = plainText(quotes).replace(/\\([`*<[\]])/g, "$1");
+  const advice = plainText(quotes);
   return {
     page: at.page,
     section: "attention",
