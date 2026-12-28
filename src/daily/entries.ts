@@ -145,8 +145,15 @@ const FORUMS: Readonly<Record<string, string>> = {
 };
 export const isForum = (source: string): boolean => Object.values(FORUMS).includes(source);
 
-/** Who a report is credited to: the site it links, not the forum that listed it. */
-const reporterOf = (url: string): string => FORUMS[siteOf(url)] ?? siteOf(url);
+/** Sites that host other people's pages, each under its account: the site itself reports nothing. */
+const HOSTS = new Set(["github.com", "huggingface.co", "twitter.com", "x.com", "dev.to"]);
+
+/** Who a report is credited to: the site or account it links, not the forum that listed it. */
+function reporterOf(url: string): string {
+  const site = siteOf(url);
+  const account = HOSTS.has(site) ? new URL(url).pathname.split("/")[1] : "";
+  return FORUMS[site] ?? (account ? `${account} on ${site}` : site);
+}
 
 function needsAttention(line: string, basis: Basis, text: string, changed = "", date = ""): boolean {
   if (line.includes(SECURITY.marker.trim())) return true;

@@ -248,6 +248,8 @@ describe("dailyEntries", () => {
       row("Junie Local", "https://www.jetbrains.example/junie", "Lobste.rs"),
       row("Ask HN", "https://news.ycombinator.com/item?id=1", "Hacker News"),
       row("An essay", "https://dev.to/author/essay", "Dev.to"),
+      row("Dory", "https://huggingface.co/nvidia/Dory2.0-4B-GGUF", "Hacker News"),
+      row("GitHub's blog", "https://github.com/", "Hacker News"),
     ].join(
       "\n",
     )}\n\n## Coding agents\n\n### Codex\n\n- **News:** [A review](https://review.example/codex) compares it.\n`;
@@ -255,7 +257,10 @@ describe("dailyEntries", () => {
       ["dev.meta.ai", "company announcement"],
       ["jetbrains.example", "published report"],
       ["Hacker News", "published report"],
-      ["dev.to", "published report"],
+      // "huggingface.co highlights Nvidia's model" named the host for Nvidia's own page (28 December).
+      ["author on dev.to", "published report"],
+      ["nvidia on huggingface.co", "published report"],
+      ["github.com", "published report"],
       ["review.example", "published report"],
     ]);
   });
