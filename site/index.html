@@ -1699,7 +1699,9 @@ async function renderOverview(date) {
     .filter((b) => b && typeof b.title === 'string' && typeof b.url === 'string');
   const banner = bannerLines.length
     ? `<ul class="ov-banner" aria-label="Security">${bannerLines.map((b) => `<li>${BANNER_MARKER} ${link(b.url, b.title)}` +
-        `<span class="meta">${[b.source, b.date].filter((v) => typeof v === 'string' && v).map((v) => ` · ${escapeHtml(v)}`).join('')}</span></li>`).join('')}</ul>`
+        `<span class="meta">${[b.source, b.date].filter((v) => typeof v === 'string' && v).map((v) => ` · ${escapeHtml(v)}`).join('')}</span>` +
+        // Who is affected and what to do, quoted from the source (src/security/advice.ts).
+        `${typeof b.advice === 'string' && b.advice ? `<br>${escapeHtml(b.advice)}` : ''}</li>`).join('')}</ul>`
     : '';
 
   if (edition) {

@@ -389,6 +389,8 @@ describe("bannerOf", () => {
     expect(bannerOf({ "ai-agents": ["x"] })).toEqual([]);
     expect(bannerOf(null)).toEqual([]);
     expect(bannerOf({ banner: "nope" })).toEqual([]);
+    const advised = line({ advice: "What to do: “Update.”" });
+    expect(bannerOf({ banner: [advised, { ...postgres, advice: 1 }] })).toEqual([advised]);
   });
 });
 
@@ -408,6 +410,16 @@ describe("buildMessage with banner lines", () => {
     );
     expect(lines.findIndex((l) => l.includes(`#2026-11-14/ai-agents`))).toBeGreaterThan(first + 1);
     expect(lines.filter((l) => l.startsWith("🚨 "))).toHaveLength(2);
+  });
+
+  it("shows what to do under its line", () => {
+    const text = buildMessage("2026-11-14", ["ai-agents"], BASE_URL, {}, null, [
+      line({ advice: "What to do: “Update to <18.3>.”" }),
+      character,
+    ]);
+    expect(text).toContain(
+      '</a> · postgresql.org · 2026-11-14\nWhat to do: “Update to &lt;18.3&gt;.”\n🚨 <a href="https://chosun.com',
+    );
   });
 
   it("is the message it was without banner lines", () => {
@@ -438,6 +450,17 @@ describe("buildTeamsCard with banner lines", () => {
     const texts = JSON.stringify(c.body);
     expect(texts).not.toContain("Character.ai");
     expect(texts.indexOf("🚨")).toBeLessThan(texts.indexOf(REPORT_LABELS["data-stack"]!));
+  });
+
+  it("shows what to do in a block of its own under its line", () => {
+    const { body } = content([line({ advice: "What to do: “Update to 18.3.”" }), claude]);
+    const at = body.findIndex((b) => JSON.stringify(b).includes("CVE-2026-6460 in Postgres"));
+    expect(body[at + 1]).toEqual({
+      type: "RichTextBlock",
+      spacing: "None",
+      inlines: [{ type: "TextRun", text: "What to do: “Update to 18.3.”" }],
+    });
+    expect(JSON.stringify(body[at + 2])).toContain("Claude Code extension backdoored");
   });
 
   it("is the card it was without banner lines", () => {

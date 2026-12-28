@@ -80,7 +80,7 @@ A digest generator for data & AI, in two equal halves: it turns releases, vendor
 
 **Security Marker**: 🔓 before a story's title: Jev flagged it as a security or privacy event in an AI tool, AI provider or data tool. Unconfirmed claims also read "Not confirmed by the vendor, a researcher or the press" and make no Highlight. _Avoid_: Alert, warning.
 
-**Security Banner**: 🚨 lines above Highlights on every page published that day and at the top of the Overview, one per severe security event: Jev severity ≥ 1.15, claimed by vendor, researcher or press, and about an AI lab, another AI tool/service or a data platform/tool. Code-written, shown once the day its story is first seen; several stories on one event are one line. _Avoid_: Alert, Security section.
+**Security Banner**: 🚨 lines above Highlights on every page published that day and at the top of the Overview, one per severe security event: Jev severity ≥ 1.15, claimed by vendor, researcher or press, and about an AI lab, another AI tool/service or a data platform/tool. Code-written, shown once the day its story is first seen; several stories on one event are one line. Under it stands its **advice**: the source's own sentences on who is affected and what to do first. _Avoid_: Alert, Security section.
 
 **Established Repo**: a repo that is not New; only Established Repos appear in the agent category tables. Data tables also take New repos with enough stars.
 

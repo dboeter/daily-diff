@@ -23,6 +23,7 @@ import {
   type VerdictCache,
 } from "../core/jev.ts";
 import { siteOf, type Story } from "../spotted/pool.ts";
+import type { AdviceAnswers } from "./advice.ts";
 
 const SCOPE = "an AI tool, an AI model provider or AI service, or a data platform or data tool";
 
@@ -262,11 +263,14 @@ export function detailDecision(a: DetailAnswers): {
   };
 }
 
-/** One file for both stages: a story's flag under its id, its other answers under `<id>#detail`. */
-export type SecurityVerdicts = VerdictCache<FlagAnswers | DetailAnswers>;
+/**
+ * One file for all stages: a story's flag under its id, its other answers under `<id>#detail`, and for
+ * a banner line the sentences picked from its page under `<id>#advice` (`advice.ts`).
+ */
+export type SecurityVerdicts = VerdictCache<FlagAnswers | DetailAnswers | AdviceAnswers>;
 
 export const SECURITY_VERDICTS_FILE = path.join("digests", "security-verdicts.json");
-const SECURITY_UNSEEN_DAYS = 30;
+export const SECURITY_UNSEEN_DAYS = 30;
 const detailId = (story: Story): string => `${story.id}#detail`;
 
 /** Missing file → empty cache. Unreadable or malformed → null: every story is asked and nothing is saved. */
@@ -383,8 +387,8 @@ export type Placement = "news" | "lab" | "spotted" | "talked_about";
  * its answers (a flagged story's `about` among them), where today's selection placed it (`placed`) and whether a published page
  * showed it (`shown`; a banner line does). A story placed nowhere gets the reason (`dropped_reason`: Spotted's
  * `cap`, `threshold` or `routing`, or `repeat`; null when it has none), so a flagged story
- * lost to selection reads apart from one a same-event check removed. The header counts the
- * flagged and banner-grade stories.
+ * lost to selection reads apart from one a same-event check removed. A banner line's row has its
+ * `advice` too (`withAdvice`). The header counts the flagged and banner-grade stories.
  */
 export function securityTraceFile(
   stories: Story[],
@@ -392,6 +396,7 @@ export function securityTraceFile(
   placed: Map<string, Placement>,
   shownIds: Set<string>,
   dropped: Map<string, DroppedReason>,
+  adviceFields: (id: string) => Record<string, unknown> = () => ({}),
 ): string {
   const rows = stories.map((s) => {
     const v = judgment.decisions.get(s.id);
@@ -406,6 +411,7 @@ export function securityTraceFile(
       ...(placed.has(s.id) ? {} : { dropped_reason: dropped.get(s.id) ?? null }),
       shown: shownIds.has(s.id),
       ...judgment.traceFields(s),
+      ...adviceFields(s.id),
     };
   });
   const decided = [...judgment.decisions.values()];

@@ -14,7 +14,7 @@ Every Jev judgment except ArXiv's goes through `judgeItems` (`src/core/jev.ts`),
 | `digests/trending-verdicts.json` | Trending scope and category | the description changes | 180 days |
 | `digests/spotted-verdicts.json` | Spotted topic | never | 30 days |
 | `digests/same-event-verdicts.json` | Same event as an earlier line, and which line | the earlier list or the questions (`QUESTION_VERSION`) change | 30 days |
-| `digests/security-verdicts.json` | Story security flag; detail (`<id>#detail`) | never | 30 days |
+| `digests/security-verdicts.json` | Story security flag; detail (`<id>#detail`); a banner line's sentences (`<id>#advice`) | never; `#advice` when the page or the question changes | 30 days |
 | `digests/about-verdicts.json` | News item is about a named project (`<item id>#<project id>`) | never | 30 days |
 
 - To fix a verdict, edit its `answers` and set `"pinned": true`; edit score and same-event `probabilities` and `confidence` too (or delete them). Delete an entry to ask again.

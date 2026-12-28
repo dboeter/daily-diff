@@ -314,6 +314,15 @@ export const SECURITY = {
   bannerPost: (source: string) => `a ${source} post`,
   /** The key of the banner lines in `highlights.json`, beside the pages' ids. */
   bannerKey: "banner",
+  /** Who is affected and what to do, in the source's own words (`src/security/advice.ts`). */
+  affected: (quote: string) => `Who is affected: “${quote}”`,
+  step: (quote: string) => `What to do: “${quote}”`,
+  /** The page was read and no sentence tells a reader what to do. */
+  noStep: "What to do: no step for readers found in the source.",
+  /** The page or the check on it gave no answer: apart from "no step", which is about the source. */
+  unreadStep: "What to do: not checked, open the source.",
+  /** Between a banner line's date and its advice: one Markdown line, so whatever reads the 🚨 line has both. */
+  adviceBreak: "<br>",
 };
 
 export const SPOTTED = {

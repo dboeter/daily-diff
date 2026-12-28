@@ -1,0 +1,93 @@
+/**
+ * A page read whole: its own title, its text, and its sentences with the heading each stands under.
+ * Regex parsing as in `hn.ts`, whose `storyText` needs only a page's description or opening.
+ */
+
+import { plainText } from "../core/rss.ts";
+import { ARTICLE_SCOPES, NOT_ARTICLE, fetchHtml, isBotCheck, metaDescription } from "./hn.ts";
+
+export interface Sentence {
+  /** The last heading above it; "" before the first one. */
+  under: string;
+  text: string;
+}
+
+export interface Article {
+  /** The page's own title, without the site's name behind it; "" when it has none. */
+  title: string;
+  /** All of the page's text, its title and description included: what a claim about it is checked against. */
+  text: string;
+  sentences: Sentence[];
+}
+
+/** Redis' incident page was 429 KB on 2026-12-27, most of it before the article's own text. */
+const ARTICLE_MAX_BYTES = 2 * 1024 * 1024;
+/** Marks a heading's line between the block tags, where no page text holds it. */
+const HEADING = "\uE000";
+const BLOCK_TAG = /<\/?(?:p|li|ul|ol|div|section|blockquote|br|td|tr|dt|dd|pre|h[1-6])\b[^>]*>/gi;
+const TITLE_MAX_CHARS = 300;
+/**
+ * An `<article>` or `<main>` with a smaller part of the page's sentences is a teaser or an empty shell
+ * (pluto.security, 2026-12-21: three teasers in `<article>`, the post outside them).
+ */
+const SCOPE_MIN_SHARE = 0.5;
+
+const SENTENCES = new Intl.Segmenter("en", { granularity: "sentence" });
+
+/** Plain text; `plainText` leaves a space where an inline tag ended before a comma or full stop. */
+const textOf = (html: string): string => plainText(html, Infinity).replace(/\s+([,.;:!?)])(?=\s|$)/g, "$1");
+
+function sentencesOf(html: string): Sentence[] {
+  const lines = html
+    .replace(
+      /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi,
+      (_, _level, heading: string) => `\n${HEADING}${heading.replace(/\s+/g, " ")}\n`,
+    )
+    .replace(BLOCK_TAG, "\n")
+    .split("\n");
+  const sentences: Sentence[] = [];
+  let under = "";
+  for (const line of lines) {
+    const text = textOf(line.replace(HEADING, ""));
+    if (!text) continue;
+    if (line.startsWith(HEADING)) under = text;
+    else for (const { segment } of SENTENCES.segment(text)) sentences.push({ under, text: segment.trim() });
+  }
+  return sentences;
+}
+
+function titleOf(html: string): string {
+  const og = /<meta\b[^>]*\bproperty=["']og:title["'][^>]*>/i.exec(html)?.[0];
+  const content = /\scontent=(?:"([^"]*)"|'([^']*)')/i.exec(og ?? "");
+  const tag = /<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1];
+  const title = plainText(content?.[1] ?? content?.[2] ?? tag ?? "", TITLE_MAX_CHARS);
+  const heading = textOf(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? "");
+  return heading && title.startsWith(heading) ? heading : title;
+}
+
+/** An HTML page as an article; its sentences come from the narrowest of `<article>`, `<main>` and `<body>` that holds the text. */
+export function parseArticle(html: string): Article {
+  const page = html.replace(NOT_ARTICLE, " ");
+  const title = titleOf(html);
+  const scopes = ARTICLE_SCOPES.map((scope) => sentencesOf(page.match(scope)?.[0] ?? ""));
+  const most = Math.max(...scopes.map((s) => s.length));
+  return {
+    title,
+    text: [title, metaDescription(html, Infinity), textOf(page)].join("\n"),
+    sentences: scopes.find((s) => s.length >= most * SCOPE_MIN_SHARE) ?? [],
+  };
+}
+
+/** The page at `url` as an article; null (logged) when it cannot be read or has no text. Never throws. */
+export async function readArticle(url: string): Promise<Article | null> {
+  let reason = "no text on the page";
+  try {
+    const html = await fetchHtml(url, ARTICLE_MAX_BYTES);
+    const article = html && !isBotCheck(html) ? parseArticle(html) : null;
+    if (article?.sentences.length) return article;
+  } catch (err) {
+    reason = err instanceof Error ? err.message : String(err);
+  }
+  console.error(`  [article] ${new URL(url).hostname} not read: ${reason}`);
+  return null;
+}

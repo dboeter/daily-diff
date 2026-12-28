@@ -190,6 +190,7 @@ import {
   securityTraceFile,
   type Placement,
 } from "./security/stories.ts";
+import { withAdvice } from "./security/advice.ts";
 import { bannerLines, bannerStories, renderBanner, withBanner } from "./security/banner.ts";
 import {
   DATA_PAGE_IDS,
@@ -604,6 +605,12 @@ async function main(): Promise<void> {
       dateStr,
     },
   );
+  // Read here, not in fetchAllData: which pages to read is known only once the banner is.
+  const alerts = await withAdvice(banner.lines, {
+    apiKey: process.env["TYPESAFE_API_KEY"],
+    cache: security.nextCache,
+    dateStr,
+  });
 
   // The community feeds' posts no earlier report showed (`unshownPosts`: a post stays in its feed for
   // 7 days, and is news once) are judged before news matching: the release and technical ones are
@@ -1260,7 +1267,7 @@ async function main(): Promise<void> {
       "spotted-trace.json",
     )}`,
   );
-  if (security.nextCache) saveSecurityVerdicts(security.nextCache);
+  if (alerts.nextCache) saveSecurityVerdicts(alerts.nextCache);
   if (about.nextCache) saveAboutVerdicts(about.nextCache);
   const placed = new Map<string, Placement>([
     ...shownNews.map((s): [string, Placement] => [s.id, "news"]),
@@ -1279,6 +1286,7 @@ async function main(): Promise<void> {
           ...spottedDropped,
           ...[...newsRepeatIds].map((id): [string, DroppedReason] => [id, "repeat"]),
         ]),
+        alerts.traceFields,
       ),
       dateStr,
       "security-trace.json",
@@ -1340,7 +1348,7 @@ async function main(): Promise<void> {
   });
   console.log(`  Saved ${saveFile(candidatesFile(candidates), dateStr, "candidates.json")}`);
 
-  const bannerMarkdown = renderBanner(banner.lines);
+  const bannerMarkdown = renderBanner(alerts.lines);
   // Weekly Diff: the week's article, from the saved days since `since` and today's pages and candidates,
   // which are in memory only. After the health gate and by another provider: no outcome of it
   // fails the run or holds back the other pages.
@@ -1383,8 +1391,8 @@ async function main(): Promise<void> {
   // 4. highlights.json: each page's own Highlights, for Telegram, Teams and the Overview
   const highlights = pageHighlights(reports);
   // Stored once, beside the pages' ids: the Overview shows them at its top.
-  const highlightsFile = banner.lines.length
-    ? { ...highlights, [SECURITY.bannerKey]: banner.lines }
+  const highlightsFile = alerts.lines.length
+    ? { ...highlights, [SECURITY.bannerKey]: alerts.lines }
     : highlights;
 
   const highlightsPath = saveFile(JSON.stringify(highlightsFile, null, 2), dateStr, "highlights.json");

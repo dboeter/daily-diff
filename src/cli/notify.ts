@@ -168,7 +168,8 @@ export function bannerOf(file: unknown): BannerLine[] {
   if (!Array.isArray(lines)) return [];
   return lines.filter((l): l is BannerLine => {
     const b = l as Partial<BannerLine> | null;
-    return !!b && [b.id, b.title, b.url, b.source, b.date, b.about].every(isText);
+    const { advice = "" } = b ?? {};
+    return !!b && [b.id, b.title, b.url, b.source, b.date, b.about, advice].every(isText);
   });
 }
 
@@ -235,7 +236,8 @@ function postTelegram(text: string): Promise<Response> {
 }
 
 const telegramBannerLine = (b: BannerLine): string =>
-  `${SECURITY.bannerMarker}<a href="${escapeHtml(b.url)}">${escapeHtml(b.title)}</a> · ${escapeHtml(b.source)} · ${b.date}`;
+  `${SECURITY.bannerMarker}<a href="${escapeHtml(b.url)}">${escapeHtml(b.title)}</a> · ${escapeHtml(b.source)} · ${b.date}` +
+  (b.advice ? `\n${escapeHtml(b.advice)}` : "");
 
 function telegramRun({ text, bold, italic, url }: Run): string {
   let html = escapeHtml(text);
@@ -342,7 +344,7 @@ const highlightsOf = (highlights: ReportHighlights | null, id: ReportId) =>
  * one Adaptive Card (connectors/teams, "Microsoft Teams - Webhook": contentUrl
  * must be null). Version 1.2 matches Microsoft's webhook samples and is the
  * first with RichTextBlock. It opens with the banner lines Teams carries (`teamsBanner`), each title
- * a link (a TextRun's `selectAction`).
+ * a link (a TextRun's `selectAction`), each with its advice in a block below it.
  */
 function teamsMessage<Content, Action>(
   date: string,
@@ -363,20 +365,31 @@ function teamsMessage<Content, Action>(
           body: [
             { type: "TextBlock", text: WORDMARK, isSubtle: true, size: "Small", wrap: true },
             { type: "TextBlock", text: date, isSubtle: true, spacing: "None", wrap: true },
-            ...teamsBanner(banner).map((b, i) => ({
-              type: "RichTextBlock",
-              ...(i === 0 ? { spacing: "Medium" } : {}),
-              inlines: [
-                { type: "TextRun", text: SECURITY.bannerMarker, weight: "Bolder" },
-                {
-                  type: "TextRun",
-                  text: b.title,
-                  weight: "Bolder",
-                  selectAction: { type: "Action.OpenUrl", url: b.url },
-                },
-                { type: "TextRun", text: ` · ${b.source} · ${b.date}`, isSubtle: true },
-              ],
-            })),
+            ...teamsBanner(banner).flatMap((b, i) => [
+              {
+                type: "RichTextBlock",
+                ...(i === 0 ? { spacing: "Medium" } : {}),
+                inlines: [
+                  { type: "TextRun", text: SECURITY.bannerMarker, weight: "Bolder" },
+                  {
+                    type: "TextRun",
+                    text: b.title,
+                    weight: "Bolder",
+                    selectAction: { type: "Action.OpenUrl", url: b.url },
+                  },
+                  { type: "TextRun", text: ` · ${b.source} · ${b.date}`, isSubtle: true },
+                ],
+              },
+              ...(b.advice
+                ? [
+                    {
+                      type: "RichTextBlock",
+                      spacing: "None",
+                      inlines: [{ type: "TextRun", text: b.advice }],
+                    },
+                  ]
+                : []),
+            ]),
             ...content,
           ],
           actions,

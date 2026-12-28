@@ -28,6 +28,8 @@ export interface BannerLine {
   date: string;
   /** What the event concerns: the Teams post carries `ai_lab` and `data_tool` (`src/cli/notify.ts`). */
   about: About;
+  /** Who is affected and what to do, as shown (`withAdvice`); absent on a line `withAdvice` has not seen. */
+  advice?: string;
 }
 
 /**
@@ -103,6 +105,9 @@ export async function bannerLines(
   };
 }
 
+/** A quoted sentence as Markdown text: a `<host>` or `*.py` in it stays as the source wrote it. */
+const quoted = (text: string): string => cell(text).replace(/[`*<[\]]/g, "\\$&");
+
 /**
  * The banner as Markdown: one blockquote, a paragraph per line; "" without lines. A blockquote, as
  * the weekly source (`pageRows`) skips quoted lines and the web UI takes only the one under the H1
@@ -110,10 +115,14 @@ export async function bannerLines(
  */
 export function renderBanner(lines: BannerLine[]): string {
   return lines
-    .map(
-      (l) =>
-        `> ${SECURITY.bannerMarker}[${cell(l.title).replace(/[[\]]/g, "")}](${linkUrl(l.url)}) · ${cell(l.source)} · ${l.date}`,
-    )
+    .map((l) => {
+      const facts = [
+        `[${cell(l.title).replace(/[[\]]/g, "")}](${linkUrl(l.url)})`,
+        cell(l.source),
+        l.date,
+      ].join(" · ");
+      return `> ${SECURITY.bannerMarker}${facts}${l.advice ? SECURITY.adviceBreak + quoted(l.advice) : ""}`;
+    })
     .join("\n>\n");
 }
 

@@ -118,7 +118,11 @@ function entryRoute(date: string, page: string, line: string): string {
   return `${pageRoute(date, page)}/${index.get(addEntry(index, links)) ?? ""}`;
 }
 
-type Draft = Omit<DailyEntry, "id" | "covered"> & { carried?: boolean };
+type Draft = Omit<DailyEntry, "id" | "covered"> & {
+  carried?: boolean;
+  /** A banner line's quotes from its source: kept whole, so an alert can name the step. */
+  advice?: string;
+};
 
 interface Place {
   date: string;
@@ -194,18 +198,22 @@ function bulletDraft(line: string, at: Place): Draft | null {
   };
 }
 
-/** A security banner line's entry; its text is its title. */
+/** A security banner line's entry; its text is its title and the source's advice. */
 function bannerDraft(line: string, at: Place): Draft | null {
-  const link = lineLinks(line)[0];
+  const [facts = "", quotes = ""] = line.split(SECURITY.adviceBreak);
+  const link = lineLinks(facts)[0];
   if (!link) return null;
-  const [source = "", date = ""] = line.split(" · ").slice(-2);
+  const [source = "", date = ""] = facts.split(" · ").slice(-2);
+  const title = plainText(link.label);
+  const advice = plainText(quotes).replace(/\\([`*<[\]])/g, "$1");
   return {
     page: at.page,
     section: "attention",
     place: SECURITY.bannerHeading,
-    title: plainText(link.label),
-    text: plainText(link.label),
-    url: firstUrl(line, pageRoute(at.date, at.page)),
+    title,
+    text: advice ? `${title}. ${advice}` : title,
+    ...(advice ? { advice } : {}),
+    url: firstUrl(facts, pageRoute(at.date, at.page)),
     coverage: pageRoute(at.date, at.page),
     source,
     date,
@@ -274,7 +282,15 @@ function mergeDrafts(drafts: Draft[], date: string): Draft[] {
   }
   for (const d of drafts.filter((x) => x.section === "attention")) {
     const row = [...merged].find(([, m]) => m.url === d.url);
-    if (row) merged.set(row[0], { ...row[1], attention: true });
+    // The banner's title is checked against the source, the row's is the submitted one: on 2026-12-22
+    // the two gave one event two figures.
+    if (row)
+      merged.set(row[0], {
+        ...row[1],
+        title: d.title,
+        text: [row[1].text, d.advice].filter(Boolean).join(" "),
+        attention: true,
+      });
     else merged.set(key(d), d);
   }
   return [...merged.values()];
@@ -307,7 +323,7 @@ export function dailyEntries(date: string, pages: Record<string, string>, previo
   // page, but must not take its slots before we merge or discard them.
   const counts = new Map<string, number>();
   const entries: DailyEntry[] = [];
-  for (const { carried, ...entry } of merged) {
+  for (const { carried, advice: _advice, ...entry } of merged) {
     const covered = linked.has(entry.url) && urlCounts.get(entry.url) === 1;
     if (carried && covered) continue;
     const count = (counts.get(entry.page) ?? 0) + 1;

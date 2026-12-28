@@ -33,6 +33,6 @@ The `Deploy MCP` workflow deploys on pushes to `main` touching `mcp/`; new diges
 
 ## Telegram and Teams
 
-Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` for Telegram or `TEAMS_WEBHOOK_URL` for Teams. Both receive the morning edition with source links; long editions end at a paragraph break with a link to continue. Telegram carries all severe security alerts and links to weekly reports; Teams carries alerts about AI labs and data tools.
+Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` for Telegram or `TEAMS_WEBHOOK_URL` for Teams. Both receive the morning edition with source links; long editions end at a paragraph break with a link to continue. Telegram carries all severe security alerts and links to weekly reports; Teams carries alerts about AI labs and data tools. An alert quotes its source on who is affected and what to do.
 
 Without an article, Telegram sends page highlights and up to five upcoming dates; Teams falls back to Data Platforms and Data Stack highlights and skips days without data highlights or a relevant alert.

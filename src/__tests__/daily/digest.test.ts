@@ -202,8 +202,35 @@ describe("dailyEntries", () => {
     expect(alone).toMatchObject([{ section: "attention", attention: true, source: "socket.dev" }]);
     const joined = entriesOf({ "ai-agents": banner("https://blog.example/go") + agents });
     expect(joined.filter((e) => e.url === "https://blog.example/go")).toMatchObject([
-      { title: "Go binaries", attention: true },
+      { title: "Package hijacked", attention: true },
     ]);
+  });
+
+  // 17 December: Redis' row had no summary, so the editor got a headline and could name no step.
+  it("gives the editor what the banner says to do, with or without a row of the story's own", () => {
+    const advice = "What to do: “Remove the old key \\`redis.asc\\` before your next install.”";
+    const text = "What to do: “Remove the old key `redis.asc` before your next install.”";
+    const banner = (url: string) =>
+      `> 🚨 [8,000 keys leaked](${url}) · socket.dev · ${DATE}<br>${advice}\n\n`;
+    const [alone] = entriesOf({ "data-platforms": banner("https://s.example/x") + platforms }).filter(
+      (e) => e.url === "https://s.example/x",
+    );
+    expect(alone).toMatchObject({
+      title: "8,000 keys leaked",
+      text: `8,000 keys leaked. ${text}`,
+      source: "socket.dev",
+      date: DATE,
+    });
+    // The banner's title replaces the submitted one: 22 December had "4k" here and "8,000" in the text.
+    const [row] = entriesOf({ "ai-agents": agents }).filter((e) => e.url === "https://blog.example/go");
+    const [joined] = entriesOf({ "ai-agents": banner("https://blog.example/go") + agents }).filter(
+      (e) => e.url === "https://blog.example/go",
+    );
+    expect(joined).toMatchObject({
+      title: "8,000 keys leaked",
+      text: `${row!.text} ${text}`,
+      attention: true,
+    });
   });
 });
 

@@ -154,7 +154,7 @@ function describe(
 /**
  * Wrap `inner` so every data response is added to `recording.entries`, in the order the responses
  * came. The body is tapped as the caller reads it, so the entry holds exactly the bytes the caller
- * got: all of a page read to its end, the head of one `fetchHead` cancelled, what came before an
+ * got: all of a page read to its end, the head of one `fetchHtml` cancelled, what came before an
  * abort, nothing of a body never read. No byte is fetched for the recording alone. `open` holds the
  * finalizers of bodies still being read; `finish()` runs them.
  */

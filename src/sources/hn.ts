@@ -174,8 +174,8 @@ export function metaDescription(html: string, maxChars = DESCRIPTION_MAX_CHARS):
   return "";
 }
 
-/** The first DESCRIPTION_MAX_BYTES of an HTML page, else null. */
-async function fetchHead(url: string): Promise<string | null> {
+/** The first `maxBytes` of an HTML page, null for another content type; throws when the request fails. */
+export async function fetchHtml(url: string, maxBytes = DESCRIPTION_MAX_BYTES): Promise<string | null> {
   const res = await fetchOk(url, { timeoutMs: DESCRIPTION_TIMEOUT_MS });
   if (!res.headers.get("content-type")?.includes("text/html") || !res.body) {
     await res.body?.cancel();
@@ -184,7 +184,7 @@ async function fetchHead(url: string): Promise<string | null> {
   const reader = res.body.getReader();
   const chunks: Uint8Array[] = [];
   let size = 0;
-  while (size < DESCRIPTION_MAX_BYTES) {
+  while (size < maxBytes) {
     const { done, value } = await reader.read();
     if (done) break;
     chunks.push(value);
@@ -193,7 +193,7 @@ async function fetchHead(url: string): Promise<string | null> {
   await reader.cancel();
   // Cut at the limit: the last chunk's size depends on the network, so without the cut a meta tag
   // just past it was read on one run and not another (and always on a replay, served as one chunk).
-  return Buffer.concat(chunks).subarray(0, DESCRIPTION_MAX_BYTES).toString("utf8");
+  return Buffer.concat(chunks).subarray(0, maxBytes).toString("utf8");
 }
 
 /**
@@ -206,8 +206,9 @@ export const OPENING_MAX_CHARS = 800;
 /** Under this a paragraph is a byline, caption or button label, not the article's text. */
 const OPENING_MIN_PARAGRAPH_CHARS = 80;
 /** Not `<form>`: an ASP.NET page wraps its whole body in one. */
-const NOT_ARTICLE = /<(script|style|noscript|svg|nav|header|footer|aside|figure|template)\b[\s\S]*?<\/\1>/gi;
-const ARTICLE_SCOPES = [
+export const NOT_ARTICLE =
+  /<(script|style|noscript|svg|nav|header|footer|aside|figure|template)\b[\s\S]*?<\/\1>/gi;
+export const ARTICLE_SCOPES = [
   /<article\b[\s\S]*?(?:<\/article>|$)/i,
   /<main\b[\s\S]*?(?:<\/main>|$)/i,
   /<body\b[\s\S]*$/i,
@@ -220,6 +221,9 @@ const ARTICLE_SCOPES = [
  */
 const BOT_CHECK_TITLE =
   /^\s*(?:.{0,30}\bare you a robot\??|just a moment\.*|access denied|attention required!?(?: \| cloudflare)?|verify you are human|captcha)\s*$/i;
+/** Whether a page is a bot check instead of the article it stands for. */
+export const isBotCheck = (html: string): boolean =>
+  BOT_CHECK_TITLE.test(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "");
 /** A notice on a page that lets the fetch through, not the article's text. */
 const NOTICE_PARAGRAPH =
   /(?:please )?enable JavaScript|browser supports JavaScript|JavaScript is (?:disabled|required)|cookie (?:policy|settings|preferences)|we use cookies|not a robot/i;
@@ -231,7 +235,7 @@ const NOTICE_PARAGRAPH =
  * a bot check.
  */
 export function articleOpening(html: string, maxChars = OPENING_MAX_CHARS): string {
-  if (BOT_CHECK_TITLE.test(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "")) return "";
+  if (isBotCheck(html)) return "";
   const page = html.replace(NOT_ARTICLE, " ");
   for (const scope of ARTICLE_SCOPES) {
     const paragraphs = [...(page.match(scope)?.[0] ?? "").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
@@ -245,7 +249,7 @@ export function articleOpening(html: string, maxChars = OPENING_MAX_CHARS): stri
 /** A page's meta description (also the agents and data reports' release announcements); "" on any failure. */
 export async function pageDescription(url: string, maxChars = DESCRIPTION_MAX_CHARS): Promise<string> {
   try {
-    const html = await fetchHead(url);
+    const html = await fetchHtml(url);
     return html ? metaDescription(html, maxChars) : "";
   } catch {
     return "";
@@ -262,7 +266,7 @@ export async function pageDescription(url: string, maxChars = DESCRIPTION_MAX_CH
  */
 export async function storyText(url: string): Promise<{ description?: string; opening?: string }> {
   try {
-    const html = await fetchHead(url);
+    const html = await fetchHtml(url);
     if (!html) return {};
     const description = metaDescription(html);
     if (description) return { description };

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import vm from "node:vm";
+import { parse } from "marked";
 import { describe, expect, it, vi } from "vitest";
 import { SECURITY } from "../../core/strings.ts";
 import type { AskJev } from "../../core/jev.ts";
@@ -216,6 +217,19 @@ describe("withBanner", () => {
       bannerLine(story("hn:9", { url: "https://en.wikipedia.org/wiki/XZ_(software)" }), "ai_tool"),
     ]);
     expect(md).toContain("](https://en.wikipedia.org/wiki/XZ_%28software%29) · ");
+  });
+
+  it("puts the advice under the line's facts, its quote as the source wrote it", () => {
+    const advice = SECURITY.step("Remove [skills] with a `node_modules` folder | check <host>.");
+    const md = renderBanner([{ ...lines[0]!, advice }]);
+    expect(md).toBe(
+      "> 🚨 [Agent framework \\| backdoored](https://wiz.io/b) · wiz.io · 2026-11-22<br>" +
+        "What to do: “Remove \\[skills\\] with a \\`node_modules\\` folder \\| check \\<host>.”",
+    );
+    const html = parse(md, { async: false });
+    expect(html).toContain(
+      "2026-11-22<br>What to do: “Remove [skills] with a `node_modules` folder | check &lt;host&gt;.”",
+    );
   });
 
   it("leaves a page as it is without a banner line", () => {
