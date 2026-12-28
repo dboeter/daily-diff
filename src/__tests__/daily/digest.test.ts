@@ -279,9 +279,11 @@ describe("dailyEntries", () => {
     const text = "What to do: “Remove the old key `redis.asc` before your next install.”";
     const banner = (url: string) =>
       `> 🚨 [8,000 keys leaked](${url}) · socket.dev · ${DATE}<br>${advice}\n\n`;
-    const [alone] = entriesOf({ "data-platforms": banner("https://s.example/x") + platforms }).filter(
-      (e) => e.url === "https://s.example/x",
-    );
+    // Every page carries the banner, and each repeated the advice in the entry's text.
+    const [alone] = entriesOf({
+      "ai-agents": banner("https://s.example/x") + agents,
+      "data-platforms": banner("https://s.example/x") + platforms,
+    }).filter((e) => e.url === "https://s.example/x");
     expect(alone).toMatchObject({
       title: "8,000 keys leaked",
       text: `8,000 keys leaked. ${text}`,
@@ -290,9 +292,10 @@ describe("dailyEntries", () => {
     });
     // The banner's title replaces the submitted one: 22 December had "4k" here and "8,000" in the text.
     const [row] = entriesOf({ "ai-agents": agents }).filter((e) => e.url === "https://blog.example/go");
-    const [joined] = entriesOf({ "ai-agents": banner("https://blog.example/go") + agents }).filter(
-      (e) => e.url === "https://blog.example/go",
-    );
+    const [joined] = entriesOf({
+      "ai-agents": banner("https://blog.example/go") + agents,
+      "data-platforms": banner("https://blog.example/go") + platforms,
+    }).filter((e) => e.url === "https://blog.example/go");
     expect(joined).toMatchObject({
       title: "8,000 keys leaked",
       text: `${row!.text} ${text}`,

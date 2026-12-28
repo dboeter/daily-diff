@@ -309,7 +309,9 @@ function mergeDrafts(drafts: Draft[], date: string): Draft[] {
       });
     else if (d.due && isReminderDay(daysBetween(date, d.due))) merged.set(key(d), { ...d, reminder: true });
   }
-  for (const d of drafts.filter((x) => x.section === "attention")) {
+  // Every page carries the banner: each of its lines counts once.
+  const alerts = new Map(drafts.filter((x) => x.section === "attention").map((d) => [key(d), d]));
+  for (const d of alerts.values()) {
     const row = [...merged].find(([, m]) => m.url === d.url);
     // The banner's title is checked against the source, the row's is the submitted one: on 2026-12-22
     // the two gave one event two figures.
