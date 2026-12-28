@@ -70,17 +70,26 @@ function metaProperty(html: string, property: string): string {
   return plainText(content?.[1] ?? content?.[2] ?? "", TITLE_MAX_CHARS);
 }
 
-/** What stands between a title and the site's name behind it: "… | Redis". */
-const SITE_NAME_SEPARATOR = /\s+[|·–—-]\s+$/;
+/** What stands between a title and the site's name behind it: "… | Redis", "…- Google Developers Blog". */
+const SITE_NAME_SEPARATOR = /\s*[|·–—-]+\s+/g;
 
+/**
+ * The page's title, cut where one of its headings ends or its site's name begins. Headings are read from
+ * the whole page: on 51 of 179 sites (2026-12-28) the article's own `<h1>` stood in a `<header>`.
+ */
 function titleOf(html: string): string {
   const tag = /<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1];
   const title = metaProperty(html, "og:title") || plainText(tag ?? "", TITLE_MAX_CHARS);
-  const heading = textOf(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? "");
-  if (heading && title.startsWith(heading)) return heading;
-  const site = metaProperty(html, "og:site_name");
-  const own = site && title.toLowerCase().endsWith(site.toLowerCase()) ? title.slice(0, -site.length) : "";
-  return SITE_NAME_SEPARATOR.test(own) ? own.replace(SITE_NAME_SEPARATOR, "") : title;
+  const site = metaProperty(html, "og:site_name").toLowerCase();
+  const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(([, h1]) => textOf(h1 ?? ""));
+  for (const { 0: separator, index } of title.matchAll(SITE_NAME_SEPARATOR)) {
+    const own = title.slice(0, index);
+    const behind = title.slice(index + separator.length);
+    // A logo can be an `<h1>` too, and stand first ("Redis | …"): the site's name is the shorter part.
+    const isHeading = headings.includes(own) && own.length > behind.length;
+    if (isHeading || behind.toLowerCase() === site) return own;
+  }
+  return title;
 }
 
 /** An HTML page as an article; its sentences come from the narrowest of `<article>`, `<main>` and `<body>` that holds the text. */
