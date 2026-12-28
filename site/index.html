@@ -976,12 +976,13 @@ function searchLines(md, report) {
     }
     if (isRow(raw) && (isHeaderRule(raw) || isHeaderRule(body[i + 1] ?? ''))) return;
     for (const part of isRow(raw) ? raw.split('|') : [raw]) {
-      // The page shows inline code as written (`https://<host>/api` keeps its <host>) and an escaped
-      // character without its backslash, so each is set aside while link targets, tags and emphasis
-      // marks are removed. A tag opens with a letter: "<20% to >85%" is text.
+      // The page shows inline code as written (`https://<host>/api` keeps its <host>), an escaped
+      // character without its backslash and the address in "<https://…>", so each is set aside while link
+      // targets, tags and emphasis marks are removed. A tag opens with a letter: "<20% to >85%" is text.
       const kept = [];
       const text = part
-        .replace(/\\([!-/:-@[-`{-~])|`([^`]*)`/g, (_, mark, code) => `\u0000${kept.push(mark ?? code) - 1}\u0000`)
+        .replace(/\\([!-/:-@[-`{-~])|`([^`]*)`|<(https?:[^\s<>]+)>/g, (_, ...shown) =>
+          `\u0000${kept.push(shown.slice(0, 3).find((s) => s !== undefined)) - 1}\u0000`)
         .replace(/!?\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
         .replace(/<br\s*\/?>/gi, ' ')
         .replace(/<\/?[a-zA-Z][^>]*>/g, '')

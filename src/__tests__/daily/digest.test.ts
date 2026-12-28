@@ -317,12 +317,13 @@ describe("dailyEntries", () => {
     "Turn off TLS_RSA_* ciphers, or set a|b.",
     "Delete the __pycache__ folder, C:\\.data\\*.exe and ~~/old~~.",
     "Search your logs with grep 'evil\\|malware'.",
-  ])("gives the editor an alert's quote as the source wrote it: %s", (sentence) => {
+    "Remove every <br> tag and set arr[0], not a[1 or b]. [pdf]",
+  ])("gives the editor an alert's title and quote as the source wrote them: %s", (sentence) => {
     const advice = SECURITY.step(sentence);
-    const alert = { id: "hn:1", title: "Keys leaked", url: "https://s.example/x", source: "socket.dev" };
+    const alert = { id: "hn:1", title: sentence, url: "https://s.example/x", source: "socket.dev" };
     const banner = renderBanner([{ ...alert, date: DATE, about: "data_tool", advice }]);
     const [entry] = entriesOf({ "ai-agents": `${banner}\n\n${agents}` }).filter((e) => e.url === alert.url);
-    expect(entry?.text).toBe(`Keys leaked. ${advice}`);
+    expect(entry).toMatchObject({ title: sentence, text: `${sentence}. ${advice}` });
   });
 });
 
@@ -335,6 +336,7 @@ describe("plainText", () => {
     ["Five \\*stars\\* in \\[brackets\\](x), a\\|b.", "Five *stars* in [brackets](x), a|b."],
     ["A table's `a\\|b` and *c\\|d*.", "A table's `a|b` and c|d."],
     ["[A `link`](https://a.example/x) and https://b.example.", "A `link` and"],
+    ["Read <https://a.example/x_(y)> first.", "Read first."],
   ])("takes out Markdown, and no star that is text: %s", (markdown, text) => {
     expect(plainText(markdown)).toBe(text);
   });

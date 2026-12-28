@@ -222,7 +222,7 @@ describe("withBanner", () => {
         Math.min(p.indexOf("\n## "), p.indexOf("A lede") === -1 ? Infinity : p.indexOf("A lede")),
       );
       expect(p.match(/🚨/g)).toHaveLength(1);
-      expect(p).toContain("[Agent framework \\| backdoored](https://wiz.io/b) · wiz.io · 2026-11-22");
+      expect(p).toContain("[Agent \\[framework\\] \\| backdoored](https://wiz.io/b) · wiz.io · 2026-11-22");
     }
   });
 
@@ -237,7 +237,7 @@ describe("withBanner", () => {
     const advice = SECURITY.step("Remove [skills] with a `node_modules` folder | check <host>.");
     const md = renderBanner([{ ...lines[0]!, advice }]);
     expect(md).toBe(
-      "> 🚨 [Agent framework \\| backdoored](https://wiz.io/b) · wiz.io · 2026-11-22<br>" +
+      "> 🚨 [Agent \\[framework\\] \\| backdoored](https://wiz.io/b) · wiz.io · 2026-11-22<br>" +
         "What to do: “Remove \\[skills\\] with a \\`node_modules\\` folder \\| check \\<host>.”",
     );
     const html = parse(md, { async: false });
@@ -263,17 +263,33 @@ describe("withBanner", () => {
     "Delete the __pycache__ folder and check __init__.py for _hidden_ code.",
     "Delete C:\\.data\\*.exe, \\\\share\\_run and ~~/old~~.",
     "Remove `*.py` for <host> | **all** hosts.",
+    "Set arr[0] of [acme/cli](x) to $HOME/_a_/$USER, not to a[1 or b]. [pdf]",
+    "Replace every <br> and &le; tag & check a &amp; b.",
   ])("shows a title and a quote as the source wrote them: %s", (text) => {
     const md = renderBanner([{ ...lines[0]!, title: text, advice: SECURITY.step(text) }]);
     expect(shownText(md).trim()).toBe(`🚨 ${text} · wiz.io · 2026-11-22${SECURITY.step(text)}`);
   });
 
-  it("leaves a link in a quote whole, and an underscore inside a name as it is", () => {
-    // `acme/my_repo#12` would else pass `neutralizeGitHubRefs` and link that repository's issue.
-    const advice = "Read https://docs.example.com/~team/_next/a_b for acme/my_repo#12.";
+  it("links an address in a quote without the marks around it", () => {
+    const advice =
+      "Run `curl https://get.example/~team/_fix_.sh`, then read <https://docs.example/a?b=1&c=2>, " +
+      "https://wiki.example/XZ_(software) (or https://a.example/x)|https://b.example.";
     const md = renderBanner([{ ...lines[0]!, advice }]);
-    expect(md).toContain(advice);
-    expect(parse(md, { async: false })).toContain('href="https://docs.example.com/~team/_next/a_b"');
+    expect(shownText(md)).toContain(advice);
+    const targets = [...parse(md, { async: false }).matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
+    expect(targets.slice(1)).toEqual([
+      "https://get.example/~team/_fix_.sh",
+      "https://docs.example/a?b=1&c=2",
+      "https://wiki.example/XZ_(software)",
+      "https://a.example/x",
+      "https://b.example",
+    ]);
+  });
+
+  it("leaves an underscore inside a name as it is", () => {
+    // `acme/my_repo#12` would else pass `neutralizeGitHubRefs` and link that repository's issue.
+    const advice = "Update to the fix for acme/my_repo#12.";
+    expect(renderBanner([{ ...lines[0]!, advice }])).toContain(advice);
   });
 
   it("leaves a page as it is without a banner line", () => {
@@ -318,7 +334,8 @@ describe("the web UI's search", () => {
   });
 
   it("finds a quote as the page shows it", () => {
-    const quote = "Delete __pycache__, *.pyc and `node_modules` for <host> in C:\\_run\\.";
+    const quote =
+      "Delete __pycache__, *.pyc and `node_modules` for <host> in C:\\_run\\, a[0] and <br>: see https://a.example/_b_.";
     const line = { ...bannerLine(story("hn:1"), "ai_tool"), advice: quote };
     const md = withBanner(page("AI Agents", "## Highlights\n\n- One.\n"), renderBanner([line]));
     expect(context.lines!(md).map((l) => l.text)).toContainEqual(expect.stringContaining(quote));

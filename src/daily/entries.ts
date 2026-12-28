@@ -107,7 +107,7 @@ export const plainText = (md: string): string =>
       (_, code?: string, escaped?: string, words?: string) =>
         escaped ?? (code ?? words ?? "").replaceAll("\\|", "|"),
     )
-    .replace(/<?https?:\/\/[^\s)>]+>?/g, "")
+    .replace(/<https?:\/\/[^\s<>]+>|https?:\/\/[^\s)>]+/g, "")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -247,9 +247,12 @@ function bulletDraft(line: string, at: Place): Draft | null {
   };
 }
 
+/** Where the advice begins. An escaped break is a "<br>" the source writes about (`renderBanner`). */
+const ADVICE_BREAK = new RegExp(`(?<!\\\\)${SECURITY.adviceBreak}`);
+
 /** A security banner line's entry; its text is its title and the source's advice. */
 function bannerDraft(line: string, at: Place): Draft | null {
-  const [facts = "", quotes = ""] = line.split(SECURITY.adviceBreak);
+  const [facts = "", quotes = ""] = line.split(ADVICE_BREAK);
   const link = lineLinks(facts)[0];
   if (!link) return null;
   const [source = "", date = ""] = facts.split(" · ").slice(-2);

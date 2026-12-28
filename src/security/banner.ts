@@ -132,14 +132,25 @@ export function publishedBanner(dateStr: string, digestsDir = "digests"): Banner
 }
 
 /**
- * A link, or a character that Markdown would take out of a text. A link stays whole. So does a name with an
- * underscore inside, which is no emphasis: `neutralizeGitHubRefs` has to recognize "acme/my_repo#12".
+ * A character that Markdown, or GitHub's formulas between `$`, would take out of a text. A "(" behind a "]"
+ * too: in a link's text, marked reads "\[a\](b)" as a link. Not an underscore inside a name, which is no
+ * emphasis: `neutralizeGitHubRefs` has to recognize "acme/my_repo#12".
  */
-const LINK_OR_MARKUP = /https?:\/\/\S+|[\\`*~<[\]]|&(?=#?\w+;)|_(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])_/gu;
+const MARKUP = /[\\`*~<$[\]]|(?<=\])\(|&(?=#?\w+;)|_(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])_/gu;
 
-/** A source's text as Markdown that shows it as written, "__pycache__" and "C:\.data\*.exe" too. */
+/**
+ * A web address without the mark, quote or bracket behind it; a pair of its own, as in "XZ_(software)", stays.
+ * It ends before what looks like a character code, which Markdown decodes in a link too.
+ */
+const ADDRESS = /https?:\/\/(?:\([^\s()<>]*\)|(?!&#?\w+;)[^\s()<>"`|\\^{}[\]])+(?<![.,:;!?'*_~])/;
+const ADDRESS_OR_MARKUP = new RegExp(`${ADDRESS.source}|${MARKUP.source}`, "gu");
+
+/** A title as Markdown that shows it as written, "__pycache__" and "C:\.data\*.exe" too. */
+const titled = (text: string): string => cell(text.replace(MARKUP, "\\$&"));
+
+/** A quote the same, its addresses as links with a clear end: a bare one would take in the "`" behind it. */
 const quoted = (text: string): string =>
-  cell(text.replace(LINK_OR_MARKUP, (found) => (found.length > 1 ? found : `\\${found}`)));
+  cell(text.replace(ADDRESS_OR_MARKUP, (found) => (found.length > 1 ? `<${found}>` : `\\${found}`)));
 
 /**
  * The banner as Markdown: one blockquote, a paragraph per line; "" without lines. A blockquote, as
@@ -149,11 +160,7 @@ const quoted = (text: string): string =>
 export function renderBanner(lines: BannerLine[]): string {
   return lines
     .map((l) => {
-      const facts = [
-        `[${quoted(l.title.replace(/[[\]]/g, ""))}](${linkUrl(l.url)})`,
-        cell(l.source),
-        l.date,
-      ].join(" · ");
+      const facts = [`[${titled(l.title)}](${linkUrl(l.url)})`, cell(l.source), l.date].join(" · ");
       return `> ${SECURITY.bannerMarker}${facts}${l.advice ? SECURITY.adviceBreak + quoted(l.advice) : ""}`;
     })
     .join("\n>\n");
