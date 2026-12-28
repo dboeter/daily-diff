@@ -262,9 +262,10 @@ function checkStory(
 const isShown = (s: Story | StoryTrace): s is Story => "markdown" in s;
 const traceOf = ({ markdown: _markdown, title: _title, ...trace }: Story): StoryTrace => trace;
 
-/** The first clause of what an action asks; "" when it is long or holds markup. */
+/** The first clause of what an action asks, without its "Recommended:"; "" when it is long or holds markup. */
 function actionClause(text: string): string {
-  const [clause = ""] = plainText(text).split(/[:;](?=\s)|[.!?](?=\s|$)/);
+  const asked = plainText(text).replace(/^Recommended:\s*(\S)/, (_, first: string) => first.toUpperCase());
+  const [clause = ""] = asked.split(/[:;](?=\s)|[.!?](?=\s|$)/);
   return countWords(clause) <= CALENDAR_ACTION_MAX_WORDS && safeMarkdown(clause, []) ? clause.trim() : "";
 }
 

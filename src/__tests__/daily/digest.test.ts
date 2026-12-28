@@ -773,6 +773,11 @@ describe("the calendar", () => {
     expect(await calendarOf([dated("Lakewatch Explorations", { action })])).toBe(
       "**18 December:** [Lakewatch Explorations](https://dates.example/22): Migrate any queries you want to keep before then.\n",
     );
+    // Two of December's fifteen open actions open with this label: the line read "…: Recommended."
+    const labelled = "Recommended: rotate these tokens before February 25, 2027: they expire on that day.";
+    expect(await calendarOf([dated("OpenSharing tokens", { action: labelled })])).toContain(
+      "): Rotate these tokens before February 25, 2027.",
+    );
   });
 
   it("lists a reminder no story took, beyond the coming week", async () => {
