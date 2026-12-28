@@ -7,7 +7,7 @@ import { marked } from "marked";
 import { daysBetween } from "../core/date.ts";
 import { COMING_UP, DAILY_EDITION } from "../core/strings.ts";
 import { checkCodeTokens } from "../reports/summarized-table.ts";
-import { type Assignment, type EditorialPlan, entryIds, replyObject } from "./editor.ts";
+import { type Assignment, type EditorialPlan, entryIds, isWeekTitle, replyObject } from "./editor.ts";
 import {
   DAILY_SECTIONS,
   type DailyEntry,
@@ -238,7 +238,8 @@ function checkStory(
 
   const section = sectionOf(raw.section, entries);
   const checked = checkCodeTokens(new Map([[0, prose]]), new Map([[0, source]]), "daily").get(0) ?? prose;
-  const markdown = withLinks(checked, entries);
+  const isOfWeek = entries.filter(isWeekTitle).length > entries.length / 2;
+  const markdown = `${isOfWeek ? `${DAILY_EDITION.weekLabel} ` : ""}${withLinks(checked, entries)}`;
   // Only the links created above may reach Markdown, RSS or notifications.
   if (
     !safeMarkdown(

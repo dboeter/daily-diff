@@ -639,7 +639,7 @@ export function selectTalkedAbout(
 export interface WeekStory {
   title: string;
   url: string;
-  /** The day the digest first saw it, UTC. */
+  /** The day it was posted, UTC, or the one the digest first saw it for a log entry without that. */
   date: string;
   /** Its Spotted topic; absent when it was never routed, as a dropped repeat is not. */
   topic?: string;
@@ -675,7 +675,8 @@ export function weekTalk(
     .slice(0, WEEK_TALK_MAX)
     .map(([id, e]) => {
       const topic = topicOf(id);
-      return { title: e.title, url: e.url, date: e.firstSeen, ...(topic ? { topic } : {}) };
+      const date = e.published?.slice(0, 10) ?? e.firstSeen;
+      return { title: e.title, url: e.url, date, ...(topic ? { topic } : {}) };
     });
 }
 

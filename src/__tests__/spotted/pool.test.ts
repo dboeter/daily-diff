@@ -264,7 +264,8 @@ describe("weekTalk", () => {
       const s = story(id);
       items[s.id] = logged(s, { points, firstSeen, ...extra });
     };
-    add("repeat", 2879, "2026-10-20", { repeat: "2026-10-20" });
+    // The edition says since when these posts came: the day of the post, where the log has it.
+    add("repeat", 2879, "2026-10-20", { repeat: "2026-10-20", published: "2026-10-19T21:30:00Z" });
     add("shown", 1728, "2026-10-18", { shown: "2026-10-18" });
     add("small", 299, "2026-10-20");
     add("other", 5000, "2026-10-20");
@@ -276,7 +277,7 @@ describe("weekTalk", () => {
       {
         title: items["hn:repeat"]!.title,
         url: items["hn:repeat"]!.url,
-        date: "2026-10-20",
+        date: "2026-10-19",
         topic: undefined,
       },
       { title: items["hn:shown"]!.title, url: items["hn:shown"]!.url, date: "2026-10-18", topic: "policy" },

@@ -736,6 +736,35 @@ describe("a theme over several days", () => {
     expect(await planOf([theme([one, two, four])])).toBe(true);
     expect(await planOf([theme([three, idOf("Go binaries")])])).toBe(true);
   });
+
+  // On 2026-12-28 a story strung seven links to posts of 21 to 26 December together, as if of that day.
+  it("gives the writer the editor's first three titles, and tells the reader they are of the past week", async () => {
+    const go = idOf("Go binaries");
+    const [one, two, three, four] = weekEntries().map((e) => e.id) as [number, number, number, number];
+    const ids = [four, go, one, three, two];
+    const kept = [four, go, one, three];
+    callLlm
+      .mockResolvedValueOnce(
+        JSON.stringify({
+          lead: { ...assignment(ids), connection: "Posts against one vendor's new limits" },
+          stories: [assignment([idOf("ai_mask")], "data")],
+        }),
+      )
+      .mockResolvedValueOnce(
+        JSON.stringify({
+          lead: { headline: "Developers object", text: `They [object](E${four}).`, ids: kept },
+          stories: [story("A masking function is in beta.", [idOf("ai_mask")], "data")],
+        }),
+      );
+    const edition = await buildDaily(input({ discussed: WEEK }));
+    expect(edition?.plan.lead?.ids).toEqual(kept);
+    expect(edition?.plan.excluded).toContainEqual({ id: two, reason: "over theme limit" });
+    expect(callLlm.mock.calls[1]?.[0]).not.toContain("Backlash 2");
+    expect(edition?.markdown).toContain(
+      "# Developers object\n\n**Past week:** They [object](https://posts.example/4).",
+    );
+    expect(edition?.markdown).toContain("\n\nA masking function is in beta.");
+  });
 });
 
 describe("a plan without a valid lead", () => {
