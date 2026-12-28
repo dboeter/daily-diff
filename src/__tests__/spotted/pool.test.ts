@@ -264,8 +264,10 @@ describe("weekTalk", () => {
       const s = story(id);
       items[s.id] = logged(s, { points, firstSeen, ...extra });
     };
-    // The edition says since when these posts came: the day of the post, where the log has it.
-    add("repeat", 2879, "2026-10-20", { repeat: "2026-10-20", published: "2026-10-19T21:30:00Z" });
+    // The edition says since when these posts came: the UTC day of the post, where the log has it. Lobste.rs
+    // gives its own offset.
+    add("repeat", 2879, "2026-10-20", { repeat: "2026-10-20", published: "2026-10-18T20:30:00-06:00" });
+    add("posted-before", 5000, "2026-10-16", { published: "2026-10-14T09:00:00Z" });
     add("shown", 1728, "2026-10-18", { shown: "2026-10-18" });
     add("small", 299, "2026-10-20");
     add("other", 5000, "2026-10-20");

@@ -765,6 +765,34 @@ describe("a theme over several days", () => {
     );
     expect(edition?.markdown).toContain("\n\nA masking function is in beta.");
   });
+
+  it("keeps a post of another day among the three, and lets no later story take the ones left out", async () => {
+    const discussed = [
+      ...[1, 2, 3].map((n) => talk(n, "2026-12-10")),
+      ...[4, 5].map((n) => talk(n, "2026-12-12")),
+    ];
+    const [one, two, three, four, five] = dailyEntries(DATE, PAGES, [], discussed)
+      .filter((e) => e.place === "Discussed this week")
+      .map((e) => e.id) as [number, number, number, number, number];
+    const theme = (ids: number[]) => ({ ...assignment(ids), connection: "Posts against new limits" });
+    callLlm
+      .mockResolvedValueOnce(
+        JSON.stringify({
+          lead: theme([one, two, three, four, five]),
+          stories: [theme([three, idOf("Go binaries")])],
+        }),
+      )
+      .mockResolvedValueOnce(
+        JSON.stringify({
+          lead: { headline: "Developers object", text: "They object.", ids: [one, two, four] },
+          stories: [],
+        }),
+      );
+    const plan = (await buildDaily(input({ discussed })))?.plan;
+    expect(plan?.lead?.ids).toEqual([one, two, four]);
+    expect(plan?.stories).toEqual([]);
+    expect(plan?.excluded.map((e) => e.id)).toEqual(expect.arrayContaining([three, five]));
+  });
 });
 
 describe("a plan without a valid lead", () => {

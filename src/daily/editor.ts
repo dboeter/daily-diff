@@ -61,10 +61,17 @@ function isOldNews(sources: DailyEntry[]): boolean {
   return sources.length < THEME_MIN_TITLES || new Set(sources.map((e) => e.date)).size < 2;
 }
 
-/** A group's ids without the week's titles over THEME_MAX_TITLES, in the editor's order. */
+/**
+ * A group's ids with at most THEME_MAX_TITLES of the week's titles: the editor's first, the last of them one of
+ * another day when those are all of one, so the posts told still show a theme.
+ */
 function withinThemeLimit(ids: number[], sources: DailyEntry[]): number[] {
-  const titles = ids.filter((id) => sources.some((e) => e.id === id && isWeekTitle(e)));
-  const over = new Set(titles.slice(THEME_MAX_TITLES));
+  const titles = ids.flatMap((id) => sources.find((e) => e.id === id && isWeekTitle(e)) ?? []);
+  const kept = titles.slice(0, THEME_MAX_TITLES);
+  const day = kept[0]?.date;
+  const other = titles.slice(THEME_MAX_TITLES).find((e) => e.date !== day);
+  if (other && kept.every((e) => e.date === day)) kept.splice(-1, 1, other);
+  const over = new Set(titles.filter((e) => !kept.includes(e)).map((e) => e.id));
   return ids.filter((id) => !over.has(id));
 }
 
@@ -159,7 +166,11 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
       for (const id of ids) reasons.set(id, decision);
       return null;
     }
-    for (const id of ids) if (!decision.ids.includes(id)) reasons.set(id, "over theme limit");
+    // Their theme is told: no later story takes them.
+    for (const id of ids.filter((id) => !decision.ids.includes(id))) {
+      reasons.set(id, "over theme limit");
+      used.add(id);
+    }
     return decision;
   }
   let lead = review(raw.lead);
@@ -190,8 +201,9 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
       const id = entryId(item.id);
       if (id !== null && !reasons.has(id) && field(item.reason)) reasons.set(id, field(item.reason));
     }
+  const told = new Set([...(lead ? [lead] : []), ...stories].flatMap((s) => s.ids));
   const excluded = entries
-    .filter((e) => !used.has(e.id))
+    .filter((e) => !told.has(e.id))
     .map(({ id }) => ({ id, reason: reasons.get(id) ?? "not selected" }));
   return { lead, stories, excluded };
 }

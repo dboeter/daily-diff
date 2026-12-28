@@ -1,12 +1,12 @@
 /**
  * Spotted: the community stories (Hacker News, Lobste.rs, Dev.to) of a day,
- * minus the ones a page showed on an earlier day (by id or link), each routed
+ * minus the ones an earlier day's digest told (by id or link), each routed
  * to its topic's page (`src/spotted/topics.ts`), each link shown once. The log
  * `digests/spotted-log.json` records what was fetched and what a page showed.
  */
 
 import path from "node:path";
-import { daysBefore, inDayWindow, MAX_WEEK_DAYS } from "../core/date.ts";
+import { daysBefore, inDayWindow, MAX_WEEK_DAYS, toUtcDateStr } from "../core/date.ts";
 import { loadItemsFile, saveItemsFile, type DroppedReason, type ItemsFile } from "../core/jev.ts";
 import { numberRows, type Numbered } from "../reports/summarized-table.ts";
 import type { HnData, HnStory } from "../sources/hn.ts";
@@ -639,7 +639,7 @@ export function selectTalkedAbout(
 export interface WeekStory {
   title: string;
   url: string;
-  /** The day it was posted, UTC, or the one the digest first saw it for a log entry without that. */
+  /** The day it was posted, UTC (`postedOn`). */
   date: string;
   /** Its Spotted topic; absent when it was never routed, as a dropped repeat is not. */
   topic?: string;
@@ -650,8 +650,14 @@ const WEEK_TALK_DAYS = 7;
 export const WEEK_TALK_MIN_POINTS = 300;
 const WEEK_TALK_MAX = 20;
 
+/** The UTC day a story was posted, or the day the digest first saw it for an entry without a readable time. */
+function postedOn(e: LoggedStory): string {
+  const at = Date.parse(e.published ?? "");
+  return Number.isNaN(at) ? e.firstSeen : toUtcDateStr(new Date(at));
+}
+
 /**
- * The most voted stories of the week before `dateStr`, highest first, shown on a page or not: 40 of
+ * The most voted stories posted in the week before `dateStr`, highest first, shown on a page or not: 40 of
  * the 100 most voted stories of 2026-12-14 to 12-27 were on one theme that no single day showed.
  * Without those routed to `other` and those in `exclude` (unconfirmed security claims).
  */
@@ -665,7 +671,7 @@ export function weekTalk(
   return Object.entries(log.items)
     .filter(
       ([id, e]) =>
-        e.firstSeen >= since &&
+        postedOn(e) >= since &&
         e.firstSeen < dateStr &&
         e.points >= WEEK_TALK_MIN_POINTS &&
         topicOf(id) !== OTHER_TOPIC &&
@@ -675,8 +681,7 @@ export function weekTalk(
     .slice(0, WEEK_TALK_MAX)
     .map(([id, e]) => {
       const topic = topicOf(id);
-      const date = e.published?.slice(0, 10) ?? e.firstSeen;
-      return { title: e.title, url: e.url, date, ...(topic ? { topic } : {}) };
+      return { title: e.title, url: e.url, date: postedOn(e), ...(topic ? { topic } : {}) };
     });
 }
 
