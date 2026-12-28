@@ -26,23 +26,24 @@ const TOP = "hn:50320255";
 const GAME = new Set([TOP, "hn:50315987", "hn:50316635"]);
 const VSX = new Set(["hn:50300683", "devto:4945893"]);
 const BYSTANDER = "hn:50320588";
-const choice = (key: string) => ({
-  same_event: { choice: key, confidence: 0.9, probabilities: { [key]: 0.9 } },
-});
+const picked = (key: string) => ({ choice: key, confidence: 0.9, probabilities: { [key]: 0.9 } });
+const choice = (key: string, item = "none") => ({ same_event: picked(key), repeated_item: picked(item) });
 const titleToId = new Map([
   ...day.pool.map((s): [string, string] => [s.title, s.id]),
   ...Object.entries(day.log).map(([id, e]): [string, string] => [e.title, id]),
 ]);
 /**
  * A stub Jev from the reviewed ground truth: a story repeats only when its `earlier` list holds
- * another story on its event (the game stories, the Open-VSX incident), whatever the order.
+ * another story on its event (the game stories, the Open-VSX incident), whatever the order, and
+ * names the first one.
  */
 const truth: AskJev = async (state) => {
   const { title, earlier } = state as { title: string; earlier: { title: string }[] };
   const id = titleToId.get(title)!;
   const group = [GAME, VSX].find((g) => g.has(id));
-  const same = earlier.some((e) => group?.has(titleToId.get(e.title)!));
-  return { model: "jev-test", answers: choice(same ? "same_event_no_development" : "new_event") };
+  const at = earlier.findIndex((e) => group?.has(titleToId.get(e.title)!));
+  const answers = at < 0 ? choice("new_event") : choice("same_event_no_development", `item_${at + 1}`);
+  return { model: "jev-test", answers };
 };
 
 /** A Spotted lane of `cap` rows, by `rankFresh`, over `candidates` minus the removed ones. */
@@ -55,10 +56,12 @@ const lane =
 
 describe("repeatDecision", () => {
   it("is a repeat only for the same event without a new development; throws on an unknown key", () => {
-    expect(repeatDecision(choice("same_event_no_development"), []).repeat).toBe(true);
-    expect(repeatDecision(choice("same_event_new_development"), []).repeat).toBe(false);
-    expect(repeatDecision(choice("new_event"), []).repeat).toBe(false);
-    expect(() => repeatDecision(choice("maybe"), [])).toThrow(/Unexpected/);
+    const line = { id: TOP, kind: "spotted_story", title: "Shown", url: "https://example.com/" } as const;
+    const repeats = (key: string) => repeatDecision(choice(key, "item_1"), [line]).repeat;
+    expect(repeats("same_event_no_development")).toBe(true);
+    expect(repeats("same_event_new_development")).toBe(false);
+    expect(repeats("new_event")).toBe(false);
+    expect(() => repeats("maybe")).toThrow(/Unexpected/);
   });
 });
 

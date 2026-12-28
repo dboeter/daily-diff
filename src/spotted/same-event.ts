@@ -14,7 +14,8 @@
  * On 2026-11-01 three outlets' stories on Claude blocking game reverse-engineering took three
  * Spotted rows; on 2026-12-06 two hot issues reported one bug. Saved verdicts always apply; a line
  * without one is kept. Jev also names the line a repeat repeats (`repeated_item`): a line shown today
- * links the dropped one ("also on Hacker News"), and a repeat that names no line is kept.
+ * links the dropped one ("also on Hacker News"), and a repeat that names no line is kept unless its
+ * verdict is pinned.
  */
 
 import { createHash } from "node:crypto";
@@ -148,33 +149,37 @@ const MAX_NO_ITEM = 0.5;
 
 /**
  * The earlier line `repeated_item` names: the likeliest one, since two lines on one event share the
- * probability. Null when it is none of them; undefined when its option is not in the list, as a pinned
+ * probability. Undefined when it is none of them, or a place past the end of the list, as a pinned
  * answer's may be after the list changed.
  */
-function namedItem(answer: ChoiceAnswer, earlier: Earlier[]): Earlier | null | undefined {
+function namedItem(answer: ChoiceAnswer, earlier: Earlier[]): Earlier | undefined {
   // An entry written by hand may have the choice alone.
   const probability = (option: string): number =>
     answer.probabilities?.[option] ?? (answer.choice === option ? 1 : 0);
-  if (probability(NO_ITEM) > MAX_NO_ITEM) return null;
+  if (probability(NO_ITEM) > MAX_NO_ITEM) return undefined;
   return earlier
     .map((line, i) => ({ line, p: probability(itemOption(i)) }))
     .filter(({ p }) => p > 0)
     .sort((a, b) => b.p - a.p)[0]?.line;
 }
 
-/** The decision on one line's answers; throws on an unexpected shape, so the call counts as failed. */
-export function repeatDecision(answers: SameEventAnswers, earlier: Earlier[]): RepeatDecision {
+/**
+ * The decision on one line's answers; a pinned verdict applies as it was written. Throws on an
+ * unexpected shape, so the call counts as failed.
+ */
+export function repeatDecision(
+  answers: SameEventAnswers,
+  earlier: Earlier[],
+  isPinned = false,
+): RepeatDecision {
   const choice = answers?.same_event?.choice;
   if (typeof choice !== "string" || !Object.hasOwn(SAME_EVENT_QUESTION.criteria, choice)) {
     throw new Error(`Unexpected Jev answers: ${JSON.stringify(answers)}`);
   }
-  const { confidence } = answers.same_event;
-  // An entry written by hand may have no confidence, and always applies.
-  const guess = typeof confidence === "number" && confidence < MIN_CONFIDENCE;
-  if (choice !== ("same_event_no_development" satisfies SameEvent) || guess) return { repeat: false };
+  if (choice !== ("same_event_no_development" satisfies SameEvent)) return { repeat: false };
   const of = answers.repeated_item && namedItem(answers.repeated_item, earlier);
-  if (of === null) return { repeat: false };
-  return of ? { repeat: true, of } : { repeat: true };
+  if (of && (isPinned || answers.same_event.confidence >= MIN_CONFIDENCE)) return { repeat: true, of };
+  return { repeat: isPinned };
 }
 
 /**
@@ -350,7 +355,8 @@ async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts:
       },
       questions: { same_event: SAME_EVENT_QUESTION, repeated_item: repeatedItemQuestion(line.earlier) },
     }),
-    decide: (a: SameEventAnswers, line) => repeatDecision(a, line.earlier),
+    decide: (a: SameEventAnswers, line) =>
+      repeatDecision(a, line.earlier, opts.cache?.items[line.id]?.pinned === true),
     fingerprint: (line) => sameEventFingerprint(line, line.earlier),
     unseenDays: SAME_EVENT_UNSEEN_DAYS,
   });
@@ -369,7 +375,7 @@ async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts:
   return {
     isRepeat: (l: { id: string }) =>
       linked.has(l.id) || judgment.verdicts.get(`${l.id}${key}`)?.repeat === true,
-    /** The line of its list each repeat repeats; none for a verdict written by hand that names no line. */
+    /** The line of its list each repeat repeats; none for a pinned verdict that names no line. */
     matches: new Map([...linked, ...named]),
     traceFields: (l: Judged) =>
       linked.has(l.id)

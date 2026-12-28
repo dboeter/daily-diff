@@ -201,13 +201,20 @@ describe("repeatDecision", () => {
     expect(repeatDecision(same(0.28, named), list)).toEqual({ repeat: false });
   });
 
-  it("applies a verdict written by hand, with the choices alone", () => {
-    expect(repeatDecision(same(undefined), list)).toEqual({ repeat: true });
-    const byHand = { choice: "item_2" } as SameEventAnswers["repeated_item"];
-    expect(repeatDecision(same(undefined, byHand), list)).toEqual({ repeat: true, of: list[1] });
+  it("keeps a line when the answer names no line of the list", () => {
+    const past = { choice: "item_7", confidence: 0.9, probabilities: { item_7: 0.9 } };
+    expect(repeatDecision(same(0.8), list)).toEqual({ repeat: false });
+    expect(repeatDecision(same(0.8, past), list)).toEqual({ repeat: false });
+  });
+
+  it("applies a pinned verdict as it was written, whatever else its answers hold", () => {
+    const pinned = (...of: Parameters<typeof same>) => repeatDecision(same(...of), list, true);
+    const item = (choice: string) => ({ choice }) as SameEventAnswers["repeated_item"];
+    expect(pinned(undefined)).toEqual({ repeat: true });
+    expect(pinned(0.28, item("none"))).toEqual({ repeat: true });
+    expect(pinned(undefined, item("item_2"))).toEqual({ repeat: true, of: list[1] });
     // Its place may be past the end of a later, shorter list.
-    const past = { choice: "item_7" } as SameEventAnswers["repeated_item"];
-    expect(repeatDecision(same(undefined, past), list)).toEqual({ repeat: true });
+    expect(pinned(undefined, item("item_7"))).toEqual({ repeat: true });
   });
 });
 

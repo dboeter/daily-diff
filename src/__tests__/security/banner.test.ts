@@ -116,11 +116,14 @@ describe("bannerLines", () => {
   /** A stub Jev: a leak story repeats when its list holds another leak story. */
   const truth: AskJev = async (state) => {
     const { title, earlier } = state as { title: string; earlier: { title: string }[] };
-    const same = LEAK_TITLES.has(title) && earlier.some((e) => LEAK_TITLES.has(e.title));
-    const key = same ? "same_event_no_development" : "new_event";
+    const at = LEAK_TITLES.has(title) ? earlier.findIndex((e) => LEAK_TITLES.has(e.title)) : -1;
+    const picked = (choice: string) => ({ choice, confidence: 0.9, probabilities: { [choice]: 0.9 } });
     return {
       model: "jev-test",
-      answers: { same_event: { choice: key, confidence: 0.9, probabilities: { [key]: 0.9 } } },
+      answers: {
+        same_event: picked(at < 0 ? "new_event" : "same_event_no_development"),
+        repeated_item: picked(at < 0 ? "none" : `item_${at + 1}`),
+      },
     };
   };
 
