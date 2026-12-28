@@ -625,9 +625,9 @@ async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Prom
   const changelog = cfg.readsChangelog && !isFirstRun ? await changelogPosts(siteState, newToday) : [];
   items.push(...changelog);
 
-  // Mark ALL discovered URLs as seen (not just fetched ones)
-  // This ensures future runs are truly incremental
-  for (const { loc, lastmod } of allDiscovered) {
+  // Every discovered URL is seen, not only the fetched ones, and so is one this run lists without having
+  // found it (`newPostUrls`): a failed run before it made it unseen.
+  for (const { loc, lastmod } of [...newUrls, ...allDiscovered]) {
     siteState.seenUrls[loc] = lastmod ?? "seen";
   }
   // The changelog's first reading lists what came after `lastChecked`, so a failed one leaves that date.

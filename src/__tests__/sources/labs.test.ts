@@ -340,6 +340,12 @@ describe("fetchSiteContent", () => {
     expect(newUrls(await fetchSiteContent("openai", state, "2026-10-23"))).toEqual([]);
     serveSubSitemaps(served);
     expect(newUrls(await fetchSiteContent("openai", state, "2026-10-24"))).toEqual(b);
+    // A failed second run, then a third that lists b without finding it itself: not again the next day.
+    serveSubSitemaps({});
+    expect(newUrls(await fetchSiteContent("openai", state, "2026-10-24"))).toEqual([]);
+    serveSubSitemaps({ release: ["/index/a"] });
+    expect(newUrls(await fetchSiteContent("openai", state, "2026-10-24"))).toEqual(b);
+    serveSubSitemaps(served);
     expect(newUrls(await fetchSiteContent("openai", state, "2026-10-25"))).toEqual([]);
   });
 });
