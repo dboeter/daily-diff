@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { expect, it } from "vitest";
-import { COMING_UP, SECTIONS } from "../../core/strings.ts";
+import { COMING_UP, DATA_REPORT, SECTIONS } from "../../core/strings.ts";
 
 it("keeps every entry and links prose Highlights while folding repeats, later deadlines, and only long summaries", () => {
   // Start after decorateReport and markEntries, before linkHighlights and presentDaily.
@@ -96,6 +96,38 @@ it("keeps every entry and links prose Highlights while folding repeats, later de
   // Long summaries (>320 chars) fold behind a collapsed Details toggle.
   expect(root.querySelector<HTMLDetailsElement>('li[data-entry="long-rel"] details')?.open).toBe(false);
   expect(root.querySelector<HTMLDetailsElement>('tr[data-entry="long"] td.prose details')?.open).toBe(false);
+});
+
+// Three critical Kafka advisories of 23 December 2026 showed no step until a reader opened Details.
+it("keeps what to do about an advisory in sight and folds the rest of a long one", () => {
+  const root = document.createElement("article");
+  const step = "Update kafka-clients to 4.2.2 (affected: <code>&gt;= 3.3.0, &lt; 4.2.2</code>).";
+  const row = (id: string, rest: string) => `<tr data-entry="${id}"><td class="date">2026-12-23</td>
+    <td class="title">🔓 <a href="/${id}">Kafka readers allow excessive preallocation</a> (CVE-2026-1)</td>
+    <td>Critical</td><td class="prose">${step} ${rest}</td></tr>`;
+  root.innerHTML = `<h2>${DATA_REPORT.advisoryHeading}</h2><div class="table-wrap"><table class="stack">
+    <thead><tr><th>Date</th><th>Item</th><th>Severity</th><th>What to do</th></tr></thead>
+    <tbody>${row("long", "The count is checked against the bytes left. ".repeat(9))}${row("short", "The count is unchecked.")}</tbody></table></div>`;
+  runInNewContext(
+    `${readFileSync("site/daily.js", "utf8")} presentDaily(root, "2026-12-28", "2026-12-28");`,
+    {
+      document,
+      Node,
+      root,
+      HIGHLIGHTS_HEADING: SECTIONS.highlights,
+      COMING_UP_HEADING: COMING_UP.heading,
+    },
+  );
+  const inSight = (id: string) => {
+    const prose = root.querySelector(`tr[data-entry="${id}"] td.prose`)!.cloneNode(true) as Element;
+    prose.querySelector("details")?.remove();
+    return prose.textContent.trim();
+  };
+  expect(inSight("long")).toBe("Update kafka-clients to 4.2.2 (affected: >= 3.3.0, < 4.2.2).");
+  expect(root.querySelector('tr[data-entry="long"] details')?.textContent).toContain("The count is checked");
+  expect(inSight("short")).toContain("The count is unchecked.");
+  // Never a headline over the advisory's own title.
+  expect(root.querySelector("tr.lead")).toBeNull();
 });
 
 it("shows every Coming up date without a fold and marks urgency without countdown labels", () => {

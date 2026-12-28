@@ -281,7 +281,9 @@ function foldRow(tr) {
     return;
   }
   const { first, rest } = splitBox(prose);
-  const form = link ? summaryForm(name, first, column, missingStage) : "folded";
+  // An advisory's first sentence is the step: in sight, however long what is wrong is.
+  const isStep = headers[prose.cellIndex] === "What to do";
+  const form = !link ? "folded" : isStep ? "explained" : summaryForm(name, first, column, missingStage);
   if (form === "folded") {
     // Keep concise summaries inline; fold only long summaries behind Details.
     if (fullLen > INLINE_SUMMARY_CHARS) prose.append(makeDetail([...prose.childNodes], title.textContent));
