@@ -469,18 +469,20 @@ async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts:
 
 /**
  * Each repeat's line on today's pages: the one it names, or the one that line repeats when it was
- * dropped too. The chain ends, since a line of today is compared only with those above it, or with an
- * earlier day's. That one is a stop, not a step: a policy item has the same id in today's list.
+ * dropped too. An earlier day's line is a stop, not a step: a policy item has the same id in today's list.
+ * A chain has at most one step per repeat: a step that gives one line twice can make two lines name each
+ * other, and without the bound the day would have no digest.
  */
 function shownToday(
   matches: ReadonlyMap<string, Earlier>,
   repeats: ReadonlySet<string>,
 ): Map<string, Earlier> {
+  const isDropped = (line: Earlier): boolean => line.day === undefined && repeats.has(line.id);
   const today = new Map<string, Earlier>();
   for (const [id, first] of matches) {
     let line: Earlier | undefined = first;
-    while (line && line.day === undefined && repeats.has(line.id)) line = matches.get(line.id);
-    if (line && line.day === undefined) today.set(id, line);
+    for (let steps = 0; steps < repeats.size && line && isDropped(line); steps++) line = matches.get(line.id);
+    if (line && line.day === undefined && !isDropped(line)) today.set(id, line);
   }
   return today;
 }
@@ -591,7 +593,8 @@ export type NewsPost = Pick<Earlier, "id" | "title" | "url"> & { description?: s
  * them), repeating the event of one of `above` (today's Tracked lines, which stay) or of a
  * higher-ranked news item (`rankFresh`) is removed, so two outlets on one event are one news
  * bullet. Nothing refills a news slot. On 2026-12-03 Polars' "Introducing Polars CLI" post was
- * News next to the polars-cli 0.10.0 release.
+ * News next to the polars-cli 0.10.0 release. A story of `above` that is in this pool too stays: it has
+ * its place there, and asked again it could go for a story that goes for it.
  */
 export async function dropSameDayNewsRepeats(
   news: Story[],
@@ -607,11 +610,12 @@ export async function dropSameDayNewsRepeats(
   nextCache: SameEventVerdicts | null;
 }> {
   const above = opts.above ?? [];
+  const aboveIds = new Set(above.map((l) => l.id));
   const order = [
     ...rankFresh(news).map((s) => storyLine(s, "project_news")),
     // A post keeps its own kind: a story on its link is the same item, not a copy of another story.
     ...(opts.posts ?? []).map((p): Earlier => ({ ...p, kind: "feed_post" })),
-  ];
+  ].filter((l) => !aboveIds.has(l.id));
   const earlierLines = opts.earlierLines ?? [];
   const postIds = new Set((opts.posts ?? []).map((p) => p.id));
   const corpus = corpusOf([...above, ...order, ...(postIds.size ? earlierLines : [])]);

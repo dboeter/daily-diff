@@ -1083,9 +1083,10 @@ export interface CommunityInput {
   taken: Set<string>;
   /**
    * The same-event check over the selected rows (main()'s `dropPostRepeats`): the ids it drops are
-   * not listed, and are recorded as shown with the rest, since their event showed.
+   * not listed, and are recorded as shown with the rest, since their event showed. `leftOut`: the ids of
+   * the `matchedPosts` no section links, which do not show above the rows.
    */
-  dropRepeats?: (rows: CommunityRow[]) => Promise<ReadonlySet<string>>;
+  dropRepeats?: (rows: CommunityRow[], leftOut: ReadonlySet<string>) => Promise<ReadonlySet<string>>;
   /** main()'s verdicts on every unshown post, made before news matching; without it the builder judges `posts`, with `jev`. */
   judgment?: CommunityJudgment;
   jev?: { apiKey?: string; cache: CommunityVerdicts | null; ask?: AskJev };
@@ -1313,7 +1314,8 @@ async function buildDataPage(
     console.log(`  [${P.tag}] ${P.noNewItems}`);
     return null;
   }
-  const repeated = community.dropRepeats ? await community.dropRepeats(selection.rows) : new Set<string>();
+  const repeated =
+    (await community.dropRepeats?.(selection.rows, new Set(leftOut.map((p) => p.id)))) ?? new Set<string>();
   // Renumbered: the summaries call and the table read each row's number.
   const posts = numberRows(
     selection.rows.filter((r) => !repeated.has(r.id)),

@@ -700,8 +700,8 @@ async function main(): Promise<void> {
   const matchedDataNews = matchProjectNews(dataProjects, dataSources, FIRST_NAMED, about.notAbout);
   // The feed posts a data project took as news are compared too, after the stories.
   const newsPostsMatched = dataSources.posts.filter((p) => newsIds(matchedDataNews).has(p.id));
-  // The agents page comes first: its kept news is above the data pool's (one story in both pools
-  // is one id, never its own repeat; the pools claim links apart on purpose).
+  // The agents page comes first: its kept news is above the data pool's, and a story of it that is in
+  // the data pool too stays there (the pools claim links apart on purpose).
   const agentsNewsIds = newsIds(projectNews);
   const dataNewsRepeats = await dropSameDayNewsRepeats(
     fresh.filter((s) => newsIds(matchedDataNews).has(s.id)),
@@ -918,6 +918,8 @@ async function main(): Promise<void> {
   // when the page is skipped) and compares with its rows too: the two builders run at the same time.
   const discussion: Record<DataPageId, CommunityRow[]> = { "data-platforms": [], "data-stack": [] };
   const discussionChecks: Awaited<ReturnType<typeof dropPostRepeats>>[] = [];
+  /** News posts that their section does not link: no line above a row, and often a row themselves. */
+  const postsLeftOut = new Set<string>();
   let platformsChecked = () => {};
   const platformsDone = new Promise<void>((resolve) => (platformsChecked = resolve));
   const postEarlier = (r: CommunityRow): Earlier => ({
@@ -929,15 +931,16 @@ async function main(): Promise<void> {
   });
   const dropDiscussionRepeats =
     (page: DataPageId) =>
-    async (rows: CommunityRow[]): Promise<ReadonlySet<string>> => {
+    async (rows: CommunityRow[], leftOut: ReadonlySet<string>): Promise<ReadonlySet<string>> => {
       if (page === "data-stack") await platformsDone;
+      for (const id of leftOut) postsLeftOut.add(id);
       try {
         const check = await dropPostRepeats(rows, {
           ...sameEventOpts,
           cache: sameEventCache,
           above: [
             ...trackedAbove,
-            ...keptNewsPosts,
+            ...keptNewsPosts.filter((p) => !postsLeftOut.has(p.id)),
             ...shownNews.map((s) => storyLine(s, "project_news")),
             ...shownSpotted.map((s) => storyLine(s)),
             ...talkedAbout.map((t): Earlier => ({

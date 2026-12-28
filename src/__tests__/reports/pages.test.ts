@@ -2139,19 +2139,25 @@ describe("buildDataReport", () => {
         if (prompt.startsWith("You are the editor")) return PROSE;
         return reply(prompt);
       });
-      const seen: string[][] = [];
+      const seen: unknown[] = [];
       const report = await withCommunity(
         sections(true),
         { reported: {} },
         community({
-          dropRepeats: async (rows) => {
-            seen.push(rows.map((r) => r.id));
+          dropRepeats: async (rows, leftOut) => {
+            seen.push({ rows: rows.map((r) => r.id), leftOut: [...leftOut] });
             return new Set(["post:example.com/a"]);
           },
         }),
       );
-      // Only the selected rows are checked (the recap never was a row).
-      expect(seen).toEqual([["post:example.com/a", "post:example.com/b"]]);
+      // Only the selected rows are checked (the recap never was a row). No section links a matched
+      // post here, so neither shows above the rows.
+      expect(seen).toEqual([
+        {
+          rows: ["post:example.com/a", "post:example.com/b"],
+          leftOut: ["post:example.com/news", "post:example.com/passing"],
+        },
+      ]);
       expect(report!.content).not.toContain("Iceberg table");
       expect(report!.content).toContain(
         "| [dbt and Polars](https://example.com/b) | dbt Developer blog | Native Polars conversion. |",

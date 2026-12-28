@@ -6,10 +6,13 @@ import type { LineKind } from "../../core/lines.ts";
 import type { Story } from "../../spotted/pool.ts";
 import {
   dropLineRepeats,
+  dropPostRepeats,
+  dropSameDayNewsRepeats,
   dropSameDayRepeats,
   dropShownRepeats,
   repeatDecision,
   sameEventTraceFile,
+  storyLine,
   type Earlier,
   type SameEventAnswers,
   type SameEventVerdicts,
@@ -324,6 +327,41 @@ describe("the line a repeat repeats", () => {
       earlierDays: [{ ...notice, day: "2026-12-23" }],
     });
     expect(check.repeats.map((l) => l.id)).toEqual([news.id, notice.id]);
+    expect(check.of.size).toBe(0);
+  });
+
+  /** Of two lines, each repeats the other. */
+  const nameEachOther = (a: string, b: string): AskJev =>
+    withPairAnswer(async (state) => {
+      const { title, earlier } = state as { title: string; earlier: { title: string }[] };
+      return answers(0.9, title === a ? b : a)({ earlier }, {}, "");
+    });
+
+  it("is a story that the agents page shows as News too, which stays News on the data page", async () => {
+    const higher = story("hn:8", "DuckDB 2.0 ships a built-in SQL assistant");
+    const both = story("hn:9", "DuckDB 2.0 ships a SQL assistant built on Claude Code", { points: 40 });
+    const check = await dropSameDayNewsRepeats([higher, both], "data", {
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask: nameEachOther(higher.title, both.title),
+      above: [storyLine(both, "project_news")],
+    });
+    expect(check.repeats).toEqual([higher]);
+    expect(check.of.get(higher.id)?.id).toBe(both.id);
+  });
+
+  it("is none, not an endless search, when a caller gives a line twice and two lines name each other", async () => {
+    const post = shown("post:a", "feed_post", "DuckDB 2.0: the new SQL assistant");
+    const other = shown("post:b", "feed_post", "The SQL assistant in DuckDB 2.0");
+    const check = await dropPostRepeats([other, post], {
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask: nameEachOther(other.title, post.title),
+      above: [post],
+      earlierLines: [],
+    });
     expect(check.of.size).toBe(0);
   });
 });
