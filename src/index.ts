@@ -159,6 +159,7 @@ import { fetchLobstersData, type LobstersData } from "./sources/lobsters.ts";
 import {
   carriedStories,
   freshStories,
+  hnStory,
   isFresh,
   linkKey,
   loadSpottedLog,
@@ -178,6 +179,7 @@ import { saveItemsFile, sourceCounts, type DroppedReason } from "./core/jev.ts";
 import { loadReportedState, saveReportedState } from "./core/report-state.ts";
 import {
   loadSpottedVerdicts,
+  popularOnTopic,
   routeStories,
   saveSpottedVerdicts,
   spottedTraceFile,
@@ -573,7 +575,12 @@ async function main(): Promise<void> {
     const l = repeatLines.get(id);
     return l && lineAlso(l);
   });
-  const stories = storiesFrom(hnData, lobstersData, devtoData);
+  const popular = await popularOnTopic(hnData.popular.map(hnStory), {
+    apiKey: process.env["TYPESAFE_API_KEY"],
+    cache: loadSpottedVerdicts(),
+    dateStr,
+  });
+  const stories = [...storiesFrom(hnData, lobstersData, devtoData), ...popular.kept];
   const carried = carriedStories(spottedLog, stories, dateStr);
   // A story on an event a page showed on an earlier day leaves the pool before news matching, so
   // a repeat is neither project news nor Spotted. Today's repeats are removed after selection.
@@ -758,7 +765,7 @@ async function main(): Promise<void> {
   // The models page and the candidates read what the summaries call sees. Every story, not only
   // the fresh ones: the link may have been on HN the day before the sitemap listed it.
   const shownLabs = labPostsWithStoryText(labsResults, [...stories, ...carried]);
-  const spottedVerdicts = loadSpottedVerdicts();
+  const spottedVerdicts = popular.routing.judgment.nextCache;
   const routing = await routeStories(unmatched, {
     apiKey: process.env["TYPESAFE_API_KEY"],
     cache: spottedVerdicts,
@@ -1255,6 +1262,7 @@ async function main(): Promise<void> {
         talkedAbout: new Set(talkedAbout.map((s) => s.id)),
         shownRepeats,
         sameDayRepeats: sameDay,
+        popular,
         sources: sourceCounts(
           {
             hn: hnData.fetchSuccess ? stories.filter((s) => s.source === "hn").length : null,

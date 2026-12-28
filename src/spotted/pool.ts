@@ -9,7 +9,7 @@ import path from "node:path";
 import { daysBefore, inDayWindow, MAX_WEEK_DAYS } from "../core/date.ts";
 import { loadItemsFile, saveItemsFile, type DroppedReason, type ItemsFile } from "../core/jev.ts";
 import { numberRows, type Numbered } from "../reports/summarized-table.ts";
-import type { HnData } from "../sources/hn.ts";
+import type { HnData, HnStory } from "../sources/hn.ts";
 import type { LobstersData } from "../sources/lobsters.ts";
 import type { DevtoData } from "../sources/devto.ts";
 import type { AlsoLink } from "../core/lines.ts";
@@ -116,21 +116,24 @@ const openedBy = (opening: string | undefined) => {
   return o ? { opening: o } : {};
 };
 
+/** A Hacker News story as a story of the pool. */
+export const hnStory = (s: HnStory): Story => ({
+  id: `hn:${s.id}`,
+  source: "hn",
+  title: s.title,
+  url: s.url,
+  discussionUrl: s.hnUrl,
+  points: s.points,
+  comments: s.comments,
+  ...describedBy(s.description),
+  ...openedBy(s.opening),
+  published: s.createdAt,
+});
+
 /** Every fetched story, shown before or not: the log takes the latest counts of each. */
-export function storiesFrom(hn: HnData, lobsters: LobstersData, devto: DevtoData): Story[] {
+export function storiesFrom(hn: Omit<HnData, "popular">, lobsters: LobstersData, devto: DevtoData): Story[] {
   return [
-    ...hn.stories.map((s): Story => ({
-      id: `hn:${s.id}`,
-      source: "hn",
-      title: s.title,
-      url: s.url,
-      discussionUrl: s.hnUrl,
-      points: s.points,
-      comments: s.comments,
-      ...describedBy(s.description),
-      ...openedBy(s.opening),
-      published: s.createdAt,
-    })),
+    ...hn.stories.map(hnStory),
     ...lobsters.stories.map((s): Story => ({
       id: `lobsters:${s.id}`,
       source: "lobsters",

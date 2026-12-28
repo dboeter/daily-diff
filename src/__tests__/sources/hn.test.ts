@@ -129,12 +129,36 @@ describe("fetchHnData", () => {
     ]);
   });
 
+  it("sets a popular story apart when its title names neither AI nor data (the Meta ruling, 2026-12-24)", async () => {
+    const items = [
+      { title: "Judge bans Meta glasses in the Netherlands", score: 1218 },
+      { title: "Shellvetica", score: 299 },
+      { title: "Claude Code 3 released", score: 900 },
+    ];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.endsWith("/topstories.json")) return jsonResponse([1, 2, 3]);
+      const id = Number(url.match(/item\/(\d+)\.json$/)?.[1]);
+      return id
+        ? jsonResponse({ id, type: "story", url: `https://e.com/${id}`, ...items[id - 1] })
+        : new Response('<meta name="description" content="What the page says.">', {
+            headers: { "Content-Type": "text/html" },
+          });
+    });
+
+    const { stories, popular } = await fetchHnData();
+    expect(stories.map((s) => s.title)).toEqual(["Claude Code 3 released"]);
+    expect(popular.map((s) => [s.title, s.description])).toEqual([
+      ["Judge bans Meta glasses in the Netherlands", "What the page says."],
+    ]);
+  });
+
   it("returns an unsuccessful result when the topstories request fails", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(jsonResponse({ error: "failed" }, 500));
 
     const result = await fetchHnData();
 
-    expect(result).toEqual({ stories: [], fetchSuccess: false });
+    expect(result).toEqual({ stories: [], popular: [], fetchSuccess: false });
   });
 });
 

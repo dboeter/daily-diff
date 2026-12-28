@@ -25,6 +25,8 @@ export interface HnStory {
 
 export interface HnData {
   stories: HnStory[];
+  /** Stories of HN_POPULAR_POINTS or more whose title names neither AI nor data: their topic decides (`popularOnTopic`). */
+  popular: HnStory[];
   fetchSuccess: boolean;
 }
 
@@ -36,6 +38,12 @@ export interface HnData {
 const HN_TOP_STORIES = 40;
 const HN_STORIES_TO_SCAN = 500;
 const HN_BATCH_SIZE = 50;
+/**
+ * Points past which a title need not name AI or data. The title filter dropped "Judge bans Meta glasses
+ * in the Netherlands" (1,218 points) and "Neutrino-2: Frontier 26B Reasoning in 4.8 GB" (759), both on
+ * 2026-12-24; 2026-12-14 to 12-27 had 6 to 20 such stories a day.
+ */
+const HN_POPULAR_POINTS = 300;
 
 const HN_TOPSTORIES_URL = "https://hacker-news.firebaseio.com/v0/topstories.json";
 const HN_ITEM_URL = (id: number) => `https://hacker-news.firebaseio.com/v0/item/${id}.json`;
@@ -317,8 +325,8 @@ async function withDescription(story: HnStory): Promise<HnStory> {
 // ---------------------------------------------------------------------------
 
 /**
- * The top AI and data stories. `isShown(story)`: a story a page showed, or a
- * copy of its link, stays in the result, for its latest counts, but does not
+ * The top AI and data stories, and separately the popular stories on any other subject. `isShown(story)`:
+ * a story a page showed, or a copy of its link, stays in the result, for its latest counts, but does not
  * count toward HN_TOP_STORIES, so the cut yields stories no page has shown.
  */
 export async function fetchHnData(isShown: (story: HnStory) => boolean = () => false): Promise<HnData> {
@@ -328,11 +336,12 @@ export async function fetchHnData(isShown: (story: HnStory) => boolean = () => f
     });
     if (!topResp.ok) {
       console.error(`  [hn] topstories: HTTP ${topResp.status}`);
-      return { stories: [], fetchSuccess: false };
+      return { stories: [], popular: [], fetchSuccess: false };
     }
 
     const topIds = ((await topResp.json()) as number[]).slice(0, HN_STORIES_TO_SCAN);
     const stories: HnStory[] = [];
+    const popular: HnStory[] = [];
     let unshown = 0;
 
     for (let i = 0; i < topIds.length && unshown < HN_TOP_STORIES; i += HN_BATCH_SIZE) {
@@ -359,19 +368,25 @@ export async function fetchHnData(isShown: (story: HnStory) => boolean = () => f
           const story = toHnStory(item);
           stories.push(story);
           if (!isShown(story)) unshown += 1;
+        } else if ((item.score ?? 0) >= HN_POPULAR_POINTS) {
+          popular.push(toHnStory(item));
         }
       }
     }
 
-    const described = await Promise.all(stories.map(withDescription));
+    const [described, describedPopular] = await Promise.all([
+      Promise.all(stories.map(withDescription)),
+      Promise.all(popular.map(withDescription)),
+    ]);
     console.log(
       `  [hn] ${stories.length} AI and data stories, ${unshown} not shown before (scanned ${topIds.length} topstories), ` +
+        `${popular.length} popular ones on another subject, ` +
         `${described.filter((s) => s.description).length} with a description, ` +
         `${described.filter((s) => !s.description && s.opening).length} with only an article opening`,
     );
-    return { stories: described, fetchSuccess: stories.length > 0 };
+    return { stories: described, popular: describedPopular, fetchSuccess: stories.length > 0 };
   } catch (err) {
     console.error(`  [hn] fetch failed: ${err}`);
-    return { stories: [], fetchSuccess: false };
+    return { stories: [], popular: [], fetchSuccess: false };
   }
 }

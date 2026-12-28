@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { AskJev } from "../../core/jev.ts";
 import {
   fallbackTopic,
+  popularOnTopic,
   routeStories,
   spottedTraceFile,
   PAGE_OF_TOPIC,
@@ -207,6 +208,65 @@ describe("routeStories", () => {
     });
     expect(routed.judgment.rankedBy).toBe("keywords");
     expect(routed.topics.get(s.id)).toBe("data_stack");
+  });
+});
+
+describe("popularOnTopic", () => {
+  const topics: Record<string, [string, number]> = {
+    "Judge bans Meta glasses in the Netherlands": ["policy", 0.9],
+    "Neutrino-2: Frontier 26B Reasoning in 4.8 GB": ["models", 0.95],
+    "Internet Friends": ["other", 0.97],
+    "Everything Is Shit Now": ["models", 0.4],
+  };
+  const ask: AskJev = async (state) => {
+    const [topic, p] = topics[(state as { title: string }).title]!;
+    return {
+      model: MODEL,
+      answers: { topic: { choice: topic, confidence: p, probabilities: { [topic]: p } } },
+    };
+  };
+
+  it("keeps the stories that are about AI, data or their law after all, and saves every verdict", async () => {
+    const stories = Object.keys(topics).map((title, i) => story(String(i), title));
+    const { kept, offTopic, routing } = await popularOnTopic(stories, {
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask,
+    });
+    expect(kept.map((s) => s.title)).toEqual([
+      "Judge bans Meta glasses in the Netherlands",
+      "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+    ]);
+    expect(offTopic.map((s) => s.title)).toEqual(["Internet Friends", "Everything Is Shit Now"]);
+    expect(Object.keys(routing.judgment.nextCache?.items ?? {})).toHaveLength(4);
+  });
+
+  it("decides by keywords without Jev", async () => {
+    const stories = [story("1", "Judge bans Meta glasses in the Netherlands"), story("2", "Shellvetica")];
+    const { kept } = await popularOnTopic(stories, { cache: null, dateStr: DATE });
+    expect(kept.map((s) => s.id)).toEqual(["hn:1"]);
+  });
+
+  it("lists an off-topic one in the trace", async () => {
+    const popular = await popularOnTopic([story("9", "Internet Friends")], {
+      apiKey: "k",
+      cache: null,
+      dateStr: DATE,
+      ask,
+    });
+    const routing = await routeStories([], { cache: null, dateStr: DATE });
+    const trace = JSON.parse(
+      spottedTraceFile([], routing, new Set(), { rows: [], dropped: new Map(), popular, sources: {} }),
+    ) as { items: Record<string, unknown>[] };
+    expect(trace.items).toEqual([
+      expect.objectContaining({
+        id: "hn:9",
+        topic: expect.objectContaining({ choice: "other" }),
+        shown: false,
+        dropped_reason: "routing",
+      }),
+    ]);
   });
 });
 

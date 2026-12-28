@@ -20,7 +20,13 @@ import {
   type VerdictCache,
 } from "../core/jev.ts";
 import { DATA_KEYWORD_PATTERNS } from "../sources/hn.ts";
-import { siteOf, type SpottedPage, type SpottedRow, type Story } from "./pool.ts";
+import {
+  siteOf,
+  SPOTTED_MIN_TOPIC_PROBABILITY,
+  type SpottedPage,
+  type SpottedRow,
+  type Story,
+} from "./pool.ts";
 import type { SameEventCheck } from "./same-event.ts";
 
 const TOPIC_QUESTIONS = {
@@ -319,13 +325,45 @@ export async function routeStories(
   return { topics, judgment };
 }
 
+export interface PopularStories {
+  /** On a page's topic or policy: they join the day's stories. */
+  kept: Story[];
+  offTopic: Story[];
+  routing: Routing;
+}
+
+/**
+ * The popular stories whose title names neither AI nor data (`HnData.popular`), split by whether
+ * they are about them after all. Asked before anything else and kept only at
+ * SPOTTED_MIN_TOPIC_PROBABILITY or more, so a story on another subject costs one question and takes no
+ * place in "Also talked about", the log or Trends.
+ */
+export async function popularOnTopic(
+  stories: Story[],
+  opts: Parameters<typeof routeStories>[1],
+): Promise<PopularStories> {
+  const routing = await routeStories(stories, opts);
+  const isOnTopic = (s: Story): boolean => {
+    const topic = routing.topics.get(s.id);
+    if (!topic || topic === "other") return false;
+    const answers = routing.judgment.verdicts.get(s.id)?.answers;
+    return !answers || (topicProbability(answers, topic) ?? 1) >= SPOTTED_MIN_TOPIC_PROBABILITY;
+  };
+  return {
+    kept: stories.filter(isOnTopic),
+    offTopic: stories.filter((s) => !isOnTopic(s)),
+    routing,
+  };
+}
+
 /**
  * `digests/YYYY-MM-DD/spotted-trace.json`: every routed story with its
  * topic, page, whether a page showed it (`rendered`, `rank`: its row number), why
  * not (`selectSpotted`'s `dropped`, or its page went unpublished), and its answers.
  * A story the Overview's "Policy talk" or "Also talked about" showed gets `talked_about: true` and no drop reason.
  * A row the same-day check removed (`dropSameDayRepeats`, `repeat` in `dropped`) also gets its same-event answers.
- * A story dropped before routing (`dropShownRepeats`) follows, `repeat`, with its same-event answers.
+ * A story dropped before routing (`dropShownRepeats`) follows, `repeat`, with its same-event answers;
+ * then the popular stories on another subject (`popularOnTopic`), `routing`.
  */
 export function spottedTraceFile(
   stories: Story[],
@@ -340,6 +378,7 @@ export function spottedTraceFile(
     shownRepeats?: Pick<SameEventCheck, "repeats" | "traceFields">;
     /** The routed stories the same-day check removed: their rows get its answers. */
     sameDayRepeats?: Pick<SameEventCheck, "repeats" | "traceFields">;
+    popular?: PopularStories;
     sources: SourceCounts;
   },
 ): string {
@@ -378,5 +417,16 @@ export function spottedTraceFile(
     ...droppedFor("repeat"),
     ...shownRepeats?.traceFields(s),
   }));
-  return routing.judgment.traceFile([...rows, ...repeats], { sources: selection.sources });
+  const { popular } = selection;
+  const offTopic = (popular?.offTopic ?? []).map((s) => ({
+    id: s.id,
+    title: s.title,
+    source: s.source,
+    topic: popular?.routing.topics.get(s.id) ?? null,
+    page: null,
+    shown: false,
+    ...droppedFor("routing"),
+    ...popular?.routing.judgment.traceFields(s),
+  }));
+  return routing.judgment.traceFile([...rows, ...repeats, ...offTopic], { sources: selection.sources });
 }
