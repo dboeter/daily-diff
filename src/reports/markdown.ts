@@ -236,7 +236,8 @@ function withHotIssueLinks(section: string, g: ProjectGroup): string {
 /**
  * A news link in one form, written by code: a bare news URL in the section becomes
  * `[<title>](<url>)`. The prompt asks for a Markdown link, but most News bullets of 2026-10-20 to
- * 10-31 ended in a bare URL (15 of 24), next to linked ones on the same page.
+ * 10-31 ended in a bare URL (15 of 24), next to linked ones on the same page. A link closed around the
+ * prompt's "[<source>] <title>", so without its own opening bracket (2026-12-12 and 12-25), gets that form too.
  */
 function withNewsLinks(section: string, g: ProjectGroup): string {
   const a = projectOf(section, g);
@@ -245,7 +246,9 @@ function withNewsLinks(section: string, g: ProjectGroup): string {
     // Bare: not a Markdown link's text or target, an autolink or code, and not the start of a longer
     // URL ("x.html" continues "x"). A URL in plain parentheses is bare too.
     const bare = new RegExp(`(?<![[<\`]|\\]\\()${escapeRegex(n.url)}(?![\\w/?#=&%\`-]|\\.\\w)`, "g");
-    return text.replace(bare, () => `[${label}](${n.url})`);
+    return text
+      .replaceAll(`[${n.source}] ${n.title}](${n.url})`, () => `[${label}](${n.url})`)
+      .replace(bare, () => `[${label}](${n.url})`);
   }, section);
 }
 

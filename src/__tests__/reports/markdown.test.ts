@@ -208,6 +208,27 @@ describe("buildProjectReportContent", () => {
     );
   });
 
+  // 2026-12-25: "- **News:** [GitHub Trending] pingdotgg/t3code — The best way to control…](https://…)",
+  // the prompt's "[source] title" with a link closed around it.
+  it("repairs a link that lost its opening bracket to the source's name", () => {
+    const news = [
+      {
+        id: "hn:1",
+        source: "Hacker News",
+        title: "Alpha [v2] ships",
+        url: "https://hn.example/1",
+        detail: "d",
+      },
+    ];
+    const result = buildProjectReportContent(
+      withAgents({
+        summary: "## ALPHA\n- **News:** [Hacker News] Alpha [v2] ships](https://hn.example/1) is out.",
+        activities: [makeActivity("alpha", { news }), makeActivity("beta"), makeActivity("gamma")],
+      }),
+    );
+    expect(result).toContain("- **News:** [Alpha v2 ships](https://hn.example/1) is out.");
+  });
+
   it("links a news URL in plain parentheses, but not one inside code or a longer URL", () => {
     const news = [
       { id: "post:1", source: "DuckDB blog", title: "A post", url: "https://duckdb.org/x", detail: "d" },
