@@ -12,8 +12,6 @@ import { type Article, type Sentence, readArticle } from "../sources/article.ts"
 import type { BannerLine } from "./banner.ts";
 import { SECURITY_UNSEEN_DAYS, type SecurityVerdicts } from "./stories.ts";
 
-/** Raise it with any change to the questions, the options or the sentence filters: saved picks are asked again. */
-const QUESTION_VERSION = 2;
 const NO_SENTENCE = "none";
 
 /** Shorter is a label, longer is no line of an alert. */
@@ -184,10 +182,15 @@ interface Item {
 
 const adviceId = (line: BannerLine): string => `${line.id}#advice`;
 
-/** Over all that Jev reads: the page's sentences, and the title and site they are judged against. */
-const fingerprintOf = ({ title, site, candidates }: Item): string =>
+const requestFor = ({ title, site, candidates }: Item) => ({
+  state: { title, site },
+  questions: questionsOf(candidates),
+});
+
+/** Over all that Jev is sent: a changed page, title or wording of the questions is asked again. */
+const fingerprintOf = (item: Item): string =>
   createHash("sha256")
-    .update(JSON.stringify([QUESTION_VERSION, title, site, candidates]))
+    .update(JSON.stringify(requestFor(item)))
     .digest("hex")
     .slice(0, 16);
 
@@ -237,10 +240,7 @@ export async function withAdvice(
     ...opts,
     cache: opts.cache as VerdictCache<AdviceAnswers> | null,
     tag: "security",
-    request: ({ title, site, candidates }) => ({
-      state: { title, site },
-      questions: questionsOf(candidates),
-    }),
+    request: requestFor,
     decide: (answers: AdviceAnswers, { candidates }) => ({ quoted: quotedOf(answers, candidates) }),
     fingerprint: fingerprintOf,
     unseenDays: SECURITY_UNSEEN_DAYS,

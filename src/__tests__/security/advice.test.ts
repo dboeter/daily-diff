@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AskJev } from "../../core/jev.ts";
@@ -272,6 +273,20 @@ describe("withAdvice", () => {
     serve(PAGES);
     await withAdvice([{ ...redis, title: "Redis was breached" }], { ...opts(ask), cache: first.nextCache });
     expect(ask).toHaveBeenCalledTimes(3);
+  });
+
+  it("saves a pick with all that Jev was sent, the wording of the questions too", async () => {
+    serve(PAGES);
+    const sent: object[] = [];
+    const pick = picks({ step: REPLACE_KEY });
+    const ask: AskJev = async (state, questions, key) => {
+      sent.push({ state, questions });
+      return pick(state, questions, key);
+    };
+    const { nextCache } = await withAdvice([redis], opts(ask));
+    expect(nextCache?.items[`${redis.id}#advice`]?.fingerprint).toBe(
+      createHash("sha256").update(JSON.stringify(sent[0])).digest("hex").slice(0, 16),
+    );
   });
 
   it("traces what was read and picked for a banner story only", async () => {
