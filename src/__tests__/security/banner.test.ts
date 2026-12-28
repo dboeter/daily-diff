@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import vm from "node:vm";
 import { parse } from "marked";
 import { describe, expect, it, vi } from "vitest";
@@ -6,7 +8,16 @@ import { SECURITY } from "../../core/strings.ts";
 import type { AskJev } from "../../core/jev.ts";
 import type { SpottedLog, Story } from "../../spotted/pool.ts";
 import type { SecurityDecision } from "../../security/stories.ts";
-import { bannerLine, bannerLines, bannerStories, renderBanner, withBanner } from "../../security/banner.ts";
+import {
+  bannerLine,
+  bannerLines,
+  bannerOf,
+  bannerStories,
+  publishedBanner,
+  renderBanner,
+  withBanner,
+  type BannerLine,
+} from "../../security/banner.ts";
 
 const DATE = "2026-11-22";
 
@@ -274,5 +285,41 @@ describe("the web UI's search", () => {
       ]),
     );
     expect(context.lines!(two).map((l) => l.text)).not.toContain(">");
+  });
+});
+
+describe("the banner lines in highlights.json", () => {
+  const postgres: BannerLine = {
+    id: "hn:1",
+    title: "CVE-2026-6460 in Postgres",
+    url: "https://postgresql.org/support/security/CVE-2026-6460/",
+    source: "postgresql.org",
+    date: DATE,
+    about: "data_tool",
+  };
+  const advised: BannerLine = { ...postgres, id: "hn:2", advice: "What to do: “Update.”" };
+
+  it("are read without a malformed one", () => {
+    const banner = [postgres, { title: 1 }, null, { ...postgres, advice: 1 }, advised];
+    expect(bannerOf({ "ai-agents": ["x"], banner })).toEqual([postgres, advised]);
+    expect(bannerOf({ "ai-agents": ["x"] })).toEqual([]);
+    expect(bannerOf(null)).toEqual([]);
+    expect(bannerOf({ banner: "nope" })).toEqual([]);
+  });
+
+  it("are the day's own on a second run, and none on the first or from a broken file", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "banner-"));
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(publishedBanner(DATE, dir)).toEqual([]);
+    expect(errors).not.toHaveBeenCalled();
+    fs.mkdirSync(path.join(dir, DATE));
+    const file = path.join(dir, DATE, "highlights.json");
+    fs.writeFileSync(file, JSON.stringify({ banner: [advised] }));
+    expect(publishedBanner(DATE, dir)).toEqual([advised]);
+    fs.writeFileSync(file, "{");
+    expect(publishedBanner(DATE, dir)).toEqual([]);
+    expect(errors).toHaveBeenCalled();
+    fs.rmSync(dir, { recursive: true });
+    errors.mockRestore();
   });
 });

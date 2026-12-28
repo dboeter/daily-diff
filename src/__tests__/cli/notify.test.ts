@@ -3,7 +3,6 @@ import os from "node:os";
 import path from "node:path";
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import {
-  bannerOf,
   buildDailyCard,
   buildDailyMessage,
   buildMessage,
@@ -379,20 +378,6 @@ const claude = line({
   url: "https://wiz.io/b",
   source: "wiz.io",
   about: "ai_lab",
-});
-
-describe("bannerOf", () => {
-  it("reads highlights.json's banner lines and drops a malformed one", () => {
-    expect(bannerOf({ "ai-agents": ["x"], banner: [postgres, { title: 1 }, character] })).toEqual([
-      postgres,
-      character,
-    ]);
-    expect(bannerOf({ "ai-agents": ["x"] })).toEqual([]);
-    expect(bannerOf(null)).toEqual([]);
-    expect(bannerOf({ banner: "nope" })).toEqual([]);
-    const advised = line({ advice: "What to do: “Update.”" });
-    expect(bannerOf({ banner: [advised, { ...postgres, advice: 1 }] })).toEqual([advised]);
-  });
 });
 
 describe("buildMessage with banner lines", () => {

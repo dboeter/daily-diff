@@ -37,7 +37,7 @@ import { findIssueUrl } from "../core/github.ts";
 import { FETCH_TIMEOUT_MS } from "../core/http.ts";
 import type { ComingUpEntry } from "../reports/coming-up.ts";
 import type { ReportHighlights } from "../reports/prompts-pages.ts";
-import type { BannerLine } from "../security/banner.ts";
+import { bannerOf, type BannerLine } from "../security/banner.ts";
 import type { About } from "../security/stories.ts";
 import { MANIFEST_FILE, absoluteUrl, readDaily } from "./manifest.ts";
 
@@ -69,8 +69,6 @@ function gutterLine(h: string, format: (s: string) => string = (s) => s): string
 }
 
 const COMING_UP_MAX = 5;
-
-const isText = (v: unknown): v is string => typeof v === "string";
 
 /** A stretch of an edition's text in one style. */
 interface Run {
@@ -164,17 +162,6 @@ function dailyTitle(markdown: string, pagesUrl: string): string | undefined {
       .map((r) => r.text)
       .join("")
   );
-}
-
-/** `highlights.json`'s banner lines (`SECURITY.bannerKey`); none when absent, a malformed line left out. */
-export function bannerOf(file: unknown): BannerLine[] {
-  const lines = (file as Record<string, unknown> | null)?.[SECURITY.bannerKey];
-  if (!Array.isArray(lines)) return [];
-  return lines.filter((l): l is BannerLine => {
-    const b = l as Partial<BannerLine> | null;
-    const { advice = "" } = b ?? {};
-    return !!b && [b.id, b.title, b.url, b.source, b.date, b.about, advice].every(isText);
-  });
 }
 
 /**

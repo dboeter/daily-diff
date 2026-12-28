@@ -103,6 +103,7 @@ export async function readArticle(url: string): Promise<Article | null> {
   } catch (err) {
     reason = err instanceof Error ? err.message : String(err);
   }
-  console.error(`  [article] ${new URL(url).hostname} not read: ${reason}`);
+  const site = URL.canParse(url) ? new URL(url).hostname : url;
+  console.error(`  [article] ${site} not read: ${reason}`);
   return null;
 }

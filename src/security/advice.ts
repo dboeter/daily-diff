@@ -187,11 +187,19 @@ const isTextPost = (line: BannerLine): boolean =>
 
 /**
  * The banner lines with their `advice`, and with the page's own title where the submitted one states
- * a figure the page lacks. A page or an answer that is missing gives the line that says so. Never throws.
+ * a figure the page lacks. A page or an answer that is missing gives the line that says so, or what an
+ * earlier run of the day showed (`published`). Never throws.
  */
 export async function withAdvice(
   lines: BannerLine[],
-  opts: { apiKey?: string; cache: SecurityVerdicts | null; dateStr: string; ask?: AskJev },
+  opts: {
+    apiKey?: string;
+    cache: SecurityVerdicts | null;
+    dateStr: string;
+    ask?: AskJev;
+    /** The banner lines today's pages already carry, on a second run. */
+    published?: BannerLine[];
+  },
 ): Promise<{
   lines: BannerLine[];
   nextCache: SecurityVerdicts | null;
@@ -234,11 +242,11 @@ export async function withAdvice(
     lines: lines.map((line) => {
       const item = byId.get(adviceId(line));
       const quoted = item && quotedFor(item);
-      return {
-        ...line,
-        title: item?.title ?? line.title,
-        advice: quoted ? adviceText(quoted) : SECURITY.unreadStep,
-      };
+      if (quoted) return { ...line, title: item.title, advice: adviceText(quoted) };
+      const before = opts.published?.find((p) => p.id === line.id);
+      return before?.advice && before.advice !== SECURITY.unreadStep
+        ? { ...line, title: before.title, advice: before.advice }
+        : { ...line, title: item?.title ?? line.title, advice: SECURITY.unreadStep };
     }),
     nextCache: judgment.nextCache as SecurityVerdicts | null,
     traceFields(id) {

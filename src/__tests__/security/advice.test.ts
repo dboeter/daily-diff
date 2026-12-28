@@ -136,6 +136,37 @@ describe("withAdvice", () => {
     expect(lines.map((l) => l.advice)).toEqual([SECURITY.unreadStep, SECURITY.unreadStep]);
   });
 
+  it("does not throw on a link that is no URL", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const broken: BannerLine = { ...redis, url: "redis.io/incident" };
+    const { lines } = await withAdvice([broken], opts(picks({})));
+    expect(lines).toEqual([{ ...broken, advice: SECURITY.unreadStep }]);
+  });
+
+  it("keeps what an earlier run of the day showed when the page cannot be read again", async () => {
+    serve({});
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const quoted = { ...redis, title: "Redis: a security incident", advice: SECURITY.step(REPLACE_KEY) };
+    const unread = { ...jfrog, advice: SECURITY.unreadStep };
+    const { lines } = await withAdvice([redis, jfrog, pluto], {
+      ...opts(picks({})),
+      published: [quoted, unread],
+    });
+    expect(lines).toEqual([quoted, unread, { ...pluto, advice: SECURITY.unreadStep }]);
+  });
+
+  it("keeps the page's own title when Jev does not answer", async () => {
+    serve(PAGES);
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const failing: AskJev = async () => {
+      throw new Error("HTTP 529");
+    };
+    const wrong = line(JFROG, "99,999 malicious agent skills on skills.sh");
+    const [kept] = (await withAdvice([wrong], opts(failing))).lines;
+    expect(kept?.title).not.toContain("99,999");
+    expect(kept?.advice).toBe(SECURITY.unreadStep);
+  });
+
   // 28 December's alert linked a tweet: "enable JavaScript or switch to a supported browser" was the step on offer.
   it("does not take a script's empty page for the article", async () => {
     const tweet = line("https://twitter.com/a/status/1", "Engineer confirms a trojan in 3 desktop apps");

@@ -202,7 +202,7 @@ import {
   type Placement,
 } from "./security/stories.ts";
 import { withAdvice } from "./security/advice.ts";
-import { bannerLines, bannerStories, renderBanner, withBanner } from "./security/banner.ts";
+import { bannerLines, bannerStories, publishedBanner, renderBanner, withBanner } from "./security/banner.ts";
 import {
   DATA_PAGE_IDS,
   DATA_PAGE_OF_SECTION,
@@ -630,6 +630,7 @@ async function main(): Promise<void> {
     apiKey: process.env["TYPESAFE_API_KEY"],
     cache: security.nextCache,
     dateStr,
+    published: publishedBanner(dateStr),
   });
 
   // The community feeds' posts no earlier report showed (`unshownPosts`: a post stays in its feed for

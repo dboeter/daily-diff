@@ -5,6 +5,8 @@
  * No model prose: free prose is where security claims went wrong (issue 05 of the 11-10 review).
  */
 
+import fs from "node:fs";
+import path from "node:path";
 import { linkKey, recentIn, siteOf, type SpottedLog, type Story } from "../spotted/pool.ts";
 import {
   dropBannerRepeats,
@@ -103,6 +105,30 @@ export async function bannerLines(
     })),
     nextCache: check.nextCache,
   };
+}
+
+/** `highlights.json`'s banner lines (`SECURITY.bannerKey`); none when absent, a malformed line left out. */
+export function bannerOf(file: unknown): BannerLine[] {
+  const lines = (file as Record<string, unknown> | null)?.[SECURITY.bannerKey];
+  if (!Array.isArray(lines)) return [];
+  return lines.filter((l): l is BannerLine => {
+    const b = l as Partial<BannerLine> | null;
+    const { advice = "" } = b ?? {};
+    const fields = [b?.id, b?.title, b?.url, b?.source, b?.date, b?.about, advice];
+    return fields.every((f) => typeof f === "string");
+  });
+}
+
+/** The banner lines an earlier run of the day published; none on the day's first run. */
+export function publishedBanner(dateStr: string, digestsDir = "digests"): BannerLine[] {
+  const file = path.join(digestsDir, dateStr, "highlights.json");
+  if (!fs.existsSync(file)) return [];
+  try {
+    return bannerOf(JSON.parse(fs.readFileSync(file, "utf-8")));
+  } catch (err) {
+    console.error(`  [security] ${file} not read: ${err instanceof Error ? err.message : err}`);
+    return [];
+  }
 }
 
 /** A quoted sentence as Markdown text: a `<host>` or `*.py` in it stays as the source wrote it. */
