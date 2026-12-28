@@ -146,8 +146,8 @@ const SITE_CONFIGS: Record<LabSite, SiteConfig> = {
 };
 
 /**
- * Sites, subdomains included, on which the makers of listed models publish. The page of a maker that is
- * missing can go as a repeat of its OpenRouter listing, and the daily edition calls it a report.
+ * Sites, subdomains included, on which the makers of models publish. The daily edition calls the page of a
+ * maker that is missing a report, not an announcement.
  */
 const MAKER_SITES = [
   "anthropic.com",
@@ -176,10 +176,14 @@ const MAKER_SITES = [
   "thinkingmachines.ai",
 ];
 
+/** A maker's forum, such as `community.openai.com`: its posts are its users'. */
+const FORUM_HOST = /^(?:community|discuss|forum)\./;
+
 /** Whether a link is a model maker's own page (`mistral.ai/news/…`, `api-docs.deepseek.com/…`). */
 export function isMakerPage(url: string): boolean {
   if (!URL.canParse(url)) return false;
   const { hostname } = new URL(url);
+  if (FORUM_HOST.test(hostname)) return false;
   return MAKER_SITES.some((site) => hostname === site || hostname.endsWith(`.${site}`));
 }
 

@@ -135,6 +135,9 @@ describe("isMakerPage", () => {
     ["https://www.primeintellect.ai/pretraining", true],
     ["https://hy.tencent.ai/research/hymath?langVersion=en", true],
     ["https://thinkingmachines.ai/news/inkling-interaction/", true],
+    // A maker's forum holds its users' posts.
+    ["https://community.openai.com/t/chatgpt-passes-data-between-connectors/1", false],
+    ["https://discuss.ai.google.dev/t/gemini-api/1", false],
     ["https://notmistral.ai/news", false],
     ["https://openrouter.ai/mistralai/mistral-5-flash", false],
     ["not a url", false],
