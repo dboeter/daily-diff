@@ -639,6 +639,8 @@ describe("source fidelity rules", () => {
     for (const rule of SOURCE_FIDELITY_RULES)
       expect(article.includes(rule)).toBe(rule !== NO_TREND_RULE && rule !== NO_ADVICE_RULE);
     expect(article).toMatch(/the last says who should do what/);
+    // Tried on the week of 21 December, a section on the community's reaction took the place of EU policy.
+    expect(article).toMatch(/Rules of the EU and the Netherlands bind this reader/);
     // Three of five issues closed a section on it: the model repeated its prompt.
     expect(article).not.toContain("not a lasting shift");
   });

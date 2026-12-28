@@ -75,7 +75,7 @@ const USAGE_LOG = path.join(OUT, "usage.jsonl");
 const ARTICLE_TOKENS = 128000;
 const JUDGE_TOKENS = 100000;
 /** In the article file names; raise it with each change to the article prompt, so runs stay comparable. */
-const PROMPT_VERSION = "v4";
+const PROMPT_VERSION = "v5";
 /** In the check file names; raise it with each change to the judge prompt: counts of two rubrics do not mix. */
 const JUDGE_VERSION = "j2";
 /** Supported verdicts listed in the check file for a reading by hand. */
