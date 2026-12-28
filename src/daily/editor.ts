@@ -14,6 +14,7 @@ export interface Assignment {
 }
 
 export interface EditorialPlan {
+  /** The first-ranked story; null only when there is no story. */
   lead: Assignment | null;
   stories: Assignment[];
   excluded: { id: number; reason: string }[];
@@ -120,5 +121,6 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
   const excluded = entries
     .filter((e) => !used.has(e.id))
     .map(({ id }) => ({ id, reason: reasons.get(id) ?? "not selected" }));
-  return { lead, stories, excluded };
+  // The writer gives a headline to the lead only, and a reader sees that story first.
+  return { lead: lead ?? stories.shift() ?? null, stories, excluded };
 }

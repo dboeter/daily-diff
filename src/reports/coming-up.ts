@@ -13,6 +13,8 @@ import type { PolicyState } from "../policy/items.ts";
 import type { OpenRouterStealthModel } from "../sources/openrouter.ts";
 
 export interface ComingUpEntry extends Deadline {
+  /** What a vendor's action asks, as its Action required row says it. */
+  action?: string;
   /** The report id of the page the item comes from. */
   page: ReportId;
 }
@@ -44,9 +46,15 @@ export function buildComingUp(
         : [],
     ),
   );
-  const tag = (page: ReportId, deadlines: Deadline[]): ComingUpEntry[] =>
-    // Field by field: a data action also carries its summary.
-    deadlines.map((d) => ({ date: d.date, title: d.title, link: d.link, source: d.source, page }));
+  const tag = (page: ReportId, deadlines: (Deadline & { summary?: string })[]): ComingUpEntry[] =>
+    deadlines.map(({ date, title, link, source, summary }) => ({
+      date,
+      title,
+      link,
+      source,
+      ...(summary ? { action: summary } : {}),
+      page,
+    }));
   return [
     ...tag("policy", upcomingDeadlines(sources.policy?.deadlines ?? {}, sources.calendar, dateStr)),
     ...tag("data-platforms", upcomingDeadlines(sources.data?.actions ?? {}, [], dateStr)),

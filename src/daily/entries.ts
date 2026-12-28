@@ -3,7 +3,7 @@
  * says something about its subject, with the one link code gives it. Pure: pages in, entries out.
  */
 
-import { actionable } from "./policy.ts";
+import { actionable, alreadyHappened, isForReader, isReminderDay } from "./policy.ts";
 import { daysBetween } from "../core/date.ts";
 import {
   COMING_UP,
@@ -16,6 +16,8 @@ import {
   SPOTTED,
 } from "../core/strings.ts";
 import { type EntryIndex, addEntry, lineLinks } from "../reports/entries.ts";
+import { isMakerPage } from "../sources/labs.ts";
+import { siteOf } from "../spotted/pool.ts";
 
 /** The edition's sections a story can stand in, in the order they show. */
 export const DAILY_SECTIONS = ["attention", "data", "ai", "policy"] as const;
@@ -43,6 +45,8 @@ export interface DailyEntry {
   basis: Basis;
   /** The end date of its Action required row. */
   due?: string;
+  /** An earlier day opened the action, and its date is near enough to tell it again (`isReminderDay`). */
+  reminder?: true;
   /** Code found a reason a reader may have to act: only such an entry can lead to Needs attention. */
   attention: boolean;
   /** An earlier edition linked it. */
@@ -62,12 +66,6 @@ const PAGE_SECTIONS: readonly (readonly [string, DailySection])[] = [
 const MAX_ENTRIES_PER_PAGE = 60;
 /** Two or three sentences: the pages' own row summaries rarely run longer. */
 const ENTRY_MAX_CHARS = 600;
-/**
- * An action an earlier day opened is news again only just before its date: its row stands on the
- * page for months. The two earlier editions it is compared with keep it from returning every one of those days.
- */
-const CARRIED_ACTION_DAYS = 3;
-
 /** Sections that restate other rows, or that the edition renders itself. */
 const SKIPPED_SECTIONS = new Set<string>([
   SECTIONS.highlights,
@@ -132,15 +130,31 @@ interface Place {
   h3: string;
 }
 
-function basisOf(h2: string, label = ""): Basis {
+function basisOf(h2: string, url: string, label = ""): Basis {
   if (/^Hot issue/i.test(label)) return "user's open issue";
-  if (/^News/i.test(label) || REPORT_SECTIONS.has(h2)) return "published report";
+  if (/^News/i.test(label) || REPORT_SECTIONS.has(h2))
+    return isMakerPage(url) ? "company announcement" : "published report";
   return ANNOUNCEMENT_SECTIONS.has(h2) ? "company announcement" : "official notice";
 }
 
-function needsAttention(line: string, basis: Basis, text: string): boolean {
+/** The sites a community story is found on: one linked there is a text post, with no page of its own. */
+const FORUMS: Readonly<Record<string, string>> = {
+  "news.ycombinator.com": SPOTTED.sources.hn,
+  "lobste.rs": SPOTTED.sources.lobsters,
+};
+export const isForum = (source: string): boolean => Object.values(FORUMS).includes(source);
+
+/** Who a report is credited to: the site it links, not the forum that listed it. */
+const reporterOf = (url: string): string => FORUMS[siteOf(url)] ?? siteOf(url);
+
+function needsAttention(line: string, basis: Basis, text: string, changed = "", date = ""): boolean {
   if (line.includes(SECURITY.marker.trim())) return true;
-  return basis === "official notice" && actionable(text);
+  return (
+    basis === "official notice" &&
+    actionable(text) &&
+    isForReader(text) &&
+    !alreadyHappened(text, changed, date)
+  );
 }
 
 const firstUrl = (md: string, fallback: string): string => {
@@ -158,20 +172,27 @@ function rowDraft(line: string, header: string[], at: Place): Draft | null {
   const markers = [DATA_REPORT.deprecationMarker, DATA_REPORT.aiMarker, SECURITY.marker.trim()];
   const name = markers.reduce((t, m) => t.replace(m, ""), plainText(item)).trim();
   const stage = column(["Stage"]);
-  const basis = basisOf(at.h2);
+  const url = firstUrl(item, pageRoute(at.date, at.page));
+  const basis = basisOf(at.h2, url);
   const isAction = at.h2 === DATA_REPORT.actionHeading;
+  const listed = plainText(column(SOURCE_COLUMNS));
+  const isCommunity = Object.values<string>(SPOTTED.sources).includes(listed);
+  const title = `${plainText(column(["Project"]))} ${name}`.trim();
+  const dated = plainText(column(DATE_COLUMNS)).replace(NO_TEXT, "");
   return {
     page: at.page,
     section: at.section,
     place: at.h2,
-    title: cut(`${plainText(column(["Project"]))} ${name}`.trim()),
+    title: cut(title),
     text: cut(stage && stage !== NO_TEXT ? `Stage: ${stage}. ${text}` : text),
-    url: firstUrl(item, pageRoute(at.date, at.page)),
+    url,
     coverage: entryRoute(at.date, at.page, line),
-    source: plainText(column(SOURCE_COLUMNS)) || at.h2,
-    date: plainText(column(DATE_COLUMNS)).replace(NO_TEXT, ""),
+    source: (isCommunity ? reporterOf(url) : listed) || at.h2,
+    date: dated,
     basis,
-    attention: isAction ? actionable(text, true) : needsAttention(line, basis, text),
+    attention: isAction
+      ? actionable(text, true) && isForReader(`${title} ${text}`)
+      : needsAttention(line, basis, `${title}. ${text}`, dated, at.date),
     ...(isAction ? { due: column(DATE_COLUMNS), carried: true } : {}),
   };
 }
@@ -182,16 +203,18 @@ function bulletDraft(line: string, at: Place): Draft | null {
   const label = /\*\*([^*]+?):?\*\*/.exec(body)?.[1] ?? "";
   const text = plainText(body);
   if (!text) return null;
-  const basis = basisOf(at.h2, label);
+  const url = firstUrl(body, pageRoute(at.date, at.page));
+  const basis = basisOf(at.h2, url, label);
+  const isNews = /^News/i.test(label) && !url.startsWith("#");
   return {
     page: at.page,
     section: at.section,
     place: [at.h2, at.h3].filter(Boolean).join(" › "),
     title: [at.h3, plainText(lineLinks(body)[0]?.label ?? "")].filter(Boolean).join(" "),
     text: cut(text),
-    url: firstUrl(body, pageRoute(at.date, at.page)),
+    url,
     coverage: entryRoute(at.date, at.page, line),
-    source: at.h3 || at.h2,
+    source: (isNews ? reporterOf(url) : at.h3) || at.h2,
     date: "",
     basis,
     attention: needsAttention(line, basis, text),
@@ -278,7 +301,7 @@ function mergeDrafts(drafts: Draft[], date: string): Draft[] {
         attention: row.attention || d.attention,
         text: row.text.includes(d.text) ? row.text : cut(d.text + " " + row.text),
       });
-    else if (d.due && d.due >= date && daysBetween(date, d.due) <= CARRIED_ACTION_DAYS) merged.set(key(d), d);
+    else if (d.due && isReminderDay(daysBetween(date, d.due))) merged.set(key(d), { ...d, reminder: true });
   }
   for (const d of drafts.filter((x) => x.section === "attention")) {
     const row = [...merged].find(([, m]) => m.url === d.url);

@@ -165,6 +165,30 @@ describe("dailyEntries", () => {
     expect(entriesOf(PAGES).some((e) => e.title === "Storage API v1beta1")).toBe(false);
   });
 
+  it("offers an action again 60, 30 and 3 days before its date", () => {
+    const page = `## Action required\n\n| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |\n| 2027-03-15 | [14-day tokens](https://docs.example/tokens) | Azure Databricks | Check the pipelines: new tokens will expire. |\n`;
+    const on = (date: string) => dailyEntries(date, { "data-platforms": page }, []);
+    for (const date of ["2027-01-14", "2027-01-16", "2027-02-13", "2027-03-12", "2027-03-15"])
+      expect(on(date), date).toMatchObject([{ title: "14-day tokens", attention: true, reminder: true }]);
+    for (const date of ["2027-01-13", "2027-01-17", "2027-02-12", "2027-03-11"])
+      expect(on(date), date).toEqual([]);
+  });
+
+  it("marks nothing as needing attention that is over or meant for another country's rules", () => {
+    const row = (date: string, title: string, text: string) =>
+      `| ${date} | ⚠️ [${title}](https://docs.example/${title.length}) | ${text} |`;
+    const page = `## Databricks\n\n| Date | Item | Summary |\n| :--- | :--- | :--- |\n${[
+      row("2026-12-04", "GPT-5 is retired", "Migrate to Sol; GPT-5 is retired and no longer available."),
+      row("2026-12-14", "TLS 1.0", "Check your servers: Runtime 20 will reject TLS 1.0."),
+      row("2026-12-14", "Web search on by default", "HIPAA-only workspaces must update the setting."),
+    ].join("\n")}\n`;
+    expect(entriesOf({ "data-platforms": page }).map((e) => [e.title, e.attention])).toEqual([
+      ["GPT-5 is retired", false],
+      ["TLS 1.0", true],
+      ["Web search on by default", false],
+    ]);
+  });
+
   it("leaves out a near action an earlier edition linked", () => {
     const previous = ["Rotate [the tokens](https://docs.example/tokens)."];
     expect(entriesOf(PAGES, previous).some((e) => e.title === "Old tokens")).toBe(false);
@@ -191,6 +215,27 @@ describe("dailyEntries", () => {
     const other = `## Open-source stack\n\n### Polars\n\n- **News:** [Upsell](https://claims.example/upsell) says so.`;
     const entries = entriesOf({ "ai-agents": agents, "data-stack": other });
     expect(entries.some((e) => e.url.includes("upsell"))).toBe(false);
+  });
+
+  // Six editions of December credited a vendor's own page to "a Hacker News report".
+  it("credits a linked page to its own site and a text post to the forum", () => {
+    const row = (title: string, url: string, source: string) =>
+      `| 2026-12-14 | [${title}](${url}) | ${source} | [9 points, 2 comments](https://news.example/9) | Text on it. |`;
+    const page = `## Spotted\n\n| Date | Story | Source | Discussion | Summary |\n| :--- | :--- | :--- | :--- | :--- |\n${[
+      row("Muse Glimmer 1.5", "https://dev.meta.ai/models/muse-glimmer", "Hacker News"),
+      row("Junie Local", "https://www.jetbrains.example/junie", "Lobste.rs"),
+      row("Ask HN", "https://news.ycombinator.com/item?id=1", "Hacker News"),
+      row("An essay", "https://dev.to/author/essay", "Dev.to"),
+    ].join(
+      "\n",
+    )}\n\n## Coding agents\n\n### Codex\n\n- **News:** [A review](https://review.example/codex) compares it.\n`;
+    expect(entriesOf({ "ai-models": page }).map((e) => [e.source, e.basis])).toEqual([
+      ["dev.meta.ai", "company announcement"],
+      ["jetbrains.example", "published report"],
+      ["Hacker News", "published report"],
+      ["dev.to", "published report"],
+      ["review.example", "published report"],
+    ]);
   });
 
   it("takes a security banner line once, and joins it with the story's row", () => {
@@ -300,6 +345,73 @@ An issue reports [results 3–7× larger](https://github.com/a/b/issues/116934).
     expect(edition?.markdown).not.toContain("evil");
   });
 
+  // 18, 22, 23, 24 and 27 December printed the editor's first choice after lower-ranked stories, under
+  // a title that was only the date.
+  it("prints the editor's first story first, with its subject as headline when the writer gives none", async () => {
+    const [mask, go, tokens] = [idOf("ai_mask"), idOf("Go binaries"), idOf("Old tokens")];
+    callLlm
+      .mockResolvedValueOnce(
+        JSON.stringify({
+          lead: null,
+          stories: [
+            { ...assignment([go]), subject: "Go SDKs add 75 MB to a binary" },
+            assignment([tokens], "attention"),
+            assignment([mask], "data"),
+          ],
+        }),
+      )
+      .mockResolvedValueOnce(
+        JSON.stringify({
+          stories: [
+            story("Rotate the tokens before 17 December.", [tokens], "attention"),
+            story("The author reports 75 MB more.", [go]),
+            story("A masking function is in beta.", [mask], "data"),
+          ],
+        }),
+      );
+    const edition = await buildDaily(input());
+    expect(edition?.plan.lead?.ids).toEqual([go]);
+    expect(edition?.markdown.split("\n\n").slice(0, 3)).toEqual([
+      "# Go SDKs add 75 MB to a binary",
+      "The author reports 75 MB more. ([blog.example](https://blog.example/go))",
+      "## Needs attention",
+    ]);
+  });
+
+  it.each([
+    ["is too long", "A headline of far more than the twelve words that fit in the title of a message"],
+    ["has a figure its entries lack", "Go SDKs add 80 MB"],
+  ])("uses the editor's subject when the writer's headline %s", async (_why, headline) => {
+    const go = idOf("Go binaries");
+    callLlm
+      .mockResolvedValueOnce(
+        JSON.stringify({ lead: { ...assignment([go]), subject: "Go SDKs grow a binary" }, stories: [] }),
+      )
+      .mockResolvedValueOnce(
+        JSON.stringify({
+          lead: { headline, text: "The author reports 75 MB more.", ids: [go] },
+          stories: [],
+        }),
+      );
+    expect((await buildDaily(input()))?.markdown).toMatch(/^# Go SDKs grow a binary\n\nThe author/);
+  });
+
+  it("moves the next story up when the first one fails its checks", () => {
+    const [mask, go] = [idOf("ai_mask"), idOf("Go binaries")];
+    const edition = render({
+      lead: { headline: "Larger binaries", text: "The SDKs add 80 MB.", ids: [go] },
+      stories: [story("A masking function is in beta.", [mask], "data")],
+    });
+    expect(edition?.markdown.split("\n\n").slice(0, 2)).toEqual([
+      `# Daily Diff ${DATE}`,
+      "A masking function is in beta. ([Databricks](https://docs.example/mask_%28v2%29))",
+    ]);
+    expect(edition?.stories).toMatchObject([
+      { role: "lead", dropped_reason: "unsupported_figure" },
+      { role: "story", ids: [mask] },
+    ]);
+  });
+
   it("drops a story without a known entry, with an unsupported figure or with used entries only", () => {
     const go = idOf("Go binaries");
     const edition = render({
@@ -327,12 +439,13 @@ An issue reports [results 3–7× larger](https://github.com/a/b/issues/116934).
     const edition = render({
       lead: null,
       stories: [
+        story("Messages no longer fail behind a gateway.", [idOf("v2.1.348")]),
         story("The author reports larger binaries.", [idOf("Go binaries")], "attention"),
         story("A masking function is in beta.", [idOf("ai_mask")], "policy"),
       ],
     });
     const headings = edition?.markdown.match(/^## .+$/gm);
-    expect(headings).toEqual(["## Data", "## AI"]);
+    expect(headings).toEqual(["## Data", "## AI", "## Coming up"]);
   });
 
   it("cuts the lowest-ranked stories over 500 words and records them", () => {
@@ -364,7 +477,7 @@ An issue reports [results 3–7× larger](https://github.com/a/b/issues/116934).
     const answer = { lead: null, stories: [story("The author reports it.", [idOf("Go binaries")])] };
     callLlm.mockResolvedValueOnce(JSON.stringify({ stories: [assignment([idOf("Go binaries")])] }));
     callLlm.mockResolvedValueOnce(`Here it is:\n\`\`\`json\n${JSON.stringify(answer)}\n\`\`\``);
-    expect((await buildDaily(input()))?.markdown).toContain("## AI\n\nThe author reports it.");
+    expect((await buildDaily(input()))?.markdown).toContain("# Change\n\nThe author reports it.");
   });
 
   it("returns null without a call on a day without entries", async () => {
@@ -417,6 +530,80 @@ it("does not repeat yesterday's calendar, but reminds readers on the due date", 
   expect(edition?.markdown).not.toContain("[Later]");
 });
 
+it("names the site to the writer, and puts it where the writer credits a forum or nobody", async () => {
+  const go = idOf("Go binaries");
+  callLlm
+    .mockResolvedValueOnce(JSON.stringify({ lead: assignment([go]), stories: [] }))
+    .mockResolvedValueOnce(
+      JSON.stringify({
+        lead: {
+          headline: "Larger binaries",
+          text:
+            "According to a Hacker News report, [the SDKs](E" +
+            go +
+            ") add 75 MB. A published report says more.",
+          ids: [go],
+        },
+        stories: [],
+      }),
+    );
+  const edition = await buildDaily(input());
+  const writer = callLlm.mock.calls[1]?.[0] ?? "";
+  expect(writer).toContain("basis: report by blog.example");
+  expect(writer).not.toMatch(/basis: published report|Hacker News/);
+  expect(edition?.markdown).toContain(
+    "According to blog.example, [the SDKs](https://blog.example/go) add 75 MB. blog.example says more.",
+  );
+});
+
+describe("the calendar", () => {
+  const dated = (title: string, over: object = {}) => ({
+    date: "2026-12-18",
+    title,
+    link: `https://dates.example/${title.length}`,
+    source: "Azure Databricks",
+    page: "data-platforms",
+    ...over,
+  });
+  const noReminder = platforms.replace(/^\| 2026-12-17 .*\n/m, "");
+  const calendarOf = async (comingUp: unknown[]) => {
+    answerWith({ stories: [story("A release.", [idOf("ai_mask")])] });
+    const edition = await buildDaily(input({ comingUp, pages: { ...PAGES, "data-platforms": noReminder } }));
+    return edition?.markdown.split("## Coming up\n\n")[1] ?? "";
+  };
+
+  // Four editions of December listed consultations on health data that closed for comments.
+  it("leaves out closing consultations and rules of other countries", async () => {
+    const shown = await calendarOf([
+      dated("EHR systems (EHDS)", { source: "Have your say", page: "policy" }),
+      dated("COA", { source: "Internetconsultatie", page: "policy" }),
+      dated("Semiconductors", { source: "Federal Register", page: "policy" }),
+      dated("Web search for HIPAA-only workspaces"),
+      dated("Data Act: no more switching charges", { source: "Calendar", page: "policy" }),
+    ]);
+    expect(shown).toBe("**18 December:** [Data Act: no more switching charges](https://dates.example/35).\n");
+  });
+
+  it("says what to do when the date comes from an action", async () => {
+    const action = "Migrate any queries you want to keep before then: the page is retired and replaced.";
+    expect(await calendarOf([dated("Lakewatch Explorations", { action })])).toBe(
+      "**18 December:** [Lakewatch Explorations](https://dates.example/22): Migrate any queries you want to keep before then.\n",
+    );
+  });
+
+  it("lists a reminder no story took, beyond the coming week", async () => {
+    const reminder = platforms.replace(
+      "| 2027-08-31 | [Storage API v1beta1]",
+      "| 2027-02-13 | [Storage API v1beta1]",
+    );
+    answerWith({ stories: [story("A release.", [idOf("ai_mask")])] });
+    const edition = await buildDaily(input({ pages: { ...PAGES, "data-platforms": reminder } }));
+    expect(edition?.markdown).toContain(
+      "**13 February:** [Storage API v1beta1](https://docs.example/storage): Move to v1.",
+    );
+  });
+});
+
 describe("editorial assignments", () => {
   it("keeps a cosmetic rename out of alerts even with a warning marker", () => {
     const page = platforms
@@ -459,21 +646,22 @@ describe("editorial assignments", () => {
     expect(callLlm.mock.calls.map((c) => c[2])).toEqual(["daily-editor", "daily-writer"]);
     const editor = callLlm.mock.calls[0]?.[0];
     expect(editor).toContain(
-      "When an official notice and a published report cover the same event, omit the published report unless it adds a concrete operational fact the official notice lacks",
+      "When an official notice and a report cover the same event, omit the report unless it adds a concrete operational fact the official notice lacks",
     );
     const writer = callLlm.mock.calls[1]?.[0];
     expect(writer).toContain("110 words");
     expect(writer).toContain(
-      "state the event once using the primary source's exact figures, and cite the published report only for the additional facts it contributes",
+      "state the event once using the primary source's exact figures, and cite the report only for the additional facts it contributes",
     );
     expect(writer).not.toContain("Old tokens");
     expect(writer).not.toContain("Already covered");
-    expect(result?.markdown).toMatch(/## Data[\s\S]*First\.[\s\S]*## AI[\s\S]*Second\./);
+    expect(result?.markdown).toMatch(/^# Change\n\nFirst\.[\s\S]*## AI[\s\S]*Second\./);
     expect(result?.markdown).not.toMatch(/Invented|Split|Unassigned|Extra|Needs attention/);
     expect(result?.trace).toMatchObject({
       stories: [{}, {}, { ids: [mask], dropped_reason: "unmatched_assignment" }],
     });
-    expect(result?.plan.stories).toHaveLength(3);
+    expect(result?.plan.lead?.ids).toEqual([lake, issue]);
+    expect(result?.plan.stories).toHaveLength(2);
     expect(result?.plan.excluded).toContainEqual({ id: idOf("Old tokens"), reason: "Already covered" });
   });
 

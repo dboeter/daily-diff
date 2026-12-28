@@ -12,20 +12,31 @@ import {
   DAILY_SECTIONS,
   type DailyEntry,
   type DailySection,
+  isForum,
   linkTarget,
   linkedUrls,
   plainText,
 } from "./entries.ts";
+import { isForReader } from "./policy.ts";
 import { MAX_ALERTS, MAX_OTHER_STORIES, HEADLINE_MAX_WORDS, MAX_WORDS, STORY_MAX_WORDS } from "./prompt.ts";
 
 /** Further dates are on the overview's own Coming up list. */
 const CALENDAR_DAYS = 7;
 const CALENDAR_MAX_ITEMS = 3;
+/** Longer than this is an explanation, for the page the date links. */
+const CALENDAR_ACTION_MAX_WORDS = 20;
+/**
+ * Their dates end a round of comments, which changes nothing in the reader's work: the editions of
+ * 2026-12-16 to 12-21 listed health-data consultations as coming up. The policy page and the overview keep them.
+ */
+const CONSULTATION_SOURCES = new Set(["Have your say", "Internetconsultatie", "Federal Register"]);
 
 interface ModelStory {
   missing?: boolean;
   section: string;
   headline: string;
+  /** The editor's words for the story: its headline when the writer's cannot be used. */
+  subject?: string;
   text: string;
   ids: number[];
 }
@@ -59,12 +70,16 @@ export interface StoryTrace {
 interface Story extends StoryTrace {
   section: DailySection;
   markdown: string;
+  /** The first of the writer's headline and the editor's subject that fits; "" when neither does. */
+  title: string;
 }
 
 export interface CalendarItem {
   date: string;
   title: string;
   link: string;
+  /** What a vendor's action asks, when it is short. */
+  action?: string;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
@@ -105,12 +120,13 @@ export function assignedAnswer(answer: ModelAnswer, plan: EditorialPlan): ModelA
       ids: group.ids,
       section: group.section,
       headline: draft?.headline ?? "",
+      subject: group.subject,
       text: draft?.text ?? "",
       missing: !draft,
     };
   }
   return {
-    lead: plan.lead ? match(plan.lead, answer.lead ? [answer.lead] : []) : null,
+    lead: plan.lead ? match(plan.lead, [...(answer.lead ? [answer.lead] : []), ...answer.stories]) : null,
     stories: plan.stories.map((group) => match(group, answer.stories)),
   };
 }
@@ -127,6 +143,17 @@ function cleanProse(text: string): string {
     .replace(/\bwww\.\S+/gi, "")
     .replace(/\uE000(\d+)\uE001/g, (_, i: string) => links[Number(i)] ?? "")
     .trim();
+}
+
+const FORUM_CREDIT =
+  /\b(?:an?|one|the) (\[)?(?:published|Hacker News|Lobste\.rs|Dev\.to) (?:report|post|item|story|article)\b/gi;
+
+/** The prose with "a published report" or "a Hacker News report" as the site that reports it, when there is one. */
+function creditSite(prose: string, entries: DailyEntry[]): string {
+  const sites = new Set(entries.flatMap((e) => (e.basis === "published report" ? [e.source] : [])));
+  const [site = ""] = sites;
+  if (sites.size !== 1 || isForum(site)) return prose;
+  return prose.replace(FORUM_CREDIT, (_, bracket = "") => `${bracket}${site}`);
 }
 
 /** Numbers as compared: no thousands separators or leading zeros, so "1 January" matches 2027-01-01. */
@@ -185,16 +212,15 @@ function checkStory(
   used: Set<number>,
   date: string,
 ): Story | StoryTrace {
-  const prose = cleanProse(raw.text);
-  const named = [...raw.ids, ...[...prose.matchAll(ENTRY_LINK)].map((m) => Number(m[2]))];
+  const answer = cleanProse(raw.text);
+  const named = [...raw.ids, ...[...answer.matchAll(ENTRY_LINK)].map((m) => Number(m[2]))];
   const entries = [...new Set(named)].flatMap((id) => byId.get(id) ?? []);
 
-  const headline = role === "lead" ? plainText(cleanProse(raw.headline)).replace(/\.$/, "") : "";
+  const prose = creditSite(answer, entries);
   const words = plainText(prose.replace(ENTRY_LINK, "$1"));
   const trace: StoryTrace = {
     role,
     section: null,
-    ...(headline ? { headline } : {}),
     text: words,
     ids: [...new Set(named)],
   };
@@ -207,7 +233,7 @@ function checkStory(
   if (countWords(words) > STORY_MAX_WORDS) return dropped("too_long");
   const source = sourceText(entries);
   const known = new Set(figures(`${source}\n${date}`));
-  if (figures(`${headline} ${words}`).some((n) => !known.has(n))) return dropped("unsupported_figure");
+  if (figures(words).some((n) => !known.has(n))) return dropped("unsupported_figure");
 
   const section = sectionOf(raw.section, entries);
   const checked = checkCodeTokens(new Map([[0, prose]]), new Map([[0, source]]), "daily").get(0) ?? prose;
@@ -215,38 +241,65 @@ function checkStory(
   // Only the links created above may reach Markdown, RSS or notifications.
   if (
     !safeMarkdown(
-      headline + "\n\n" + markdown,
+      markdown,
       entries.map((e) => e.url),
     )
   )
     return dropped("invalid_markup");
-  return { ...trace, section, markdown };
+  const title = [raw.headline, raw.subject ?? ""]
+    .map((t) => plainText(cleanProse(t)).replace(/\.$/, ""))
+    .find(
+      (t) =>
+        t &&
+        countWords(t) <= HEADLINE_MAX_WORDS &&
+        figures(t).every((n) => known.has(n)) &&
+        safeMarkdown(t, []),
+    );
+  return { ...trace, section, markdown, title: title ?? "" };
 }
 
 const isShown = (s: Story | StoryTrace): s is Story => "markdown" in s;
+const traceOf = ({ markdown: _markdown, title: _title, ...trace }: Story): StoryTrace => trace;
 
-/** The dates of the next CALENDAR_DAYS that no story links, from the raw `coming-up.json` rows. */
+/** The first clause of what an action asks; "" when it is long or holds markup. */
+function actionClause(text: string): string {
+  const [clause = ""] = plainText(text).split(/[:;](?=\s)|[.!?](?=\s|$)/);
+  return countWords(clause) <= CALENDAR_ACTION_MAX_WORDS && safeMarkdown(clause, []) ? clause.trim() : "";
+}
+
+/**
+ * The dates of the next CALENDAR_DAYS that no story links and that concern the reader, from the raw
+ * `coming-up.json` rows, with the reminders no story took.
+ */
 function calendarItems(
   comingUp: unknown[],
+  reminders: DailyEntry[],
   date: string,
   shown: ReadonlySet<string>,
   previous: ReadonlySet<string>,
 ): CalendarItem[] {
-  return comingUp
+  const reminded = new Set(reminders.map((e) => e.url));
+  const rows = [
+    ...comingUp.filter((raw) => !isRecord(raw) || !reminded.has(linkTarget(asText(raw["link"])))),
+    ...reminders.map((e) => ({ date: e.due, title: e.title, link: e.url, action: e.text })),
+  ];
+  return rows
     .flatMap((raw): CalendarItem[] => {
-      if (!isRecord(raw)) return [];
+      if (!isRecord(raw) || CONSULTATION_SOURCES.has(asText(raw["source"]))) return [];
+      const action = actionClause(asText(raw["action"]));
       const item = {
         date: asText(raw["date"]),
         title: plainText(asText(raw["title"])).replace(/[[\]]/g, ""),
         link: linkTarget(asText(raw["link"])),
+        ...(action ? { action } : {}),
       };
       if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date) || !item.title || !/^https?:\/\/\S+$/.test(item.link))
         return [];
       if (item.date !== date && previous.has(item.link)) return [];
       if (!safeMarkdown(item.title, []) || !URL.canParse(item.link)) return [];
-      return item.date >= date && daysBetween(date, item.date) <= CALENDAR_DAYS && !shown.has(item.link)
-        ? [item]
-        : [];
+      if (!isForReader(`${item.title} ${action}`)) return [];
+      const isNear = daysBetween(date, item.date) <= CALENDAR_DAYS || reminded.has(item.link);
+      return item.date >= date && isNear && !shown.has(item.link) ? [item] : [];
     })
     .sort((a, b) => a.date.localeCompare(b.date))
     .slice(0, CALENDAR_MAX_ITEMS);
@@ -264,21 +317,21 @@ function renderCalendar(items: CalendarItem[]): string[] {
   const links = (day: string): string =>
     items
       .filter((i) => i.date === day)
-      .map((i) => `[${i.title}](${i.link})`)
+      .map((i) => `[${i.title}](${i.link})${i.action ? `: ${i.action}` : ""}`)
       .join("; ");
   return days.length
     ? [`## ${COMING_UP.heading}`, ...days.map((d) => `**${dayName(d)}:** ${links(d)}.`)]
     : [];
 }
 
-function renderEdition(date: string, stories: Story[], calendar: CalendarItem[]): string {
-  const lead = stories.find((s) => s.role === "lead" && s.headline);
+/** The first-ranked story under the headline, then the others in the sections' fixed order. */
+function renderEdition(date: string, [lead, ...others]: Story[], calendar: CalendarItem[]): string {
   const sections = DAILY_SECTIONS.flatMap((section) => {
-    const own = stories.filter((s) => s !== lead && s.section === section);
+    const own = others.filter((s) => s.section === section);
     return own.length ? [`## ${DAILY_EDITION.headings[section]}`, ...own.map((s) => s.markdown)] : [];
   });
   return `${[
-    `# ${lead?.headline || DAILY_EDITION.fallbackTitle(date)}`,
+    `# ${lead?.title || DAILY_EDITION.fallbackTitle(date)}`,
     ...(lead ? [lead.markdown] : []),
     ...sections,
     ...renderCalendar(calendar),
@@ -305,15 +358,11 @@ export function composeEdition(
     ...(answer.lead ? [{ raw: answer.lead, role: "lead" as const }] : []),
     ...answer.stories.map((raw) => ({ raw, role: "story" as const })),
   ].map(({ raw, role }) => {
-    const headlineFits = countWords(raw.headline) <= HEADLINE_MAX_WORDS;
-    const story = checkStory(headlineFits ? raw : { ...raw, headline: "" }, role, byId, used, date);
+    const story = checkStory(raw, role, byId, used, date);
     if (isShown(story)) {
-      if (role !== "lead" || !story.headline) {
+      if (role !== "lead") {
         const over = story.section === "attention" ? ++alerts > MAX_ALERTS : ++others > MAX_OTHER_STORIES;
-        if (over) {
-          const { markdown: _markdown, ...trace } = story;
-          return { ...trace, dropped_reason: "over_story_limit" as const };
-        }
+        if (over) return { ...traceOf(story), dropped_reason: "over_story_limit" as const };
       }
       for (const id of story.ids) used.add(id);
     }
@@ -323,7 +372,13 @@ export function composeEdition(
   let shown = checked.filter(isShown);
   const render = (stories: Story[]) => {
     const urls = new Set(stories.flatMap((s) => s.ids.flatMap((id) => byId.get(id)?.url ?? [])));
-    const calendar = calendarItems(comingUp, date, urls, earlier);
+    const calendar = calendarItems(
+      comingUp,
+      entries.filter((e) => e.reminder),
+      date,
+      urls,
+      earlier,
+    );
     let markdown = renderEdition(date, stories, calendar);
     while (countWords(markdown) > MAX_WORDS && calendar.length) {
       calendar.pop();
@@ -340,8 +395,8 @@ export function composeEdition(
 
   const stories = checked.map((s): StoryTrace => {
     if (!isShown(s)) return s;
-    const { markdown: _markdown, ...trace } = s;
-    return shown.includes(s) ? trace : { ...trace, dropped_reason: "over_word_limit" };
+    if (!shown.includes(s)) return { ...traceOf(s), dropped_reason: "over_word_limit" };
+    return { ...traceOf(s), ...(s === shown[0] && s.title ? { headline: s.title } : {}) };
   });
   return { ...edition, stories };
 }

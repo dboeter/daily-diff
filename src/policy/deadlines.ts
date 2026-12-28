@@ -31,11 +31,11 @@ function comingUpTitle(title: string): string {
 }
 
 /** Deadlines from today through the next 30 days, soonest first. */
-export function upcomingDeadlines(
-  open: Record<string, Deadline>,
+export function upcomingDeadlines<D extends Deadline>(
+  open: Record<string, D>,
   calendar: PolicyCalendarEntry[],
   dateStr: string,
-): Deadline[] {
+): (D | Deadline)[] {
   const last = daysBefore(dateStr, -WINDOW_DAYS);
   return (
     [

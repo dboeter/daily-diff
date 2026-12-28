@@ -63,6 +63,7 @@ describe("buildComingUp", () => {
         title: "Runtime retired",
         link: "https://dbx/a",
         source: "Azure Databricks",
+        action: "Move off it.",
         page: "data-platforms",
       },
       {
