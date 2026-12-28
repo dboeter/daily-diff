@@ -1,14 +1,37 @@
 {
   "apps": {
+    "171054": {
+      "title": "HackerAI",
+      "lastSeen": "2026-12-28",
+      "rejected": [
+        "npm:@agimon-ai/po-agent",
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "npm:@earendil-works/pi-coding-agent",
+        "npm:@moonshot-ai/kimi-code",
+        "github:vharness/veriDSH"
+      ]
+    },
     "189563": {
       "title": "OpenHands",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "190604": {
@@ -21,35 +44,53 @@
     },
     "2237546": {
       "title": "Cursor",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "2262242": {
       "title": "Kilo Code",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "2267189": {
       "title": "Zed Editor",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "2368812": {
@@ -60,15 +101,38 @@
         "npm:@moonshot-ai/kimi-code"
       ]
     },
+    "2377136": {
+      "title": "Perplexity AI",
+      "lastSeen": "2026-12-28",
+      "rejected": [
+        "npm:@agimon-ai/po-agent",
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "npm:@earendil-works/pi-coding-agent",
+        "npm:@moonshot-ai/kimi-code",
+        "github:vharness/veriDSH"
+      ]
+    },
     "2627404": {
       "title": "Claude Code",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "2637375": {
@@ -77,31 +141,41 @@
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@agimon-ai/po-agent"
       ]
     },
     "2668297": {
       "title": "Codex",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "2725608": {
       "title": "OpenClaw",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "2735766": {
@@ -113,13 +187,19 @@
     },
     "2823243": {
       "title": "ZCode",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "2823465": {
@@ -132,9 +212,10 @@
     },
     "2853275": {
       "title": "pi",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
-        "npm:@earendil-works/pi-coding-agent"
+        "npm:@earendil-works/pi-coding-agent",
+        "github:vharness/veriDSH"
       ],
       "npm": "@rivet-dev/pi",
       "decided": "2026-11-09",
@@ -142,24 +223,36 @@
     },
     "3003505": {
       "title": "Strix",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "3067167": {
       "title": "Hermes Agent",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "3118063": {
@@ -168,9 +261,7 @@
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@agimon-ai/po-agent"
       ]
     },
     "3248223": {
@@ -179,9 +270,7 @@
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@agimon-ai/po-agent"
       ]
     },
     "3296290": {
@@ -190,9 +279,7 @@
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@agimon-ai/po-agent"
       ]
     },
     "3660852": {
@@ -205,9 +292,10 @@
     },
     "3682314": {
       "title": "omp",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
-        "npm:@earendil-works/pi-coding-agent"
+        "npm:@earendil-works/pi-coding-agent",
+        "github:vharness/veriDSH"
       ]
     },
     "3906588": {
@@ -215,10 +303,8 @@
       "lastSeen": "2026-12-21",
       "rejected": [
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
         "npm:@earendil-works/pi-coding-agent",
-        "npm:@moonshot-ai/kimi-code",
-        "npm:@code-yeongyu/senpi"
+        "npm:@moonshot-ai/kimi-code"
       ]
     },
     "3909382": {
@@ -249,42 +335,58 @@
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@agimon-ai/po-agent"
       ]
     },
     "4132065": {
       "title": "Hello Minds, powered by Ethoswarm",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "4137556": {
       "title": "Freebuff",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "4706207": {
       "title": "DeepSeek Harness",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "4725308": {
@@ -301,20 +403,24 @@
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
-        "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@agimon-ai/po-agent"
       ]
     },
     "4780809": {
       "title": "CodeGPT",
-      "lastSeen": "2026-12-21",
+      "lastSeen": "2026-12-28",
       "rejected": [
         "npm:@earendil-works/pi-coding-agent",
         "npm:@moonshot-ai/kimi-code",
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
-        "npm:@code-yeongyu/senpi"
+        "npm:@xzwtlb/mini-claude-code",
+        "npm:@pencil-agent/nano-pencil",
+        "npm:catui-agent",
+        "npm:@therr/tiny-code",
+        "npm:@nanhara/hara",
+        "npm:funikin-agent",
+        "npm:@xiu-ai/cli",
+        "github:vharness/veriDSH"
       ]
     },
     "4832946": {
@@ -337,10 +443,8 @@
       "lastSeen": "2026-12-21",
       "rejected": [
         "npm:@agimon-ai/po-agent",
-        "npm:open-agents-ai",
         "npm:@earendil-works/pi-coding-agent",
-        "npm:@moonshot-ai/kimi-code",
-        "npm:@code-yeongyu/senpi"
+        "npm:@moonshot-ai/kimi-code"
       ]
     },
     "5194536": {

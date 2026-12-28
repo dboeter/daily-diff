@@ -1,0 +1,71 @@
+{
+  "lead": null,
+  "stories": [
+    {
+      "ids": [
+        2
+      ],
+      "subject": "Codex Cloud cannot resume a workspace after an exec-server WebSocket HTTP 502 while health still reports the environment as running and connected",
+      "audience": "Codex Cloud users and teams relying on workspace resume",
+      "reason": "fresh, work-blocking reliability failure in a widely used coding agent, with a misleading health signal",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        6
+      ],
+      "subject": "Google DeepMind adds an explicit Gemini policy ban on using its models to reduce the security of widely used cryptography",
+      "audience": "Gemini users, security researchers, and compliance teams",
+      "reason": "broad new model-use constraint with concrete compliance implications",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        9
+      ],
+      "subject": "Nvidia's 4B Nemotron Dory2.0 model is available on Hugging Face with claims of performance competitive with 26B and 35B models",
+      "audience": "AI engineers evaluating small models and local deployment options",
+      "reason": "new small-model availability with potential efficiency implications beyond prior editions",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        3
+      ],
+      "subject": "Oh My Pi v19.8.15 removes the ANTHROPIC_OAUTH_GRANT_TTL_MS export in favor of authPolicyFor(\"anthropic\")?.grantTtlMs",
+      "audience": "callers and integrators using Oh My Pi's Anthropic authentication policy",
+      "reason": "concrete breaking API removal with a named migration target, although the affected audience is narrow",
+      "section": "ai"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 1,
+      "reason": "GitHub Trending is a popularity signal, not a concrete change"
+    },
+    {
+      "id": 4,
+      "reason": "patch rollup plus a limited A/B trial offer; narrow and not a durable operational change"
+    },
+    {
+      "id": 5,
+      "reason": "narrow open T3 Code routing bug with less reach and no confirmed workaround or migration"
+    },
+    {
+      "id": 7,
+      "reason": "general vendor software-readiness claim without a specific capability, release, or constraint"
+    },
+    {
+      "id": 8,
+      "reason": "retro-computing demonstration; novel but with no practical daily work consequence"
+    },
+    {
+      "id": 10,
+      "reason": "research paper without a concrete deployment or operational change"
+    },
+    {
+      "id": 11,
+      "reason": "niche open-source inference project without benchmarks, a release constraint, or demonstrated immediate work consequence"
+    }
+  ]
+}

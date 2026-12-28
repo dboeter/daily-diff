@@ -1,0 +1,27 @@
+{
+"attempted": 16,
+"failed": 0,
+"cost_usd": 1.288488,
+"usage": {
+"deepseek-v4.1-flash": {"calls":10,"input_tokens":15737,"output_tokens":17711,"reasoning_tokens":15714,"cost_usd":0},
+"claude-opus-5-5": {"calls":6,"input_tokens":170662,"output_tokens":30292,"cost_usd":1.288488}
+},
+"calls": [
+{"label":"agent_tooling","outcome":"ok","chars":189,"model":"deepseek-v4.1-flash","input_tokens":1579,"output_tokens":283,"reasoning_tokens":238,"cost_usd":0},
+{"label":"agents","outcome":"ok","chars":1144,"model":"deepseek-v4.1-flash","input_tokens":2538,"output_tokens":1685,"reasoning_tokens":1391,"cost_usd":0},
+{"label":"spotted-summaries","outcome":"ok","chars":1261,"model":"deepseek-v4.1-flash","input_tokens":1635,"output_tokens":2559,"reasoning_tokens":2265,"cost_usd":0},
+{"label":"models-summaries","outcome":"ok","chars":310,"model":"deepseek-v4.1-flash","input_tokens":664,"output_tokens":243,"reasoning_tokens":184,"cost_usd":0},
+{"label":"trends-hf-summaries","outcome":"ok","chars":765,"model":"claude-opus-5-5","input_tokens":844,"output_tokens":897,"cost_usd":0.021316},
+{"label":"data-databricks","outcome":"ok","chars":92,"model":"deepseek-v4.1-flash","input_tokens":1321,"output_tokens":578,"reasoning_tokens":548,"cost_usd":0},
+{"label":"agents-highlights","outcome":"ok","chars":485,"model":"deepseek-v4.1-flash","input_tokens":1239,"output_tokens":1226,"reasoning_tokens":1103,"cost_usd":0},
+{"label":"data-highlights","outcome":"ok","chars":154,"model":"deepseek-v4.1-flash","input_tokens":1344,"output_tokens":1186,"reasoning_tokens":1144,"cost_usd":0},
+{"label":"trends-summaries","outcome":"ok","chars":2973,"model":"claude-opus-5-5","input_tokens":2589,"output_tokens":1991,"cost_usd":0.050176},
+{"label":"models-highlights","outcome":"ok","chars":496,"model":"deepseek-v4.1-flash","input_tokens":1861,"output_tokens":2718,"reasoning_tokens":2595,"cost_usd":0},
+{"label":"trending-summaries","outcome":"ok","chars":8298,"model":"claude-opus-5-5","input_tokens":6649,"output_tokens":7040,"cost_usd":0.167396},
+{"label":"trends","outcome":"ok","chars":3699,"model":"claude-opus-5-5","input_tokens":26313,"output_tokens":7075,"cost_usd":0.246752},
+{"label":"trends-check","outcome":"ok","chars":3759,"model":"claude-opus-5-5","input_tokens":24995,"output_tokens":4633,"cost_usd":0.19264},
+{"label":"weekly","outcome":"ok","chars":8613,"model":"claude-opus-5-5","input_tokens":109272,"output_tokens":8656,"cost_usd":0.610208},
+{"label":"daily-editor","outcome":"ok","chars":2572,"model":"deepseek-v4.1-flash","input_tokens":1902,"output_tokens":5744,"reasoning_tokens":5123,"cost_usd":0},
+{"label":"daily-writer","outcome":"ok","chars":1437,"model":"deepseek-v4.1-flash","input_tokens":1654,"output_tokens":1489,"reasoning_tokens":1123,"cost_usd":0}
+]
+}

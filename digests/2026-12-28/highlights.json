@@ -1,0 +1,30 @@
+{
+  "data-platforms": [
+    "− Azure Databricks users must migrate Lakewatch Explorations queries they want to keep before January 1, 2027, when the page retires."
+  ],
+  "ai-agents": [
+    "An issue reports Codex Cloud cannot resume an existing workspace after the exec-server WebSocket returns HTTP 502 while health still shows running and connected.",
+    "− Oh My Pi v19.8.15 removes the ANTHROPIC_OAUTH_GRANT_TTL_MS export and directs callers to the Anthropic auth policy's grant TTL."
+  ],
+  "ai-models": [
+    "Google DeepMind's updated prohibited-use policy explicitly bars using its models to undermine widely used cryptography's security, after discussions with defenders and U.S. government engagement.",
+    "Nvidia says its Nemotron Dory2.0 4B, a looped text-generation model on Hugging Face, is competitive with Gemma 4 26B and Qwen 3.6 35B."
+  ],
+  "weekly": [
+    "Anthropic's Claude Opus 5.6 and Sonnet 5.6 reached coding agents this week, and Claude Code made them its defaults."
+  ],
+  "trends": [
+    "deepseek-ai/3FS, DeepSeek's distributed file system for AI training and inference data, gained 2,004 stars in 7 days. That is the largest gain among data tools and 5.9 times the next one, duckdb/duckdb.",
+    "zai-org/GLM-5.4 leads Hugging Face trending this week. It is a 753B text-generation model under an \"other\" license. A Hacker News story on 23 December reported its weights released."
+  ],
+  "banner": [
+    {
+      "id": "hn:51080837",
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "source": "twitter.com",
+      "date": "2026-12-28",
+      "about": "ai_lab"
+    }
+  ]
+}

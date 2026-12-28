@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-28",
+  "words": 189,
+  "stories": [
+    {
+      "role": "story",
+      "section": "ai",
+      "text": "An issue reports that Codex Cloud cannot resume an existing workspace after the exec-server WebSocket returns HTTP 502. Health reporting still showed running and connected as the task environment went offline, the issue says, and once startup fails the terminal reports the selected environment unavailable.",
+      "ids": [
+        2
+      ]
+    },
+    {
+      "role": "story",
+      "section": "ai",
+      "text": "Google DeepMind says it is updating its Generative AI Prohibited Use Policy to explicitly prohibit using its models to reduce the security of widely used cryptography. The company says the update follows discussions with defenders and U.S. government engagement and aligns with existing restrictions on cyberattacks and CBRN misuse.",
+      "ids": [
+        6
+      ]
+    },
+    {
+      "role": "story",
+      "section": "ai",
+      "text": "A published report highlights Nvidia's Nemotron Dory2.0 4B, a 4B-parameter text-generation model on Hugging Face, and describes the looped 4B model as competitive with Gemma 4 26B and Qwen 3.6 35B.",
+      "ids": [
+        9
+      ]
+    },
+    {
+      "role": "story",
+      "section": "ai",
+      "text": "Oh My Pi v19.8.15 removes the `ANTHROPIC_OAUTH_GRANT_TTL_MS` export and directs callers to `authPolicyFor(\"anthropic\")?.grantTtlMs` from `@oh-my-pi/pi-catalog/compat/auth`. The release also fixes the auth gateway to honor structured output formats across compatible upstreams and return HTTP 400 instead of free text when an upstream cannot honor them.",
+      "ids": [
+        3
+      ]
+    }
+  ],
+  "calendar": [
+    {
+      "date": "2027-01-01",
+      "title": "Lakewatch Explorations",
+      "link": "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#lakewatch-explorations"
+    },
+    {
+      "date": "2027-01-04",
+      "title": "Data Quality and Utility Label (EHDS)",
+      "link": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853_en"
+    }
+  ],
+  "entries": [
+    {
+      "page": "data-platforms",
+      "section": "data",
+      "place": "Databricks › MLflow",
+      "title": "MLflow GitHub Trending",
+      "text": "News: GitHub Trending for mlflow/mlflow.",
+      "url": "https://github.com/mlflow/mlflow",
+      "coverage": "#2026-12-28/data-platforms/e1d6wncg",
+      "source": "MLflow",
+      "date": "",
+      "basis": "published report",
+      "attention": false,
+      "id": 1,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-agents",
+      "section": "ai",
+      "place": "Coding agents & assistants › OpenAI Codex",
+      "title": "OpenAI Codex #71248",
+      "text": "Hot issue: #71248: an issue reports that Codex Cloud cannot resume an existing workspace after the exec-server WebSocket returns HTTP 502, while health reporting still showed running and connected as the task environment went offline. Once startup fails, the issue says, the terminal reports the selected environment unavailable.",
+      "url": "https://github.com/openai/codex/issues/71248",
+      "coverage": "#2026-12-28/ai-agents/e1kdlaoe",
+      "source": "OpenAI Codex",
+      "date": "",
+      "basis": "user's open issue",
+      "attention": false,
+      "id": 2,
+      "covered": false,
+      "rendered": true
+    },
+    {
+      "page": "ai-agents",
+      "section": "ai",
+      "place": "Coding agents & assistants › Oh My Pi",
+      "title": "Oh My Pi v19.8.15",
+      "text": "Release: v19.8.15 removes the `ANTHROPIC_OAUTH_GRANT_TTL_MS` export and directs callers to `authPolicyFor(\"anthropic\")?.grantTtlMs` from `@oh-my-pi/pi-catalog/compat/auth`. The release also fixes the auth gateway to honor structured output formats across compatible upstreams and return HTTP 400 instead of free text when an upstream cannot honor them.",
+      "url": "https://github.com/can1357/oh-my-pi/releases/tag/v19.8.15",
+      "coverage": "#2026-12-28/ai-agents/e1mrs21h",
+      "source": "Oh My Pi",
+      "date": "",
+      "basis": "official notice",
+      "attention": true,
+      "id": 3,
+      "covered": false,
+      "rendered": true
+    },
+    {
+      "page": "ai-agents",
+      "section": "ai",
+      "place": "Coding agents & assistants › Hermes Agent",
+      "title": "Hermes Agent v1.1.2",
+      "text": "Release: v1.1.2 is a patch release rolling up 343 merged PRs since v1.1.1 and adds a trial offer to repeat a finished task on a schedule. The offer appears only to new installs that share usage metrics, for half of them, and not to existing installs or messaging apps.",
+      "url": "https://github.com/nousresearch/hermes-agent/releases/tag/v1.1.2",
+      "coverage": "#2026-12-28/ai-agents/ewvmwat",
+      "source": "Hermes Agent",
+      "date": "",
+      "basis": "official notice",
+      "attention": false,
+      "id": 4,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-agents",
+      "section": "ai",
+      "place": "Agent tooling › T3 Code",
+      "title": "T3 Code #67336",
+      "text": "Hot issue: #67336: An issue reports that LAN and Tailscale routes fail during a T3 Connect outage because tokens are minted through the relay, disrupting local connections.",
+      "url": "https://github.com/pingdotgg/t3code/issues/67336",
+      "coverage": "#2026-12-28/ai-agents/e1m8foqc",
+      "source": "T3 Code",
+      "date": "",
+      "basis": "user's open issue",
+      "attention": false,
+      "id": 5,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Lab announcements",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "text": "Google DeepMind is updating its Generative AI Prohibited Use Policy to explicitly prohibit using its models to reduce the security of widely used cryptography. The update follows discussions with defenders and U.S. government engagement and aligns with existing restrictions on cyberattacks and CBRN misuse.",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "coverage": "#2026-12-28/ai-models/e14nllw4",
+      "source": "Google DeepMind",
+      "date": "2026-12-27",
+      "basis": "company announcement",
+      "attention": false,
+      "id": 6,
+      "covered": false,
+      "rendered": true
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "Intel GPU D270: Software Ready for Evolving AI Models",
+      "text": "Intel says D270 GPU software is ready for evolving AI models, citing rapid model enablement, strong inference performance, and an open ecosystem.",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
+      "coverage": "#2026-12-28/ai-models/ea5blq4",
+      "source": "Hacker News",
+      "date": "2026-12-27",
+      "basis": "published report",
+      "attention": false,
+      "id": 7,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "Running neural nets in Super Mario Bros. via arbitrary code execution",
+      "text": "Mikola Lysenko discovered a World 1-2 memory corruption bug that lets controller inputs insert arbitrary 6502 code into Super Mario Bros.; the author used Gemini 4 Neon to insert a neural network.",
+      "url": "https://echo.ls/smb1-ace/",
+      "coverage": "#2026-12-28/ai-models/e1gu2tcj",
+      "source": "Hacker News",
+      "date": "2026-12-28",
+      "basis": "published report",
+      "attention": false,
+      "id": 8,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "Nvidia Nemotron Dory2.0 4B: looped 4B competitive with Gemma 4 26B, Qwen 3.6 35B",
+      "text": "The story features Nvidia's Nemotron Dory2.0 4B, a 4B-parameter text-generation model on Hugging Face.",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "coverage": "#2026-12-28/ai-models/e15m91pt",
+      "source": "Hacker News",
+      "date": "2026-12-24",
+      "basis": "published report",
+      "attention": false,
+      "id": 9,
+      "covered": false,
+      "rendered": true
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "Making AI represent knowledge more accurately using less space",
+      "text": "An arXiv paper explores changing how hyperbolic embeddings are built and trained to represent hierarchical knowledge more accurately in less space.",
+      "url": "https://arxiv.org/abs/2612.32595",
+      "coverage": "#2026-12-28/ai-models/eq8ios2",
+      "source": "Hacker News",
+      "date": "2026-12-22",
+      "basis": "published report",
+      "attention": false,
+      "id": 10,
+      "covered": false,
+      "rendered": false
+    },
+    {
+      "page": "ai-models",
+      "section": "ai",
+      "place": "Spotted",
+      "title": "zLLM: CPU, GPU and NVMe acceleration primitives for local LLMs (Apache-2.0 (MuhammadSadiyev/zllm)",
+      "text": "zLLM provides CPU, GPU, and NVMe acceleration primitives for local LLM inference, plus SSD document memory in C.",
+      "url": "https://github.com/MuhammadSadiyev/zllm",
+      "coverage": "#2026-12-28/ai-models/e13dwxfv",
+      "source": "Hacker News",
+      "date": "2026-12-26",
+      "basis": "published report",
+      "attention": false,
+      "id": 11,
+      "covered": false,
+      "rendered": false
+    }
+  ]
+}

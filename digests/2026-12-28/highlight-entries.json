@@ -1,0 +1,15 @@
+{
+  "data-platforms": [
+    {"text":"− Azure Databricks users must migrate Lakewatch Explorations queries they want to keep before January 1, 2027, when the page retires.","entry":"ekw1jw3"}
+  ],
+  "ai-agents": [
+    {"text":"An issue reports Codex Cloud cannot resume an existing workspace after the exec-server WebSocket returns HTTP 502 while health still shows running and connected.","entry":"e1kdlaoe"},
+    {"text":"− Oh My Pi v19.8.15 removes the ANTHROPIC_OAUTH_GRANT_TTL_MS export and directs callers to the Anthropic auth policy's grant TTL.","entry":"e1mrs21h"},
+    {"text":"An issue reports T3 Code's LAN and Tailscale routes fail during a T3 Connect outage because tokens are minted through the relay, disrupting local connections.","entry":"e1m8foqc"}
+  ],
+  "ai-models": [
+    {"text":"Google DeepMind's updated prohibited-use policy explicitly bars using its models to undermine widely used cryptography's security, after discussions with defenders and U.S. government engagement.","entry":"e14nllw4"},
+    {"text":"Nvidia says its Nemotron Dory2.0 4B, a looped text-generation model on Hugging Face, is competitive with Gemma 4 26B and Qwen 3.6 35B.","entry":"e15m91pt"},
+    {"text":"Intel says its D270 GPU software is ready for evolving AI models, citing rapid model enablement and strong inference performance.","entry":"ea5blq4"}
+  ]
+}

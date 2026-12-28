@@ -1,8 +1,5 @@
 {
   "reported": {
-    "release:open-metadata/OpenMetadata@1.12.15-release": "2026-11-27",
-    "release:open-metadata/OpenMetadata@1.13.7-release": "2026-11-27",
-    "release:open-metadata/OpenMetadata@2.1.1-release": "2026-11-27",
     "release:delta-io/delta-rs@rust-v1.1.5": "2026-11-28",
     "release:apache/polaris@apache-polaris-1.9.1": "2026-11-29",
     "release:databricks/terraform-provider-databricks@v1.146.0": "2026-12-03",

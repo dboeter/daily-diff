@@ -1,6 +1,5 @@
 {
   "reported": {
-    "inclusionai/lingsante-3.1-air-vl": "2026-11-27",
     "z-ai/glm-5.4": "2026-12-03",
     "amazon/ergo-1.0": "2026-12-03",
     "scaledown/toolcall:free": "2026-12-03",
