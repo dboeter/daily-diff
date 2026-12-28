@@ -673,7 +673,8 @@ export const MOST_DISCUSSED_MIN_COMMENTS: Record<StorySource, number> = { hn: 20
  * Trends' Most discussed: the logged stories first seen from `since`
  * (`weekSince`) to the day before the run (the run's own stories enter the log
  * after the page is built, so each day counts in one week), per source the top MOST_DISCUSSED_PER_SOURCE
- * by comments, each with at least MOST_DISCUSSED_MIN_COMMENTS, routed to a topic other than `other`
+ * by comments, each with at least MOST_DISCUSSED_MIN_COMMENTS and SPOTTED_MIN_POINTS (three of the five
+ * rows of 2026-12-21 were Dev.to posts with 15 to 20 reactions), routed to a topic other than `other`
  * (`topicOf`: its saved Spotted verdict; a story without one is left out) and no same-event repeat
  * (`repeat` in the log). A story a page showed on an earlier day (`shown`: a same-day
  * re-run shows today's rows again) or a daily page shows today (`showing`: the
@@ -703,6 +704,7 @@ export function mostDiscussed(
         !shownEarlier(e.shown, dateStr) &&
         !showingIds.has(id) &&
         e.comments >= MOST_DISCUSSED_MIN_COMMENTS[e.source] &&
+        e.points >= SPOTTED_MIN_POINTS[e.source] &&
         !e.repeat &&
         topicOf(id) !== undefined &&
         topicOf(id) !== OTHER_TOPIC,

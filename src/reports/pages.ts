@@ -65,6 +65,7 @@ import type { TrendingData } from "../trending/compose.ts";
 import { saveTrendingVerdicts } from "../trending/classify.ts";
 import { saveMatchState } from "../trending/match.ts";
 import {
+  CATEGORIES,
   isDataCategory,
   lastWeekKeys,
   previousRun,
@@ -401,11 +402,18 @@ function trendsFactsInput(
     date: dateStr,
     ...(previousDate !== undefined && { previousDate }),
     apps,
-    tables: (report?.categories ?? []).map((c) => ({
-      title: TRENDS_REPORT.categoryTitles[c.category],
-      rows: c.rows.map((r) => ({ ...r, before: gains[r.fullName.toLowerCase()] ?? null })),
-      ...(isDataCategory(c.category) && { data: true }),
-    })),
+    // With the data rows left out for a small gain: that little moved in a group rests on them.
+    tables: CATEGORIES.flatMap((category) => {
+      const rows = [report?.categories, report?.slow].flatMap(
+        (groups) => groups?.find((g) => g.category === category)?.rows ?? [],
+      );
+      if (!rows.length) return [];
+      return {
+        title: TRENDS_REPORT.categoryTitles[category],
+        rows: rows.map((r) => ({ ...r, before: gains[r.fullName.toLowerCase()] ?? null })),
+        ...(isDataCategory(category) && { data: true }),
+      };
+    }),
     openrouter: {
       models: trending.openrouter.topModels,
       date: trending.openrouter.topModelsDate,

@@ -48,7 +48,7 @@ describe("trendsFacts: star gains", () => {
     expect(facts).toContain(
       "- Data tools: largest star gain: [u/catalog](https://github.com/u/catalog), +600 (+20%) stars in the 7 days to 2026-12-21, " +
         "against +7 in the 7 days to 2026-12-14; 3.0× the next largest, [d/duck](https://github.com/d/duck), +200; " +
-        "75% of all stars gained by the projects listed there.",
+        "75% of all stars gained by the projects compared there.",
     );
   });
 
@@ -96,7 +96,7 @@ describe("trendsFacts: star gains", () => {
     expect(trendsFacts(input({ tables: [{ title: "Streaming", data: true, rows }] }))).toBe(
       "- Data tools: gained fewer stars in the 7 days to 2026-12-21 than in the 7 days to 2026-12-14: " +
         "[q/a](https://github.com/q/a), +0 against +400.\n" +
-        "- QUIET: Data tools: no project listed there gained stars in the 7 days to 2026-12-21.",
+        "- QUIET: Data tools: no project compared there gained stars in the 7 days to 2026-12-21.",
     );
   });
 

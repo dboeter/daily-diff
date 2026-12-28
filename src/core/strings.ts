@@ -263,7 +263,7 @@ export const TRENDS_REPORT = {
   /** The data radar: the data category tables, rendered in code like the agents' (renderTrendingTables). */
   dataHeading: "Data tools",
   dataLegend:
-    "<details><summary>How to read this</summary>\n\nOpen-source projects with at least 1,000 stars. Growth compares stars gained in seven days with the starting total. 🆕 marks projects created in the last 14 days.\n\n</details>",
+    "<details><summary>How to read this</summary>\n\nOpen-source projects with at least 1,000 stars that gained 50 or more in seven days. Growth compares stars gained in seven days with the starting total. 🆕 marks projects created in the last 14 days.\n\n</details>",
   /** Retired heading, kept so weekly source parsing strips it from archived Trends pages. */
   candidatesHeading: "Candidates to track",
   modelsHeading: "Models",
@@ -538,7 +538,7 @@ export const TRENDS_FACTS = {
     `${half}: largest star gain: ${row} stars ${window}`,
   against: (figure: string, window: string) => `, against ${figure} ${window}`,
   gainNext: (ratio: string, row: string) => `; ${ratio}× the next largest, ${row}`,
-  gainShare: (percent: string) => `; ${percent} of all stars gained by the projects listed there`,
+  gainShare: (percent: string) => `; ${percent} of all stars gained by the projects compared there`,
   gainGrowth: (half: string, row: string, window: string) => `${half}: fastest growth ${window}: ${row}`,
   gainFaster: (half: string, now: string, before: string, rows: string) =>
     `${half}: gained more stars ${now} than ${before}: ${rows}`,
@@ -546,7 +546,7 @@ export const TRENDS_FACTS = {
     `${half}: gained fewer stars ${now} than ${before}: ${rows}`,
   quietHalf: (median: string, window: string, except: string) =>
     `the median project's stars grew ${median} ${window}; ${except}`,
-  quietNoGain: (window: string) => `no project listed there gained stars ${window}`,
+  quietNoGain: (window: string) => `no project compared there gained stars ${window}`,
   quietExcept: (floor: string, rows: string) => `the only ones that grew ${floor} or more: ${rows}`,
   quietNone: (floor: string, row: string) => `none grew ${floor} or more; largest gain: ${row}`,
   quiet: (half: string, parts: string) => `QUIET: ${half}: ${parts}`,

@@ -274,7 +274,7 @@ describe("mostDiscussed", () => {
   it("takes the stories first seen in the 7 days before the run, top 5 HN, 3 Lobste.rs, 3 Dev.to by comments", () => {
     const items: SpottedLog["items"] = {};
     const add = (id: string, source: StorySource, comments: number, firstSeen: string, extra = {}) => {
-      const s = story(id, source);
+      const s = story(id, source, 100);
       items[s.id] = logged(s, { comments, firstSeen, ...extra });
     };
     for (let i = 1; i <= 7; i++) add(`h${i}`, "hn", i * 10, "2026-10-20");
@@ -299,7 +299,7 @@ describe("mostDiscussed", () => {
   });
 
   it("reads back to `since`, the previous weekly run, after a missed Monday", () => {
-    const s = story("early");
+    const s = story("early", "hn", 100);
     const items: SpottedLog["items"] = { [s.id]: logged(s, { comments: 100, firstSeen: "2026-10-09" }) };
     expect(mostDiscussed({ items }, DATE, [], onTopic)).toEqual([]);
     expect(mostDiscussed({ items }, DATE, [], onTopic, "2026-10-09").map((r) => r.id)).toEqual([s.id]);
@@ -312,11 +312,25 @@ describe("mostDiscussed", () => {
       ["busy", "lobsters", 12],
       ["offtopic", "hn", 400],
     ] as const) {
-      const s = story(id, source);
+      const s = story(id, source, 100);
       items[s.id] = logged(s, { comments });
     }
     const rows = mostDiscussed({ items }, DATE, [], (id) => (id === "hn:offtopic" ? "other" : "agents"));
     expect(rows.map((r) => r.id)).toEqual(["lobsters:busy"]);
+  });
+
+  it("needs the votes a Spotted row needs: long threads under a story few voted for are no week's talk", () => {
+    // Three of the five rows of 2026-12-21.
+    const items: SpottedLog["items"] = {};
+    for (const [id, source, points, comments] of [
+      ["documenter", "devto", 20, 78],
+      ["ranking", "lobsters", 12, 3],
+      ["trust", "hn", 127, 59],
+    ] as const) {
+      const s = story(id, source, points);
+      items[s.id] = logged(s, { comments });
+    }
+    expect(mostDiscussed({ items }, DATE, [], onTopic).map((r) => r.id)).toEqual(["hn:trust"]);
   });
 
   it("leaves out a same-event repeat and a story without a topic verdict", () => {
@@ -326,7 +340,7 @@ describe("mostDiscussed", () => {
       ["repeat", { repeat: "2026-10-20" }],
       ["unrouted", {}],
     ] as const) {
-      const s = story(id);
+      const s = story(id, "hn", 100);
       items[s.id] = logged(s, { comments: 30, firstSeen: "2026-10-20", ...extra });
     }
     const rows = mostDiscussed({ items }, DATE, [], (id) => (id === "hn:unrouted" ? undefined : "agents"));
@@ -348,7 +362,7 @@ describe("mostDiscussed", () => {
       ["first", DATE],
       ["earlier", "2026-10-21"],
     ] as const) {
-      const s = story(id);
+      const s = story(id, "hn", 100);
       items[s.id] = logged(s, { comments: 30, firstSeen: "2026-10-20", shown });
     }
     expect(mostDiscussed({ items }, DATE, [], onTopic).map((r) => r.id)).toEqual(["hn:first"]);
@@ -357,7 +371,7 @@ describe("mostDiscussed", () => {
   it("skips a story a page showed or takes today, by id or link, and takes each link once", () => {
     const items: SpottedLog["items"] = {};
     const add = (id: string, source: StorySource, comments: number, url: string, extra = {}) => {
-      const s = story(id, source, 10, { url });
+      const s = story(id, source, 100, { url });
       items[s.id] = logged(s, { comments, firstSeen: "2026-10-20", ...extra });
     };
     add("shown", "hn", 90, "https://example.com/shown", { shown: "2026-10-20" });
@@ -381,7 +395,7 @@ describe("mostDiscussed", () => {
   it("claims a link only for a row: a copy below one source's cut can be the next source's row", () => {
     const items: SpottedLog["items"] = {};
     const add = (id: string, source: StorySource, comments: number, url: string) => {
-      const s = story(id, source, 10, { url });
+      const s = story(id, source, 100, { url });
       items[s.id] = logged(s, { comments, firstSeen: "2026-10-20" });
     };
     for (let i = 1; i <= 5; i++) add(`top${i}`, "hn", 100 - i, `https://example.com/top${i}`);

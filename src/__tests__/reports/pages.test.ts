@@ -281,6 +281,16 @@ describe("buildTrendsReport", () => {
     return generateBody.mock.calls.map((c) => c[0] as string).find(isProse)!;
   };
 
+  it("tells the prose of a data group whose rows all gained too little to be on the page", async () => {
+    const flink = { ...githubRow(9, "apache/flink", false), gain: 9, relative: 0.0003 };
+    const slow = [{ category: "data_streaming" as const, rows: [flink] }];
+    const prose = await factsFor({ slow });
+    expect(prose).toMatch(/- QUIET: Data tools: .*Streaming \(largest gain in this group: \[apache\/flink\]/);
+    const { content } = (await build({ trending: { ...data, report: { ...data.report!, slow } } }))!;
+    expect(content).not.toContain("apache/flink");
+    expect(headings(content)).not.toContain(TRENDS_REPORT.dataHeading);
+  });
+
   it("never dates an older run's figures as the previous page's when that run measured none", async () => {
     const usage = (tokens: number) => ({ date: "2026-10-11", tokens: { "a/b": tokens } });
     const prose = await factsFor({
