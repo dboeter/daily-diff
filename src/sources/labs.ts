@@ -551,11 +551,13 @@ async function readPosts(site: LabSite, urls: DiscoveredUrl[]): Promise<LabPost[
  */
 async function changelogPosts(state: SiteState, newToday: ReadonlySet<string>): Promise<LabPost[]> {
   const since = isFirstSight(state.seenUrls, isChangelogEntry) ? state.lastChecked : "";
+  // This run's page replaces the one that listed them, so they are unread until this run has read them.
+  for (const url of newToday) if (isChangelogEntry(url)) delete state.seenUrls[url];
   const posts: LabPost[] = [];
   try {
     for (const entry of await fetchRssFeed(CHANGELOG_FEED)) {
       const { link, published } = entry;
-      const isNew = newToday.has(link) || (!state.seenUrls[link] && published > since);
+      const isNew = !state.seenUrls[link] && published > since;
       if (isNew) {
         try {
           const post = changelogPost(await httpGet(link), entry);

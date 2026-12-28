@@ -52,7 +52,8 @@ describe("Anthropic's launch pages and changelog", () => {
   beforeEach(() => {
     sitemap = ["/news/a", "/claude-opus-5-5", "/careers", "/claude-corps"];
     failing = new Set();
-    vi.useFakeTimers({ toFake: ["setTimeout"], shouldAdvanceTime: true, advanceTimeDelta: 500 });
+    // The delay between two pages passes at once.
+    vi.useFakeTimers({ toFake: ["setTimeout"] }).setTimerTickMode("nextTimerAsync");
     vi.spyOn(console, "log").mockImplementation(() => {});
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
@@ -114,6 +115,23 @@ describe("Anthropic's launch pages and changelog", () => {
     expect(await run(state, "2026-12-22")).toEqual([entryUrl("claude-opus-5-6-data-retention")]);
     failing.clear();
     expect(await run(state, "2026-12-23")).toEqual([entryUrl("structured-outputs-v2")]);
+  });
+
+  it.each([
+    ["an entry's page", entryUrl("structured-outputs-v2"), [entryUrl("claude-opus-5-6-data-retention")]],
+    ["the changelog", "https://claude.com/changelog/rss.xml", []],
+  ])("lists an entry again after a re-run of the day on which %s failed", async (_name, url, left) => {
+    const kept = [entryUrl("structured-outputs-v2"), entryUrl("claude-opus-5-6-data-retention")];
+    for (const next of ["2026-12-22", "2026-12-23"]) {
+      const state = before("2026-12-21T06:00:00.000Z");
+      expect(await run(state, "2026-12-22")).toEqual(kept);
+      failing.add(url);
+      expect(await run(state, "2026-12-22")).toEqual(left);
+      failing.clear();
+      // The re-run's page replaced the one that listed them. The next day lists only those it lacked.
+      const missed = next === "2026-12-22" ? kept : kept.filter((u) => !left.includes(u));
+      expect(await run(state, next)).toEqual(missed);
+    }
   });
 
   it("misses no entry when the changelog's first reading fails", async () => {
