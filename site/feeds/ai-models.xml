@@ -13,7 +13,114 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-models.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 27 Dec 2026 07:16:12 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 06:07:18 +0000</lastBuildDate>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-28</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-28/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-28/ai-models</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-28 ⬛ Overview · 🟨 Data Platforms · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · ⬜ Weekly Diff · 🟫 Trends Lab posts: 1 | New models: 0 | Spotted: 7 | Generated: 2026-12-28 05:59 UTC 🚨 Anthropic engineer confirms putting a trojan in Claude Desktop · twitter.com · 2026-12-28 Highlights Google DeepMind&amp;#39;s updated prohibited-use policy explicitly bars using its models to undermine widely used cryptography&amp;#39;s security, after discussions with defenders and U.S. governm...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-28</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-28">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-28/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-28/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-28/weekly">⬜ Weekly Diff</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-28/trends">🟫 Trends</a></p>
+<blockquote>
+<p>Lab posts: 1 | New models: 0 | Spotted: 7 | Generated: 2026-12-28 05:59 UTC</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>🚨 <a href="https://twitter.com/addyosmani/status/2137276318526148657">Anthropic engineer confirms putting a trojan in Claude Desktop</a> · twitter.com · 2026-12-28</p>
+</blockquote>
+<h2>Highlights</h2>
+<ul>
+<li>Google DeepMind&#39;s updated prohibited-use policy explicitly bars using its models to undermine widely used cryptography&#39;s security, after discussions with defenders and U.S. government engagement.</li>
+<li>Nvidia says its Nemotron Dory2.0 4B, a looped text-generation model on Hugging Face, is competitive with Gemma 4 26B and Qwen 3.6 35B.</li>
+<li>Intel says its D270 GPU software is ready for evolving AI models, citing rapid model enablement and strong inference performance.</li>
+</ul>
+<hr>
+<h2>Lab announcements</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Post</th>
+<th align="left">Lab</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-27</td>
+<td align="left"><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">Dedicated cryptanalysis safeguards for Gemini</a></td>
+<td align="left">Google DeepMind</td>
+<td align="left">Google DeepMind is updating its Generative AI Prohibited Use Policy to explicitly prohibit using its models to reduce the security of widely used cryptography. The update follows discussions with defenders and U.S. government engagement and aligns with existing restrictions on cyberattacks and CBRN misuse.</td>
+</tr>
+</tbody></table>
+<hr>
+<p>Nothing new from OpenRouter&#39;s new listings or OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-28</td>
+<td align="left">🔓 <a href="https://twitter.com/addyosmani/status/2137276318526148657">Anthropic engineer confirms putting a trojan in Claude Desktop</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51080837">739 points, 196 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-27</td>
+<td align="left"><a href="https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html">Intel GPU D270: Software Ready for Evolving AI Models</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51070459">143 points, 71 comments</a></td>
+<td align="left">Intel says D270 GPU software is ready for evolving AI models, citing rapid model enablement, strong inference performance, and an open ecosystem.</td>
+</tr>
+<tr>
+<td align="left">2026-12-28</td>
+<td align="left"><a href="https://echo.ls/smb1-ace/">Running neural nets in Super Mario Bros. via arbitrary code execution</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51079811">63 points, 15 comments</a></td>
+<td align="left">Mikola Lysenko discovered a World 1-2 memory corruption bug that lets controller inputs insert arbitrary 6502 code into Super Mario Bros.; the author used Gemini 4 Neon to insert a neural network.</td>
+</tr>
+<tr>
+<td align="left">2026-12-27</td>
+<td align="left"><a href="https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/">Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51079145">47 points, 1 comment</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-24</td>
+<td align="left"><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF">Nvidia Nemotron Dory2.0 4B: looped 4B competitive with Gemma 4 26B, Qwen 3.6 35B</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51031390">89 points, 33 comments</a></td>
+<td align="left">The story features Nvidia&#39;s Nemotron Dory2.0 4B, a 4B-parameter text-generation model on Hugging Face.</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left"><a href="https://arxiv.org/abs/2612.32595">Making AI represent knowledge more accurately using less space</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51013783">65 points, 11 comments</a></td>
+<td align="left">An arXiv paper explores changing how hyperbolic embeddings are built and trained to represent hierarchical knowledge more accurately in less space.</td>
+</tr>
+<tr>
+<td align="left">2026-12-26</td>
+<td align="left">zLLM: CPU, GPU and NVMe acceleration primitives for local LLMs (Apache-2.0 (<a href="https://github.com/MuhammadSadiyev/zllm">MuhammadSadiyev/zllm</a>)</td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51066020">30 points, 3 comments</a></td>
+<td align="left">zLLM provides CPU, GPU, and NVMe acceleration primitives for local LLM inference, plus SSD document memory in C.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Models &amp; Labs 2026-12-27</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-27/ai-models</link>
@@ -3151,126 +3258,6 @@
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50606655">47 points, 9 comments</a></td>
 <td align="left">A statwonk.com post on hierarchical Bayesian neural networks, from a site whose focus is econometric analysis and revenue intelligence for public companies.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-25</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-25/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-25/ai-models</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-25 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Lab posts: 1 | New models: 3 | Spotted: 6 | Generated: 2026-11-25 08:14 UTC Highlights Xiaomi lists MiMo-V2.6-Flash-MOPD on OpenRouter, a mixture-of-experts model with 309B total and 15B active parameters, a 1M-token context window, and native multimodal input. Upstage&amp;#39;s Solar Pro 4 Contributor on OpenRouter is the Solar Pro 4 model at a lower rate, with the condition that...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-25</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-25">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-25/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-25/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-25/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Lab posts: 1 | New models: 3 | Spotted: 6 | Generated: 2026-11-25 08:14 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Xiaomi lists MiMo-V2.6-Flash-MOPD on OpenRouter, a mixture-of-experts model with 309B total and 15B active parameters, a 1M-token context window, and native multimodal input.</li>
-<li>Upstage&#39;s Solar Pro 4 Contributor on OpenRouter is the Solar Pro 4 model at a lower rate, with the condition that Upstage may use interaction data to improve its models.</li>
-<li>Upstage lists Solar Mini 4.5, a preview model, on OpenRouter — a compact, proprietary mixture-of-experts model with 35B total and 3B active parameters and a 524K-token context.</li>
-</ul>
-<hr>
-<h2>Lab announcements</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Post</th>
-<th align="left">Lab</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-25</td>
-<td align="left"><a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/">Gpt 6 Models Demonstrate Intrinsic Protein Design Capabilities</a></td>
-<td align="left">OpenAI</td>
-<td align="left">—</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>New on OpenRouter</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Listed</th>
-<th align="left">Model</th>
-<th align="left">Context</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-24</td>
-<td align="left"><a href="https://openrouter.ai/upstage/solar-mini-4-5">Upstage: Solar Mini 4.5 (Preview)</a> <code>upstage/solar-mini-4-5</code></td>
-<td align="left">524K</td>
-<td align="left">Solar Mini 4.5 is a compact language model built on a proprietary mixture-of-experts architecture with 35B total and 3B active parameters.</td>
-</tr>
-<tr>
-<td align="left">2026-11-24</td>
-<td align="left"><a href="https://openrouter.ai/upstage/solar-pro-4-contributor">Upstage: Solar Pro 4 Contributor</a> <code>upstage/solar-pro-4-contributor</code></td>
-<td align="left">524K</td>
-<td align="left">Solar Pro 4 Contributor is the same Solar Pro 4 model offered at a lower rate in exchange for allowing Upstage to use interaction data to improve its models.</td>
-</tr>
-<tr>
-<td align="left">2026-11-23</td>
-<td align="left"><a href="https://openrouter.ai/xiaomi/mimo-v2.6-flash-mopd">Xiaomi: MiMo-V2.6-Flash-MOPD</a> <code>xiaomi/mimo-v2.6-flash-mopd</code></td>
-<td align="left">1M</td>
-<td align="left">MiMo-V2.6-Flash-MOPD is a Mixture-of-Experts model with 309B total and 15B active parameters, a 1M-token context window, and native multimodal input.</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf">Matrix Multiplication is Θ(n^2.25) [pdf]</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50637220">539 points, 270 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.bloomberg.com/news/articles/2026-11-24/anthropic-breaks-below-83-ipo-price-in-premarket-trading">Anthropic breaks below $83 IPO price</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50627836">385 points, 758 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50630809">Ask HN: Anthropic is accusing my company of distilling. How can I prove I&#39;m not?</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50630809">258 points, 193 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://greydanus.github.io/2026/11/12/pengpt/">PenGPT: A Generative Transformer for Handwriting and Sketches</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50637056">211 points, 38 comments</a></td>
-<td align="left">The author describes PenGPT as a small transformer that writes and sketches from text and says the work was 80% data, 15% speed and 5% architecture, making it their first project following the Bitter Lesson.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.comentr.com/technology/01M88DWQ0R4NCMYR17AFEWRG1F">Gemini refused to give me the lyrics to Twinkle Twinkle Little Star</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50638320">157 points, 99 comments</a></td>
-<td align="left">The author reports that Gemini twice began outputting the lyrics to Twinkle Twinkle Little Star, then stopped, retracted them and produced the message shown in the post.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/openai/math/tree/main/preprints/VP-and-VNP-are-different-November-23-2026">OpenAI reveals they solved VP ≠ VNP before Anthropic</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50632756">89 points, 92 comments</a></td>
-<td align="left">—</td>
 </tr>
 </tbody></table>
 <hr>

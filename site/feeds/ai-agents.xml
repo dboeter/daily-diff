@@ -13,7 +13,54 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-agents.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 27 Dec 2026 07:16:12 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 06:07:17 +0000</lastBuildDate>
+    <item>
+      <title>AI Agents 2026-12-28</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-28/ai-agents</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-28/ai-agents</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Agents 2026-12-28 ⬛ Overview · 🟨 Data Platforms · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · ⬜ Weekly Diff · 🟫 Trends Projects: 17 | Active today: 4 | Stable releases: 2 | Prereleases skipped: 12 | Spotted: 0 | Generated: 2026-12-28 05:59 UTC 🚨 Anthropic engineer confirms putting a trojan in Claude Desktop · twitter.com · 2026-12-28 Highlights An issue reports Codex Cloud cannot resume an existing workspace after the exec-server WebSocket returns HTTP 502 while health still shows running and...</description>
+      <content:encoded><![CDATA[<h1>AI Agents 2026-12-28</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-28">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-28/data-platforms">🟨 Data Platforms</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-28/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-28/weekly">⬜ Weekly Diff</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-28/trends">🟫 Trends</a></p>
+<blockquote>
+<p>Projects: 17 | Active today: 4 | Stable releases: 2 | Prereleases skipped: 12 | Spotted: 0 | Generated: 2026-12-28 05:59 UTC</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>🚨 <a href="https://twitter.com/addyosmani/status/2137276318526148657">Anthropic engineer confirms putting a trojan in Claude Desktop</a> · twitter.com · 2026-12-28</p>
+</blockquote>
+<h2>Highlights</h2>
+<ul>
+<li>An issue reports Codex Cloud cannot resume an existing workspace after the exec-server WebSocket returns HTTP 502 while health still shows running and connected.</li>
+<li>− Oh My Pi v19.8.15 removes the ANTHROPIC_OAUTH_GRANT_TTL_MS export and directs callers to the Anthropic auth policy&#39;s grant TTL.</li>
+<li>An issue reports T3 Code&#39;s LAN and Tailscale routes fail during a T3 Connect outage because tokens are minted through the relay, disrupting local connections.</li>
+</ul>
+<hr>
+<h2>Coding agents &amp; assistants</h2>
+<h3>OpenAI Codex</h3>
+<ul>
+<li><strong>Hot issue:</strong> <a href="https://github.com/openai/codex/issues/71248">#71248</a>: an issue reports that Codex Cloud cannot resume an existing workspace after the exec-server WebSocket returns HTTP 502, while health reporting still showed running and connected as the task environment went offline. Once startup fails, the issue says, the terminal reports the selected environment unavailable.</li>
+</ul>
+<h3>Oh My Pi</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.8.15">v19.8.15</a> removes the <code>ANTHROPIC_OAUTH_GRANT_TTL_MS</code> export and directs callers to <code>authPolicyFor(&quot;anthropic&quot;)?.grantTtlMs</code> from <code>@oh-my-pi/pi-catalog/compat/auth</code>. The release also fixes the auth gateway to honor structured output formats across compatible upstreams and return HTTP 400 instead of free text when an upstream cannot honor them.</li>
+</ul>
+<h3>Hermes Agent</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/nousresearch/hermes-agent/releases/tag/v1.1.2">v1.1.2</a> is a patch release rolling up 343 merged PRs since v1.1.1 and adds a trial offer to repeat a finished task on a schedule. The offer appears only to new installs that share usage metrics, for half of them, and not to existing installs or messaging apps.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/anthropics/claude-code">Claude Code</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/microsoft/FreeHand">FreeHand</a></p>
+<hr>
+<h2>Agent tooling</h2>
+<h3>T3 Code</h3>
+<ul>
+<li><strong>Hot issue:</strong> <a href="https://github.com/pingdotgg/t3code/issues/67336">#67336</a>: An issue reports that LAN and Tailscale routes fail during a T3 Connect outage because tokens are minted through the relay, disrupting local connections.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/microsoft/conductor">Conductor</a></p>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Agents 2026-12-27</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-27/ai-agents</link>
@@ -2411,71 +2458,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/devstackhub/10-prompt-engineering-tools-i-think-every-developer-should-know-1lia">52 reactions, 27 comments</a></td>
 <td align="left">A Dev.to listicle in which the author recommends 10 prompt engineering tools, noting that a prompt that works perfectly in a quick test can behave completely differently once you add more.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-11-25</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-25/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-25/ai-agents</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-11-25 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Projects: 15 | Active today: 3 | Stable releases: 3 | Prereleases skipped: 5 | Spotted: 2 | Generated: 2026-11-25 08:14 UTC Highlights Claude Code v2.1.332 fixes a regression where claude auth login falsely reported &amp;quot;Login successful&amp;quot; on failure; it now exits with code 1 and states what to check. OpenShell v0.1.10 changes the Kubernetes Helm default: gateway-mediated sandbox se...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-11-25</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-25">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-25/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-25/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-25/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Projects: 15 | Active today: 3 | Stable releases: 3 | Prereleases skipped: 5 | Spotted: 2 | Generated: 2026-11-25 08:14 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Claude Code v2.1.332 fixes a regression where <code>claude auth login</code> falsely reported &quot;Login successful&quot; on failure; it now exits with code 1 and states what to check.</li>
-<li>OpenShell v0.1.10 changes the Kubernetes Helm default: gateway-mediated sandbox service routing is disabled unless <code>gatewayConfig.&quot;openshell.gateway&quot;.enable_gateway_service_routing: true</code> is set.</li>
-<li>Hermes Agent v0.23.4 rolls up 229 merged PRs into a stable release across CLI, installers, Microsoft Store, Docker, and Hermes Cloud.</li>
-</ul>
-<hr>
-<h2>Coding agents &amp; assistants</h2>
-<h3>Claude Code</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.332">v2.1.332</a> fixes <code>claude auth login</code>, which now exits 1 and says what to check when a claude.ai login could not be saved instead of reporting <code>Login successful.</code>; a separate fix stops Read, @-mentions and compaction hanging on a named pipe that nothing writes to, so the read now fails after 20 seconds.</li>
-<li><strong>News:</strong> <a href="https://dev.to/aws/i-let-claude-code-create-my-aws-account-12gb">I Let Claude Code Create My AWS Account</a> recounts the author letting Claude Code create their AWS account, framed around the usual steps when helping someone start on AWS.</li>
-</ul>
-<h3>Hermes Agent</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/nousresearch/hermes-agent/releases/tag/v0.23.4">v0.23.4</a> is a patch release that, per its notes, rolls up the ~229 PRs merged since v0.23.3 into a stable release for the CLI and installers, the Microsoft Store app, Docker and Hermes Cloud; full curated notes for the window ship with v0.24.0.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/can1357/oh-my-pi">Oh My Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a></p>
-<hr>
-<h2>Agent tooling</h2>
-<h3>OpenShell</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/NVIDIA/OpenShell/releases/tag/v0.1.10">v0.1.10</a> moves images and Helm charts to <code>quay.io/ai-openshell</code> and renames the chart from <code>helm-chart</code> to <code>openshell</code>. Kubernetes Helm deployments no longer serve gateway-mediated sandbox service routing by default, and enabling it requires setting <code>gatewayConfig.&quot;openshell.gateway&quot;.enable_gateway_service_routing: true</code>.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/microsoft/conductor">Conductor</a></p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://protocolis.co/paper/">Compiling web applications into verified operations for AI agents</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50632998">34 points, 12 comments</a></td>
-<td align="left">Protocolis describes a deterministic compiler that converts a web page into typed operations for AI agents without a model call, and the writeup compares it with browser tools and agents across three task lengths and three model sizes.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/cyclopt_dimitrisk/your-agents-tool-registry-is-an-api-stop-reviewing-it-like-config-40op">Your agent&#39;s tool registry is an API. Stop reviewing it like config.</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/cyclopt_dimitrisk/your-agents-tool-registry-is-an-api-stop-reviewing-it-like-config-40op">25 reactions, 34 comments</a></td>
-<td align="left">The author argues that an agent&#39;s tool registry is an API rather than configuration to review, noting that many agent-security discussions begin with the model and whether it can be jailbroken.</td>
 </tr>
 </tbody></table>
 <hr>
