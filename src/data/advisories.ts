@@ -53,7 +53,8 @@ const ADVISORY_MAX_AGE_DAYS = 7;
 const PAGE_SIZE = 100;
 const DESCRIPTION_MAX_CHARS = 400;
 
-const LIST = new Intl.ListFormat("en", { type: "conjunction" });
+const ALL_OF = new Intl.ListFormat("en", { type: "conjunction" });
+const ONE_OF = new Intl.ListFormat("en", { type: "disjunction" });
 const SENTENCES = new Intl.Segmenter("en", { granularity: "sentence" });
 
 const isShownSeverity = (severity: string): severity is AdvisorySeverity =>
@@ -89,23 +90,33 @@ interface Affected {
   fixed: string | null;
 }
 
-/** "Update a and b to 1.2 (affected: `< 1.2`).", and a sentence for each package that has no fix yet. */
+/** The package names under what `say` makes of a package's own ranges: equal texts share one line. */
+function namesByText(
+  affected: Affected[],
+  say: (own: Affected[]) => string,
+): [names: string, text: string][] {
+  const byText = new Map<string, string[]>();
+  for (const name of new Set(affected.map((a) => a.name))) {
+    const text = say(affected.filter((a) => a.name === name));
+    byText.set(text, [...(byText.get(text) ?? []), name]);
+  }
+  return [...byText].map(([text, names]) => [ALL_OF.format(names), text]);
+}
+
+/**
+ * "Update a and b to 1.2 (affected: `< 1.2`).", and a sentence for the packages that have no fix yet.
+ * By package first: two ranges of one package are two release lines, and a reader is on one of them.
+ */
 function updateStep(affected: Affected[]): string {
-  const groups = new Map<string, Affected[]>();
-  for (const a of affected) {
-    const key = `${a.fixed} ${a.range}`;
-    groups.set(key, [...(groups.get(key) ?? []), a]);
-  }
-  const updates: string[] = [];
-  const open: string[] = [];
-  for (const group of groups.values()) {
-    const names = LIST.format(new Set(group.map((a) => a.name)));
-    const range = `(affected: \`${group[0]?.range}\`)`;
-    const fixed = group[0]?.fixed;
-    if (fixed) updates.push(`${names} to ${fixed} ${range}`);
-    else open.push(`No fixed version of ${names} yet ${range}.`);
-  }
-  return [...(updates.length ? [`Update ${LIST.format(updates)}.`] : []), ...open].join(" ");
+  const updates = namesByText(
+    affected.filter((a) => a.fixed),
+    (own) => ONE_OF.format(new Set(own.map((a) => `${a.fixed} (affected: \`${a.range}\`)`))),
+  ).map(([names, versions]) => `${names} to ${versions}`);
+  const open = namesByText(
+    affected.filter((a) => !a.fixed),
+    (own) => ALL_OF.format(new Set(own.map((a) => `\`${a.range}\``))),
+  ).map(([names, ranges]) => `No fixed version of ${names} yet (affected: ${ranges}).`);
+  return [...(updates.length ? [`Update ${ALL_OF.format(updates)}.`] : []), ...open].join(" ");
 }
 
 function toAdvisory(a: GitHubAdvisory, packages: AdvisoryPackage[], oldest: string): Advisory | null {

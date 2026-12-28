@@ -22,6 +22,32 @@ afterEach(() => {
 const answer = (body: string, status = 200) =>
   vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(body, { status }));
 
+/** An answer with one advisory on the given packages: name, affected range and first fixed version. */
+const answerWith = (affected: [string, string, string | null][], description: string | null = null) =>
+  answer(
+    JSON.stringify([
+      {
+        ghsa_id: "GHSA-a",
+        cve_id: null,
+        html_url: "https://github.com/advisories/GHSA-a",
+        summary: "Leaks | much",
+        description,
+        severity: "high",
+        github_reviewed_at: "2026-12-22T10:00:00Z",
+        withdrawn_at: null,
+        vulnerabilities: affected.map(([name, range, fixed]) => ({
+          package: { ecosystem: "pip", name },
+          vulnerable_version_range: range,
+          first_patched_version: fixed,
+        })),
+      },
+    ]),
+  );
+const stepFor = async (...names: string[]): Promise<string | undefined> => {
+  const packages = names.map((name): AdvisoryPackage => ({ ecosystem: "pip", name, page: "data-stack" }));
+  return (await fetchAdvisories(packages, "2026-12-23")).advisories[0]?.step;
+};
+
 describe("fetchAdvisories", () => {
   it("asks once for every package and keeps the high and critical ones reviewed in the last 7 days", async () => {
     const fetchSpy = answer(ANSWER);
@@ -60,35 +86,32 @@ describe("fetchAdvisories", () => {
   });
 
   it("joins the packages with one fix, and reads the Summary section of an advisory with headings", async () => {
-    const vulnerability = (name: string) => ({
-      package: { ecosystem: "pip", name },
-      vulnerable_version_range: "< 3.2.2",
-      first_patched_version: "3.2.2",
-    });
-    answer(
-      JSON.stringify([
-        {
-          ghsa_id: "GHSA-a",
-          cve_id: null,
-          html_url: "https://github.com/advisories/GHSA-a",
-          summary: "Airflow | leaks",
-          description:
-            "### Affected\nAll of it.\n\n### Summary\n\nThe [API](https://x.example) shows `secrets`.\n\n```py\ncode\n```\n\n### Impact\nBad.",
-          severity: "high",
-          github_reviewed_at: "2026-12-22T10:00:00Z",
-          withdrawn_at: null,
-          vulnerabilities: [vulnerability("apache-airflow"), vulnerability("apache-airflow-core")],
-        },
-      ]),
+    answerWith(
+      [
+        ["apache-airflow", "< 3.2.2", "3.2.2"],
+        ["apache-airflow-core", "< 3.2.2", "3.2.2"],
+      ],
+      "### Affected\nAll of it.\n\n### Summary\n\nThe [API](https://x.example) shows `secrets`.\n\n```py\ncode\n```\n\n### Impact\nBad.",
     );
-    const packages: AdvisoryPackage[] = ["apache-airflow", "apache-airflow-core"].map((name) => ({
-      ecosystem: "pip",
-      name,
-      page: "data-stack",
-    }));
-    const { advisories } = await fetchAdvisories(packages, "2026-12-23");
-    expect(advisories[0]?.step).toBe(
+    expect(await stepFor("apache-airflow", "apache-airflow-core")).toBe(
       "Update apache-airflow and apache-airflow-core to 3.2.2 (affected: `< 3.2.2`). The API shows `secrets`.",
+    );
+  });
+
+  // GHSA-ppj6-m59w-vr92 of 2026-12-23: "to 4.2.2 … and to 4.3.2" asked a reader to do both.
+  it("gives the fixes of one package's release lines as a choice", async () => {
+    answerWith([
+      ["kafka-clients", ">= 3.3.0, < 4.2.2", "4.2.2"],
+      ["kafka-clients", ">= 4.3.0, < 4.3.2", "4.3.2"],
+      ["kafka_2.13", ">= 3.3.0, < 4.2.2", "4.2.2"],
+      ["kafka_2.13", ">= 4.3.0, < 4.3.2", "4.3.2"],
+      ["kafka_2.12", ">= 3.3.0, < 4.2.2", "4.2.2"],
+      ["kafka_2.12", ">= 3.3.0, <= 3.9.2", null],
+    ]);
+    expect(await stepFor("kafka-clients", "kafka_2.13", "kafka_2.12")).toBe(
+      "Update kafka-clients and kafka_2.13 to 4.2.2 (affected: `>= 3.3.0, < 4.2.2`) or 4.3.2 (affected: `>= 4.3.0, < 4.3.2`) " +
+        "and kafka_2.12 to 4.2.2 (affected: `>= 3.3.0, < 4.2.2`). " +
+        "No fixed version of kafka_2.12 yet (affected: `>= 3.3.0, <= 3.9.2`).",
     );
   });
 
