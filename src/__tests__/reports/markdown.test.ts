@@ -210,7 +210,10 @@ describe("buildProjectReportContent", () => {
 
   // 2026-12-25: "- **News:** [GitHub Trending] pingdotgg/t3code — The best way to control…](https://…)",
   // the prompt's "[source] title" with a link closed around it.
-  it("repairs a link that lost its opening bracket to the source's name", () => {
+  it.each([
+    ["repairs a link that lost its opening bracket to the source's name", "[Hacker News] Alpha [v2] ships]"],
+    ["leaves the source's name out of a whole link", "[[Hacker News] Alpha [v2] ships]"],
+  ])("%s", (_name, text) => {
     const news = [
       {
         id: "hn:1",
@@ -222,7 +225,7 @@ describe("buildProjectReportContent", () => {
     ];
     const result = buildProjectReportContent(
       withAgents({
-        summary: "## ALPHA\n- **News:** [Hacker News] Alpha [v2] ships](https://hn.example/1) is out.",
+        summary: `## ALPHA\n- **News:** ${text}(https://hn.example/1) is out.`,
         activities: [makeActivity("alpha", { news }), makeActivity("beta"), makeActivity("gamma")],
       }),
     );
