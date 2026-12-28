@@ -13,9 +13,21 @@ describe("the page's own title", () => {
     expect(titleOf("Redis 8.2.3 fixes a flaw | Redis", body)).toBe(expected);
   });
 
-  it("is not a logo whose site puts its name first", () => {
-    const title = "Redis | Security incident: development systems";
-    expect(titleOf(title, LOGO)).toBe(title);
+  const LONG_NAME = "Microsoft Security Response Center";
+  it.each([
+    ["a name that is the shorter part", "Redis | Security incident: development systems", LOGO],
+    [
+      "a longer name that the page gives its site",
+      `${LONG_NAME} | CVE-2026-1234`,
+      `<meta property="og:site_name" content="${LONG_NAME}"><h1>${LONG_NAME}</h1>`,
+    ],
+    [
+      "a longer name above the article's own heading",
+      `${LONG_NAME} | CVE-2026-1234`,
+      `<h1>${LONG_NAME}</h1><h2>CVE-2026-1234</h2>`,
+    ],
+  ])("is not a logo when the site puts its name first: %s", (_name, title, body) => {
+    expect(titleOf(title, body)).toBe(title);
   });
 
   it.each([
@@ -25,6 +37,7 @@ describe("the page's own title", () => {
       "<article><header><h1>Built by hand, layer by layer</h1></header></article>",
     ],
     ["is the page's second <h1>", "— LessWrong", "<h1>248</h1><h1>Built by hand, layer by layer</h1>"],
+    ["is an <h2> under the logo", "| Vals AI", "<h1>Vals AI</h1><h2>Built by hand, layer by layer</h2>"],
   ])("ends where the heading does when that %s", (_name, site, body) => {
     expect(titleOf(`Built by hand, layer by layer ${site}`, body)).toBe("Built by hand, layer by layer");
   });

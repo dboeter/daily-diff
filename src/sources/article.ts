@@ -81,13 +81,19 @@ function titleOf(html: string): string {
   const tag = /<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1];
   const title = metaProperty(html, "og:title") || plainText(tag ?? "", TITLE_MAX_CHARS);
   const site = metaProperty(html, "og:site_name").toLowerCase();
-  const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(([, h1]) => textOf(h1 ?? ""));
+  const headings = [...html.matchAll(/<h([12])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].map(([, , h]) =>
+    textOf(h ?? ""),
+  );
   for (const { 0: separator, index } of title.matchAll(SITE_NAME_SEPARATOR)) {
     const own = title.slice(0, index);
     const behind = title.slice(index + separator.length);
-    // A logo can be an `<h1>` too, and stand first ("Redis | …"): the site's name is the shorter part.
-    const isHeading = headings.includes(own) && own.length > behind.length;
-    if (isHeading || behind.toLowerCase() === site) return own;
+    // A logo can be a heading too, and its name stand first ("Redis | …"). It is then the name the page
+    // gives its site, the shorter part, or a heading above the article's own.
+    const isLogo =
+      own.toLowerCase() === site ||
+      own.length <= behind.length ||
+      headings.indexOf(own) < headings.indexOf(behind);
+    if ((headings.includes(own) && !isLogo) || behind.toLowerCase() === site) return own;
   }
   return title;
 }
