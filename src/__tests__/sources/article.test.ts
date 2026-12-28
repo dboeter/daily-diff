@@ -67,3 +67,47 @@ describe("the page's own title", () => {
     expect(titleOf(title, body)).toBe(title);
   });
 });
+
+describe("the page's sentences", () => {
+  const sentencesOf = (body: string) => parseArticle(`<body>${body}</body>`).sentences;
+  const texts = (body: string) => sentencesOf(body).map((s) => s.text);
+
+  it("do not end where the source wraps its text or a tag", () => {
+    const wrapped = `<p>If you installed Redis from our APT repository,
+      you should replace the signing key before your next install. Then
+      run <a
+        href="https://redis.example/apt"
+        class="link">apt update</a> again.</p>
+      <p>Other packages are safe.</p>`;
+    expect(texts(wrapped)).toEqual([
+      "If you installed Redis from our APT repository, you should replace the signing key before your next install.",
+      "Then run apt update again.",
+      "Other packages are safe.",
+    ]);
+  });
+
+  // The WireGuard mailing list's page of December 2026 is one <pre>, wrapped at 72 characters.
+  it("end at a blank line of preformatted text, not at its other line breaks", () => {
+    const mail = `<PRE>Hey folks,
+
+If you can't pre-share a key like that, you can run a variety of
+key exchanges.
+
+== Fixed versions ==
+
+Update to 1.0.4
+</PRE>`;
+    expect(texts(mail)).toEqual([
+      "Hey folks,",
+      "If you can't pre-share a key like that, you can run a variety of key exchanges.",
+      "== Fixed versions ==",
+      "Update to 1.0.4",
+    ]);
+  });
+
+  it("stand under the whole heading, also one that is broken over lines", () => {
+    const body = `<h2>What you<br>should
+      do</h2><p>Replace the key.</p>`;
+    expect(sentencesOf(body)).toEqual([{ under: "What you should do", text: "Replace the key." }]);
+  });
+});

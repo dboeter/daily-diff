@@ -44,11 +44,20 @@ const SENTENCES = new Intl.Segmenter("en", { granularity: "sentence" });
 /** Plain text; `plainText` leaves a space where an inline tag ended before a comma or full stop. */
 const textOf = (html: string): string => plainText(html, Infinity).replace(/\s+([,.;:!?)])(?=\s|$)/g, "$1");
 
+/**
+ * The HTML on one line, as its own line breaks wrap text and tags. A blank line in preformatted text does end
+ * a paragraph: the WireGuard list's page of December 2026 is one `<pre>`, wrapped at 72 characters.
+ */
+const unwrapped = (html: string): string =>
+  html
+    .replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, (pre) => pre.replace(/\n\s*\n/g, "<br>"))
+    .replace(/\s+/g, " ");
+
 function sentencesOf(html: string): Sentence[] {
-  const lines = html
+  const lines = unwrapped(html)
     .replace(
       /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi,
-      (_, _level, heading: string) => `\n${HEADING}${heading.replace(/\s+/g, " ")}\n`,
+      (_, _level, heading: string) => `\n${HEADING}${heading.replace(/<[^>]*>/g, " ")}\n`,
     )
     .replace(BLOCK_TAG, "\n")
     .split("\n");
