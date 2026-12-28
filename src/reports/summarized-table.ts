@@ -95,7 +95,7 @@ export function checkCodeTokens(
 
 /** A sentence about the model's input rather than the item: "The provided text does not specify …". */
 const INPUT_TALK_RE =
-  /\b(?:provided|given) (?:text|description)\b|\bthe (?:text|description) (?:does not|doesn't|did not|is empty)\b/i;
+  /\b(?:provided|given) (?:text|description)\b|\bthe (?:text|description) (?:does not|doesn't|did not|is empty)\b|^(?:the|this) (?:story|post|article|entry) links? to\b/i;
 
 /**
  * The summaries without their sentences about the model's input, each one logged. On 2026-10-28

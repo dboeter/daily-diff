@@ -590,7 +590,7 @@ describe("buildAgentsReport", () => {
 
   it("reads Highlights, the active group, then Spotted, and names the quiet group in one line", async () => {
     generateBody.mockReset();
-    generateBody.mockImplementation(async () => "## Highlights\n\n- Codex shipped v1.");
+    generateBody.mockImplementation(async () => "## Highlights\n\n- Codex v1 adds a sandbox.");
     const report = await build();
     expect(report.id).toBe("ai-agents");
     expect(report.content).toMatch(/^# AI Agents 2026-10-22\n/);
@@ -624,7 +624,7 @@ describe("buildAgentsReport", () => {
       // The Spotted row's number, as the prompt gives it.
       const n = /\| \[E(\d+)\] [^|]+\| \[Story 1\]/.exec(prompt)?.[1];
       // The Codex section here has no link, so no number: E99 is unknown.
-      return `## Highlights\n\n- Codex shipped v1. [E99]\n- A spotted tool. [E${n}]\n- Something else.`;
+      return `## Highlights\n\n- Codex v1 adds a sandbox. [E99]\n- A spotted tool. [E${n}]\n- Something else.`;
     });
     const report = await build();
     // The Spotted row's anchor, from its line in the prompt (its story and discussion links).
@@ -635,11 +635,11 @@ describe("buildAgentsReport", () => {
       return index.get(1);
     };
     expect(report.content).toContain(
-      "## Highlights\n\n- Codex shipped v1.\n- A spotted tool.\n- Something else.\n",
+      "## Highlights\n\n- Codex v1 adds a sandbox.\n- A spotted tool.\n- Something else.\n",
     );
     expect(report.content).not.toMatch(/\[E\d+\]/);
     expect(report.highlightLinks).toEqual([
-      { text: "Codex shipped v1.", entry: null },
+      { text: "Codex v1 adds a sandbox.", entry: null },
       { text: "A spotted tool.", entry: anchorOf(/^\| \[E\d+\] .*\[Story 1\].*$/m) },
       { text: "Something else.", entry: null },
     ]);
@@ -672,7 +672,7 @@ describe("buildAgentsReport", () => {
   it("names a Spotted row that shows only a title as no Highlight, and drops one about it", async () => {
     generateBody.mockReset();
     generateBody.mockImplementation(
-      async () => "## Highlights\n\n- AegisKernel is a kernel for agents.\n- Codex shipped v1.",
+      async () => "## Highlights\n\n- AegisKernel is a kernel for agents.\n- Codex v1 adds a sandbox.",
     );
     const rows = [
       { ...spottedRow(1, "agents"), title: "AegisKernel: a kernel for agents" },
@@ -691,14 +691,14 @@ describe("buildAgentsReport", () => {
     );
     expect(prompt).not.toContain('"Story 2"');
     expect(report.content).not.toContain("- AegisKernel is a kernel");
-    expect(report.content).toContain("- Codex shipped v1.");
+    expect(report.content).toContain("- Codex v1 adds a sandbox.");
   });
 
   it("does the same for a project's News story without a description (Goldman Sachs under Claude Code, 2026-11-09)", async () => {
     generateBody.mockReset();
     generateBody.mockImplementation(
       async () =>
-        "## Highlights\n\n- Goldman Sachs is pulling Claude Code from its bankers and traders.\n- Codex shipped v1.",
+        "## Highlights\n\n- Goldman Sachs is pulling Claude Code from its bankers and traders.\n- Codex v1 adds a sandbox.",
     );
     const title = "Goldman Sachs is pulling Claude Code from its bankers and traders";
     const g = groups(true);
@@ -715,7 +715,17 @@ describe("buildAgentsReport", () => {
     const prompt = generateBody.mock.calls[0]![0] as string;
     expect(prompt).toContain(`only a title, no description: no Highlight for them. "${title}"`);
     expect(report.content).not.toContain("- Goldman Sachs is pulling");
-    expect(report.content).toContain("- Codex shipped v1.");
+    expect(report.content).toContain("- Codex v1 adds a sandbox.");
+  });
+
+  // 2026-12-22: "Apache Arrow users gain the major 27.0.0 release." was Data Stack's only Highlight.
+  it("drops a Highlight that only announces a project's new version", async () => {
+    generateBody.mockImplementationOnce(
+      async () => "## Highlights\n\n- Codex users gain the major 27.0.0 release.\n- Codex drops Node 18.",
+    );
+    const { content } = await build(groups(true), NO_SPOTTED);
+    expect(content).not.toContain("gain the major");
+    expect(content).toContain("- Codex drops Node 18.");
   });
 });
 

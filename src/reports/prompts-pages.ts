@@ -294,6 +294,7 @@ ${deadlineBlock}
 Write only \`## ${SECTIONS.highlights}\`: 2-4 sentences in one paragraph on the most consequential items today. The table goes below it.
 
 Rules:
+- Choose for this reader. EU and Dutch items come first; a US item follows them, and only when it changes what this reader or the US vendors they build on must do. Never only US items when the table has an EU or Dutch one.
 - ${NO_TITLE_RULE}
 - Do not reproduce or alter the table.
 - ${ownWordsRule("item")}
@@ -632,6 +633,31 @@ export const isGroupOrAbsenceBullet = (bullet: string): boolean =>
     bullet,
   );
 
+/** A Highlight about the page's own entries, or about what they lack. */
+const PAGE_TALK =
+  /\bspotted (?:entry|row|story)\b|\b(?:adding|adds|giving|offering|with) no (?:further |more |other )?details?\b/i;
+
+/** What a Highlight on a release says besides the project and the version when it says nothing. */
+const RELEASE_WORDS = new Set(
+  "arrive available bring gain get land latest major minor new now out publish published release released ship shipped stable update updated user version".split(
+    " ",
+  ),
+);
+
+/**
+ * A Highlight that says nothing: talk of the page's own entries, or no more than that one of these
+ * projects has a new version ("Apache Arrow users gain the major 27.0.0 release.", 2026-12-22, from
+ * release notes that are one link).
+ */
+export function isEmptyHighlight(projects: readonly string[]): (bullet: string) => boolean {
+  const names = new Set(projects.flatMap(contentWords));
+  return (bullet) =>
+    PAGE_TALK.test(bullet) ||
+    contentWords(stripEntryMarkers(bullet)).every(
+      (w) => names.has(w) || RELEASE_WORDS.has(w) || /^v?\d+$/.test(w),
+    );
+}
+
 // A title of at least this many content words also matches a bullet restating most of them
 // (4 words of 3+ letters before stopwords were dropped).
 const RESTATED_NAME_MIN_WORDS = 3;
@@ -642,7 +668,7 @@ const RESTATED_NAME_MIN_WORDS = 3;
  * name's words (`restatesLead`). The prompt names these rows as no Highlight; this is the net for
  * a model that writes one anyway. Each drop is logged; when every bullet goes, NO_HIGHLIGHT_NOTE
  * stands in, so the section never reads empty. `alsoDrop` drops a
- * bullet for its own text (the data page's `isGroupOrAbsenceBullet`).
+ * bullet for its own text (`isEmptyHighlight`, the data page's `isGroupOrAbsenceBullet`).
  */
 export function dropNoHighlightRows(
   prose: string,

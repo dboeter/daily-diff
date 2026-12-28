@@ -37,6 +37,7 @@ import {
   storiesNoHighlightNote,
   modelSources,
   dropNoHighlightRows,
+  isEmptyHighlight,
   type NoHighlightRow,
   isGroupOrAbsenceBullet,
   buildArticleRevisionPrompt,
@@ -204,8 +205,8 @@ export interface TrendsInput {
 }
 
 /**
- * A daily page's Highlights section from its prose call: only that section, without the bullets
- * about rows that make no Highlight, tidied (tidyHighlights), and without the entry markers, whose
+ * A daily page's Highlights section from its prose call: only that section, without the bullets that
+ * say nothing (`isEmptyHighlight`) or are about rows that make no Highlight, tidied (tidyHighlights), and without the entry markers, whose
  * entries are the bullets' links (`takeEntryMarkers`). A failed call leaves the failure notice.
  */
 function pageHighlights(
@@ -213,11 +214,19 @@ function pageHighlights(
   noHighlight: readonly NoHighlightRow[],
   tag: string,
   entries: EntryIndex,
+  /** The page's projects: that one has a new version is no Highlight yet. */
+  groups: readonly ProjectGroup[],
   alsoDrop?: (bullet: string) => boolean,
 ): { section: string; links: HighlightLink[] } {
+  const isEmpty = isEmptyHighlight(groups.flatMap((g) => g.activities.map((a) => a.config.name)));
   return takeEntryMarkers(
     tidyHighlights(
-      dropNoHighlightRows(highlightsOnly(prose ?? MSG.summaryFailed), noHighlight, tag, alsoDrop),
+      dropNoHighlightRows(
+        highlightsOnly(prose ?? MSG.summaryFailed),
+        noHighlight,
+        tag,
+        (bullet) => isEmpty(bullet) || alsoDrop?.(bullet) === true,
+      ),
       tag,
     ),
     entries,
@@ -720,6 +729,7 @@ export async function buildAgentsReport(
       [...titleOnly, ...claims],
       "agents",
       entries,
+      groups,
     ));
   }
   const content = buildProjectReportContent({
@@ -935,6 +945,7 @@ export async function buildModelsPage(
     [...noText.map((p) => ({ name: p.title, url: p.url })), ...titleOnly, ...claims],
     "models",
     entries,
+    [],
   );
 
   const meta = REPORT_META.line(
@@ -1401,6 +1412,7 @@ async function buildDataPage(
     [...minor, ...titleOnly, ...claims],
     P.tag,
     entries,
+    groups,
     isGroupOrAbsenceBullet,
   );
   const lawLinks = dataLaw

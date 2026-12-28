@@ -493,7 +493,7 @@ export const DAILY_HEADLINE_RULE =
 
 /** How every page's Highlights bullets are cut: one subject each, with its window. */
 export const HIGHLIGHTS_PICK_RULE =
-  "One subject per bullet. Keep an item's window as the sections give it ('this week', 'in 7 days'): never present a weekly figure as today's.";
+  "One subject per bullet, and what changed about it: an entry that gives only a name, a version or a link makes no bullet. Keep an item's window as the sections give it ('this week', 'in 7 days'): never present a weekly figure as today's.";
 
 /**
  * The models page's Highlights note on a day without a lab post or new model. No absence bullet:

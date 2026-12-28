@@ -1003,7 +1003,7 @@ const claimLabel = (r: Pick<StoryRow, "security">): string =>
 /**
  * A page's Spotted section (or Trends' Most discussed, under `heading`): each
  * story linked to its article, its discussion linked with its counts, and the
- * summary for its own number (else its description, truncated). A Date column
+ * summary for its own number (else its text, truncated). A Date column
  * (the publish date, UTC) opens it when every row has one: a Spotted row may be
  * up to SPOTTED_MAX_AGE_DAYS old; a Most discussed row, from the log, has none.
  * Empty when the page has no rows.

@@ -27,6 +27,7 @@ import {
   pageHighlights,
   restatesLead,
   dropNoHighlightRows,
+  isEmptyHighlight,
   isGroupOrAbsenceBullet,
   storiesNoHighlightNote,
 } from "../../reports/prompts-pages.ts";
@@ -236,6 +237,12 @@ describe("buildPolicySummariesPrompt", () => {
 });
 
 describe("buildPolicyProsePrompt", () => {
+  // 2026-12-15: four sentences on Colorado, CISA and two House bills, none on the page's EU and Dutch items.
+  it("leads with the EU and the Netherlands", () => {
+    const result = buildPolicyProsePrompt("| Date |", "2026-12-15", "A Dutch AI practitioner.");
+    expect(result).toContain("EU and Dutch items come first");
+  });
+
   it("includes the table and asks for Highlights only: no Signals or Worth a Look", () => {
     const result = buildPolicyProsePrompt("| Date |\n| :--- |", "2026-10-14", "A Dutch AI practitioner.");
     expect(result).toContain("| Date |");
@@ -873,6 +880,21 @@ describe("dropNoHighlightRows", () => {
     expect(
       isGroupOrAbsenceBullet("- dbt-core 1.12, a minor version, drops Python 3.9: test before upgrading."),
     ).toBe(false);
+  });
+
+  it("knows a bullet that says nothing: a bare new version, or talk of the page's own entries", () => {
+    const isEmpty = isEmptyHighlight(["Apache Arrow", "Claude Code"]);
+    // Data Stack's only Highlight of 2026-12-22, and AI Models' first of 12-21.
+    expect(isEmpty("- Apache Arrow users gain the major 27.0.0 release. [E1]")).toBe(true);
+    expect(
+      isEmpty(
+        "- Mistral's post covers Mistral 5 Nano and Flash, with the spotted entry linking to the announcement and adding no details. [E4]",
+      ),
+    ).toBe(true);
+    expect(isEmpty("- Claude Code v2.1.351 is out now.")).toBe(true);
+    expect(isEmpty("- Apache Arrow 27.0.0 drops Python 3.10.")).toBe(false);
+    expect(isEmpty("- Google raised Gemini 4 prices by 25 percent.")).toBe(false);
+    expect(isEmpty("- Mistral gave no details about the breach at its supplier.")).toBe(false);
   });
 });
 

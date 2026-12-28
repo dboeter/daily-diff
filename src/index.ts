@@ -101,7 +101,12 @@ import {
   llmHealthLine,
 } from "./core/llm.ts";
 import { renderReportBar, withReportBar } from "./reports/markdown.ts";
-import { dropTitleRestatements, numberRows, parseRowSummaries } from "./reports/summarized-table.ts";
+import {
+  dropInputTalk,
+  dropTitleRestatements,
+  numberRows,
+  parseRowSummaries,
+} from "./reports/summarized-table.ts";
 import {
   buildModelsPage,
   buildTrendsReport,
@@ -892,7 +897,11 @@ async function main(): Promise<void> {
         )
       : "",
   ]);
-  const spottedSummaryMap = dropTitleRestatements(parseRowSummaries(spottedSummaries), storyRows, "spotted");
+  const spottedSummaryMap = dropTitleRestatements(
+    dropInputTalk(parseRowSummaries(spottedSummaries), "spotted"),
+    storyRows,
+    "spotted",
+  );
   attachAlso(also, {
     activities: [...agentActivities, ...toolingActivities, ...dataSections.flatMap((s) => s.activities)],
     labs: shownLabs,
