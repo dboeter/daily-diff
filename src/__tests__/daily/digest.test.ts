@@ -703,41 +703,77 @@ describe("a theme over several days", () => {
   });
 });
 
-it("gives one vendor at most two stories of the data half, the lead included and alerts apart", async () => {
-  const row = (n: number, date = DATE) =>
-    `| ${date} | [Feature ${n}](https://docs.example/f${n}) | Text ${n}. |`;
+describe("the limit per vendor", () => {
+  const row = (n: number) => `| ${DATE} | [Feature ${n}](https://docs.example/f${n}) | Text ${n}. |`;
   const table = (heading: string, rows: string[]) =>
     `## ${heading}\n\n| Date | Item | Summary |\n| :--- | :--- | :--- |\n${rows.join("\n")}\n`;
   const action = `| 2026-12-17 | [Old tokens](https://docs.example/tokens) | Azure Databricks | Rotate the tokens. The old tokens expire. |`;
+  /** Features 1 to 3 are Databricks', 4 and 5 Snowflake's. */
   const pages = {
     "data-platforms":
       `## Action required\n\n| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |\n${action}\n\n` +
       table("Databricks", [row(1), row(2), row(3)]) +
-      table("Snowflake", [row(4)]),
+      table("Snowflake", [row(4), row(5)]),
   };
   const entries = dailyEntries(DATE, pages, []);
   const id = (title: string) => entries.find((e) => e.title === title)!.id;
-  callLlm
-    .mockResolvedValueOnce(
-      JSON.stringify({
-        lead: assignment([id("Feature 1")], "data"),
-        stories: [
-          assignment([id("Feature 2")], "data"),
-          assignment([id("Feature 3")], "data"),
-          assignment([id("Feature 4")], "data"),
-          assignment([id("Old tokens")], "attention"),
-        ],
-      }),
-    )
-    .mockResolvedValueOnce('{"stories":[]}');
-  await buildDaily(input({ pages }));
-  const plan = JSON.parse(callLlm.mock.calls[1]![0].split("\n").at(-1)!) as { ids: number[] }[];
-  expect(plan.map((g) => entries.find((e) => e.id === g.ids[0])?.title)).toEqual([
-    "Feature 1",
-    "Feature 2",
-    "Feature 4",
-    "Old tokens",
-  ]);
+  const feature = (n: number) => assignment([id(`Feature ${n}`)], "data");
+  const both = (...ns: number[]) => ({
+    ...assignment(
+      ns.map((n) => id(`Feature ${n}`)),
+      "data",
+    ),
+    connection: "Both read one table format.",
+  });
+  /** The titles of each group the writer gets for this plan. */
+  const taken = async (lead: object, stories: object[], given: Record<string, string> = pages) => {
+    callLlm.mockResolvedValueOnce(JSON.stringify({ lead, stories })).mockResolvedValueOnce('{"stories":[]}');
+    await buildDaily(input({ pages: given }));
+    const plan = JSON.parse(callLlm.mock.calls[1]![0].split("\n").at(-1)!) as { ids: number[] }[];
+    const titles = new Map(dailyEntries(DATE, given, []).map((e) => [e.id, e.title]));
+    return plan.map((g) => g.ids.map((n) => titles.get(n)).join(" + "));
+  };
+
+  it("is two stories of the data half, the lead included and alerts apart", async () => {
+    const alert = assignment([id("Old tokens")], "attention");
+    expect(await taken(feature(1), [feature(2), feature(3), feature(4), alert])).toEqual([
+      "Feature 1",
+      "Feature 2",
+      "Feature 4",
+      "Old tokens",
+    ]);
+  });
+
+  it("counts every platform of a story, and refuses one only when all of its platforms are full", async () => {
+    // Listed second, Databricks counts as well.
+    expect(await taken(both(4, 1), [feature(2), feature(3), feature(5)])).toEqual([
+      "Feature 4 + Feature 1",
+      "Feature 2",
+      "Feature 5",
+    ]);
+  });
+
+  it("counts a platform's advisory for it, and three of other packages for no vendor", async () => {
+    const names = [
+      "Snowflake drivers leak tokens",
+      "MLflow skips a check",
+      "orjson overflows",
+      "Kafka crashes",
+    ];
+    const advisories =
+      `## Security advisories\n\n| Date | Item | Severity | What to do |\n| :--- | :--- | :--- | :--- |\n` +
+      names
+        .map((n, i) => `| ${DATE} | 🔓 [${n}](https://a.example/${i}) (CVE-${i}) | High | Update it. |\n`)
+        .join("");
+    const all = { ...pages, "data-stack": advisories };
+    const [drivers, ...others] = dailyEntries(DATE, all, []).filter((e) => e.place === "Security advisories");
+    const story = (e?: { id: number }) => assignment([e!.id], "data");
+    expect(await taken(feature(4), [feature(5), story(drivers), ...others.map(story)], all)).toEqual([
+      "Feature 4",
+      "Feature 5",
+      ...others.map((e) => e.title),
+    ]);
+  });
 });
 
 describe("the calendar", () => {

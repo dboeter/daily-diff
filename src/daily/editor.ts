@@ -1,6 +1,6 @@
 /** Validate the editor's decisions before any entry is sent to the writer. */
 import { DAILY_EDITION } from "../core/strings.ts";
-import { type DailyEntry, type DailySection } from "./entries.ts";
+import { isForum, type DailyEntry, type DailySection } from "./entries.ts";
 import { MAX_ALERTS, MAX_OTHER_STORIES, MAX_STORIES_PER_VENDOR, THEME_MIN_TITLES } from "./prompt.ts";
 
 export interface Assignment {
@@ -52,10 +52,15 @@ function isOldNews(sources: DailyEntry[]): boolean {
   return sources.length < THEME_MIN_TITLES || new Set(sources.map((e) => e.date)).size < 2;
 }
 
-/** The platform a data entry is about: the two vendors with a section of their own, else its source. */
-function vendorOf({ place, source }: DailyEntry): string {
-  const name = `${place} ${source}`;
-  return /databricks/i.test(name) ? "databricks" : /snowflake/i.test(name) ? "snowflake" : source;
+/**
+ * The platform a data entry is about: one of the two vendors with a section of their own, else its
+ * source. Null for a forum post and for a package's advisory, whose section stands as its source.
+ */
+function vendorOf({ place, source, title }: DailyEntry): string | null {
+  const name = `${place} ${source} ${title}`;
+  if (/databricks/i.test(name)) return "databricks";
+  if (/snowflake/i.test(name)) return "snowflake";
+  return source === place || isForum(source) ? null : source;
 }
 
 function assignment(raw: unknown, entries: DailyEntry[], used: Set<number>): Assignment | string {
@@ -103,12 +108,17 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
   const used = new Set<number>();
   const reasons = new Map<number, string>();
   const perVendor = new Map<string, number>();
-  function isOverVendorLimit({ section, ids }: Assignment): boolean {
-    const source = entries.find((e) => e.id === ids[0]);
-    if (section !== "data" || !source) return false;
-    const count = (perVendor.get(vendorOf(source)) ?? 0) + 1;
-    perVendor.set(vendorOf(source), count);
-    return count > MAX_STORIES_PER_VENDOR;
+  const vendorsOf = ({ section, ids }: Assignment): (string | null)[] =>
+    section === "data" ? entries.filter((e) => e.section === "data" && ids.includes(e.id)).map(vendorOf) : [];
+  // A story on two platforms is not about the full one alone.
+  function isOverVendorLimit(story: Assignment): boolean {
+    const vendors = vendorsOf(story);
+    const isFull = (v: string | null) => v !== null && (perVendor.get(v) ?? 0) >= MAX_STORIES_PER_VENDOR;
+    return vendors.length > 0 && vendors.every(isFull);
+  }
+  function take(story: Assignment): void {
+    for (const id of story.ids) used.add(id);
+    for (const v of new Set(vendorsOf(story))) if (v !== null) perVendor.set(v, (perVendor.get(v) ?? 0) + 1);
   }
   function review(candidate: unknown) {
     const checked = assignment(candidate, entries, used);
@@ -121,7 +131,7 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
     return null;
   }
   const lead = review(raw.lead);
-  lead?.ids.forEach((id) => used.add(id));
+  if (lead) take(lead);
   const stories: Assignment[] = [];
   let alerts = 0,
     others = 0;
@@ -133,7 +143,7 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
       continue;
     }
     stories.push(story);
-    story.ids.forEach((id) => used.add(id));
+    take(story);
   }
 
   if (Array.isArray(raw.excluded))
