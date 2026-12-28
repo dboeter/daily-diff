@@ -152,7 +152,7 @@ export interface PairAnswers {
 
 /**
  * The likelier answer decides, without a minimum: of December 2026's pairs, no line with news of its own
- * got over 0.39 on `same_report`, and nine of the eleven repeats got 0.55 or more; the other two stay.
+ * got over 0.39 on `same_report`, and nine of the eleven repeats got 0.52 or more; the other two stay.
  * Throws on an unexpected shape, so the call counts as failed.
  */
 function pairDecision(answers: PairAnswers): { repeat: boolean } {
