@@ -8,6 +8,7 @@ vi.mock("../../core/llm.ts", () => ({ callLlm, markLlmFallback, LLM_TOKENS_LISTI
 
 import { buildDaily, type DailyInput } from "../../daily/digest.ts";
 import { composeEdition, parseAnswer } from "../../daily/article.ts";
+import { readPlan } from "../../daily/editor.ts";
 import { dailyEntries, plainText } from "../../daily/entries.ts";
 import { SECURITY } from "../../core/strings.ts";
 import { renderBanner } from "../../security/banner.ts";
@@ -727,6 +728,33 @@ describe("a theme over several days", () => {
     expect(await planOf([theme([one, two])])).toBe(false);
     expect(await planOf([theme([one, two, four])])).toBe(true);
     expect(await planOf([theme([three, idOf("Go binaries")])])).toBe(true);
+  });
+});
+
+describe("a plan without a valid lead", () => {
+  const rows = (n: number, row: (i: number) => string) =>
+    Array.from({ length: n }, (_, i) => row(i + 1)).join("\n");
+  const entries = entriesOf({
+    "data-platforms":
+      `## Action required\n\n| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |\n` +
+      rows(
+        4,
+        (i) =>
+          `| 2026-12-17 | [Tokens ${i}](https://docs.example/t${i}) | Platform ${i} | Rotate the tokens. The old tokens expire. |`,
+      ),
+    "ai-agents": `## Coding agents\n\n${rows(8, (i) => `### Tool ${i}\n\n- **Release:** [v${i}](https://tool.example/${i}) adds a mode.\n`)}`,
+  });
+
+  it.each([
+    ["seven other stories", "Tool", "ai", 8],
+    ["three alerts", "Tokens", "attention", 4],
+  ])("makes the first story the lead and keeps room for %s", (_name, title, section, count) => {
+    const ids = entries.filter((e) => e.title.startsWith(title)).map((e) => e.id);
+    expect(ids).toHaveLength(count);
+    const stories = ids.map((id) => assignment([id], section));
+    const plan = readPlan(JSON.stringify({ lead: null, stories }), entries);
+    expect(plan?.lead?.ids).toEqual(ids.slice(0, 1));
+    expect(plan?.stories.map((s) => s.ids[0])).toEqual(ids.slice(1));
   });
 });
 

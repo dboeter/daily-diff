@@ -131,7 +131,7 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
     }
     return null;
   }
-  const lead = review(raw.lead);
+  let lead = review(raw.lead);
   if (lead) take(lead);
   const stories: Assignment[] = [];
   let alerts = 0,
@@ -139,6 +139,12 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
   for (const candidate of raw.stories) {
     const story = review(candidate);
     if (!story) continue;
+    // The writer gives a headline to the lead only, and a reader sees that story first.
+    if (!lead) {
+      lead = story;
+      take(story);
+      continue;
+    }
     if (story.section === "attention" ? ++alerts > MAX_ALERTS : ++others > MAX_OTHER_STORIES) {
       story.ids.forEach((id) => reasons.set(id, "over story limit"));
       continue;
@@ -156,6 +162,5 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
   const excluded = entries
     .filter((e) => !used.has(e.id))
     .map(({ id }) => ({ id, reason: reasons.get(id) ?? "not selected" }));
-  // The writer gives a headline to the lead only, and a reader sees that story first.
-  return { lead: lead ?? stories.shift() ?? null, stories, excluded };
+  return { lead, stories, excluded };
 }
