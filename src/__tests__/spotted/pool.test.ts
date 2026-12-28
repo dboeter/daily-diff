@@ -11,6 +11,7 @@ import {
   carriedStories,
   cleanStoryDescription,
   mostDiscussed,
+  weekTalk,
   nextLog,
   selectSpotted,
   selectTalkedAbout,
@@ -237,6 +238,33 @@ describe("nextLog", () => {
       },
     };
     expect(Object.keys(nextLog(log, [], [], DATE).items)).toEqual([kept.id]);
+  });
+});
+
+describe("weekTalk", () => {
+  it("takes the week's stories with the most points, whether a page showed them or not", () => {
+    const items: SpottedLog["items"] = {};
+    const add = (id: string, points: number, firstSeen: string, extra = {}) => {
+      const s = story(id);
+      items[s.id] = logged(s, { points, firstSeen, ...extra });
+    };
+    add("repeat", 2879, "2026-10-20", { repeat: "2026-10-20" });
+    add("shown", 1728, "2026-10-18", { shown: "2026-10-18" });
+    add("small", 299, "2026-10-20");
+    add("other", 5000, "2026-10-20");
+    add("unconfirmed", 5000, "2026-10-20");
+    add("old", 5000, "2026-10-14");
+    add("today", 5000, DATE);
+    const topicOf = (id: string) => ({ "hn:other": "other", "hn:shown": "policy" })[id];
+    expect(weekTalk({ items }, DATE, topicOf, new Set(["hn:unconfirmed"]))).toEqual([
+      {
+        title: items["hn:repeat"]!.title,
+        url: items["hn:repeat"]!.url,
+        date: "2026-10-20",
+        topic: undefined,
+      },
+      { title: items["hn:shown"]!.title, url: items["hn:shown"]!.url, date: "2026-10-18", topic: "policy" },
+    ]);
   });
 });
 

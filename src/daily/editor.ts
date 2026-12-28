@@ -1,6 +1,7 @@
 /** Validate the editor's decisions before any entry is sent to the writer. */
+import { DAILY_EDITION } from "../core/strings.ts";
 import { type DailyEntry, type DailySection } from "./entries.ts";
-import { MAX_ALERTS, MAX_OTHER_STORIES } from "./prompt.ts";
+import { MAX_ALERTS, MAX_OTHER_STORIES, MAX_STORIES_PER_VENDOR, THEME_MIN_TITLES } from "./prompt.ts";
 
 export interface Assignment {
   ids: number[];
@@ -45,6 +46,18 @@ export function replyObject(answer: string) {
   }
 }
 
+/** Whether a group is only old titles, too few or of one day to show a theme. */
+function isOldNews(sources: DailyEntry[]): boolean {
+  if (sources.some((e) => e.place !== DAILY_EDITION.weekPlace)) return false;
+  return sources.length < THEME_MIN_TITLES || new Set(sources.map((e) => e.date)).size < 2;
+}
+
+/** The platform a data entry is about: the two vendors with a section of their own, else its source. */
+function vendorOf({ place, source }: DailyEntry): string {
+  const name = `${place} ${source}`;
+  return /databricks/i.test(name) ? "databricks" : /snowflake/i.test(name) ? "snowflake" : source;
+}
+
 function assignment(raw: unknown, entries: DailyEntry[], used: Set<number>): Assignment | string {
   if (!record(raw) || !Array.isArray(raw.ids)) return "missing sources";
   const ids = entryIds(raw.ids);
@@ -63,6 +76,7 @@ function assignment(raw: unknown, entries: DailyEntry[], used: Set<number>): Ass
   const connection = field(raw.connection);
   if (!subject || !audience || !reason) return "missing subject, audience or reason";
   if (ids.length > 1 && !connection) return "missing connection";
+  if (isOldNews(sources)) return "titles of an earlier day alone";
   const decision = { ids, subject, audience, reason, ...(ids.length > 1 ? { connection } : {}) };
   // Both quotes must come from the same eligible source. A warning on an unrelated
   // entry in a group cannot turn the whole story into an alert.
@@ -88,8 +102,18 @@ export function readPlan(answer: string, entries: DailyEntry[]): EditorialPlan |
   if (!raw || !Array.isArray(raw.stories)) return null;
   const used = new Set<number>();
   const reasons = new Map<number, string>();
+  const perVendor = new Map<string, number>();
+  function isOverVendorLimit({ section, ids }: Assignment): boolean {
+    const source = entries.find((e) => e.id === ids[0]);
+    if (section !== "data" || !source) return false;
+    const count = (perVendor.get(vendorOf(source)) ?? 0) + 1;
+    perVendor.set(vendorOf(source), count);
+    return count > MAX_STORIES_PER_VENDOR;
+  }
   function review(candidate: unknown) {
-    const decision = assignment(candidate, entries, used);
+    const checked = assignment(candidate, entries, used);
+    const decision =
+      typeof checked !== "string" && isOverVendorLimit(checked) ? "over vendor limit" : checked;
     if (typeof decision !== "string") return decision;
     if (record(candidate) && Array.isArray(candidate.ids)) {
       for (const id of entryIds(candidate.ids)) reasons.set(id, decision);

@@ -7,6 +7,7 @@ import { actionable, alreadyHappened, isForReader, isReminderDay } from "./polic
 import { daysBetween } from "../core/date.ts";
 import {
   COMING_UP,
+  DAILY_EDITION,
   DATA_REPORT,
   MODELS_PAGE,
   POLICY_REPORT,
@@ -325,8 +326,42 @@ export const linkedUrls = (previous: string[]): Set<string> =>
     previous.flatMap((md) => md.split("\n").flatMap((line) => lineLinks(line).map((l) => linkTarget(l.url)))),
   );
 
-/** The day's numbered entries, in page order (then the near actions an earlier day opened), without unconfirmed security claims and rows with no summary. */
-export function dailyEntries(date: string, pages: Record<string, string>, previous: string[]): DailyEntry[] {
+/** A big story of the past week (`weekTalk`), with the section its topic belongs to. */
+export interface DiscussedStory {
+  title: string;
+  url: string;
+  date: string;
+  section: DailySection;
+}
+
+function discussedDraft(s: DiscussedStory, date: string): Draft {
+  const url = linkTarget(s.url);
+  return {
+    page: "",
+    section: s.section,
+    place: DAILY_EDITION.weekPlace,
+    title: plainText(s.title),
+    text: DAILY_EDITION.weekText,
+    url,
+    coverage: `#${date}`,
+    source: reporterOf(url),
+    date: s.date,
+    basis: basisOf(SPOTTED.heading, url),
+    attention: false,
+  };
+}
+
+/**
+ * The day's numbered entries, in page order (then the near actions an earlier day opened and the
+ * week's most discussed stories no page shows today), without unconfirmed security claims and rows
+ * with no summary.
+ */
+export function dailyEntries(
+  date: string,
+  pages: Record<string, string>,
+  previous: string[],
+  discussed: DiscussedStory[] = [],
+): DailyEntry[] {
   const present = PAGE_SECTIONS.flatMap(([page, section]) => {
     const markdown = pages[page];
     return markdown ? [{ page, section, markdown }] : [];
@@ -335,7 +370,12 @@ export function dailyEntries(date: string, pages: Record<string, string>, previo
   const drafts = present.flatMap(({ page, section, markdown }) =>
     pageDrafts(date, page, section, markdown).filter((d) => !unconfirmed.has(d.url)),
   );
-  const merged = mergeDrafts(drafts, date);
+  const today = mergeDrafts(drafts, date);
+  const shownToday = new Set(today.map((d) => d.url));
+  const merged = [
+    ...today,
+    ...discussed.map((s) => discussedDraft(s, date)).filter((d) => !shownToday.has(d.url)),
+  ];
   // A date an edition only listed in its calendar has not been a story yet.
   const linked = linkedUrls(previous.map((md) => md.split(`\n## ${COMING_UP.heading}\n`)[0] ?? ""));
   // BigQuery's notes of one day share a URL: a link to one says nothing about the others.

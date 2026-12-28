@@ -8,6 +8,7 @@ import {
   flagDecision,
   judgeSecurityStories,
   securityTraceFile,
+  unconfirmedStories,
   type DetailAnswers,
   type FlagAnswers,
 } from "../../security/stories.ts";
@@ -217,6 +218,31 @@ describe("judgeSecurityStories", () => {
     const j = await judge(["s354"], ask);
     expect(j.decisions.get("hn:s354")).toEqual({ flagged: true, banner: null, confirmed: null, about: null });
     expect(j.nextCache?.items["hn:s354#detail"]).toBeUndefined();
+  });
+});
+
+describe("unconfirmedStories", () => {
+  it("names the flagged stories one person claims, or whose claim has no answer yet", () => {
+    const entry = (answers: FlagAnswers | DetailAnswers) => ({ title: "t", answers, lastSeen: "2026-12-20" });
+    const flag = (noul: number) => entry({ is_security: { noul } });
+    const claimed = (claim: string) =>
+      entry({
+        kind: { choice: "incident", confidence: 1, probabilities: {} },
+        severity: { score: 1.9 },
+        claim_by: { choice: claim, confidence: 1, probabilities: {} },
+        about: { choice: "ai_lab", confidence: 1, probabilities: {} },
+      });
+    const items = {
+      "hn:plain": flag(0.1),
+      "hn:press": flag(0.9),
+      "hn:press#detail": claimed("press"),
+      "hn:one": flag(0.9),
+      "hn:one#detail": claimed("individual"),
+      "hn:open": flag(0.9),
+      "hn:broken": entry({} as FlagAnswers),
+    };
+    expect([...unconfirmedStories({ items })]).toEqual(["hn:one", "hn:open"]);
+    expect(unconfirmedStories(null).size).toBe(0);
   });
 });
 

@@ -17,6 +17,7 @@ import {
   linkedUrls,
   plainText,
 } from "./entries.ts";
+import type { Opening } from "./opening.ts";
 import { isForReader } from "./policy.ts";
 import { MAX_ALERTS, MAX_OTHER_STORIES, HEADLINE_MAX_WORDS, MAX_WORDS, STORY_MAX_WORDS } from "./prompt.ts";
 
@@ -324,19 +325,29 @@ function renderCalendar(items: CalendarItem[]): string[] {
     : [];
 }
 
-/** The first-ranked story under the headline, then the others in the sections' fixed order. */
-function renderEdition(date: string, [lead, ...others]: Story[], calendar: CalendarItem[]): string {
-  const sections = DAILY_SECTIONS.flatMap((section) => {
-    const own = others.filter((s) => s.section === section);
+/**
+ * The first-ranked story under the headline, then the others in the sections' fixed order. Under an
+ * opening every story stands in its section, the first-ranked one's section first.
+ */
+function renderEdition(date: string, stories: Story[], calendar: CalendarItem[], opening?: Opening): string {
+  const [lead, ...others] = stories;
+  const first = opening ?? (lead && { headline: lead.title, markdown: lead.markdown });
+  const order = opening && lead ? [...new Set([lead.section, ...DAILY_SECTIONS])] : DAILY_SECTIONS;
+  const sections = order.flatMap((section) => {
+    const own = (opening ? stories : others).filter((s) => s.section === section);
     return own.length ? [`## ${DAILY_EDITION.headings[section]}`, ...own.map((s) => s.markdown)] : [];
   });
   return `${[
-    `# ${lead?.title || DAILY_EDITION.fallbackTitle(date)}`,
-    ...(lead ? [lead.markdown] : []),
+    `# ${first?.headline || DAILY_EDITION.fallbackTitle(date)}`,
+    ...(first ? [first.markdown] : []),
     ...sections,
     ...renderCalendar(calendar),
   ].join("\n\n")}\n`;
 }
+
+/** The edition of a day with nothing to add to its opening. */
+export const openingEdition = (date: string, opening: Opening): string =>
+  renderEdition(date, [], [], opening);
 
 /**
  * The edition from a parsed answer, or null when no story stands. Stories are cut from the end until
@@ -348,6 +359,7 @@ export function composeEdition(
   comingUp: unknown[],
   date: string,
   previous: string[] = [],
+  opening?: Opening,
 ): { markdown: string; words: number; stories: StoryTrace[]; calendar: CalendarItem[] } | null {
   const byId = new Map(entries.map((e) => [e.id, e]));
   const used = new Set<number>();
@@ -379,10 +391,10 @@ export function composeEdition(
       urls,
       earlier,
     );
-    let markdown = renderEdition(date, stories, calendar);
+    let markdown = renderEdition(date, stories, calendar, opening);
     while (countWords(markdown) > MAX_WORDS && calendar.length) {
       calendar.pop();
-      markdown = renderEdition(date, stories, calendar);
+      markdown = renderEdition(date, stories, calendar, opening);
     }
     return { markdown, calendar, words: countWords(markdown) };
   };
@@ -396,7 +408,8 @@ export function composeEdition(
   const stories = checked.map((s): StoryTrace => {
     if (!isShown(s)) return s;
     if (!shown.includes(s)) return { ...traceOf(s), dropped_reason: "over_word_limit" };
-    return { ...traceOf(s), ...(s === shown[0] && s.title ? { headline: s.title } : {}) };
+    const isHeadline = s === shown[0] && s.title && !opening;
+    return { ...traceOf(s), ...(isHeadline ? { headline: s.title } : {}) };
   });
   return { ...edition, stories };
 }

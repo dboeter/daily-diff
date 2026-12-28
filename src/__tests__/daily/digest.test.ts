@@ -319,6 +319,12 @@ An issue reports [results 3–7× larger](https://github.com/a/b/issues/116934).
     expect(callLlm).toHaveBeenCalledTimes(2);
   });
 
+  it("tells the editor who the reader is", async () => {
+    callLlm.mockResolvedValueOnce("{}");
+    await buildDaily(input({ reader: "A data engineer in the Netherlands." }));
+    expect(callLlm.mock.calls[0]?.[0]).toContain("The reader: A data engineer in the Netherlands.");
+  });
+
   it("never shows the model an unconfirmed security claim", async () => {
     answerWith({ lead: null, stories: [] });
     await buildDaily(input());
@@ -554,6 +560,154 @@ it("names the site to the writer, and puts it where the writer credits a forum o
   expect(edition?.markdown).toContain(
     "According to blog.example, [the SDKs](https://blog.example/go) add 75 MB. blog.example says more.",
   );
+});
+
+describe("Monday's opening", () => {
+  const opening = {
+    headline: "Tokens expire after 14 days",
+    markdown: "New tokens [expire](https://docs.example/new). [Read the Weekly Diff](#2026-12-15/weekly)",
+  };
+
+  it("stands first, with the day's top story leading the sections below it", async () => {
+    answerWith({
+      lead: {
+        ids: [idOf("Go binaries")],
+        headline: "Larger binaries",
+        text: "The author reports 75 MB more.",
+      },
+      stories: [story("A masking function is in beta.", [idOf("ai_mask")], "data")],
+    });
+    const edition = await buildDaily(input({ opening }));
+    expect(edition?.markdown.trimEnd().split("\n\n")).toEqual([
+      "# Tokens expire after 14 days",
+      opening.markdown,
+      "## AI",
+      "The author reports 75 MB more. ([blog.example](https://blog.example/go))",
+      "## Data",
+      "A masking function is in beta. ([Databricks](https://docs.example/mask_%28v2%29))",
+      "## Coming up",
+      "**17 December:** [Old tokens](https://docs.example/tokens): Rotate the tokens.",
+    ]);
+  });
+
+  it("counts as told: its links are covered and the editor sees it", async () => {
+    answerWith({ stories: [story("A release.", [idOf("ai_mask")])] });
+    const markdown = opening.markdown.replace("docs.example/new", "docs.example/tokens");
+    const edition = await buildDaily(input({ opening: { ...opening, markdown } }));
+    const editor = callLlm.mock.calls[0]?.[0] ?? "";
+    expect(editor).toContain("New tokens expire. Read the Weekly Diff");
+    expect(editor).not.toContain("Old tokens");
+    expect(edition?.markdown).not.toContain("## Coming up");
+  });
+
+  it("is the whole edition on a day without entries or a usable answer", async () => {
+    const alone = `# ${opening.headline}\n\n${opening.markdown}\n`;
+    expect((await buildDaily(input({ pages: {}, opening })))?.markdown).toBe(alone);
+    expect(callLlm).not.toHaveBeenCalled();
+    callLlm.mockResolvedValue("no JSON");
+    expect((await buildDaily(input({ opening })))?.markdown).toBe(alone);
+    callLlm.mockRejectedValue(new Error("provider down"));
+    expect((await buildDaily(input({ opening })))?.markdown).toBe(alone);
+  });
+});
+
+describe("a theme over several days", () => {
+  const talk = (n: number, date: string, over: object = {}) => ({
+    title: `Backlash ${n}`,
+    url: `https://posts.example/${n}`,
+    date,
+    section: "ai" as const,
+    ...over,
+  });
+  const WEEK = [talk(1, "2026-12-10"), talk(2, "2026-12-11"), talk(3, "2026-12-11"), talk(4, "2026-12-13")];
+  const weekEntries = () =>
+    dailyEntries(DATE, PAGES, [], WEEK).filter((e) => e.place === "Discussed this week");
+
+  it("shows the editor the week's most discussed stories as titles, after today's entries", async () => {
+    expect(weekEntries().map((e) => e.title)).toEqual([
+      "Backlash 1",
+      "Backlash 2",
+      "Backlash 3",
+      "Backlash 4",
+    ]);
+    expect(weekEntries()[0]).toMatchObject({
+      source: "posts.example",
+      basis: "published report",
+      attention: false,
+    });
+    callLlm.mockResolvedValueOnce("{}");
+    await buildDaily(input({ discussed: WEEK }));
+    expect(callLlm.mock.calls[0]?.[0]).toContain(
+      "| ai | Discussed this week | 2026-12-10 | basis: report by posts.example\nBacklash 1: (title only)",
+    );
+  });
+
+  it("leaves out a story today's pages show", () => {
+    const entries = dailyEntries(
+      DATE,
+      PAGES,
+      [],
+      [talk(1, "2026-12-10", { url: "https://blog.example/go" })],
+    );
+    expect(entries.filter((e) => e.url === "https://blog.example/go").map((e) => e.title)).toEqual([
+      "Go binaries",
+    ]);
+  });
+
+  it("takes them as one story from three titles over two days, or with an entry of today, never alone", async () => {
+    const [one, two, three, four] = weekEntries().map((e) => e.id);
+    const theme = (ids: (number | undefined)[]) => ({
+      ...assignment(ids.filter((id) => id !== undefined)),
+      connection: "Posts against one vendor's new limits",
+    });
+    const planOf = async (stories: object[]) => {
+      callLlm.mockReset();
+      callLlm.mockResolvedValueOnce(JSON.stringify({ stories })).mockResolvedValueOnce('{"stories":[]}');
+      await buildDaily(input({ discussed: WEEK }));
+      return callLlm.mock.calls.length === 2;
+    };
+    expect(await planOf([theme([one])])).toBe(false);
+    expect(await planOf([theme([one, two])])).toBe(false);
+    expect(await planOf([theme([one, two, four])])).toBe(true);
+    expect(await planOf([theme([three, idOf("Go binaries")])])).toBe(true);
+  });
+});
+
+it("gives one vendor at most two stories of the data half, the lead included and alerts apart", async () => {
+  const row = (n: number, date = DATE) =>
+    `| ${date} | [Feature ${n}](https://docs.example/f${n}) | Text ${n}. |`;
+  const table = (heading: string, rows: string[]) =>
+    `## ${heading}\n\n| Date | Item | Summary |\n| :--- | :--- | :--- |\n${rows.join("\n")}\n`;
+  const action = `| 2026-12-17 | [Old tokens](https://docs.example/tokens) | Azure Databricks | Rotate the tokens. The old tokens expire. |`;
+  const pages = {
+    "data-platforms":
+      `## Action required\n\n| Date | Item | Platform | What to do |\n| :--- | :--- | :--- | :--- |\n${action}\n\n` +
+      table("Databricks", [row(1), row(2), row(3)]) +
+      table("Snowflake", [row(4)]),
+  };
+  const entries = dailyEntries(DATE, pages, []);
+  const id = (title: string) => entries.find((e) => e.title === title)!.id;
+  callLlm
+    .mockResolvedValueOnce(
+      JSON.stringify({
+        lead: assignment([id("Feature 1")], "data"),
+        stories: [
+          assignment([id("Feature 2")], "data"),
+          assignment([id("Feature 3")], "data"),
+          assignment([id("Feature 4")], "data"),
+          assignment([id("Old tokens")], "attention"),
+        ],
+      }),
+    )
+    .mockResolvedValueOnce('{"stories":[]}');
+  await buildDaily(input({ pages }));
+  const plan = JSON.parse(callLlm.mock.calls[1]![0].split("\n").at(-1)!) as { ids: number[] }[];
+  expect(plan.map((g) => entries.find((e) => e.id === g.ids[0])?.title)).toEqual([
+    "Feature 1",
+    "Feature 2",
+    "Feature 4",
+    "Old tokens",
+  ]);
 });
 
 describe("the calendar", () => {

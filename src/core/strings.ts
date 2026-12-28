@@ -189,6 +189,11 @@ export const DAILY_EDITION = {
     ai: "AI",
     policy: "Policy",
   },
+  /** Where an entry stands that is a big story of the past week, for the editor and the trace only. */
+  weekPlace: "Discussed this week",
+  weekText: "(title only)",
+  /** Ends Monday's opening, the Weekly Diff's first story. */
+  weeklyLink: "Read the Weekly Diff",
 } as const;
 
 /**

@@ -617,6 +617,50 @@ export function selectTalkedAbout(
     }));
 }
 
+/** One of the week's biggest stories as the morning edition's editor sees it: a title, nothing it says. */
+export interface WeekStory {
+  title: string;
+  url: string;
+  /** The day the digest first saw it, UTC. */
+  date: string;
+  /** Its Spotted topic; absent when it was never routed, as a dropped repeat is not. */
+  topic?: string;
+}
+
+const WEEK_TALK_DAYS = 7;
+/** The two weeks to 2026-12-27 had 40 to 60 stories over it; a quiet week's leading story is no theme. */
+const WEEK_TALK_MIN_POINTS = 300;
+const WEEK_TALK_MAX = 20;
+
+/**
+ * The most voted stories of the week before `dateStr`, highest first, shown on a page or not: 40 of
+ * the 100 most voted stories of 2026-12-14 to 12-27 were on one theme that no single day showed.
+ * Without those routed to `other` and those in `exclude` (unconfirmed security claims).
+ */
+export function weekTalk(
+  log: SpottedLog,
+  dateStr: string,
+  topicOf: (id: string) => string | undefined,
+  exclude: ReadonlySet<string>,
+): WeekStory[] {
+  const since = daysBefore(dateStr, WEEK_TALK_DAYS);
+  return Object.entries(log.items)
+    .filter(
+      ([id, e]) =>
+        e.firstSeen >= since &&
+        e.firstSeen < dateStr &&
+        e.points >= WEEK_TALK_MIN_POINTS &&
+        topicOf(id) !== OTHER_TOPIC &&
+        !exclude.has(id),
+    )
+    .sort(([, a], [, b]) => b.points - a.points)
+    .slice(0, WEEK_TALK_MAX)
+    .map(([id, e]) => {
+      const topic = topicOf(id);
+      return { title: e.title, url: e.url, date: e.firstSeen, ...(topic ? { topic } : {}) };
+    });
+}
+
 /** Trends' Most discussed per source, sources in this order. */
 export const MOST_DISCUSSED_PER_SOURCE: Record<StorySource, number> = { hn: 5, lobsters: 3, devto: 3 };
 /** Comments a Most discussed row needs, per source: a 0-comment Lobste.rs row stood among 500-comment threads (2026-10-26). */

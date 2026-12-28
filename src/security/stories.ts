@@ -282,6 +282,25 @@ export function saveSecurityVerdicts(cache: SecurityVerdicts, file = SECURITY_VE
   saveItemsFile(cache, file);
 }
 
+/** The stories of saved verdicts that make a security claim nobody but one person backs, or that has no answer yet. */
+export function unconfirmedStories(cache: SecurityVerdicts | null): Set<string> {
+  const items = cache?.items ?? {};
+  const holds = (check: () => boolean): boolean => {
+    try {
+      return check();
+    } catch {
+      return false;
+    }
+  };
+  return new Set(
+    Object.entries(items).flatMap(([id, entry]) => {
+      const isFlagged = holds(() => flagDecision(entry.answers as FlagAnswers).flagged);
+      const detail = items[`${id}#detail`]?.answers as DetailAnswers | undefined;
+      return isFlagged && !(detail && holds(() => detailDecision(detail).confirmed)) ? [id] : [];
+    }),
+  );
+}
+
 /** The spike's state: title, description when present, site. */
 function securityState(story: Story): object {
   return {

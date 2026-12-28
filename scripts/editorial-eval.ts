@@ -33,6 +33,8 @@ function baseline(dir: string) {
 async function generate(date: string, dir: string) {
   const { buildDaily } = await import("../src/daily/digest.ts");
   const { recentCoverage } = await import("../src/daily/edition.ts");
+  const { weeklyOpening } = await import("../src/daily/opening.ts");
+  const { loadConfig } = await import("../src/core/config.ts");
   const { llmTraceFile, resetLlmStats } = await import("../src/core/llm.ts");
   resetLlmStats();
   const pages = Object.fromEntries(
@@ -43,11 +45,16 @@ async function generate(date: string, dir: string) {
   );
   const calendar = path.join(dir, "coming-up.json");
   const comingUp: unknown = fs.existsSync(calendar) ? JSON.parse(fs.readFileSync(calendar, "utf8")) : [];
+  const weekly = path.join(dir, "weekly.md");
+  const opening = fs.existsSync(weekly) ? weeklyOpening(fs.readFileSync(weekly, "utf8"), date) : undefined;
+  // Without the week's discussed stories: the story log of an earlier day is not kept.
   const result = await buildDaily({
     date,
     pages,
     previous: recentCoverage(date),
     comingUp: Array.isArray(comingUp) ? comingUp : [],
+    reader: loadConfig().policy.readerProfile,
+    ...(opening ? { opening } : {}),
   });
 
   const out = path.join("dist/editorial", date);

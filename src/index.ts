@@ -163,6 +163,7 @@ import {
   linkKey,
   loadSpottedLog,
   mostDiscussed,
+  weekTalk,
   nextLog,
   saveSpottedLog,
   selectSpotted,
@@ -188,6 +189,7 @@ import {
   loadSecurityVerdicts,
   saveSecurityVerdicts,
   securityTraceFile,
+  unconfirmedStories,
   type Placement,
 } from "./security/stories.ts";
 import { withAdvice } from "./security/advice.ts";
@@ -1087,7 +1089,8 @@ async function main(): Promise<void> {
   ];
   const cutIds = [...spottedDropped].flatMap(([id, reason]) => (reason === "cap" ? [id] : []));
   const repeatIds = [...[...shownRepeats.repeats, ...sameDay.repeats].map((s) => s.id), ...newsRepeatIds];
-  saveSpottedLog(nextLog(spottedLog, stories, shownIds, dateStr, cutIds, repeatIds));
+  const loggedStories = nextLog(spottedLog, stories, shownIds, dateStr, cutIds, repeatIds);
+  saveSpottedLog(loggedStories);
   // A release or hot issue dropped as a repeat is recorded too: its event showed, so it never returns.
   const droppedOf = (kind: Line["kind"]) =>
     lineCheck.repeats.filter((l) => l.kind === kind).map((l) => ({ id: l.id, published: dateStr }));
@@ -1399,7 +1402,19 @@ async function main(): Promise<void> {
   console.log(`  Saved ${highlightsPath}`);
   // highlight-entries.json: the entry each page's Highlight links on the web UI and the Overview.
   console.log(`  Saved ${saveFile(highlightEntriesFile(pages), dateStr, "highlight-entries.json")}`);
-  await publishDaily(dateStr, saved, comingUp, bannerMarkdown);
+  await publishDaily(dateStr, {
+    reports: saved,
+    comingUp,
+    banner: bannerMarkdown,
+    weekly: weeklyDiff?.content ?? null,
+    discussed: weekTalk(
+      loggedStories,
+      dateStr,
+      (id) => spottedVerdicts?.items[id]?.answers.topic.choice,
+      unconfirmedStories(alerts.nextCache),
+    ),
+    reader: CONFIG.policy.readerProfile,
+  });
   console.log(`  Saved ${saveFile(llmTraceFile(), dateStr, "llm-trace.json")}`);
 
   reportLlmHealth();
