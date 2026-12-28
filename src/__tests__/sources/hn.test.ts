@@ -336,6 +336,32 @@ describe("fetchHnData descriptions", () => {
 
   // 2026-12-13: "Claude Ultra Plan now only 10x Pro" linked claude.com/pricing, whose description
   // lists the plans; with it the summary said Ultra is priced at 10× Pro, which the story did not say.
+  // 2026-12-18: "Google suspended our whole GCP project on a suspected Gemini terms violation" (421 points)
+  // showed "—", while its article opened with Google having restored the project.
+  it("reads past a page description that is the story's title again", async () => {
+    const title = "Google suspended our AI project – a suspected Gemini terms violation";
+    const opening =
+      "Update, same evening. A human from Google wrote to me, and the project is back online again.";
+    const page = (body: string) =>
+      new Response(
+        `<meta name="description" content="Google suspended our AI project - a suspected Gemini terms violation.">${body}`,
+        { headers: { "Content-Type": "text/html" } },
+      );
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.endsWith("/topstories.json")) return jsonResponse([1, 2]);
+      if (url === "https://example.com/1") return page(`<article><p>${opening}</p></article>`);
+      if (url === "https://example.com/2") return page("");
+      const id = Number(url.match(/item\/(\d+)\.json$/)?.[1]);
+      return jsonResponse({ id, type: "story", title, score: 421, url: `https://example.com/${id}` });
+    });
+    const { stories } = await fetchHnData();
+    expect(stories.map((s) => [s.description, s.opening])).toEqual([
+      [undefined, opening],
+      [undefined, undefined],
+    ]);
+  });
+
   it("gives a story linking a general page (pricing, home, docs) no description or opening", async () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
       const url = String(input);

@@ -260,11 +260,12 @@ describe("fetchSiteContent", () => {
     expect((await fetchSiteContent("anthropic", state, "2026-10-24")).isFirstRun).toBe(false);
   });
 
-  /** OpenAI's sub-sitemaps: `served` maps a sub-sitemap's name to its paths; every other one answers 404. */
-  function serveSubSitemaps(served: Record<string, string[]>) {
+  /** OpenAI's sub-sitemaps: `served` maps a sub-sitemap's name to its paths; every other one, and the feed without `feed`, answers 404. */
+  function serveSubSitemaps(served: Record<string, string[]>, feed?: string) {
     vi.spyOn(console, "log").mockImplementation(() => {});
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      if (feed && String(input) === "https://openai.com/news/rss.xml") return new Response(feed);
       const paths = served[String(input).match(/sitemap\.xml\/([^/]+)\/$/)?.[1] ?? ""];
       if (!paths) return new Response("", { status: 404 });
       return new Response(
@@ -283,6 +284,35 @@ describe("fetchSiteContent", () => {
     expect(newUrls(await fetchSiteContent("openai", state, "2026-10-23"))).toEqual(b);
     serveSubSitemaps({ research: ["/index/b"], release: ["/index/a"] });
     expect(newUrls(await fetchSiteContent("openai", state, "2026-10-23"))).toEqual(b);
+  });
+
+  // 2026-12-14 to 12-27: 13 of OpenAI's 19 posts had a title like "Enterprise Ai In 2027" and no summary.
+  it("takes an OpenAI post's title and text from the feed, and the slug's title without an entry or a feed", async () => {
+    const state = emptyState();
+    state.openai.seenUrls = { "https://openai.com/index/a": "seen" };
+    const paths = { research: ["/index/enterprise-ai-in-2027/", "/index/pbc-impact-report-2026/"] };
+    serveSubSitemaps(
+      paths,
+      `<rss><channel><item>
+        <title><![CDATA[AI use is accelerating. So is the gap between companies.]]></title>
+        <description><![CDATA[<p>Enterprise AI use more than doubled in 2026.</p>]]></description>
+        <link>https://openai.com/index/enterprise-ai-in-2027</link>
+      </item></channel></rss>`,
+    );
+    const texts = async () =>
+      (await fetchSiteContent("openai", state, "2026-12-15")).newItems.map((p) => [p.title, p.content]);
+    expect(await texts()).toEqual([
+      [
+        "AI use is accelerating. So is the gap between companies.",
+        "Enterprise AI use more than doubled in 2026.",
+      ],
+      ["Pbc Impact Report 2026", ""],
+    ]);
+    serveSubSitemaps(paths);
+    expect(await texts()).toEqual([
+      ["Enterprise Ai In 2027", ""],
+      ["Pbc Impact Report 2026", ""],
+    ]);
   });
 
   it("fails the fetch when every sub-sitemap fails, and leaves the state as it was", async () => {

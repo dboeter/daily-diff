@@ -88,7 +88,7 @@ export function toLobstersStory(s: LobstersApiStory): LobstersStory {
 /** A link story without the submitter's text gets its page's description or article opening, as an HN story does; a general page other than a home page (`isGeneralPage`) none: a project's own post has no Show HN title to tell it by. */
 async function withDescription(story: LobstersStory): Promise<LobstersStory> {
   if (story.description || story.url === story.commentsUrl || isGeneralPage(story.url, false)) return story;
-  return { ...story, ...(await storyText(story.url)) };
+  return { ...story, ...(await storyText(story.url, story.title)) };
 }
 
 // ---------------------------------------------------------------------------

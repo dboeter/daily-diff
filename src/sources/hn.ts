@@ -264,20 +264,27 @@ export async function pageDescription(url: string, maxChars = DESCRIPTION_MAX_CH
   }
 }
 
+/** A text's letters and digits alone, so a title compares equal whatever its punctuation and case. */
+const lettersOf = (text: string): string => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+
 /**
  * A community story's page description, else the opening of its article, from the same request.
+ * A description that is the title again (7 of December 2026's 754 stories) counts as none.
  * The opening is a field of its own, for the summaries prompt only: news matching and Jev read the
  * description, and on 2026-11-26 an essay's opening named Claude Code and Codex in passing, which
  * would have made it News of both. Not for a release announcement or a site: a landing page's body
  * describes nothing. A GitHub repo gets no opening: its README starts past DESCRIPTION_MAX_BYTES
  * (five repos without a description, 2026-11-28).
  */
-export async function storyText(url: string): Promise<{ description?: string; opening?: string }> {
+export async function storyText(
+  url: string,
+  title: string,
+): Promise<{ description?: string; opening?: string }> {
   try {
     const html = await fetchHtml(url);
     if (!html) return {};
     const description = metaDescription(html);
-    if (description) return { description };
+    if (description && lettersOf(description) !== lettersOf(title)) return { description };
     const opening = articleOpening(html);
     return opening ? { opening } : {};
   } catch {
@@ -317,7 +324,7 @@ const SHOWS_ITS_SITE = /^(?:Show|Launch) HN\b/i;
 async function withDescription(story: HnStory): Promise<HnStory> {
   if (story.url === story.hnUrl) return story;
   if (!SHOWS_ITS_SITE.test(story.title) && isGeneralPage(story.url, true)) return story;
-  return { ...story, ...(await storyText(story.url)) };
+  return { ...story, ...(await storyText(story.url, story.title)) };
 }
 
 // ---------------------------------------------------------------------------

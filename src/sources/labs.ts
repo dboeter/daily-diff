@@ -78,9 +78,11 @@ type Discovery =
 
 interface SiteConfig {
   discovery: Discovery;
-  /** Skip fetching article pages; derive title from URL slug instead. Use when the
-   *  site blocks bot requests (e.g. Cloudflare WAF on datacenter IPs). */
-  metadataOnly?: boolean;
+  /**
+   * For a site whose pages refuse datacenter IPs: its posts' titles and texts come from this feed. A post
+   * the feed does not have keeps its URL-slug title and no text.
+   */
+  postFeed?: string;
   /** The site name its page titles end with, removed from the Post cell. */
   titleSuffix?: RegExp;
   /** A failed page fetch keeps the post with its URL-slug title and no text, instead of dropping it. */
@@ -118,9 +120,9 @@ const SITE_CONFIGS: Record<LabSite, SiteConfig> = {
       ],
       template: "https://openai.com/sitemap.xml/{name}/",
     },
-    // Article pages return 403 from datacenter IPs (Cloudflare WAF);
-    // sitemaps are accessible, so use metadata-only mode.
-    metadataOnly: true,
+    // Article pages return 403 from datacenter IPs (Cloudflare WAF); the sitemaps do not. The feed is not
+    // the discovery: it lacked 2 of the 19 posts of 2026-12-14 to 12-27. Unverified on CI.
+    postFeed: "https://openai.com/news/rss.xml",
   },
   deepmind: {
     discovery: { kind: "sitemap", url: "https://deepmind.google/sitemap.xml", prefixes: ["/blog/"] },
@@ -478,7 +480,24 @@ function newPostUrls(
   return [...discovered.filter(({ loc }) => newToday.has(loc) || isNew(loc)), ...hidden];
 }
 
-/** The posts at these URLs: from their pages, or from the sitemap alone for a site whose pages answer 403. */
+/** These posts with the title and text their site's feed gives them; as they are when the feed fails. */
+async function withFeedText(site: LabSite, feed: string, posts: LabPost[]): Promise<LabPost[]> {
+  if (posts.length === 0) return posts;
+  // The sitemap's URLs end in a slash, the feed's do not.
+  const key = (url: string) => url.replace(/\/$/, "");
+  try {
+    const entries = new Map((await fetchRssFeed(feed)).map((e) => [key(e.link), e]));
+    return posts.map((post) => {
+      const entry = entries.get(key(post.url));
+      return entry ? { ...post, title: entry.title || post.title, content: entry.description } : post;
+    });
+  } catch (err) {
+    console.error(`  [labs/${site}] feed failed, titles come from the URLs: ${err}`);
+    return posts;
+  }
+}
+
+/** The posts at these URLs: from their pages, or from the site's feed when its pages answer 403. */
 async function readPosts(site: LabSite, urls: DiscoveredUrl[]): Promise<LabPost[]> {
   const cfg = SITE_CONFIGS[site];
   const fromUrl = ({ loc, lastmod }: DiscoveredUrl): LabPost => ({
@@ -488,7 +507,7 @@ async function readPosts(site: LabSite, urls: DiscoveredUrl[]): Promise<LabPost[
     content: "",
     site,
   });
-  if (cfg.metadataOnly) return urls.map(fromUrl);
+  if (cfg.postFeed) return withFeedText(site, cfg.postFeed, urls.map(fromUrl));
   const posts: LabPost[] = [];
   // One page at a time, with a polite delay.
   for (const url of urls) {
