@@ -376,18 +376,19 @@ export function spottedTraceFile(
     talkedAbout?: Set<string>;
     /** The fresh stories the same-event check dropped before routing: `repeat` rows with its answers. */
     shownRepeats?: Pick<SameEventCheck, "repeats" | "traceFields">;
-    /** The routed stories the same-day check removed: their rows get its answers. */
-    sameDayRepeats?: Pick<SameEventCheck, "repeats" | "traceFields">;
+    /** The same-day check over the routed stories: each it asked about gets its answers in its row. */
+    sameDayRepeats?: Pick<SameEventCheck, "traceFields">;
     popular?: PopularStories;
     sources: SourceCounts;
   },
 ): string {
   const rowOf = new Map(selection.rows.map((r) => [r.id, r.n]));
   const { sameDayRepeats, shownRepeats } = selection;
-  const sameDay = new Set(sameDayRepeats?.repeats.map((s) => s.id));
   const rows = stories.map((s) => {
     const topic = routing.topics.get(s.id) ?? null;
     const n = rowOf.get(s.id);
+    // Its answers only: `decided` is the topic verdict's.
+    const { same_event, adds } = sameDayRepeats?.traceFields(s) ?? {};
     return {
       id: s.id,
       title: s.title,
@@ -401,10 +402,8 @@ export function spottedTraceFile(
           ? { rendered: false, rank: null, talked_about: true }
           : droppedFor(selection.dropped.get(s.id) ?? "unpublished")),
       ...routing.judgment.traceFields(s),
-      // Its answer only: `decided` is the topic verdict's.
-      ...(sameDayRepeats && sameDay.has(s.id)
-        ? { same_event: sameDayRepeats.traceFields(s)["same_event"] }
-        : {}),
+      ...(same_event ? { same_event } : {}),
+      ...(adds ? { adds } : {}),
     };
   });
   const repeats = (shownRepeats?.repeats ?? []).map((s) => ({

@@ -303,7 +303,38 @@ describe("spottedTraceFile: same-event repeats", () => {
     expect(row("devto:4945893")["same_event"]).toMatchObject({ choice: "same_event_no_development" });
     expect(row("hn:50315987")).toMatchObject({ rendered: false, dropped_reason: "repeat" });
     expect(row("hn:50315987")["topic"]).not.toBeNull();
-    expect(row("hn:50315987")["same_event"]).toMatchObject({ choice: "same_event_no_development" });
+    expect(row("hn:50315987")).toMatchObject({
+      same_event: { choice: "same_event_no_development" },
+      adds: { choice: "same_report" },
+    });
+  });
+
+  it("gives a row that stayed the answers that kept it, and its topic verdict's `decided`", async () => {
+    const sameDay = await dropSameDayRepeats([], lane(day.pool, 2), {
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask: withPairAnswer(truth, "own_story"),
+    });
+    const routing = await routeStories(day.pool, { cache: { items: {} }, dateStr: DATE });
+    const trace = JSON.parse(
+      spottedTraceFile(day.pool, routing, new Set(), {
+        rows: [],
+        dropped: new Map(),
+        sameDayRepeats: sameDay,
+        sources: {},
+      }),
+    ) as { items: Record<string, unknown>[] };
+    const row = (id: string) => trace.items.find((r) => r["id"] === id)!;
+    expect(sameDay.repeats).toEqual([]);
+    expect(row("hn:50315987")).toMatchObject({
+      same_event: { choice: "same_event_no_development" },
+      adds: { choice: "own_story" },
+    });
+    expect(row("hn:50315987")["decided"]).toEqual(
+      routing.judgment.traceFields(byId("hn:50315987"))["decided"],
+    );
+    expect(row(TOP)).not.toHaveProperty("same_event");
   });
 });
 

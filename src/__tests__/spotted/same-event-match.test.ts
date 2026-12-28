@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AskJev, ChoiceAnswer } from "../../core/jev.ts";
 import type { LineKind } from "../../core/lines.ts";
 import type { Story } from "../../spotted/pool.ts";
@@ -16,6 +16,7 @@ import {
 import { withPairAnswer } from "./answer-pairs.ts";
 
 const DATE = "2026-12-24";
+afterEach(() => vi.restoreAllMocks());
 
 const shown = (id: string, kind: LineKind, title: string, extra: Partial<Earlier> = {}): Earlier => ({
   id,
@@ -137,12 +138,19 @@ describe("a likely repeat beside the line it names", () => {
     expect(check.of.get(row.id)).toEqual(complaint);
   });
 
-  it("stays when the second question fails", async () => {
+  it("stays when the second question fails, and the log says which one did", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
     const check = await spotted(row, [complaint], async (state, questions, key) => {
       if ("adds" in questions) throw new Error("HTTP 500");
       return list(state, questions, key);
     });
     expect(check.repeats).toEqual([]);
+    const logged = log.mock.calls.map(([text]) => String(text)).join("\n");
+    expect(logged).toContain(
+      "Likely repeats without a saved second answer stay (fallback: too many Jev failures)",
+    );
+    expect(logged).not.toContain("Saved verdicts only");
   });
 
   it("is asked with both texts, and once: a re-run uses the saved answer", async () => {

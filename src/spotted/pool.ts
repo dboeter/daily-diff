@@ -12,7 +12,7 @@ import { numberRows, type Numbered } from "../reports/summarized-table.ts";
 import type { HnData, HnStory } from "../sources/hn.ts";
 import type { LobstersData } from "../sources/lobsters.ts";
 import type { DevtoData } from "../sources/devto.ts";
-import type { AlsoLink } from "../core/lines.ts";
+import { LINE_TEXT_CHARS, type AlsoLink } from "../core/lines.ts";
 import type { DataPageId } from "../core/config.ts";
 
 export type StorySource = "hn" | "lobsters" | "devto";
@@ -171,7 +171,7 @@ export interface LoggedStory {
   discussionUrl: string;
   points: number; // latest fetched
   comments: number; // latest fetched
-  description?: string; // cut at LOGGED_DESCRIPTION_CHARS, for Trends' Most discussed summaries
+  description?: string; // cut at LINE_TEXT_CHARS, for Trends' Most discussed summaries
   published?: string; // ISO; absent in entries logged before 2026-11-16
   firstSeen: string; // UTC date
   lastSeen: string; // UTC date
@@ -189,9 +189,6 @@ export const SPOTTED_LOG_FILE = path.join("digests", "spotted-log.json");
  * story unseen this long does not return to any source's window.
  */
 const LOG_UNSEEN_DAYS = MAX_WEEK_DAYS + 1;
-
-/** A logged description's length: enough for a summary, without growing the committed log much. */
-const LOGGED_DESCRIPTION_CHARS = 300;
 
 /** Missing or malformed → empty: the log holds no hand edits, so a malformed one is overwritten. */
 export function loadSpottedLog(file = SPOTTED_LOG_FILE): SpottedLog {
@@ -303,7 +300,7 @@ export function nextLog(
       discussionUrl: s.discussionUrl,
       points: s.points,
       comments: s.comments,
-      ...(s.description ? { description: s.description.slice(0, LOGGED_DESCRIPTION_CHARS) } : {}),
+      ...(s.description ? { description: s.description.slice(0, LINE_TEXT_CHARS) } : {}),
       // A carried story's own publish time, not a stand-in, unless it was carried in already.
       ...(s.carried ? (prev?.published ? { published: prev.published } : {}) : { published: s.published }),
       firstSeen: prev?.firstSeen ?? dateStr,

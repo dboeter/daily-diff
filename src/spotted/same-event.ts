@@ -1,6 +1,7 @@
 /**
- * Same-event repeats over every kind of line (`.scratch/same-event-all/spec.md`): one Jev choice per
- * line, through `judgeItems`, cached in `digests/same-event-verdicts.json`. A line is compared with
+ * Same-event repeats over every kind of line (`.scratch/same-event-all/spec.md`): one Jev call per
+ * line and a second for a likely repeat, through `judgeItems`, cached in
+ * `digests/same-event-verdicts.json`. A line is compared with
  * the lines that show above it today and on earlier days, at most SAME_EVENT_MAX_EARLIER of them,
  * those sharing the most distinctive words with it (`mostSimilar`); a line sharing none is not asked.
  * Four steps. After the fetch, the Tracked lines (releases, hot issues, lab posts, vendor notes,
@@ -33,6 +34,7 @@ import {
 import {
   KIND_LABEL,
   KIND_RANK,
+  LINE_TEXT_CHARS,
   mostSimilar,
   prefilterText,
   SAME_EVENT_MAX_EARLIER,
@@ -264,13 +266,10 @@ const sent = (e: Earlier) => ({
   same_day: e.day === undefined,
 });
 
-/** A text is cut to this in the pair question, which is what the logs keep of an earlier day's. */
-const PAIR_TEXT_CHARS = 300;
-
 /** What Jev reads of the two lines of a pair. */
 const sentInPair = (l: Judged) => ({
   title: l.title,
-  ...(l.description ? { description: l.description.slice(0, PAIR_TEXT_CHARS) } : {}),
+  ...(l.description ? { description: l.description.slice(0, LINE_TEXT_CHARS) } : {}),
   site: siteOf(l.url),
   kind: KIND_LABEL[l.kind],
 });
@@ -441,10 +440,11 @@ async function judgeAgainst(asked: { line: Judged; earlier: Earlier[] }[], opts:
     ...opts,
     cache: judgment.nextCache as SameEventVerdicts | null,
   });
-  if (judgment.rankedBy !== "jev" || pairs.rankedBy !== "jev") {
-    console.log(
-      `  [same-event] Saved verdicts only (fallback: ${opts.apiKey ? "too many Jev failures" : "no TYPESAFE_API_KEY"})`,
-    );
+  const fallback = `(fallback: ${opts.apiKey ? "too many Jev failures" : "no TYPESAFE_API_KEY"})`;
+  if (judgment.rankedBy !== "jev") {
+    console.log(`  [same-event] Saved verdicts only ${fallback}`);
+  } else if (pairs.rankedBy !== "jev") {
+    console.log(`  [same-event] Likely repeats without a saved second answer stay ${fallback}`);
   }
   /** The line of its list each repeat repeats; undefined for a pinned verdict that names no line. */
   const repeats = new Map<string, Earlier | undefined>(linked);
