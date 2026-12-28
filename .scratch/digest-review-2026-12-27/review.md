@@ -31,7 +31,7 @@ Tried on 28 December with the real models:
 - **Jev, the alert questions (finding 4).** The Redis alert quotes replacing the package signing key, the skills.sh alert removing the skills installed from a surge.sh host.
 - **The daily model.** The morning edition for nine December days, and the whole run of 17 and 22 December replayed on recorded data.
 - **Claude Opus.** The Weekly Diff of 21 December, with the prompt before its last change: that article left out all EU and Dutch policy, so the prompt now asks for a section on it.
-- **The feeds.** Every feed answers GitHub's runners except Politico Europe, which refuses with a 403.
+- **The feeds.** Every new feed answers GitHub's runners. Politico Europe refuses every request with a 403 since 24 December and is no longer read.
 
 Still open: the Weekly Diff's last prompt on Claude Opus. It was tried on the daily model only.
 

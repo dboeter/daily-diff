@@ -652,13 +652,8 @@ policy:
     # News & commentary (kind: news), measured 2026-09-29..10-13 and live-checked
     # 2026-10-14; posts a week before Jev. Lawfare had no usable feed; Tech Policy
     # Press and IAPP feeds were not found. The EU AI Act Newsletter (Substack) was
-    # dropped 2026-10-16: HTTP 403 to every Actions run.
-    # ~12 a week, ~7 about AI; EU AI policy. Answers HTTP 403 (a Cloudflare challenge)
-    # to every client since 2026-12-24.
-    - name: Politico Europe
-      url: https://www.politico.eu/section/technology/feed/
-      jurisdiction: eu
-      kind: news
+    # dropped 2026-10-16: HTTP 403 to every Actions run. Politico Europe was dropped
+    # 2026-12-28: HTTP 403 (a Cloudflare challenge) to every client since 2026-12-24.
     # The former Euractiv; ~70 a week on every EU subject. keywords: only the items that
     # name AI or a data subject in their title, description or categories go to Jev, ~5 a
     # week (measured 2026-12-18..28).
