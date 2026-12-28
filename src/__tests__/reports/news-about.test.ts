@@ -4,7 +4,6 @@ import type { RepoConfig } from "../../core/github.ts";
 import type { Story } from "../../spotted/pool.ts";
 import { ABOUT_QUESTIONS, judgeNewsAbout, type AboutVerdicts } from "../../reports/news-about.ts";
 import { aboutPairs, FIRST_NAMED, matchProjectNews, type NewsSources } from "../../reports/project-news.ts";
-import { EMPTY_NPM, EMPTY_OPENROUTER, type TrendingData } from "../../trending/compose.ts";
 
 const DATE = "2026-11-16";
 
@@ -154,29 +153,11 @@ describe("judgeNewsAbout with matchProjectNews", () => {
     expect(judgment.nextCache?.items["hn:brainfry#codex"]?.lastSeen).toBe(DATE);
   });
 
-  it("asks nothing for an item naming 3+ agents or for a project's own trending repo", async () => {
+  it("asks nothing for an item naming 3+ agents", async () => {
     const ask = stub({});
-    const trending: TrendingData = {
-      trendingFetchSuccess: true,
-      openrouter: EMPTY_OPENROUTER,
-      npm: EMPTY_NPM,
-      trendingRepos: [
-        {
-          fullName: "openai/codex",
-          description: "Codex CLI",
-          language: "Rust",
-          periodStars: 500,
-          totalStars: 1000,
-          forks: 10,
-          url: "https://github.com/openai/codex",
-        },
-      ],
-      searchRepos: [],
-    };
     const list = story("list", "Works with Claude Code, Codex and OpenCode");
-    const { news } = await newsFor([claudeCode, codex, opencode], { stories: [list], trending }, ask);
+    const { news } = await newsFor([claudeCode, codex, opencode], { stories: [list] }, ask);
     expect(ask).not.toHaveBeenCalled();
-    expect(titles(news, "codex")).toEqual(["openai/codex — Codex CLI"]);
     expect(titles(news, "claude-code")).toEqual([]);
   });
 

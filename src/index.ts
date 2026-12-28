@@ -125,7 +125,7 @@ import {
   type LabsFetchResult,
   type LabsState,
 } from "./sources/labs.ts";
-import { fetchTrendingData, type TrendingData } from "./trending/compose.ts";
+import { EMPTY_TRENDING, fetchTrendingData, type TrendingData } from "./trending/compose.ts";
 import { CONTEXT_DAYS } from "./trending/context.ts";
 import { fetchModelCatalogDaily, type ModelCatalog } from "./sources/openrouter.ts";
 import { fetchHnData, pageDescription, type HnData, type HnStory } from "./sources/hn.ts";
@@ -388,9 +388,7 @@ async function fetchAllData(
     ),
     // No fetcher here throws: each returns its empty value (fetchSuccess false) on a failure.
     Promise.all(LAB_SITES.map((site) => fetchSiteContent(site, labsState, dateStr))),
-    // Fetched every day — the agents report matches trending repos as news —
-    // but only reported weekly.
-    fetchTrendingData(weekly ? "weekly" : "daily", dateStr),
+    weekly ? fetchTrendingData(dateStr) : Promise.resolve(EMPTY_TRENDING),
     fetchHnData(hnShown),
     fetchArxivData(dateStr),
     fetchPolicyData(CONFIG.policy, now, dateStr),
@@ -651,9 +649,9 @@ async function main(): Promise<void> {
   // Agent news is matched against the other sources' data, so it waits for them.
   // Agents and tooling in one pass: an item naming 3+ of them is a compatibility list.
   const agentsProjects = [...AGENTS, ...TOOLING_REPOS];
-  const agentsSources = { stories: fresh, trending: trendingData };
+  const agentsSources = { stories: fresh };
   const dataProjects = DATA_SECTIONS.flatMap((s) => s.repos);
-  const dataSources = { stories: fresh, trending: trendingData, posts: newsPosts(posts, communityJudgment) };
+  const dataSources = { stories: fresh, posts: newsPosts(posts, communityJudgment) };
   // A story that names a project in passing is not its News (2026-11-09: "How I Fight AI Brain Fry"
   // under Claude Code and Codex): Jev is asked per (item, project) pair, both pools in one call.
   const about = await judgeNewsAbout(
@@ -674,8 +672,7 @@ async function main(): Promise<void> {
     const s = storyById.get(id);
     return s && storyAlso(s);
   };
-  const newsIds = (news: Map<string, NewsItem[]>) =>
-    new Set([...news.values()].flat().flatMap((n) => (n.id ? [n.id] : [])));
+  const newsIds = (news: Map<string, NewsItem[]>) => new Set([...news.values()].flat().map((n) => n.id));
   const agentsNewsRepeats = await dropSameDayNewsRepeats(
     fresh.filter((s) => newsIds(matchedProjectNews).has(s.id)),
     "agents",
@@ -683,7 +680,7 @@ async function main(): Promise<void> {
   );
   const withoutRepeats = (news: Map<string, NewsItem[]>, repeats: { id: string }[]) => {
     const ids = new Set(repeats.map((s) => s.id));
-    return new Map([...news].map(([k, items]) => [k, items.filter((n) => !n.id || !ids.has(n.id))]));
+    return new Map([...news].map(([k, items]) => [k, items.filter((n) => !ids.has(n.id))]));
   };
   addAlso(agentsNewsRepeats.of, storyLink);
   const projectNews = withoutRepeats(matchedProjectNews, agentsNewsRepeats.repeats);
@@ -766,7 +763,7 @@ async function main(): Promise<void> {
   // Spotted: the fresh stories whose link no project in either pool took as news and no lab post
   // the models page lists is, routed to their topic's page.
   const matchedIds = new Set(
-    [...matchedProjectNews.values(), ...matchedDataNews.values()].flat().flatMap((n) => (n.id ? [n.id] : [])),
+    [...matchedProjectNews.values(), ...matchedDataNews.values()].flat().map((n) => n.id),
   );
   const newsRepeatIds = new Set([...agentsNewsRepeats.repeats, ...dataNewsRepeats.repeats].map((s) => s.id));
   const shownNews = fresh.filter((s) => matchedIds.has(s.id) && !newsRepeatIds.has(s.id));
@@ -952,9 +949,7 @@ async function main(): Promise<void> {
         const byId = new Map(rows.map((r) => [r.id, r]));
         const pageIds = new Set([
           ...lineCheck.kept.filter((l) => l.page === page).map((l) => l.id),
-          ...sectionsOf(page).flatMap((s) =>
-            s.activities.flatMap((a) => a.news.flatMap((n) => (n.id ? [n.id] : []))),
-          ),
+          ...sectionsOf(page).flatMap((s) => s.activities.flatMap((a) => a.news.map((n) => n.id))),
           ...spottedOf(SPOTTED_OF_DATA_PAGE[page]).map((r) => r.id),
           ...discussion[page].map((r) => r.id),
         ]);
@@ -984,7 +979,7 @@ async function main(): Promise<void> {
   const matchedPostPage = new Map(
     [...matchedDataNews].flatMap(([projectId, items]) =>
       items.flatMap((n) =>
-        n.id?.startsWith("post:") ? [[n.id, dataPageOfProject.get(projectId)] as const] : [],
+        n.id.startsWith("post:") ? [[n.id, dataPageOfProject.get(projectId)] as const] : [],
       ),
     ),
   );
@@ -1106,7 +1101,7 @@ async function main(): Promise<void> {
     ...DATA_PAGE_IDS.flatMap((page) =>
       savedIds.has(page) ? spottedOf(SPOTTED_OF_DATA_PAGE[page]).map((r) => r.id) : [],
     ),
-    ...pageActivities.flatMap((a) => a.news.flatMap((n) => (n.id ? [n.id] : []))),
+    ...pageActivities.flatMap((a) => a.news.map((n) => n.id)),
   ]);
   // A banner line shows its story on every page: a later story on its event is a repeat (`dropShownRepeats`).
   const shownIds = [
@@ -1161,10 +1156,9 @@ async function main(): Promise<void> {
           ...pageActivities.flatMap((a) =>
             a.news.flatMap((n): Line[] => {
               const page = dataPageOfProject.get(a.config.id) ?? "ai-agents";
-              const s = n.id ? storyById.get(n.id) : undefined;
+              const s = storyById.get(n.id);
               if (s) return [storyLineOf(s, "project_news", page)];
-              // A feed post (`post:` id); a trending repo has no id and is never compared.
-              const p = n.id ? postById.get(n.id) : undefined;
+              const p = postById.get(n.id);
               return p
                 ? [
                     {
@@ -1369,7 +1363,6 @@ async function main(): Promise<void> {
     catalog: modelCatalog,
     // Read after buildModelsPage saved it, so today's rows count as new.
     modelsState: loadReportedState(MODELS_STATE_FILE),
-    trending: trendingData.trendingRepos,
     posts: communityData.posts,
     pageOfPost,
     policy: policyData.candidates ?? [],

@@ -5,7 +5,6 @@ import type { HotIssue } from "../../core/hot-issues.ts";
 import type { Story } from "../../spotted/pool.ts";
 import type { LabsFetchResult } from "../../sources/labs.ts";
 import type { ModelCatalog } from "../../sources/openrouter.ts";
-import type { TrendingRepo } from "../../trending/compose.ts";
 import type { Advisory } from "../../data/advisories.ts";
 import type { CommunityPost } from "../../data/community.ts";
 import type { PolicyItem } from "../../policy/items.ts";
@@ -80,16 +79,6 @@ const catalog: ModelCatalog = {
   stealth: [{ id: "openrouter/bunny", name: "Bunny Alpha", created: "2026-11-03", expires: "2026-11-20" }],
 };
 
-const trendingRepo: TrendingRepo = {
-  fullName: "someone/agent-kit",
-  description: "A kit for agents.",
-  language: "TypeScript",
-  periodStars: 300,
-  totalStars: 5000,
-  forks: 40,
-  url: "https://github.com/someone/agent-kit",
-};
-
 const post: CommunityPost = {
   id: "post:x",
   source: "DuckDB blog",
@@ -144,7 +133,6 @@ const sources: CandidateSources = {
   stories: [story],
   labs,
   catalog,
-  trending: [trendingRepo],
   posts: [post],
   pageOfPost: () => "data-stack",
   policy: [policyItem],
@@ -161,7 +149,6 @@ const nothing: CandidateSources = {
   stories: [],
   labs: [],
   catalog: null,
-  trending: [],
   posts: [],
   pageOfPost: () => "data-stack",
   policy: [],
@@ -273,15 +260,6 @@ describe("buildCandidates", () => {
         text: "",
       },
       {
-        page: "ai-agents",
-        kind: "trending-repo",
-        source: "GitHub Trending",
-        title: "someone/agent-kit",
-        url: "https://github.com/someone/agent-kit",
-        published: "2026-11-05",
-        text: "A kit for agents.",
-      },
-      {
         page: "data-stack",
         kind: "community-post",
         source: "DuckDB blog",
@@ -379,7 +357,7 @@ describe("buildCandidates", () => {
 
   it("gives every candidate the same seven fields, a story also its discussion, with no score, verdict or count", () => {
     const out = buildCandidates(sources);
-    expect(out).toHaveLength(12);
+    expect(out).toHaveLength(11);
     for (const c of out) {
       const fields = ["kind", "page", "published", "source", "text", "title", "url"];
       expect(Object.keys(c).sort()).toEqual(c.kind === "story" ? [...fields, "discussion"].sort() : fields);

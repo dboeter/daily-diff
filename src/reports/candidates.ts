@@ -12,7 +12,6 @@ import type { CommunityPost } from "../data/community.ts";
 import type { LabsFetchResult } from "../sources/labs.ts";
 import { newModelRows, type ModelCatalog } from "../sources/openrouter.ts";
 import type { ReportedState } from "../core/report-state.ts";
-import type { TrendingRepo } from "../trending/compose.ts";
 import type { Story } from "../spotted/pool.ts";
 import { SPOTTED } from "../core/strings.ts";
 import type { DataPageId } from "../core/config.ts";
@@ -30,8 +29,7 @@ export interface Candidate {
     | "vendor-note"
     | "open-action"
     | "advisory"
-    | "community-post"
-    | "trending-repo";
+    | "community-post";
   /** Human source name: a repo's full name, "Hacker News", a feed's name, "OpenRouter", a lab's site. */
   source: string;
   title: string;
@@ -76,7 +74,6 @@ export interface CandidateSources {
   catalog: ModelCatalog | null;
   /** The models page's state after its run (today's ids included): models an earlier page listed are left out. */
   modelsState: ReportedState | null;
-  trending: TrendingRepo[];
   posts: CommunityPost[];
   /** A community post's data page: its feed's (config `page`). */
   pageOfPost: (post: CommunityPost) => DataPageId;
@@ -88,7 +85,7 @@ export interface CandidateSources {
   actions: Record<string, VendorAction>;
   /** The data pages' new security advisories. */
   advisories: Advisory[];
-  /** The run's UTC date: a trending repo has no date of its own. */
+  /** The run's UTC date. */
   dateStr: string;
 }
 
@@ -175,15 +172,6 @@ export function buildCandidates(s: CandidateSources): Candidate[] {
       modelCandidate(m, textOf(m.description)),
     ),
     ...(s.catalog?.stealth ?? []).map((m) => modelCandidate(m, "")),
-    ...s.trending.map((r): Candidate => ({
-      page: "ai-agents",
-      kind: "trending-repo",
-      source: "GitHub Trending",
-      title: r.fullName,
-      url: r.url,
-      published: s.dateStr,
-      text: textOf(r.description),
-    })),
     ...s.posts.map((p): Candidate => ({
       page: s.pageOfPost(p),
       kind: "community-post",

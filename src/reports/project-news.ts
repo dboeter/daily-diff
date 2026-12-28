@@ -1,14 +1,14 @@
 /**
- * Matches already-fetched news items (community stories, GitHub Trending) to the
- * tracked projects they mention. Lab posts are not project news: they are the models page's
- * tracked items. Pure functions — no network I/O.
+ * Matches already-fetched news items (community stories, feed posts) to the tracked projects they
+ * mention. Lab posts are not project news: they are the models page's tracked items. Neither is a
+ * project's own place on GitHub Trending: from 2026-12-14 to 12-27 it filled 11 News bullets that said
+ * only that ("14 stars added today"), and Trends ranks the week's gains. Pure functions — no network I/O.
  */
 
 import type { RepoConfig } from "../core/github.ts";
 import { escapeRegex } from "../core/regex.ts";
 import { SPOTTED } from "../core/strings.ts";
 import { linkKey, type Story, type StorySource } from "../spotted/pool.ts";
-import type { TrendingData } from "../trending/compose.ts";
 import type { CommunityPost } from "../data/community.ts";
 
 export interface NewsItem {
@@ -17,8 +17,8 @@ export interface NewsItem {
   url: string;
   /** Short engagement/context line, e.g. "312 points, 95 comments". */
   detail: string;
-  /** A community story's id, so a story matched into a page counts as shown. */
-  id?: string;
+  /** The story's or post's id, so one matched into a page counts as shown. */
+  id: string;
   /** A community story's description: matching reads it, so the model must see it too. */
   description?: string;
   /** A community story Jev flagged as a security event (`Story.security`). */
@@ -28,7 +28,6 @@ export interface NewsItem {
 export interface NewsSources {
   /** The fresh community stories: HN, Lobste.rs, Dev.to. */
   stories?: Story[];
-  trending?: TrendingData;
   /** The data report's community feed posts (blogs, newsletters), already filtered to those no earlier report showed (`unshownPosts`). */
   posts?: CommunityPost[];
 }
@@ -40,7 +39,7 @@ export const postDetail = (p: Pick<CommunityPost, "kind" | "date">): string =>
 /**
  * A community story needs this to be a project's News; a story under it stays in the pool, where
  * Spotted's higher floor drops it. On 2026-11-15 three Show HN posts with 3 or 4 points were News.
- * Dev.to's equals its fetch minimum (`DEVTO_MIN_REACTIONS`). Posts and trending repos have no points.
+ * Dev.to's equals its fetch minimum (`DEVTO_MIN_REACTIONS`). Posts have no points.
  */
 export const NEWS_MIN_POINTS: Record<StorySource, number> = { hn: 10, lobsters: 5, devto: 15 };
 
@@ -63,7 +62,7 @@ export function agentTerms(cfg: RepoConfig): string[] {
  * Whole-word, case-insensitive matcher for an agent's terms. Spaces, hyphens
  * and slashes inside a term are interchangeable and optional, so "claude code"
  * matches "Claude Code", "claude-code" and "ClaudeCode", and "openai/codex"
- * matches "openai codex" (how trending repo names reach the matcher). The start
+ * matches "openai codex". The start
  * boundary also rejects a preceding "-" or "/", which keeps a term from
  * matching inside "raspberry-pi"; a following "-" is allowed, so
  * "Claude Code-powered" and "earendil-works" still match. "Raspberry Pi" is
@@ -83,8 +82,7 @@ export function agentMatcher(cfg: RepoConfig): RegExp {
 
 /**
  * Flatten the fetched sources into one list of candidate news items. `key`
- * dedupes them: a story's is its article's link (`linkKey`), so its copies on
- * other sources are one item; a trending repo's is its URL.
+ * dedupes them: the article's link (`linkKey`), so a story's copies on other sources are one item.
  */
 export function collectNewsItems(sources: NewsSources): { item: NewsItem; text: string; key: string }[] {
   const out: { item: NewsItem; text: string; key: string }[] = [];
@@ -123,27 +121,13 @@ export function collectNewsItems(sources: NewsSources): { item: NewsItem; text: 
       key: linkKey(p.url),
     });
   }
-
-  const trending = sources.trending;
-  for (const r of trending?.trendingRepos ?? []) {
-    out.push({
-      item: {
-        source: "GitHub Trending",
-        title: `${r.fullName}${r.description ? ` — ${r.description}` : ""}`,
-        url: r.url,
-        detail: `+${r.periodStars} stars ${trending?.period === "weekly" ? "this week" : "today"} on GitHub Trending`,
-      },
-      text: `${r.fullName.replace("/", " ")} ${r.description}`,
-      key: r.url,
-    });
-  }
   return out;
 }
 
 /**
  * An item naming more agents than this is a compatibility list ("works with
  * Claude Code, Codex, OpenCode…"), not news about any one of them. On
- * 2026-10-04 such trending repos took up most of every agent's news slots.
+ * 2026-10-04 such items took up most of every agent's news slots.
  */
 export const MAX_AGENTS_PER_ITEM = 2;
 
@@ -154,21 +138,14 @@ export const MAX_AGENTS_PER_ITEM = 2;
  */
 export const FIRST_NAMED = "first-named";
 
-/** A tracked project's matcher, and the URL of its own repo (the one trending repo that is its news). */
 interface ProjectMatcher {
   id: string;
   name: string;
   re: RegExp;
-  ownUrl: string;
 }
 
 const projectMatchers = (agents: RepoConfig[]): ProjectMatcher[] =>
-  agents.map((cfg) => ({
-    id: cfg.id,
-    name: cfg.name,
-    re: agentMatcher(cfg),
-    ownUrl: `https://github.com/${cfg.repo}`.toLowerCase(),
-  }));
+  agents.map((cfg) => ({ id: cfg.id, name: cfg.name, re: agentMatcher(cfg) }));
 
 /**
  * Each news item with the projects it names, minus the items with none and, outside FIRST_NAMED,
@@ -180,9 +157,7 @@ function itemsWithHits(
   maxPerItem: number | typeof FIRST_NAMED,
 ): { item: NewsItem; text: string; key: string; hits: ProjectMatcher[] }[] {
   return collectNewsItems(sources).flatMap(({ item, text, key }) => {
-    const hits = matchers.filter((m) =>
-      item.source === "GitHub Trending" ? item.url.toLowerCase() === m.ownUrl : m.re.test(text),
-    );
+    const hits = matchers.filter((m) => m.re.test(text));
     if (hits.length === 0 || (maxPerItem !== FIRST_NAMED && hits.length > maxPerItem)) return [];
     return [{ item, text, key, hits }];
   });
@@ -205,26 +180,23 @@ export const aboutPairId = (itemId: string, projectId: string): string => `${ite
 
 /**
  * Every (community story or feed post, project it names) pair `matchProjectNews` could list, each
- * project of a FIRST_NAMED item too (a later one takes the item when the first is rejected). A
- * GitHub Trending repo is not asked: it is matched only as the project's own repo.
+ * project of a FIRST_NAMED item too (a later one takes the item when the first is rejected).
  */
 export function aboutPairs(
   agents: RepoConfig[],
   sources: NewsSources,
   maxPerItem: number | typeof FIRST_NAMED = MAX_AGENTS_PER_ITEM,
 ): AboutPair[] {
-  return itemsWithHits(projectMatchers(agents), sources, maxPerItem).flatMap(({ item, hits }) => {
-    const itemId = item.id;
-    if (item.source === "GitHub Trending" || itemId === undefined) return [];
-    return hits.map((m) => ({
-      id: aboutPairId(itemId, m.id),
-      itemId,
+  return itemsWithHits(projectMatchers(agents), sources, maxPerItem).flatMap(({ item, hits }) =>
+    hits.map((m) => ({
+      id: aboutPairId(item.id, m.id),
+      itemId: item.id,
       projectId: m.id,
       title: item.title,
       ...(item.description ? { description: item.description } : {}),
       project: m.name,
-    }));
-  });
+    })),
+  );
 }
 
 /**
@@ -234,14 +206,8 @@ export function aboutPairs(
  * under one, however many it names. A project whose pair (`aboutPairId`) is in `notAbout` (Jev
  * judged the item only names it in passing) does not get it; an item no project gets stays
  * unclaimed, so it can be a Spotted row. Items keep source order (community stories, then
- * trending), each `key` once: the first copy listed under a project claims it, so a copy whose title
+ * posts), each `key` once: the first copy listed under a project claims it, so a copy whose title
  * names no project, or only projects whose lists are full, leaves the article to another copy.
- *
- * A GitHub Trending repo is news only for the project whose own repo it is:
- * trending there is a daily event. A third-party repo naming a project is not
- * (on 2026-10-19 vakandi/opencode-rust, vastsa/PI-Desktop and three more made
- * 10 of 16 agents "active"), and GitHub Search results never are: the topic
- * queries sort by stars, so they return the same large repos every day.
  */
 export function matchProjectNews(
   agents: RepoConfig[],
@@ -258,8 +224,7 @@ export function matchProjectNews(
     maxPerItem,
   )) {
     if (claimed.has(key)) continue;
-    const itemId = item.id;
-    const hits = itemId === undefined ? named : named.filter((m) => !notAbout.has(aboutPairId(itemId, m.id)));
+    const hits = named.filter((m) => !notAbout.has(aboutPairId(item.id, m.id)));
     if (maxPerItem === FIRST_NAMED) hits.sort((a, b) => text.search(a.re) - text.search(b.re));
     const open = hits
       .flatMap(({ id }) => {

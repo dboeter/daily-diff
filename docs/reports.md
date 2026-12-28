@@ -22,7 +22,7 @@ Code decides what is new and renders tables; the LLM writes prose and summaries.
 
 [README](../README.md#what-it-tracks) lists tracked repos, generated from `config.yml`.
 
-Each tracked repo is covered by stable releases of the last 24h (prereleases only counted, unless the project never shipped a stable release), hot issues (open, gained 20+ comments or 10+ with a regression/security label since the previous day; at most 2, shown once without counts) and news (a community story or its own GitHub Trending entry naming it; stories naming 3+ agents are skipped, and Jev checks the story is about the project). Projects with none appear in one "Quiet today" line. No repo is added automatically; a config edit is required.
+Each tracked repo is covered by stable releases of the last 24h (prereleases only counted, unless the project never shipped a stable release), hot issues (open, gained 20+ comments or 10+ with a regression/security label since the previous day; at most 2, shown once without counts) and news (a community story naming it; stories naming 3+ agents are skipped, and Jev checks the story is about the project). Projects with none appear in one "Quiet today" line. No repo is added automatically; a config edit is required.
 
 The data repos add a **Releases this week** table of stable releases from the last 7 days, each shown once. Databricks and Snowflake repos are on Data Platforms; `data_stack` repos on Data Stack.
 
@@ -31,7 +31,7 @@ The data repos add a **Releases this week** table of stable releases from the la
 | Source | Used for |
 | --- | --- |
 | [GitHub API](https://github.com) | Stable releases and hot issues of tracked repos |
-| [GitHub Trending](https://github.com/trending) + Search API, [OpenRouter](https://openrouter.ai/apps) apps, npm registry | Trends' agent and data tables; daily Trending also feeds project news |
+| [GitHub Trending](https://github.com/trending) + Search API, [OpenRouter](https://openrouter.ai/apps) apps, npm registry | Trends' agent and data tables |
 | [Hacker News](https://github.com/HackerNews/API), [Lobste.rs](https://lobste.rs), [Dev.to](https://dev.to) | Project news, Spotted, Trends' Most discussed |
 | Anthropic, OpenAI, Google DeepMind sitemaps, [Claude changelog](https://claude.com/changelog) feed and Meta AI blog index | Lab announcements (new URL = new post) |
 | [OpenRouter](https://openrouter.ai) models API and rankings, [Hugging Face](https://huggingface.co) Hub API | New and stealth models (daily); token usage and trending models (weekly) |

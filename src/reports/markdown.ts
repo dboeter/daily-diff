@@ -241,8 +241,7 @@ function withHotIssueLinks(section: string, g: ProjectGroup): string {
 function withNewsLinks(section: string, g: ProjectGroup): string {
   const a = projectOf(section, g);
   return (a?.news ?? []).reduce((text, n) => {
-    // A trending repo's title is "owner/repo — description": the repo names the link.
-    const label = (n.source === "GitHub Trending" ? n.title.split(" — ")[0]! : n.title).replace(/[[\]]/g, "");
+    const label = n.title.replace(/[[\]]/g, "");
     // Bare: not a Markdown link's text or target, an autolink or code, and not the start of a longer
     // URL ("x.html" continues "x"). A URL in plain parentheses is bare too.
     const bare = new RegExp(`(?<![[<\`]|\\]\\()${escapeRegex(n.url)}(?![\\w/?#=&%\`-]|\\.\\w)`, "g");
@@ -737,13 +736,12 @@ export function unconfirmedClaims(rows: StoryRow[], groups: ProjectGroup[]): NoH
 /**
  * The community stories matched as a project's News that show only a title: the lead agents
  * Highlight of 2026-11-09, "Goldman Sachs is pulling Claude Code from its bankers and traders",
- * was one. A news item without an `id` is the project's own repo on GitHub Trending, whose
- * title is the project's name.
+ * was one.
  */
 export function titleOnlyNews(groups: ProjectGroup[]): NoHighlightRow[] {
   return groups
     .flatMap((g) => g.activities.flatMap((a) => a.news))
-    .filter((n) => n.id !== undefined && !n.description?.trim())
+    .filter((n) => !n.description?.trim())
     .map((n) => ({ name: n.title, url: n.url, story: true }));
 }
 

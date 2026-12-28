@@ -52,7 +52,7 @@ A digest generator for data & AI, in two equal halves: it turns releases, vendor
 
 **Hot Issue**: an open issue on a Tracked Project's repo with real engagement (comments plus 👍), or less on a regression or security issue, however old; counted without bots and bare slash commands; shown once. _Avoid_: Popular issue.
 
-**News Item**: a community story or Community Feed post naming a Tracked Project that Jev judges is about it (not a passing mention), or a Tracked Project's own repo on GitHub Trending. Lab posts are not News Items. _Avoid_: Mention.
+**News Item**: a community story or Community Feed post naming a Tracked Project that Jev judges is about it (not a passing mention). Lab posts and a project's place on GitHub Trending are not News Items. _Avoid_: Mention.
 
 **News Match**: the link between a News Item and the Tracked Project it names. _Avoid_: Match (bare).
 

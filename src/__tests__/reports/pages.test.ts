@@ -710,18 +710,10 @@ describe("buildAgentsReport", () => {
         detail: "600 points",
         id: "hn:1",
       },
-      // The project's own repo on GitHub Trending is no story: its name would match every bullet on the project.
-      {
-        source: "GitHub Trending",
-        title: "Codex",
-        url: "https://github.com/org/codex",
-        detail: "+500 stars today",
-      },
     ];
     const report = await build(g, NO_SPOTTED);
     const prompt = generateBody.mock.calls[0]![0] as string;
     expect(prompt).toContain(`only a title, no description: no Highlight for them. "${title}"`);
-    expect(prompt).not.toContain('"Codex"');
     expect(report.content).not.toContain("- Goldman Sachs is pulling");
     expect(report.content).toContain("- Codex shipped v1.");
   });

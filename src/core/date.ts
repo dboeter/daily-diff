@@ -56,9 +56,8 @@ export function weekdayOf(dateStr: string): number {
 
 /**
  * The Trends page (WEEKLY_REPORT_IDS, strings.ts) runs weekly, not daily — both
- * the fetch and the report, except that Trending is still fetched daily for
- * news matching. Its Research and Most discussed sections read what the daily
- * runs saved (the research state, the Spotted log). Sampled over September
+ * the fetch and the report. Its Research and Most discussed sections read what the
+ * daily runs saved (the research state, the Spotted log). Sampled over September
  * 2026, the daily reports mostly repeated themselves: 54% of trending links
  * and 45% of community links were in the previous day's report, and the HF
  * list (ranked by cumulative downloads) carried over 90.5% of its models.

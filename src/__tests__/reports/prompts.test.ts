@@ -164,7 +164,9 @@ describe("hasActivity", () => {
     expect(hasActivity(makeActivity({ previews: [{ ...release, prerelease: true }] }))).toBe(true);
     expect(hasActivity(makeActivity({ hotIssues: [{ ...makeItem(), gain: 12 }] }))).toBe(true);
     expect(
-      hasActivity(makeActivity({ news: [{ source: "Hacker News", title: "t", url: "u", detail: "d" }] })),
+      hasActivity(
+        makeActivity({ news: [{ id: "hn:1", source: "Hacker News", title: "t", url: "u", detail: "d" }] }),
+      ),
     ).toBe(true);
   });
 });
@@ -176,8 +178,15 @@ describe("buildProjectDigestPrompt", () => {
       [
         makeActivity({
           news: [
-            { source: "Hacker News", title: "Limits merging", url: "https://hn/2", detail: "40 points" },
             {
+              id: "hn:2",
+              source: "Hacker News",
+              title: "Limits merging",
+              url: "https://hn/2",
+              detail: "40 points",
+            },
+            {
+              id: "hn:3",
               source: "Hacker News",
               title: "TestTool 2",
               url: "https://hn/3",
@@ -201,7 +210,15 @@ describe("buildProjectDigestPrompt", () => {
         makeActivity({
           releases: [release],
           hotIssues: [{ ...makeItem({ title: "Crash on start" }), gain: 14 }],
-          news: [{ source: "Hacker News", title: "TestTool 1.0", url: "https://hn/1", detail: "9 points" }],
+          news: [
+            {
+              id: "hn:1",
+              source: "Hacker News",
+              title: "TestTool 1.0",
+              url: "https://hn/1",
+              detail: "9 points",
+            },
+          ],
         }),
       ],
       scope,

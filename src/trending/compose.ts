@@ -1,7 +1,6 @@
 /**
- * The Trends page's data and composition: GitHub Trending (daily, for agent
- * news; weekly for the Trends page) and the agent and data topic search (weekly), plus OpenRouter
- * app/model popularity and npm coding-agent downloads on the weekly run, and
+ * The Trends page's data and composition, for the weekly run: GitHub Trending, the agent and data
+ * topic search, OpenRouter app/model popularity and npm coding-agent downloads, and
  * `composeTrendingReport`, which classifies, ranks, matches and selects the page's rows.
  */
 
@@ -52,7 +51,7 @@ export interface TrendingRepo {
   fullName: string;
   description: string;
   language: string;
-  /** Stars gained in the scraped period: today, or this week on the weekly run. */
+  /** Stars gained this week, as the trending page counts them. */
   periodStars: number;
   totalStars: number;
   forks: number;
@@ -74,16 +73,12 @@ export interface SearchRepo {
 export interface TrendingData {
   trendingRepos: TrendingRepo[];
   searchRepos: SearchRepo[];
-  /** False when every topic search failed; absent on daily runs (no search) and in old fixtures. */
+  /** False when every topic search failed; absent in old fixtures. */
   searchFetchSuccess?: boolean;
   trendingFetchSuccess: boolean;
-  /** The trending page's window, which `periodStars` counts over; absent in old fixtures. */
-  period?: TrendingPeriod;
-  /** Weekly run only; EMPTY_OPENROUTER on daily runs. */
   openrouter: OpenRouterData;
-  /** Weekly run only; EMPTY_NPM on daily runs. */
   npm: NpmData;
-  /** Ranked and selected report rows; weekly run only, undefined on daily runs or when ranking failed. */
+  /** Ranked and selected report rows; undefined when nothing was fetched or ranking failed. */
   report?: TrendingReportData;
 }
 
@@ -168,10 +163,7 @@ export const DATA_SEARCH_TOPICS = [
 ] as const;
 export type SearchTopic = (typeof SEARCH_TOPICS)[number] | (typeof DATA_SEARCH_TOPICS)[number];
 
-/**
- * Repos active this week: pushed within this many days. Daily (agent news) and
- * weekly alike, so not tied to the weekly star-gain window.
- */
+/** Repos active this week: pushed within this many days. */
 const SEARCH_PUSHED_DAYS = 7;
 
 /**
@@ -249,12 +241,10 @@ export function parseTrendingHtml(html: string): TrendingRepo[] {
   return repos;
 }
 
-async function fetchGitHubTrending(
-  period: TrendingPeriod,
-): Promise<{ repos: TrendingRepo[]; success: boolean }> {
+async function fetchGitHubTrending(): Promise<{ repos: TrendingRepo[]; success: boolean }> {
   try {
     // fetchOk: its timeout and its one retry (the page answered 504 on 2026-11-09).
-    const resp = await fetchOk(`https://github.com/trending?since=${period}&spoken_language_code=`, {
+    const resp = await fetchOk("https://github.com/trending?since=weekly&spoken_language_code=", {
       headers: {
         "User-Agent": "Mozilla/5.0 (compatible; daily-diff/1.0)",
         Accept: "text/html",
@@ -305,14 +295,13 @@ interface SearchQuery {
 }
 
 /**
- * Weekly only: per agent topic, repos created since `createdSince` with
+ * Per agent topic, repos created since `createdSince` with
  * NEW_REPO_MIN_STARS (the Radar's new agents) and repos pushed since
  * `pushedSince` with MIN_STARS, every page (the category
  * tables' pool, wide enough that a mid-size repo with a big week is in it); per
  * data topic the pushed query only (`DATA_SEARCH_TOPICS`).
  * Sorted by total stars, the pushed query alone is an all-time leaderboard: it
- * needs the second query for new repos and the star gain to rank. Not daily:
- * search results stopped counting as agent news on 2026-10-19 (`matchProjectNews`).
+ * needs the second query for new repos and the star gain to rank.
  */
 export async function searchTopicRepos(
   pushedSince: string,
@@ -396,16 +385,10 @@ export async function searchTopicRepos(
 // Export
 // ---------------------------------------------------------------------------
 
-/**
- * "daily" feeds the agents report's news matching; "weekly" (on the weekly run)
- * also feeds the trending report, which would otherwise summarize one day's list.
- */
-export type TrendingPeriod = "daily" | "weekly";
-
 /** Never throws: a failure is an empty result with `trendingFetchSuccess: false`. */
-export async function fetchTrendingData(period: TrendingPeriod, dateStr: string): Promise<TrendingData> {
+export async function fetchTrendingData(dateStr: string): Promise<TrendingData> {
   try {
-    return await fetchTrending(period, dateStr);
+    return await fetchTrending(dateStr);
   } catch (err) {
     console.error(`  [trending] fetch failed: ${err}`);
     return EMPTY_TRENDING;
@@ -420,30 +403,27 @@ export const EMPTY_TRENDING: TrendingData = {
   npm: EMPTY_NPM,
 };
 
-async function fetchTrending(period: TrendingPeriod, dateStr: string): Promise<TrendingData> {
+async function fetchTrending(dateStr: string): Promise<TrendingData> {
   const daysAgo = (n: number) => new Date(nowMs() - n * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  const weekly = period === "weekly";
 
   const [{ repos: trendingRepos, success }, search, openrouter, npm] = await Promise.all([
-    fetchGitHubTrending(period),
-    weekly ? searchTopicRepos(daysAgo(SEARCH_PUSHED_DAYS), daysAgo(NEW_REPO_DAYS)) : undefined,
-    weekly ? fetchOpenRouterData().catch((): OpenRouterData => EMPTY_OPENROUTER) : EMPTY_OPENROUTER,
-    weekly ? fetchNpmData().catch((): NpmData => EMPTY_NPM) : EMPTY_NPM,
+    fetchGitHubTrending(),
+    searchTopicRepos(daysAgo(SEARCH_PUSHED_DAYS), daysAgo(NEW_REPO_DAYS)),
+    fetchOpenRouterData().catch((): OpenRouterData => EMPTY_OPENROUTER),
+    fetchNpmData().catch((): NpmData => EMPTY_NPM),
   ]);
 
   const data: TrendingData = {
     trendingRepos,
-    searchRepos: search?.repos ?? [],
-    ...(search && { searchFetchSuccess: search.success }),
+    searchRepos: search.repos,
+    searchFetchSuccess: search.success,
     trendingFetchSuccess: success,
-    period,
     openrouter,
     npm,
   };
-  if (!weekly || !hasTrendingData(data)) return data;
+  if (!hasTrendingData(data)) return data;
 
-  // Caught here, not by fetchTrendingData's catch-all, which would also wipe
-  // trendingRepos, Monday's agent news.
+  // Caught here, not by fetchTrendingData's catch-all, which would also wipe the OpenRouter data.
   try {
     return { ...data, report: await composeTrendingReport(data, dateStr) };
   } catch (err) {

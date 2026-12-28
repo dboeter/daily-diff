@@ -243,7 +243,7 @@ export function attachAlso(also: ReadonlyMap<string, AlsoLink[]>, targets: AlsoT
     const ids = [
       ...[...a.releases, ...a.previews].map((r) => `release:${a.config.repo}@${r.tag_name}`),
       ...a.hotIssues.map((i) => `issue:${a.config.repo}#${i.number}`),
-      ...a.news.flatMap((n) => (n.id ? [n.id] : [])),
+      ...a.news.map((n) => n.id),
     ];
     for (const id of new Set(ids)) add(a, id);
     // A Releases this week row is no section's: its own.
