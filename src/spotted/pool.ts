@@ -177,7 +177,7 @@ export interface LoggedStory {
   lastSeen: string; // UTC date
   shown?: string; // UTC date a page first showed it
   cut?: string; // UTC date Spotted's per-source cap alone left it out: next day's pool takes it again
-  repeat?: string; // UTC date the same-event check dropped it: never a Most discussed row
+  repeat?: string; // UTC date the same-event check dropped it: out of later pools (`isFresh`), never a Most discussed row
 }
 
 export type SpottedLog = ItemsFile<LoggedStory>;
@@ -199,22 +199,29 @@ export function saveSpottedLog(log: SpottedLog, file = SPOTTED_LOG_FILE): void {
   saveItemsFile(log, file);
 }
 
-/** A page showed it on an earlier day: what a page shows today, a same-day re-run shows again. */
-const shownEarlier = (shown: string | undefined, dateStr: string): boolean =>
-  shown !== undefined && shown !== dateStr;
+/** On an earlier day: what today's pages show or drop, a same-day re-run judges again. */
+const isEarlier = (day: string | undefined, dateStr: string): boolean => day !== undefined && day !== dateStr;
 
 /**
- * Whether a story is in today's pool: no page showed it, or another copy of its
- * link (`linkKey`, any source), on an earlier day. A link shown today keeps all
- * its copies in for a same-day re-run, which claims it again.
+ * An earlier day's digest told it: a page showed it, or the same-event check dropped it for a line a page
+ * showed. Once that line was too old to be compared (two published days for a Tracked line), a dropped story
+ * came back as news: the release of Claude 5.6, told on 2026-12-22, was AI Models' first Highlight on the 25th.
+ */
+const toldEarlier = (e: LoggedStory | undefined, dateStr: string): boolean =>
+  isEarlier(e?.shown, dateStr) || isEarlier(e?.repeat, dateStr);
+
+/**
+ * Whether a story is in today's pool: no digest told it, or another copy of its link (`linkKey`, any
+ * source), on an earlier day (`toldEarlier`). A link shown today keeps all its copies in for a same-day
+ * re-run, which claims it again.
  */
 export function isFresh(log: SpottedLog, dateStr: string): (story: Pick<Story, "id" | "url">) => boolean {
-  const shownLinks = new Set(
+  const toldLinks = new Set(
     Object.values(log.items)
-      .filter((e) => shownEarlier(e.shown, dateStr))
+      .filter((e) => toldEarlier(e, dateStr))
       .map((e) => linkKey(e.url)),
   );
-  return (s) => !shownEarlier(log.items[s.id]?.shown, dateStr) && !shownLinks.has(linkKey(s.url));
+  return (s) => !toldEarlier(log.items[s.id], dateStr) && !toldLinks.has(linkKey(s.url));
 }
 
 /**
@@ -701,7 +708,7 @@ export function mostDiscussed(
   const taken = new Set([
     ...showing.map((s) => linkKey(s.url)),
     ...Object.values(log.items)
-      .filter((e) => shownEarlier(e.shown, dateStr))
+      .filter((e) => isEarlier(e.shown, dateStr))
       .map((e) => linkKey(e.url)),
   ]);
   const week = Object.entries(log.items)
@@ -709,7 +716,7 @@ export function mostDiscussed(
       ([id, e]) =>
         e.firstSeen >= since &&
         e.firstSeen < dateStr &&
-        !shownEarlier(e.shown, dateStr) &&
+        !isEarlier(e.shown, dateStr) &&
         !showingIds.has(id) &&
         e.comments >= MOST_DISCUSSED_MIN_COMMENTS[e.source] &&
         e.points >= SPOTTED_MIN_POINTS[e.source] &&

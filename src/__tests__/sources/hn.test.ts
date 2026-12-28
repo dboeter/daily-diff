@@ -394,6 +394,15 @@ describe("fetchHnData descriptions", () => {
       expect(await textsOf("Goodbye, Anthropic", SLOGAN)).toEqual([SLOGAN, undefined]);
     });
 
+    // Willison's review of Claude 5.6 was summed up as the release alone on 2026-12-28: his point starts right
+    // after the words his blog's software kept.
+    it("comes with the opening when it is only the article's first words", async () => {
+      const cut = "Mistral AI unveils Mistral 5 Nano and Flash, two ultra-effi…";
+      expect(await textsOf("Mistral 5 Nano (AI)", cut)).toEqual([cut, LEDE]);
+      expect(await textsOf("Show HN: Mistral 5 Nano (AI)", cut)).toEqual([cut, undefined]);
+      expect(await textsOf("Mistral 5 Nano (AI)", LEDE)).toEqual([LEDE, undefined]);
+    });
+
     it("gets no longer read of a GitHub repo, whose README opens with badges and links", async () => {
       const repo = "https://github.com/mistralai/mistral-5";
       expect(await textsOf("Mistral 5 Nano (AI)", "One line.", 200_000, repo)).toEqual([

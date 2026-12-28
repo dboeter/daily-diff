@@ -145,6 +145,22 @@ describe("freshStories", () => {
       unlogged.id,
     ]);
   });
+
+  // The release of Claude 5.6 was told on 22 December 2026, and its announcement dropped as a repeat of it that day
+  // and the next two. On the 25th, with that line out of the comparison, it was the first Highlight of AI Models.
+  it("drops a story that was a repeat on an earlier day, and other copies of its link, but not today's repeats", () => {
+    const url = "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6";
+    const release = story("1", "hn", 1292, { url });
+    const copy = story("x", "lobsters", 20, { url: `${url}/` });
+    const today = story("2");
+    const log: SpottedLog = {
+      items: {
+        [release.id]: logged(release, { repeat: "2026-10-21" }),
+        [today.id]: logged(today, { repeat: DATE }),
+      },
+    };
+    expect(freshStories([release, copy, today], log, DATE).map((s) => s.id)).toEqual([today.id]);
+  });
 });
 
 describe("linkKey", () => {
