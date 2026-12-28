@@ -129,6 +129,12 @@ describe("isMakerPage", () => {
     ["https://www.anthropic.com/claude-opus-5-6", true],
     ["https://api-docs.deepseek.com/zh-cn/updates/", true],
     ["https://mistral.ai/news/mistral-5/", true],
+    // Makers' pages on Hacker News in December 2026 that the list missed.
+    ["https://docs.cloud.google.com/gemini/platform/models/gemini/helium", true],
+    ["https://aistudio.google.com/docs/whats-new-gemini-helium", true],
+    ["https://www.primeintellect.ai/pretraining", true],
+    ["https://hy.tencent.ai/research/hymath?langVersion=en", true],
+    ["https://thinkingmachines.ai/news/inkling-interaction/", true],
     ["https://notmistral.ai/news", false],
     ["https://openrouter.ai/mistralai/mistral-5-flash", false],
     ["not a url", false],

@@ -143,16 +143,20 @@ const SITE_CONFIGS: Record<LabSite, SiteConfig> = {
 };
 
 /**
- * Sites, subdomains included, on which the makers of listed models publish. A maker that is missing
- * only loses `isMakerPage`'s precedence over its OpenRouter listing.
+ * Sites, subdomains included, on which the makers of listed models publish. The page of a maker that is
+ * missing can go as a repeat of its OpenRouter listing, and the daily edition calls it a report.
  */
 const MAKER_SITES = [
   "anthropic.com",
   "claude.com",
   "openai.com",
   "blog.google",
+  "googleblog.com",
   "deepmind.google",
+  "gemini.google",
   "ai.google.dev",
+  "aistudio.google.com",
+  "cloud.google.com",
   "meta.ai",
   "ai.meta.com",
   "mistral.ai",
@@ -164,6 +168,9 @@ const MAKER_SITES = [
   "minimax.io",
   "z.ai",
   "x.ai",
+  "tencent.ai",
+  "primeintellect.ai",
+  "thinkingmachines.ai",
 ];
 
 /** Whether a link is a model maker's own page (`mistral.ai/news/…`, `api-docs.deepseek.com/…`). */
