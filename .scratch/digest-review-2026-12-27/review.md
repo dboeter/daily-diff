@@ -11,7 +11,7 @@ The fixes are on the branch `fix/digest-review-2026-12-27`, under the Roadbook t
 | Finding | Change                                                                                                                                                                    | Ticket     |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
 | 1       | The message asks whether the edition was useful, and the answer lands on the day's issue. The webhook is the maintainer's to create                                       | T-408      |
-| 2       | Jev names the line a story repeats, and a second question sets the two side by side; a story with news of its own, or with an unsure answer, stays on the page            | T-405      |
+| 2       | Jev names the line a story repeats, and a second question sets the two side by side; a story that repeats no named line, or has news of its own, stays on the page          | T-405      |
 | 3       | Anthropic's launch pages and the Claude changelog are read; a lab's own page wins over a price listing; a changed default comes with its exceptions and the way back      | T-405, 406 |
 | 4       | An alert quotes who is affected and what to do from its source, or says that the source gives no step or was not read                                                     | T-407      |
 | 5       | Monday's edition opens with the Weekly Diff's first story; dated actions return 60, 30 and 3 days ahead                                                                   | T-408      |
@@ -26,8 +26,8 @@ The fixes are on the branch `fix/digest-review-2026-12-27`, under the Roadbook t
 
 Tried on 28 December with the real models:
 
-- **Jev, the same-event questions (finding 2).** The five wrongly merged stories stay on the page, and so does the most-voted one. Of the eight right merges tried, six still drop. Two analyses now stay, because the second question finds news of their own: Raschka's "Mistral 5 Architecture Notes" and Willison on Claude 5.6. The answers are the test's fixture, `src/__tests__/fixtures/same-event-2026-12.json`.
-- **Jev, the alert questions (finding 4).** The Redis alert quotes replacing the package signing key, the skills.sh alert removing the skills that came from the attacker's host.
+- **Jev, the same-event questions (finding 2).** The five wrongly merged stories stay on the page, and so does the most-voted one. Of the other nine merges of a day, five were a maker's page merged into a price listing, and those stay now (finding 3). Two of the last four still drop. The other two, Raschka's "Mistral 5 Architecture Notes" and Willison on Claude 5.6, now stay, because the second question finds news of their own. Four repeats of an earlier day's story still drop. The answers are the test's fixture, `src/__tests__/fixtures/same-event-2026-12.json`.
+- **Jev, the alert questions (finding 4).** The Redis alert quotes replacing the package signing key, the skills.sh alert removing the skills installed from a surge.sh host.
 - **The daily model.** The morning edition for nine December days, and the whole run of 17 and 22 December replayed on recorded data.
 - **Claude Opus.** The Weekly Diff of 21 December, with the prompt before its last change: that article left out all EU and Dutch policy, so the prompt now asks for a section on it.
 - **The feeds.** Every feed answers GitHub's runners except Politico Europe, which refuses with a 403.
