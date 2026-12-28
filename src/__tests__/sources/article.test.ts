@@ -3,52 +3,67 @@ import { parseArticle } from "../../sources/article.ts";
 
 describe("the page's own title", () => {
   const LOGO = '<header><h1><a href="/">Redis</a></h1></header>';
+  const LONG_NAME = "Microsoft Security Response Center";
+  const siteName = (name: string) => `<meta property="og:site_name" content="${name}">`;
   const titleOf = (title: string, body: string) =>
     parseArticle(`<title>${title}</title><body>${body}<p>Update to the new version.</p></body>`).title;
 
   it.each([
-    ["with the heading under it", `${LOGO}<h1>Redis 8.2.3 fixes a flaw</h1>`, "Redis 8.2.3 fixes a flaw"],
-    ["as the only <h1>", LOGO, "Redis 8.2.3 fixes a flaw | Redis"],
-  ])("is not a logo %s", (_name, body, expected) => {
-    expect(titleOf("Redis 8.2.3 fixes a flaw | Redis", body)).toBe(expected);
-  });
-
-  const LONG_NAME = "Microsoft Security Response Center";
-  it.each([
-    ["a name that is the shorter part", "Redis | Security incident: development systems", LOGO],
+    ["a logo with the title's first word", "Redis 8.2.3 fixes a flaw | Redis", LOGO],
     [
-      "a longer name that the page gives its site",
+      "a logo above the heading",
+      "Redis 8.2.3 fixes a flaw | Redis",
+      `${LOGO}<h1>Redis 8.2.3 fixes a flaw</h1>`,
+    ],
+    ["a name in front, the shorter part", "Redis | Security incident: development systems", LOGO],
+    [
+      "a longer name in front that the page gives its site",
       `${LONG_NAME} | CVE-2026-1234`,
-      `<meta property="og:site_name" content="${LONG_NAME}"><h1>${LONG_NAME}</h1>`,
+      `${siteName(LONG_NAME)}<h1>${LONG_NAME}</h1>`,
     ],
     [
-      "a longer name above the article's own heading",
+      "a longer name in front, with the article's heading under the logo",
       `${LONG_NAME} | CVE-2026-1234`,
       `<h1>${LONG_NAME}</h1><h2>CVE-2026-1234</h2>`,
     ],
-  ])("is not a logo when the site puts its name first: %s", (_name, title, body) => {
+    [
+      "a longer name in front, with the article's heading above the footer",
+      `${LONG_NAME} | CVE-2026-1234`,
+      `<h1>CVE-2026-1234</h1><footer><h1>${LONG_NAME}</h1></footer>`,
+    ],
+  ])("is not the site's name: %s", (_name, title, body) => {
     expect(titleOf(title, body)).toBe(title);
   });
 
   it.each([
     [
-      "stands in a <header>",
-      "| Vals AI",
-      "<article><header><h1>Built by hand, layer by layer</h1></header></article>",
+      "in a <header>",
+      "A model by hand | Vals AI",
+      "<article><header><h1>A model by hand</h1></header></article>",
     ],
-    ["is the page's second <h1>", "— LessWrong", "<h1>248</h1><h1>Built by hand, layer by layer</h1>"],
-    ["is an <h2> under the logo", "| Vals AI", "<h1>Vals AI</h1><h2>Built by hand, layer by layer</h2>"],
-  ])("ends where the heading does when that %s", (_name, site, body) => {
-    expect(titleOf(`Built by hand, layer by layer ${site}`, body)).toBe("Built by hand, layer by layer");
+    ["the page's second <h1>", "A model by hand — LessWrong", "<h1>248</h1><h1>A model by hand</h1>"],
+    ["with the name stuck to it", "A model by hand- Google Blog", "<h1>A model by hand</h1>"],
+  ])("ends where the heading does: %s", (_name, title, body) => {
+    expect(titleOf(title, body)).toBe("A model by hand");
   });
 
-  it("ends before a site's name that is stuck to it", () => {
-    const heading = "How Google builds an AI platform with ADK and MCP";
-    expect(titleOf(`${heading}- Google Developers Blog`, `<h1>${heading}</h1>`)).toBe(heading);
+  it("ends where the name begins that the page gives its site, with a logo of that name too", () => {
+    const body = `${siteName("Redis")}${LOGO}<h1>Redis 8.2.3 fixes a flaw</h1>`;
+    expect(titleOf("Redis 8.2.3 fixes a flaw | Redis", body)).toBe("Redis 8.2.3 fixes a flaw");
   });
 
-  it("keeps a subtitle that the heading leaves out", () => {
-    const title = "AI writes a public internet every 15 days: comparing the volumes";
-    expect(titleOf(title, "<h1>AI writes a public internet every 15 days</h1>")).toBe(title);
+  it.each([
+    [
+      "the <h1> leaves it out",
+      "AI writes a public internet every 15 days: comparing the volumes",
+      "<h1>AI writes a public internet every 15 days</h1>",
+    ],
+    [
+      "an <h2> leaves it out",
+      "Claude Code 2.0 rollout - what went wrong",
+      "<h1>Claude Code 2.0 rollout - what went wrong</h1><h2>Claude Code 2.0 rollout</h2>",
+    ],
+  ])("keeps its end when %s", (_name, title, body) => {
+    expect(titleOf(title, body)).toBe(title);
   });
 });

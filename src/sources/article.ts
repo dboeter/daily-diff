@@ -73,27 +73,29 @@ function metaProperty(html: string, property: string): string {
 /** What stands between a title and the site's name behind it: "… | Redis", "…- Google Developers Blog". */
 const SITE_NAME_SEPARATOR = /\s*[|·–—-]+\s+/g;
 
+const headingsOf = (html: string, level: 1 | 2): string[] =>
+  [...html.matchAll(new RegExp(`<h${level}\\b[^>]*>([\\s\\S]*?)</h${level}>`, "gi"))].map(([, h]) =>
+    textOf(h ?? ""),
+  );
+
 /**
- * The page's title, cut where one of its headings ends or its site's name begins. Headings are read from
- * the whole page: on 51 of 179 sites (2026-12-28) the article's own `<h1>` stood in a `<header>`.
+ * The page's title, cut where its `<h1>` ends or its site's name begins. Headings are read from the whole
+ * page: on 51 of 179 sites (2026-12-28) the article's own `<h1>` stood in a `<header>`.
  */
 function titleOf(html: string): string {
   const tag = /<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1];
   const title = metaProperty(html, "og:title") || plainText(tag ?? "", TITLE_MAX_CHARS);
   const site = metaProperty(html, "og:site_name").toLowerCase();
-  const headings = [...html.matchAll(/<h([12])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].map(([, , h]) =>
-    textOf(h ?? ""),
-  );
+  const h1 = headingsOf(html, 1);
+  const headings = [...h1, ...headingsOf(html, 2)];
   for (const { 0: separator, index } of title.matchAll(SITE_NAME_SEPARATOR)) {
     const own = title.slice(0, index);
     const behind = title.slice(index + separator.length);
-    // A logo can be a heading too, and its name stand first ("Redis | …"). It is then the name the page
-    // gives its site, the shorter part, or a heading above the article's own.
-    const isLogo =
-      own.toLowerCase() === site ||
-      own.length <= behind.length ||
-      headings.indexOf(own) < headings.indexOf(behind);
-    if ((headings.includes(own) && !isLogo) || behind.toLowerCase() === site) return own;
+    if (behind.toLowerCase() === site) return own;
+    // A logo can be an `<h1>` too, and its name stand first ("Redis | …"). That name is the one the page gives
+    // its site, or the shorter part; when both parts are headings, either can be it.
+    const isSiteName = own.toLowerCase() === site || own.length <= behind.length || headings.includes(behind);
+    if (h1.includes(own) && !isSiteName) return own;
   }
   return title;
 }
