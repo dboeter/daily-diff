@@ -1,7 +1,13 @@
 import fs from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { changelogPost } from "../../sources/claude-changelog.ts";
-import { emptyState, fetchSiteContent, isMakerPage, type LabsState } from "../../sources/labs.ts";
+import {
+  emptyState,
+  fetchSiteContent,
+  isMakerPage,
+  nextLabsState,
+  type LabsState,
+} from "../../sources/labs.ts";
 
 // Six entries of the week of 15 to 21 December 2026, their pages cut to what the parser reads.
 const { feed, pages } = JSON.parse(
@@ -78,8 +84,12 @@ describe("Anthropic's launch pages and changelog", () => {
     state.anthropic = { lastChecked, seenUrls: { [site("/news/a")]: "2026-12-20" } };
     return state;
   };
-  const run = async (state: LabsState, date: string) =>
-    (await fetchSiteContent("anthropic", state, date)).newItems.map((i) => i.url);
+  /** What a run lists; `saved` when its page replaces the day's earlier one. */
+  const run = async (state: LabsState, date: string, { saved } = { saved: true }) => {
+    const result = await fetchSiteContent("anthropic", state, date);
+    if (saved) Object.assign(state, nextLabsState(state, [result]));
+    return result.newItems.map((i) => i.url);
+  };
 
   it("does not report the pages online before it read them", async () => {
     const state = before("2026-12-27T05:30:00.000Z");
@@ -133,6 +143,22 @@ describe("Anthropic's launch pages and changelog", () => {
       const missed = next === "2026-12-22" ? kept : kept.filter((u) => !left.includes(u));
       expect(await run(state, next)).toEqual(missed);
     }
+  });
+
+  it.each([
+    ["the changelog", "https://claude.com/changelog/rss.xml"],
+    ["the sitemap", "https://www.anthropic.com/sitemap.xml"],
+  ])("lists an entry once when a re-run on which %s failed had no page", async (_name, url) => {
+    const kept = [entryUrl("structured-outputs-v2"), entryUrl("claude-opus-5-6-data-retention")];
+    const state = before("2026-12-21T06:00:00.000Z");
+    expect(await run(state, "2026-12-22")).toEqual(kept);
+    failing.add(url);
+    expect(await run(state, "2026-12-22", { saved: false })).toEqual([]);
+    failing.clear();
+    const nextDay = structuredClone(state);
+    expect(await run(nextDay, "2026-12-23")).toEqual([]);
+    // A third run of the day has them: its page replaces the first one's.
+    expect(await run(state, "2026-12-22")).toEqual(kept);
   });
 
   it("misses no entry when the changelog's first reading fails", async () => {

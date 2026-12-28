@@ -196,6 +196,7 @@ describe("matchProjectNews", () => {
         isFirstRun: false,
         totalDiscovered: 1,
         fetchSuccess: true,
+        missed: [],
         newItems: [
           {
             url: "https://www.anthropic.com/news/claude-code-on-the-web",

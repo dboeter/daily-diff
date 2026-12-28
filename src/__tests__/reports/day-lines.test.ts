@@ -103,6 +103,7 @@ const day = (): Tracked => ({
       ],
       totalDiscovered: 1,
       fetchSuccess: true,
+      missed: [],
     } satisfies LabsFetchResult,
   ],
   catalog: {

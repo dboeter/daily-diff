@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { afterEach, describe, it, expect, vi } from "vitest";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import {
   loadLabsState,
   fetchSiteContent,
@@ -11,6 +11,8 @@ import {
   extractText,
   titleFromUrl,
   emptyState,
+  nextLabsState,
+  type LabsState,
 } from "../../sources/labs.ts";
 
 // ---------------------------------------------------------------------------
@@ -224,6 +226,7 @@ describe("fetchSiteContent", () => {
       newItems: [],
       totalDiscovered: 0,
       fetchSuccess: false,
+      missed: [],
     });
   });
 
@@ -315,7 +318,7 @@ describe("fetchSiteContent", () => {
     ]);
   });
 
-  it("fails the fetch when every sub-sitemap fails, and leaves the state of earlier days as it was", async () => {
+  it("fails the fetch when every sub-sitemap fails, and leaves the state as it was", async () => {
     const state = emptyState();
     state.openai.seenUrls = { "https://openai.com/index/a": "seen" };
     serveSubSitemaps({ research: ["/index/b"] });
@@ -325,28 +328,49 @@ describe("fetchSiteContent", () => {
     expect(await fetchSiteContent("openai", state, "2026-10-24")).toMatchObject({
       fetchSuccess: false,
       newItems: [],
+      // Yesterday's page still lists its post.
+      missed: [],
     });
     expect(state).toEqual(before);
   });
 
-  it("lists the day's new posts the next day when a re-run failed, whose page replaced theirs", async () => {
-    const state = emptyState();
-    state.openai.seenUrls = { "https://openai.com/index/a": "seen" };
-    const served = { research: ["/index/b"], release: ["/index/a"] };
+  describe("a day whose re-run fails", () => {
+    const FOUND = { research: ["/index/b"], release: ["/index/a"] };
     const b = ["https://openai.com/index/b"];
-    serveSubSitemaps(served);
-    expect(newUrls(await fetchSiteContent("openai", state, "2026-10-23"))).toEqual(b);
-    serveSubSitemaps({});
-    expect(newUrls(await fetchSiteContent("openai", state, "2026-10-23"))).toEqual([]);
-    serveSubSitemaps(served);
-    expect(newUrls(await fetchSiteContent("openai", state, "2026-10-24"))).toEqual(b);
-    // A failed second run, then a third that lists b without finding it itself: not again the next day.
-    serveSubSitemaps({});
-    expect(newUrls(await fetchSiteContent("openai", state, "2026-10-24"))).toEqual([]);
-    serveSubSitemaps({ release: ["/index/a"] });
-    expect(newUrls(await fetchSiteContent("openai", state, "2026-10-24"))).toEqual(b);
-    serveSubSitemaps(served);
-    expect(newUrls(await fetchSiteContent("openai", state, "2026-10-25"))).toEqual([]);
+    let state: LabsState;
+    beforeEach(() => {
+      state = emptyState();
+      state.openai.seenUrls = { "https://openai.com/index/a": "seen" };
+    });
+    /** What a run lists; `saved` when its page replaces the day's earlier one. */
+    const run = async (date: string, served: Record<string, string[]>, { saved }: { saved: boolean }) => {
+      serveSubSitemaps(served);
+      const result = await fetchSiteContent("openai", state, date);
+      if (saved) state = nextLabsState(state, [result]);
+      return newUrls(result);
+    };
+
+    it("lists its posts the next day when the re-run's page replaced theirs", async () => {
+      expect(await run("2026-10-23", FOUND, { saved: true })).toEqual(b);
+      expect(await run("2026-10-23", {}, { saved: true })).toEqual([]);
+      expect(await run("2026-10-24", FOUND, { saved: true })).toEqual(b);
+      // A failed second run, then a third that lists b without finding it itself: not again the next day.
+      expect(await run("2026-10-24", {}, { saved: true })).toEqual([]);
+      expect(await run("2026-10-24", { release: ["/index/a"] }, { saved: true })).toEqual(b);
+      expect(await run("2026-10-25", FOUND, { saved: true })).toEqual([]);
+    });
+
+    it("lists them once when the re-run had no page, and the first one's stayed", async () => {
+      expect(await run("2026-10-23", FOUND, { saved: true })).toEqual(b);
+      expect(await run("2026-10-23", {}, { saved: false })).toEqual([]);
+      expect(await run("2026-10-24", FOUND, { saved: true })).toEqual([]);
+    });
+
+    it("lists them again in a third run of the day, whose page replaces the first one's", async () => {
+      expect(await run("2026-10-23", FOUND, { saved: true })).toEqual(b);
+      expect(await run("2026-10-23", {}, { saved: false })).toEqual([]);
+      expect(await run("2026-10-23", FOUND, { saved: true })).toEqual(b);
+    });
   });
 });
 

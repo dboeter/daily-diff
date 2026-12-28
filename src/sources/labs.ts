@@ -45,7 +45,7 @@ interface SiteState {
   /** url → lastmod string (or "seen" if no lastmod available) */
   seenUrls: Record<string, string>;
   /**
-   * The last run's UTC date and the URLs new on it (none on a first crawl), so
+   * The last run's UTC date and the URLs new on that day (none on a first crawl), so
    * a same-day re-run lists the same posts: it rebuilds the models page, and on
    * the 2026-10-23 e2e re-run its 4 lab posts were already seen and gone.
    */
@@ -62,6 +62,8 @@ export interface LabsFetchResult {
   totalDiscovered: number;
   /** False when the fetch threw (a sub-sitemap that fails is skipped on its own). */
   fetchSuccess: boolean;
+  /** The URLs an earlier run of the day listed and this one does not, as it could not read them. */
+  missed: string[];
 }
 
 // ---------------------------------------------------------------------------
@@ -451,14 +453,26 @@ export function saveLabsState(state: LabsState): void {
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2), "utf-8");
 }
 
+/**
+ * The state to save with a models page, which replaces the one an earlier run of the day wrote: a post that
+ * only the earlier page listed is unseen again. A run without a page saves the state as it is.
+ */
+export function nextLabsState(state: LabsState, labs: LabsFetchResult[]): LabsState {
+  const next = { ...state };
+  for (const { site, missed } of labs.filter((r) => r.missed.length)) {
+    const seen = Object.entries(state[site].seenUrls).filter(([url]) => !missed.includes(url));
+    next[site] = { ...state[site], seenUrls: Object.fromEntries(seen) };
+  }
+  return next;
+}
+
 // ---------------------------------------------------------------------------
 // Main export
 // ---------------------------------------------------------------------------
 
 /**
  * One site's new pages: URLs not seen before, or new on an earlier run of the
- * same UTC day. Never throws: a failed fetch is an empty result with `fetchSuccess: false`, and makes that
- * earlier run's URLs unseen, since this run's page replaces the one that listed them.
+ * same UTC day. Never throws: a failed fetch is an empty result with `fetchSuccess: false`.
  */
 export async function fetchSiteContent(
   site: LabSite,
@@ -469,10 +483,9 @@ export async function fetchSiteContent(
     return await fetchSite(site, state, dateStr);
   } catch (err) {
     console.error(`  [labs/${site}] fetch failed: ${err}`);
-    const { newOn, seenUrls } = state[site];
-    if (newOn?.date === dateStr) for (const url of newOn.urls) delete seenUrls[url];
-    const empty = { isFirstRun: false, newItems: [], totalDiscovered: 0, fetchSuccess: false };
-    return { site, ...empty };
+    const { newOn } = state[site];
+    const missed = newOn?.date === dateStr ? newOn.urls : [];
+    return { site, isFirstRun: false, newItems: [], totalDiscovered: 0, fetchSuccess: false, missed };
   }
 }
 
@@ -554,13 +567,11 @@ async function readPosts(site: LabSite, urls: DiscoveredUrl[]): Promise<LabPost[
  */
 async function changelogPosts(state: SiteState, newToday: ReadonlySet<string>): Promise<LabPost[]> {
   const since = isFirstSight(state.seenUrls, isChangelogEntry) ? state.lastChecked : "";
-  // This run's page replaces the one that listed them, so they are unread until this run has read them.
-  for (const url of newToday) if (isChangelogEntry(url)) delete state.seenUrls[url];
   const posts: LabPost[] = [];
   try {
     for (const entry of await fetchRssFeed(CHANGELOG_FEED)) {
       const { link, published } = entry;
-      const isNew = !state.seenUrls[link] && published > since;
+      const isNew = (newToday.has(link) || !state.seenUrls[link]) && published > since;
       if (isNew) {
         try {
           const post = changelogPost(await httpGet(link), entry);
@@ -622,8 +633,9 @@ async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Prom
   );
 
   const items = await readPosts(site, toFetch);
-  const changelog = cfg.readsChangelog && !isFirstRun ? await changelogPosts(siteState, newToday) : [];
-  items.push(...changelog);
+  if (cfg.readsChangelog && !isFirstRun) items.push(...(await changelogPosts(siteState, newToday)));
+  const listed = new Set(items.map(({ url }) => url));
+  const missed = [...newToday].filter((url) => !listed.has(url));
 
   // Every discovered URL is seen, not only the fetched ones, and so is one this run lists without having
   // found it (`newPostUrls`): a failed run before it made it unseen.
@@ -636,7 +648,7 @@ async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Prom
   }
   siteState.newOn = isFirstRun
     ? { date: dateStr, urls: [], firstRun: true }
-    : { date: dateStr, urls: [...newUrls.map(({ loc }) => loc), ...changelog.map(({ url }) => url)] };
+    : { date: dateStr, urls: [...new Set([...newUrls.map(({ loc }) => loc), ...listed, ...missed])] };
 
   return {
     site,
@@ -644,5 +656,6 @@ async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Prom
     newItems: items,
     totalDiscovered: allDiscovered.length,
     fetchSuccess: true,
+    missed,
   };
 }

@@ -67,7 +67,13 @@ import {
 } from "../weekly/writer.ts";
 import { articleIssues, isRevisionOf } from "../weekly/article.ts";
 import { isChangelogEntry } from "../sources/claude-changelog.ts";
-import { saveLabsState, type LabsFetchResult, type LabPost, type LabsState } from "../sources/labs.ts";
+import {
+  nextLabsState,
+  saveLabsState,
+  type LabsFetchResult,
+  type LabPost,
+  type LabsState,
+} from "../sources/labs.ts";
 import { loadReportedState, newItems, nextReportedState, saveReportedState } from "../core/report-state.ts";
 import type { TrendingData } from "../trending/compose.ts";
 import { saveTrendingVerdicts } from "../trending/classify.ts";
@@ -808,8 +814,8 @@ export function labPostsWithStoryText(labs: LabsFetchResult[], stories: Story[])
  * Highlights call the failure notice. A post without page text (after
  * `labPostsWithStoryText`) shows "—" and makes no Highlight
  * (`dropNoHighlightRows`). Null when there is no new post, new
- * model, 🆕 stealth model or Spotted row. The labs state is saved either way, the
- * models state only once the page is built.
+ * model, 🆕 stealth model or Spotted row. The labs state is saved either way (with
+ * a page as `nextLabsState`), the models state only once the page is built.
  */
 export async function buildModelsPage(
   labs: LabsFetchResult[],
@@ -821,8 +827,6 @@ export async function buildModelsPage(
   stateFile = MODELS_STATE_FILE,
   now = nowMs(),
 ): Promise<SavedReport | null> {
-  saveLabsState(labsState);
-  console.log("  [models] Labs state saved.");
   const P = MODELS_PAGE;
   const posts = labPosts(labs);
   const shownPosts = numberRows(posts.slice(0, LAB_POSTS_MAX));
@@ -843,7 +847,11 @@ export async function buildModelsPage(
   const firstCrawls = labs
     .filter((r) => r.isFirstRun && r.totalDiscovered)
     .map((r) => P.firstCrawl(P.labs[r.site], r.totalDiscovered));
-  if (!posts.length && !firstCrawls.length && !models.length && !newStealth && !spotted.rows.length) {
+  const isEmpty =
+    !posts.length && !firstCrawls.length && !models.length && !newStealth && !spotted.rows.length;
+  saveLabsState(isEmpty ? labsState : nextLabsState(labsState, labs));
+  console.log("  [models] Labs state saved.");
+  if (isEmpty) {
     console.log(`  [models] ${P.noContent}`);
     return null;
   }

@@ -62,6 +62,7 @@ const labs: LabsFetchResult[] = [
     ],
     totalDiscovered: 400,
     fetchSuccess: true,
+    missed: [],
   },
 ];
 

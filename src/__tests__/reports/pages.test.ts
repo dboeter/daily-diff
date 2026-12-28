@@ -24,7 +24,7 @@ import { MSG, TRENDS_REPORT } from "../../core/strings.ts";
 import { NO_MODEL_NEWS_NOTE, type ProjectActivity } from "../../reports/prompts.ts";
 import type { PolicyData, PolicyItem } from "../../policy/items.ts";
 import { isDataLaw } from "../../policy/relevance.ts";
-import type { LabsFetchResult, LabPost } from "../../sources/labs.ts";
+import { emptyState, type LabsFetchResult, type LabPost, type LabsState } from "../../sources/labs.ts";
 import type { ModelCatalog } from "../../sources/openrouter.ts";
 import type { VendorData, VendorItem } from "../../data/vendors.ts";
 import type { CommunityPost } from "../../data/community.ts";
@@ -60,10 +60,10 @@ vi.mock("../../core/llm.ts", async (importOriginal) => ({
   saveFile: (...args: unknown[]) => saveFile(...(args as [string, string, string])),
 }));
 // buildModelsPage writes digests/labs-state.json: keep the tests off the real file.
-const saveLabsState = vi.fn();
+const saveLabsState = vi.fn<(state: LabsState) => void>();
 vi.mock("../../sources/labs.ts", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../../sources/labs.ts")>()),
-  saveLabsState: () => saveLabsState(),
+  saveLabsState: (state: LabsState) => saveLabsState(state),
 }));
 /** A vendor result with these items and nothing to save but the pruned state. */
 const vendorOf = (items: VendorData["items"]): VendorData => ({
@@ -752,7 +752,14 @@ describe("labPostsWithStoryText", () => {
     ...(description ? { description } : {}),
   });
   const labs = (items: LabPost[]): LabsFetchResult[] => [
-    { site: "openai", isFirstRun: false, newItems: items, totalDiscovered: 900, fetchSuccess: true },
+    {
+      site: "openai",
+      isFirstRun: false,
+      newItems: items,
+      totalDiscovered: 900,
+      fetchSuccess: true,
+      missed: [],
+    },
   ];
 
   it("gives a post without page text the description of a story with the same link", () => {
@@ -805,6 +812,7 @@ describe("buildModelsPage", () => {
     newItems,
     totalDiscovered: 400,
     fetchSuccess: true,
+    missed: [],
     ...extra,
   });
   const model = {
@@ -828,7 +836,8 @@ describe("buildModelsPage", () => {
     stateFile = path.join(dir, `state-${++n}.json`),
     dateStr = "2026-10-22",
     now = NOW,
-  ) => buildModelsPage(labs, {} as never, cat, spotted, "00:00", dateStr, stateFile, now);
+    labsState = emptyState(),
+  ) => buildModelsPage(labs, labsState, cat, spotted, "00:00", dateStr, stateFile, now);
   const stub = () => {
     generateBody.mockReset();
     generateBody.mockImplementation(async (prompt: string) =>
@@ -991,6 +1000,24 @@ describe("buildModelsPage", () => {
     expect(generateBody).not.toHaveBeenCalled();
     expect(saveLabsState).toHaveBeenCalledOnce();
     expect(fs.existsSync(stateFile)).toBe(false);
+  });
+
+  it("makes a post that only the day's earlier page listed unread, once it replaces that page", async () => {
+    stub();
+    const { url } = post(1);
+    const labsState = emptyState();
+    labsState.anthropic = { lastChecked: "", seenUrls: { [url]: "seen", "/old": "seen" } };
+    labsState.anthropic.newOn = { date: "2026-10-22", urls: [url] };
+    const failed = site([], { fetchSuccess: false, missed: [url] });
+    const seenAfter = async (spotted: Parameters<typeof build>[2]) => {
+      saveLabsState.mockClear();
+      const page = await build([failed], catalog(), spotted, undefined, undefined, undefined, labsState);
+      expect(saveLabsState).toHaveBeenCalledOnce();
+      return { page: page !== null, seen: Object.keys(saveLabsState.mock.lastCall![0].anthropic.seenUrls) };
+    };
+    expect(await seenAfter(NO_SPOTTED)).toEqual({ page: false, seen: [url, "/old"] });
+    const story = { rows: [spottedRow(1, "models")], summaries: new Map<number, string>() };
+    expect(await seenAfter(story)).toEqual({ page: true, seen: ["/old"] });
   });
 
   it("names its empty tracked sections in one line (2026-10-26: three placeholder sections)", async () => {
