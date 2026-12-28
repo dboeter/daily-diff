@@ -1,5 +1,5 @@
 /**
- * What a banner line takes from its story's own page: who is affected and what to do first, quoted.
+ * What a banner line takes from its story's own page: who is affected and what to do about it, quoted.
  * Code splits the page into sentences, Jev picks one for each question and code copies it, so the
  * banner still holds no model prose (`banner.ts`). December 2026's alerts gave a headline only,
  * while Redis asked its users to replace a signing key before their next install.
@@ -13,7 +13,7 @@ import type { BannerLine } from "./banner.ts";
 import { SECURITY_UNSEEN_DAYS, type SecurityVerdicts } from "./stories.ts";
 
 /** Raise it with any change to the questions, the options or the sentence filters: saved picks are asked again. */
-const QUESTION_VERSION = 1;
+const QUESTION_VERSION = 2;
 const NO_SENTENCE = "none";
 
 /** Shorter is a label, longer is no line of an alert. */
@@ -184,9 +184,10 @@ interface Item {
 
 const adviceId = (line: BannerLine): string => `${line.id}#advice`;
 
-const fingerprintOf = ({ candidates }: Item): string =>
+/** Over all that Jev reads: the page's sentences, and the title and site they are judged against. */
+const fingerprintOf = ({ title, site, candidates }: Item): string =>
   createHash("sha256")
-    .update(JSON.stringify([QUESTION_VERSION, candidates]))
+    .update(JSON.stringify([QUESTION_VERSION, title, site, candidates]))
     .digest("hex")
     .slice(0, 16);
 

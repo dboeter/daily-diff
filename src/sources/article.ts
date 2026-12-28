@@ -20,7 +20,7 @@ export interface Sentence {
 }
 
 export interface Article {
-  /** The page's own title, without the site's name behind it; "" when it has none. */
+  /** The page's own title, without the name the page gives its site behind it; "" when it has none. */
   title: string;
   /** All of the page's text, its title and description included: what a claim about it is checked against. */
   text: string;
@@ -79,7 +79,7 @@ function titleOf(html: string): string {
   const heading = textOf(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? "");
   if (heading && title.startsWith(heading)) return heading;
   const site = metaProperty(html, "og:site_name");
-  const own = site && title.endsWith(site) ? title.slice(0, -site.length) : "";
+  const own = site && title.toLowerCase().endsWith(site.toLowerCase()) ? title.slice(0, -site.length) : "";
   return SITE_NAME_SEPARATOR.test(own) ? own.replace(SITE_NAME_SEPARATOR, "") : title;
 }
 

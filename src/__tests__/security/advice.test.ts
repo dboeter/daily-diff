@@ -89,17 +89,23 @@ describe("withAdvice", () => {
     expect(lines[0]!.advice).toBe(`${SECURITY.affected(MAY_BE_INFECTED)} ${SECURITY.step(CHECK_SKILLS)}`);
   });
 
-  it("leaves out who is affected when Jev is unsure which sentence says so", async () => {
-    // 28 December: "Vulnerable in 3.34.14", about one of three editors, was picked at 0.12.
+  // 28 December: "Vulnerable in 3.34.14", about one of three editors, was picked at 0.12.
+  it.each([
+    [0.12, false],
+    [0.299, false],
+    [0.3, true],
+  ])("quotes who is affected only when Jev is sure enough: %d", async (confidence, quoted) => {
     serve(PAGES);
     const sure = picks({ affected: MAY_BE_INFECTED, step: CHECK_SKILLS });
     const ask: AskJev = async (state, questions, key) => {
       const { model, answers } = await sure(state, questions, key);
       const { affected, step } = answers as Record<"affected" | "step", object>;
-      return { model, answers: { affected: { ...affected, confidence: 0.12 }, step } };
+      return { model, answers: { affected: { ...affected, confidence }, step } };
     };
     const { lines } = await withAdvice([jfrog], opts(ask));
-    expect(lines[0]!.advice).toBe(SECURITY.step(CHECK_SKILLS));
+    expect(lines[0]!.advice).toBe(
+      (quoted ? `${SECURITY.affected(MAY_BE_INFECTED)} ` : "") + SECURITY.step(CHECK_SKILLS),
+    );
   });
 
   it("quotes a sentence that answers both questions once", async () => {
@@ -231,9 +237,11 @@ describe("withAdvice", () => {
       const { lines } = await withAdvice([line(url, "Redis breached, 99 systems")], opts(picks({})));
       return lines[0]!.title;
     };
-    expect(await titleWith('<meta property="og:site_name" content="Redis"/>')).toBe(
-      "Security Incident: Redis development systems",
-    );
+    for (const name of ["Redis", "redis"]) {
+      expect(await titleWith(`<meta property="og:site_name" content="${name}"/>`)).toBe(
+        "Security Incident: Redis development systems",
+      );
+    }
     expect(await titleWith("")).toBe("Security Incident: Redis development systems | Redis");
   });
 
@@ -244,7 +252,7 @@ describe("withAdvice", () => {
     expect(lines[0]!.title).toBe("4k malicious skills");
   });
 
-  it("asks once a day: a re-run reads the saved answer, and a changed page is asked again", async () => {
+  it("asks once a day: a re-run reads the saved answer, and a changed page or title is asked again", async () => {
     serve(PAGES);
     const ask = picks({ step: REPLACE_KEY });
     const first = await withAdvice([redis], opts(ask));
@@ -260,6 +268,10 @@ describe("withAdvice", () => {
     });
     await withAdvice([redis], { ...opts(ask), cache: first.nextCache });
     expect(ask).toHaveBeenCalledTimes(2);
+
+    serve(PAGES);
+    await withAdvice([{ ...redis, title: "Redis was breached" }], { ...opts(ask), cache: first.nextCache });
+    expect(ask).toHaveBeenCalledTimes(3);
   });
 
   it("traces what was read and picked for a banner story only", async () => {
