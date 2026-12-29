@@ -1,6 +1,5 @@
 {
   "reported": {
-    "release:delta-io/delta-rs@rust-v1.1.5": "2026-11-28",
     "release:apache/polaris@apache-polaris-1.9.1": "2026-11-29",
     "release:databricks/terraform-provider-databricks@v1.146.0": "2026-12-03",
     "release:databricks/cli@v1.29.0": "2026-12-03",
@@ -73,6 +72,12 @@
     "post:jack-vanlightly.com/blog/2026/12/22/what-i-found-running-specular-on-slatedb": "2026-12-23",
     "post:dagster.io/blog/testing-airflow-vs-dagster-locally": "2026-12-23",
     "post:getdbt.com/blog/dbt-charts-analytics-built-for-ai-agents": "2026-12-23",
-    "post:dagster.io/blog/context-engineering-for-ai-agents": "2026-12-27"
+    "post:dagster.io/blog/context-engineering-for-ai-agents": "2026-12-27",
+    "advisory:GHSA-ppj6-m59w-vr92": "2026-12-29",
+    "advisory:GHSA-7xcv-9qfj-9q57": "2026-12-29",
+    "advisory:GHSA-j27v-m9ww-p89m": "2026-12-29",
+    "advisory:GHSA-x24x-6cph-g679": "2026-12-29",
+    "advisory:GHSA-8w9h-qcf8-jg86": "2026-12-29",
+    "advisory:GHSA-gxwc-9pfr-x84p": "2026-12-29"
   }
 }

@@ -1,0 +1,32 @@
+{
+  "data-platforms": [
+    "− Azure Databricks Lakewatch Explorations users must migrate queries they want to keep before January 1, 2027, when the query page retires.",
+    "Snowflake connector-python and JDBC driver users on affected versions: update to 4.7.3 and 4.3.4, respectively, to fix a high-severity workload-identity host-validation flaw."
+  ],
+  "data-stack": [
+    "Kafka brokers using SASL/OAUTHBEARER with the default validator on kafka-clients 4.1.0–4.2.1 or 4.3.0 may accept unsigned JWTs; update to 4.2.2 or 4.3.1.",
+    "Kafka deployments on kafka-clients 2.4.0–4.2.1 or 4.3.0–4.3.1 are affected by broker OutOfMemoryError; update to 4.2.2 or 4.3.2."
+  ],
+  "ai-agents": [
+    "Kilo Code's jetbrains/v7.2.1 release adds hosted Kilo Cloud sessions in Agent Manager and voice dictation in the prompt and workspace creation dialogs.",
+    "FreeHand's v0.2.1 preview fixes a case where /undo could delete an existing file such as .env, though older checkpoints do not back up ignored file contents."
+  ],
+  "ai-models": [
+    "Mistral AI reports an unidentified party accessed limited Vibe sandboxes created 3–4 November 2026, asks affected users to rotate credentials, and cannot confirm what data was copied.",
+    "Fermion Research says Neutrino-2 compresses a 26.4B looped reasoning model to 4.8 GB while retaining 98.8% of the official release’s accuracy."
+  ],
+  "policy": [
+    "A Dutch court has banned the sale of Meta smart glasses in the Netherlands with immediate effect over privacy concerns. Renew, EPP, ECR and Patriots are split on excluding US companies from the EU’s strictest cloud-sovereignty tier. The EHDS Data Quality and Utility Label feedback deadline remains 4 January 2027."
+  ],
+  "banner": [
+    {
+      "id": "hn:51091536",
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "source": "bleepingcomputer.com",
+      "date": "2026-12-28",
+      "about": "ai_tool",
+      "advice": "Who is affected: “Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November.” What to do: “Mistral began emailing affected customers on December 24, urging them to revoke or rotate any secrets or credentials that may have been stored in their temporary Vibe environments.”"
+    }
+  ]
+}

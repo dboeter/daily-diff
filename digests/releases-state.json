@@ -112,7 +112,10 @@
     "release:pingdotgg/t3code@v0.1.18": "2026-12-26",
     "release:1jehuang/jcode@v1.12.0": "2026-12-27",
     "release:can1357/oh-my-pi@v19.8.15": "2026-12-28",
-    "release:nousresearch/hermes-agent@v1.1.2": "2026-12-28"
+    "release:nousresearch/hermes-agent@v1.1.2": "2026-12-28",
+    "release:Kilo-Org/kilocode@jetbrains/v7.2.1": "2026-12-29",
+    "release:can1357/oh-my-pi@v19.8.16": "2026-12-29",
+    "release:microsoft/FreeHand@v0.2.1": "2026-12-29"
   },
   "stages": {}
 }

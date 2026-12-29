@@ -1,0 +1,24 @@
+{
+  "data-platforms": [
+    {"text":"− Azure Databricks Lakewatch Explorations users must migrate queries they want to keep before January 1, 2027, when the query page retires.","entry":"ekw1jw3"},
+    {"text":"Snowflake connector-python and JDBC driver users on affected versions: update to 4.7.3 and 4.3.4, respectively, to fix a high-severity workload-identity host-validation flaw.","entry":"e195pdo8"},
+    {"text":"MLflow users on versions from 3.7.0 before 3.18.0: update to 3.18.0 to fix a high-severity authorization bypass via the mlflow.artifactLocation trace tag.","entry":"e1yksoxh"}
+  ],
+  "data-stack": [
+    {"text":"Kafka brokers using SASL/OAUTHBEARER with the default validator on kafka-clients 4.1.0–4.2.1 or 4.3.0 may accept unsigned JWTs; update to 4.2.2 or 4.3.1.","entry":"e1j9p43x"},
+    {"text":"Kafka deployments on kafka-clients 2.4.0–4.2.1 or 4.3.0–4.3.1 are affected by broker OutOfMemoryError; update to 4.2.2 or 4.3.2.","entry":"e1cdd1k"},
+    {"text":"orjson users on versions 3.10.6–3.13.0 are affected by a critical out-of-bounds write in the compact serializer; no fixed version is available yet.","entry":"erz9x2c"}
+  ],
+  "ai-agents": [
+    {"text":"Kilo Code's jetbrains/v7.2.1 release adds hosted Kilo Cloud sessions in Agent Manager and voice dictation in the prompt and workspace creation dialogs.","entry":"e1ow2lad"},
+    {"text":"FreeHand's v0.2.1 preview fixes a case where /undo could delete an existing file such as .env, though older checkpoints do not back up ignored file contents.","entry":"e19a09vo"}
+  ],
+  "ai-models": [
+    {"text":"Mistral AI reports an unidentified party accessed limited Vibe sandboxes created 3–4 November 2026, asks affected users to rotate credentials, and cannot confirm what data was copied.","entry":"e175q71i"},
+    {"text":"Fermion Research says Neutrino-2 compresses a 26.4B looped reasoning model to 4.8 GB while retaining 98.8% of the official release’s accuracy.","entry":"e917ui"}
+  ],
+  "policy": [
+    {"text":"A Dutch court has banned the sale of Meta smart glasses in the Netherlands with immediate effect over privacy concerns. Renew, EPP, ECR and Patriots are split on excluding US companies from the EU’s strictest cloud-sovereignty tier.","entry":"e1q9he4g"},
+    {"text":"The EHDS Data Quality and Utility Label feedback deadline remains 4 January 2027.","entry":"e4aotcu"}
+  ]
+}

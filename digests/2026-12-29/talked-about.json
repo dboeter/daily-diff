@@ -1,0 +1,57 @@
+[
+  {
+    "id": "hn:51090253",
+    "source": "hn",
+    "title": "Geoffrey Hinton wants open weights banned",
+    "url": "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51090253",
+    "points": 293,
+    "comments": 373,
+    "topic": "policy",
+    "counts": "293 points, 373 comments"
+  },
+  {
+    "id": "hn:51096430",
+    "source": "hn",
+    "title": "American companies must protect 'open-weight' AI from regulatory capture",
+    "url": "https://fortune.com/2026/12/26/open-weight-ai-regulatory-capture-trace-act-safe-ai-act/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51096430",
+    "points": 66,
+    "comments": 2,
+    "topic": "policy",
+    "counts": "66 points, 2 comments"
+  },
+  {
+    "id": "hn:51093501",
+    "source": "hn",
+    "title": "Linux man-pages are no longer maintained due to lack of funding",
+    "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51093501",
+    "points": 737,
+    "comments": 352,
+    "topic": "other",
+    "counts": "737 points, 352 comments"
+  },
+  {
+    "id": "hn:51079241",
+    "source": "hn",
+    "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
+    "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51079241",
+    "points": 612,
+    "comments": 435,
+    "topic": "other",
+    "counts": "612 points, 435 comments"
+  },
+  {
+    "id": "hn:51086663",
+    "source": "hn",
+    "title": "SomebodyGPT – Humans Replace AI",
+    "url": "https://somebodygpt.com/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51086663",
+    "points": 388,
+    "comments": 176,
+    "topic": "other",
+    "counts": "388 points, 176 comments"
+  }
+]

@@ -88,7 +88,8 @@
     "issue:anthropics/claude-code#120099": "2026-12-25",
     "issue:openai/codex#70477": "2026-12-25",
     "issue:openai/codex#71248": "2026-12-28",
-    "issue:pingdotgg/t3code#67336": "2026-12-28"
+    "issue:pingdotgg/t3code#67336": "2026-12-28",
+    "issue:anthropics/claude-code#121066": "2026-12-29"
   },
   "stages": {}
 }

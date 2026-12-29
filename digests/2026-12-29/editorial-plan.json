@@ -1,0 +1,195 @@
+{
+  "lead": {
+    "ids": [
+      35,
+      38,
+      37
+    ],
+    "subject": "Claude Opus 5.6 retention default and JSON billing failures",
+    "audience": "EU teams using Claude Opus 5.6 APIs and Claude coding agents",
+    "reason": "Broadest work and compliance impact: a default data constraint, a reported structured-output breakage and immediate provider-testing advice.",
+    "connection": "All three Discussed this week entries concern the Claude Opus 5.6 rollout, whose default retention and structured-output behaviour prompted users to check other providers.",
+    "section": "ai"
+  },
+  "stories": [
+    {
+      "ids": [
+        6,
+        7,
+        8
+      ],
+      "subject": "Apache Kafka CVEs fixed in kafka-clients 4.2.2 or 4.3.2",
+      "audience": "Teams running affected Apache Kafka brokers or clients",
+      "reason": "Combines remotely triggerable parser allocation flaws and an OAuth validator flaw under one client upgrade.",
+      "connection": "All three advisories are remediated by upgrading kafka-clients to 4.2.2 or 4.3.2 on the 4.3 line.",
+      "section": "attention",
+      "action": "Update kafka-clients to 4.2.2 (affected: `>= 2.4.0, < 4.2.2`) or 4.3.2 (affected: `>= 4.3.0, < 4.3.2`).",
+      "consequence": "Apache Kafka's code-generated readers for flexible protocol versions read a tagged-field count declared by the sender and retain a RawTaggedField object for each unknown field."
+    },
+    {
+      "ids": [
+        2
+      ],
+      "subject": "MLflow authorization bypass exposes trace artifacts; update to 3.18.0",
+      "audience": "Teams running MLflow 3.7.0 through 3.17.x",
+      "reason": "Any authenticated user could redirect trace-artifact reads to another experiment, with a clear upgrade.",
+      "section": "attention",
+      "action": "Update mlflow to 3.18.0 (affected: `>= 3.7.0, < 3.18.0`).",
+      "consequence": "Attackers can use set-trace-tag endpoints to point their own trace's tag at another trace's artifact location, causing get-trace-artifact to return that trace's data and attachments."
+    },
+    {
+      "ids": [
+        23
+      ],
+      "subject": "Azure Databricks Lakewatch query page retires January 1",
+      "audience": "Azure Databricks users with queries on the Lakewatch query page",
+      "reason": "Three-day migration deadline that breaks retained queries; earlier reminder now near.",
+      "section": "attention",
+      "action": "Migrate any queries you want to keep before January 1, 2027",
+      "consequence": "the query page is retired then"
+    },
+    {
+      "ids": [
+        3,
+        4
+      ],
+      "subject": "Databricks cross-workspace rules reach GA with automatic Beta carryover",
+      "audience": "Databricks account admins securing serverless workloads",
+      "reason": "New generally available control for cross-workspace serverless access, with an automatic path from Beta.",
+      "connection": "Databricks says existing Beta cross-workspace rules carry over automatically when accounts move to the new network-policy version.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        18
+      ],
+      "subject": "Neutrino-2 compresses 26.4B reasoning model to 4.8 GB",
+      "audience": "AI engineers evaluating local reasoning-model deployments",
+      "reason": "Reported compression capability could alter local inference feasibility and EU data-residency options.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        16
+      ],
+      "subject": "Anthropic removes Claude Desktop fraud-prevention test, deletes collected data",
+      "audience": "Claude Desktop Free, Pro, Max and Ultra users",
+      "reason": "Material official update to the previously covered hidden Claude Desktop test; specifies scope, exclusions and deletion.",
+      "section": "ai"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 1,
+      "reason": "Strong Snowflake update, but exploitation requires connection-config tampering; alert slots go to broader exposures and the January 1 deadline."
+    },
+    {
+      "id": 5,
+      "reason": "Optional SSMS preview for SQL modernization; lower immediate work impact."
+    },
+    {
+      "id": 9,
+      "reason": "No fixed orjson release or concrete mitigation; security report alone does not qualify for an alert."
+    },
+    {
+      "id": 10,
+      "reason": "No fixed orjson release; lower priority than actionable updates."
+    },
+    {
+      "id": 11,
+      "reason": "Open issue asking for disclosure; the official notice already gives the concrete removal, scope and deletion facts."
+    },
+    {
+      "id": 12,
+      "reason": "Minor JetBrains release adding niche hosted sessions and dictation."
+    },
+    {
+      "id": 13,
+      "reason": "Routine Oh My Pi fixes; prior release already covered."
+    },
+    {
+      "id": 14,
+      "reason": "Prerelease local-tool edge case; narrow affected audience."
+    },
+    {
+      "id": 15,
+      "reason": "Creative Three.js demo and agent skill; no workplace consequence."
+    },
+    {
+      "id": 17,
+      "reason": "Confirmed credential-rotation action, but only for a narrow cohort of early-November Vibe sandboxes already notified."
+    },
+    {
+      "id": 19,
+      "reason": "Clinical stool-test research; outside the reader's data and AI platform work."
+    },
+    {
+      "id": 20,
+      "reason": "Singapore chip-transfer enforcement; no direct EU practitioner consequence."
+    },
+    {
+      "id": 21,
+      "reason": "Dutch consumer smart-glasses sales ban; little direct effect on data-platform or deployment work."
+    },
+    {
+      "id": 22,
+      "reason": "Reported political divisions only; no adopted cloud-sovereignty constraint yet."
+    },
+    {
+      "id": 24,
+      "reason": "Distant February token deadline; below the January 1 reminder and other security actions."
+    },
+    {
+      "id": 25,
+      "reason": "Single old Discussed this week policy title; no multi-entry theme."
+    },
+    {
+      "id": 26,
+      "reason": "Older Claude complaint; the Opus 5.6 theme is told through stronger selected titles."
+    },
+    {
+      "id": 27,
+      "reason": "Single old Mistral scientists announcement; no cluster."
+    },
+    {
+      "id": 28,
+      "reason": "Claude disruption reaction; weaker and less specific than the selected retention, JSON and provider-check items."
+    },
+    {
+      "id": 29,
+      "reason": "Older migration anecdote; less directly tied to Opus 5.6 than the selected provider-check response."
+    },
+    {
+      "id": 30,
+      "reason": "Old single Nvidia commentary; no concrete product constraint."
+    },
+    {
+      "id": 31,
+      "reason": "Old single policy commentary; no operational change."
+    },
+    {
+      "id": 32,
+      "reason": "Older Opus 5.6 safeguards complaint; cluster already limited to the strongest three titles."
+    },
+    {
+      "id": 33,
+      "reason": "Old single Cloudflare policy-page change; no stated operational consequence."
+    },
+    {
+      "id": 34,
+      "reason": "Older Opus 5.6 review; the selected official constraint, reported breakage and response are more useful."
+    },
+    {
+      "id": 36,
+      "reason": "Model-tone commentary; marginal for actual work."
+    },
+    {
+      "id": 39,
+      "reason": "Benchmark comparison; less telling than the selected Opus 5.6 work consequences."
+    },
+    {
+      "id": 40,
+      "reason": "Single old Kimi announcement; no multi-entry theme."
+    }
+  ]
+}
