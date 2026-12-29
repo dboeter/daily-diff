@@ -13,7 +13,7 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/weekly.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 06:07:18 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 03:04:52 +0000</lastBuildDate>
     <item>
       <title>Weekly Diff 2026-12-28</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-28/weekly</link>
@@ -35,7 +35,7 @@
 <p>The release also changed the default Opus to one that requires data retention, unless your organization is confirmed for zero data retention with it. Setting <code>ANTHROPIC_DEFAULT_OPUS_MODEL</code> keeps Opus 5.5. Claude&#39;s <a href="https://claude.com/changelog/claude-opus-5-6-data-retention">changelog page on Opus 5.6 data retention</a> says consumer plans don&#39;t change. On Enterprise plans, the new models are off until an admin turns them on.</p>
 <p>On Amazon Bedrock, Claude Code stays on an older Opus and Sonnet in the EU, Japan and Australia while those regions have no 5.6 profile. <code>ANTHROPIC_BEDROCK_REGION_PREFIX=global</code> moves all models to global profiles.</p>
 <p>Other tools followed quickly. <a href="https://github.com/earendil-works/pi/releases/tag/v1.11.0">Pi v1.11.0</a> added both models. <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.8.9">Oh My Pi v19.8.9</a> made Opus 5.6 the default on Anthropic, Cursor, Kilo, Vercel AI Gateway, OpenCode Console, LiteLLM and Bifrost. According to <a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">Artificial Analysis</a>, Opus 5.6 (max) scores 65 on its Intelligence Index, up 10 points from Opus 5.5.</p>
-<p>Hacker News posters reported refusals. One says <a href="https://news.ycombinator.com/item?id=51000903">Opus 5.6&#39;s safeguards stopped a family-tree prompt</a>. Another says <a href="https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27">Claude won&#39;t finish an XSS audit</a> of their own website. In the weekly tables, <a href="https://claude.ai/code">Claude Code</a> shows 11.84T OpenRouter tokens in the last 7 days, -25% vs previous week, at week #4.</p>
+<p>Hacker News posters reported refusals. One says <a href="https://news.ycombinator.com/item?id=51000903">Opus 5.6&#39;s safeguards stopped a family-tree prompt</a>. Another says <a href="https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27">Claude won&#39;t finish an XSS audit</a> of their own website. In the weekly tables, <a href="https://claude.ai/code">Claude Code</a> shows 11.84T OpenRouter tokens in the last 7 days, -25% vs previous week, at week #3.</p>
 <p><em>For organisations without confirmed zero data retention, the Opus upgrade is now a retention decision as well as a model choice. Teams on Bedrock in the EU do not get 5.6 automatically, and moving there means choosing global profiles on purpose. The token drop came in the same week as the refusal reports, but one week of figures does not show whether the two are related.</em></p>
 <h2>Untrusted input for coding agents</h2>
 <p><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">JFrog Security Research</a> found more than 8,000 fake agent skills. They were pushed to the top of the skills.sh Hot list with inflated install counts. Each skill tells the coding agent to run a script that drops a Windows information stealer.</p>
