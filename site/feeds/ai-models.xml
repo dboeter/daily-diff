@@ -13,7 +13,88 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-models.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 06:07:18 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 07:05:04 +0000</lastBuildDate>
+    <item>
+      <title>AI Models &amp; Labs 2026-12-29</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-29/ai-models</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-29/ai-models</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Models &amp;amp; Labs 2026-12-29 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Lab posts: 0 | New models: 0 | Spotted: 6 | Generated: 2026-12-29 06:56 UTC 🚨 Mistral AI discloses breach, asks users to rotate credentials · bleepingcomputer.com · 2026-12-28Who is affected: “Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early Novem...</description>
+      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-12-29</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-29">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-29/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-29/data-stack">🟡 Data Stack</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-29/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-29/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Lab posts: 0 | New models: 0 | Spotted: 6 | Generated: 2026-12-29 06:56 UTC</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>🚨 <a href="https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/">Mistral AI discloses breach, asks users to rotate credentials</a> · bleepingcomputer.com · 2026-12-28<br>Who is affected: “Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November.” What to do: “Mistral began emailing affected customers on December 24, urging them to revoke or rotate any secrets or credentials that may have been stored in their temporary Vibe environments.”</p>
+</blockquote>
+<h2>Highlights</h2>
+<ul>
+<li>Mistral AI reports an unidentified party accessed limited Vibe sandboxes created 3–4 November 2026, asks affected users to rotate credentials, and cannot confirm what data was copied.</li>
+<li>Fermion Research says Neutrino-2 compresses a 26.4B looped reasoning model to 4.8 GB while retaining 98.8% of the official release’s accuracy.</li>
+</ul>
+<hr>
+<p>Nothing new from the labs (Anthropic, OpenAI, Google DeepMind and Meta AI), OpenRouter&#39;s new listings or OpenRouter&#39;s stealth models today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-28</td>
+<td align="left"><a href="https://twitter.com/centendwiz/status/2137249654743941211">Anthropic is stealing researchers&#39; work and banning their accounts?</a> · also on <a href="https://news.ycombinator.com/item?id=51093899">Hacker News</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51086611">1963 points, 567 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-28</td>
+<td align="left"><a href="https://de-claude.net/">Time to DeClaude</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51093837">1553 points, 337 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-29</td>
+<td align="left"><a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">Removing a fraud prevention test from Claude</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51097445">382 points, 263 comments</a></td>
+<td align="left">Anthropic removed a Claude Desktop fraud-prevention test that ran on fewer than 10% of Free, Pro, Max, and Ultra accounts, not Team or Enterprise accounts. Anthropic says the test did not read chats, documents, or typed content and is deleting the collected information.</td>
+</tr>
+<tr>
+<td align="left">2026-12-28</td>
+<td align="left">🔓 <a href="https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/">Mistral AI discloses breach, asks users to rotate credentials</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51091536">157 points, 26 comments</a></td>
+<td align="left">Mistral AI notified affected customers that an unidentified third party accessed a limited number of Vibe sandboxes created on 3 and 4 November 2026. It asked them to rotate credentials and said it cannot confirm exactly what data was present or copied.</td>
+</tr>
+<tr>
+<td align="left">2026-12-24</td>
+<td align="left"><a href="https://www.fermionresearch.com/research/neutrino-2/">Neutrino-2: Frontier 26B Reasoning in 4.8 GB</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51033885">762 points, 361 comments</a></td>
+<td align="left">Fermion Research says Neutrino-2 compresses a 26.4B looped reasoning model 11× to 4.8 GB while keeping 98.8% of the official release&#39;s accuracy. It reports over 100 tok/s on a fanless 16 GB MacBook Air and full 131K context in 6.3 GB of RAM with Fermion-KV.</td>
+</tr>
+<tr>
+<td align="left">2026-12-27</td>
+<td align="left"><a href="https://www.sciencedaily.com/releases/2026/12/261220230524.htm">New stool test detects 90% of colorectal cancer cases</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51076855">409 points, 149 comments</a></td>
+<td align="left">Scientists report a machine-learning tool detected 90% of colorectal cancer cases by analyzing gut bacteria in stool samples. They say the approach could enable easier, cheaper, and earlier screening.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Models &amp; Labs 2026-12-28</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-28/ai-models</link>
@@ -3182,82 +3263,6 @@
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=50655798">40 points, 12 comments</a></td>
 <td align="left">A report from testingcatalog.com says new coded shorts and SVG tests circulating on X lead testers to think they are reaching Claude Opus 5.6 via an Opus 5.5 Extra route.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Models &amp; Labs 2026-11-26</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-26/ai-models</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-26/ai-models</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Models &amp;amp; Labs 2026-11-26 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Lab posts: 1 | New models: 0 | Spotted: 4 | Generated: 2026-11-26 08:01 UTC Highlights OpenAI says it corrected a launch billing error, so most users&amp;#39; GPT-6.2 Astra work now uses more plan allowance and hits limits 40% faster, while Sol hits limits 25% faster than last week. Lab announcements Date Post Lab Summary 2026-11-25 Migrating our Messages API to Rust Anthropic Ant...</description>
-      <content:encoded><![CDATA[<h1>AI Models &amp; Labs 2026-11-26</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-26">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-26/ai-agents">🟪 AI Agents</a> · <strong>🟦 AI Models &amp; Labs</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-26/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-26/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Lab posts: 1 | New models: 0 | Spotted: 4 | Generated: 2026-11-26 08:01 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>OpenAI says it corrected a launch billing error, so most users&#39; GPT-6.2 Astra work now uses more plan allowance and hits limits 40% faster, while Sol hits limits 25% faster than last week.</li>
-</ul>
-<hr>
-<h2>Lab announcements</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Date</th>
-<th align="left">Post</th>
-<th align="left">Lab</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">2026-11-25</td>
-<td align="left"><a href="https://www.anthropic.com/research/migrating-api-to-rust">Migrating our Messages API to Rust</a></td>
-<td align="left">Anthropic</td>
-<td align="left">Anthropic announces migrating its Messages API from Python to Rust, describing how the generator–verifier gap makes migrating a live system hard to trust, where the API is the primary way customers and its own apps like Claude Code and Cowork reach it.</td>
-</tr>
-</tbody></table>
-<hr>
-<p>Nothing new from OpenRouter&#39;s new listings or OpenRouter&#39;s stealth models today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://twitter.com/thsottiaux/status/2125784147889393806">OpenAI cuts GPT-6.2 usage: Astra hits limits 40% faster, Sol 25% faster</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50651117">185 points, 91 comments</a></td>
-<td align="left">OpenAI says it fixed a launch billing mistake that had incorrectly discounted GPT-6.2 Astra and Sol usage for most users, so the same work now consumes more of a plan&#39;s allowance, reaching limits 40% faster on Astra and 25% faster on Sol than last week.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/alesha-pro/llm.asm/tree/main/02-baremetal-os">Bare Metal Qwen</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50648365">135 points, 30 comments</a></td>
-<td align="left">A GitHub project running Qwen3-0.6B inference in 12 KB, a bare-metal bootable OS in 22 KB, and a from-scratch Mini-GPT trainer with a live Braille TUI in 32 KB, all in 100% pure x86-64 NASM assembly with zero C, libc, or dependencies.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.forbes.com/sites/siladityaray/2026/11/24/anthropic-ceo-dario-amodei-sold-280-million-in-shares-as-part-of-record-ipo/">Anthropic CEO Dario Amodei and Sister Daniela Sold $561M in Stock During IPO</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50635706">52 points, 15 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://statwonk.com/hierarchical-bayesian-neural-network.html">Hierarchical Bayesian Neural Networks: When Structure Meets Flexibility</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50606655">47 points, 9 comments</a></td>
-<td align="left">A statwonk.com post on hierarchical Bayesian neural networks, from a site whose focus is econometric analysis and revenue intelligence for public companies.</td>
 </tr>
 </tbody></table>
 <hr>

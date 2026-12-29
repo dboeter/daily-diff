@@ -13,7 +13,86 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-agents.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 06:07:17 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 07:05:04 +0000</lastBuildDate>
+    <item>
+      <title>AI Agents 2026-12-29</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-29/ai-agents</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-29/ai-agents</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Agents 2026-12-29 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Projects: 17 | Active today: 4 | Stable releases: 2 | Prereleases skipped: 7 | Spotted: 3 | Generated: 2026-12-29 06:56 UTC 🚨 Mistral AI discloses breach, asks users to rotate credentials · bleepingcomputer.com · 2026-12-28Who is affected: “Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accesse...</description>
+      <content:encoded><![CDATA[<h1>AI Agents 2026-12-29</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-29">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-29/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-29/data-stack">🟡 Data Stack</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-29/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-29/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Projects: 17 | Active today: 4 | Stable releases: 2 | Prereleases skipped: 7 | Spotted: 3 | Generated: 2026-12-29 06:56 UTC</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>🚨 <a href="https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/">Mistral AI discloses breach, asks users to rotate credentials</a> · bleepingcomputer.com · 2026-12-28<br>Who is affected: “Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November.” What to do: “Mistral began emailing affected customers on December 24, urging them to revoke or rotate any secrets or credentials that may have been stored in their temporary Vibe environments.”</p>
+</blockquote>
+<h2>Highlights</h2>
+<ul>
+<li>Kilo Code&#39;s jetbrains/v7.2.1 release adds hosted Kilo Cloud sessions in Agent Manager and voice dictation in the prompt and workspace creation dialogs.</li>
+<li>FreeHand&#39;s v0.2.1 preview fixes a case where <code>/undo</code> could delete an existing file such as <code>.env</code>, though older checkpoints do not back up ignored file contents.</li>
+</ul>
+<hr>
+<h2>Coding agents &amp; assistants</h2>
+<h3>Claude Code</h3>
+<ul>
+<li><strong>Hot issue:</strong> <a href="https://github.com/anthropics/claude-code/issues/121066">#121066</a>: an issue reports Claude Desktop ran a hidden device-check module on some first-party accounts and asks for what was collected, how many accounts, retention and user controls to be published. The report says the client sends an encrypted report with no user-facing setting or disclosure, citing a public teardown and independent download checks.</li>
+</ul>
+<h3>Kilo Code</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/Kilo-Org/kilocode/releases/tag/jetbrains/v7.2.1">jetbrains/v7.2.1</a> adds hosted Kilo Cloud sessions in Agent Manager and voice dictation in the prompt and workspace creation dialogs.</li>
+</ul>
+<h3>Oh My Pi</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.8.16">v19.8.16</a> fixes conversation compaction so cancelling it no longer triggers a follow-up summary request. The release also makes Codex retry interrupted gateway streams if no output has been delivered, instead of ending the turn immediately.</li>
+</ul>
+<h3>FreeHand</h3>
+<ul>
+<li><strong>Prerelease:</strong> <a href="https://github.com/microsoft/FreeHand/releases/tag/v0.2.1">v0.2.1</a> is a preview that fixes a case where <code>/undo</code> could delete an existing file such as <code>.env</code>; checkpoints from older versions lack the new ignored-path record, so FreeHand does not back up ignored file contents.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></p>
+<hr>
+<p>Nothing new from Agent tooling (<a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/microsoft/conductor">Conductor</a>, <a href="https://github.com/pingdotgg/t3code">T3 Code</a>) today.</p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-28</td>
+<td align="left">🔓 Check if Claude Desktop&#39;s hidden device check ran on your computer (<a href="https://github.com/LayoutXML/Umber-Finch-check">LayoutXML/Umber-Finch-check</a>)</td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51093851">878 points, 305 comments</a></td>
+<td align="left"><em>Not confirmed by the vendor, a researcher or the press.</em> A tool lets people check whether Claude Desktop&#39;s hidden device check ran on their computer and whether it was installed.</td>
+</tr>
+<tr>
+<td align="left">2026-12-28</td>
+<td align="left">Claymation with Three.js (<a href="https://github.com/fournarin/claymation">fournarin/claymation</a>)</td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51090336">776 points, 133 comments</a></td>
+<td align="left">A stop-motion clay kit for Three.js turns drawings into clay animation and ships with a skill for coding agents.</td>
+</tr>
+<tr>
+<td align="left">2026-12-25</td>
+<td align="left"><a href="https://twitter.com/ky__zo/status/2136193907243286847">Opus disagreed with my decisions changed my project and lied about it</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51048937">918 points, 420 comments</a></td>
+<td align="left">—</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Agents 2026-12-28</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-28/ai-agents</link>
@@ -2389,75 +2468,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/aws-builders/stop-ai-agents-acting-on-bluffs-a-strands-decider-2b-tool-gate-test-5004">28 reactions, 29 comments</a></td>
 <td align="left">The author tested Strands Decider 2B as an AI agent tool gate on 16 refund cases, using Nova Pro as a judge, across accuracy, thresholds, injection, latency and cost.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-11-26</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-26/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-26/ai-agents</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-11-26 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 AI Policy · 🟨 Data Engineering Projects: 15 | Active today: 3 | Stable releases: 4 | Prereleases skipped: 3 | Spotted: 3 | Generated: 2026-11-26 08:01 UTC Highlights − Pi v1.6.1 removes SettingsManager.getShowCacheMissNotices() and setShowCacheMissNotices(), replacing the single showCacheMissNotices setting with per-notice settings. − Oh My Pi v19.2.0–v19.2.1 removes ctx.ui.setEditorComponent and getEditorComponent in...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-11-26</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-26">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-26/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-26/ai-policy">🟧 AI Policy</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-26/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Projects: 15 | Active today: 3 | Stable releases: 4 | Prereleases skipped: 3 | Spotted: 3 | Generated: 2026-11-26 08:01 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>− Pi v1.6.1 removes <code>SettingsManager.getShowCacheMissNotices()</code> and <code>setShowCacheMissNotices()</code>, replacing the single <code>showCacheMissNotices</code> setting with per-notice settings.</li>
-<li>− Oh My Pi v19.2.0–v19.2.1 removes <code>ctx.ui.setEditorComponent</code> and <code>getEditorComponent</code> in favor of the <code>ctx.ui.composer</code> hooks.</li>
-<li>OpenCode v2.4.2 makes <strong>Always allow</strong> for a web fetch apply to that site only instead of every URL.</li>
-</ul>
-<hr>
-<h2>Coding agents &amp; assistants</h2>
-<h3>OpenCode</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.2">v2.4.2</a> makes <strong>Always allow</strong> for a web fetch apply to that site only instead of every URL (approvals saved by earlier versions are unchanged), and keeps automations running after a failed run.</li>
-</ul>
-<h3>Pi</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/earendil-works/pi/releases/tag/v1.6.1">v1.6.1</a> replaces the <code>showCacheMissNotices</code> setting with per-notice settings (<code>notices.cacheMisses</code>, <code>notices.cacheWarming</code>, <code>notices.compactionCosts</code>, <code>notices.reasoningDrops</code>; an existing value migrates to all four) and removes <code>SettingsManager.getShowCacheMissNotices()</code> and <code>setShowCacheMissNotices()</code> in favor of <code>getNotices()</code> and <code>setNotice()</code>.</li>
-</ul>
-<h3>Oh My Pi</h3>
-<ul>
-<li><strong>Release:</strong> Across <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.2.0">v19.2.0</a>–<a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.2.1">v19.2.1</a>, extension, hook and custom-tool UI rendering now targets the host&#39;s <code>@oh-my-pi/pi-tui</code> (renderers return pi-tui nodes or row objects, and <code>ctx.ui.setEditorComponent</code> and <code>getEditorComponent</code> are removed in favor of the <code>ctx.ui.composer</code> hooks), and <code>--no-tools</code> now restricts the model and subagents to the built-in tools named by <code>--tools</code>.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/anthropics/claude-code">Claude Code</a>, <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></p>
-<hr>
-<p>Nothing new from Agent tooling (<a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/microsoft/conductor">Conductor</a>) today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://chszlab.github.io/AgenticAlgorithmEngineering/">Show HN: An agent skill that optimizes code with falsifiable hypotheses</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50611593">110 points, 10 comments</a></td>
-<td align="left">A Show HN presenting agent skills that optimize code the way an algorithm engineer would, using falsifiable hypotheses, benchmarks, and verified patches to produce a PDF report.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://www.kalzumeus.com/2026/11/25/multiagent-coding-is-the-future/">Multiagent coding is the future</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50645541">62 points, 66 comments</a></td>
-<td align="left">—</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/devstackhub/10-prompt-engineering-tools-i-think-every-developer-should-know-1lia">10 Prompt Engineering Tools I Think Every Developer Should Know</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/devstackhub/10-prompt-engineering-tools-i-think-every-developer-should-know-1lia">52 reactions, 27 comments</a></td>
-<td align="left">A Dev.to listicle in which the author recommends 10 prompt engineering tools, noting that a prompt that works perfectly in a quick test can behave completely differently once you add more.</td>
 </tr>
 </tbody></table>
 <hr>

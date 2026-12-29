@@ -13,7 +13,77 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/data-stack.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 06:07:17 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 07:05:04 +0000</lastBuildDate>
+    <item>
+      <title>Data Stack 2026-12-29</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-29/data-stack</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-29/data-stack</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Data Stack 2026-12-29 ⬛ Overview · 🟨 Data Platforms · 🟡 Data Stack · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Projects: 17 | Active today: 0 | Stable releases: 0 | Prereleases skipped: 0 | Spotted: 0 | Generated: 2026-12-29 06:56 UTC 🚨 Mistral AI discloses breach, asks users to rotate credentials · bleepingcomputer.com · 2026-12-28Who is affected: “Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers access...</description>
+      <content:encoded><![CDATA[<h1>Data Stack 2026-12-29</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-29">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-29/data-platforms">🟨 Data Platforms</a> · <strong>🟡 Data Stack</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-29/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-29/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-29/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Projects: 17 | Active today: 0 | Stable releases: 0 | Prereleases skipped: 0 | Spotted: 0 | Generated: 2026-12-29 06:56 UTC</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>🚨 <a href="https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/">Mistral AI discloses breach, asks users to rotate credentials</a> · bleepingcomputer.com · 2026-12-28<br>Who is affected: “Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November.” What to do: “Mistral began emailing affected customers on December 24, urging them to revoke or rotate any secrets or credentials that may have been stored in their temporary Vibe environments.”</p>
+</blockquote>
+<h2>Highlights</h2>
+<ul>
+<li>Kafka brokers using SASL/OAUTHBEARER with the default validator on kafka-clients 4.1.0–4.2.1 or 4.3.0 may accept unsigned JWTs; update to 4.2.2 or 4.3.1.</li>
+<li>Kafka deployments on kafka-clients 2.4.0–4.2.1 or 4.3.0–4.3.1 are affected by broker OutOfMemoryError; update to 4.2.2 or 4.3.2.</li>
+<li>orjson users on versions 3.10.6–3.13.0 are affected by a critical out-of-bounds write in the compact serializer; no fixed version is available yet.</li>
+</ul>
+<hr>
+<h2>Security advisories</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Item</th>
+<th align="left">Severity</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-23</td>
+<td align="left">🔓 <a href="https://github.com/advisories/GHSA-ppj6-m59w-vr92">Apache Kafka generated protocol readers allow excessive array preallocation</a> (CVE-2026-111108)</td>
+<td align="left">Critical</td>
+<td align="left">Update kafka-clients to 4.2.2 (affected: <code>&gt;= 3.3.0, &lt; 4.2.2</code>) or 4.3.2 (affected: <code>&gt;= 4.3.0, &lt; 4.3.2</code>). Apache Kafka&#39;s code-generated protocol readers pre-size an array&#39;s collection from the element count declared by the sender. That count is checked only against the bytes remaining in the request buffer, which assumes about one byte per element; because most elements need several bytes, a request can declare far more elements than the buffer holds and still pass.</td>
+</tr>
+<tr>
+<td align="left">2026-12-23</td>
+<td align="left">🔓 <a href="https://github.com/advisories/GHSA-7xcv-9qfj-9q57">Apache Kafka: Broker OutOfMemoryError via tagged-field allocation amplification in flexible protocol request parsing</a> (CVE-2026-111115)</td>
+<td align="left">Critical</td>
+<td align="left">Update kafka-clients to 4.2.2 (affected: <code>&gt;= 2.4.0, &lt; 4.2.2</code>) or 4.3.2 (affected: <code>&gt;= 4.3.0, &lt; 4.3.2</code>). Apache Kafka&#39;s code-generated readers for flexible protocol versions read a tagged-field count declared by the sender and retain a RawTaggedField object for each unknown field. That count was bounded only by the outer request frame size (socket.request.max.bytes); it was not checked against the remaining buffer bytes or capped.</td>
+</tr>
+<tr>
+<td align="left">2026-12-23</td>
+<td align="left">🔓 <a href="https://github.com/advisories/GHSA-j27v-m9ww-p89m">Apache Kafka OAUTHBEARER default validator may accept unsigned JWTs</a> (CVE-2026-110985)</td>
+<td align="left">Critical</td>
+<td align="left">Update kafka-clients to 4.2.2 (affected: <code>&gt;= 4.1.0, &lt; 4.2.2</code>) or 4.3.1 (affected: <code>&gt;= 4.3.0, &lt; 4.3.1</code>). A Kafka broker using SASL/OAUTHBEARER with the default validator (sasl.oauthbearer.jwt.validator.class=DefaultJwtValidator) selects its implementation from configuration. When sasl.oauthbearer.jwks.endpoint.url is set, the validator verifies the JWT signature.</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left">🔓 <a href="https://github.com/advisories/GHSA-x24x-6cph-g679">orjson: compact serializer can write past the output buffer when closing nested arrays</a> (CVE-2026-120506)</td>
+<td align="left">Critical</td>
+<td align="left">No fixed version of orjson yet (affected: <code>&gt;= 3.10.6, &lt;= 3.13.0</code>). Out-of-bounds write in the compact serializer of orjson. In affected releases through 3.11.9 the flaw is in Formatter::end_array; in versions 3.12.0 and 3.13.0 it is in CompactFormatter::array_close.</td>
+</tr>
+<tr>
+<td align="left">2026-12-22</td>
+<td align="left">🔓 <a href="https://github.com/advisories/GHSA-8w9h-qcf8-jg86">orjson can reuse the wrong JSON object key after a hash collision</a> (CVE-2026-111182)</td>
+<td align="left">High</td>
+<td align="left">No fixed version of orjson yet (affected: <code>&gt;= 2.0.10, &lt;= 3.13.0</code>). Affects orjson 2.0.10 through 3.13.0. orjson.loads() caches JSON object keys by their 64-bit hashes. Releases beginning with 3.10.6 use XXH3, while earlier releases use WyHash or AHash; none of these hash functions are cryptographically secure. In all affected versions, the decoder reuses a cached key on a hash match without comparing the key strings.</td>
+</tr>
+</tbody></table>
+<p><em>Also new:</em> 🔓 <a href="https://github.com/advisories/GHSA-gxwc-9pfr-x84p">orjson: Heap buffer overflow in orjson.dumps() when serializing strings followed by numbers</a> (CVE-2026-111186)</p>
+<hr>
+<p>Nothing new from Open-source stack (<a href="https://github.com/dbt-labs/dbt">dbt Core</a>, <a href="https://github.com/SQLMesh/sqlmesh">SQLMesh</a>, <a href="https://github.com/apache/airflow">Apache Airflow</a>, <a href="https://github.com/dagster-io/dagster">Dagster</a>, <a href="https://github.com/PrefectHQ/prefect">Prefect</a>, <a href="https://github.com/dlt-hub/dlt">dlt</a>, <a href="https://github.com/apache/iceberg">Apache Iceberg</a>, <a href="https://github.com/apache/iceberg-python">PyIceberg</a>, <a href="https://github.com/duckdb/duckdb">DuckDB</a>, <a href="https://github.com/pola-rs/polars">Polars</a>, <a href="https://github.com/trinodb/trino">Trino</a>, <a href="https://github.com/apache/spark">Apache Spark</a>, <a href="https://github.com/apache/arrow">Apache Arrow</a>, <a href="https://github.com/great-expectations/great_expectations">Great Expectations</a>, <a href="https://github.com/sodadata/soda-core">Soda Core</a>, <a href="https://github.com/OpenLineage/OpenLineage">OpenLineage</a>, <a href="https://github.com/open-metadata/OpenMetadata">OpenMetadata</a>) today.</p>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Data Stack 2026-12-27</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-27/data-stack</link>
