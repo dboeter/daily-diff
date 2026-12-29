@@ -14,8 +14,8 @@
     "Anthropic's Claude Opus 5.6 and Sonnet 5.6 reached coding agents this week, and Claude Code made them its defaults."
   ],
   "trends": [
-    "deepseek-ai/3FS, DeepSeek's distributed file system for AI training and inference data, gained 2,004 stars in 7 days. That is the largest gain among data tools and 5.9 times the next one, duckdb/duckdb.",
-    "zai-org/GLM-5.4 leads Hugging Face trending this week. It is a 753B text-generation model under an \"other\" license. A Hacker News story on 23 December reported its weights released."
+    "deepseek-ai/3FS, DeepSeek's distributed file system for AI training and inference data, gained 2,004 stars this week (+18%). That is the largest gain among this week's data tools.",
+    "zai-org/GLM-5.4, a 753B text-generation model with its license listed as \"other\", entered Hugging Face's trending list in first place by likes gained this week."
   ],
   "banner": [
     {

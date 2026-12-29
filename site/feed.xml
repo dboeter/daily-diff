@@ -13,7 +13,7 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 06:07:17 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:54:16 +0000</lastBuildDate>
     <item>
       <title>Daily Diff 2026-12-28</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-28</link>
@@ -83,11 +83,11 @@
       <link>https://dboeter.github.io/daily-diff/#2026-12-28/trends</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-28/trends</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Trends 2026-12-28 ⬛ Overview · 🟨 Data Platforms · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · ⬜ Weekly Diff · 🟫 Trends Agents &amp;amp; tools: 46 | Data tools: 48 | Models: 32 | Papers: 10 | Most discussed: 6 | Sources: GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to | Generated: 2026-12-28 05:59 UTC 🚨 Anthropic engineer confirms putting a trojan in Claude Desktop · twitter.com · 2026-12-28 Highlights deepseek-ai/3FS, DeepSeek&amp;#39;s di...</description>
+      <description>Trends 2026-12-28 ⬛ Overview · 🟨 Data Platforms · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · ⬜ Weekly Diff · 🟫 Trends Agents &amp;amp; tools: 46 | Data tools: 19 | Models: 32 | Papers: 10 | Most discussed: 6 | Sources: GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to | Generated: 2026-12-28 05:59 UTC 🚨 Anthropic engineer confirms putting a trojan in Claude Desktop · twitter.com · 2026-12-28 Highlights deepseek-ai/3FS, DeepSeek&amp;#39;s di...</description>
       <content:encoded><![CDATA[<h1>Trends 2026-12-28</h1>
 <p><a href="https://dboeter.github.io/daily-diff/#2026-12-28">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-28/data-platforms">🟨 Data Platforms</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-28/ai-agents">🟪 AI Agents</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-28/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-28/weekly">⬜ Weekly Diff</a> · <strong>🟫 Trends</strong></p>
 <blockquote>
-<p>Agents &amp; tools: 46 | Data tools: 48 | Models: 32 | Papers: 10 | Most discussed: 6 | Sources: GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to | Generated: 2026-12-28 05:59 UTC</p>
+<p>Agents &amp; tools: 46 | Data tools: 19 | Models: 32 | Papers: 10 | Most discussed: 6 | Sources: GitHub Trending + GitHub Search API + OpenRouter + npm + Hugging Face + arXiv + Hacker News + Lobste.rs + Dev.to | Generated: 2026-12-28 05:59 UTC</p>
 </blockquote>
 <hr>
 <blockquote>
@@ -95,16 +95,16 @@
 </blockquote>
 <h2>Highlights</h2>
 <ul>
-<li><a href="https://github.com/deepseek-ai/3FS">deepseek-ai/3FS</a>, DeepSeek&#39;s distributed file system for AI training and inference data, gained 2,004 stars in 7 days. That is the largest gain among data tools and 5.9 times the next one, <a href="https://github.com/duckdb/duckdb">duckdb/duckdb</a>.</li>
-<li><a href="https://huggingface.co/zai-org/GLM-5.4">zai-org/GLM-5.4</a> leads Hugging Face trending this week. It is a 753B text-generation model under an &quot;other&quot; license. A <a href="https://news.ycombinator.com/item?id=51023360">Hacker News story</a> on 23 December reported its weights released.</li>
-<li><a href="https://github.com/kalil0321/reverse-api-engineer">kalil0321/reverse-api-engineer</a> more than doubled its stars this week, +7,331 (+108%), the fastest growth among agent projects. It reverse engineers a website into a typed API client using Claude Code, Codex, Cursor or OpenCode.</li>
+<li><a href="https://github.com/deepseek-ai/3FS">deepseek-ai/3FS</a>, DeepSeek&#39;s distributed file system for AI training and inference data, gained 2,004 stars this week (+18%). That is the largest gain among this week&#39;s data tools.</li>
+<li><a href="https://huggingface.co/zai-org/GLM-5.4">zai-org/GLM-5.4</a>, a 753B text-generation model with its license listed as &quot;other&quot;, entered Hugging Face&#39;s trending list in first place by likes gained this week.</li>
+<li><a href="https://github.com/ccch1mneyyy/dsh-Go">ccch1mneyyy/dsh-Go</a> runs DeepSeek Harness, Claude Code, Codex and Antigravity agents on a phone and controls a computer remotely. It gained 14,612 stars in 7 days, after 14,410 the week before.</li>
 </ul>
 <hr>
 <h2>Agents &amp; coding tools</h2>
 <h3>🚀 Agent &amp; coding tool radar</h3>
 <details><summary>How to read this</summary>
 
-<p>🆕 tools were created or listed in the last 14 days and appear first. OpenRouter tokens and npm downloads compare with the previous report when available. Ranks are among OpenRouter apps. GitHub growth is stars gained in seven days divided by the starting total.</p>
+<p>🆕 tools were created or listed in the last 14 days and appear first. OpenRouter tokens and npm downloads compare with the previous report when available. Ranks are by tokens among OpenRouter&#39;s public apps. GitHub growth is stars gained in seven days divided by the starting total.</p>
 </details>
 
 <table>
@@ -118,16 +118,16 @@
 <tbody><tr>
 <td align="left">🆕 <a href="https://github.com/vharness/veriDSH">vharness/veriDSH</a></td>
 <td align="right"><strong>+415</strong> stars · +355% · 532 total</td>
-<td align="left">Run a formally verified harness for DeepSeek models.</td>
+<td align="left">Run DeepSeek models through a formally verified agent harness.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://pi.dev/">pi</a></td>
-<td align="right"><strong>12.67T</strong> tokens (-7.8% vs previous week) · week #3 / month #4</td>
-<td align="left">Use a coding agent built to be your own.</td>
+<td align="right"><strong>12.67T</strong> tokens (-7.8% vs previous week) · week #2 / month #3</td>
+<td align="left">Use a coding agent that is your own.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://openai.com/codex/">Codex</a></td>
-<td align="right"><strong>4.61T</strong> tokens (+7.3% vs previous week) · week #7 / month #7</td>
+<td align="right"><strong>4.61T</strong> tokens (+7.3% vs previous week) · week #5 / month #5</td>
 <td align="left">Build and ship software with an AI coding agent.</td>
 </tr>
 <tr>
@@ -137,43 +137,43 @@
 </tr>
 <tr>
 <td align="left"><a href="https://perplexity.ai/">Perplexity AI</a></td>
-<td align="right"><strong>734.7B</strong> tokens · week #18 / month #42</td>
-<td align="left">Research and finish complex work with a multi-model agent offering Computer and Teammates.</td>
+<td align="right"><strong>734.7B</strong> tokens · week #13 / month #33</td>
+<td align="left">Research and finish complex work with a multi-model work agent offering Computer and Teammates.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://hackerai.co/">HackerAI</a></td>
-<td align="right"><strong>630.0B</strong> tokens · week #19 / month #24</td>
-<td align="left">Find, validate and report vulnerabilities with an AI penetration testing agent.</td>
+<td align="right"><strong>630.0B</strong> tokens · week #14 / month #16</td>
+<td align="left">Find, validate and report security vulnerabilities with an AI penetration testing agent.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://www.npmjs.com/package/@xzwtlb/mini-claude-code">@xzwtlb/mini-claude-code</a></td>
 <td align="right"><strong>24,483</strong> downloads</td>
-<td align="left">Run a Claude Code architecture reproduction on DashScope models like Kimi, Qwen, GLM and MiniMax.</td>
+<td align="left">Study a reproduction of Claude Code&#39;s core architecture that runs DashScope models via an Anthropic-compatible API.</td>
 </tr>
 <tr>
-<td align="left"><a href="https://claude.ai/code">Claude Code</a></td>
-<td align="right"><strong>11.84T</strong> tokens (-25% vs previous week) · week #4 / month #3</td>
-<td align="left">Plan and execute changes across your codebase from natural language, running tests and iterating on failures.</td>
+<td align="left"><a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a></td>
+<td align="right"><strong>14.00T</strong> tokens (-4.8% vs previous week) · week #1 / month #2</td>
+<td align="left">Run a persistent, self-improving agent with cross-session memory, reusable skills, 40+ tools, scheduled automations and subagents.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://www.npmjs.com/package/@pencil-agent/nano-pencil">@pencil-agent/nano-pencil</a></td>
 <td align="right"><strong>24,224</strong> downloads</td>
-<td align="left">Write from the CLI with an agent offering read, bash, edit and write tools and an evolving AI personality.</td>
+<td align="left">Write with a CLI agent that has read, bash, edit and write tools, and Soul personality evolution enabled by default.</td>
 </tr>
 <tr>
-<td align="left"><a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a></td>
-<td align="right"><strong>14.00T</strong> tokens (-4.8% vs previous week) · week #5 / month #5</td>
-<td align="left">Run a persistent, self-improving agent that remembers across sessions and builds reusable skills from experience.</td>
+<td align="left"><a href="https://claude.ai/code">Claude Code</a></td>
+<td align="right"><strong>11.84T</strong> tokens (-25% vs previous week) · week #3 / month #1</td>
+<td align="left">Plan and execute multi-file codebase changes from natural language, running tests and iterating on failures.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://www.npmjs.com/package/catui-agent">catui-agent</a></td>
 <td align="right"><strong>22,852</strong> downloads</td>
-<td align="left">Code from the CLI with a persona-based agent supporting DashScope, Ali Token Plan and built-in decision skills.</td>
+<td align="left">Code from the CLI with read, bash, edit and write tools, persona-based identity and built-in decision skills.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://kilocode.ai/">Kilo Code</a></td>
-<td align="right"><strong>5.76T</strong> tokens (-27% vs previous week) · week #6 / month #6</td>
-<td align="left">Ship code with agentic workflows across VS Code, JetBrains and CLI.</td>
+<td align="right"><strong>5.76T</strong> tokens (-27% vs previous week) · week #4 / month #4</td>
+<td align="left">Ship code with an open-source agent that works across VS Code, JetBrains and the CLI.</td>
 </tr>
 </tbody></table>
 <h3>🧑💻 Coding agents</h3>
@@ -192,42 +192,42 @@
 <td align="right"><strong>+556</strong></td>
 <td align="right">+5.6%</td>
 <td align="right">10,568</td>
-<td align="left">Chat, generate images and video, and code with an agent in one local desktop app without Docker or cloud.</td>
+<td align="left">Chat, generate images and video, and use a coding agent in one local desktop app without Docker or cloud.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/WhiteTowerAI/ohmygame">WhiteTowerAI/ohmygame</a></td>
 <td align="right"><strong>+375</strong></td>
 <td align="right">+5.7%</td>
 <td align="right">6,949</td>
-<td align="left">Make games with AI in one app with a game canvas and your own API key.</td>
+<td align="left">Make games with AI in a one-person studio app with a game canvas and bring-your-own-key.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/opensec-git/Pi-Bolt">opensec-git/Pi-Bolt</a></td>
 <td align="right"><strong>+365</strong></td>
 <td align="right">+38%</td>
 <td align="right">1,334</td>
-<td align="left">Run Pi, the coding agent, as one ahead-of-time compiled native executable, including on Android via Termux.</td>
+<td align="left">Run Pi as one ahead-of-time compiled native executable on Linux, macOS, Windows, ARM64 and Android (Termux).</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/openBitFun/OpenBitFun">openBitFun/OpenBitFun</a></td>
 <td align="right"><strong>+319</strong></td>
 <td align="right">+6.6%</td>
 <td align="right">5,156</td>
-<td align="left">Use a desktop app pairing a code agent with general-purpose capabilities beyond software development.</td>
+<td align="left">Use a desktop app that pairs a code agent with general-purpose capabilities for work beyond software development.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/BytePioneer-AI/codex-host">BytePioneer-AI/codex-host</a></td>
 <td align="right"><strong>+221</strong></td>
 <td align="right">+5.1%</td>
 <td align="right">4,525</td>
-<td align="left">Delegate across harnesses, run multi-agent group chats and collaborate across machines from one GUI.</td>
+<td align="left">Coordinate multi-agent coding in a GUI with cross-harness delegation, group chats and cross-machine agent collaboration.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/AntigmaLabs/ante">AntigmaLabs/ante</a></td>
 <td align="right"><strong>+171</strong></td>
 <td align="right">+7%</td>
 <td align="right">2,602</td>
-<td align="left">Run a self-contained agent harness in your shell that works like Claude Code without its dependencies or model constraints.</td>
+<td align="left">Run a self-contained shell agent harness like Claude Code or Codex, without their dependencies or model constraints.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G">andrewngcanton-gif/MCP-SuperAssistant-G</a></td>
@@ -241,7 +241,7 @@
 <td align="right"><strong>+64</strong></td>
 <td align="right">+6.6%</td>
 <td align="right">1,039</td>
-<td align="left">Run a human-maximalist, self-modifiable general-purpose AI agent.</td>
+<td align="left">Experiment with a human-maximalist, self-modifiable general-purpose AI agent.</td>
 </tr>
 </tbody></table>
 <h3>🧰 Agent harnesses &amp; frameworks</h3>
@@ -260,28 +260,28 @@
 <td align="right"><strong>+14,612</strong></td>
 <td align="right">+22%</td>
 <td align="right">82,239</td>
-<td align="left">Carry DeepSeek Harness, Claude Code, Codex and Antigravity on your phone, running locally or remotely controlling your computer.</td>
+<td align="left">Run DeepSeek Harness, Claude Code, Codex and Antigravity agents on your phone, and control your computer remotely.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a></td>
 <td align="right"><strong>+2,451</strong></td>
 <td align="right">+4.1%</td>
 <td align="right">62,168</td>
-<td align="left">Review code with deterministic pipelines plus an LLM agent, getting line-level comments on issues like NPE and SQL injection.</td>
+<td align="left">Review code with deterministic pipelines plus an LLM agent, getting line-level comments and rules for NPE, XSS and SQL injection.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/1jehuang/jcode">1jehuang/jcode</a></td>
 <td align="right"><strong>+1,023</strong></td>
 <td align="right">+4.4%</td>
 <td align="right">24,187</td>
-<td align="left">Run heavy multi-agent development workflows on a high-performance coding agent harness.</td>
+<td align="left">Run heavy multi-agent development workflows with a high-performance coding agent harness.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a></td>
 <td align="right"><strong>+1,020</strong></td>
 <td align="right">+7.3%</td>
 <td align="right">14,918</td>
-<td align="left">Give frontier models a minimal harness: one bash tool, a ~200-word prompt, self-managed context and cost meters.</td>
+<td align="left">Give frontier models a minimal harness with one bash tool, a short prompt, self-managed context and a context, cost and time meter.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/ruvnet/ruflo">ruvnet/ruflo</a></td>
@@ -295,14 +295,14 @@
 <td align="right"><strong>+363</strong></td>
 <td align="right">+11%</td>
 <td align="right">3,574</td>
-<td align="left">Build physical agents that recursively self-improve through agentic workflows.</td>
+<td align="left">Build physical agents that recursively self-improve through agentic workflows on an agent operating system.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/yungSNAT/reformed-agent">yungSNAT/reformed-agent</a></td>
 <td align="right"><strong>+260</strong></td>
 <td align="right">+29%</td>
 <td align="right">1,154</td>
-<td align="left">Run Hermes Agent without Python or Node.js.</td>
+<td align="left">Run a port of Hermes Agent without Python or Node.js.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/LazyAGI/LazyMind">LazyAGI/LazyMind</a></td>
@@ -342,14 +342,14 @@
 <td align="right"><strong>+1,454</strong></td>
 <td align="right">+92%</td>
 <td align="right">3,029</td>
-<td align="left">Run Claude Code, Codex, OpenCode, Pi and dozens more coding agents side by side in one window.</td>
+<td align="left">Run Claude Code, Codex, OpenCode, Pi and 40+ other coding agents side by side in one window.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/infinitary-labs/infinitary-apps">infinitary-labs/infinitary-apps</a></td>
 <td align="right"><strong>+261</strong></td>
 <td align="right">+15%</td>
 <td align="right">1,995</td>
-<td align="left">Work with a crew of AI agents in a desktop studio with an iPhone and iPad companion.</td>
+<td align="left">Work with a crew of AI agents in an open-source desktop studio with an iPhone and iPad companion.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/Tencent/LoopForge">Tencent/LoopForge</a></td>
@@ -370,14 +370,14 @@
 <td align="right"><strong>+117</strong></td>
 <td align="right">+8.7%</td>
 <td align="right">1,467</td>
-<td align="left">Run Claude Code, Codex and Cursor tasks in parallel with visible quotas, uninterrupted work when quota runs out, and agent delegation.</td>
+<td align="left">Run Claude Code, Codex and Cursor tasks in parallel with visible quotas, continued work after quota runs out, and delegation.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/ai-timon/timon">ai-timon/timon</a></td>
 <td align="right"><strong>+60</strong></td>
 <td align="right">+5.9%</td>
 <td align="right">1,078</td>
-<td align="left">Orchestrate all your AI agents from a single agentic workstation.</td>
+<td align="left">Orchestrate all your AI agents from one agentic workstation.</td>
 </tr>
 </tbody></table>
 <h3>🔌 Agent tooling</h3>
@@ -403,42 +403,42 @@
 <td align="right"><strong>+2,930</strong></td>
 <td align="right">+5.6%</td>
 <td align="right">55,521</td>
-<td align="left">Discover and preview reusable skills for Claude Code, Codex, Cursor and Gemini CLI through a local catalog, CLI or MCP.</td>
+<td align="left">Browse thousands of reusable agent skills for Claude Code, Codex, Cursor and Gemini CLI, with local catalog discovery.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/rtk-ai/rtk">rtk-ai/rtk</a></td>
 <td align="right"><strong>+880</strong></td>
 <td align="right">+1%</td>
 <td align="right">91,421</td>
-<td align="left">Cut LLM token consumption on common dev commands through a single-binary CLI proxy.</td>
+<td align="left">Cut LLM token consumption on common dev commands with a single-binary CLI proxy.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/Hithink-Tech-Org/Financial-API">Hithink-Tech-Org/Financial-API</a></td>
 <td align="right"><strong>+873</strong></td>
 <td align="right">+12%</td>
 <td align="right">8,156</td>
-<td align="left">Pull Tonghuashun A-share quotes, financial statements, sectors and limit-up data via API, MCP, CLI or Python.</td>
+<td align="left">Query official Tonghuashun A-share quotes, financial statements, indices, sectors and limit-up data via API, MCP, CLI or Python.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/kajisho5/ffmpeg-skill">kajisho5/ffmpeg-skill</a></td>
 <td align="right"><strong>+775</strong></td>
 <td align="right">+4.3%</td>
 <td align="right">18,963</td>
-<td align="left">Edit video by describing changes, with FFmpeg running locally for captions, vertical format, pause removal and loudness.</td>
+<td align="left">Edit videos locally by describing changes, with FFmpeg handling captions, vertical format, pause removal and loudness.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/openartifactsai/open-artifacts">openartifactsai/open-artifacts</a></td>
 <td align="right"><strong>+378</strong></td>
 <td align="right">+21%</td>
 <td align="right">2,145</td>
-<td align="left">Edit, comment on and export slides, designs, whiteboards, sheets and dashboards saved locally as plain files.</td>
+<td align="left">Edit, comment on and export slides, UI designs, whiteboards, sheets and docs saved locally as plain files.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/hejingzhouai/geminidock">hejingzhouai/geminidock</a></td>
 <td align="right"><strong>+160</strong></td>
 <td align="right">+17%</td>
 <td align="right">1,096</td>
-<td align="left">Turn macOS Gemini.app into a popup-free background subagent callable via MCP and CLI from Codex or Claude Code.</td>
+<td align="left">Call macOS Gemini.app as a zero-popup background subagent from Codex, Claude Code or Cursor via MCP and CLI.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/JJordan0C/owlr-ai">JJordan0C/owlr-ai</a></td>
@@ -478,7 +478,7 @@
 <h2>Data tools</h2>
 <details><summary>How to read this</summary>
 
-<p>Open-source projects with at least 1,000 stars. Growth compares stars gained in seven days with the starting total. 🆕 marks projects created in the last 14 days.</p>
+<p>Open-source projects with at least 1,000 stars that gained 50 or more in seven days. Growth compares stars gained in seven days with the starting total. 🆕 marks projects created in the last 14 days.</p>
 </details>
 
 <h3>🔀 Pipelines &amp; orchestration</h3>
@@ -497,7 +497,7 @@
 <td align="right"><strong>+195</strong></td>
 <td align="right">+7.4%</td>
 <td align="right">2,836</td>
-<td align="left">Replicate Postgres, MySQL, MongoDB, Kafka, S3 and more into Apache Iceberg and Parquet.</td>
+<td align="left">Replicate Postgres, MySQL, MongoDB, Oracle, Kafka, S3 and more into Apache Iceberg and Parquet.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/apache/airflow">apache/airflow</a></td>
@@ -511,7 +511,7 @@
 <td align="right"><strong>+88</strong></td>
 <td align="right">+1.8%</td>
 <td align="right">4,967</td>
-<td align="left">Orchestrate scripts, SSH commands and containers with declarative YAML from one binary without a database.</td>
+<td align="left">Orchestrate scripts, SSH commands and containers with declarative YAML from one binary that needs no database.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/vectordotdev/vector">vectordotdev/vector</a></td>
@@ -525,28 +525,7 @@
 <td align="right"><strong>+66</strong></td>
 <td align="right">+0.2%</td>
 <td align="right">30,623</td>
-<td align="left">Orchestrate event-driven, Git-versioned YAML workflows across data, infrastructure, business processes and AI agents.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/PrefectHQ/prefect">PrefectHQ/prefect</a></td>
-<td align="right"><strong>+35</strong></td>
-<td align="right">+0.1%</td>
-<td align="right">24,396</td>
-<td align="left">Build resilient data pipelines with Python workflow orchestration.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/dagster-io/dagster">dagster-io/dagster</a></td>
-<td align="right"><strong>+29</strong></td>
-<td align="right">+0.2%</td>
-<td align="right">16,598</td>
-<td align="left">Develop, run and observe data assets on an orchestration platform.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/qiantongtech/qData">qiantongtech/qData</a></td>
-<td align="right"><strong>+28</strong></td>
-<td align="right">+2.2%</td>
-<td align="right">1,296</td>
-<td align="left">Integrate, model, govern and serve data via APIs on a self-hosted, AI-native data platform.</td>
+<td align="left">Orchestrate event-driven, Git-versioned workflows across data, infrastructure, business processes and AI agents using declarative YAML.</td>
 </tr>
 </tbody></table>
 <h3>🗄️ Query engines &amp; databases</h3>
@@ -572,49 +551,21 @@
 <td align="right"><strong>+165</strong></td>
 <td align="right">+0.3%</td>
 <td align="right">51,805</td>
-<td align="left">Run real-time analytics on a dedicated database management system.</td>
+<td align="left">Run real-time analytics with a database management system.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/pola-rs/polars">pola-rs/polars</a></td>
 <td align="right"><strong>+104</strong></td>
 <td align="right">+0.3%</td>
 <td align="right">40,935</td>
-<td align="left">Process DataFrames with a fast query engine.</td>
+<td align="left">Query DataFrames with a fast query engine.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/man-group/ArcticDB">man-group/ArcticDB</a></td>
 <td align="right"><strong>+70</strong></td>
 <td align="right">+2.3%</td>
 <td align="right">3,155</td>
-<td align="left">Store and query DataFrames in a serverless database for the Python data science ecosystem.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/apache/spark">apache/spark</a></td>
-<td align="right"><strong>+43</strong></td>
-<td align="right">+0.1%</td>
-<td align="right">44,863</td>
-<td align="left">Process large-scale data with a unified analytics engine.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/apache/doris">apache/doris</a></td>
-<td align="right"><strong>+34</strong></td>
-<td align="right">+0.2%</td>
-<td align="right">16,368</td>
-<td align="left">Run real-time analytics and hybrid search for AI agents in one database.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/chunkhound/chunkhound">chunkhound/chunkhound</a></td>
-<td align="right"><strong>+29</strong></td>
-<td align="right">+2%</td>
-<td align="right">1,506</td>
-<td align="left">Conduct enterprise-scale engineering research on your laptop.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/StarRocks/starrocks">StarRocks/starrocks</a></td>
-<td align="right"><strong>+26</strong></td>
-<td align="right">+0.2%</td>
-<td align="right">12,382</td>
-<td align="left">Run sub-second multi-dimensional, real-time and ad-hoc analytics on and off the data lakehouse.</td>
+<td align="left">Store and query DataFrames in a serverless database built for the Python data science ecosystem.</td>
 </tr>
 </tbody></table>
 <h3>🧊 Lakehouse &amp; table formats</h3>
@@ -633,124 +584,7 @@
 <td align="right"><strong>+53</strong></td>
 <td align="right">+4.4%</td>
 <td align="right">1,266</td>
-<td align="left">Self-host a China A-share data lake with daily-updated datasets, point-in-time data and MCP access for backtesting.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/lance-format/lance">lance-format/lance</a></td>
-<td align="right"><strong>+24</strong></td>
-<td align="right">+0.3%</td>
-<td align="right">7,491</td>
-<td align="left">Convert Parquet into a multimodal AI lakehouse format with fast random access, vector indexes and data versioning.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/apache/gravitino">apache/gravitino</a></td>
-<td align="right"><strong>+14</strong></td>
-<td align="right">+0.4%</td>
-<td align="right">3,527</td>
-<td align="left">Build a geo-distributed, federated metadata lake with an open data catalog.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/apache/polaris">apache/polaris</a></td>
-<td align="right"><strong>+10</strong></td>
-<td align="right">+0.5%</td>
-<td align="right">2,159</td>
-<td align="left">Catalog Apache Iceberg tables with an interoperable open-source catalog.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/databendlabs/databend">databendlabs/databend</a></td>
-<td align="right"><strong>+6</strong></td>
-<td align="right">+0.1%</td>
-<td align="right">9,544</td>
-<td align="left">Run analytics, search and agent workloads on a unified warehouse over your S3.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/delta-io/delta">delta-io/delta</a></td>
-<td align="right"><strong>+5</strong></td>
-<td align="right">+0.1%</td>
-<td align="right">9,117</td>
-<td align="left">Build a lakehouse with a storage framework usable from Spark, PrestoDB, Flink, Trino and Hive.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/treeverse/lakeFS">treeverse/lakeFS</a></td>
-<td align="right"><strong>+4</strong></td>
-<td align="right">+0.1%</td>
-<td align="right">5,629</td>
-<td align="left">Version-control your data lake like Git.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/apache/paimon">apache/paimon</a></td>
-<td align="right"><strong>+4</strong></td>
-<td align="right">+0.1%</td>
-<td align="right">3,480</td>
-<td align="left">Build a real-time lakehouse with a lake format for streaming and batch on Flink and Spark.</td>
-</tr>
-</tbody></table>
-<h3>🌊 Streaming</h3>
-<table>
-<thead>
-<tr>
-<th align="left">Project</th>
-<th align="right">Stars gained (7 days)</th>
-<th align="right">Growth</th>
-<th align="right">Total stars</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://github.com/fluent/fluent-bit">fluent/fluent-bit</a></td>
-<td align="right"><strong>+16</strong></td>
-<td align="right">+0.2%</td>
-<td align="right">8,273</td>
-<td align="left">Process logs, metrics and traces on Linux, BSD, macOS and Windows.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/questdb/questdb">questdb/questdb</a></td>
-<td align="right"><strong>+12</strong></td>
-<td align="right">+0.1%</td>
-<td align="right">17,624</td>
-<td align="left">Store and query time-series data in an open-source database.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/apache/flink">apache/flink</a></td>
-<td align="right"><strong>+10</strong></td>
-<td align="right">0%</td>
-<td align="right">26,544</td>
-<td align="left">Access the Apache Flink project&#39;s source repository.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/apache/beam">apache/beam</a></td>
-<td align="right"><strong>+9</strong></td>
-<td align="right">+0.1%</td>
-<td align="right">8,755</td>
-<td align="left">Write batch and streaming data processing jobs with one unified programming model.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/risingwavelabs/risingwave">risingwavelabs/risingwave</a></td>
-<td align="right"><strong>+8</strong></td>
-<td align="right">+0.1%</td>
-<td align="right">9,478</td>
-<td align="left">Ingest, transform and serve event streams in real time for agentic AI.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/apache/fluss">apache/fluss</a></td>
-<td align="right"><strong>+6</strong></td>
-<td align="right">+0.3%</td>
-<td align="right">2,295</td>
-<td align="left">Store streaming data for real-time analytics.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/nisshi-io/solace-nisshi">nisshi-io/solace-nisshi</a></td>
-<td align="right"><strong>+5</strong></td>
-<td align="right">+0.3%</td>
-<td align="right">1,954</td>
-<td align="left">Run a Kafka-compatible broker backed by S3, PostgreSQL, SQLite, Apache Iceberg or Delta Lake.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/rxRust/rxRust">rxRust/rxRust</a></td>
-<td align="right"><strong>+3</strong></td>
-<td align="right">+0.3%</td>
-<td align="right">1,138</td>
-<td align="left">Write type-safe Reactive Extensions code in Rust with single-threaded or thread-safe contexts, WASM and Tokio.</td>
+<td align="left">Self-host a China A-share data lake with daily-updated datasets, point-in-time data and MCP access for quant backtesting.</td>
 </tr>
 </tbody></table>
 <h3>🧭 Quality, catalogs &amp; lineage</h3>
@@ -769,7 +603,7 @@
 <td align="right"><strong>+141</strong></td>
 <td align="right">+3.3%</td>
 <td align="right">4,469</td>
-<td align="left">Catalog multi-modal data and AI assets with an open catalog.</td>
+<td align="left">Catalog multi-modal data and AI assets in an open catalog.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/NVIDIA-NeMo/Curator">NVIDIA-NeMo/Curator</a></td>
@@ -784,41 +618,6 @@
 <td align="right">+0.3%</td>
 <td align="right">16,187</td>
 <td align="left">Build trusted data context and business semantics for humans, AI assistants and agents.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/voxel51/fiftyone">voxel51/fiftyone</a></td>
-<td align="right"><strong>+22</strong></td>
-<td align="right">+0.2%</td>
-<td align="right">11,443</td>
-<td align="left">Refine high-quality datasets and visual AI models.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/fivetran/great_expectations">fivetran/great_expectations</a></td>
-<td align="right"><strong>+14</strong></td>
-<td align="right">+0.1%</td>
-<td align="right">12,011</td>
-<td align="left">Validate data so you always know what to expect from it.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/feast-dev/feast">feast-dev/feast</a></td>
-<td align="right"><strong>+9</strong></td>
-<td align="right">+0.1%</td>
-<td align="right">7,414</td>
-<td align="left">Store features for AI/ML with an open-source feature store.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/bitol-io/open-data-contract-standard">bitol-io/open-data-contract-standard</a></td>
-<td align="right"><strong>+7</strong></td>
-<td align="right">+0.5%</td>
-<td align="right">1,294</td>
-<td align="left">Define data contracts using the Open Data Contract Standard (ODCS).</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/elementary-data/elementary">elementary-data/elementary</a></td>
-<td align="right"><strong>+6</strong></td>
-<td align="right">+0.2%</td>
-<td align="right">2,457</td>
-<td align="left">Monitor data pipelines with dbt-native observability, self-hosted or as a cloud service.</td>
 </tr>
 </tbody></table>
 <h3>📊 Other data tools</h3>
@@ -844,49 +643,35 @@
 <td align="right"><strong>+114</strong></td>
 <td align="right">+0.1%</td>
 <td align="right">76,159</td>
-<td align="left">Visualize and explore data on an open platform.</td>
+<td align="left">Explore and visualize data.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/opengeos/GeoLibre">opengeos/GeoLibre</a></td>
 <td align="right"><strong>+93</strong></td>
 <td align="right">+1%</td>
 <td align="right">9,466</td>
-<td align="left">Visualize and analyze geospatial data in the browser, desktop, mobile or Jupyter notebooks.</td>
+<td align="left">Visualize and analyze geospatial data in the browser, on desktop, on mobile or inside Jupyter notebooks.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/perspective-dev/perspective">perspective-dev/perspective</a></td>
 <td align="right"><strong>+87</strong></td>
 <td align="right">+0.7%</td>
 <td align="right">12,197</td>
-<td align="left">Visualize and analyze large or streaming datasets with a data visualization component.</td>
+<td align="left">Visualize and analyze large or streaming datasets with a visualization component.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/semantica-agi/semantica">semantica-agi/semantica</a></td>
 <td align="right"><strong>+62</strong></td>
 <td align="right">+0.4%</td>
 <td align="right">15,196</td>
-<td align="left">Ground enterprise AI in a graph-native semantic layer.</td>
+<td align="left">Build a graph-native semantic layer for trustworthy enterprise AI.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/Canner/WrenAI">Canner/WrenAI</a></td>
 <td align="right"><strong>+53</strong></td>
 <td align="right">+0.3%</td>
 <td align="right">18,647</td>
-<td align="left">Turn natural-language questions into governed SQL, charts and dashboards across BigQuery, Snowflake, PostgreSQL and more.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/TableProApp/TablePro">TableProApp/TablePro</a></td>
-<td align="right"><strong>+34</strong></td>
-<td align="right">+0.5%</td>
-<td align="right">6,692</td>
-<td align="left">Browse and query databases with a native client on macOS, Windows, Linux, iPhone and iPad.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/growthbook/growthbook">growthbook/growthbook</a></td>
-<td align="right"><strong>+27</strong></td>
-<td align="right">+0.3%</td>
-<td align="right">8,760</td>
-<td align="left">Run feature flags, experiments and product analytics on one open-source platform.</td>
+<td align="left">Turn natural-language questions into governed SQL, charts and dashboards across BigQuery, Snowflake, PostgreSQL and 20+ sources.</td>
 </tr>
 </tbody></table>
 <hr>
@@ -1040,7 +825,7 @@
 <td align="left"><a href="https://huggingface.co/zai-org/GLM-5.4">zai-org/GLM-5.4</a></td>
 <td align="right">1,094</td>
 <td align="right">14,124</td>
-<td align="left">753B text-generation model, &quot;other&quot; license.</td>
+<td align="left">753B text-generation model, license listed as &quot;other&quot;.</td>
 </tr>
 <tr>
 <td align="right">2</td>
@@ -1054,14 +839,14 @@
 <td align="left">🔥 <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">mistralai/NemoChonk-Nano-95B-A7B-Preview</a></td>
 <td align="right">2,987</td>
 <td align="right">52,407</td>
-<td align="left">Image-text-to-text model marked as a preview in its name, &quot;other&quot; license, no parameter count listed.</td>
+<td align="left">Image-text-to-text model, license listed as &quot;other&quot;.</td>
 </tr>
 <tr>
 <td align="right">4</td>
 <td align="left">🔥 <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a></td>
 <td align="right">12,006</td>
 <td align="right">567,520</td>
-<td align="left">56B image-text-to-text model, Apache-2.0 license.</td>
+<td align="left">35B image-text-to-text model (56B in its files), Apache-2.0 license.</td>
 </tr>
 <tr>
 <td align="right">5</td>
@@ -1075,21 +860,21 @@
 <td align="left"><a href="https://huggingface.co/FermionResearch/Neutrino-2">FermionResearch/Neutrino-2</a></td>
 <td align="right">641</td>
 <td align="right">12,050</td>
-<td align="left">Text-generation model, &quot;other&quot; license, no parameter count listed.</td>
+<td align="left">Text-generation model, license listed as &quot;other&quot;.</td>
 </tr>
 <tr>
 <td align="right">7</td>
 <td align="left"><a href="https://huggingface.co/TelegramMessenger/TinyASR">TelegramMessenger/TinyASR</a></td>
 <td align="right">703</td>
 <td align="right">0</td>
-<td align="left">Automatic-speech-recognition model, GPL-3.0 license, no parameter count listed.</td>
+<td align="left">Automatic-speech-recognition model, GPL-3.0 license.</td>
 </tr>
 <tr>
 <td align="right">8</td>
 <td align="left">🔥 <a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B">nvidia/Nemotron-Labs-Cascade-3-30B-A3B</a></td>
 <td align="right">1,238</td>
 <td align="right">22,136</td>
-<td align="left">30B text-generation model, &quot;other&quot; license.</td>
+<td align="left">30B text-generation model, license listed as &quot;other&quot;.</td>
 </tr>
 <tr>
 <td align="right">9</td>
@@ -1103,21 +888,21 @@
 <td align="left"><a href="https://huggingface.co/tencent/Hy4.1-flash">tencent/Hy4.1-flash</a></td>
 <td align="right">482</td>
 <td align="right">6,320</td>
-<td align="left">220B image-text-to-text model, &quot;other&quot; license.</td>
+<td align="left">220B image-text-to-text model, license listed as &quot;other&quot;.</td>
 </tr>
 <tr>
 <td align="right">11</td>
 <td align="left">🔥 <a href="https://huggingface.co/Lightricks/LTX-2.5">Lightricks/LTX-2.5</a></td>
 <td align="right">17,632</td>
 <td align="right">3,776,294</td>
-<td align="left">Image-to-video model, &quot;other&quot; license, no parameter count listed.</td>
+<td align="left">Image-to-video model, license listed as &quot;other&quot;.</td>
 </tr>
 <tr>
 <td align="right">12</td>
 <td align="left"><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF">nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF</a></td>
 <td align="right">475</td>
 <td align="right">122,439</td>
-<td align="left">Text-generation model in GGUF format with 4B parameters per its name, &quot;other&quot; license.</td>
+<td align="left">Text-generation model in GGUF format, license listed as &quot;other&quot;.</td>
 </tr>
 </tbody></table>
 <hr>
@@ -1131,43 +916,43 @@
 </thead>
 <tbody><tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.38570v1">Memory as Program: Should Agents Run Their Experience Instead of Rereading It?</a></td>
-<td align="left">Memory as Program (MemAP) is a framework that expresses an LLM agent&#39;s control policy as executable programs configured by accumulated experience, rather than supplying retrieved memories as advisory context, though the excerpt states no results.</td>
+<td align="left">Memory as Program (MemAP) turns an agent&#39;s accumulated experience into executable programs that define its control policy, rather than supplying retrieved memories as advisory context (the abstract excerpt gives no headline result).</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.33805v1">Pipette: A Self-Checking Query Language for LLM Agents -- Learned from One Page, Trained into a 4B Model</a></td>
-<td align="left">Pipette is a self-checking pipeline query language compiled to PostgreSQL SQL that derives relationships from declared foreign keys, turns SQL&#39;s silent defaults into explicit policies, and runs data-dependent checks before returning answers, with models given only a 750-word reference (results cut off in the excerpt).</td>
+<td align="left">Pipette is a pipeline query language for LLM authors that compiles to PostgreSQL SQL, derives relationships from declared foreign keys, makes SQL&#39;s silent defaults explicit policies and runs data-dependent checks before returning answers, learned from a 750-word reference and trained into a 4B model (the abstract excerpt gives no accuracy figures).</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.35476v1">When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space</a></td>
-<td align="left">When the Model Holds the Scalpel shows that frontier models acting as interactive Weight-Space Programmers, which edit weights via code without gradient descent, dismantle RL-hardened safety on Qwen3-4B-SafeRL by +41.9 ± 5.9 pp on HarmBench across three seeds, where static localization baselines stall at ≤ +2.1 pp.</td>
+<td align="left">When the Model Holds the Scalpel shows that frontier models acting as interactive Weight-Space Programmers can inspect activations and rewrite weights to dismantle RL-hardened safety on Qwen3-4B-SafeRL by +41.9 ± 5.9 pp on HarmBench across three seeds, while static localization baselines stall at ≤ +2.1 pp.</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.30616v1">THIRD-ARC: Diagnosing Perceptual Bottlenecks of LLM Agents in Interactive Games with Unknown Rules</a></td>
-<td align="left">THIRD-ARC evaluates LLM agents&#39; perception in ARC-AGI-3 interactive games by having an LLM judge compare auto-labeled screen changes with the agents&#39; action-selection reports, finding across four models that errors vary by model and change type and that even explicitly reported changes are sometimes misdescribed.</td>
+<td align="left">THIRD-ARC evaluates LLM agents&#39; perception in ARC-AGI-3&#39;s unknown-rule games by auto-labeling screen changes and using an LLM judge to check agents&#39; action-selection reports for omissions, misdescriptions and unsupported claims, finding across four models that errors vary by model and change type and that even explicitly reported changes are sometimes misdescribed.</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.33228v1">How should experience act? Adaptive experience binding for agent self-evolution</a></td>
-<td align="left">How should experience act? addresses agent self-evolution through accumulated execution experience rather than repeated rollout-and-evaluation searches over agent configurations, proposing adaptive experience binding, though the excerpt states no results.</td>
+<td align="left">How should experience act? proposes adaptive experience binding for LLM agent self-evolution, building on approaches that accumulate and reuse execution experience instead of repeatedly searching agent configurations (the abstract excerpt gives no headline result).</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.33038v1">AgentForgetBench: A Benchmark for Deletion Granularity in Agent Memory</a></td>
-<td align="left">AgentForgetBench is a benchmark that isolates the granularity of agent-memory deletion (object, event or association) from deletion policy, spanning three natural streams (Lichess, Open Food Facts, Pokemon Showdown), synthetic worlds and audits of three deployed stores (Graphiti, MemMachine, Mem0), though the excerpt states no results.</td>
+<td align="left">AgentForgetBench benchmarks how deletion granularity (object, event or association) in agent memory erases valid facts alongside stale ones, using natural streams (Lichess, Open Food Facts, Pokemon Showdown), synthetic worlds and audits of Graphiti, MemMachine and Mem0 (the abstract excerpt gives no headline result).</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.38337v1">KDA: Kernel Design Agents</a></td>
-<td align="left">KDA (Kernel Design Agents) has coding agents optimize the GPU kernels behind their own inference by turning real workloads into executable task contracts run through a shared GPU scheduler and isolated judge, with Python workflows on Humanize automating the optimization loops, though the excerpt states no results.</td>
+<td align="left">KDA (Kernel Design Agents) uses coding agents to optimize the GPU kernels behind their own inference, turning real workloads into executable task contracts judged in isolation and automating serving and optimization loops via Python workflows on Humanize (the abstract excerpt gives no headline result).</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.37907v1">JITHub: An Adaptive, Low-Latency, and Portable Query Compilation Framework</a></td>
-<td align="left">JITHub is a portable query compilation framework that targets three problems: machine code specialized to static plans with inaccurate cardinality estimates, compilation overhead that exceeds execution time, and tight coupling of compilers to their host engine, though the excerpt states no results.</td>
+<td align="left">JITHub is a portable query compilation framework that targets three problems: machine code specialized to static plans with inaccurate cardinality estimates, compilation overhead that blocks runtime plan adjustment, and tight coupling of compilers to their host engines (the abstract excerpt gives no performance numbers).</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.34253v1">RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory</a></td>
-<td align="left">RepeatMem is a scope-aware retrieval method for scope-complete queries in long-horizon agent memory that targets the coverage–cost trade-off between full-scan and cascading retrieval, though the excerpt states no results.</td>
+<td align="left">RepeatMem is a scope-aware retrieval method for scope-complete queries in long-horizon agent memory, aimed at the coverage–cost trade-off between expensive full-scan retrieval and cascading retrieval that can irreversibly drop relevant evidence (the abstract excerpt gives no headline result).</td>
 </tr>
 <tr>
 <td align="left"><a href="http://arxiv.org/abs/2612.41207v1">Evolving Agent Expertise from Conversational Feedback</a></td>
-<td align="left">Evolving Agent Expertise from Conversational Feedback tackles learning reusable lessons from deployed agents&#39; interaction logs, where free-form user feedback is weak (no success oracle, fragmentary remarks) and mixed (flawed procedures, missing facts or misapplied skills), though the excerpt states no results.</td>
+<td align="left">Evolving Agent Expertise from Conversational Feedback tackles learning reusable lessons from deployed agents&#39; interaction logs, where free-form user feedback is weak and mixed, with no success oracle and remarks pointing to different kinds of errors (the abstract excerpt gives no headline result).</td>
 </tr>
 </tbody></table>
 <hr>
@@ -1194,36 +979,36 @@
 <td align="left">—</td>
 </tr>
 <tr>
+<td align="left">Anthropic&#39;s Crypto-Notes (<a href="https://github.com/anthropics/crypto-notes">anthropics/crypto-notes</a>)</td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51012335">226 points, 88 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
 <td align="left"><a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=149">Anthropic removed criticism of the company from Claude&#39;s pretraining data [pdf]</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=51023360">148 points, 38 comments</a></td>
 <td align="left">—</td>
 </tr>
 <tr>
-<td align="left"><a href="https://dev.to/vladimir_beskorovainyi/llm-as-a-judge-i-made-the-wrong-answer-longer-and-right-verdicts-fell-from-144-to-116-of-160-2nig">LLM as a Judge: I Made the Wrong Answer Longer, and Right Verdicts Fell From 144 to 116 of 160</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/vladimir_beskorovainyi/llm-as-a-judge-i-made-the-wrong-answer-longer-and-right-verdicts-fell-from-144-to-116-of-160-2nig">17 reactions, 88 comments</a></td>
-<td align="left">The author tested an LLM judge on 40 known-answer questions and reports that lengthening wrong answers cut correct verdicts from 144 to 116 of 160; a reference answer and rubric fixed it.</td>
-</tr>
-<tr>
 <td align="left"><a href="https://dev.to/dannwaneri/my-seo-agent-got-23-out-of-24-title-counts-wrong-sentry-revealed-it-code-fixed-it-1h27">My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it.</a></td>
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/dannwaneri/my-seo-agent-got-23-out-of-24-title-counts-wrong-sentry-revealed-it-code-fixed-it-1h27">30 reactions, 52 comments</a></td>
-<td align="left">The author&#39;s SEO agent miscounted 23 of 24 title lengths; Sentry tracing revealed it, and code changes fixed it.</td>
+<td align="left">—</td>
 </tr>
 <tr>
-<td align="left"><a href="https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb">Don&#39;t Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead</a></td>
+<td align="left"><a href="https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c">My phone felt the microwave running. My agent read the numbers and said it didn&#39;t know.</a></td>
 <td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb">18 reactions, 45 comments</a></td>
-<td align="left">The author argues against copying a static CLAUDE.md and presents the Synthetic Scars Sourdough Starter Kit, a 10-second install giving several AI coding tools a Makefile DAG and onboarding interview.</td>
+<td align="left"><a href="https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c">36 reactions, 32 comments</a></td>
+<td align="left">The author reports that their phone felt the microwave running, and their agent read the numbers and said it did not know. The post is a submission for the Sentry Agent Tracing Challenge and says the author put the phone on the microwave&#39;s shelf.</td>
 </tr>
 </tbody></table>
 <hr>
 <h2>Signals</h2>
-<p><strong>DeepSeek V4.1 Flash 1214 now draws four times the OpenRouter tokens of the snapshot it replaces.</strong> On 27 December, <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261214">1214</a> stood first. The older <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261017">1017</a> lost 42% against 20 December. On 22 December, <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#deepseek-v41-flash-1017-will-be-retired-on-february-19-2027">Azure Databricks announced</a> that it retires 1017 on 19 February 2027 and recommends 1214. The newer snapshot picked up only part of that loss. DeepSeek&#39;s share of the listed models&#39; tokens slipped to 68% from 70%. Tencent&#39;s <a href="https://openrouter.ai/tencent/hy4.1-flash-20261224">Hy4.1 flash</a>, released 24 December, entered third with 13.89T. DeepSeek&#39;s traffic is consolidating on 1214, but the line is not keeping everything its older snapshot shed.</p>
-<p><strong>Claude Code lost a quarter of its OpenRouter tokens in a week.</strong> <a href="https://claude.ai/code">Claude Code</a> fell 25% in the 7 days to 28 December, and <a href="https://kilocode.ai/">Kilo Code</a> fell 27%. <a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a>, which shipped <a href="https://github.com/nousresearch/hermes-agent/releases/tag/v1.1.0">v1.1.0</a> on 23 December, and <a href="https://pi.dev/">pi</a> slipped less. Both now carry more OpenRouter tokens than Claude Code, and Hermes widened its lead over pi to 1.33T. <a href="https://openai.com/codex/">Codex</a> rose 7.3%, a gain worth a small fraction of Claude Code&#39;s loss. The volume Claude Code shed did not move to another agent with an earlier figure.</p>
-<p><strong>dsh-Go gained more than 14,000 stars for a second week.</strong> <a href="https://github.com/ccch1mneyyy/dsh-Go">dsh-Go</a> runs DeepSeek Harness, Claude Code, Codex and Antigravity from a phone. It added 14,612 stars against 14,410 the week before. <a href="https://github.com/pingdotgg/t3code">t3code</a> controls Claude Code and Codex from any device and shipped <a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.18">v0.1.18</a> on 26 December. It took the next largest gain. <a href="https://github.com/KettuAI/Kettu">Kettu</a> runs coding agents side by side, and its weekly gain more than tripled to 1,454. The weekly gain of the minimal harness <a href="https://github.com/microsoft/FreeHand">FreeHand</a> fell by more than half to 1,020, in the week it released <a href="https://github.com/microsoft/FreeHand/releases/tag/v0.2.0">v0.2.0</a>. This week&#39;s star attention sits with front-ends that drive Claude Code and Codex, not with a standalone harness.</p>
-<p>Little moved in data tools: the median project grew 0.3% in the 7 days to 28 December. Only <a href="https://github.com/deepseek-ai/3FS">3FS</a> (+18%) and <a href="https://github.com/datazip-inc/olake-go">olake-go</a> (+7.4%) grew 5% or more. In Streaming, the largest gain was <a href="https://github.com/fluent/fluent-bit">fluent-bit</a>&#39;s 16 stars.</p>
+<p><strong>Claude Code lost a quarter of its OpenRouter tokens and dropped behind Hermes Agent and pi.</strong> <a href="https://claude.ai/code">Claude Code</a> logged 11.84T tokens on OpenRouter in the seven days to 28 December, against 15.88T a week earlier, when it was ahead of <a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a> and <a href="https://pi.dev/">pi</a>. <a href="https://kilocode.ai/">Kilo Code</a> fell 27%, while Hermes Agent and pi slipped far less. <a href="https://openai.com/codex/">Codex</a> rose 7.3%. <a href="https://github.com/nousresearch/hermes-agent/releases/tag/v1.1.0">Hermes Agent v1.1.0</a> shipped on 23 December. Hermes Agent&#39;s new lead comes from Claude Code&#39;s fall rather than from its own growth, since it now leads with fewer tokens than Claude Code held a week ago.</p>
+<p><strong>DeepSeek V4.1 Flash 1214 gained OpenRouter tokens while the 1017 build lost 42%.</strong> On 22 December <a href="https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#deepseek-v41-flash-1017-will-be-retired-on-february-19-2027">Azure Databricks set 19 February 2027</a> as the retirement date for 1017 and named 1214 as its replacement. On 27 December, <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261214">1214</a> was up 6.9% on 20 December&#39;s snapshot and <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-20261017">1017</a> was down to 29.13T. The newer build gained less than the older one lost, and DeepSeek&#39;s share of listed tokens slipped from 70% to 68%. 1214&#39;s gain covers only part of 1017&#39;s loss.</p>
+<p><strong>Tencent&#39;s Hy4.1 flash entered OpenRouter&#39;s model list in third place on 27 December.</strong> Tencent released <a href="https://openrouter.ai/tencent/hy4.1-flash">Hy4.1 flash</a>, an open-weight model with 12B active parameters, on 24 December, and it carried 13.89T tokens on 27 December. The older <a href="https://openrouter.ai/tencent/hy4-flash-20261116">Hy4 flash</a> fell 45%, a loss much smaller than Hy4.1 flash&#39;s volume. Listed models outside DeepSeek held nearly level, at 74.72T against 75.29T. Hy4.1 flash did not enlarge the listed non-DeepSeek total: the other listed non-DeepSeek models carried less between them.</p>
+<p>Little moved in data tools: the median project&#39;s stars grew 0.3% this week. Only <a href="https://github.com/deepseek-ai/3FS">deepseek-ai/3FS</a> and <a href="https://github.com/datazip-inc/olake-go">datazip-inc/olake-go</a>, up 7.4%, grew 5% or more, and no streaming project gained 50 stars.</p>
 <hr>
 <p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
 ]]></content:encoded>
