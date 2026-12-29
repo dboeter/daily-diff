@@ -3,6 +3,7 @@ import type { Candidate } from "../../reports/candidates.ts";
 import { MAX_TEXT_CHARS } from "../../reports/candidates.ts";
 import { buildWeekSource, CUT_MARK, pageRows, type WeekDay } from "../../weekly/source.ts";
 import { TRENDS_REPORT } from "../../core/strings.ts";
+import { markSecurityBullets, renderSpottedTable } from "../../reports/markdown.ts";
 import { renderBanner } from "../../security/banner.ts";
 
 const candidate = (over: Partial<Candidate>): Candidate => ({
@@ -120,6 +121,93 @@ describe("buildWeekSource", () => {
 
     expect(text).toContain("digest: shown under Data Platforms › Spotted · 🔓");
     expect(text).not.toContain("Security banner");
+  });
+
+  // The article of the replayed 2026-12-28 left out 8,000 fake agent skills, marked 🔓 among 213 items.
+  it("names the week's security events that their source backs, once each", async () => {
+    const skills = candidate({ title: "Malicious agent skills", url: "https://research.jfrog.com/skills" });
+    const claim = candidate({ title: "My agent went for prod", url: "https://dev.to/prod" });
+    const breach = candidate({ title: "A breach", url: "https://wiz.io/breach" });
+    const advisory = candidate({
+      kind: "advisory",
+      title: "Trino: RCE",
+      url: "https://github.com/advisories/1",
+    });
+    const plain = candidate({ title: "A story", url: "https://example.com/story" });
+    // Two sites' stories on one article are one event.
+    const copy = candidate({ title: "Fake skills found", url: skills.url, source: "Lobste.rs" });
+    const page = [
+      "> 🚨 [A breach](https://wiz.io/breach) · wiz.io · 2026-11-10",
+      "",
+      "## Spotted",
+      "",
+      "| 🔓 [Malicious agent skills](https://research.jfrog.com/skills) | A summary. |",
+      "| 🔓 [Fake skills found](https://research.jfrog.com/skills) | A summary. |",
+      "| 🔓 [My agent went for prod](https://dev.to/prod) | *Not confirmed by the vendor, a researcher or the press.* A summary. |",
+      "| [A story](https://example.com/story) | A summary. |",
+      "| [Trino: RCE](https://github.com/advisories/1) | High |",
+    ].join("\n");
+    const week = [skills, copy, claim, breach, advisory, plain];
+
+    const { security } = await buildWeekSource(
+      [day("2026-11-10", week, { "ai-agents": page }), day("2026-11-11", week, { "ai-agents": page })],
+      [],
+      noGitHub,
+    );
+
+    expect(security).toEqual([skills, breach, advisory].map(({ title, url }) => ({ title, url })));
+  });
+
+  // Two forms put the marker away from the link: a project's news bullet, and a story that links a repo.
+  it("names an event whose bullet or cell opens with the marker", async () => {
+    const leak = candidate({ title: "Claude Code put passwords on GitHub", url: "https://example.com/leak" });
+    const claim = candidate({ title: "Codex ate my key", url: "https://dev.to/key" });
+    const worm = candidate({ title: "Worm in an agent kit", url: "https://github.com/acme/agent-kit" });
+    const other = candidate({ title: "Show HN: A kit", url: "https://github.com/acme/kit" });
+    const news = markSecurityBullets(
+      `- **News:** [${leak.title}](${leak.url}) counts 1,122 files.\n- **News:** [${claim.title}](${claim.url}) tells how.`,
+      [
+        { url: leak.url, security: { confirmed: true } },
+        { url: claim.url, security: { confirmed: false } },
+      ],
+    );
+    const row = (n: number, { title, url }: Candidate) => {
+      const discussionUrl = `https://news.ycombinator.com/item?id=${n}`;
+      return { n, id: `hn:${n}`, source: "hn" as const, title, url, discussionUrl, points: 30, comments: 9 };
+    };
+    const spotted = renderSpottedTable(
+      [{ ...row(1, worm), security: { confirmed: true } }, row(2, other)],
+      new Map(),
+    );
+
+    const { text, security } = await buildWeekSource(
+      [
+        day("2026-11-10", [leak, claim, worm, other], {
+          "ai-agents": `## Claude Code\n\n${news}\n\n${spotted}`,
+        }),
+      ],
+      [],
+      noGitHub,
+    );
+
+    expect(security).toEqual([leak, worm].map(({ title, url }) => ({ title, url })));
+    expect(text).toMatch(/### Codex ate my key\n\n[^\n]*\ndigest: [^\n]* · 🔓 · not confirmed by/);
+    expect(text).toMatch(/### Show HN: A kit\n\n[^\n]*\ndigest: shown under AI Agents › Spotted · 30 points/);
+  });
+
+  it("names a banner story whose link also stands on a row without the marker", async () => {
+    // The vendor's own bulletin: its row on Data Platforms is a note like any other.
+    const url = "https://docs.snowflake.com/bulletin";
+    const note = candidate({ page: "data-platforms", kind: "vendor-note", title: "Security bulletin", url });
+    const page = `> 🚨 [Snowflake drivers leak tokens](${url}) · docs.snowflake.com · 2026-11-10\n\n## Snowflake\n\n| 2026-11-10 | [Security bulletin](${url}) | A summary. |`;
+
+    const { security } = await buildWeekSource(
+      [day("2026-11-10", [note], { "data-platforms": page })],
+      [],
+      noGitHub,
+    );
+
+    expect(security).toEqual([{ title: "Security bulletin", url }]);
   });
 
   it("leaves out a candidate no page showed, and one only a Highlight links", async () => {
@@ -545,6 +633,26 @@ describe("buildWeekSource", () => {
         "| Date | Source | Item |",
         "| 2026-12-02 | EU | Art. 50(2) transition ends |",
       ].join("\n"),
+    );
+  });
+
+  // On 2026-12-28 it told two such days as "carry dates", without what happens on them.
+  it("leaves out the days on which a round of comments closes", async () => {
+    const rows = (...sources: string[]) =>
+      ["## Coming up", "", "| Date | Item | Source |", "| :--- | :--- | :--- |"]
+        .concat(sources.map((s) => `| 2027-01-12 | [A date](https://example.com/${s.length}) | ${s} |`))
+        .join("\n");
+    const comments = ["Have your say", "Internetconsultatie", "Federal Register"];
+    const source = async (policy: string) =>
+      (await buildWeekSource([day("2026-12-28", [], { policy })], [], noGitHub)).text;
+
+    expect(await source(rows(...comments, "Calendar"))).toBe(
+      `===== 2026-12-28 · Data & AI Policy: dates (code-rendered) =====\n\n${rows("Calendar")}`,
+    );
+    expect(await source(rows(...comments))).toBe("");
+    // The pages up to 2026-11-18 had the source before the item.
+    expect(await source("## Coming up\n\n| 2026-12-01 | Have your say | [A date](https://e.eu/1) |")).toBe(
+      "",
     );
   });
 });

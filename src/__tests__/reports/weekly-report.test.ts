@@ -89,6 +89,17 @@ describe("buildWeeklyReport", () => {
     expect(llmCalls).toEqual([{ label: "weekly", outcome: "ok", chars: ARTICLE.length }]);
   });
 
+  it("tells the writer which of the items are security events", async () => {
+    const w = writer(() => Promise.resolve(ARTICLE));
+    const input = week([story]);
+    input.days[1]!.pages["ai-agents"] =
+      "## Spotted\n\n| 🔓 [A story](https://example.com/story) | Summary. |";
+
+    await buildWeeklyReport(() => ({ ...input, writer: w }), "05:00", "2026-11-16");
+
+    expect(w.call.mock.calls[0]![0]).toContain('"A story" (https://example.com/story)');
+  });
+
   it("makes no page without a writer: the key is not set", async () => {
     const report = await buildWeeklyReport(() => ({ ...week([story]), writer: null }), "05:00", "2026-11-16");
 
@@ -160,9 +171,10 @@ describe("buildWeeklyReport", () => {
       "## Section 3\n\n- **Label.** It says 14 things.\n\n*So watch it.*",
     ].join("\n\n");
     const prose = draft.replace("- **Label.** It says", "It says");
-    const build = async (revise: () => Promise<string>) => {
+    const build = async (revise: () => Promise<string>, marker = "") => {
       const w = writer((prompt) => (prompt.includes("\nARTICLE\n") ? revise() : Promise.resolve(draft)));
       const input = { ...week([story]), writer: w };
+      input.days[1]!.pages["ai-agents"] = `## Spotted\n\n| ${marker}[A story](${story.url}) | Summary. |`;
       const report = await buildWeeklyReport(() => input, "05:00", "2026-11-16");
       return { body: report?.content ?? "", calls: w.call.mock.calls.map(([prompt]) => prompt) };
     };
@@ -183,6 +195,14 @@ describe("buildWeeklyReport", () => {
       const { body } = await build(() => Promise.resolve(prose.replace("14 things", "15 things")));
       expect(body).toContain(draft);
       expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("the draft stands: It has a list."));
+    });
+
+    it("keeps its security events: the writer is told which, and a revision without one is refused", async () => {
+      const without = prose.replace(`[story](${story.url})`, "story");
+      const { body, calls } = await build(() => Promise.resolve(without), "🔓 ");
+      expect(calls[1]).toContain(`"A story" (${story.url})`);
+      expect(body).toContain(draft);
+      expect((await build(() => Promise.resolve(without))).body).toContain(without);
     });
 
     it("stands when the call fails, which is no lost call", async () => {

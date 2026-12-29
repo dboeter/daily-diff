@@ -75,6 +75,18 @@ describe("isRevisionOf", () => {
     expect(isRevisionOf(draft, revised)).toBe(false);
   });
 
+  // The revision of the replayed 2026-12-28 dropped one to save words, and was accepted.
+  it("refuses one that lost a security event the draft tells, and only that", () => {
+    const [told, untold] = ["trace", "elsewhere"].map((name) => ({
+      title: name,
+      url: `https://example.com/${name}`,
+    }));
+    const cut = draft.replace("[Trace writes](https://example.com/trace)", "Trace writes");
+    expect(isRevisionOf(draft, cut)).toBe(true);
+    expect(isRevisionOf(draft, cut, [untold!])).toBe(true);
+    expect(isRevisionOf(draft, cut, [untold!, told!])).toBe(false);
+  });
+
   it("refuses an answer that lost most of the article", () => {
     expect(isRevisionOf(draft, article(100))).toBe(false);
   });

@@ -30,10 +30,8 @@ Tried on 28 December with the real models:
 - **Price listings (finding 3).** No story goes for an OpenRouter listing any more. Of the eight December stories that Jev took for one, seven were the maker's own page, two of them on Hugging Face and GitHub, and one was Willison's review. This changes the rule of 12 December in `.scratch/same-event-all/spec.md`, under which MiniMax M4 kept its listing and lost its story.
 - **Jev, the alert questions (finding 4).** The Redis alert quotes replacing the package signing key, the skills.sh alert removing the skills installed from a surge.sh host.
 - **The daily model.** The morning edition for nine December days, and the whole run of 17 and 22 December replayed on recorded data.
-- **Claude Opus.** The Weekly Diff of 21 December, with the prompt before its last change: that article left out all EU and Dutch policy, so the prompt now asks for a section on it.
+- **Claude Opus.** The Weekly Diff of 21 December left out all EU and Dutch policy, so the prompt asked for a section on it. The one replayed for 28 December then filled that section with consultations on health records and police data, and left out the week's fake agent skills and the Cursor flaw. With the next prompt, the week of 28 December opens with those two and has one EU rule, on cloud switching charges. That draft was too long and had lists; the correction step put both right. The prompt changed a little after that run, tried on the daily model only: with the eleven package advisories of that week added (Snowflake, MLflow, Kafka, orjson), all fourteen security events were told in five of five drafts, but as strings of version ranges until the prompt asked for one sentence per package with the version to update to.
 - **The feeds.** Every new feed answers GitHub's runners. Politico Europe refuses every request with a 403 since 24 December and is no longer read.
-
-Still open: the Weekly Diff's last prompt on Claude Opus. It was tried on the daily model only.
 
 ## Verdict
 

@@ -20,7 +20,7 @@ export interface HnStory {
   createdAt: string;
   /** The linked page's og:description or meta description, or a text post's own text; absent when none. */
   description?: string;
-  /** Its article's opening when the page has no meta description on its subject (`storyText`); for the summaries only. */
+  /** Its article's opening when the page's meta description says less (`storyText`); for the summaries only. */
   opening?: string;
 }
 
@@ -35,7 +35,7 @@ export interface HnData {
 // Constants
 // ---------------------------------------------------------------------------
 
-/** Stories no page has shown yet; a story shown on an earlier day is kept but not counted. */
+/** Stories no earlier day told; a told one is kept but not counted. */
 const HN_TOP_STORIES = 40;
 const HN_STORIES_TO_SCAN = 500;
 const HN_BATCH_SIZE = 50;
@@ -285,6 +285,15 @@ function isOnSubject(text: string, title: string): boolean {
 }
 
 /**
+ * Whether a page's description is only its article's first words, as blog software cuts them: Simon
+ * Willison's on Claude 5.6 stopped at "but appear to be …", before his point (2026-12-22).
+ */
+function isCutOpening(description: string, opening: string): boolean {
+  const [start, whole] = [lettersOf(description), lettersOf(opening)];
+  return whole.length > start.length && whole.startsWith(start);
+}
+
+/**
  * How far a page is read again for its article's opening: 19 of 29 pages without one in the first
  * DESCRIPTION_MAX_BYTES had one here (2026-12-28).
  */
@@ -304,7 +313,8 @@ async function openingAt(url: string, html: string): Promise<string> {
 /**
  * A community story's page description and, without one on the story's subject, the opening of its
  * article. A description that is the title again counts as none; one that shares no word with it (a
- * site's slogan; 58 of 490 stories of 2026-12-08 to 12-27) comes with the opening.
+ * site's slogan; 58 of 490 stories of 2026-12-08 to 12-27) comes with the opening, and so does one that
+ * is only the opening's first words.
  * The opening is a field of its own, for the summaries prompt only: news matching and Jev read the
  * description, and on 2026-11-26 an essay's opening named Claude Code and Codex in passing, which
  * would have made it News of both. Not for a release announcement or a site: a landing page's body
@@ -320,8 +330,11 @@ export async function storyText(
     if (!html) return {};
     const own = metaDescription(html);
     const description = lettersOf(own) === lettersOf(title) ? "" : own;
-    if (description && (SHOWS_ITS_SITE.test(title) || isOnSubject(description, title)))
-      return { description };
+    if (description && SHOWS_ITS_SITE.test(title)) return { description };
+    if (description && isOnSubject(description, title)) {
+      const opening = articleOpening(html);
+      return isCutOpening(description, opening) ? { description, opening } : { description };
+    }
     const opening = await openingAt(url, html);
     if (!description) return opening ? { opening } : {};
     return isOnSubject(opening, title) ? { description, opening } : { description };
@@ -367,11 +380,11 @@ async function withDescription(story: HnStory): Promise<HnStory> {
 // ---------------------------------------------------------------------------
 
 /**
- * The top AI and data stories, and separately the popular stories on any other subject. `isShown(story)`:
- * a story a page showed, or a copy of its link, stays in the result, for its latest counts, but does not
- * count toward HN_TOP_STORIES, so the cut yields stories no page has shown.
+ * The top AI and data stories, and separately the popular stories on any other subject. `isTold(story)`:
+ * a story an earlier day told, or a copy of its link, stays in the result, for its latest counts, but does not
+ * count toward HN_TOP_STORIES, so the cut yields new stories.
  */
-export async function fetchHnData(isShown: (story: HnStory) => boolean = () => false): Promise<HnData> {
+export async function fetchHnData(isTold: (story: HnStory) => boolean = () => false): Promise<HnData> {
   try {
     const topResp = await fetch(HN_TOPSTORIES_URL, {
       headers: { "User-Agent": "daily-diff/1.0" },
@@ -384,9 +397,9 @@ export async function fetchHnData(isShown: (story: HnStory) => boolean = () => f
     const topIds = ((await topResp.json()) as number[]).slice(0, HN_STORIES_TO_SCAN);
     const stories: HnStory[] = [];
     const popular: HnStory[] = [];
-    let unshown = 0;
+    let untold = 0;
 
-    for (let i = 0; i < topIds.length && unshown < HN_TOP_STORIES; i += HN_BATCH_SIZE) {
+    for (let i = 0; i < topIds.length && untold < HN_TOP_STORIES; i += HN_BATCH_SIZE) {
       const batchIds = topIds.slice(i, i + HN_BATCH_SIZE);
       const items = await Promise.all(
         batchIds.map(async (id): Promise<HnFirebaseItem | null> => {
@@ -401,7 +414,7 @@ export async function fetchHnData(isShown: (story: HnStory) => boolean = () => f
         }),
       );
 
-      for (let j = 0; j < items.length && unshown < HN_TOP_STORIES; j += 1) {
+      for (let j = 0; j < items.length && untold < HN_TOP_STORIES; j += 1) {
         const item = items[j];
         if (!item || item.deleted || item.dead || item.type !== "story" || !item.title) {
           continue;
@@ -409,7 +422,7 @@ export async function fetchHnData(isShown: (story: HnStory) => boolean = () => f
         if (isAiOrDataRelated(item)) {
           const story = toHnStory(item);
           stories.push(story);
-          if (!isShown(story)) unshown += 1;
+          if (!isTold(story)) untold += 1;
         } else if ((item.score ?? 0) >= HN_POPULAR_POINTS) {
           popular.push(toHnStory(item));
         }
@@ -421,7 +434,7 @@ export async function fetchHnData(isShown: (story: HnStory) => boolean = () => f
       Promise.all(popular.map(withDescription)),
     ]);
     console.log(
-      `  [hn] ${stories.length} AI and data stories, ${unshown} not shown before (scanned ${topIds.length} topstories), ` +
+      `  [hn] ${stories.length} AI and data stories, ${untold} not told before (scanned ${topIds.length} topstories), ` +
         `${popular.length} popular ones on another subject, ` +
         `${described.filter((s) => s.description).length} with a description, ` +
         `${described.filter((s) => !s.description && s.opening).length} with only an article opening`,

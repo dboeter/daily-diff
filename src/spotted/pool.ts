@@ -1,12 +1,12 @@
 /**
  * Spotted: the community stories (Hacker News, Lobste.rs, Dev.to) of a day,
- * minus the ones a page showed on an earlier day (by id or link), each routed
+ * minus the ones an earlier day's digest told (by id or link), each routed
  * to its topic's page (`src/spotted/topics.ts`), each link shown once. The log
  * `digests/spotted-log.json` records what was fetched and what a page showed.
  */
 
 import path from "node:path";
-import { daysBefore, inDayWindow, MAX_WEEK_DAYS } from "../core/date.ts";
+import { daysBefore, inDayWindow, MAX_WEEK_DAYS, toUtcDateStr } from "../core/date.ts";
 import { loadItemsFile, saveItemsFile, type DroppedReason, type ItemsFile } from "../core/jev.ts";
 import { numberRows, type Numbered } from "../reports/summarized-table.ts";
 import type { HnData, HnStory } from "../sources/hn.ts";
@@ -177,7 +177,7 @@ export interface LoggedStory {
   lastSeen: string; // UTC date
   shown?: string; // UTC date a page first showed it
   cut?: string; // UTC date Spotted's per-source cap alone left it out: next day's pool takes it again
-  repeat?: string; // UTC date the same-event check dropped it: never a Most discussed row
+  repeat?: string; // UTC date the same-event check dropped it: out of later pools (`isFresh`), never a Most discussed row
 }
 
 export type SpottedLog = ItemsFile<LoggedStory>;
@@ -199,22 +199,29 @@ export function saveSpottedLog(log: SpottedLog, file = SPOTTED_LOG_FILE): void {
   saveItemsFile(log, file);
 }
 
-/** A page showed it on an earlier day: what a page shows today, a same-day re-run shows again. */
-const shownEarlier = (shown: string | undefined, dateStr: string): boolean =>
-  shown !== undefined && shown !== dateStr;
+/** On an earlier day: what today's pages show or drop, a same-day re-run judges again. */
+const isEarlier = (day: string | undefined, dateStr: string): boolean => day !== undefined && day !== dateStr;
 
 /**
- * Whether a story is in today's pool: no page showed it, or another copy of its
- * link (`linkKey`, any source), on an earlier day. A link shown today keeps all
- * its copies in for a same-day re-run, which claims it again.
+ * An earlier day's digest told it: a page showed it, or the same-event check dropped it for a line a page
+ * showed. Once that line was too old to be compared (two published days for a Tracked line), a dropped story
+ * came back as news: the release of Claude 5.6, told on 2026-12-22, was AI Models' first Highlight on the 25th.
+ */
+const toldEarlier = (e: LoggedStory | undefined, dateStr: string): boolean =>
+  isEarlier(e?.shown, dateStr) || isEarlier(e?.repeat, dateStr);
+
+/**
+ * Whether a story is in today's pool: no digest told it, or another copy of its link (`linkKey`, any
+ * source), on an earlier day (`toldEarlier`). A link shown today keeps all its copies in for a same-day
+ * re-run, which claims it again.
  */
 export function isFresh(log: SpottedLog, dateStr: string): (story: Pick<Story, "id" | "url">) => boolean {
-  const shownLinks = new Set(
+  const toldLinks = new Set(
     Object.values(log.items)
-      .filter((e) => shownEarlier(e.shown, dateStr))
+      .filter((e) => toldEarlier(e, dateStr))
       .map((e) => linkKey(e.url)),
   );
-  return (s) => !shownEarlier(log.items[s.id]?.shown, dateStr) && !shownLinks.has(linkKey(s.url));
+  return (s) => !toldEarlier(log.items[s.id], dateStr) && !toldLinks.has(linkKey(s.url));
 }
 
 /**
@@ -632,7 +639,7 @@ export function selectTalkedAbout(
 export interface WeekStory {
   title: string;
   url: string;
-  /** The day the digest first saw it, UTC. */
+  /** The day it was posted, UTC (`postedOn`). */
   date: string;
   /** Its Spotted topic; absent when it was never routed, as a dropped repeat is not. */
   topic?: string;
@@ -643,8 +650,14 @@ const WEEK_TALK_DAYS = 7;
 export const WEEK_TALK_MIN_POINTS = 300;
 const WEEK_TALK_MAX = 20;
 
+/** The UTC day a story was posted, or the day the digest first saw it for an entry without a readable time. */
+function postedOn(e: LoggedStory): string {
+  const at = Date.parse(e.published ?? "");
+  return Number.isNaN(at) ? e.firstSeen : toUtcDateStr(new Date(at));
+}
+
 /**
- * The most voted stories of the week before `dateStr`, highest first, shown on a page or not: 40 of
+ * The most voted stories posted in the week before `dateStr`, highest first, shown on a page or not: 40 of
  * the 100 most voted stories of 2026-12-14 to 12-27 were on one theme that no single day showed.
  * Without those routed to `other` and those in `exclude` (unconfirmed security claims).
  */
@@ -658,7 +671,7 @@ export function weekTalk(
   return Object.entries(log.items)
     .filter(
       ([id, e]) =>
-        e.firstSeen >= since &&
+        postedOn(e) >= since &&
         e.firstSeen < dateStr &&
         e.points >= WEEK_TALK_MIN_POINTS &&
         topicOf(id) !== OTHER_TOPIC &&
@@ -668,7 +681,7 @@ export function weekTalk(
     .slice(0, WEEK_TALK_MAX)
     .map(([id, e]) => {
       const topic = topicOf(id);
-      return { title: e.title, url: e.url, date: e.firstSeen, ...(topic ? { topic } : {}) };
+      return { title: e.title, url: e.url, date: postedOn(e), ...(topic ? { topic } : {}) };
     });
 }
 
@@ -701,7 +714,7 @@ export function mostDiscussed(
   const taken = new Set([
     ...showing.map((s) => linkKey(s.url)),
     ...Object.values(log.items)
-      .filter((e) => shownEarlier(e.shown, dateStr))
+      .filter((e) => isEarlier(e.shown, dateStr))
       .map((e) => linkKey(e.url)),
   ]);
   const week = Object.entries(log.items)
@@ -709,7 +722,7 @@ export function mostDiscussed(
       ([id, e]) =>
         e.firstSeen >= since &&
         e.firstSeen < dateStr &&
-        !shownEarlier(e.shown, dateStr) &&
+        !isEarlier(e.shown, dateStr) &&
         !showingIds.has(id) &&
         e.comments >= MOST_DISCUSSED_MIN_COMMENTS[e.source] &&
         e.points >= SPOTTED_MIN_POINTS[e.source] &&

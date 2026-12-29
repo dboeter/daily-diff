@@ -192,6 +192,8 @@ export const DAILY_EDITION = {
   /** Where an entry stands that is a big story of the past week, for the editor and the trace only. */
   weekPlace: "Discussed this week",
   weekText: "(title only)",
+  /** Opens a story that rests mostly on those. */
+  weekLabel: "**Past week:**",
   /** Ends Monday's opening, the Weekly Diff's first story. */
   weeklyLink: "Read the Weekly Diff",
   /** Its GitHub issue, where readers say whether it was useful. */

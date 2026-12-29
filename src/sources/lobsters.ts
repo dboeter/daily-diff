@@ -22,7 +22,7 @@ export interface LobstersStory {
   publishedAt: string;
   /** The submitter's text, else the linked page's meta description; absent when neither has one. */
   description?: string;
-  /** Its article's opening when the page has no meta description on its subject (`storyText`); for the summaries only. */
+  /** Its article's opening when the page's meta description says less (`storyText`); for the summaries only. */
   opening?: string;
 }
 

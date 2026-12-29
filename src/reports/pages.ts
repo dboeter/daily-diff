@@ -57,7 +57,13 @@ import {
 } from "../core/llm.ts";
 import type { LlmProvider } from "../providers/index.ts";
 import type { Candidate } from "./candidates.ts";
-import { buildWeekSource, type GitHubFetch, type WeekDay, type WeekSource } from "../weekly/source.ts";
+import {
+  buildWeekSource,
+  type GitHubFetch,
+  type SecurityEvent,
+  type WeekDay,
+  type WeekSource,
+} from "../weekly/source.ts";
 import { fetchGitHubObject } from "../weekly/week.ts";
 import {
   LLM_TOKENS_WRITER,
@@ -65,7 +71,7 @@ import {
   WEEKLY_REVISION_LABEL,
   weeklyWriter,
 } from "../weekly/writer.ts";
-import { articleIssues, isRevisionOf } from "../weekly/article.ts";
+import { articleIssues, eventsIn, isRevisionOf } from "../weekly/article.ts";
 import { isChangelogEntry } from "../sources/claude-changelog.ts";
 import {
   nextLabsState,
@@ -619,17 +625,18 @@ export function linksOutside(article: string, source: string): string[] {
 
 /**
  * The article, revised once by its writer when it breaks its length or format (`articleIssues`). The
- * draft stands, with a warning, when the call fails, puts nothing right or says something the draft
- * does not (`isRevisionOf`).
+ * draft stands, with a warning, when the call fails, puts nothing right, says something the draft
+ * does not or drops a security event (`isRevisionOf`).
  */
-async function inFormat(draft: string, writer: LlmProvider): Promise<string> {
+async function inFormat(draft: string, writer: LlmProvider, security: SecurityEvent[]): Promise<string> {
   const issues = articleIssues(draft);
   if (!issues.length) return draft;
   console.log(`  [weekly] Revising the article: ${issues.join(" ")}`);
-  const prompt = buildArticleRevisionPrompt(draft, issues);
+  const prompt = buildArticleRevisionPrompt(draft, issues, eventsIn(draft, security));
   try {
     const revised = (await generateBody(prompt, LLM_TOKENS_WRITER, WEEKLY_REVISION_LABEL, writer)).trim();
-    if (articleIssues(revised).length < issues.length && isRevisionOf(draft, revised)) return revised;
+    if (articleIssues(revised).length < issues.length && isRevisionOf(draft, revised, security))
+      return revised;
     warnStep(`[weekly] The revision is not the draft put right, the draft stands: ${issues.join(" ")}`);
   } catch (err) {
     markLlmRerouted(WEEKLY_REVISION_LABEL);
@@ -675,13 +682,13 @@ export async function buildWeeklyReport(
   console.log(`  [weekly] ${source.items} items, ${source.text.length} characters of source.`);
   const draft = await generateOr(
     WEEKLY_CALL_LABEL,
-    buildWeeklyArticlePrompt(source.text, from, dateStr),
+    buildWeeklyArticlePrompt(source.text, from, dateStr, source.security),
     null,
     LLM_TOKENS_WRITER,
     writer,
   );
   if (draft === null) return null;
-  const article = await inFormat(draft.trim(), writer);
+  const article = await inFormat(draft.trim(), writer, source.security);
   const outside = linksOutside(article, source.text);
   if (outside.length) warnStep(`[weekly] ${outside.length} link(s) not in the source: ${outside.join(", ")}`);
   const W = WEEKLY_REPORT;

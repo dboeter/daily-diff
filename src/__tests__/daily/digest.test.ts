@@ -736,6 +736,63 @@ describe("a theme over several days", () => {
     expect(await planOf([theme([one, two, four])])).toBe(true);
     expect(await planOf([theme([three, idOf("Go binaries")])])).toBe(true);
   });
+
+  // On 2026-12-28 a story strung seven links to posts of 21 to 26 December together, as if of that day.
+  it("gives the writer the editor's first three titles, and tells the reader they are of the past week", async () => {
+    const go = idOf("Go binaries");
+    const [one, two, three, four] = weekEntries().map((e) => e.id) as [number, number, number, number];
+    const ids = [four, go, one, three, two];
+    const kept = [four, go, one, three];
+    callLlm
+      .mockResolvedValueOnce(
+        JSON.stringify({
+          lead: { ...assignment(ids), connection: "Posts against one vendor's new limits" },
+          stories: [assignment([idOf("ai_mask")], "data")],
+        }),
+      )
+      .mockResolvedValueOnce(
+        JSON.stringify({
+          lead: { headline: "Developers object", text: `They [object](E${four}).`, ids: kept },
+          stories: [story("A masking function is in beta.", [idOf("ai_mask")], "data")],
+        }),
+      );
+    const edition = await buildDaily(input({ discussed: WEEK }));
+    expect(edition?.plan.lead?.ids).toEqual(kept);
+    expect(edition?.plan.excluded).toContainEqual({ id: two, reason: "over theme limit" });
+    expect(callLlm.mock.calls[1]?.[0]).not.toContain("Backlash 2");
+    expect(edition?.markdown).toContain(
+      "# Developers object\n\n**Past week:** They [object](https://posts.example/4).",
+    );
+    expect(edition?.markdown).toContain("\n\nA masking function is in beta.");
+  });
+
+  it("keeps a post of another day among the three, and lets no later story take the ones left out", async () => {
+    const discussed = [
+      ...[1, 2, 3].map((n) => talk(n, "2026-12-10")),
+      ...[4, 5].map((n) => talk(n, "2026-12-12")),
+    ];
+    const [one, two, three, four, five] = dailyEntries(DATE, PAGES, [], discussed)
+      .filter((e) => e.place === "Discussed this week")
+      .map((e) => e.id) as [number, number, number, number, number];
+    const theme = (ids: number[]) => ({ ...assignment(ids), connection: "Posts against new limits" });
+    callLlm
+      .mockResolvedValueOnce(
+        JSON.stringify({
+          lead: theme([one, two, three, four, five]),
+          stories: [theme([three, idOf("Go binaries")])],
+        }),
+      )
+      .mockResolvedValueOnce(
+        JSON.stringify({
+          lead: { headline: "Developers object", text: "They object.", ids: [one, two, four] },
+          stories: [],
+        }),
+      );
+    const plan = (await buildDaily(input({ discussed })))?.plan;
+    expect(plan?.lead?.ids).toEqual([one, two, four]);
+    expect(plan?.stories).toEqual([]);
+    expect(plan?.excluded.map((e) => e.id)).toEqual(expect.arrayContaining([three, five]));
+  });
 });
 
 describe("a plan without a valid lead", () => {

@@ -145,6 +145,22 @@ describe("freshStories", () => {
       unlogged.id,
     ]);
   });
+
+  // The release of Claude 5.6 was told on 22 December 2026, and its announcement dropped as a repeat of it that day
+  // and the next two. On the 25th, with that line out of the comparison, it was the first Highlight of AI Models.
+  it("drops a story that was a repeat on an earlier day, and other copies of its link, but not today's repeats", () => {
+    const url = "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6";
+    const release = story("1", "hn", 1292, { url });
+    const copy = story("x", "lobsters", 20, { url: `${url}/` });
+    const today = story("2");
+    const log: SpottedLog = {
+      items: {
+        [release.id]: logged(release, { repeat: "2026-10-21" }),
+        [today.id]: logged(today, { repeat: DATE }),
+      },
+    };
+    expect(freshStories([release, copy, today], log, DATE).map((s) => s.id)).toEqual([today.id]);
+  });
 });
 
 describe("linkKey", () => {
@@ -248,7 +264,10 @@ describe("weekTalk", () => {
       const s = story(id);
       items[s.id] = logged(s, { points, firstSeen, ...extra });
     };
-    add("repeat", 2879, "2026-10-20", { repeat: "2026-10-20" });
+    // The edition says since when these posts came: the UTC day of the post, where the log has it. Lobste.rs
+    // gives its own offset.
+    add("repeat", 2879, "2026-10-20", { repeat: "2026-10-20", published: "2026-10-18T20:30:00-06:00" });
+    add("posted-before", 5000, "2026-10-16", { published: "2026-10-14T09:00:00Z" });
     add("shown", 1728, "2026-10-18", { shown: "2026-10-18" });
     add("small", 299, "2026-10-20");
     add("other", 5000, "2026-10-20");
@@ -260,7 +279,7 @@ describe("weekTalk", () => {
       {
         title: items["hn:repeat"]!.title,
         url: items["hn:repeat"]!.url,
-        date: "2026-10-20",
+        date: "2026-10-19",
         topic: undefined,
       },
       { title: items["hn:shown"]!.title, url: items["hn:shown"]!.url, date: "2026-10-18", topic: "policy" },

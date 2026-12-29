@@ -56,7 +56,7 @@ A digest generator for data & AI, in two equal halves: it turns releases, vendor
 
 **News Match**: the link between a News Item and the Tracked Project it names. _Avoid_: Match (bare).
 
-**Repeat**: a line reporting an event another line shows today or on the last two published days, with no new development; dropped by the Same-event Check. A follow-up with new facts is not a Repeat. _Avoid_: Duplicate (that is one item listed twice).
+**Repeat**: a line reporting an event another line shows today or on the last two published days, with no new development; dropped by the Same-event Check, and out of later digests too. A follow-up with new facts is not a Repeat. _Avoid_: Duplicate (that is one item listed twice).
 
 **Same-event Check**: keeps one line per event across pages (not prose, standing tables or Trends' ranking tables): in code for identical items, by Jev for the same event. A primary source stays over a Hot Issue, and a Hot Issue over a community story, but a story on a model also stays beside its price listing. The check names the line each Repeat repeats, and that line links it as "also on Hacker News"; a line it cannot match to one, or that has news of its own beside it, is kept. _Avoid_: Dedup.
 

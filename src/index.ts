@@ -333,8 +333,8 @@ async function fetchAllData(
   dateStr: string,
   labsState: LabsState,
   weekly: boolean,
-  /** A Hacker News story out of the Spotted pool: a page showed it or a copy of its link (`isFresh`). */
-  hnShown: (story: HnStory) => boolean,
+  /** A Hacker News story out of the Spotted pool: an earlier day told it or a copy of its link (`isFresh`). */
+  hnTold: (story: HnStory) => boolean,
   hot: HotIssueRun,
   /** `releases: tags` repos: the first-sight dates, updated in place (`src/core/tag-releases.ts`). */
   tagState: TagReleasesState,
@@ -394,7 +394,7 @@ async function fetchAllData(
     // No fetcher here throws: each returns its empty value (fetchSuccess false) on a failure.
     Promise.all(LAB_SITES.map((site) => fetchSiteContent(site, labsState, dateStr))),
     weekly ? fetchTrendingData(dateStr) : Promise.resolve(EMPTY_TRENDING),
-    fetchHnData(hnShown),
+    fetchHnData(hnTold),
     fetchArxivData(dateStr),
     fetchPolicyData(CONFIG.policy, now, dateStr),
     fetchVendorData(CONFIG.data, now, {
@@ -472,7 +472,7 @@ async function main(): Promise<void> {
   // 1. Fetch all data in parallel
   const labsState = loadLabsState();
   const tagState = loadTagReleasesState();
-  // Before the fetch: HN's cut counts only the stories no page has shown.
+  // Before the fetch: HN's cut counts only the stories no earlier day told.
   const spottedLog = loadSpottedLog();
   const inPool = isFresh(spottedLog, dateStr);
   const hotIssuesState = loadReportedState(HOT_ISSUES_STATE_FILE);
