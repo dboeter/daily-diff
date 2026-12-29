@@ -3,6 +3,7 @@ import type { Candidate } from "../../reports/candidates.ts";
 import { MAX_TEXT_CHARS } from "../../reports/candidates.ts";
 import { buildWeekSource, CUT_MARK, pageRows, type WeekDay } from "../../weekly/source.ts";
 import { TRENDS_REPORT } from "../../core/strings.ts";
+import { markSecurityBullets, renderSpottedTable } from "../../reports/markdown.ts";
 import { renderBanner } from "../../security/banner.ts";
 
 const candidate = (over: Partial<Candidate>): Candidate => ({
@@ -155,6 +156,58 @@ describe("buildWeekSource", () => {
     );
 
     expect(security).toEqual([skills, breach, advisory].map(({ title, url }) => ({ title, url })));
+  });
+
+  // Two forms put the marker away from the link: a project's news bullet, and a story that links a repo.
+  it("names an event whose bullet or cell opens with the marker", async () => {
+    const leak = candidate({ title: "Claude Code put passwords on GitHub", url: "https://example.com/leak" });
+    const claim = candidate({ title: "Codex ate my key", url: "https://dev.to/key" });
+    const worm = candidate({ title: "Worm in an agent kit", url: "https://github.com/acme/agent-kit" });
+    const other = candidate({ title: "Show HN: A kit", url: "https://github.com/acme/kit" });
+    const news = markSecurityBullets(
+      `- **News:** [${leak.title}](${leak.url}) counts 1,122 files.\n- **News:** [${claim.title}](${claim.url}) tells how.`,
+      [
+        { url: leak.url, security: { confirmed: true } },
+        { url: claim.url, security: { confirmed: false } },
+      ],
+    );
+    const row = (n: number, { title, url }: Candidate) => {
+      const discussionUrl = `https://news.ycombinator.com/item?id=${n}`;
+      return { n, id: `hn:${n}`, source: "hn" as const, title, url, discussionUrl, points: 30, comments: 9 };
+    };
+    const spotted = renderSpottedTable(
+      [{ ...row(1, worm), security: { confirmed: true } }, row(2, other)],
+      new Map(),
+    );
+
+    const { text, security } = await buildWeekSource(
+      [
+        day("2026-11-10", [leak, claim, worm, other], {
+          "ai-agents": `## Claude Code\n\n${news}\n\n${spotted}`,
+        }),
+      ],
+      [],
+      noGitHub,
+    );
+
+    expect(security).toEqual([leak, worm].map(({ title, url }) => ({ title, url })));
+    expect(text).toMatch(/### Codex ate my key\n\n[^\n]*\ndigest: [^\n]* · 🔓 · not confirmed by/);
+    expect(text).toMatch(/### Show HN: A kit\n\n[^\n]*\ndigest: shown under AI Agents › Spotted · 30 points/);
+  });
+
+  it("names a banner story whose link also stands on a row without the marker", async () => {
+    // The vendor's own bulletin: its row on Data Platforms is a note like any other.
+    const url = "https://docs.snowflake.com/bulletin";
+    const note = candidate({ page: "data-platforms", kind: "vendor-note", title: "Security bulletin", url });
+    const page = `> 🚨 [Snowflake drivers leak tokens](${url}) · docs.snowflake.com · 2026-11-10\n\n## Snowflake\n\n| 2026-11-10 | [Security bulletin](${url}) | A summary. |`;
+
+    const { security } = await buildWeekSource(
+      [day("2026-11-10", [note], { "data-platforms": page })],
+      [],
+      noGitHub,
+    );
+
+    expect(security).toEqual([{ title: "Security bulletin", url }]);
   });
 
   it("leaves out a candidate no page showed, and one only a Highlight links", async () => {

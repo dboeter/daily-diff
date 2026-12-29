@@ -930,6 +930,9 @@ const fidelityRulesWithout = (...left: string[]): string =>
 const trendsFidelityRules = fidelityRulesWithout(NO_TREND_RULE);
 const articleFidelityRules = fidelityRulesWithout(NO_TREND_RULE, NO_ADVICE_RULE);
 
+const namedEvents = (security: SecurityEvent[]): string =>
+  security.map((e) => `"${e.title}" (${e.url})`).join("; ");
+
 /**
  * Weekly Diff: one article on the week, written from the source texts of the shown items by a
  * stronger model than the rest of the pipeline uses (src/weekly/writer.ts). Facts rest on rows
@@ -989,8 +992,8 @@ END OF THE SOURCE
 ${
   security.length
     ? `
-These items are the week's security events: ${security.map((e) => `"${e.title}" (${e.url})`).join("; ")}.
-Tell each one that puts users of a tool, registry or service at risk, when this reader may use it, in one to three sentences: who is exposed, how, and what its source says to do. Leave out one that does not, such as a lawsuit. Take several on one project together. Several on one kind of tool make a section. They come before rules, community stories and market figures.
+These items are the week's security events: ${namedEvents(security)}.
+Tell each one that puts users of a tool, registry or service at risk, when this reader may use it, in one to three sentences: who is exposed, how, and what its source says to do. Several flaws in one package or project share those sentences, each with its link: what they allow, and the one version that fixes them all, or that there is none yet. Leave version ranges and CVE numbers to the links. Leave out an event that puts no user at risk, such as a lawsuit. Several on one kind of tool make a section. They come before rules, community stories and market figures.
 `
     : ""
 }
@@ -998,18 +1001,25 @@ Write the article now. Before you answer, check it: at most ${ARTICLE_WORDS.max}
 
 /**
  * The writer's one revision of an article that breaks its format (`articleIssues`). Without the
- * source: it may reword and cut, and `isRevisionOf` refuses a figure or link the draft does not have.
+ * source: it may reword and cut, and `isRevisionOf` refuses a figure or link the draft does not have,
+ * or the loss of one of the `security` events it tells.
  */
 export const buildArticleRevisionPrompt = (
   article: string,
   issues: string[],
+  security: SecurityEvent[] = [],
 ): string => `Below is "Weekly Diff", the weekly article of a digest for data and AI practitioners. Its format is wrong in ${issues.length === 1 ? "one point" : `${issues.length} points`}:
 
 ${issues.map((i) => `- ${i}`).join("\n")}
 
 Put that right and change nothing else:
 - Add no fact, figure, date, link, heading or opinion. Copy what stays word for word where you can.
-- Keep every date on which something starts, ends or becomes a duty, and what it covers.
+- Keep every date on which something starts, ends or becomes a duty, and what it covers.${
+  security.length
+    ? `
+- Keep each of these security events, with its link, who is exposed and what to do, though fewer words may say it: ${namedEvents(security)}.`
+    : ""
+}
 - Keep each fact's link on the name it stands on, and the sentences of interpretation in *italics*: each section ends with them.
 
 Return the whole article, and nothing else.

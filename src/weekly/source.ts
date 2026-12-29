@@ -77,7 +77,7 @@ const TITLE_KEY_CHARS = 30;
 /** A Data & AI Policy jurisdiction row: Date, Item, Source, Stage, Summary (an archived page: Date, Source, Title, Stage, Summary, the stage in the same cell). Its other tables have fewer cells and no stage. */
 const POLICY_ROW_CELLS = 5;
 const POLICY_STAGE_CELL = 3;
-/** A row's markers stand right before its link text: two markers with their spaces take 6 characters. */
+/** Two markers with their spaces take 6 characters. */
 const MARKER_LEAD_CHARS = 8;
 
 const TRENDS_TABLES = `${REPORTS["trends"].name} (weekly tables)`;
@@ -226,7 +226,10 @@ function policyStage(row: string): string {
   return stage === "—" ? "" : stage;
 }
 
-/** The markers right before the item's link on its row. */
+/**
+ * The markers of the item on its row: right before its link, or where its bullet or table cell opens
+ * (`markSecurityBullets`, and `storyLink` for a story that links a repo).
+ */
 function markersOf({ line }: PageLine, c: Candidate): string[] {
   // The first of the item's links on the row: a story's title link comes before its counts link.
   const at = Math.min(
@@ -237,13 +240,15 @@ function markersOf({ line }: PageLine, c: Candidate): string[] {
   const before = line.slice(0, at);
   const linkText = before.lastIndexOf("[");
   const lead = before.slice(Math.max(0, linkText - MARKER_LEAD_CHARS), linkText);
-  return MARKERS.filter((m) => lead.includes(m));
+  const cell = line.startsWith("|") ? (cellsOf(before).at(-1) ?? "") : before.replace(/^\s*[-*] /, "");
+  const opening = cell.slice(0, MARKER_LEAD_CHARS);
+  return MARKERS.filter((m) => lead.includes(m) || opening.includes(m));
 }
 
 /** An advisory (high or critical, on a tracked package), a banner line, or a row marked 🔓 that is not its author's claim alone. */
-const isSecurityEvent = ({ c, on }: ShownItem): boolean =>
+const isSecurityEvent = ({ c, on, banner }: ShownItem): boolean =>
   c.kind === "advisory" ||
-  on.h2 === SECURITY.bannerHeading ||
+  banner ||
   (markersOf(on, c).includes(SECURITY.marker.trim()) && !isUnconfirmed(on.line));
 
 /** What the digest's code put on the item's row: its section, markers, a story's counts. */
@@ -326,6 +331,8 @@ export interface ShownItem {
   day: string;
   c: Candidate;
   on: PageLine;
+  /** The day's security banner links it, whatever row shows it: a vendor's own bulletin has a row without 🔓. */
+  banner: boolean;
 }
 
 /** A shown item as the source lists it, with its end date: its own, or its Action required row's. */
@@ -343,6 +350,7 @@ export function shownItems(days: WeekDay[]): ShownItem[] {
   const seen = new Set<string>();
   for (const day of days) {
     const lines = pageLines(day);
+    const bannerLines = lines.filter((l) => l.h2 === SECURITY.bannerHeading);
     // By its discussion page: two sites' stories on one article share its link.
     const talked = new Map(
       day.talked
@@ -355,7 +363,7 @@ export function shownItems(days: WeekDay[]): ShownItem[] {
       const on = shownOn(lines, c, (sharing.get(kindAndLink(c)) ?? 0) > 1) ?? talked.get(c.discussion ?? "");
       if (!on || seen.has(itemKey(c))) continue;
       seen.add(itemKey(c));
-      shown.push({ day: day.date, c, on });
+      shown.push({ day: day.date, c, on, banner: shownOn(bannerLines, c, false) !== undefined });
     }
   }
   return shown;
