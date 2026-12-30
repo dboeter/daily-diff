@@ -13,7 +13,85 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-agents.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 29 Dec 2026 07:05:04 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:07:18 +0000</lastBuildDate>
+    <item>
+      <title>AI Agents 2026-12-30</title>
+      <link>https://dboeter.github.io/daily-diff/#2026-12-30/ai-agents</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-12-30/ai-agents</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Agents 2026-12-30 ⬛ Overview · 🟨 Data Platforms · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟧 Data &amp;amp; AI Policy Projects: 17 | Active today: 5 | Stable releases: 4 | Prereleases skipped: 7 | Spotted: 2 | Generated: 2026-12-30 05:59 UTC 🚨 Anthropic removes Claude feature that silently scanned your devices · theverge.com · 2026-12-29Who is affected: “The company said the test “did not read your chats, documents, or anything you typed,” and that it was introduced after detecting a spike in ...</description>
+      <content:encoded><![CDATA[<h1>AI Agents 2026-12-30</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2026-12-30">⬛ Overview</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-30/data-platforms">🟨 Data Platforms</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-12-30/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-12-30/policy">🟧 Data &amp; AI Policy</a></p>
+<blockquote>
+<p>Projects: 17 | Active today: 5 | Stable releases: 4 | Prereleases skipped: 7 | Spotted: 2 | Generated: 2026-12-30 05:59 UTC</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>🚨 <a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner">Anthropic removes Claude feature that silently scanned your devices</a> · theverge.com · 2026-12-29<br>Who is affected: “The company said the test “did not read your chats, documents, or anything you typed,” and that it was introduced after detecting a spike in account abuse, including fake accounts being created and then sold to users who don’t live in regions that support Claude Desktop, or have previously been banned from the service.” What to do: “Users can also remove any inactive code by updating to the latest version of the Claude Desktop app.”</p>
+</blockquote>
+<h2>Highlights</h2>
+<ul>
+<li>− OpenCode v2.7.0 removes <code>webfetch</code>, moving web fetching to Code Mode <code>fetch</code> and requiring custom agents that deny <code>execute</code> to allow it for direct URL fetching.</li>
+<li>− Oh My Pi v19.9.0 breaks media generation by requiring eval, replacing <code>generate_image</code> and <code>tts</code> with <code>media</code> tools and their settings with <code>media.enabled</code>.</li>
+<li>Conductor v0.1.58 now enforces the millisecond <code>timeout</code> for stdio MCP servers, turning a value meant as 30 seconds into a 30 ms limit for existing configs.</li>
+</ul>
+<hr>
+<h2>Coding agents &amp; assistants</h2>
+<h3>Claude Code</h3>
+<ul>
+<li><strong>News:</strong> A Hacker News post, <a href="https://news.ycombinator.com/item?id=51110228">How Claude Code&#39;s compaction changed and what it means for your context</a>, describes a major change to Claude Code&#39;s compaction and its implications for a user&#39;s context. The author says the finding came from chasing a hunch.</li>
+</ul>
+<h3>OpenCode</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0">v2.7.0</a> removes the <code>webfetch</code> tool, moving web fetching to Code Mode <code>fetch</code> under the <code>webfetch</code> permission; built-in <code>explore</code> now allows <code>execute</code> by default, and custom agents that deny <code>execute</code> need to allow it to fetch URLs directly. The release also adds an <code>opencode_api</code> permission for <code>opencode://</code> requests, denied by default in the built-in <code>plan</code> agent; an <code>opencode_api</code> rule is needed when restricting <code>shell</code> or running locked-down custom agents.</li>
+</ul>
+<h3>Oh My Pi</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.9.0">v19.9.0</a> breaks media generation by requiring eval and replacing the <code>generate_image</code> and <code>tts</code> tools with <code>media.image.gen</code>, <code>media.image.edit</code>, and <code>media.speech.speak</code>; approval rules need updating to use <code>media</code>. The <code>generate_image.enabled</code> and <code>speechgen.enabled</code> settings are replaced by <code>media.enabled</code>, which defaults to <code>true</code>.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a>, <a href="https://github.com/microsoft/FreeHand">FreeHand</a></p>
+<hr>
+<h2>Agent tooling</h2>
+<h3>OpenShell</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/NVIDIA/OpenShell/releases/tag/v0.1.15">v0.1.15</a> removes <code>--credential KEY=VALUE</code> and refuses to send provider credentials or token grants to plaintext upstreams unless <code>allow_plaintext_credentials: true</code> is set. Export the credential and pass <code>--credential KEY</code> instead; <code>--credential KEY=</code> still removes one on update.</li>
+</ul>
+<h3>Conductor</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/microsoft/conductor/releases/tag/v0.1.58">v0.1.58</a> now enforces the millisecond <code>timeout</code> for stdio MCP servers, a behavior change for existing configs where the value was ignored. A value such as <code>30</code> meant as seconds becomes a 30 ms limit, and the release also fixes JSON output extraction so trailing prose and citation brackets no longer break parsing.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/pingdotgg/t3code">T3 Code</a></p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2026-12-29</td>
+<td align="left">Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX (<a href="https://github.com/colombo-77/trapman">colombo-77/trapman</a>)</td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51102137">88 points, 12 comments</a></td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">2026-12-29</td>
+<td align="left"><a href="https://dev.to/amananandrai/pip-and-the-two-truths-what-an-ai-agent-should-do-when-its-memories-disagree-2c8g">Pip and the Two Truths: What an AI Agent Should Do When Its Memories Disagree</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/amananandrai/pip-and-the-two-truths-what-an-ai-agent-should-do-when-its-memories-disagree-2c8g">30 reactions, 20 comments</a></td>
+<td align="left">This sequel to Pip the Robot Who Forgot Everything is a storybook guide to agent memory, asking what an AI agent should do when its memories disagree.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Agents 2026-12-29</title>
       <link>https://dboeter.github.io/daily-diff/#2026-12-29/ai-agents</link>
@@ -2390,84 +2468,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/nfrankel/on-reviewing-ai-generated-code-3olj">31 reactions, 29 comments</a></td>
 <td align="left">The author notes the many posts from developers who insist on reviewing every single line of code that AI agents generate.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-11-27</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-27/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-27/ai-agents</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-11-27 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟨 Data Engineering Projects: 15 | Active today: 2 | Stable releases: 4 | Prereleases skipped: 3 | Spotted: 5 | Generated: 2026-11-27 08:06 UTC Highlights Cline&amp;#39;s SDK v0.2.2 strips telemetry helper exports from @cline/llms, @cline/shared and @cline/core and removes the options argument from writeGlobalSettings, setTelemetryOptOutGlobally and setAutoUpdateEnabledGlobally. Google DeepMind says its AI agents now run expe...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-11-27</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-27">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-27/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-27/ai-data">🟨 Data Engineering</a></p>
-<blockquote>
-<p>Projects: 15 | Active today: 2 | Stable releases: 4 | Prereleases skipped: 3 | Spotted: 5 | Generated: 2026-11-27 08:06 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>Cline&#39;s SDK v0.2.2 strips telemetry helper exports from @cline/llms, @cline/shared and @cline/core and removes the options argument from writeGlobalSettings, setTelemetryOptOutGlobally and setAutoUpdateEnabledGlobally.</li>
-<li>Google DeepMind says its AI agents now run experiments autonomously for upcoming Gemini models, while its research chief states the lab is far from recursive self-improvement and leaves the agents&#39; chains of thought untrained for review.</li>
-<li>Google will require AI agents to reach Gmail, Drive and Workspace through its own MCP servers from February 2027, and the Gmail server can&#39;t send email, according to the report.</li>
-</ul>
-<hr>
-<h2>Coding agents &amp; assistants</h2>
-<h3>Claude Code</h3>
-<ul>
-<li><a href="https://news.ycombinator.com/item?id=50655243">Back up your Claude Code sessions and use them on any machine</a> offers encrypted backups of Claude Code sessions that can be fetched and continued on any of your machines.</li>
-<li><a href="https://news.ycombinator.com/item?id=50655639">Show HN: Silent dictation for Claude Code via on-device lip reading</a> uses a local lip-reading model to type mouthed words into the Claude Code prompt.</li>
-</ul>
-<h3>Cline</h3>
-<ul>
-<li><strong>Release:</strong> The SDK <a href="https://github.com/cline/cline/releases/tag/sdk/sdk/v0.2.2">sdk/sdk/v0.2.2</a> removes several telemetry helper exports from <code>@cline/llms</code>, <code>@cline/shared</code> and <code>@cline/core</code> and drops the options argument from <code>writeGlobalSettings</code>, <code>setTelemetryOptOutGlobally</code> and <code>setAutoUpdateEnabledGlobally</code>; the <a href="https://github.com/cline/cline/releases/tag/v4.1.28">extension release</a> refreshes the model catalog, no longer listing OpenAI ids the upstream catalog marks deprecated (such as <code>gpt-4o</code> and <code>gpt-5</code>) and adding the Concentrate and Prima Labs providers.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/can1357/oh-my-pi">Oh My Pi</a>, <a href="https://github.com/1jehuang/jcode">jcode</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></p>
-<hr>
-<p>Nothing new from Agent tooling (<a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/microsoft/conductor">Conductor</a>) today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://techstackups.com/articles/google-workspace-ai-agents-mcp/">Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can&#39;t Send Email</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50653477">321 points, 279 comments</a></td>
-<td align="left">From February 2027, Google&#39;s terms will require AI agents to go through Google&#39;s own MCP servers to use Gmail, Drive and Workspace, and the piece notes the Gmail server cannot send email.</td>
-</tr>
-<tr>
-<td align="left">🔓 <a href="https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/">Notion&#39;s official MCP inject hidden upsell instructions into agent context</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50658093">54 points, 22 comments</a></td>
-<td align="left"><em>Not confirmed by the vendor, a researcher or the press.</em> —</td>
-</tr>
-<tr>
-<td align="left"><a href="https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/">AI agents now control part of DeepMind&#39;s compute for Gemini experiments</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50661218">53 points, 26 comments</a></td>
-<td align="left">Google DeepMind says its AI agents now run experiments autonomously for upcoming Gemini models; research chief Koray Kavukcuoglu states the lab is far from recursive self-improvement, and the agents&#39; chains of thought are left untrained so they can be reviewed.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://carry.md/">Show HN: Carry – Save every AI conversations as Markdown, in a folder you Own</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50637995">30 points, 27 comments</a></td>
-<td align="left">Carry automatically backs up ChatGPT, Claude, Gemini and Grok conversations as Markdown in a folder the user owns, letting them search saved chats and continue in another AI.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://dev.to/aws-builders/stop-ai-agents-acting-on-bluffs-a-strands-decider-2b-tool-gate-test-5004">Stop AI Agents Acting on Bluffs? A Strands Decider 2B Tool Gate Test</a></td>
-<td align="left">Dev.to</td>
-<td align="left"><a href="https://dev.to/aws-builders/stop-ai-agents-acting-on-bluffs-a-strands-decider-2b-tool-gate-test-5004">28 reactions, 29 comments</a></td>
-<td align="left">The author tested Strands Decider 2B as an AI agent tool gate on 16 refund cases, using Nova Pro as a judge, across accuracy, thresholds, injection, latency and cost.</td>
 </tr>
 </tbody></table>
 <hr>
