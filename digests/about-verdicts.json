@@ -61,6 +61,7 @@
     "devto:5366765#opencode": {"title":"Show DEV: readme-common-sense v1.4.0 — Claude.ai Web, OpenCode/jcode Installer & Community Upgrades","answers":{"about":{"type":"noul","noul":0.91}},"decided":"2026-12-25","model":"jev-1.14.0","lastSeen":"2026-12-25"},
     "devto:5366765#jcode": {"title":"Show DEV: readme-common-sense v1.4.0 — Claude.ai Web, OpenCode/jcode Installer & Community Upgrades","answers":{"about":{"type":"noul","noul":0.87}},"decided":"2026-12-25","model":"jev-1.14.0","lastSeen":"2026-12-25"},
     "devto:5366269#claude-code": {"title":"My coding agent doesn't decide when it's done. A 9-line script does, and it has two holes","answers":{"about":{"type":"noul","noul":0.89}},"decided":"2026-12-26","model":"jev-1.14.0","lastSeen":"2026-12-26"},
-    "hn:51068851#duckdb": {"title":"Query Git with SQL","answers":{"about":{"type":"noul","noul":0.9}},"decided":"2026-12-27","model":"jev-1.14.0","lastSeen":"2026-12-27"}
+    "hn:51068851#duckdb": {"title":"Query Git with SQL","answers":{"about":{"type":"noul","noul":0.9}},"decided":"2026-12-27","model":"jev-1.14.0","lastSeen":"2026-12-27"},
+    "hn:51110228#claude-code": {"title":"How Claude Code's compaction changed and what it means for your context","answers":{"about":{"type":"noul","noul":0.96}},"decided":"2026-12-30","model":"jev-1.14.0","lastSeen":"2026-12-30"}
   }
 }

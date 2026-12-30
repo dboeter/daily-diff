@@ -1,0 +1,22 @@
+{
+"attempted": 12,
+"failed": 0,
+"cost_usd": 0,
+"usage": {
+"deepseek-v4.1-flash": {"calls":12,"input_tokens":26496,"output_tokens":71637,"reasoning_tokens":67683,"cost_usd":0}
+},
+"calls": [
+{"label":"agent_tooling","outcome":"ok","chars":773,"model":"deepseek-v4.1-flash","input_tokens":2257,"output_tokens":1767,"reasoning_tokens":1567,"cost_usd":0},
+{"label":"agents","outcome":"ok","chars":1300,"model":"deepseek-v4.1-flash","input_tokens":2360,"output_tokens":2849,"reasoning_tokens":2506,"cost_usd":0},
+{"label":"spotted-summaries","outcome":"ok","chars":1480,"model":"deepseek-v4.1-flash","input_tokens":1531,"output_tokens":2836,"reasoning_tokens":2505,"cost_usd":0},
+{"label":"policy-summaries","outcome":"ok","chars":168,"model":"deepseek-v4.1-flash","input_tokens":534,"output_tokens":375,"reasoning_tokens":343,"cost_usd":0},
+{"label":"data-databricks","outcome":"ok","chars":809,"model":"deepseek-v4.1-flash","input_tokens":2265,"output_tokens":1406,"reasoning_tokens":1192,"cost_usd":0},
+{"label":"policy","outcome":"ok","chars":299,"model":"deepseek-v4.1-flash","input_tokens":1086,"output_tokens":1492,"reasoning_tokens":1412,"cost_usd":0},
+{"label":"data-vendor-summaries","outcome":"ok","chars":280,"model":"deepseek-v4.1-flash","input_tokens":642,"output_tokens":841,"reasoning_tokens":787,"cost_usd":0},
+{"label":"models-highlights","outcome":"ok","chars":301,"model":"deepseek-v4.1-flash","input_tokens":1915,"output_tokens":2819,"reasoning_tokens":2739,"cost_usd":0},
+{"label":"agents-highlights","outcome":"ok","chars":515,"model":"deepseek-v4.1-flash","input_tokens":1764,"output_tokens":3434,"reasoning_tokens":3289,"cost_usd":0},
+{"label":"data-highlights","outcome":"ok","chars":444,"model":"deepseek-v4.1-flash","input_tokens":1694,"output_tokens":4662,"reasoning_tokens":4564,"cost_usd":0},
+{"label":"daily-editor","outcome":"ok","chars":4239,"model":"deepseek-v4.1-flash","input_tokens":8476,"output_tokens":43545,"reasoning_tokens":41680,"cost_usd":0},
+{"label":"daily-writer","outcome":"ok","chars":1971,"model":"deepseek-v4.1-flash","input_tokens":1972,"output_tokens":5611,"reasoning_tokens":5099,"cost_usd":0}
+]
+}

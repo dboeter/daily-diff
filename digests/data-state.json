@@ -12,7 +12,6 @@
     "583252": "2026-12-15",
     "583697": "2026-12-22",
     "583702": "2026-12-22",
-    "release:apache/polaris@apache-polaris-1.9.1": "2026-11-29",
     "upcoming behavior changes for delta table writes|2026-11-30": "2026-12-03",
     "replace using flows are now generally available|2026-12-01": "2026-12-03",
     "new azure databricks-provided mcp connectors will use system.connectors|2026-11-30": "2026-12-03",
@@ -358,7 +357,10 @@
     "cross-workspace access is now generally available|2026-12-28": "2026-12-29",
     "upcoming upgrade from beta cross-workspace settings|2026-12-23": "2026-12-29",
     "advisory:GHSA-q57w-g8rw-8595": "2026-12-29",
-    "advisory:GHSA-28fh-3wp4-rx6v": "2026-12-29"
+    "advisory:GHSA-28fh-3wp4-rx6v": "2026-12-29",
+    "lakeflow designer updates for december 29, 2026|2026-12-29": "2026-12-30",
+    "release:databricks/terraform-provider-databricks@v1.150.0": "2026-12-30",
+    "release:databricks/cli@v1.34.0": "2026-12-30"
   },
   "stages": {
     "snowflake-bcr:2026_08": "2026-10-16 Introduced in the 10.37 release (October 8-16, 2026) as Disabled by Default; account admins can enable for testing."

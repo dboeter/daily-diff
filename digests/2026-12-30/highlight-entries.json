@@ -1,0 +1,20 @@
+{
+  "data-platforms": [
+    {"text":"− Azure Databricks users of Lakewatch Explorations must migrate any queries they want to keep before the query page retires on January 1, 2027.","entry":"ekw1jw3"},
+    {"text":"Azure Databricks Lakeflow Designer users upgrading existing Sort operators can see row order change after upgrading.","entry":"e1rfx54i"},
+    {"text":"Databricks Terraform provider users destroying affected resources get a warning that configuration is unchanged and only Terraform state is removed.","entry":"epklrqw"}
+  ],
+  "ai-agents": [
+    {"text":"− OpenCode v2.7.0 removes webfetch, moving web fetching to Code Mode fetch and requiring custom agents that deny execute to allow it for direct URL fetching.","entry":"e1re66f5"},
+    {"text":"− Oh My Pi v19.9.0 breaks media generation by requiring eval, replacing generate_image and tts with media tools and their settings with media.enabled.","entry":"equzg3l"},
+    {"text":"Conductor v0.1.58 now enforces the millisecond timeout for stdio MCP servers, turning a value meant as 30 seconds into a 30 ms limit for existing configs.","entry":"encwvf4"}
+  ],
+  "ai-models": [
+    {"text":"− The Verge reports Anthropic removed the undocumented Claude Desktop module Umber Finch after backlash over silent device scanning.","entry":"ecacvdy"},
+    {"text":"A GitHub post presents Marlin-4B, a 2.6 GB model it says beats Mistral 24B and Gemma 12B at 115T/s using parameter-free recurrent KV memory.","entry":"eivekpm"}
+  ],
+  "policy": [
+    {"text":"The Dutch privacy watchdog questions the cabinet’s plan to transfer political officeholders’ pensions by 1 January 2028.","entry":"era3tvz"},
+    {"text":"The EHDS Data Quality and Utility Label deadline is 4 January 2027.","entry":"e4aotcu"}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "data-platforms": [
+    "− Azure Databricks users of Lakewatch Explorations must migrate any queries they want to keep before the query page retires on January 1, 2027.",
+    "Azure Databricks Lakeflow Designer users upgrading existing Sort operators can see row order change after upgrading."
+  ],
+  "ai-agents": [
+    "− OpenCode v2.7.0 removes webfetch, moving web fetching to Code Mode fetch and requiring custom agents that deny execute to allow it for direct URL fetching.",
+    "− Oh My Pi v19.9.0 breaks media generation by requiring eval, replacing generate_image and tts with media tools and their settings with media.enabled."
+  ],
+  "ai-models": [
+    "− The Verge reports Anthropic removed the undocumented Claude Desktop module Umber Finch after backlash over silent device scanning.",
+    "A GitHub post presents Marlin-4B, a 2.6 GB model it says beats Mistral 24B and Gemma 12B at 115T/s using parameter-free recurrent KV memory."
+  ],
+  "policy": [
+    "The Dutch privacy watchdog questions the cabinet’s plan to transfer political officeholders’ pensions by 1 January 2028. The EHDS Data Quality and Utility Label deadline is 4 January 2027."
+  ],
+  "banner": [
+    {
+      "id": "hn:51101985",
+      "title": "Anthropic removes Claude feature that silently scanned your devices",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "source": "theverge.com",
+      "date": "2026-12-29",
+      "about": "ai_lab",
+      "advice": "Who is affected: “The company said the test “did not read your chats, documents, or anything you typed,” and that it was introduced after detecting a spike in account abuse, including fake accounts being created and then sold to users who don’t live in regions that support Claude Desktop, or have previously been banned from the service.” What to do: “Users can also remove any inactive code by updating to the latest version of the Claude Desktop app.”"
+    }
+  ]
+}

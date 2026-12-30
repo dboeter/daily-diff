@@ -1,0 +1,152 @@
+{
+  "lead": {
+    "ids": [
+      1
+    ],
+    "subject": "Databricks Lakeflow Designer Sort upgrade may reorder rows",
+    "audience": "Databricks Lakeflow Designer users and pipeline engineers",
+    "reason": "Official behavior change to existing operators; parameters now apply immediately.",
+    "section": "data"
+  },
+  "stories": [
+    {
+      "ids": [
+        22,
+        21,
+        19
+      ],
+      "subject": "Opus silently removed SFT data; users call to DeClaude",
+      "audience": "Claude Opus users handling training and project data",
+      "reason": "New silent data-loss reports and an exit response go beyond prior billing and retention coverage.",
+      "connection": "Reports of Opus silently removing data and Claude stopping workflows are followed by a Time to DeClaude response.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        5
+      ],
+      "subject": "OpenCode v2.7.0 changes fetch and opencode_api permissions",
+      "audience": "OpenCode users with custom, plan, or locked-down agents",
+      "reason": "Breaking permission changes require configuration checks after upgrading.",
+      "section": "attention",
+      "action": "an `opencode_api` rule is needed when restricting `shell` or running locked-down custom agents",
+      "consequence": "denied by default in the built-in `plan` agent"
+    },
+    {
+      "ids": [
+        3
+      ],
+      "subject": "Databricks Terraform destroy leaves resources and only drops state",
+      "audience": "Databricks users managing resources with the Terraform provider",
+      "reason": "Destroy behavior can leave remote resources behind despite an apparent teardown.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        8
+      ],
+      "subject": "Conductor enforces millisecond timeout for stdio MCP servers",
+      "audience": "Conductor users configuring stdio MCP servers",
+      "reason": "Previously ignored timeout values can now cut calls to milliseconds.",
+      "section": "ai"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 2,
+      "reason": "Routine CLI fixes; no material workflow change."
+    },
+    {
+      "id": 4,
+      "reason": "Vague anecdotal report without a concrete compaction behavior."
+    },
+    {
+      "id": 6,
+      "reason": "Breaking media changes affect a very small tool and fall below the alert bar."
+    },
+    {
+      "id": 7,
+      "reason": "Credential flag migration affects a small v0.1 tool; below selected items."
+    },
+    {
+      "id": 9,
+      "reason": "Storybook essay on agent memory, not an operational development."
+    },
+    {
+      "id": 10,
+      "reason": "Opinion piece without a new capability or constraint."
+    },
+    {
+      "id": 11,
+      "reason": "Removal already covered yesterday; added query counts do not change action."
+    },
+    {
+      "id": 12,
+      "reason": "Single-source model claim; optional local-model evaluation below selected changes."
+    },
+    {
+      "id": 13,
+      "reason": "Conference talk without a new operational change."
+    },
+    {
+      "id": 14,
+      "reason": "Narrow TTS demo model; below selected items."
+    },
+    {
+      "id": 15,
+      "reason": "Background training-safety research without an immediate workflow consequence."
+    },
+    {
+      "id": 16,
+      "reason": "Single prompt-optimization anecdote, not a broadly applicable change."
+    },
+    {
+      "id": 17,
+      "reason": "Dutch pension-transfer policy concerns a specific sector, not reader practice."
+    },
+    {
+      "id": 18,
+      "reason": "Overlaps the selected Opus backlash theme; three-title cap."
+    },
+    {
+      "id": 20,
+      "reason": "Discussed-week political title; not part of an eligible multi-day theme."
+    },
+    {
+      "id": 23,
+      "reason": "Discussed-week executive statement alone; no eligible theme."
+    },
+    {
+      "id": 24,
+      "reason": "Discussed-week Dutch court title alone; cannot be told as a standalone item."
+    },
+    {
+      "id": 25,
+      "reason": "Three.js animation story unrelated to data or AI practice."
+    },
+    {
+      "id": 26,
+      "reason": "Overlaps the selected Opus theme; less specific than the silent data removal."
+    },
+    {
+      "id": 27,
+      "reason": "Discussed-week title alone; Cloudflare policy page is not part of a theme."
+    },
+    {
+      "id": 28,
+      "reason": "Overlaps the selected Opus theme and adds little operational detail."
+    },
+    {
+      "id": 29,
+      "reason": "Model comparison overlaps the selected theme; not one of the strongest responses."
+    },
+    {
+      "id": 30,
+      "reason": "Discussed-week model title alone; no eligible three-title theme."
+    },
+    {
+      "id": 31,
+      "reason": "Overlaps the selected Opus backlash theme; three-title cap."
+    }
+  ]
+}

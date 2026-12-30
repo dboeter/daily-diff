@@ -1,6 +1,5 @@
 {
   "reported": {
-    "release:apache/polaris@apache-polaris-1.9.1": "2026-11-29",
     "release:databricks/terraform-provider-databricks@v1.146.0": "2026-12-03",
     "release:databricks/cli@v1.29.0": "2026-12-03",
     "release:sodadata/soda-core@v4.33.0": "2026-12-03",

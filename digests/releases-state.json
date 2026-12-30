@@ -115,7 +115,13 @@
     "release:nousresearch/hermes-agent@v1.1.2": "2026-12-28",
     "release:Kilo-Org/kilocode@jetbrains/v7.2.1": "2026-12-29",
     "release:can1357/oh-my-pi@v19.8.16": "2026-12-29",
-    "release:microsoft/FreeHand@v0.2.1": "2026-12-29"
+    "release:microsoft/FreeHand@v0.2.1": "2026-12-29",
+    "release:anomalyco/opencode@v2.7.0": "2026-12-30",
+    "release:can1357/oh-my-pi@v19.9.0": "2026-12-30",
+    "release:NVIDIA/OpenShell@v0.1.15": "2026-12-30",
+    "release:microsoft/conductor@v0.1.58": "2026-12-30",
+    "release:databricks/cli@v1.34.0": "2026-12-30",
+    "release:databricks/terraform-provider-databricks@v1.150.0": "2026-12-30"
   },
   "stages": {}
 }
