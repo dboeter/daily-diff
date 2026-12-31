@@ -1,0 +1,138 @@
+{
+  "lead": {
+    "ids": [
+      3
+    ],
+    "subject": "Prefect 3.10 removes V1 UI and nullifies the V1 opt-out",
+    "audience": "Teams running Prefect who still use or bookmark the V1 UI",
+    "reason": "Immediate breaking UI change with a documented ineffective configuration setting",
+    "section": "data"
+  },
+  "stories": [
+    {
+      "ids": [
+        15
+      ],
+      "subject": "Dutch court reprimands Almelo's AI assessment of special assistance",
+      "audience": "Dutch municipalities and public-sector AI teams making benefit eligibility decisions",
+      "reason": "Concrete legal intervention affecting AI-assisted decisions about citizens",
+      "section": "policy"
+    },
+    {
+      "ids": [
+        2
+      ],
+      "subject": "AI Airflow-to-Dagster conversion can misreport a failed task",
+      "audience": "Data engineers evaluating AI-assisted migration from Airflow to Dagster",
+      "reason": "Specific reliability discrepancy despite matching task outputs",
+      "section": "data"
+    },
+    {
+      "ids": [
+        13
+      ],
+      "subject": "Dutch digital autonomy roadmap requires public-body action plans by late 2027",
+      "audience": "Dutch public-sector data and AI teams and their technology suppliers",
+      "reason": "Official strategic sourcing constraint, though its deadline is distant",
+      "section": "policy"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 1,
+      "reason": "Narrow managed Outlook connector availability"
+    },
+    {
+      "id": 4,
+      "reason": "Developer API break in one small coding tool, with no migration deadline"
+    },
+    {
+      "id": 5,
+      "reason": "Preview release with limited immediate work consequence"
+    },
+    {
+      "id": 6,
+      "reason": "Routine cleanup fix plus a niche orchestration feature"
+    },
+    {
+      "id": 7,
+      "reason": "Spotted novelty with no operational consequence"
+    },
+    {
+      "id": 8,
+      "reason": "Research commentary without a new actionable constraint"
+    },
+    {
+      "id": 9,
+      "reason": "Anecdotal agent-reliability report rather than a capability or constraint change"
+    },
+    {
+      "id": 10,
+      "reason": "Educational explainer with no change to practice"
+    },
+    {
+      "id": 11,
+      "reason": "Experimental research claim without an immediate practical change"
+    },
+    {
+      "id": 12,
+      "reason": "missing subject, audience or reason"
+    },
+    {
+      "id": 14,
+      "reason": "US federal law outside the reader's working jurisdiction"
+    },
+    {
+      "id": 16,
+      "reason": "US consumer-platform settlement irrelevant to EU data and AI practice"
+    },
+    {
+      "id": 17,
+      "reason": "missing subject, audience or reason"
+    },
+    {
+      "id": 18,
+      "reason": "missing subject, audience or reason"
+    },
+    {
+      "id": 19,
+      "reason": "Title-only industry claim, not a concrete work constraint"
+    },
+    {
+      "id": 20,
+      "reason": "Peripheral smart-glasses sales ruling with title-only detail"
+    },
+    {
+      "id": 21,
+      "reason": "Creative coding demonstration with no work impact"
+    },
+    {
+      "id": 22,
+      "reason": "Additional response in the same Claude trust cluster, beyond the three-title cap"
+    },
+    {
+      "id": 23,
+      "reason": "Additional response in the same Claude trust cluster, beyond the three-title cap"
+    },
+    {
+      "id": 24,
+      "reason": "Single discussed-week item with no operational change or sufficient detail"
+    },
+    {
+      "id": 25,
+      "reason": "Consumer gaming privacy policy outside core data and AI work"
+    },
+    {
+      "id": 26,
+      "reason": "Single discussed-week model item without enough operational context"
+    },
+    {
+      "id": 27,
+      "reason": "Additional response in the same Claude trust cluster, beyond the three-title cap"
+    },
+    {
+      "id": 28,
+      "reason": "Single discussed-week item about a narrow music-generation refusal"
+    }
+  ]
+}

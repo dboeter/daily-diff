@@ -1,0 +1,9 @@
+{
+"models": ["jev-1.14.0"],
+"rankedBy": "jev",
+"sources": {"Snowflake on Medium":{"fetched":10,"judged":1}},
+"insight_min": 1.2,
+"items": [
+{"id":"post:medium.com/snowflake/fresher-data-less-pipeline-code-snowflake-dynamic-tables-in-2026-45244fd815f6","title":"Fresher data, less pipeline code: Snowflake Dynamic Tables in 2026","source":"Snowflake on Medium","rendered":false,"rank":null,"dropped_reason":"threshold","audience":{"type":"choice","choice":"snowflake","confidence":1,"probabilities":{"databricks":0,"snowflake":1,"azure_fabric":0,"aws":0,"gcp":0,"open_source_stack":0,"general_data_engineering":0,"off_audience":0}},"relevance":0.52,"insight":{"type":"score","score":0.52,"confidence":0.2,"legend":{"0":{"what":"Nothing: marketing, a customer story, an event, hiring, a product announcement or a roundup of links","examples":["a customer success story","a conference or webinar announcement","a release announcement restating a changelog","a partnership or funding post"]},"1":{"what":"Some: a how-to, a tutorial or an opinion a data engineer might skim","examples":["a getting-started tutorial","an opinion on data team organisation","a feature walkthrough"]},"2":{"what":"Substantial: a technique, a measured result, a migration or failure report, a design decision explained","examples":["a benchmark with numbers and method","a postmortem of a pipeline failure","how a format or engine works internally","a migration between platforms with what broke"]}},"probabilities":{"0":0.69,"1":0.09,"2":0.22}},"kind":{"type":"choice","choice":"customer_story","confidence":0.97,"probabilities":{"release":0,"technical":0.02,"customer_story":0.98,"marketing":0}},"decided":"2026-12-29"}
+]
+}

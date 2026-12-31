@@ -1,0 +1,20 @@
+{
+  "data-platforms": [
+    "− Azure Databricks users who want to keep Lakewatch Explorations queries must migrate them by January 1, 2027, when the query page is retired.",
+    "Azure Databricks users gain a GA managed Outlook connector in Lakeflow Connect."
+  ],
+  "data-stack": [
+    "− Prefect users who set PREFECT_SERVER_UI_V2_ENABLED=false to stay on the V1 UI lose that option in 3.10.0: the V1 UI is removed and old bookmarks redirect."
+  ],
+  "ai-agents": [
+    "Oh My Pi v19.9.1 makes RunTrace.snapshotSince() return a promise, a breaking change that moves update serialization off the JS thread.",
+    "Conductor v0.1.59 adds a collect_errors failure mode for for_each groups, routing recoverable item failures through outputs, errors, and count."
+  ],
+  "ai-models": [
+    "The write-up claims a code-based approach with no neural networks beats AlexNet by nearly 10 points on ImageNet.",
+    "Mathematicians say Anthropic’s safeguards have made Claude Opus 5.6 and Sonnet 5.6 useless for some research, The Verge reports."
+  ],
+  "policy": [
+    "The Dutch digital autonomy roadmap aims to help government organisations reduce dependence on tech companies, with an action plan by the end of 2027. A court intervened in Almelo’s use of AI to assess applications for special welfare assistance"
+  ]
+}

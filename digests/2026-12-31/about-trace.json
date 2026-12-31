@@ -1,0 +1,10 @@
+{
+"models": ["jev-1.14.0"],
+"rankedBy": "jev",
+"about_min": 0.65,
+"not_about": 1,
+"items": [
+{"id":"post:dagster.io/blog/can-ai-convert-airflow-dags-to-dagster#airflow","title":"Can AI convert Airflow DAGs to Dagster?","project":"Apache Airflow","is_about":false,"rendered":false,"rank":null,"dropped_reason":"routing","about":{"type":"noul","noul":0.57},"decided":null},
+{"id":"post:dagster.io/blog/can-ai-convert-airflow-dags-to-dagster#dagster","title":"Can AI convert Airflow DAGs to Dagster?","project":"Dagster","is_about":true,"rendered":true,"rank":1,"about":{"type":"noul","noul":0.86},"decided":null}
+]
+}

@@ -77,6 +77,8 @@
     "advisory:GHSA-j27v-m9ww-p89m": "2026-12-29",
     "advisory:GHSA-x24x-6cph-g679": "2026-12-29",
     "advisory:GHSA-8w9h-qcf8-jg86": "2026-12-29",
-    "advisory:GHSA-gxwc-9pfr-x84p": "2026-12-29"
+    "advisory:GHSA-gxwc-9pfr-x84p": "2026-12-29",
+    "release:PrefectHQ/prefect@3.10.0": "2026-12-31",
+    "post:dagster.io/blog/can-ai-convert-airflow-dags-to-dagster": "2026-12-31"
   }
 }
