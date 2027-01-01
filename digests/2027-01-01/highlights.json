@@ -1,0 +1,14 @@
+{
+  "data-platforms": [
+    "− Azure Databricks users must migrate Lakewatch Explorations queries they want to keep before the query page's January 1, 2027 retirement.",
+    "delta-rs Rust users face breaking public API changes in rust-v2.0.0, including renaming DeltaTable::snapshot to DeltaTable::state."
+  ],
+  "ai-agents": [
+    "An issue reports Codex Desktop sent raw Git diffs, including credential-shaped content, to diff analytics despite locally disabled analytics.",
+    "jcode v1.12.1 keeps the original record and asks the user to verify when it cannot confirm what ran, instead of silently repeating the work."
+  ],
+  "ai-models": [
+    "SpaceXsi's post says Grok 5 is in beta and describes it as a frontier model spanning coding, engineering and knowledge work.",
+    "River says its open-weight River-1-Base has 2.66T total and 52.8B active parameters plus a native 1M context."
+  ]
+}

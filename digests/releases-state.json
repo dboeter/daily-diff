@@ -125,7 +125,10 @@
     "release:can1357/oh-my-pi@v19.9.1": "2026-12-31",
     "release:microsoft/FreeHand@v0.2.2": "2026-12-31",
     "release:microsoft/conductor@v0.1.59": "2026-12-31",
-    "release:PrefectHQ/prefect@3.10.0": "2026-12-31"
+    "release:PrefectHQ/prefect@3.10.0": "2026-12-31",
+    "release:1jehuang/jcode@v1.12.1": "2027-01-01",
+    "release:delta-io/delta-rs@rust-v2.0.0": "2027-01-01",
+    "release:delta-io/delta-rs@python-v1.8.0": "2027-01-01"
   },
   "stages": {}
 }

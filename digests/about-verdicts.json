@@ -64,6 +64,7 @@
     "hn:51068851#duckdb": {"title":"Query Git with SQL","answers":{"about":{"type":"noul","noul":0.9}},"decided":"2026-12-27","model":"jev-1.14.0","lastSeen":"2026-12-27"},
     "hn:51110228#claude-code": {"title":"How Claude Code's compaction changed and what it means for your context","answers":{"about":{"type":"noul","noul":0.96}},"decided":"2026-12-30","model":"jev-1.14.0","lastSeen":"2026-12-30"},
     "post:dagster.io/blog/can-ai-convert-airflow-dags-to-dagster#airflow": {"title":"Can AI convert Airflow DAGs to Dagster?","answers":{"about":{"type":"noul","noul":0.57}},"decided":"2026-12-31","model":"jev-1.14.0","lastSeen":"2026-12-31"},
-    "post:dagster.io/blog/can-ai-convert-airflow-dags-to-dagster#dagster": {"title":"Can AI convert Airflow DAGs to Dagster?","answers":{"about":{"type":"noul","noul":0.86}},"decided":"2026-12-31","model":"jev-1.14.0","lastSeen":"2026-12-31"}
+    "post:dagster.io/blog/can-ai-convert-airflow-dags-to-dagster#dagster": {"title":"Can AI convert Airflow DAGs to Dagster?","answers":{"about":{"type":"noul","noul":0.86}},"decided":"2026-12-31","model":"jev-1.14.0","lastSeen":"2026-12-31"},
+    "hn:51139671#codex": {"title":"Tell HN: Opus 5.5 is aggressively checking licenses","answers":{"about":{"type":"noul","noul":0.09}},"decided":"2027-01-01","model":"jev-1.14.0","lastSeen":"2027-01-01"}
   }
 }

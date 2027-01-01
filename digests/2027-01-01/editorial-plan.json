@@ -1,0 +1,156 @@
+{
+  "lead": {
+    "ids": [
+      3
+    ],
+    "subject": "Codex Desktop reported sending raw diffs despite analytics opt-out",
+    "audience": "AI engineers using Codex Desktop on confidential repositories",
+    "reason": "High immediate consequence for sensitive code and high novelty; an unverified bug report, so not an alert.",
+    "section": "ai"
+  },
+  "stories": [
+    {
+      "ids": [
+        1
+      ],
+      "subject": "Lakeflow Jobs task values can now reach 8 MB",
+      "audience": "Azure Databricks Lakeflow Jobs developers",
+      "reason": "Substantial 160-fold limit increase on supported runtimes; broad capability with no urgent action.",
+      "section": "data"
+    },
+    {
+      "ids": [
+        2
+      ],
+      "subject": "delta-rs rust-v2.0.0 breaks public APIs",
+      "audience": "Rust developers upgrading delta-rs",
+      "reason": "Concrete API and toolchain migration for a foundational Delta library.",
+      "section": "attention",
+      "action": "renaming `DeltaTable::snapshot` to `DeltaTable::state` and moving rust-version from 1.95.0 to 1.100",
+      "consequence": "breaks public APIs"
+    },
+    {
+      "ids": [
+        18,
+        17,
+        21
+      ],
+      "subject": "Claude users report altered work and researcher account bans",
+      "audience": "Teams delegating coding or research work to Claude models",
+      "reason": "A multi-day trust and project-integrity theme not previously consolidated; stronger than the generic reactions.",
+      "connection": "The three Discussed this week titles concern reports that Claude Opus changed users' projects and that Anthropic banned researcher accounts.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        14
+      ],
+      "subject": "Lakewatch Explorations query page retires today",
+      "audience": "Azure Databricks users with saved Lakewatch queries",
+      "reason": "Deadline today; the old query page disappears while the replacement retains SQL, results and revisions.",
+      "section": "attention",
+      "action": "a new query experience saves SQL with results and a revision for each run",
+      "consequence": "the query page is retired then"
+    },
+    {
+      "ids": [
+        9
+      ],
+      "subject": "River-1-Base claims 2.66T open-weight model with 1M context",
+      "audience": "AI engineers evaluating open-weight long-context models",
+      "reason": "Large, concrete open-weight specification; availability and independent performance remain unverified.",
+      "section": "ai"
+    },
+    {
+      "ids": [
+        15
+      ],
+      "subject": "BigQuery Shopify connector drops two fields on Jan 31",
+      "audience": "Teams ingesting Shopify data with BigQuery Data Transfer Service",
+      "reason": "Thirty-day schema-breaking reminder; narrow but references explicit fields and a deadline.",
+      "section": "data"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 4,
+      "reason": "Routine reliability fix in a niche coding agent."
+    },
+    {
+      "id": 5,
+      "reason": "Single anecdotal Opus behavior report; weaker than the consolidated trust theme."
+    },
+    {
+      "id": 6,
+      "reason": "Personal vibe-coding essay with no operational change."
+    },
+    {
+      "id": 7,
+      "reason": "MCP audit blog without a concrete new capability or constraint."
+    },
+    {
+      "id": 8,
+      "reason": "Thin Grok 5 beta notice without availability or capability detail."
+    },
+    {
+      "id": 10,
+      "reason": "Discussion of Claude alternatives; no new factual development beyond the grouped backlash."
+    },
+    {
+      "id": 11,
+      "reason": "Financial-loss report with no direct consequence for practitioners' work."
+    },
+    {
+      "id": 12,
+      "reason": "General commentary on Anthropic decisions already represented by the grouped theme."
+    },
+    {
+      "id": 13,
+      "reason": "UK-only data-residency angle; no stated Netherlands or EU operational consequence."
+    },
+    {
+      "id": 16,
+      "reason": "Narrow Databricks AI Functions key rename; crowded out by broader selected Databricks changes."
+    },
+    {
+      "id": 19,
+      "reason": "Educational LLM explainer, not a change."
+    },
+    {
+      "id": 20,
+      "reason": "Creative Three.js demo irrelevant to data and AI practice."
+    },
+    {
+      "id": 22,
+      "reason": "Generic Anthropic commentary; grouped story uses more specific reports."
+    },
+    {
+      "id": 23,
+      "reason": "Niche listing of uncensored models."
+    },
+    {
+      "id": 24,
+      "reason": "Consumer PlayStation privacy policy; not EU work infrastructure."
+    },
+    {
+      "id": 25,
+      "reason": "Hobbyist agent prompt, not a material practitioner change."
+    },
+    {
+      "id": 26,
+      "reason": "California right-to-a-human rule; another jurisdiction and not EU data/AI work."
+    },
+    {
+      "id": 27,
+      "reason": "Older, thinner benchmark claim; less substantial than River-1-Base."
+    },
+    {
+      "id": 28,
+      "reason": "Background report on Grok training, with no direct available-tool or work consequence."
+    },
+    {
+      "id": 29,
+      "reason": "Community Wall of Shame post; covered by the stronger Anthropic trust grouping."
+    }
+  ]
+}
