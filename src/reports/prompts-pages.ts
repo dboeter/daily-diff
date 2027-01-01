@@ -177,7 +177,7 @@ Rules:
 - In ${SECTIONS.highlights}: ${NO_TREND_RULE}
 - The next rules cover what you report, in both sections. A story's conclusion and its advice are yours: there the rule against added advice and conclusions does not hold, but the figures must carry them.
 ${trendsFidelityRules}
-- English, professional and concise: short sentences, active verbs. No italics anywhere.
+- English, professional, active verbs. No italics anywhere.
 
 Before you answer, read your ${SECTIONS.signals} once more: every story is running prose without a list or italics, its headline is a fact its figures prove, the last sentence of each story is its conclusion or its advice and not one more mover or event, at most one of its sentences is uncertain, its claim agrees with all facts on its subject, each QUIET line has one paragraph, and no figure stands in ${SECTIONS.highlights} too unless the story fails without it.
 `;
@@ -938,8 +938,9 @@ const namedEvents = (security: SecurityEvent[]): string =>
  * stronger model than the rest of the pipeline uses (src/weekly/writer.ts). Facts rest on rows
  * and link them; the writer's reading is set in italics, and only that. The lab
  * (`.scratch/weekly-diff/`) measured prompt v3 on 2026-11-16: at high effort three articles drew 0 to
- * 2 major flags each from two judges. This is v6: advice at the end of a section, every start date, the
+ * 2 major flags each from two judges. This is v7: advice at the end of a section, every start date, the
  * talked-about stories, EU and Dutch rules that concern the reader, and `security`, the week's events by name.
+ * Neither it nor Trends' prose prompt asks for short sentences: the pages were hard to follow with that rule.
  */
 export const buildWeeklyArticlePrompt = (
   source: string,
@@ -981,7 +982,7 @@ Analysis:
 - No forecast stated as certain, no advice its section's facts do not support ("audit now", "upgrade immediately"), and no interpretation that needs a fact from outside the source to hold.
 
 Style:
-- Plain words, short sentences, active voice. No hype, no scene-setting ("In a week where …"), no rhetorical questions.
+- Plain words, active voice. No hype, no scene-setting ("In a week where …"), no rhetorical questions.
 - Write about the developments, never about the digest, its pages or what they lack.
 
 SOURCE

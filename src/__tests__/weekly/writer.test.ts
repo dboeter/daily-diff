@@ -33,12 +33,31 @@ describe("weeklyWriter", () => {
 
     expect(await weeklyWriter()?.call("The prompt.", 32_000)).toBe("An article.");
 
-    expect(WEEKLY_WRITER).toEqual({ model: "claude-opus-5-5", effort: "high" });
+    expect(WEEKLY_WRITER).toEqual({ model: "claude-opus-5-6", effort: "high" });
     expect(stream).toHaveBeenCalledWith({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 32_000,
       messages: [{ role: "user", content: "The prompt." }],
       output_config: { effort: "high" },
     });
+  });
+
+  it("has a price, so the trace and the run page give the cost of its calls", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
+    stream.mockReturnValue({
+      finalMessage: () =>
+        Promise.resolve({
+          model: WEEKLY_WRITER.model,
+          stop_reason: "end_turn",
+          content: [{ type: "text", text: "An article." }],
+          usage: { input_tokens: 1_000_000, output_tokens: 100_000 },
+        }),
+    });
+    const onUsage = vi.fn();
+
+    await weeklyWriter()?.call("The prompt.", 32_000, onUsage);
+
+    // $4 per million input tokens, $20 per million output tokens.
+    expect(onUsage).toHaveBeenCalledWith(expect.objectContaining({ cost: 6 }));
   });
 });
