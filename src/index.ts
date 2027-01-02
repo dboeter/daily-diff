@@ -159,7 +159,7 @@ import {
 import { buildComingUp } from "./reports/coming-up.ts";
 import { buildCandidates, candidatesFile } from "./reports/candidates.ts";
 import { publishDaily } from "./daily/edition.ts";
-import { buildCoverage, sourceChecks } from "./reports/coverage.ts";
+import { buildCoverage, missingPages, sourceChecks } from "./reports/coverage.ts";
 import { lastTrendsDate, loadWeek } from "./weekly/week.ts";
 import { fetchHfData, type HfData } from "./sources/huggingface.ts";
 import { fetchDevtoData, type DevtoData } from "./sources/devto.ts";
@@ -222,15 +222,7 @@ import {
   saveTagReleasesState,
   type TagReleasesState,
 } from "./core/tag-releases.ts";
-import {
-  LIVE_REPORT_IDS,
-  MSG,
-  PROJECT_SCOPE,
-  type ReportId,
-  SECURITY,
-  SPOTTED,
-  WEEKLY_REPORT_IDS,
-} from "./core/strings.ts";
+import { LIVE_REPORT_IDS, MSG, PROJECT_SCOPE, type ReportId, SECURITY, SPOTTED } from "./core/strings.ts";
 
 // ---------------------------------------------------------------------------
 // Repo config — loaded from config.yml (throws when a section is missing)
@@ -1429,11 +1421,7 @@ async function main(): Promise<void> {
       // Without Jev no story is flagged, which reads as a day without an alert.
       securityJudged: security.rankedBy === "jev",
     }),
-    LIVE_REPORT_IDS.filter((id) => !WEEKLY_REPORT_IDS.includes(id) && !savedIds.has(id)).map((id) => ({
-      id,
-      // The one page that is left out when its model call fails (`buildPolicyReport`).
-      reason: id === "policy" && policyData.items.length > 0 ? "not_written" : "quiet",
-    })),
+    missingPages(savedIds, { hasPolicyItems: policyData.items.length > 0 }),
   );
   console.log(`  [coverage] ${coverage.line}`);
   console.log(`  Saved ${saveFile(JSON.stringify(coverage, null, 2), dateStr, "coverage.json")}`);

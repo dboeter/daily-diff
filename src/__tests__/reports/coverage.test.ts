@@ -3,6 +3,7 @@ import {
   buildCoverage,
   coverageLineOf,
   isCoverageLine,
+  missingPages,
   sourceChecks,
   withCoverage,
   type SourceCheck,
@@ -120,6 +121,17 @@ describe("a source that answered in part", () => {
     expect(buildCoverage(sourceChecks(RUN), [{ id: "policy", reason: "quiet" }]).line).toContain(
       "the selection of new items (Data & AI Policy)",
     );
+  });
+});
+
+describe("missingPages", () => {
+  it("tells a quiet page from one whose items could not be written, and leaves the weekly pages out", () => {
+    const saved = new Set(["ai-agents", "ai-models", "data-platforms"] as const);
+    expect(missingPages(saved, { hasPolicyItems: true })).toEqual([
+      { id: "data-stack", reason: "quiet" },
+      { id: "policy", reason: "not_written" },
+    ]);
+    expect(missingPages(saved, { hasPolicyItems: false })).toContainEqual({ id: "policy", reason: "quiet" });
   });
 });
 

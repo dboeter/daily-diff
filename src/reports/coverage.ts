@@ -4,7 +4,15 @@
  * read as a day without policy news.
  */
 
-import { COVERAGE, MODELS_PAGE, REPORTS, SPOTTED, type ReportId } from "../core/strings.ts";
+import {
+  COVERAGE,
+  LIVE_REPORT_IDS,
+  MODELS_PAGE,
+  REPORTS,
+  SPOTTED,
+  WEEKLY_REPORT_IDS,
+  type ReportId,
+} from "../core/strings.ts";
 
 export interface SourceCheck {
   name: string;
@@ -18,6 +26,16 @@ export interface MissingPage {
   id: ReportId;
   reason: "quiet" | "not_written";
 }
+
+/** The daily pages a run did not save. Policy is the one left out when its model call fails (`buildPolicyReport`). */
+export const missingPages = (
+  saved: ReadonlySet<ReportId>,
+  { hasPolicyItems }: { hasPolicyItems: boolean },
+): MissingPage[] =>
+  LIVE_REPORT_IDS.filter((id) => !WEEKLY_REPORT_IDS.includes(id) && !saved.has(id)).map((id) => ({
+    id,
+    reason: id === "policy" && hasPolicyItems ? "not_written" : "quiet",
+  }));
 
 export interface Coverage {
   /** The line as the edition shows it, in plain text. */
