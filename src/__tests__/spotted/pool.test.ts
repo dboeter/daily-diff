@@ -968,6 +968,10 @@ describe("isUserPost", () => {
     "https://community.openai.com/t/a-leak/1",
     "https://forum.cursor.com/t/a-leak/1",
     "https://github.com/openai/codex/issues/71902",
+    "https://huggingface.co/org/model/discussions/3",
+    "https://gitlab.com/group/project/-/issues/3",
+    "https://substack.com/@someone/note/c-1",
+    "https://www.lesswrong.com/posts/abc/claude-and-tracking",
     "https://mastodon.example/@someone/1141/",
   ])("is one person's word: %s", (url) => {
     expect(isUserPost(url)).toBe(true);
@@ -979,6 +983,7 @@ describe("isUserPost", () => {
     "https://github.com/PrefectHQ/prefect/releases/tag/3.10.0",
     "https://openai.com/index/community",
     "https://medium.com/snowflake/a-post",
+    "https://someone.substack.com/p/a-post",
     "no link",
   ])("is a page of its own: %s", (url) => {
     expect(isUserPost(url)).toBe(false);

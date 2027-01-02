@@ -100,7 +100,7 @@ describe("sourceChecks", () => {
 describe("a source that answered in part", () => {
   const RUN = {
     projects: [{ page: "ai-agents" as const, fetches: [{ config: { name: "Codex" }, issuesFailed: true }] }],
-    labs: [],
+    labs: [{ site: "anthropic" as const, fetchSuccess: true, changelogFailed: true }],
     hasCatalog: true,
     stories: { hn: true, lobsters: true, devto: true },
     policy: { fetchSuccess: false, counts: { "EUR-Lex": 4 } },
@@ -110,9 +110,13 @@ describe("a source that answered in part", () => {
     securityJudged: true,
   };
 
-  it("is named: the issues of a project, and the selection of a page whose feeds did answer", () => {
+  it("is named: the issues of a project, the changelog of a lab, and the selection of a page whose feeds did answer", () => {
     const failures = sourceChecks(RUN).filter((c) => !c.ok);
-    expect(failures.map((c) => c.name)).toEqual(["issues of Codex", "the selection of new items"]);
+    expect(failures.map((c) => c.name)).toEqual([
+      "issues of Codex",
+      "changelog of Anthropic",
+      "the selection of new items",
+    ]);
     expect(buildCoverage(sourceChecks(RUN), [{ id: "policy", reason: "quiet" }]).line).toContain(
       "the selection of new items (Data & AI Policy)",
     );

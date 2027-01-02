@@ -15,7 +15,7 @@ export interface ActionTerms {
 
 /** Who is exempt, or the only case a change holds for. */
 const EXEMPTION =
-  /\b(?:except|unless|excluding|exempt|unaffected|other than|needs? no|no (?:changes?|action) (?:is |are )?(?:needed|required)|(?:is|are) not affected|(?:do|does|will) not (?:apply|affect)|(?:might|may|can|will) (?:still )?keep|only (?:for|in|on|if|when|applies|affects)|only\s[^.;]{1,80}?\s(?:remains?|stays?|continues?)|continues? to (?:apply|work)|(?:tier|regions?|accounts?|workspaces?|users?) only)\b/i;
+  /\b(?:except|unless|excluding|exempt|unaffected|other than|needs? no|no (?:changes?|action) (?:is |are )?(?:needed|required)|(?:is|are) not affected|(?:do|does|will) not (?:apply|affect)|(?:might|may|can|will) (?:still )?keep|only (?:for|in|on|if|when|applies|affects)|only\s[^.;]{1,80}?\s(?:remains?|stays?|continues?|(?:is|are) affected)|(?:is|are) excluded|keeps? working|still (?:works?|accepts?)|continues? to (?:apply|work)|(?:tier|regions?|accounts?|workspaces?|users?) only)\b/i;
 /** The versions or the cohort a change holds for. "14.3 LTS+" ends without a word boundary. */
 const SCOPE =
   /\b(?:and|or) (?:above|later|higher|newer|earlier|below)\b|\b\d[\d.]*(?: LTS)?\+|\bversions? (?:before|prior|up to|from|\d)|\b(?:created|issued|enrolled) (?:on or )?(?:before|after)\b/i;

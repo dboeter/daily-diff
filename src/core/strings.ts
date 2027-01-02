@@ -250,6 +250,7 @@ export const COVERAGE = {
   /** A page's sources answered, and choosing from them failed. */
   selection: "the selection of new items",
   issuesOf: (project: string) => `issues of ${project}`,
+  changelogOf: (lab: string) => `changelog of ${lab}`,
 } as const;
 
 export const COMING_UP = {

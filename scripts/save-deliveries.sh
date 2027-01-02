@@ -6,8 +6,9 @@ set -euo pipefail
 git config user.name "github-actions[bot]"
 git config user.email "github-actions[bot]@users.noreply.github.com"
 git add digests/
-git diff --cached --quiet && exit 0
-git commit -m "chore: record deliveries"
+git diff --cached --quiet || git commit -m "chore: record deliveries"
+# Also a commit whose push failed earlier in the job.
+[ -n "$(git log '@{upstream}..')" ] || exit 0
 # A push that meets another one is tried again.
 for attempt in 1 2 3; do
   git pull --rebase && git push && exit 0

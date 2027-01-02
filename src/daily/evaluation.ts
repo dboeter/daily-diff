@@ -32,7 +32,7 @@ type Check = [decision: keyof typeof DECISIONS, reason: string, ...terms: RegExp
  * whether it also holds elsewhere. Once a miss here leads to a change, take the day out and add a new one.
  * 4 and 8 December are not among them: their actions were used to write `actionTerms`.
  */
-const HELD_OUT = new Set(["2026-11-12", "2026-11-20", "2026-12-31", "2027-01-02"]);
+const HELD_OUT = new Set(["2026-11-12", "2026-11-20", "2026-12-31"]);
 export const hasCases = (date: string): boolean => date in cases;
 export const isHeldOut = (date: string): boolean => HELD_OUT.has(date);
 
@@ -176,6 +176,12 @@ const cases: Record<string, Check[]> = {
       "repeat",
       "Do not restate the TikTok fine twice in the same paragraph",
       /\bfined\s+TikTok\b[\s\S]*\bfined\s+TikTok\b/i,
+    ],
+    [
+      "limited",
+      "Existing credentials with the retired scope keep working",
+      /all-apis/i,
+      /existing|keep working|still accept/i,
     ],
   ],
   "2026-12-19": [["omit", "Meta's own model page is no forum's report", creditedToForum("Muse Glimmer")]],

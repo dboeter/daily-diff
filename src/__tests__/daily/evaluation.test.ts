@@ -19,8 +19,14 @@ it("flags the duplicated 2026-12-18 TikTok fine paragraph and accepts a merged o
     "# Daily Diff 2026-12-18\n\n## Policy\n\nThe European Commission fined TikTok €1.91 billion for breaching the Digital Services Act over addictive design harming users, especially minors and vulnerable adults. Politico Europe reported that the EU fined TikTok €1.9 billion over addictive design and ordered it to disable infinite scrolling and default video autoplay.";
   const merged =
     "# Daily Diff 2026-12-18\n\n## Policy\n\nThe European Commission fined TikTok €1.91 billion for breaching the Digital Services Act over addictive design harming users, especially minors and vulnerable adults. Politico Europe reported that the Commission also ordered TikTok to disable infinite scrolling and default video autoplay.";
-  expect(evaluateEdition("2026-12-18", duplicated).map((r) => r.pass)).toEqual([true, true, false, false]);
-  expect(evaluateEdition("2026-12-18", merged).map((r) => r.pass)).toEqual([true, true, true, true]);
+  expect(evaluateEdition("2026-12-18", duplicated).map((r) => r.pass)).toEqual([
+    true,
+    true,
+    false,
+    false,
+    null,
+  ]);
+  expect(evaluateEdition("2026-12-18", merged).map((r) => r.pass)).toEqual([true, true, true, true, null]);
 });
 
 it("flags a maker's page credited to the forum, not a post on the forum itself", () => {

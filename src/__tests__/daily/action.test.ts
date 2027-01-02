@@ -35,6 +35,13 @@ describe("actionTerms", () => {
       "Only requests using `Auto` or `Flash` remain covered",
     ],
     ["Pick a plan. Promotions continue to apply through May.", "Promotions continue to apply through May"],
+    // The row of 2026-12-18 on the `all-apis` scope.
+    [
+      "Select specific scopes. Existing `all-apis` credentials keep working, and the APIs still accept it.",
+      "Existing `all-apis` credentials keep working, and the APIs still accept it",
+    ],
+    ["Move your jobs. Only Azure workspaces are affected.", "Only Azure workspaces are affected"],
+    ["Move your jobs. Workspaces in the EU are excluded.", "Workspaces in the EU are excluded"],
   ])("finds the limit in %s", (text, limit) => {
     expect(actionTerms(text).limits).toEqual([limit]);
   });

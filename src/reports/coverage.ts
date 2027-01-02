@@ -62,7 +62,7 @@ export function sourceChecks(run: {
     page: ReportId;
     fetches: { config: { name: string }; fetchFailed?: boolean; issuesFailed?: boolean }[];
   }[];
-  labs: { site: keyof typeof MODELS_PAGE.labs; fetchSuccess: boolean }[];
+  labs: { site: keyof typeof MODELS_PAGE.labs; fetchSuccess: boolean; changelogFailed?: boolean }[];
   hasCatalog: boolean;
   stories: Record<keyof typeof SPOTTED.sources, boolean>;
   policy: FeedFetch;
@@ -80,9 +80,9 @@ export function sourceChecks(run: {
       })),
     ),
     ...run.labs.map((l): SourceCheck => ({
-      name: MODELS_PAGE.labs[l.site],
+      name: l.changelogFailed ? COVERAGE.changelogOf(MODELS_PAGE.labs[l.site]) : MODELS_PAGE.labs[l.site],
       page: "ai-models",
-      ok: l.fetchSuccess,
+      ok: l.fetchSuccess && !l.changelogFailed,
     })),
     { name: COVERAGE.openRouter, page: "ai-models", ok: run.hasCatalog },
     ...pageChecks("data-platforms", run.vendor),

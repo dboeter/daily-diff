@@ -72,10 +72,14 @@ const POST_SITES = [
   "dev.to",
   "discord.com",
   "facebook.com",
+  "lemmy.world",
+  "lesswrong.com",
   "linkedin.com",
   "lobste.rs",
   "news.ycombinator.com",
+  "nitter.net",
   "reddit.com",
+  "stackoverflow.com",
   "threads.com",
   "threads.net",
   "tiktok.com",
@@ -88,7 +92,10 @@ const POST_SITES = [
 /** A product's forum: what stands there is its users' word, on the vendor's own domain. */
 const FORUM_HOST = /^(?:community|discourse|discuss|forums?)\./;
 /** An issue or discussion of a repository, which anyone can open. Its advisories are the maintainers'. */
-const GITHUB_POST = /^\/[^/]+\/[^/]+\/(?:issues|discussions)\/\d+/;
+const REPO_SITES = new Set(["github.com", "gitlab.com", "huggingface.co"]);
+const REPO_POST = /\/(?:issues|discussions)\/\d+/;
+/** A short post of a Substack account; its publication is a site of its own. */
+const SUBSTACK_NOTE = /^\/@[^/]+\/note\//;
 /** A Mastodon post: any host, with the account in the path ("/@user/114…"). */
 const FEDIVERSE_POST = /^\/@[^/]+\/\d+\/?$/;
 
@@ -103,7 +110,8 @@ export function isUserPost(url: string): boolean {
   return (
     POST_SITES.some((s) => site === s || site.endsWith(`.${s}`)) ||
     FORUM_HOST.test(site) ||
-    (site === "github.com" && GITHUB_POST.test(pathname)) ||
+    (REPO_SITES.has(site) && REPO_POST.test(pathname)) ||
+    (site === "substack.com" && SUBSTACK_NOTE.test(pathname)) ||
     FEDIVERSE_POST.test(pathname)
   );
 }
