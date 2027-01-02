@@ -66,7 +66,7 @@ function isOldNews(sources: DailyEntry[]): boolean {
  * Whether an entry shows that something happened, beyond what one person says: a notice, a maker's own page,
  * or a page of today that the editor has the text of. Of a title of the week only the maker's own counts.
  */
-function isBacking(e: DailyEntry): boolean {
+export function isBacking(e: DailyEntry): boolean {
   if (e.basis === "official notice" || e.basis === "company announcement") return true;
   return !isWeekTitle(e) && e.basis === "published report" && !isUserPost(e.url);
 }

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { evaluateEdition } from "../../daily/evaluation.ts";
+import { evaluateEdition, isHeldOut } from "../../daily/evaluation.ts";
 
 it("scores the lead, ignores calendar mentions and catches an unnecessary alert", () => {
   const results = evaluateEdition(
@@ -40,4 +40,35 @@ it.each([
   ["A Hacker News story is about rate limits. Anthropic launched Opus 5.6.", true],
 ])("looks for the credited story within one sentence: %s", (text, expected) => {
   expect(evaluateEdition("2026-12-25", `# Today\n\n${text}`)[0]?.pass).toBe(expected);
+});
+
+/** The outcome of each check of a day, by what it is about. */
+const outcome = (date: string, article: string | string[]) =>
+  evaluateEdition(date, article).map((r) => [r.category, r.pass]);
+
+it("asks a calendar action for its limit, and a link alone for nothing", () => {
+  const day = (line: string) =>
+    outcome("2027-01-01", `# Today\n\nNothing else.\n\n## Coming up\n\n${line}`).find(
+      ([category]) => category === "lost exception",
+    )?.[1];
+  const link =
+    "**31 January:** [The AI Functions Asynchronous API drops two row keys](https://example.com/a)";
+  expect(day(`${link}: Rename the row key.`)).toBe(false);
+  expect(day(`${link}: Rename the row key. Batches reading a volume directory need no changes.`)).toBe(true);
+  expect(day(link)).toBeNull();
+});
+
+it("lets a claim through only with who makes it", () => {
+  const claim = (text: string) =>
+    evaluateEdition("2026-12-08", [text]).find((r) => r.decision === "attributed")?.pass;
+  expect(claim("Claude Opus 5.5 alters 42.8% of business instructions.")).toBe(false);
+  expect(claim("A paper reports that Claude Opus 5.5 altered 42.8% of business instructions.")).toBe(true);
+  expect(claim("Nothing about it.")).toBeNull();
+});
+
+it("fails an unconfirmed claim on a held-out day however it is worded", () => {
+  const article = "# Today\n\nA post claims that Anthropic replaced one spyware with another.";
+  expect(isHeldOut("2026-12-31")).toBe(true);
+  expect(isHeldOut("2027-01-01")).toBe(false);
+  expect(outcome("2026-12-31", article)).toContainEqual(["unsupported claim", false]);
 });

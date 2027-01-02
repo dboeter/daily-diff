@@ -1,9 +1,11 @@
-/** Read-only archive evaluation. Only --generate calls the provider, with outputs under dist/. */
+/** Read-only archive evaluation. Only --generate calls the provider, with outputs under dist/ (or --out). */
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { currentReportId, WEEKLY_REPORT_IDS } from "../src/core/strings.ts";
-import { evaluateEdition } from "../src/daily/evaluation.ts";
+import { recentCoverage } from "../src/daily/edition.ts";
+import { evaluateEdition, isHeldOut } from "../src/daily/evaluation.ts";
+import { CATEGORIES, type Category, evidenceFindings } from "../src/daily/evidence.ts";
 
 const { values } = parseArgs({
   options: {
@@ -11,6 +13,7 @@ const { values } = parseArgs({
     to: { type: "string", default: "2026-12-16" },
     generate: { type: "boolean" },
     candidate: { type: "string" },
+    out: { type: "string", default: "dist/editorial" },
   },
 });
 if (values.generate && values.candidate) throw new Error("Choose --generate or --candidate <directory>");
@@ -32,7 +35,6 @@ function baseline(dir: string) {
 
 async function generate(date: string, dir: string) {
   const { buildDaily } = await import("../src/daily/digest.ts");
-  const { recentCoverage } = await import("../src/daily/edition.ts");
   const { weeklyOpening } = await import("../src/daily/opening.ts");
   const { loadConfig } = await import("../src/core/config.ts");
   const { llmTraceFile, resetLlmStats } = await import("../src/core/llm.ts");
@@ -57,7 +59,7 @@ async function generate(date: string, dir: string) {
     ...(opening ? { opening } : {}),
   });
 
-  const out = path.join("dist/editorial", date);
+  const out = path.join(values.out, date);
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, "llm-trace.json"), llmTraceFile());
   if (!result) {
@@ -71,29 +73,99 @@ async function generate(date: string, dir: string) {
   return result.markdown;
 }
 
-function report(date: string, label: string, article: string | string[]) {
+const readJson = (file: string): unknown =>
+  fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+
+interface Tokens {
+  output: number;
+  reasoning: number;
+}
+
+/** What the edition's own calls (`daily-editor`, `daily-writer`) wrote, from the run's `llm-trace.json`. */
+function editionTokens(dir: string): Tokens | null {
+  const trace = readJson(path.join(dir, "llm-trace.json"));
+  const calls = trace && typeof trace === "object" && "calls" in trace ? trace.calls : null;
+  if (!Array.isArray(calls)) return null;
+  const own = calls.filter((c: { label?: unknown }) => String(c.label).startsWith("daily-"));
+  if (!own.length) return null;
+  const sum = (field: string) =>
+    own.reduce((n: number, c: Record<string, unknown>) => n + (Number(c[field]) || 0), 0);
+  return { output: sum("output_tokens"), reasoning: sum("reasoning_tokens") };
+}
+
+const figure = (n: number): string => n.toLocaleString("en-US");
+
+type Score = Record<Category, { passed: number; scored: number; findings: number }>;
+const emptyScore = (): Score =>
+  Object.fromEntries(CATEGORIES.map((c) => [c, { passed: 0, scored: 0, findings: 0 }])) as Score;
+/** Per label: the days the fixes were made for apart from the held-out ones, and what the calls cost. */
+const totals = new Map<string, { tuned: Score; heldOut: Score; days: number; tokens: number }>();
+
+function report(date: string, label: string, article: string | string[], dir: string) {
   const checks = evaluateEdition(date, article);
   const scored = checks.filter((c) => c.pass !== null);
   const misses = scored.filter((c) => !c.pass);
+  const source = path.join("digests", date);
+  const comingUp = readJson(path.join(source, "coming-up.json"));
+  const findings =
+    typeof article === "string"
+      ? (evidenceFindings(readJson(path.join(dir, "daily.json")), {
+          markdown: article,
+          comingUp: Array.isArray(comingUp) ? comingUp : [],
+          earlier: recentCoverage(date),
+        }) ?? [])
+      : [];
+  const tokens = editionTokens(dir);
   console.log(
-    `${date} ${label}  ${scored.length - misses.length}/${scored.length} passed, ${checks.length - scored.length} inapplicable`,
+    `${date} ${label}${isHeldOut(date) ? " (held out)" : ""}  ${scored.length - misses.length}/${scored.length} passed, ${checks.length - scored.length} inapplicable, ${findings.length} findings` +
+      (tokens ? `, ${figure(tokens.output)} output tokens (${figure(tokens.reasoning)} reasoning)` : ""),
   );
-  for (const c of misses) console.log(`  Review (${c.decision}) ${c.reason}`);
+  for (const c of misses) console.log(`  Review ${c.category} (${c.decision}) ${c.reason}`);
+  for (const f of findings) console.log(`  Finding ${f.category}: ${f.text}`);
+
+  const total = totals.get(label) ?? { tuned: emptyScore(), heldOut: emptyScore(), days: 0, tokens: 0 };
+  totals.set(label, total);
+  const score = isHeldOut(date) ? total.heldOut : total.tuned;
+  for (const c of scored) {
+    score[c.category].scored++;
+    if (c.pass) score[c.category].passed++;
+  }
+  for (const f of findings) score[f.category].findings++;
+  if (tokens) {
+    total.days++;
+    total.tokens += tokens.output;
+  }
 }
+
+function printTotals() {
+  const cell = (s: Score[Category]) => `${s.passed}/${s.scored} passed, ${s.findings} findings`;
+  for (const [label, { tuned, heldOut, days, tokens }] of totals) {
+    console.log(
+      `\n${label}` +
+        (days ? `: ${figure(Math.round(tokens / days))} output tokens per edition over ${days} days` : ""),
+    );
+    console.log(`  ${"".padEnd(18)}${"other days".padEnd(28)}held-out days`);
+    for (const c of CATEGORIES)
+      console.log(`  ${c.padEnd(18)}${cell(tuned[c]).padEnd(28)}${cell(heldOut[c])}`);
+  }
+}
+
 for (const date of dates) {
   const dir = path.join("digests", date);
   const published = baseline(dir);
-  report(date, typeof published === "string" ? "edition" : "highlights", published);
+  report(date, typeof published === "string" ? "edition" : "highlights", published, dir);
   if (!values.generate && !values.candidate) continue;
-  const file = path.join(values.candidate ?? "", date, "daily.md");
+  const drafts = path.join(values.candidate ?? values.out, date);
+  const file = path.join(drafts, "daily.md");
   const candidate = values.generate
     ? await generate(date, dir)
     : fs.existsSync(file)
       ? fs.readFileSync(file, "utf8")
       : null;
-  if (candidate) report(date, "candidate", candidate);
+  if (candidate) report(date, "candidate", candidate, drafts);
   else {
     console.warn(`${date} no candidate, skipping comparison`);
     process.exitCode = 1;
   }
 }
+printTotals();
