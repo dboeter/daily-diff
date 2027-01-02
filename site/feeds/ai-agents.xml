@@ -13,7 +13,97 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-agents.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 06:41:40 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 05:57:03 +0000</lastBuildDate>
+    <item>
+      <title>AI Agents 2027-01-02</title>
+      <link>https://dboeter.github.io/daily-diff/#2027-01-02/ai-agents</link>
+      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2027-01-02/ai-agents</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <description>AI Agents 2027-01-02 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs Projects: 17 | Active today: 6 | Stable releases: 7 | Prereleases skipped: 10 | Spotted: 3 | Generated: 2027-01-02 05:52 UTC 🚨 Anthropic says it &amp;#39;unintentionally&amp;#39; sent chat and location data to a third party · theverge.com · 2027-01-01Who is affected: “Anthropic admitted to sending chat, project, and artifact titles from Claude’s web and desktop apps shortly after the discovery, saying that this data sharing impact...</description>
+      <content:encoded><![CDATA[<h1>AI Agents 2027-01-02</h1>
+<p><a href="https://dboeter.github.io/daily-diff/#2027-01-02">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2027-01-02/ai-models">🟦 AI Models &amp; Labs</a></p>
+<blockquote>
+<p>Projects: 17 | Active today: 6 | Stable releases: 7 | Prereleases skipped: 10 | Spotted: 3 | Generated: 2027-01-02 05:52 UTC</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>🚨 <a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift">Anthropic says it &#39;unintentionally&#39; sent chat and location data to a third party</a> · theverge.com · 2027-01-01<br>Who is affected: “Anthropic admitted to sending chat, project, and artifact titles from Claude’s web and desktop apps shortly after the discovery, saying that this data sharing impacted users on all plans from June 2024 to December 2026.” What to do: no step for readers found in the source.</p>
+<p>🚨 <a href="https://dev.to/startupcafe/my-ai-agent-follows-instructions-even-the-malwares-3n9f">My AI Agent Follows Instructions. Even the Malware&#39;s.</a> · a Dev.to post · 2026-12-31<br>What to do: not checked, open the source.</p>
+</blockquote>
+<h2>Highlights</h2>
+<ul>
+<li>Hermes Agent v1.1.3 makes local TinyASR speech-to-text the default, including for setups pointed at the Nous subscription, while preserving user-chosen speech engines.</li>
+<li>Kilo Code v7.11.5 applies organization shell policy to <code>sh</code>, <code>dash</code>, and <code>ksh</code>.</li>
+<li>Conductor v0.1.61–v0.1.63 warns once per run when cost budgets exclude unpriced executions, which still do not count even in enforce mode.</li>
+</ul>
+<hr>
+<h2>Coding agents &amp; assistants</h2>
+<h3>OpenAI Codex</h3>
+<ul>
+<li><strong>Hot issue:</strong> <a href="https://github.com/openai/codex/issues/71987">#71987</a>: An issue reports that promotional Codex credits expired hours before the advertised December 31 end because no time zone was disclosed. The reporter says 44% of their grant, about $1,096 at OpenAI&#39;s advertised credit valuation, remained unused after a cutoff consistent with midnight UTC.</li>
+</ul>
+<h3>Kilo Code</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/Kilo-Org/kilocode/releases/tag/v7.11.5">v7.11.5</a> keeps VS Code chat send disabled while provider state loads, preventing an early send from showing a misleading <code>Select model</code> card instead of the organization permission error. It also applies organization shell policy to <code>sh</code>, <code>dash</code>, and <code>ksh</code>, and fixes evaluation for quoted arguments, <code>env -C</code>, and GNU <code>time</code>.</li>
+</ul>
+<h3>Oh My Pi</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.9.2">v19.9.2</a> fixes Devin&#39;s handling of temporary <code>unavailable</code> stream errors so it retries when no output has been committed. It also fixes Codex websockets opened for side conversations to close after five idle minutes instead of staying open until the session ends.</li>
+</ul>
+<h3>jcode</h3>
+<ul>
+<li><strong>Release:</strong> The <a href="https://github.com/1jehuang/jcode/releases/tag/v1.12.2">v1.12.2</a>–<a href="https://github.com/1jehuang/jcode/releases/tag/v1.12.3">v1.12.3</a> range lets compatible Cloud turns move to a new runtime after a tool finishes without repeating the command or resending the message. It also fixes sign-in so a rejected shell key or a late response from an earlier login no longer clears a different saved account.</li>
+</ul>
+<h3>Hermes Agent</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/nousresearch/hermes-agent/releases/tag/v1.1.3">v1.1.3</a> makes local speech-to-text the default using TinyASR, including for setups previously pointed at the Nous subscription, while a user-chosen speech engine stays. It also adds a new Marketplace Agents tab with 13 ready-made agents, each a separate copy with its own chats and settings.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/anthropics/claude-code">Claude Code</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/anomalyco/opencode">OpenCode</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/microsoft/FreeHand">FreeHand</a></p>
+<hr>
+<h2>Agent tooling</h2>
+<h3>Conductor</h3>
+<ul>
+<li><strong>Release:</strong> <a href="https://github.com/microsoft/conductor/releases/tag/v0.1.61">v0.1.61</a>–<a href="https://github.com/microsoft/conductor/releases/tag/v0.1.63">v0.1.63</a>: Conductor fixes installing or updating on Apple Silicon macOS 27+ so a separate Apple helper download is no longer required. It also fixes cost-budget handling to warn once per run when a budget excludes executions without pricing, though unpriced spend still does not count toward the budget even in enforce mode; set <code>cost.pricing</code> if one rate applies to every execution of a model.</li>
+</ul>
+<p><strong>Quiet today:</strong> <a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/pingdotgg/t3code">T3 Code</a></p>
+<hr>
+<h2>Spotted</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Date</th>
+<th align="left">Story</th>
+<th align="left">Source</th>
+<th align="left">Discussion</th>
+<th align="left">Summary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">2027-01-01</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51147014">Ask HN: What tools are you using to avoid AI lock in?</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51147014">430 points, 397 comments</a></td>
+<td align="left">An Ask HN post asks which tools people use to avoid AI lock-in after Anthropic&#39;s fall from grace and amid model and market volatility. The poster frames AI coding agents as critical business infrastructure and cites the risks of relying on a single vendor.</td>
+</tr>
+<tr>
+<td align="left">2027-01-02</td>
+<td align="left"><a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/">2026 in LLMs: The year of tools in a loop</a></td>
+<td align="left">Hacker News</td>
+<td align="left"><a href="https://news.ycombinator.com/item?id=51154827">145 points, 68 comments</a></td>
+<td align="left">Simon Willison&#39;s annual review says 2026 was the year of tools in a loop, with useful agents and transformed software development. He points to Anthropic&#39;s trillion-dollar IPO and early glimpses of recursive self-improvement.</td>
+</tr>
+<tr>
+<td align="left">2027-01-01</td>
+<td align="left"><a href="https://dev.to/thethirdcup/ink-diff-your-ai-moved-the-code-your-map-didnt-243f">Ink &amp; Diff: Your AI Moved the Code. Your Map Didn&#39;t.</a></td>
+<td align="left">Dev.to</td>
+<td align="left"><a href="https://dev.to/thethirdcup/ink-diff-your-ai-moved-the-code-your-map-didnt-243f">59 reactions, 30 comments</a></td>
+<td align="left">A Dev.to post warns that a green dashboard can be a polite lie until you check whether the river moved after AI changed the code.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>AI Agents 2027-01-01</title>
       <link>https://dboeter.github.io/daily-diff/#2027-01-01/ai-agents</link>
@@ -2397,65 +2487,6 @@
 <td align="left">Dev.to</td>
 <td align="left"><a href="https://dev.to/necoz/what-if-developers-could-bring-their-own-ai-models-to-a-cursor-like-ide-1gb2">38 reactions, 5 comments</a></td>
 <td align="left">The author explores the idea of developers bringing their own AI models to a Cursor-like IDE.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/dboeter/daily-diff">Daily Diff</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Agents 2026-11-30</title>
-      <link>https://dboeter.github.io/daily-diff/#2026-11-30/ai-agents</link>
-      <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2026-11-30/ai-agents</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Agents 2026-11-30 ⬛ Overview · 🟪 AI Agents · 🟦 AI Models &amp;amp; Labs · 🟫 Trends Projects: 15 | Active today: 2 | Stable releases: 2 | Prereleases skipped: 1 | Spotted: 2 | Generated: 2026-11-30 07:55 UTC Highlights An issue reports that Google Antigravity&amp;#39;s ACP using a custom-agent consumes four times the quota per token, with the regression appearing in CLI version 1.5.17 when compared with CLI version 1.5.16. OpenCode v2.4.3 is a release for a coding agent that fixes the edit command ...</description>
-      <content:encoded><![CDATA[<h1>AI Agents 2026-11-30</h1>
-<p><a href="https://dboeter.github.io/daily-diff/#2026-11-30">⬛ Overview</a> · <strong>🟪 AI Agents</strong> · <a href="https://dboeter.github.io/daily-diff/#2026-11-30/ai-models">🟦 AI Models &amp; Labs</a> · <a href="https://dboeter.github.io/daily-diff/#2026-11-30/ai-trends">🟫 Trends</a></p>
-<blockquote>
-<p>Projects: 15 | Active today: 2 | Stable releases: 2 | Prereleases skipped: 1 | Spotted: 2 | Generated: 2026-11-30 07:55 UTC</p>
-</blockquote>
-<hr>
-<h2>Highlights</h2>
-<ul>
-<li>An issue reports that Google Antigravity&#39;s ACP using a custom-agent consumes four times the quota per token, with the regression appearing in CLI version 1.5.17 when compared with CLI version 1.5.16.</li>
-<li>OpenCode v2.4.3 is a release for a coding agent that fixes the edit command so that it replaces all matches in a single pass.</li>
-<li>The Hacker News post titled Have You Tried Using Your Agent? revisits the author&#39;s 2025 notes on agent experience and his worry that agent experience would become the top priority for people building software.</li>
-</ul>
-<hr>
-<h2>Coding agents &amp; assistants</h2>
-<h3>OpenCode</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.3">v2.4.3</a> fixes <code>edit</code> so it replaces all matches in a single pass.</li>
-</ul>
-<h3>jcode</h3>
-<ul>
-<li><strong>Release:</strong> <a href="https://github.com/1jehuang/jcode/releases/tag/v1.1.8">v1.1.8</a> fixes focus routing loss and dropped redraws for CLI push-to-talk.</li>
-</ul>
-<p><strong>Quiet today:</strong> <a href="https://github.com/anthropics/claude-code">Claude Code</a>, <a href="https://github.com/openai/codex">OpenAI Codex</a>, <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>, <a href="https://github.com/Kilo-Org/kilocode">Kilo Code</a>, <a href="https://github.com/earendil-works/pi">Pi</a>, <a href="https://github.com/can1357/oh-my-pi">Oh My Pi</a>, <a href="https://github.com/cline/cline">Cline</a>, <a href="https://github.com/CommandCodeAI/command-code">Command Code</a>, <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>, <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a></p>
-<hr>
-<p>Nothing new from Agent tooling (<a href="https://github.com/NVIDIA/OpenShell">OpenShell</a>, <a href="https://github.com/herdrdev/herdr">herdr</a>, <a href="https://github.com/microsoft/conductor">Conductor</a>) today.</p>
-<hr>
-<h2>Spotted</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Story</th>
-<th align="left">Source</th>
-<th align="left">Discussion</th>
-<th align="left">Summary</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://github.com/google-antigravity/antigravity-cli/issues/1890">Google Antigravity ACP using &quot;custom-agent&quot; consumes 4x quota per token</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50686688">626 points, 304 comments</a></td>
-<td align="left">An issue reports that Google Antigravity&#39;s ACP with a &quot;custom-agent&quot; uses 4x the quota per token, a regression in CLI version 1.5.17 compared with 1.5.16.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://blog.jim-nielsen.com/2026/have-you-tried-your-agent/">Have You Tried Using Your Agent?</a></td>
-<td align="left">Hacker News</td>
-<td align="left"><a href="https://news.ycombinator.com/item?id=50690417">38 points, 37 comments</a></td>
-<td align="left">The author revisits his 2025 notes on &quot;AX&quot; (agent experience) and his worry that it would become the top priority for people building software.</td>
 </tr>
 </tbody></table>
 <hr>
