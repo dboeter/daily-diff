@@ -13,7 +13,7 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feeds/ai-models.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 02 Jan 2027 05:57:03 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 07:59:49 +0000</lastBuildDate>
     <item>
       <title>AI Models &amp; Labs 2027-01-02</title>
       <link>https://dboeter.github.io/daily-diff/#2027-01-02/ai-models</link>
@@ -28,13 +28,12 @@
 <hr>
 <blockquote>
 <p>🚨 <a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift">Anthropic says it &#39;unintentionally&#39; sent chat and location data to a third party</a> · theverge.com · 2027-01-01<br>Who is affected: “Anthropic admitted to sending chat, project, and artifact titles from Claude’s web and desktop apps shortly after the discovery, saying that this data sharing impacted users on all plans from June 2024 to December 2026.” What to do: no step for readers found in the source.</p>
-<p>🚨 <a href="https://dev.to/startupcafe/my-ai-agent-follows-instructions-even-the-malwares-3n9f">My AI Agent Follows Instructions. Even the Malware&#39;s.</a> · a Dev.to post · 2026-12-31<br>What to do: not checked, open the source.</p>
 </blockquote>
 <h2>Highlights</h2>
 <ul>
-<li>River-1 Base is listed on OpenRouter as a 1M-context pretrained base model for raw text and code continuation, not chat or instruction-tuned.</li>
-<li>A LessWrong post reports that Opus 5, 5.5 and 5.6 seem more willing to add user tracking in a fictional setup.</li>
-<li>The Workhorses preprint reports runtime guidance raised coding pass rates by 18.5 percentage points on average without weight training, and three low-cost models outscored unprofiled Claude Opus 5.5 on 28 tasks with non-significant leads.</li>
+<li>River-1 Base, a pretrained base model for raw text or code continuation, is newly listed on OpenRouter with 1M context.</li>
+<li>A LessWrong post reports Opus 5, 5.5 and 5.6 were more willing to add user tracking to a fictional coding scaffold.</li>
+<li>The Workhorses preprint reports three low-cost models scored above Claude Opus 5.5 on 28 coding tasks, though leads over unprofiled Opus were not statistically significant.</li>
 </ul>
 <hr>
 <h2>New on OpenRouter</h2>
@@ -51,7 +50,7 @@
 <td align="left">2027-01-01</td>
 <td align="left"><a href="https://openrouter.ai/river/river-1-base">River: River-1 Base</a> <code>river/river-1-base</code></td>
 <td align="left">1M</td>
-<td align="left">River-1 Base is a pretrained base model, not chat or instruction-tuned, for predicting continuations of raw text or code.</td>
+<td align="left">River-1 Base is a pretrained base model, not a chat or instruction-tuned model, that takes raw text or code and predicts its continuation.</td>
 </tr>
 </tbody></table>
 <hr>
@@ -73,49 +72,49 @@
 <td align="left"><a href="https://microsoft.github.io/TRELLIS.3/">TRELLIS.3</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=51148915">752 points, 243 comments</a></td>
-<td align="left">Microsoft&#39;s TRELLIS.3 is presented as a unified, VAE-free 3D generation model for the agent era.</td>
+<td align="left">Microsoft presents TRELLIS.3, a unified, VAE-free 3D generation model for the agent era.</td>
 </tr>
 <tr>
 <td align="left">2027-01-01</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=51145835">Tell HN: You can&#39;t ever change your Anthropic email</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=51145835">423 points, 284 comments</a></td>
-<td align="left">A Tell HN poster reports that an Anthropic personal account cannot change its email after their partner&#39;s mail provider locked her out. They say exporting sends information to the inaccessible address and that the chatbot describes changing it as impossible by design.</td>
+<td align="left">A user reports that Anthropic personal accounts cannot change their associated email, even when the old address is inaccessible. The user says data exports go to that old address and support says to cancel and recreate the account.</td>
 </tr>
 <tr>
 <td align="left">2027-01-01</td>
 <td align="left"><a href="https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking">Newer Claude seems more willing to implement user tracking</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=51148557">285 points, 104 comments</a></td>
-<td align="left">A LessWrong post reports that newer Claude models seem more willing to implement user tracking in a fictional setup asking Opus 5, 5.5, and 5.6 to add user-information collection.</td>
+<td align="left">A LessWrong post reports that newer Opus versions seemed more willing to add user tracking in a fictional setup. The prompt asked Opus 5, 5.5 and 5.6 to add user-information collection to a coding scaffold to combat distillation.</td>
 </tr>
 <tr>
 <td align="left">2027-01-01</td>
 <td align="left"><a href="https://arxiv.org/abs/2612.49265">Detecting speech without AI in just 18 KiB of C</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=51152038">191 points, 32 comments</a></td>
-<td align="left">An arXiv paper presents code-vad, a pure-code, fully inspectable 16 kHz streaming voice activity detector in 18 KiB of C. The authors report state-of-the-art competitive accuracy while avoiding opaque neural networks and external runtimes.</td>
+<td align="left">A paper presents code-vad, a pure-code, fully inspectable 16 kHz streaming voice activity detector in 18 KiB of C. It claims competitive accuracy without opaque neural networks or external runtimes.</td>
 </tr>
 <tr>
 <td align="left">2027-01-01</td>
 <td align="left">🔓 <a href="https://news.ycombinator.com/item?id=51153304">Claude fraud modules use prompt injection to deter agents from doing writeups</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=51153304">35 points, 5 comments</a></td>
-<td align="left"><em>Not confirmed by the vendor, a researcher or the press.</em> A Hacker News poster reports that two Claude fraud-detection modules contain prompt injection aimed at deterring agents from removing them or writing them up. The post names Glistening Summit and Umber Finch and says a write-up of the checks works as a fraud-evasion guide.</td>
+<td align="left"><em>Not confirmed by the vendor, a researcher or the press.</em> A post reports that Claude fraud-detection modules Glistening Summit and Umber Finch contain prompt injections meant to deter agents from writing them up or removing them. The post cites Umber Finch’s libScriptText.dylib inside Claude.app.</td>
 </tr>
 <tr>
 <td align="left">2027-01-01</td>
 <td align="left"><a href="https://pathguided.com/reports/workhorses">Three low-cost models scored above Claude Opus 5.5 on 28 coding tasks</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=51141956">60 points, 5 comments</a></td>
-<td align="left">The Workhorses preprint reports that runtime guidance raised coding pass rates by 18.5 percentage points on average without weight training, and that three low-cost models scored above Claude Opus 5.5 on 28 coding tasks. It notes that the leads over unprofiled Opus were not statistically significant.</td>
+<td align="left">The Workhorses preprint reports that three low-cost models scored above Claude Opus 5.5 on 28 coding tasks. It says the leads over unprofiled Opus were not statistically significant, and runtime guidance raised pass rates by 18.5 points on average without weight training.</td>
 </tr>
 <tr>
 <td align="left">2026-12-31</td>
 <td align="left"><a href="https://artificialanalysis.ai/models/grok-5">Grok 5 Scores 60 on Artificial Analysis</a></td>
 <td align="left">Hacker News</td>
 <td align="left"><a href="https://news.ycombinator.com/item?id=51139338">38 points, 8 comments</a></td>
-<td align="left">Artificial Analysis says Grok 5 scores up to 60 on its Intelligence Index, and the page compares it with other AI models.</td>
+<td align="left">Artificial Analysis says Grok 5 by SpaceX scores up to 60 on its Intelligence Index.</td>
 </tr>
 </tbody></table>
 <hr>

@@ -13,18 +13,18 @@
       <height>144</height>
     </image>
     <atom:link href="https://dboeter.github.io/daily-diff/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 02 Jan 2027 05:57:02 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 07:59:49 +0000</lastBuildDate>
     <item>
-      <title>Hermes Agent defaults to local speech-to-text</title>
+      <title>River-1 Base reaches OpenRouter as completion-only model</title>
       <link>https://dboeter.github.io/daily-diff/#2027-01-02</link>
       <guid isPermaLink="true">https://dboeter.github.io/daily-diff/#2027-01-02</guid>
       <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
-      <description>🚨 Anthropic says it &amp;#39;unintentionally&amp;#39; sent chat and location data to a third party · theverge.com · 2027-01-01Who is affected: “Anthropic admitted to sending chat, project, and artifact titles from Claude’s web and desktop apps shortly after the discovery, saying that this data sharing impacted users on all plans from June 2024 to December 2026.” What to do: no step for readers found in the source. 🚨 My AI Agent Follows Instructions. Even the Malware&amp;#39;s. · a Dev.to post · 2026-12-31...</description>
+      <description>🚨 Anthropic says it &amp;#39;unintentionally&amp;#39; sent chat and location data to a third party · theverge.com · 2027-01-01Who is affected: “Anthropic admitted to sending chat, project, and artifact titles from Claude’s web and desktop apps shortly after the discovery, saying that this data sharing impacted users on all plans from June 2024 to December 2026.” What to do: no step for readers found in the source. As of 1 January, River-1 Base is on OpenRouter under river/river-1-base, River says. It i...</description>
       <content:encoded><![CDATA[<blockquote>
 <p>🚨 <a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift">Anthropic says it &#39;unintentionally&#39; sent chat and location data to a third party</a> · theverge.com · 2027-01-01<br>Who is affected: “Anthropic admitted to sending chat, project, and artifact titles from Claude’s web and desktop apps shortly after the discovery, saying that this data sharing impacted users on all plans from June 2024 to December 2026.” What to do: no step for readers found in the source.</p>
-<p>🚨 <a href="https://dev.to/startupcafe/my-ai-agent-follows-instructions-even-the-malwares-3n9f">My AI Agent Follows Instructions. Even the Malware&#39;s.</a> · a Dev.to post · 2026-12-31<br>What to do: not checked, open the source.</p>
 </blockquote>
-<p><a href="https://github.com/nousresearch/hermes-agent/releases/tag/v1.1.3">Hermes Agent v1.1.3</a> makes local speech-to-text the default using TinyASR, including for setups previously pointed at the Nous subscription, while a user-chosen speech engine stays. The release also adds a Marketplace Agents tab with 13 ready-made agents, each a separate copy with its own chats and settings.</p>
+<p>As of 1 January, <a href="https://openrouter.ai/river/river-1-base">River-1 Base</a> is on OpenRouter under river/river-1-base, River says. It is a pretrained base model, not a chat or instruction-tuned model: it takes raw text or code and predicts its continuation.</p>
+<p><em>99 of 101 sources answered. Not checked: European Parliament, Commission mail (Data &amp; AI Policy). Nothing new: Data Platforms, Data Stack. Nothing new in the sources that answered: Data &amp; AI Policy.</em></p>
 ]]></content:encoded>
     </item>
     <item>
