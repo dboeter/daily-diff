@@ -117,7 +117,7 @@
     a:hover { text-decoration-color: var(--link); }
     :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
     /* A heading that code moved the focus to (a new page, a contents jump) shows no ring. */
-    h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus, h4[tabindex="-1"]:focus, mark.found:focus { outline: none; }
+    .banner[tabindex="-1"]:focus, .ov-banner[tabindex="-1"]:focus, h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus, h4[tabindex="-1"]:focus, mark.found:focus { outline: none; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     /* The first Tab stop: past the navigation, to the page. Shown only while focused. */
     #skipBtn {
@@ -282,18 +282,14 @@
     .edition { max-width: var(--measure); margin-top: 24px; font-size: 18px; line-height: 1.65; overflow-wrap: break-word; }
     .ov .edition { margin-top: 0; }
     .ov .edition > h2:first-child { margin-top: 0; }
-    .edition p, .edition ul, .edition ol, .edition blockquote:not(.ov-banner) { margin-bottom: 16px; }
+    .edition p, .edition ul, .edition ol, .edition blockquote { margin-bottom: 16px; }
     .edition ul, .edition ol { padding-left: 22px; }
     .edition li + li { margin-top: 6px; }
     .edition h2 { font-size: 21px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; margin: 36px 0 8px; }
     .edition h3 { font-size: 18px; font-weight: 600; margin: 24px 0 6px; }
     .edition strong { font-weight: 600; }
     .edition hr { display: none; }
-    .edition blockquote:not(.ov-banner) { border-left: 2px solid var(--rule); padding-left: 16px; color: var(--muted); }
-    /* The day's first story follows the alert without a heading. */
-    .edition .ov-banner { margin-bottom: 20px; }
-    .edition .ov-banner p { margin-bottom: 4px; }
-    .edition .ov-banner p:last-child { margin-bottom: 0; }
+    .edition blockquote { border-left: 2px solid var(--rule); padding-left: 16px; color: var(--muted); }
     .edition code { font-family: var(--mono); font-size: 0.875em; background: var(--code-bg); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
     .edition .ed-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -8px 0 18px; font-size: 14px; line-height: 1.4; }
     .edition li .ed-links { margin: 4px 0 2px; }
@@ -336,10 +332,12 @@
     /* The security banner (SECURITY.bannerMarker lines, src/security/banner.ts): the one red block,
        its text at full contrast. */
     .md blockquote.banner, .ov-banner { border: 1px solid var(--alert); border-left-width: 4px; background: var(--alert-bg); color: var(--text); padding: 8px 16px; border-radius: 0 6px 6px 0; }
+    .md blockquote.banner { margin: 0 0 24px; }
     .md blockquote.banner p { margin-bottom: 4px; }
     .md blockquote.banner p:last-child { margin-bottom: 0; }
-    .ov-banner { margin-top: 16px; max-width: var(--measure); list-style: none; font-size: 15px; }
-    .ov-banner li + li { margin-top: 4px; }
+    /* Above the Overview's header, so the alert does not read as part of the headline. */
+    .ov-banner { margin-bottom: 24px; max-width: var(--measure); list-style: none; font-size: 15px; }
+    .ov-banner li + li, .ov-banner p + p { margin-top: 4px; }
     .ov-banner .meta { color: var(--muted); }
     /* The page's footer, from the meta line under the H1 (reportFooter): a label column and its values. */
     .md dl.report-end { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 48px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; }
@@ -478,6 +476,8 @@
     .md.article { font-family: var(--serif); font-size: 18px; line-height: 1.7; }
     .md.article p { margin-bottom: 18px; }
     .md.article h1, .md.article h2, .md.article h3, .md.article dl.report-end { font-family: var(--sans); }
+    /* The lede follows the title without a heading. */
+    .md.article h1 { margin-bottom: 16px; }
     .md.article h2 { margin-top: 40px; }
 
     /* The end of a report: the way on, for a reader whose page list has scrolled away. */
@@ -918,7 +918,9 @@ function searchLines(md, report) {
   // name in bold), meta line (a quote) or rule. findOnPage looks in none of those, nor in a later h1.
   const isTitle = (line) => /^# /.test(line);
   const isBar = (line) => /^\s*\[/.test(line) && !line.replace(/\[[^\]]*\]\([^)]*\)|\*\*[^*]*\*\*|[\s·|]/g, '');
-  // A quote after the rule is the body's: the security banner (src/security/banner.ts).
+  // The security banner (src/security/banner.ts) is the body's: above the title, or after the rule in an
+  // older file.
+  const banner = [];
   let start = 0;
   let ruled = false;
   while (start < lines.length) {
@@ -926,9 +928,10 @@ function searchLines(md, report) {
     const rule = /^---\s*$/.test(line);
     if (!(!line.trim() || rule || (!ruled && (isTitle(line) || isBar(line) || /^>/.test(line))))) break;
     if (rule) ruled = true;
+    if (line.startsWith(`> ${BANNER_MARKER}`)) banner.push(line);
     start++;
   }
-  const body = lines.slice(start);
+  const body = [...banner.flatMap((line) => [line, '']), ...lines.slice(start)];
   // Weekly tool tables also change the text in the archive. Index the same sanitized
   // blocks the reader can see, including rank labels and each source's figures.
   if (report === 'trends' || report === 'ai-trends') {
@@ -1512,7 +1515,7 @@ const STORY_SOURCES = { hn: 'Hacker News', lobsters: 'Lobste.rs', devto: 'Dev.to
 // A day without one (the archive, or a run whose edition failed) keeps the overview of highlights.
 const EDITION_FILE = 'daily.md';
 
-/** The edition as `{ title, body, hasBanner }`, the body sanitized HTML, the title empty without a headline; null when the file is missing or has no H1. */
+/** The edition as `{ title, body, banner }`, the body and the security banner sanitized HTML, the title empty without a headline, the banner empty without an alert; null when the file is missing or has no H1. */
 function readEdition(html, date) {
   if (!html) return null;
   const tpl = document.createElement('template');
@@ -1523,12 +1526,16 @@ function readEdition(html, date) {
   h1.remove();
   if (!root.querySelector('p, li')) return null;
   const alert = [...root.querySelectorAll('blockquote')].find((q) => q.textContent.trim().startsWith(BANNER_MARKER));
-  if (alert) alert.classList.add('ov-banner');
+  if (alert) {
+    alert.classList.add('ov-banner');
+    alert.setAttribute('aria-label', 'Security');
+    alert.remove();
+  }
   const headline = h1.textContent.trim();
   const title = headline === `Daily Diff ${date}` ? '' : headline;
   const box = document.createElement('div');
   box.append(root);
-  return { title, body: box.innerHTML, hasBanner: !!alert };
+  return { title, body: box.innerHTML, banner: alert?.outerHTML ?? '' };
 }
 
 const SAFE_INTERNAL_ROUTE = /^#\d{4}-\d{2}-\d{2}(?:\/[a-z0-9-]+(?:\/e[0-9a-z]+)?)?$/i;
@@ -1717,9 +1724,9 @@ async function renderOverview(date) {
       `<details class="more"><summary>${escapeHtml(heading)}<span>${note}</span></summary>${body}</details>`;
     const body = enrichEditionBody(edition.body, overview?.version === 1 ? overview.editionLinks : null, Boolean(aside));
     return {
-      html: '<header class="ov-head has-edition">' +
+      html: `${edition.banner || banner}<header class="ov-head has-edition">` +
         (edition.title ? `<p class="dateline"><time datetime="${date}">${escapeHtml(dayLabel(date, true))}</time></p>` : '') +
-        `<h1>${escapeHtml(edition.title || dayLabel(date, true))}</h1>${edition.hasBanner ? '' : banner}</header>` +
+        `<h1>${escapeHtml(edition.title || dayLabel(date, true))}</h1></header>` +
         `<div class="ov"><div class="ov-main"><article class="edition">${body}</article>` +
         '<section class="behind" aria-labelledby="behind"><h2 id="behind">Full coverage</h2>' +
         (weekly ? `<ul class="behind-links"><li class="name">This week</li>${weekly}</ul>` : '') +
@@ -1732,7 +1739,7 @@ async function renderOverview(date) {
   // What the run could not check (src/reports/coverage.ts); an edition has the line in its own text.
   const coverage = await dayFile(date, 'coverage.json');
   const checked = typeof coverage?.line === 'string' ? `<p class="hint">${escapeHtml(coverage.line)}</p>` : '';
-  const html = `<header class="ov-head"><h1>${escapeHtml(dayLabel(date, true))}</h1>${banner}</header>` +
+  const html = `${banner}<header class="ov-head"><h1>${escapeHtml(dayLabel(date, true))}</h1></header>` +
     `<div class="ov"><div class="ov-main">${domainSections.join('')}${checked}</div>${aside}${talk}</div>`;
   return { html };
 }
@@ -1790,7 +1797,7 @@ document.getElementById('content').addEventListener('click', (e) => {
   }
   if (e.target.closest('.pager-top')) {
     window.scrollTo(0, 0);
-    focusHeading(document.querySelector('#content h1'));
+    focusHeading(pageStart());
   }
 });
 
@@ -2125,8 +2132,11 @@ const BANNER_KEY = 'banner';
 
 function decorateReport(root, date, report) {
   root.classList.add('report');
-  for (const q of root.querySelectorAll(':scope > blockquote')) {
-    if (q.textContent.trim().startsWith(BANNER_MARKER)) q.classList.add('banner');
+  // The security banner goes above the title, where the page data and older files do not have it.
+  const banner = [...root.querySelectorAll(':scope > blockquote')].find((q) => q.textContent.trim().startsWith(BANNER_MARKER));
+  if (banner) {
+    banner.classList.add('banner');
+    root.prepend(banner);
   }
   if (report === ARTICLE_REPORT) root.classList.add('article');
   if (isDailyView(date, report)) root.classList.add('daily');
@@ -2179,8 +2189,8 @@ function decorateReport(root, date, report) {
       });
     }
   }
-  const h1 = root.querySelector(':scope > h1:first-child');
-  if (!h1) return;
+  const h1 = banner ? banner.nextElementSibling : root.firstElementChild;
+  if (h1?.tagName !== 'H1') return;
   const last = h1.lastChild;
   if (last?.nodeType === Node.TEXT_NODE && last.textContent.trimEnd().endsWith(date)) {
     last.textContent = last.textContent.trimEnd().slice(0, -date.length).trimEnd();
@@ -2412,10 +2422,14 @@ function focusHeading(h) {
   h.tabIndex = -1;
   h.focus({ preventScroll: true });
 }
-// The heading is at the top of the page: go there, so the focus is not on something out of view.
+/** Where reading a page starts: the security banner above its title, else the title. */
+function pageStart() {
+  return document.querySelector('#content .banner, #content .ov-banner') ?? document.querySelector('#content h1');
+}
+// The page's start is at the top: go there, so the focus is not on something out of view.
 document.getElementById('skipBtn').onclick = () => {
   window.scrollTo(0, 0);
-  focusHeading(document.querySelector('#content h1'));
+  focusHeading(pageStart());
 };
 
 // The entry a route names (#date/report/entry), for the report it opens: shown once it is on screen.
@@ -2442,7 +2456,7 @@ async function loadReport(date, report, push = true, entry = null) {
   // This load's number. A reply is used only while it is the newest load: the key alone cannot
   // tell two loads of one page apart (open A, open B, open A again while the first A is slow).
   const load = ++loadCount;
-  // After the first page, the focus follows the reader to the new page's heading.
+  // After the first page, the focus follows the reader to the new page's start.
   const moveFocus = load > 1;
   syncShell(date, report);
   window.scrollTo(0, 0);
@@ -2472,7 +2486,7 @@ async function loadReport(date, report, push = true, entry = null) {
       if (isDailyView(date, report)) presentDaily(md, date);
       addToc(md);
     }
-    if (moveFocus) focusHeading(document.querySelector('#content h1'));
+    if (moveFocus) focusHeading(pageStart());
     // Read before findOnPage clears it: a search match on this page keeps the focus.
     const finding = pendingFind?.key === key;
     if (report) findOnPage();

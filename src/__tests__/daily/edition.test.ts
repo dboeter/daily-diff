@@ -64,7 +64,7 @@ it("discards a stale edition when the writer fails, keeping the topic pages", as
   expect(saveFile).not.toHaveBeenCalled();
 });
 
-it("puts the security banner under the headline and what was checked at the end", async () => {
+it("puts the security banner above the headline and what was checked at the end", async () => {
   vi.spyOn(fs, "rmSync").mockImplementation(() => {});
   vi.mocked(buildDaily).mockResolvedValueOnce({
     markdown: "# Headline\n\nArticle",
@@ -78,7 +78,7 @@ it("puts the security banner under the headline and what was checked at the end"
     "editorial-plan.json",
   );
   expect(saveFile).toHaveBeenCalledWith(
-    `# Headline\n\n> 🚨 Alert\n\nArticle\n\n${CHECKED}\n`,
+    `> 🚨 Alert\n\n# Headline\n\nArticle\n\n${CHECKED}\n`,
     "2026-12-15",
     "daily.md",
   );

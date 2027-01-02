@@ -102,3 +102,51 @@ describe("Overview helpers", () => {
     expect(host.textContent).toContain("Passed");
   });
 });
+
+describe("the security banner on the Overview", () => {
+  const DATE = "2027-01-02";
+  const line = { title: "Chat data leaked", url: "https://a.example/leak", source: "a.example", date: DATE };
+  const headline = "<h1>A model is out</h1>";
+  const quote = '<blockquote><p>🚨 <a href="https://a.example/leak">Chat data leaked</a></p></blockquote>';
+
+  /** The Overview of a day with this edition as HTML (null: none) and a banner line in `highlights.json`. */
+  async function overviewOf(edition: string | null): Promise<Element[]> {
+    const { escapeHtml } = makeCtx();
+    const source = html.slice(
+      html.indexOf("/** The edition as `{ title, body, banner }`"),
+      html.indexOf("/**\n * The section of a report a highlight is about"),
+    );
+    const render = runInNewContext(`${source}\nrenderOverview`, {
+      document,
+      escapeHtml,
+      BANNER_MARKER: "🚨",
+      BANNER_KEY: "banner",
+      HIGHLIGHT_ENTRIES: "highlight-entries.json",
+      TALKED_ABOUT_HEADING: "Also talked about",
+      COMING_UP_HEADING: "Coming up",
+      LABELS: {},
+      SIDEBAR_GROUPS: [],
+      WEEKLY: [],
+      DATES: [{ date: DATE, daily: edition !== null, reports: [], files: {} }],
+      dayLabel: () => "Sat 2 Jan 2027",
+      dayFile: async (_date: string, name: string) =>
+        name === "highlights.json" ? { banner: [line] } : null,
+      editionHtml: async () => edition,
+    }) as (date: string) => Promise<{ html: string }>;
+    const host = document.createElement("div");
+    host.innerHTML = (await render(DATE)).html;
+    return [...host.children];
+  }
+
+  it.each([
+    ["an edition that carries it", `${headline}${quote}<p>Lead.</p>`],
+    ["an edition without it", `${headline}<p>Lead.</p>`],
+    ["no edition", null],
+  ])("comes once, before the header, on a day with %s", async (_day, edition) => {
+    const [first, second, ...rest] = await overviewOf(edition);
+    expect(first?.className).toBe("ov-banner");
+    expect(first?.textContent).toContain("Chat data leaked");
+    expect(second?.className).toMatch(/^ov-head/);
+    expect([second, ...rest].some((el) => el?.textContent?.includes("Chat data leaked"))).toBe(false);
+  });
+});

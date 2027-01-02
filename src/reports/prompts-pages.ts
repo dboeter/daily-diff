@@ -754,7 +754,7 @@ export function ledeHighlight(md: string): string | null {
   const block: string[] = [];
   for (const raw of lines.slice(rule + 1)) {
     const line = raw.trim();
-    // Headings and the security banner (`withBanner`) above the lede.
+    // Headings above the lede, and the security banner, which older pages have here.
     const isBanner = line === ">" || line.startsWith(`> ${SECURITY.bannerMarker}`);
     if ((line.startsWith("#") || isBanner) && !block.length) continue;
     if (line.startsWith("#") || line === "---") break;

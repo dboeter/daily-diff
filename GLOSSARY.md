@@ -82,7 +82,7 @@ A digest generator for data & AI, in two equal halves: it turns releases, vendor
 
 **Security Advisory**: a published flaw of high or critical severity in a package of the data stack (`data.advisories` in `config.yml`), from GitHub's advisory database. A data page lists it once, in its Security advisories section, with the version to update to. _Avoid_: Vulnerability, Security event (that is a community story).
 
-**Security Banner**: 🚨 lines above Highlights on every page published that day and at the top of the Overview, one per severe security event: Jev severity ≥ 1.15, a confirmed claim (by vendor, researcher or press, on a page of theirs), and about an AI lab, another AI tool/service or a data platform/tool. Code-written, shown once the day its story is first seen; several stories on one event are one line. Under it stands its **advice**: the source's own sentences on who is affected and what to do about the event. _Avoid_: Alert, Security section.
+**Security Banner**: 🚨 lines above the title of every page published that day and of the Overview, one per severe security event: Jev severity ≥ 1.15, a confirmed claim (by vendor, researcher or press, on a page of theirs), and about an AI lab, another AI tool/service or a data platform/tool. Code-written, shown once the day its story is first seen; several stories on one event are one line. Under it stands its **advice**: the source's own sentences on who is affected and what to do about the event. _Avoid_: Alert, Security section.
 
 **Established Repo**: a repo that is not New; only Established Repos appear in the agent category tables. Data tables also take New repos with enough stars.
 

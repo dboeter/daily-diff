@@ -1,6 +1,6 @@
 /**
  * The security banner (`.scratch/security-section/spec.md`, "Shape"): a line per severe event, written
- * by code, above Highlights on every page published that day and at the top of the Overview (from
+ * by code, above the title of every page published that day and of the Overview (from
  * `highlights.json`'s `banner` key). A story is a line on the day it is first seen, once per event.
  * No model prose: free prose is where security claims went wrong (issue 05 of the 11-10 review).
  */
@@ -154,8 +154,7 @@ const quoted = (text: string): string =>
 
 /**
  * The banner as Markdown: one blockquote, a paragraph per line; "" without lines. A blockquote, as
- * the weekly source (`pageRows`) skips quoted lines and the web UI takes only the one under the H1
- * as the meta line.
+ * the weekly source (`pageRows`) skips quoted lines. The web UI tells it from the meta line by its marker.
  */
 export function renderBanner(lines: BannerLine[]): string {
   return lines
@@ -167,13 +166,9 @@ export function renderBanner(lines: BannerLine[]): string {
 }
 
 /**
- * A page with the banner right after the meta line's rule (`assembleReport`): above Highlights on a
- * daily page, above the lede of Weekly Diff, whose first paragraph comes before any heading.
+ * A page or the morning edition with the banner above its H1, so the alert does not read as part of the
+ * headline's story. Older files have it lower: under the meta line's rule, or the edition's H1.
  */
 export function withBanner(content: string, banner: string): string {
-  const rule = "\n\n---\n\n";
-  const at = content.indexOf(rule);
-  if (!banner || at === -1) return content;
-  const end = at + rule.length;
-  return `${content.slice(0, end)}${banner}\n\n${content.slice(end)}`;
+  return banner ? `${banner}\n\n${content}` : content;
 }

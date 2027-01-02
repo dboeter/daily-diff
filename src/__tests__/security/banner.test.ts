@@ -209,18 +209,14 @@ describe("withBanner", () => {
     ),
   ];
 
-  it("puts one banner line above Highlights on every published page", () => {
+  it("puts one banner line above the title of every published page", () => {
     const pages = [
       page("AI Agents", "## Highlights\n\n- One.\n\n---\n\n## Coding agents\n"),
       page("Data Stack", "## Highlights\n\n- Two.\n"),
       page("Weekly Diff", "A lede above any heading.\n\n## The week\n"),
     ];
     for (const p of pages.map((c) => withBanner(c, renderBanner(lines)))) {
-      const at = p.indexOf("> 🚨 ");
-      expect(at).toBeGreaterThan(p.indexOf("\n---\n"));
-      expect(at).toBeLessThan(
-        Math.min(p.indexOf("\n## "), p.indexOf("A lede") === -1 ? Infinity : p.indexOf("A lede")),
-      );
+      expect(p).toMatch(/^> 🚨 .+\n\n# /);
       expect(p.match(/🚨/g)).toHaveLength(1);
       expect(p).toContain("[Agent \\[framework\\] \\| backdoored](https://wiz.io/b) · wiz.io · 2026-11-22");
     }
@@ -316,7 +312,7 @@ describe("the web UI's search", () => {
   const html = fs.readFileSync("site/index.html", "utf8");
   const source = /\nfunction searchLines\(md, report\) \{[\s\S]*?\n\}\n/.exec(html)?.[0];
   const context: { lines?: (md: string) => { text: string }[] } = {};
-  vm.runInNewContext(`${source ?? ""}\nlines = searchLines;`, context);
+  vm.runInNewContext(`const BANNER_MARKER = "🚨";\n${source ?? ""}\nlines = searchLines;`, context);
 
   it("finds a banner line, and still skips the meta line", () => {
     expect(source).toBeDefined();
@@ -336,6 +332,15 @@ describe("the web UI's search", () => {
       ]),
     );
     expect(context.lines!(two).map((l) => l.text)).not.toContain(">");
+    expect(context.lines!(two).filter((l) => /(First|Second) breach/.test(l.text))).toHaveLength(2);
+  });
+
+  it("finds the banner line of an older file, under the meta line's rule", () => {
+    const old = page(
+      "AI Agents",
+      `${renderBanner([bannerLine(story("hn:1", { title: "Old breach" }), "ai_tool")])}\n\n## Highlights\n\n- One.\n`,
+    );
+    expect(context.lines!(old).filter((l) => l.text.includes("Old breach"))).toHaveLength(1);
   });
 
   it("finds a quote as the page shows it", () => {

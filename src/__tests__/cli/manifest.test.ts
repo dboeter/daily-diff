@@ -171,7 +171,7 @@ describe("readDateEntries", () => {
       };
       for (const date of ["2026-12-15", "2026-12-16", "2026-12-17"]) write(date, "policy.md", "# P");
       write("2026-12-16", "daily.md", "# Only a title\n");
-      write("2026-12-17", "daily.md", "# Edition\n\nText.");
+      write("2026-12-17", "daily.md", "> 🚨 Alert\n\n# Edition\n\nText.");
       expect(readDateEntries(dir)).toEqual([
         { date: "2026-12-17", reports: ["policy"], daily: true },
         { date: "2026-12-16", reports: ["policy"] },
