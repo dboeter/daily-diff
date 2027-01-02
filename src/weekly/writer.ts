@@ -5,7 +5,9 @@
  * platforms", retired 2026-11-15). In the experiment of 2026-11-16 (`.scratch/weekly-diff/`)
  * Claude Opus 5.5 at high effort drew 0 to 2 major flags an article from two judges, and at low
  * effort up to 5, so both the model and the effort are fixed here and not read from the
- * environment: `ANTHROPIC_MODEL` sets the model of a local run's every other call.
+ * environment: `ANTHROPIC_MODEL` sets the model of a local run's every other call. Claude Opus 5.6
+ * follows it since 2027-01-01 by the maintainer's choice: the experiment did not run on it. It
+ * needs 30-day data retention on the Anthropic account.
  *
  * Trends' own calls use the same writer since 2026-11-17, by the maintainer's choice: no
  * experiment compared it with the run's model on those prompts.
@@ -13,7 +15,7 @@
 
 import { AnthropicProvider, type LlmProvider } from "../providers/index.ts";
 
-export const WEEKLY_WRITER = { model: "claude-opus-5-5", effort: "high" } as const;
+export const WEEKLY_WRITER = { model: "claude-opus-5-6", effort: "high" } as const;
 
 /** The article call's label in `llm-trace.json` and the prompt capture. */
 export const WEEKLY_CALL_LABEL = "weekly";

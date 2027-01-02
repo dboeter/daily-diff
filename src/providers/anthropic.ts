@@ -17,10 +17,11 @@ export type AnthropicEffort = "low" | "medium" | "high";
 
 /**
  * US dollars per million tokens (platform.claude.com/docs/en/about-claude/pricing, read
- * 2026-11-28). Thinking tokens bill as output and are in `output_tokens`. No call caches its
+ * 2027-01-01). Thinking tokens bill as output and are in `output_tokens`. No call caches its
  * prompt, so the cache prices are left out. A model not listed gets no cost.
  */
 const PRICES: Record<string, { input: number; output: number }> = {
+  "claude-opus-5-6": { input: 4, output: 20 },
   "claude-opus-5-5": { input: 4, output: 20 },
   "claude-sonnet-5-5": { input: 2, output: 10 },
 };

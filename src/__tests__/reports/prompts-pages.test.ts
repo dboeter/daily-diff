@@ -584,6 +584,14 @@ describe("highlights.json for Trends", () => {
   });
 });
 
+describe("the weekly writer's style rules", () => {
+  it("ask for no short sentences: the pages were hard to follow with that rule", () => {
+    const article = buildWeeklyArticlePrompt("SOURCE", "2026-12-22", "2026-12-28");
+    const trends = buildTrendsProsePrompt("## Research", "2026-12-28");
+    for (const prompt of [article, trends]) expect(prompt).not.toMatch(/short sentences|concise/i);
+  });
+});
+
 describe("digest-wide prompts", () => {
   // Data and AI have equal standing (M-26): the reader of the whole digest is not an AI reader first.
   it("address data and AI practitioners, data first", () => {
