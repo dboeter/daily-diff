@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(gh workflow run *)",
+      "Bash(*tsx*replay.ts*--publish*)",
+      "Bash(pnpm notify *)",
+      "Bash(pnpm publish-issues *)",
+      "Bash(*tsx*regen-highlights.ts*--notify*)"
+    ]
+  }
+}

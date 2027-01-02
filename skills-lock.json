@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "dopedesign": {
+      "commit": "41074b192d59f107fab5b57ce6f7c1a76a7e24dc",
+      "computedHash": "b28835451f1c7e2e3777fb717ea02caed130dc0b746bf133077c89f23566fd2b",
+      "skillPath": "skills/dopedesign/SKILL.md",
+      "source": "cheesesocrates/dopedesign",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

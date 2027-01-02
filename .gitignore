@@ -9,6 +9,8 @@ mcp/.wrangler/
 mcp/.dev.vars
 .claude/*.local.json
 .claude/worktrees/
+# The dopedesign skill logs each site it designs here; this repo is public.
+.claude/skills/dopedesign/bank/history.jsonl
 .scratch/ai-policy/lab/
 .zed/
 llm-capture/
