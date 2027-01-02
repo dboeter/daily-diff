@@ -212,7 +212,7 @@ import {
   type DataPageId,
   type SectionKey,
 } from "./core/config.ts";
-import { resolvePagesUrl } from "./cli/notify.ts";
+import { resolvePagesUrl } from "./cli/pages-url.ts";
 import { daysBefore, toUtcDateStr, toUtcStr, isWeeklyRun, weekSince } from "./core/date.ts";
 import { pinClock } from "./core/clock.ts";
 import { installFetchLog } from "./core/recording.ts";

@@ -16,6 +16,7 @@
     "notify": "tsx src/cli/notify.ts",
     "publish-issues": "tsx src/cli/publish-issues.ts",
     "close-stale": "tsx src/cli/close-stale.ts",
+    "delivery": "tsx src/cli/delivery.ts",
     "feeds:check": "tsx src/cli/check-feeds.ts",
     "test": "vitest run",
     "editorial:eval": "tsx scripts/editorial-eval.ts",

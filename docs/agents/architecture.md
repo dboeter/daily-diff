@@ -52,7 +52,7 @@ Every chat-model call goes through `callLlm` (`src/core/llm.ts`, at most 5 concu
 | `src/policy/` | Data & AI Policy fetch, sources, relevance, deadlines |
 | `src/data/` | Vendor feeds, Snowflake/BigQuery adapters, security advisories, data relevance, community feeds |
 | `src/providers/` | `LlmProvider` implementations and factory |
-| `src/cli/` | `publish-issues`, `notify`, `close-stale`, `manifest`, `readme`, `check-feeds` |
+| `src/cli/` | `publish-issues`, `notify`, `delivery`, `close-stale`, `manifest`, `readme`, `check-feeds`, `check-artifacts` |
 
 ## Report outputs
 

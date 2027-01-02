@@ -129,8 +129,26 @@ jobs:
             grep -E "\[recording\] [0-9]+ request" ".scratch/replay/$DATE/replay.log" || true
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload the replayed day
+      # As in daily-digest.yml: nothing that holds a secret's value is uploaded, nor anything unchecked.
+      - name: Check the artifacts for secrets
+        id: artifacts
         if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          SECRET_GITHUB: ${{ secrets.GITHUB_TOKEN }}
+          SECRET_OPENCODE: ${{ env.OPENCODE_API_KEY }}
+          SECRET_ANTHROPIC: ${{ secrets.ANTHROPIC_API_KEY }}
+          SECRET_TYPESAFE: ${{ secrets.TYPESAFE_API_KEY }}
+          SECRET_OPENROUTER: ${{ secrets.OPENROUTER_API_KEY }}
+          SECRET_TELEGRAM: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SECRET_TEAMS: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          DATE: ${{ inputs.date }}
+        run: |
+          out=".scratch/replay/$DATE"
+          pnpm exec tsx src/cli/check-artifacts.ts "$out/day" "$out/diff.patch" "$out/diff.stat" "$out/replay.log"
+
+      - name: Upload the replayed day
+        if: ${{ !cancelled() && steps.artifacts.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
           name: replay-${{ inputs.date }}-${{ github.run_id }}

@@ -7,6 +7,9 @@ interface Step {
   env?: Record<string, unknown>;
   run?: string;
   if?: string;
+  id?: string;
+  uses?: string;
+  with?: Record<string, unknown>;
 }
 
 /** Every step of a workflow's jobs, in order. */
@@ -58,14 +61,39 @@ describe("the daily workflow's OpenCode sign-in", () => {
   });
 });
 
-// The secret net deletes a recording that holds any listed value. An endpoint URL is public text that
-// issues and docs quote (https://api.anthropic.com was in 2026-12-11's issue bodies, so that
-// recording was deleted), and the recorder never records the LLM hosts anyway.
+// An endpoint URL is public text that issues and docs quote (https://api.anthropic.com was in 2026-12-11's
+// issue bodies, so that recording was deleted), and the recorder never records the LLM hosts anyway.
+describe.each(["daily-digest.yml", "replay-digest.yml"])("the secret check of %s", (workflow) => {
+  const CHECK = "Check the artifacts for secrets";
+
+  it("looks for credentials only, no endpoint URL", () => {
+    const env = stepEnv(workflow, CHECK);
+    expect(Object.keys(env).filter((k) => k.startsWith("SECRET_")).length).toBeGreaterThan(3);
+    expect(Object.values(env).filter((v) => /_BASE_URL\b/.test(String(v)))).toEqual([]);
+  });
+
+  it("stands before every upload, and nothing is uploaded unless it passed", () => {
+    const steps = stepsOf(workflow);
+    const check = steps.findIndex((s) => s.name === CHECK);
+    const uploads = steps.flatMap((s, i) => (s.uses?.startsWith("actions/upload-artifact") ? [i] : []));
+    expect(uploads.length).toBeGreaterThan(0);
+    for (const i of uploads) {
+      expect(i).toBeGreaterThan(check);
+      expect(steps[i]?.if).toBe("${{ !cancelled() && steps.artifacts.outcome == 'success' }}");
+    }
+    // A failed check must not cost the readers their digest.
+    expect(steps[check]).toMatchObject({ id: "artifacts", "continue-on-error": true });
+  });
+});
+
 describe("the daily workflow's secret check", () => {
-  it("checks credentials only, no endpoint URL", () => {
-    const env = stepEnv("daily-digest.yml", "Check the network recording for secrets");
-    const urls = Object.entries(env).filter(([, v]) => /_BASE_URL\b/.test(String(v)));
-    expect(urls).toEqual([]);
+  it("knows every secret the build has", () => {
+    const checked = Object.values(stepEnv("daily-digest.yml", "Check the artifacts for secrets")).map(String);
+    const given = Object.entries(stepEnv("daily-digest.yml", "Run daily digest"))
+      .filter(([k, v]) => String(v).includes("secrets.") && !k.endsWith("_BASE_URL"))
+      .map(([, v]) => String(v));
+    expect(given.length).toBeGreaterThan(5);
+    expect(given.filter((v) => !checked.includes(v))).toEqual([]);
   });
 });
 
@@ -91,9 +119,46 @@ describe("the daily workflow's issue publishing", () => {
     expect(stepEnv("daily-digest.yml", "Run daily digest")).toHaveProperty("DIGEST_FOOTER_REPO");
   });
 
-  it("does not skip the notification when it fails", () => {
-    expect(stepOf("daily-digest.yml", "Send Telegram notification")?.if).toBe(
-      "${{ !cancelled() && steps.push.outcome == 'success' }}",
+  it("does not skip the messages when it fails", () => {
+    expect(stepOf("daily-digest.yml", "Send the messages")?.if).toBe(
+      "${{ !cancelled() && steps.install.outcome == 'success' }}",
     );
+  });
+});
+
+// A failed Telegram send used to need the whole digest built again, or a command by hand.
+describe("the daily workflow's delivery", () => {
+  const jobs = (
+    yaml.load(fs.readFileSync(".github/workflows/daily-digest.yml", "utf8")) as {
+      jobs: Record<string, { if?: string; needs?: string | string[]; steps: Step[] }>;
+    }
+  ).jobs;
+  const names = (job: string) => jobs[job]?.steps.map((s) => s.name) ?? [];
+
+  it("is a job of its own, so it can be repeated without the build", () => {
+    expect(names("digest")).toContain("Run daily digest");
+    expect(names("digest").at(-1)).toBe("Commit and push digest, manifest and feed");
+    expect(names("deliver")).toEqual(
+      expect.arrayContaining([
+        "Publish the issues",
+        "Send the messages",
+        "Deploy the site",
+        "Wait until the site has the digest",
+        "Record the deliveries",
+      ]),
+    );
+    expect(names("deliver")).not.toContain("Run daily digest");
+  });
+
+  it("also runs for a digest an earlier run saved, and not after a failed build", () => {
+    expect(jobs["deliver"]?.needs).toEqual(["guard", "digest"]);
+    expect(jobs["deliver"]?.if).toBe(
+      "${{ !cancelled() && needs.guard.result == 'success' && needs.digest.result != 'failure' }}",
+    );
+  });
+
+  // A repeated job checks out the commit its run started from, which is older than the digest.
+  it("reads the branch as it is now", () => {
+    expect(jobs["deliver"]?.steps[0]?.with).toEqual({ ref: "${{ github.ref_name }}" });
   });
 });
