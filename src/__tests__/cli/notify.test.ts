@@ -161,6 +161,14 @@ describe("buildMessage", () => {
     expect(msg).not.toContain("Deadline 6");
   });
 
+  it("says what could not be checked, on a day without an edition to say it", () => {
+    const line = "1 of 2 sources answered. Not checked: EUR-Lex (Data & AI Policy).";
+    const msg = buildMessage("2027-01-01", ["ai-agents"], undefined, null, null, [], line);
+    expect(msg).toContain(
+      "\n\n<i>1 of 2 sources answered. Not checked: EUR-Lex (Data &amp; AI Policy).</i>\n",
+    );
+  });
+
   it("leaves Coming up out without entries", () => {
     expect(buildMessage("2026-03-09", ["ai-agents"], BASE_URL, null, [])).not.toContain("Coming up");
     expect(buildMessage("2026-03-09", ["ai-agents"], BASE_URL, null, null)).not.toContain("Coming up");

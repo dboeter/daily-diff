@@ -1,5 +1,6 @@
 /** Historical editorial expectations, kept out of the model prompts. Text checks flag passages for review. */
 import { COMING_UP, DAILY_EDITION } from "../core/strings.ts";
+import { isCoverageLine } from "../reports/coverage.ts";
 import { plainText } from "./entries.ts";
 
 type Check = [
@@ -115,7 +116,7 @@ export function evaluateEdition(date: string, article: string | string[]) {
       section = block.slice(3).trim();
       return [];
     }
-    if (block.startsWith(">")) return [];
+    if (block.startsWith(">") || isCoverageLine(block)) return [];
     return [{ section, text: plainText(block) }];
   });
   return (cases[date] ?? []).map(([decision, reason, ...terms]) => {

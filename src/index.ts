@@ -159,6 +159,7 @@ import {
 import { buildComingUp } from "./reports/coming-up.ts";
 import { buildCandidates, candidatesFile } from "./reports/candidates.ts";
 import { publishDaily } from "./daily/edition.ts";
+import { buildCoverage, sourceChecks } from "./reports/coverage.ts";
 import { lastTrendsDate, loadWeek } from "./weekly/week.ts";
 import { fetchHfData, type HfData } from "./sources/huggingface.ts";
 import { fetchDevtoData, type DevtoData } from "./sources/devto.ts";
@@ -221,7 +222,15 @@ import {
   saveTagReleasesState,
   type TagReleasesState,
 } from "./core/tag-releases.ts";
-import { LIVE_REPORT_IDS, MSG, PROJECT_SCOPE, type ReportId, SECURITY, SPOTTED } from "./core/strings.ts";
+import {
+  LIVE_REPORT_IDS,
+  MSG,
+  PROJECT_SCOPE,
+  type ReportId,
+  SECURITY,
+  SPOTTED,
+  WEEKLY_REPORT_IDS,
+} from "./core/strings.ts";
 
 // ---------------------------------------------------------------------------
 // Repo config — loaded from config.yml (throws when a section is missing)
@@ -351,6 +360,7 @@ async function fetchAllData(
   vendorData: VendorData;
   /** The new advisories for the packages of `data.advisories`, shown before or not. */
   advisories: Advisory[];
+  advisoriesRead: boolean;
   /** The community feeds' posts of the last 7 days (`data.community`). */
   communityData: { posts: CommunityPost[]; fetchSuccess: boolean; counts: Record<string, number | null> };
   hfData: HfData;
@@ -377,7 +387,7 @@ async function fetchAllData(
     arxivData,
     policyData,
     vendorData,
-    { advisories },
+    { advisories, fetchSuccess: advisoriesRead },
     communityData,
     hfData,
     devtoData,
@@ -421,6 +431,7 @@ async function fetchAllData(
     policyData,
     vendorData,
     advisories,
+    advisoriesRead,
     communityData,
     hfData,
     devtoData,
@@ -500,6 +511,7 @@ async function main(): Promise<void> {
     policyData: fetchedPolicy,
     vendorData: fetchedVendor,
     advisories,
+    advisoriesRead,
     communityData,
     hfData,
     devtoData,
@@ -1391,6 +1403,38 @@ async function main(): Promise<void> {
   });
   console.log(`  Saved ${saveFile(candidatesFile(candidates), dateStr, "candidates.json")}`);
 
+  const coverage = buildCoverage(
+    sourceChecks({
+      projects: [
+        { page: "ai-agents", fetches: [...agentFetches, ...toolingFetches] },
+        ...DATA_SECTION_KEYS.map((key, i) => ({
+          page: DATA_PAGE_OF_SECTION[key],
+          fetches: dataFetches[i] ?? [],
+        })),
+      ],
+      labs: labsResults,
+      hasCatalog: modelCatalog !== null,
+      stories: {
+        hn: hnData.fetchSuccess,
+        lobsters: lobstersData.fetchSuccess,
+        devto: devtoData.fetchSuccess,
+      },
+      policy: policyData,
+      vendor: vendorData,
+      community: { counts: communityData.counts, pageOf: (feed) => feedPage.get(feed) ?? "data-stack" },
+      advisoriesRead,
+      // Without Jev no story is flagged, which reads as a day without an alert.
+      securityJudged: security.rankedBy === "jev",
+    }),
+    LIVE_REPORT_IDS.filter((id) => !WEEKLY_REPORT_IDS.includes(id) && !savedIds.has(id)).map((id) => ({
+      id,
+      // The one page that is left out when its model call fails (`buildPolicyReport`).
+      reason: id === "policy" && policyData.items.length > 0 ? "not_written" : "quiet",
+    })),
+  );
+  console.log(`  [coverage] ${coverage.line}`);
+  console.log(`  Saved ${saveFile(JSON.stringify(coverage, null, 2), dateStr, "coverage.json")}`);
+
   const bannerMarkdown = renderBanner(alerts.lines);
   // Weekly Diff: the week's article, from the saved days since `since` and today's pages and candidates,
   // which are in memory only. After the health gate and by another provider: no outcome of it
@@ -1455,6 +1499,7 @@ async function main(): Promise<void> {
       unconfirmedStories(alerts.nextCache, (id) => loggedStories.items[id]?.url),
     ),
     reader: CONFIG.policy.readerProfile,
+    coverage,
   });
   console.log(`  Saved ${saveFile(llmTraceFile(), dateStr, "llm-trace.json")}`);
 

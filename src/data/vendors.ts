@@ -310,6 +310,8 @@ export type VendorData = NewItems<
 > & {
   /** The page's new security advisories (`unshownAdvisories`), recorded in its state once shown. */
   advisories?: Advisory[];
+  /** Per feed, the notes fetched; null for a feed that failed. */
+  counts?: Record<string, number | null>;
 };
 
 /** Fetch every feed, keep the new items, and let Jev (or the keyword rules) select them. Never throws. */
@@ -388,5 +390,5 @@ export async function fetchVendorData(
       return { ...selection, alsoNew: selection.alsoNew?.filter((i) => !COMING_SOON_RE.test(i.title)) };
     },
   });
-  return data;
+  return { ...data, counts };
 }

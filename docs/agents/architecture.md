@@ -42,6 +42,7 @@ Every chat-model call goes through `callLlm` (`src/core/llm.ts`, at most 5 concu
 | `src/reports/pages.ts` | Page builders (`buildXxxReport`) |
 | `src/reports/project-news.ts` / `news-about.ts` | News matching and Jev about-project verdicts |
 | `src/reports/coming-up.ts` | `coming-up.json` |
+| `src/reports/coverage.ts` | `coverage.json` and the line under the edition on what was checked |
 | `src/reports/day-lines.ts` | Tracked lines, `applyLineCheck`, `attachAlso` |
 | `src/sources/` | Single-file fetchers: HN, ArXiv, lab posts, Hugging Face, Dev.to, Lobste.rs, OpenRouter |
 | `src/spotted/` | Spotted pool and log, topic routing, same-event checks |
@@ -69,6 +70,7 @@ Files written to `digests/YYYY-MM-DD/`:
 | `highlights.json` | — | Code-built: each published page's first 2 Highlights as plain text, plus the day's security banner lines under `banner`, each with its `advice` |
 | `highlight-entries.json` | — | Code-built: each Highlight's text mapped to the entry anchor its Highlights call numbered; not rebuilt by `regen-highlights.ts` |
 | `talked-about.json` | — | Code-built: the day's best stories routed to `policy` or `other`/below the Spotted bar, for the Overview's Policy talk and Also talked about lists |
+| `coverage.json` | — | Code-built (`src/reports/coverage.ts`): how many of the day's sources answered, which did not (the security check of community stories counts as one), and each daily page that is missing, as quiet or not written. Its `line` closes the morning edition |
 | `coming-up.json` | — | Code-built: dated items of the next 30 days from every page's state, a vendor's change with its `action` (what to do); written even when pages are skipped |
 | `candidates.json` | — | Code-built: every fetched item (shown or not) for the nightly review; not a report |
 

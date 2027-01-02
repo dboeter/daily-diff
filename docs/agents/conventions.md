@@ -31,6 +31,7 @@ After the health gate, `publishDaily` (`src/daily/edition.ts`) passes `buildDail
 
 - The editor ranks and groups numbered entries across pages. Code checks every assignment, including verbatim action and consequence evidence from one eligible entry for Needs attention. The writer sees only assigned sources and cannot change groups, order, lead or sections.
 - Code checks the draft and renders the article with source links; the security banner goes directly below the headline.
+- The edition ends with one line on what the run checked (`withCoverage`): how many sources answered, which did not, and which pages had nothing new. A quiet page with a failed source reads "Nothing new in the sources that answered". A new source needs a check in `sourceChecks`, or its failure reads as a quiet day.
 - A failed or empty edition leaves the existing highlights overview and notifications. Reruns clear all three files before writing.
 
 Outputs: `daily.md` (overview article; manifest date marked `daily: true`; no feed of its own), `editorial-plan.json` (lead, approved groups, exclusions), `daily.json` (source entries, selections, drops, word count, calendar). The main RSS feed uses one article in place of the day's topic reports and keeps weekly items. See [docs/editorial.md](../../docs/editorial.md) for policy and `pnpm editorial:eval`.

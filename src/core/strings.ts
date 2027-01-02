@@ -230,6 +230,25 @@ export const PROSE_COLUMNS = ["Summary", "What to do"];
 export const TALKED_ABOUT = { heading: "Also talked about", policyHeading: "Policy talk" } as const;
 
 /** The dated items of the next 30 days from every page (coming-up.json), on the Overview and in Telegram. */
+/** The line under the edition on what the run checked (`src/reports/coverage.ts`). */
+export const COVERAGE = {
+  answered: (answered: number, total: number) =>
+    answered === total ? `All ${total} sources answered.` : `${answered} of ${total} sources answered.`,
+  /** Opens the line, with the `*` of its italics or without. */
+  opening: /^\*?(?:All \d+|\d+ of \d+) sources answered\./,
+  notChecked: (names: string) => `Not checked: ${names}.`,
+  more: (count: number) => `${count} more`,
+  quiet: (pages: string) => `Nothing new: ${pages}.`,
+  partlyQuiet: (pages: string) => `Nothing new in the sources that answered: ${pages}.`,
+  notWritten: (pages: string) => `New items, but the page could not be written: ${pages}.`,
+  /** The check without which no story can become an alert. */
+  securityCheck: "security alerts from community stories",
+  advisories: "GitHub security advisories",
+  openRouter: "OpenRouter",
+  /** A page's sources when the whole fetch failed before it knew them apart. */
+  allOf: (page: string) => `every source of ${page}`,
+} as const;
+
 export const COMING_UP = {
   heading: "Coming up",
   stealthTitle: (name: string) => `${name} (stealth model) expires`,

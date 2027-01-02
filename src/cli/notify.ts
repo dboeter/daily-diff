@@ -36,6 +36,7 @@ import { sleep } from "../core/date.ts";
 import { findIssueUrl } from "../core/github.ts";
 import { FETCH_TIMEOUT_MS } from "../core/http.ts";
 import type { ComingUpEntry } from "../reports/coming-up.ts";
+import { coverageLineOf } from "../reports/coverage.ts";
 import type { ReportHighlights } from "../reports/prompts-pages.ts";
 import { bannerOf, type BannerLine } from "../security/banner.ts";
 import type { About } from "../security/stories.ts";
@@ -292,6 +293,8 @@ export function buildMessage(
   highlights?: ReportHighlights | null,
   comingUp?: ComingUpEntry[] | null,
   banner: BannerLine[] = [],
+  /** What the run could not check (`coverage.json`); an edition has it in its own text. */
+  coverage: string | null = null,
 ): string {
   const PAGES_URL = resolvePagesUrl(pagesUrl);
   const lines: string[] = [`<b>${WORDMARK}</b> · ${date}`];
@@ -323,6 +326,8 @@ export function buildMessage(
       );
     }
   }
+
+  if (coverage) lines.push("", `<i>${escapeHtml(coverage)}</i>`);
 
   lines.push(`\n<a href="${PAGES_URL}">Web UI</a>  ·  <a href="${PAGES_URL}/feed.xml">RSS</a>`);
   return lines.join("\n");
@@ -583,6 +588,16 @@ async function main(): Promise<void> {
     }
   }
 
+  const coveragePath = path.join("digests", date, "coverage.json");
+  let coverage: string | null = null;
+  if (fs.existsSync(coveragePath)) {
+    try {
+      coverage = coverageLineOf(JSON.parse(fs.readFileSync(coveragePath, "utf-8")));
+    } catch {
+      console.log("[notify] Failed to parse coverage.json — sending without what was checked.");
+    }
+  }
+
   let comingUp: ComingUpEntry[] | null = null;
   const comingUpPath = path.join("digests", date, "coming-up.json");
   if (fs.existsSync(comingUpPath)) {
@@ -610,7 +625,7 @@ async function main(): Promise<void> {
 
   const text =
     (daily && buildDailyMessage(date, daily, reports, undefined, banner, issueUrl)) ||
-    buildMessage(date, reports, undefined, highlights, comingUp, banner);
+    buildMessage(date, reports, undefined, highlights, comingUp, banner, coverage);
 
   console.log(`[notify] Sending Telegram message for ${date} (${reports.length} reports)…`);
   await sendTelegram(text);

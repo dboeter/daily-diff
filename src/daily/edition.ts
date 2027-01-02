@@ -6,6 +6,7 @@ import { buildDaily } from "./digest.ts";
 import { type DiscussedStory, linkTarget, linkedUrls } from "./entries.ts";
 import { weeklyOpening } from "./opening.ts";
 import type { ComingUpEntry } from "../reports/coming-up.ts";
+import { type Coverage, withCoverage } from "../reports/coverage.ts";
 import type { WeekStory } from "../spotted/pool.ts";
 
 // Match the two published days checked for event repeats.
@@ -59,6 +60,7 @@ export async function publishDaily(
     /** The past week's most voted stories (`weekTalk`). */
     discussed: WeekStory[];
     reader: string;
+    coverage: Coverage;
   },
 ): Promise<void> {
   const { reports, comingUp, banner, weekly } = day;
@@ -85,8 +87,9 @@ export async function publishDaily(
   saveFile(JSON.stringify(edition.trace, null, 2), date, "daily.json");
   // RSS and Markdown readers get the same alert as the site. Notifications
   // replace this block with the alerts for their audience.
-  const markdown = banner
+  const article = banner
     ? edition.markdown.replace(/^# .+/, (title) => title + "\n\n" + banner)
     : edition.markdown;
+  const markdown = withCoverage(article, day.coverage);
   console.log(`  Saved ${saveFile(markdown, date, "daily.md")}`);
 }
