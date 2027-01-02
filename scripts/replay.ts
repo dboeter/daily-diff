@@ -19,7 +19,7 @@
  *   bodies of that day's existing issues (DIGEST_REPO, GITHUB_TOKEN). It commits nothing, unless
  *   `--push`: then it commits the day folder and the site files and pushes them before it edits an
  *   issue, so a failed push never leaves the issues ahead of the repo (the replay workflow).
- *   `--notify` then sends Telegram and Teams again (`pnpm notify`).
+ *   `--notify` then sends Telegram and Teams again (`pnpm notify --again`).
  */
 
 import { execFileSync, spawn, spawnSync } from "node:child_process";
@@ -298,7 +298,7 @@ async function main(): Promise<void> {
   } finally {
     git(root, "worktree", "remove", "--force", wt);
   }
-  if (args.notify) execFileSync("pnpm", ["notify"], { cwd: root, stdio: "inherit" });
+  if (args.notify) execFileSync("pnpm", ["notify", "--again"], { cwd: root, stdio: "inherit" });
 }
 
 // Imported by its test: run only as the script.

@@ -21,8 +21,9 @@ import {
   reportFileIds,
   reportIssueTitles,
 } from "../core/strings.ts";
+import { DELIVERY_STATE_FILE, recordDelivery } from "./delivery.ts";
 import { readDaily } from "./manifest.ts";
-import { resolvePagesUrl } from "./notify.ts";
+import { resolvePagesUrl } from "./pages-url.ts";
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -107,6 +108,7 @@ export async function publishIssues(date?: string, digestsDir = "digests"): Prom
       console.log(`[publish-issues] No ${id} issue of ${day}: none opened for an older day`);
     }
   }
+  recordDelivery(day, "issues", "sent", path.join(digestsDir, path.basename(DELIVERY_STATE_FILE)));
 }
 
 // Imported by its test: run only as the script.

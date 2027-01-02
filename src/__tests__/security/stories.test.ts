@@ -93,6 +93,24 @@ describe("judgeSecurityStories decisions", () => {
   });
 });
 
+describe("a claim in a post on a forum or social network", () => {
+  // Nothing in code or in Jev's answer shows who holds the account.
+  it.each([
+    "https://twitter.com/someone/status/1",
+    "https://www.reddit.com/r/claude/comments/1",
+    "https://news.ycombinator.com/item?id=1",
+  ])("is not confirmed, whoever Jev thinks wrote it: %s", async (url) => {
+    const post = { ...story("s354"), url };
+    const judged = await judgeSecurityStories([post], {
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask: recorded,
+    });
+    expect(judged.decisions.get(post.id)).toMatchObject({ flagged: true, banner: false, confirmed: false });
+  });
+});
+
 describe("flagDecision and detailDecision", () => {
   it("throw on an unexpected shape, so the call counts as failed", () => {
     const a = RECORDED["s354"]!.answers;
@@ -110,6 +128,28 @@ describe("flagDecision and detailDecision", () => {
       confirmed: true,
       about: null,
     });
+  });
+
+  const claimedBy = (probabilities: Record<string, number>): DetailAnswers => ({
+    ...RECORDED["s354"]!.answers,
+    severity: { score: 1.46 },
+    claim_by: { choice: "vendor_or_researcher", confidence: 0.43, probabilities },
+    about: { choice: "ai_lab", confidence: 0.97, probabilities: { ai_lab: 0.98 } },
+  });
+
+  // The alert of 2026-12-28, on the title of a tweet: "Anthropic engineer confirms putting a trojan in Claude Desktop".
+  it("confirm no claim that is likely one person's, even when another answer is the likeliest", () => {
+    const tweet = { vendor_or_researcher: 0.57, press: 0.03, individual: 0.32, unclear: 0.08 };
+    expect(detailDecision(claimedBy(tweet))).toEqual({ banner: false, confirmed: false, about: "ai_lab" });
+  });
+
+  it("confirm a claim split between the vendor and the press (Mistral's breach, 2026-12-29)", () => {
+    expect(detailDecision(claimedBy({ vendor_or_researcher: 0.41, press: 0.59 }))).toMatchObject({
+      banner: true,
+      confirmed: true,
+    });
+    expect(detailDecision(claimedBy({ vendor_or_researcher: 0.6, press: 0.05 })).confirmed).toBe(true);
+    expect(detailDecision(claimedBy({ vendor_or_researcher: 0.6, press: 0.04 })).confirmed).toBe(false);
   });
 
   it("throw on an `about` that is no known choice", () => {
@@ -242,6 +282,8 @@ describe("unconfirmedStories", () => {
       "hn:broken": entry({} as FlagAnswers),
     };
     expect([...unconfirmedStories({ items })]).toEqual(["hn:one", "hn:open"]);
+    const urls: Record<string, string> = { "hn:press": "https://x.com/someone/status/1" };
+    expect([...unconfirmedStories({ items }, (id) => urls[id])]).toEqual(["hn:press", "hn:one", "hn:open"]);
     expect(unconfirmedStories(null).size).toBe(0);
   });
 });

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { missingDeliveries } from "../../cli/delivery.ts";
 import { dayIssues, publishIssues } from "../../cli/publish-issues.ts";
 import { DAILY_EDITION, reportIssueTitle } from "../../core/strings.ts";
 
@@ -88,6 +89,16 @@ describe("publishIssues", () => {
     const writes = stubGitHub([reportIssueTitle("ai-agents", NEWEST)]);
     await publishIssues(NEWEST, digests);
     expect(writes).toEqual([`PATCH /repos/owner/repo/issues/1 Agents of ${NEWEST}`]);
+  });
+
+  it("records the day once every issue is there, and not after a failed request", async () => {
+    const state = path.join(digests, "delivery-state.json");
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("no", { status: 403 }));
+    await expect(publishIssues(NEWEST, digests)).rejects.toThrow();
+    expect(missingDeliveries(NEWEST, state)).toContain("issues");
+    stubGitHub([]);
+    await publishIssues(NEWEST, digests);
+    expect(missingDeliveries(NEWEST, state)).not.toContain("issues");
   });
 
   it("edits an older day's issue", async () => {

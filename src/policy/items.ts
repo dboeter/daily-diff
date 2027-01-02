@@ -75,6 +75,8 @@ export interface PolicyData extends NewItems<
   readerProfile: string;
   /** The Commission items left out as copies of an item reported or fetched under another id. */
   sameItems?: SameItem[];
+  /** Per source, the items fetched; null for a source that failed. */
+  counts?: Record<string, number | null>;
 }
 
 export const POLICY_STATE_FILE = path.join("digests", "policy-state.json");
@@ -309,5 +311,6 @@ export async function fetchPolicyData(
     deadlines: upcomingDeadlines(data.nextState.deadlines ?? {}, config.calendar, dateStr),
     readerProfile: config.readerProfile,
     sameItems,
+    counts: fetched,
   };
 }

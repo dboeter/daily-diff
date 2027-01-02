@@ -6,12 +6,20 @@ import { buildDaily } from "./digest.ts";
 import { type DiscussedStory, linkTarget, linkedUrls } from "./entries.ts";
 import { weeklyOpening } from "./opening.ts";
 import type { ComingUpEntry } from "../reports/coming-up.ts";
+import { type Coverage, isCoverageLine, withCoverage } from "../reports/coverage.ts";
 import type { WeekStory } from "../spotted/pool.ts";
 
 // Match the two published days checked for event repeats.
 const HISTORY_DAYS = 2;
 /** The days a story of the past week can have been told on (`weekTalk`). */
 const WEEK_DAYS = 7;
+
+/** An edition without its coverage line, which tells an editor nothing about what was covered. */
+const withoutCoverage = (article: string): string =>
+  article
+    .split("\n")
+    .filter((line) => !isCoverageLine(line))
+    .join("\n");
 
 /** Read the last published editions, using page highlights when an article is missing. */
 export function recentCoverage(date: string, dir = "digests", days = HISTORY_DAYS): string[] {
@@ -25,7 +33,7 @@ export function recentCoverage(date: string, dir = "digests", days = HISTORY_DAY
         const file = path.join(dir, day, name);
         if (!fs.existsSync(file)) continue;
         try {
-          const article = fs.readFileSync(file, "utf8").trim();
+          const article = withoutCoverage(fs.readFileSync(file, "utf8")).trim();
           if (article) return [day + "\n" + article];
         } catch {
           console.warn(`  [daily] Could not read ${file}`);
@@ -59,6 +67,7 @@ export async function publishDaily(
     /** The past week's most voted stories (`weekTalk`). */
     discussed: WeekStory[];
     reader: string;
+    coverage: Coverage;
   },
 ): Promise<void> {
   const { reports, comingUp, banner, weekly } = day;
@@ -85,8 +94,9 @@ export async function publishDaily(
   saveFile(JSON.stringify(edition.trace, null, 2), date, "daily.json");
   // RSS and Markdown readers get the same alert as the site. Notifications
   // replace this block with the alerts for their audience.
-  const markdown = banner
+  const article = banner
     ? edition.markdown.replace(/^# .+/, (title) => title + "\n\n" + banner)
     : edition.markdown;
+  const markdown = withCoverage(article, day.coverage);
   console.log(`  Saved ${saveFile(markdown, date, "daily.md")}`);
 }

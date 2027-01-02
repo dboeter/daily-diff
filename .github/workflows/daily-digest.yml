@@ -18,6 +18,14 @@ on:
         description: "Also generate the weekly Trends page — e.g. to redo a missed Monday"
         type: boolean
         default: false
+      deliver_only:
+        description: "Build nothing: deliver the newest saved digest to what it has not reached"
+        type: boolean
+        default: false
+      send_again:
+        description: "Send Telegram and Teams also when they already got the day"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -38,32 +46,38 @@ jobs:
   guard:
     runs-on: ubuntu-latest
     outputs:
-      should_run: ${{ steps.check.outputs.should_run }}
+      should_build: ${{ steps.check.outputs.should_build }}
 
     steps:
-      - name: Skip a scheduled run when today's digest already exists
+      # Whether to build only: the deliver job runs either way, and does what the day still lacks.
+      - name: Build nothing when today's digest already exists
         id: check
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ "${{ inputs.deliver_only }}" = "true" ]; then
+            echo "Asked to deliver only."
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [ "${{ github.event_name }}" != "schedule" ]; then
-            echo "Event is ${{ github.event_name }} — manual runs always proceed."
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            echo "Event is ${{ github.event_name }} — manual runs always build."
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # UTC date, matching the digests/YYYY-MM-DD/ folder produced by toUtcDateStr
           DATE=$(date -u +%Y-%m-%d)
           if gh api "repos/${{ github.repository }}/contents/digests/$DATE" --silent 2>/dev/null; then
-            echo "digests/$DATE is already committed — a manual run covered today. Skipping."
-            echo "should_run=false" >> "$GITHUB_OUTPUT"
+            echo "digests/$DATE is already committed — a manual run covered today."
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
           else
-            echo "No digests/$DATE yet — proceeding."
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            echo "No digests/$DATE yet — building."
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
           fi
 
   digest:
     needs: guard
-    if: needs.guard.outputs.should_run == 'true'
+    if: needs.guard.outputs.should_build == 'true'
     runs-on: ubuntu-latest
     # Web content fetching adds ~60-120 s of HTTP requests on incremental runs;
     # the first-ever run (fetching 50 articles) may need up to 20 min.
@@ -150,18 +164,6 @@ jobs:
           DIGEST_RECORD: digest-recording.json.gz
         run: pnpm start
 
-      # Never blocks publishing: a failed upload only loses that day's comparison data.
-      - name: Upload LLM prompts
-        if: ${{ !cancelled() }}
-        continue-on-error: true
-        uses: actions/upload-artifact@v7
-        with:
-          name: llm-prompts-${{ github.run_id }}
-          path: llm-capture/
-          retention-days: 30
-          if-no-files-found: ignore
-          overwrite: true
-
       # The UTC day the run built, from the recording: a date read before or after the run can fall on
       # the other side of midnight, and the replay rejects an artifact whose name differs from it.
       - name: Recorded date
@@ -171,37 +173,43 @@ jobs:
           f=digest-recording.json.gz
           [ -f "$f" ] && echo "date=$(zcat "$f" | jq -r .date)" >> "$GITHUB_OUTPUT" || true
 
-      # A second net under src/core/recording.ts, which stores no request header: an artifact of a
-      # public repo cannot be taken back, so a recording holding any secret's value is deleted.
+      # A second net under src/core/recording.ts and captureCall: an artifact of a public repo cannot be taken
+      # back, so a file that holds any secret's value, and a captured call that is not known to be public, is
+      # deleted (src/cli/check-artifacts.ts). When the check itself fails, nothing is uploaded.
       # Credentials only: ANTHROPIC_BASE_URL is an endpoint that public issues quote (2026-12-11's
       # recording was deleted for it), and the recorder never records the LLM hosts.
-      - name: Check the network recording for secrets
+      - name: Check the artifacts for secrets
+        id: artifacts
         if: ${{ !cancelled() }}
+        continue-on-error: true
         env:
-          S1: ${{ secrets.GITHUB_TOKEN }}
-          S2: ${{ env.OPENCODE_API_KEY }}
-          S3: ${{ secrets.ANTHROPIC_API_KEY }}
-          S4: ${{ secrets.TYPESAFE_API_KEY }}
-          S5: ${{ secrets.PLURAL_API_KEY }}
-          S6: ${{ secrets.USA_GOV_API_KEY }}
-          S7: ${{ secrets.AGENTMAIL_API_KEY }}
-          S8: ${{ secrets.OPENROUTER_API_KEY }}
-        run: |
-          f=digest-recording.json.gz
-          [ -f "$f" ] || exit 0
-          for v in "$S1" "$S2" "$S3" "$S4" "$S5" "$S6" "$S7" "$S8"; do
-            if [ -n "$v" ] && zcat "$f" | grep -qF -- "$v"; then
-              echo "::error::The network recording holds a secret's value: deleted, not uploaded"
-              rm "$f"
-              exit 0
-            fi
-          done
+          SECRET_GITHUB: ${{ secrets.GITHUB_TOKEN }}
+          SECRET_OPENCODE: ${{ env.OPENCODE_API_KEY }}
+          SECRET_ANTHROPIC: ${{ secrets.ANTHROPIC_API_KEY }}
+          SECRET_TYPESAFE: ${{ secrets.TYPESAFE_API_KEY }}
+          SECRET_PLURAL: ${{ secrets.PLURAL_API_KEY }}
+          SECRET_USA_GOV: ${{ secrets.USA_GOV_API_KEY }}
+          SECRET_AGENTMAIL: ${{ secrets.AGENTMAIL_API_KEY }}
+          SECRET_OPENROUTER: ${{ secrets.OPENROUTER_API_KEY }}
+        run: pnpm exec tsx src/cli/check-artifacts.ts --prompts llm-capture digest-recording.json.gz
+
+      # Never blocks publishing: a failed upload only loses that day's comparison data.
+      - name: Upload LLM prompts
+        if: ${{ !cancelled() && steps.artifacts.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: llm-prompts-${{ github.run_id }}
+          path: llm-capture/
+          retention-days: 30
+          if-no-files-found: ignore
+          overwrite: true
 
       # Named by the UTC date, which the replay looks it up by. The repo is public, so anyone signed
       # in can download it: src/core/recording.ts keeps secrets and the maintainer's mail out of it.
       # 90 days is GitHub's maximum. Never blocks publishing.
       - name: Upload network recording
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.artifacts.outcome == 'success' }}
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
@@ -236,7 +244,37 @@ jobs:
           fi
           git push
 
-      # After the push, so the issues never show a digest the repo does not hold. A re-run edits the
+  # Apart from the build, so a failed destination is repeated from the saved digest: "Re-run failed jobs"
+  # runs this job alone, and so does a run with `deliver_only`. Issues and site are edited in place;
+  # digests/delivery-state.json keeps a message from being sent twice (src/cli/delivery.ts).
+  deliver:
+    needs: [guard, digest]
+    # Not after a failed build: the newest saved digest is then an earlier day's.
+    if: ${{ !cancelled() && needs.guard.result == 'success' && needs.digest.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # The branch as it is now: the commit this run started from is older than the digest.
+          ref: ${{ github.ref_name }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        id: install
+        run: pnpm install --frozen-lockfile
+
+      # From the pushed files, so the issues never show a digest the repo does not hold. A re-run edits the
       # day's issues instead of opening a second set.
       - name: Publish the issues
         id: publish
@@ -245,9 +283,10 @@ jobs:
           DIGEST_REPO: ${{ github.repository }}
         run: pnpm publish-issues
 
-      # Also after a failed issue request: the digest itself is published by the push.
-      - name: Send Telegram notification
-        if: ${{ !cancelled() && steps.push.outcome == 'success' }}
+      # Also after a failed issue request: the digest itself is published by the push. A channel that
+      # already got the day is passed over.
+      - name: Send the messages
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -256,8 +295,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DIGEST_REPO: ${{ github.repository }}
           # PAGES_URL deliberately unset: scheduled runs have no github.event.repository,
-          # so notify.ts derives the URL from GITHUB_REPOSITORY instead.
-        run: pnpm notify
+          # so pages-url.ts derives the URL from GITHUB_REPOSITORY instead.
+        # A re-run keeps the inputs: only the first attempt sends again what was sent.
+        run: pnpm notify ${{ inputs.send_again && github.run_attempt == 1 && '--again' || '' }}
+
+      - name: Record the messages
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: scripts/save-deliveries.sh
 
       # Also after a failed notification, but only with all of today's issues open: after a failed
       # request it would close yesterday's issue of a page that has none today.
@@ -269,10 +313,23 @@ jobs:
         run: pnpm close-stale
 
       # A push made with GITHUB_TOKEN starts no `on: push` workflow, so the site
-      # deploy is started here. Last, and whenever the push succeeded: a failed
+      # deploy is started here. Last, and whatever failed above: a failed
       # start never skips the notifications, nor a failed notification the deploy.
       - name: Deploy the site
-        if: ${{ !cancelled() && steps.push.outcome == 'success' }}
+        id: deploy
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run deploy-site.yml --ref main
+
+      # The start says nothing about the deploy, which runs on its own: the site itself is asked.
+      - name: Wait until the site has the digest
+        if: ${{ !cancelled() && steps.deploy.outcome == 'success' }}
+        run: pnpm delivery site
+
+      # Also after a failure, for the destinations that did get the digest.
+      - name: Record the deliveries
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          pnpm delivery report
+          scripts/save-deliveries.sh

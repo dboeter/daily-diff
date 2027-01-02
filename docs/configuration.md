@@ -67,10 +67,14 @@ Without `DIGEST_FORCE_WEEKLY`, the weekly pages are built on Mondays; Weekly Dif
 2. Run `pnpm manifest`, commit `site/` and push. The push deploys the site.
 3. Run `DIGEST_REPO=dboeter/daily-diff pnpm publish-issues`, which edits the day's issues or opens the missing ones.
 
-A scheduled run skips a day whose folder is already on `main`, and with it that day's messages and issue cleanup: run `DIGEST_REPO=dboeter/daily-diff pnpm notify` (after the issues, since the message links the edition's) and `DIGEST_REPO=dboeter/daily-diff pnpm close-stale` yourself.
+The day's messages and issue cleanup come from the scheduled run, which builds nothing for a day whose folder is on `main` and delivers what is missing. To have them now, run the workflow with **deliver_only**. After a `pnpm notify` of your own, commit `digests/delivery-state.json`, or the next run sends the messages again.
 
 ## Schedule
 
 The workflow cron is `7 0 * * *` (00:07 UTC); GitHub often starts runs 4.5–8 hours late. Report dates, digest folders and the Monday run use the UTC date.
 
-**Actions → Daily Diff → Run workflow** regenerates a day; tick **force_weekly** to build Trends and Weekly Diff too. After a missed Monday, the weekly window reaches back to the previous Trends page (at most 14 days). A scheduled run skips a day whose `digests/YYYY-MM-DD` folder is already committed, so a late run opens no duplicate issues.
+**Actions → Daily Diff → Run workflow** regenerates a day; tick **force_weekly** to build Trends and Weekly Diff too. After a missed Monday, the weekly window reaches back to the previous Trends page (at most 14 days). A scheduled run builds nothing for a day whose `digests/YYYY-MM-DD` folder is already committed, so a late run opens no duplicate issues.
+
+### When a delivery fails
+
+The digest is saved before it is delivered, so no failed delivery needs a new digest. Open the failed run and choose **Re-run failed jobs**: the `deliver` job edits the issues, deploys the site and sends the messages a channel did not get yet. It always delivers the newest digest: re-running an older day's failed job does nothing for that day once the next one is saved. The run page names the day and what it has not reached. **Run workflow** with **deliver_only** does the same for the newest digest without an older run. Tick **send_again** to send Telegram and Teams a day they already got, for example after you built it again.

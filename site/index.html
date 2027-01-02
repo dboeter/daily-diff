@@ -1729,8 +1729,11 @@ async function renderOverview(date) {
     };
   }
 
+  // What the run could not check (src/reports/coverage.ts); an edition has the line in its own text.
+  const coverage = await dayFile(date, 'coverage.json');
+  const checked = typeof coverage?.line === 'string' ? `<p class="hint">${escapeHtml(coverage.line)}</p>` : '';
   const html = `<header class="ov-head"><h1>${escapeHtml(dayLabel(date, true))}</h1>${banner}</header>` +
-    `<div class="ov"><div class="ov-main">${domainSections.join('')}</div>${aside}${talk}</div>`;
+    `<div class="ov"><div class="ov-main">${domainSections.join('')}${checked}</div>${aside}${talk}</div>`;
   return { html };
 }
 

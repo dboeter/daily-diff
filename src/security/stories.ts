@@ -22,7 +22,7 @@ import {
   type RankedBy,
   type VerdictCache,
 } from "../core/jev.ts";
-import { siteOf, type Story } from "../spotted/pool.ts";
+import { isUserPost, siteOf, type Story } from "../spotted/pool.ts";
 import type { AdviceAnswers } from "./advice.ts";
 
 const SCOPE = "an AI tool, an AI model provider or AI service, or a data platform or data tool";
@@ -194,7 +194,14 @@ export const BANNER_MIN_SEVERITY = 1.15;
  * One person's claim is never a banner, however many points it has (maintainer, 2026-11-13: points
  * say a story is popular, not true). The Claude Code email leak (severity 1.92) was a GitHub issue.
  */
-const BANNER_CLAIMS: ReadonlySet<ClaimBy> = new Set(["vendor_or_researcher", "press"]);
+const BACKED_BY: readonly ClaimBy[] = ["vendor_or_researcher", "press"];
+/**
+ * What Jev gives the vendor, a researcher and the press together, under which a claim counts as one person's,
+ * whatever the likeliest single answer. The tweet on a "trojan" in Claude Desktop opened every page of
+ * 2026-12-28 at 0.60; the true alerts of 2026-11-14 to 2027-01-01 have 0.68 or more. On 2027-01-02, after this
+ * was set, a Dev.to post was an alert at 0.54.
+ */
+export const BACKED_MIN = 0.65;
 /**
  * A banner is about AI or data tooling: 3 of the 6 banner-grade events of 2026-11-14 to 12-06 were not.
  * The pilot drops DoorDash's breach and a trend article; Character.ai's auction still passes as an AI
@@ -210,7 +217,8 @@ export interface SecurityDecision {
    */
   banner: boolean | null;
   /**
-   * The claim is the vendor's, a researcher's or the press's. Null when the detail answers are missing
+   * The claim is the vendor's, a researcher's or the press's (BACKED_MIN), on a page of theirs: a post on a
+   * forum or social network confirms nothing (`isUserPost`). Null when the detail answers are missing
    * (not flagged, or its call failed); anything but true shows as not confirmed (`SECURITY.unconfirmed`).
    */
   confirmed: boolean | null;
@@ -232,8 +240,16 @@ export function flagDecision(a: FlagAnswers): { flagged: boolean } {
 const isChoice = (v: unknown, criteria: object): v is string =>
   typeof v === "string" && Object.hasOwn(criteria, v);
 
+/** Whether the vendor, a researcher or the press stands behind a claim, by what Jev gives the three together. */
+function isBacked({ choice, probabilities }: ChoiceAnswer): boolean {
+  // An entry written by hand may have the choice alone.
+  const sum = BACKED_BY.reduce((p, by) => p + (probabilities?.[by] ?? (choice === by ? 1 : 0)), 0);
+  return Math.round(sum * 100) / 100 >= BACKED_MIN;
+}
+
 /**
- * Whether a flagged story is banner-grade; throws on an unexpected shape, so a new call counts as
+ * Whether a flagged story is banner-grade, by its answers alone (`judgeSecurityStories` also looks at its
+ * link); throws on an unexpected shape, so a new call counts as
  * failed (a new answer without `about` fails in `judgeSecurityStories`). A saved entry from before
  * `about` was asked (2026-12-06) has no `about`: it keeps its `confirmed`, gets `about: null` and no
  * banner, so a day Jev is down, or a pinned entry, does not lose it. A banner needs `about`.
@@ -254,7 +270,7 @@ export function detailDecision(a: DetailAnswers): {
   ) {
     return unexpected(a);
   }
-  const confirmed = BANNER_CLAIMS.has(claim as ClaimBy);
+  const confirmed = isBacked(a.claim_by);
   const known = about as About | null;
   return {
     banner: a.severity.score >= BANNER_MIN_SEVERITY && confirmed && known !== null && BANNER_ABOUT.has(known),
@@ -282,8 +298,14 @@ export function saveSecurityVerdicts(cache: SecurityVerdicts, file = SECURITY_VE
   saveItemsFile(cache, file);
 }
 
-/** The stories of saved verdicts that make a security claim nobody but one person backs, or that has no answer yet. */
-export function unconfirmedStories(cache: SecurityVerdicts | null): Set<string> {
+/**
+ * The stories of saved verdicts that make a security claim nobody but one person backs, or that has no
+ * answer yet. `urlOf`: a story's link, as a claim in a post is one person's (`isUserPost`).
+ */
+export function unconfirmedStories(
+  cache: SecurityVerdicts | null,
+  urlOf: (id: string) => string | undefined = () => undefined,
+): Set<string> {
   const items = cache?.items ?? {};
   const holds = (check: () => boolean): boolean => {
     try {
@@ -296,7 +318,9 @@ export function unconfirmedStories(cache: SecurityVerdicts | null): Set<string> 
     Object.entries(items).flatMap(([id, entry]) => {
       const isFlagged = holds(() => flagDecision(entry.answers as FlagAnswers).flagged);
       const detail = items[`${id}#detail`]?.answers as DetailAnswers | undefined;
-      return isFlagged && !(detail && holds(() => detailDecision(detail).confirmed)) ? [id] : [];
+      const isConfirmed =
+        detail && !isUserPost(urlOf(id) ?? "") && holds(() => detailDecision(detail).confirmed);
+      return isFlagged && !isConfirmed ? [id] : [];
     }),
   );
 }
@@ -368,10 +392,11 @@ export async function judgeSecurityStories(
     const f = flag.verdicts.get(s.id);
     if (!f) continue;
     const d = f.flagged ? detail.verdicts.get(detailId(s)) : undefined;
+    const isPost = isUserPost(s.url);
     decisions.set(s.id, {
       flagged: f.flagged,
-      banner: f.flagged ? (d?.banner ?? null) : false,
-      confirmed: d?.confirmed ?? null,
+      banner: f.flagged ? (d ? d.banner && !isPost : null) : false,
+      confirmed: d ? d.confirmed && !isPost : null,
       about: d?.about ?? null,
     });
   }
@@ -437,6 +462,7 @@ export function securityTraceFile(
   return judgment.traceFile(rows, {
     flag_min: FLAG_MIN,
     banner_min_severity: BANNER_MIN_SEVERITY,
+    backed_min: BACKED_MIN,
     flagged: decided.filter((d) => d.flagged).length,
     banner: decided.filter((d) => d.banner).length,
   });

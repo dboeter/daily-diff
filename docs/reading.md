@@ -14,6 +14,8 @@ Topic pages keep concise summaries inline and fold long descriptions behind `Det
 
 ## Latest pages and llms.txt
 
+The last line of the morning edition says how many sources answered and names the ones that did not. A page without news that day is named there too, so a missing page is never a silent failure.
+
 **`latest/<id>.md`** always serves a report's newest edition (e.g. [`latest/data-platforms.md`](https://dboeter.github.io/daily-diff/latest/data-platforms.md)). A specific day is at `digests/YYYY-MM-DD/<id>.md`. When available, `latest/daily.md` holds the newest morning edition and `latest/daily.json` its sources; the newest `highlights.json`, `talked-about.json` and `coming-up.json` are also under `latest/`.
 
 **[llms.txt](https://dboeter.github.io/daily-diff/llms.txt)** lists pages, JSON files, feeds and the MCP server for AI clients in [llms.txt](https://llmstxt.org) format. It sits under `/daily-diff/`, not at the domain root.

@@ -176,6 +176,13 @@ describe("Anthropic's launch pages and changelog", () => {
     sitemap.push("/news/b");
     expect(await run(state, "2026-12-22")).toEqual([site("/news/b")]);
   });
+
+  it("says that the changelog could not be read, and only then", async () => {
+    const fetched = () => fetchSiteContent("anthropic", before("2026-12-21T06:00:00.000Z"), "2026-12-22");
+    expect(await fetched()).not.toHaveProperty("changelogFailed");
+    failing.add("https://claude.com/changelog/rss.xml");
+    expect(await fetched()).toMatchObject({ fetchSuccess: true, changelogFailed: true });
+  });
 });
 
 describe("isMakerPage", () => {

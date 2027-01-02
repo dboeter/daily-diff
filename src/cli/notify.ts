@@ -2,7 +2,8 @@
  * Notifications — reads manifest.json and sends the latest day's edition (daily.md) as a Telegram
  * message and a Teams card. On a day without an edition, Telegram gets links to the reports with
  * their highlights, and Teams the two data pages' highlights. Both carry the day's security banner lines (`highlights.json`'s banner key), Teams only those its readers use.
- * Each channel skips silently if its secrets are not set. An edition ends with the question whether it
+ * Each channel skips silently if its secrets are not set, and a day it already got (`delivery.ts`) unless
+ * run with `--again`. One channel's failure does not keep the message from the other, and fails the run. An edition ends with the question whether it
  * was useful, linked to its GitHub issue (`publish-issues.ts` opens it first), where a reader can react.
  *
  * Env vars:
@@ -36,24 +37,13 @@ import { sleep } from "../core/date.ts";
 import { findIssueUrl } from "../core/github.ts";
 import { FETCH_TIMEOUT_MS } from "../core/http.ts";
 import type { ComingUpEntry } from "../reports/coming-up.ts";
+import { coverageLineOf } from "../reports/coverage.ts";
 import type { ReportHighlights } from "../reports/prompts-pages.ts";
 import { bannerOf, type BannerLine } from "../security/banner.ts";
 import type { About } from "../security/stories.ts";
+import { deliverOnce, type Outcome } from "./delivery.ts";
 import { MANIFEST_FILE, absoluteUrl, readDaily } from "./manifest.ts";
-
-const PAGES_URL_DEFAULT = "https://dboeter.github.io/daily-diff";
-
-export function resolvePagesUrl(override?: string): string {
-  if (override) return override.replace(/\/$/, "");
-  const envUrl = process.env["PAGES_URL"];
-  if (envUrl) return envUrl.replace(/\/$/, "");
-  const ghaRepo = process.env["GITHUB_REPOSITORY"];
-  if (ghaRepo) {
-    const [owner, repo] = ghaRepo.split("/");
-    if (owner && repo) return `https://${owner}.github.io/${repo}`;
-  }
-  return PAGES_URL_DEFAULT;
-}
+import { resolvePagesUrl } from "./pages-url.ts";
 
 function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -292,6 +282,8 @@ export function buildMessage(
   highlights?: ReportHighlights | null,
   comingUp?: ComingUpEntry[] | null,
   banner: BannerLine[] = [],
+  /** What the run could not check (`coverage.json`); an edition has it in its own text. */
+  coverage: string | null = null,
 ): string {
   const PAGES_URL = resolvePagesUrl(pagesUrl);
   const lines: string[] = [`<b>${WORDMARK}</b> · ${date}`];
@@ -323,6 +315,8 @@ export function buildMessage(
       );
     }
   }
+
+  if (coverage) lines.push("", `<i>${escapeHtml(coverage)}</i>`);
 
   lines.push(`\n<a href="${PAGES_URL}">Web UI</a>  ·  <a href="${PAGES_URL}/feed.xml">RSS</a>`);
   return lines.join("\n");
@@ -496,9 +490,8 @@ export function buildTeamsCard(
 
 /**
  * Posts the day's edition, or without one the data pages' card, on a day without data highlights too when it has a banner line to
- * carry: reaching the colleagues is the banner's reason (spec, decided 2026-11-13). Never throws:
- * the reports are already published, so a Teams failure is logged and noted in the step summary,
- * not a failed run.
+ * carry: reaching the colleagues is the banner's reason (spec, decided 2026-11-13). Never throws: a
+ * failure is logged, noted in the step summary and returned, so Telegram still gets its message.
  */
 export async function sendTeams(
   date: string,
@@ -506,9 +499,9 @@ export async function sendTeams(
   banner: BannerLine[] = [],
   daily: string | null = null,
   issueUrl: string | null = null,
-): Promise<void> {
+): Promise<Outcome> {
   const webhookUrl = process.env["TEAMS_WEBHOOK_URL"] ?? "";
-  if (!webhookUrl) return;
+  if (!webhookUrl) return "off";
   const dailyCard = daily ? buildDailyCard(date, daily, undefined, banner, issueUrl) : null;
   if (
     !dailyCard &&
@@ -516,7 +509,7 @@ export async function sendTeams(
     !teamsBanner(banner).length
   ) {
     console.log(`[notify] No data page highlights or banner for ${date} — skipping Teams.`);
-    return;
+    return "off";
   }
   let error: string | null = null;
   try {
@@ -533,13 +526,14 @@ export async function sendTeams(
   }
   if (!error) {
     console.log(`[notify] Teams card sent for ${date}.`);
-    return;
+    return "sent";
   }
   console.error(`[notify] Teams webhook failed — ${error}`);
   const summaryPath = process.env["GITHUB_STEP_SUMMARY"];
   if (summaryPath) {
     fs.appendFileSync(summaryPath, `⚠️ **Teams notification failed** — ${error}\n`, "utf-8");
   }
+  return "failed";
 }
 
 /** The issue of the day's edition; null, and logged, when it cannot be found: the message matters more. */
@@ -583,6 +577,16 @@ async function main(): Promise<void> {
     }
   }
 
+  const coveragePath = path.join("digests", date, "coverage.json");
+  let coverage: string | null = null;
+  if (fs.existsSync(coveragePath)) {
+    try {
+      coverage = coverageLineOf(JSON.parse(fs.readFileSync(coveragePath, "utf-8")));
+    } catch {
+      console.log("[notify] Failed to parse coverage.json — sending without what was checked.");
+    }
+  }
+
   let comingUp: ComingUpEntry[] | null = null;
   const comingUpPath = path.join("digests", date, "coming-up.json");
   if (fs.existsSync(comingUpPath)) {
@@ -596,24 +600,32 @@ async function main(): Promise<void> {
   const daily = readDaily(date);
   const issueUrl = daily ? await feedbackUrl(date) : null;
 
-  // Teams first: it never throws, so a Telegram failure cannot skip it.
-  await sendTeams(date, highlights, banner, daily, issueUrl);
-
-  if (!process.env["TELEGRAM_BOT_TOKEN"]) {
-    console.log("[notify] TELEGRAM_BOT_TOKEN not set — skipping.");
-    return;
-  }
-  if (!process.env["TELEGRAM_CHAT_ID"]) {
-    console.log("[notify] TELEGRAM_CHAT_ID not set — skipping.");
-    return;
-  }
-
-  const text =
-    (daily && buildDailyMessage(date, daily, reports, undefined, banner, issueUrl)) ||
-    buildMessage(date, reports, undefined, highlights, comingUp, banner);
-
-  console.log(`[notify] Sending Telegram message for ${date} (${reports.length} reports)…`);
-  await sendTelegram(text);
+  const again = process.argv.includes("--again");
+  const teams = await deliverOnce(date, "teams", () => sendTeams(date, highlights, banner, daily, issueUrl), {
+    again,
+  });
+  const telegram = await deliverOnce(
+    date,
+    "telegram",
+    async () => {
+      const unset = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"].find((name) => !process.env[name]);
+      if (unset) {
+        console.log(`[notify] ${unset} not set — skipping.`);
+        return "off";
+      }
+      const text =
+        (daily && buildDailyMessage(date, daily, reports, undefined, banner, issueUrl)) ||
+        buildMessage(date, reports, undefined, highlights, comingUp, banner, coverage);
+      console.log(`[notify] Sending Telegram message for ${date} (${reports.length} reports)…`);
+      await sendTelegram(text);
+      return "sent";
+    },
+    { again },
+  );
+  const failed = Object.entries({ teams, telegram }).flatMap(([to, o]) => (o === "failed" ? [to] : []));
+  // A failed run is the only one GitHub offers to repeat.
+  if (failed.length)
+    throw new Error(`not delivered to ${failed.join(" and ")}; run again to repeat only that`);
   console.log("[notify] Done!");
 }
 

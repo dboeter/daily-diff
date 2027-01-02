@@ -1,5 +1,6 @@
 /** Validate the editor's decisions before any entry is sent to the writer. */
 import { DAILY_EDITION, DATA_REPORT } from "../core/strings.ts";
+import { isUserPost } from "../spotted/pool.ts";
 import { PLACE_SEPARATOR, type DailyEntry, type DailySection } from "./entries.ts";
 import {
   MAX_ALERTS,
@@ -61,16 +62,34 @@ function isOldNews(sources: DailyEntry[]): boolean {
   return sources.length < THEME_MIN_TITLES || new Set(sources.map((e) => e.date)).size < 2;
 }
 
+/** Whether an entry is the word of whoever made the change: a notice or the maker's own page. */
+const isMakers = (e: DailyEntry): boolean =>
+  e.basis === "official notice" || e.basis === "company announcement";
+
 /**
- * A group's ids with at most THEME_MAX_TITLES of the week's titles: the editor's first, the last of them one of
- * another day when those are all of one, so the posts told still show a theme.
+ * Whether a group tells the week's posts without the change they respond to, in its maker's words. The
+ * editions of 2026-12-30 and 2027-01-01 each strung three complaints about Anthropic together, and no change
+ * was behind either. A report of today backs none: code cannot tell one from an opinion piece, and on
+ * 2026-12-30 "Why Anthropic is a bad company" was one of them.
+ */
+const isTalkAlone = (sources: DailyEntry[]): boolean => sources.some(isWeekTitle) && !sources.some(isMakers);
+
+/** Whether a story rests on nothing but posts: the week's alone, or a page or issue that is one person's word. */
+export const restsOnPosts = (sources: DailyEntry[]): boolean =>
+  isTalkAlone(sources) || sources.every((e) => e.basis === "user's open issue" || isUserPost(e.url));
+
+/**
+ * A group's ids with at most THEME_MAX_TITLES of the week's titles: the editor's first, with the one that
+ * backs the theme, and one of another day when those are all of one, so the posts told still show a theme.
  */
 function withinThemeLimit(ids: number[], sources: DailyEntry[]): number[] {
   const titles = ids.flatMap((id) => sources.find((e) => e.id === id && isWeekTitle(e)) ?? []);
   const kept = titles.slice(0, THEME_MAX_TITLES);
+  const backing = sources.some((e) => !isWeekTitle(e) && isMakers(e)) ? undefined : titles.find(isMakers);
+  if (backing && !kept.includes(backing)) kept.splice(-1, 1, backing);
   const day = kept[0]?.date;
-  const other = titles.slice(THEME_MAX_TITLES).find((e) => e.date !== day);
-  if (other && kept.every((e) => e.date === day)) kept.splice(-1, 1, other);
+  const other = titles.find((e) => !kept.includes(e) && e.date !== day);
+  if (other && kept.every((e) => e.date === day)) kept.splice(kept.at(-1) === backing ? -2 : -1, 1, other);
   const over = new Set(titles.filter((e) => !kept.includes(e)).map((e) => e.id));
   return ids.filter((id) => !over.has(id));
 }
@@ -112,6 +131,7 @@ function assignment(raw: unknown, entries: DailyEntry[], used: Set<number>): Ass
   if (!subject || !audience || !reason) return "missing subject, audience or reason";
   if (ids.length > 1 && !connection) return "missing connection";
   if (isOldNews(sources)) return "titles of an earlier day alone";
+  if (isTalkAlone(sources)) return "posts without a source that backs them";
   const decision = {
     ids: withinThemeLimit(ids, sources),
     subject,

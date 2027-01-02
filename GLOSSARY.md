@@ -78,11 +78,11 @@ A digest generator for data & AI, in two equal halves: it turns releases, vendor
 
 **Trending**: an item in the weekly Trends page's agent, data or Hugging Face tables two weeks in a row or more. Only Hugging Face shows 🔥. _Avoid_: Hot, popular.
 
-**Security Marker**: 🔓 before a story's title: Jev flagged it as a security or privacy event in an AI tool, AI provider or data tool. A Security Advisory carries it too. Unconfirmed claims also read "Not confirmed by the vendor, a researcher or the press" and make no Highlight. _Avoid_: Alert, warning.
+**Security Marker**: 🔓 before a story's title: Jev flagged it as a security or privacy event in an AI tool, AI provider or data tool. A Security Advisory carries it too. Unconfirmed claims also read "Not confirmed by the vendor, a researcher or the press" and make no Highlight: claims that are likely one person's, and every claim in a post on a forum or social network. _Avoid_: Alert, warning.
 
 **Security Advisory**: a published flaw of high or critical severity in a package of the data stack (`data.advisories` in `config.yml`), from GitHub's advisory database. A data page lists it once, in its Security advisories section, with the version to update to. _Avoid_: Vulnerability, Security event (that is a community story).
 
-**Security Banner**: 🚨 lines above Highlights on every page published that day and at the top of the Overview, one per severe security event: Jev severity ≥ 1.15, claimed by vendor, researcher or press, and about an AI lab, another AI tool/service or a data platform/tool. Code-written, shown once the day its story is first seen; several stories on one event are one line. Under it stands its **advice**: the source's own sentences on who is affected and what to do about the event. _Avoid_: Alert, Security section.
+**Security Banner**: 🚨 lines above Highlights on every page published that day and at the top of the Overview, one per severe security event: Jev severity ≥ 1.15, a confirmed claim (by vendor, researcher or press, on a page of theirs), and about an AI lab, another AI tool/service or a data platform/tool. Code-written, shown once the day its story is first seen; several stories on one event are one line. Under it stands its **advice**: the source's own sentences on who is affected and what to do about the event. _Avoid_: Alert, Security section.
 
 **Established Repo**: a repo that is not New; only Established Repos appear in the agent category tables. Data tables also take New repos with enough stars.
 

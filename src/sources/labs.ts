@@ -62,6 +62,8 @@ export interface LabsFetchResult {
   totalDiscovered: number;
   /** False when the fetch threw (a sub-sitemap that fails is skipped on its own). */
   fetchSuccess: boolean;
+  /** The site's posts were read, its changelog was not. */
+  changelogFailed?: boolean;
   /** The URLs an earlier run of the day listed and this one does not, as it could not read them. */
   missed: string[];
 }
@@ -565,7 +567,11 @@ async function readPosts(site: LabSite, urls: DiscoveredUrl[]): Promise<LabPost[
  * run. On first sight only the entries since the last run are new. Never throws: the site's other posts
  * do not depend on it.
  */
-async function changelogPosts(state: SiteState, newToday: ReadonlySet<string>): Promise<LabPost[]> {
+async function changelogPosts(
+  state: SiteState,
+  newToday: ReadonlySet<string>,
+): Promise<{ posts: LabPost[]; changelogFailed: boolean }> {
+  let changelogFailed = false;
   const since = isFirstSight(state.seenUrls, isChangelogEntry) ? state.lastChecked : "";
   const posts: LabPost[] = [];
   try {
@@ -587,9 +593,10 @@ async function changelogPosts(state: SiteState, newToday: ReadonlySet<string>): 
     }
   } catch (err) {
     console.error(`  [labs/anthropic] changelog failed: ${err}`);
+    changelogFailed = true;
   }
   console.log(`  [labs/anthropic] Changelog: ${posts.length} entries for developers and administrators`);
-  return posts;
+  return { posts, changelogFailed };
 }
 
 async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Promise<LabsFetchResult> {
@@ -633,7 +640,8 @@ async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Prom
   );
 
   const items = await readPosts(site, toFetch);
-  if (cfg.readsChangelog && !isFirstRun) items.push(...(await changelogPosts(siteState, newToday)));
+  const changelog = cfg.readsChangelog && !isFirstRun ? await changelogPosts(siteState, newToday) : null;
+  if (changelog) items.push(...changelog.posts);
   const listed = new Set(items.map(({ url }) => url));
   const missed = [...newToday].filter((url) => !listed.has(url));
 
@@ -656,6 +664,7 @@ async function fetchSite(site: LabSite, state: LabsState, dateStr: string): Prom
     newItems: items,
     totalDiscovered: allDiscovered.length,
     fetchSuccess: true,
+    ...(changelog?.changelogFailed ? { changelogFailed: true } : {}),
     missed,
   };
 }

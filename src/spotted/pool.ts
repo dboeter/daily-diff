@@ -66,6 +66,56 @@ export const siteOf = (url: string): string => {
   }
 };
 
+/** Forums and social networks: whatever a page there says, it is the word of the account that posted it. */
+const POST_SITES = [
+  "bsky.app",
+  "dev.to",
+  "discord.com",
+  "facebook.com",
+  "lemmy.world",
+  "lesswrong.com",
+  "linkedin.com",
+  "lobste.rs",
+  "news.ycombinator.com",
+  "nitter.net",
+  "reddit.com",
+  "stackoverflow.com",
+  "threads.com",
+  "threads.net",
+  "tiktok.com",
+  "twitter.com",
+  "x.com",
+  "xcancel.com",
+  "youtu.be",
+  "youtube.com",
+];
+/** A product's forum: what stands there is its users' word, on the vendor's own domain. */
+const FORUM_HOST = /^(?:community|discourse|discuss|forums?)\./;
+/** An issue or discussion of a repository, which anyone can open. Its advisories are the maintainers'. */
+const REPO_SITES = new Set(["github.com", "gitlab.com", "huggingface.co"]);
+const REPO_POST = /\/(?:issues|discussions)\/\d+/;
+/** A short post of a Substack account; its publication is a site of its own. */
+const SUBSTACK_NOTE = /^\/@[^/]+\/note\//;
+/** A Mastodon post: any host, with the account in the path ("/@user/114…"). */
+const FEDIVERSE_POST = /^\/@[^/]+\/\d+\/?$/;
+
+/**
+ * Whether a link is a post on a forum or social network, where no one vouches for what an account says. A
+ * page on someone's own site or publication is none: Jev judges who speaks there.
+ */
+export function isUserPost(url: string): boolean {
+  const site = siteOf(url);
+  if (!site) return false;
+  const { pathname } = new URL(url);
+  return (
+    POST_SITES.some((s) => site === s || site.endsWith(`.${s}`)) ||
+    FORUM_HOST.test(site) ||
+    (REPO_SITES.has(site) && REPO_POST.test(pathname)) ||
+    (site === "substack.com" && SUBSTACK_NOTE.test(pathname)) ||
+    FEDIVERSE_POST.test(pathname)
+  );
+}
+
 /**
  * A story's link as a dedupe key: no scheme, `www.`, trailing slash or `utm_*`
  * parameters, host lowercased, and no fragment unless it is a route (`#/…`,

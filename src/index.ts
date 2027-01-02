@@ -159,6 +159,7 @@ import {
 import { buildComingUp } from "./reports/coming-up.ts";
 import { buildCandidates, candidatesFile } from "./reports/candidates.ts";
 import { publishDaily } from "./daily/edition.ts";
+import { buildCoverage, missingPages, sourceChecks } from "./reports/coverage.ts";
 import { lastTrendsDate, loadWeek } from "./weekly/week.ts";
 import { fetchHfData, type HfData } from "./sources/huggingface.ts";
 import { fetchDevtoData, type DevtoData } from "./sources/devto.ts";
@@ -211,7 +212,7 @@ import {
   type DataPageId,
   type SectionKey,
 } from "./core/config.ts";
-import { resolvePagesUrl } from "./cli/notify.ts";
+import { resolvePagesUrl } from "./cli/pages-url.ts";
 import { daysBefore, toUtcDateStr, toUtcStr, isWeeklyRun, weekSince } from "./core/date.ts";
 import { pinClock } from "./core/clock.ts";
 import { installFetchLog } from "./core/recording.ts";
@@ -287,6 +288,7 @@ async function fetchProject(
   tags: { state: TagReleasesState; now: Date },
   weekSince?: Date,
 ): Promise<ProjectFetch> {
+  let issuesFailed = false;
   try {
     const releaseFetch =
       cfg.releases === "tags"
@@ -303,6 +305,7 @@ async function fetchProject(
       // A failed hot-issue fetch must not discard the releases.
       fetchHotIssues(cfg.repo, since, hot).catch((err): HotIssue[] => {
         console.error(`  [${cfg.id}] hot issues fetch failed: ${err}`);
+        issuesFailed = true;
         return [];
       }),
     ]);
@@ -319,6 +322,7 @@ async function fetchProject(
       previews,
       prereleaseCount: releases.length - stable.length - previews.length,
       hotIssues,
+      ...(issuesFailed ? { issuesFailed } : {}),
       ...(weekSince ? { weekReleases: recent.filter((r) => !isPrerelease(r)) } : {}),
     };
   } catch (err) {
@@ -351,6 +355,7 @@ async function fetchAllData(
   vendorData: VendorData;
   /** The new advisories for the packages of `data.advisories`, shown before or not. */
   advisories: Advisory[];
+  advisoriesRead: boolean;
   /** The community feeds' posts of the last 7 days (`data.community`). */
   communityData: { posts: CommunityPost[]; fetchSuccess: boolean; counts: Record<string, number | null> };
   hfData: HfData;
@@ -377,7 +382,7 @@ async function fetchAllData(
     arxivData,
     policyData,
     vendorData,
-    { advisories },
+    { advisories, fetchSuccess: advisoriesRead },
     communityData,
     hfData,
     devtoData,
@@ -421,6 +426,7 @@ async function fetchAllData(
     policyData,
     vendorData,
     advisories,
+    advisoriesRead,
     communityData,
     hfData,
     devtoData,
@@ -500,6 +506,7 @@ async function main(): Promise<void> {
     policyData: fetchedPolicy,
     vendorData: fetchedVendor,
     advisories,
+    advisoriesRead,
     communityData,
     hfData,
     devtoData,
@@ -595,8 +602,10 @@ async function main(): Promise<void> {
   const carried = carriedStories(spottedLog, stories, dateStr);
   // A story on an event a page showed on an earlier day leaves the pool before news matching, so
   // a repeat is neither project news nor Spotted. Today's repeats are removed after selection.
+  const securityVerdicts = loadSecurityVerdicts();
   const shownRepeats = await dropShownRepeats(freshStories([...stories, ...carried], spottedLog, dateStr), {
     log: spottedLog,
+    claims: unconfirmedStories(securityVerdicts, (id) => spottedLog.items[id]?.url),
     earlierLines: earlierDays,
     apiKey: process.env["TYPESAFE_API_KEY"],
     cache: lineCheck.nextCache,
@@ -608,7 +617,7 @@ async function main(): Promise<void> {
   // banner-grade one is a banner line too (.scratch/security-section/spec.md).
   const security = await judgeSecurityStories(fresh, {
     apiKey: process.env["TYPESAFE_API_KEY"],
-    cache: loadSecurityVerdicts(),
+    cache: securityVerdicts,
     dateStr,
   });
   for (const s of fresh) {
@@ -1389,6 +1398,34 @@ async function main(): Promise<void> {
   });
   console.log(`  Saved ${saveFile(candidatesFile(candidates), dateStr, "candidates.json")}`);
 
+  const coverage = buildCoverage(
+    sourceChecks({
+      projects: [
+        { page: "ai-agents", fetches: [...agentFetches, ...toolingFetches] },
+        ...DATA_SECTION_KEYS.map((key, i) => ({
+          page: DATA_PAGE_OF_SECTION[key],
+          fetches: dataFetches[i] ?? [],
+        })),
+      ],
+      labs: labsResults,
+      hasCatalog: modelCatalog !== null,
+      stories: {
+        hn: hnData.fetchSuccess,
+        lobsters: lobstersData.fetchSuccess,
+        devto: devtoData.fetchSuccess,
+      },
+      policy: policyData,
+      vendor: vendorData,
+      community: { counts: communityData.counts, pageOf: (feed) => feedPage.get(feed) ?? "data-stack" },
+      advisoriesRead,
+      // Without Jev no story is flagged, which reads as a day without an alert.
+      securityJudged: security.rankedBy === "jev",
+    }),
+    missingPages(savedIds, { hasPolicyItems: policyData.items.length > 0 }),
+  );
+  console.log(`  [coverage] ${coverage.line}`);
+  console.log(`  Saved ${saveFile(JSON.stringify(coverage, null, 2), dateStr, "coverage.json")}`);
+
   const bannerMarkdown = renderBanner(alerts.lines);
   // Weekly Diff: the week's article, from the saved days since `since` and today's pages and candidates,
   // which are in memory only. After the health gate and by another provider: no outcome of it
@@ -1450,9 +1487,10 @@ async function main(): Promise<void> {
       loggedStories,
       dateStr,
       (id) => spottedVerdicts?.items[id]?.answers.topic.choice,
-      unconfirmedStories(alerts.nextCache),
+      unconfirmedStories(alerts.nextCache, (id) => loggedStories.items[id]?.url),
     ),
     reader: CONFIG.policy.readerProfile,
+    coverage,
   });
   console.log(`  Saved ${saveFile(llmTraceFile(), dateStr, "llm-trace.json")}`);
 

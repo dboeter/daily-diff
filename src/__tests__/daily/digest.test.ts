@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { callLlm, markLlmFallback } = vi.hoisted(() => ({
@@ -8,8 +9,8 @@ vi.mock("../../core/llm.ts", () => ({ callLlm, markLlmFallback, LLM_TOKENS_LISTI
 
 import { buildDaily, type DailyInput } from "../../daily/digest.ts";
 import { composeEdition, parseAnswer } from "../../daily/article.ts";
-import { readPlan } from "../../daily/editor.ts";
-import { dailyEntries, plainText } from "../../daily/entries.ts";
+import { type EditorialPlan, readPlan } from "../../daily/editor.ts";
+import { type DailyEntry, dailyEntries, plainText } from "../../daily/entries.ts";
 import { SECURITY } from "../../core/strings.ts";
 import { renderBanner } from "../../security/banner.ts";
 
@@ -684,7 +685,14 @@ describe("a theme over several days", () => {
     section: "ai" as const,
     ...over,
   });
-  const WEEK = [talk(1, "2026-12-10"), talk(2, "2026-12-11"), talk(3, "2026-12-11"), talk(4, "2026-12-13")];
+  /** The maker's own page on what the posts are about. */
+  const NOTICE = "https://claude.com/changelog/limits";
+  const WEEK = [
+    talk(1, "2026-12-10"),
+    talk(2, "2026-12-11"),
+    talk(3, "2026-12-11"),
+    talk(4, "2026-12-13", { url: NOTICE }),
+  ];
   const weekEntries = () =>
     dailyEntries(DATE, PAGES, [], WEEK).filter((e) => e.place === "Discussed this week");
 
@@ -719,7 +727,7 @@ describe("a theme over several days", () => {
     ]);
   });
 
-  it("takes them as one story from three titles over two days, or with an entry of today, never alone", async () => {
+  it("takes them as one story with the maker's page or a notice of today, never as posts or reports alone", async () => {
     const [one, two, three, four] = weekEntries().map((e) => e.id);
     const theme = (ids: (number | undefined)[]) => ({
       ...assignment(ids.filter((id) => id !== undefined)),
@@ -733,8 +741,61 @@ describe("a theme over several days", () => {
     };
     expect(await planOf([theme([one])])).toBe(false);
     expect(await planOf([theme([one, two])])).toBe(false);
+    expect(await planOf([theme([one, two, three])])).toBe(false);
     expect(await planOf([theme([one, two, four])])).toBe(true);
-    expect(await planOf([theme([three, idOf("Go binaries")])])).toBe(true);
+    const notice = dailyEntries(DATE, PAGES, [], WEEK).find((e) => e.basis === "official notice")?.id;
+    expect(await planOf([theme([three, notice])])).toBe(true);
+    // A report of today is told alone: code cannot tell it from an opinion piece.
+    expect(await planOf([theme([three, idOf("Go binaries")])])).toBe(false);
+    // One user's issue is one more complaint.
+    expect(await planOf([theme([one, two, three, idOf("Claude Code #116934")])])).toBe(false);
+  });
+
+  it("counts a post of today as no source, and says why the group is left out", () => {
+    const page = agents.replace("https://blog.example/go", "https://x.com/someone/status/1");
+    const entries = dailyEntries(DATE, { "ai-agents": page }, [], WEEK);
+    const ids = entries.filter((e) => /Backlash [123]|Go binaries/.test(e.title)).map((e) => e.id);
+    expect(ids).toHaveLength(4);
+    const group = { ...assignment(ids), connection: "Posts against new limits" };
+    const plan = readPlan(JSON.stringify({ stories: [group] }), entries);
+    expect(plan?.lead).toBeNull();
+    expect(plan?.excluded).toContainEqual({ id: ids[0], reason: "posts without a source that backs them" });
+  });
+
+  // The "Past week" stories as the editor planned them: 29 December had Anthropic's own changelog entry.
+  it.each([
+    ["2026-12-29", true],
+    ["2026-12-30", false],
+    ["2027-01-01", false],
+  ])("judges the theme of %s by its sources", (date, isTold) => {
+    const read = (file: string): unknown =>
+      JSON.parse(fs.readFileSync(`digests/${date}/${file}`, "utf8")) as unknown;
+    const { entries } = read("daily.json") as { entries: DailyEntry[] };
+    const plan = read("editorial-plan.json") as EditorialPlan;
+    const isTitle = (id: number) => entries.find((e) => e.id === id)?.place === "Discussed this week";
+    const theme = [...(plan.lead ? [plan.lead] : []), ...plan.stories].find((s) => s.ids.every(isTitle));
+    expect(theme?.ids).toHaveLength(3);
+    expect(readPlan(JSON.stringify({ stories: [theme] }), entries)?.lead?.ids).toEqual(
+      isTold ? theme?.ids : undefined,
+    );
+  });
+
+  it("does not take an opinion piece of today for the change behind a theme", () => {
+    const { entries } = JSON.parse(fs.readFileSync("digests/2026-12-30/daily.json", "utf8")) as {
+      entries: DailyEntry[];
+    };
+    const isWeek = (e: DailyEntry) => e.place === "Discussed this week";
+    const titles = entries.filter(isWeek).slice(0, 2);
+    const opinion = entries.find((e) => !isWeek(e) && e.title === "Why Anthropic is a bad company");
+    const notice = entries.find((e) => !isWeek(e) && e.basis === "official notice");
+    const lead = (backing: DailyEntry | undefined) => {
+      const ids = [...titles, backing].flatMap((e) => e?.id ?? []);
+      expect(ids).toHaveLength(3);
+      const group = { ...assignment(ids), connection: "Posts about one maker" };
+      return readPlan(JSON.stringify({ stories: [group] }), entries)?.lead;
+    };
+    expect(lead(opinion)).toBeNull();
+    expect(lead(notice)?.ids).toHaveLength(3);
   });
 
   // On 2026-12-28 a story strung seven links to posts of 21 to 26 December together, as if of that day.
@@ -760,15 +821,25 @@ describe("a theme over several days", () => {
     expect(edition?.plan.lead?.ids).toEqual(kept);
     expect(edition?.plan.excluded).toContainEqual({ id: two, reason: "over theme limit" });
     expect(callLlm.mock.calls[1]?.[0]).not.toContain("Backlash 2");
-    expect(edition?.markdown).toContain(
-      "# Developers object\n\n**Past week:** They [object](https://posts.example/4).",
-    );
+    expect(edition?.markdown).toContain(`# Developers object\n\n**Past week:** They [object](${NOTICE}).`);
     expect(edition?.markdown).toContain("\n\nA masking function is in beta.");
+  });
+
+  it("keeps the source that backs the posts among the three, whatever its place", () => {
+    const entries = dailyEntries(DATE, PAGES, [], WEEK);
+    const ids = entries.filter((e) => e.place === "Discussed this week").map((e) => e.id);
+    const planned = (order: number[]) =>
+      readPlan(JSON.stringify({ stories: [{ ...assignment(order), connection: "New limits" }] }), entries)
+        ?.lead?.ids;
+    const [one, two, three, notice] = ids as [number, number, number, number];
+    expect(planned([one, two, three, notice])).toEqual([one, two, notice]);
+    expect(planned([two, three, notice, one])).toEqual([two, three, notice]);
   });
 
   it("keeps a post of another day among the three, and lets no later story take the ones left out", async () => {
     const discussed = [
-      ...[1, 2, 3].map((n) => talk(n, "2026-12-10")),
+      talk(1, "2026-12-10", { url: NOTICE }),
+      ...[2, 3].map((n) => talk(n, "2026-12-10")),
       ...[4, 5].map((n) => talk(n, "2026-12-12")),
     ];
     const [one, two, three, four, five] = dailyEntries(DATE, PAGES, [], discussed)
@@ -980,6 +1051,34 @@ describe("the limit per vendor", () => {
   });
 });
 
+describe("an action told as a story", () => {
+  const limited = platforms.replace(
+    "Rotate the tokens. The old tokens expire.",
+    "Rotate the tokens. The old tokens expire. Service principals on Runtime 19 and above need no change.",
+  );
+  const told = async (text: string) => {
+    const pages = { ...PAGES, "data-platforms": limited };
+    const id = entriesOf(pages).find((e) => e.title === "Old tokens")?.id ?? 0;
+    answerWith({ stories: [story(text, [id], "attention")] });
+    return buildDaily(input({ pages }));
+  };
+
+  it("gets the exception its writer left out, in the source's words", async () => {
+    const edition = await told("Admins must rotate the tokens, which expire.");
+    expect(edition?.markdown).toContain(
+      "Admins must rotate the tokens, which expire. Service principals on Runtime 19 and above need no change.",
+    );
+    expect(edition?.trace).toMatchObject({
+      stories: [{ limits: ["Service principals on Runtime 19 and above need no change"] }],
+    });
+  });
+
+  it("is left as it is when it tells the exception", async () => {
+    const edition = await told("Rotate the tokens, except for service principals on Runtime 19 and up.");
+    expect(edition?.markdown).not.toContain("need no change");
+  });
+});
+
 describe("the calendar", () => {
   const dated = (title: string, over: object = {}) => ({
     date: "2026-12-18",
@@ -1017,6 +1116,40 @@ describe("the calendar", () => {
     const labelled = "Recommended: rotate these tokens before February 25, 2027: they expire on that day.";
     expect(await calendarOf([dated("OpenSharing tokens", { action: labelled })])).toContain(
       "): Rotate these tokens before February 25, 2027.",
+    );
+  });
+
+  // The edition of 2027-01-01 told everyone to rename the key.
+  it("never gives a step without whom it does not concern", async () => {
+    const action =
+      "Rename the `text` or `path` row key in each JSONL input line to `content` before January 31, 2027. " +
+      "The AI Functions Asynchronous API will no longer accept `text` for `ai_classify` and `ai_extract` or " +
+      "`path` for `ai_parse_document`, though `ai_parse_document` batches reading a volume directory need no changes.";
+    expect(await calendarOf([dated("AI Functions row keys", { action })])).toBe(
+      "**18 December:** [AI Functions row keys](https://dates.example/21): Rename the `text` or `path` row key " +
+        "in each JSONL input line to `content` before January 31, 2027. `ai_parse_document` batches reading a " +
+        "volume directory need no changes.\n",
+    );
+  });
+
+  it("gives the link alone when the step and its limits are too long for a line", async () => {
+    const action = `Rotate the tokens: only for accounts created before 1 May, ${"with a rather long list of conditions ".repeat(7)}.`;
+    expect(await calendarOf([dated("Old tokens", { action })])).toBe(
+      "**18 December:** [Old tokens](https://dates.example/10).\n",
+    );
+  });
+
+  it("keeps two actions of one day apart when one has a limit", async () => {
+    const rows = [
+      dated("Tokens", {
+        action: "Rotate the tokens. Accounts on the free tier do not need to: they are unaffected.",
+      }),
+      dated("Endpoint", { action: "Move to v2." }),
+    ];
+    expect(await calendarOf(rows)).toBe(
+      "**18 December:** [Tokens](https://dates.example/6): Rotate the tokens. " +
+        "Accounts on the free tier do not need to: they are unaffected. " +
+        "[Endpoint](https://dates.example/8): Move to v2.\n",
     );
   });
 

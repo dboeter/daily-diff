@@ -94,6 +94,12 @@ Four days of `candidates.json` (11-07 to 11-10, the file exists since 11-07), a 
 - **A banner on a day without a data report** sends the Teams post on its own, since reaching the colleagues is the reason for the banner. It does not publish a page that was skipped; it shows on the Overview and on the pages that exist.
 - **No points signal, and no allegation shown as fact.** Points say a story is popular, not that it is true. A banner needs a claim by the vendor, a researcher or the press. A flagged story that is one person's claim (`claim_by: individual`) is never written as an incident: its marked row reads "Not confirmed by the vendor, a researcher or the press", written by code, and it makes no Highlight (built 2026-11-14; the wording is also true when the source is unclear or Jev gave no answer). The email leak (1,612 points) stays a marked row.
 
+## Changed on 2027-01-02
+
+- **Who is likeliest is not enough.** On 2026-12-28 a banner opened every page on the title of a tweet, "Anthropic engineer confirms putting a trojan in Claude Desktop": Jev gave the vendor or a researcher 0.57, one person 0.32. A claim is now confirmed when the vendor, a researcher and the press together get 0.65 or more (`BACKED_MIN`), and never when the link is a post on a forum or social network (`isUserPost`), as nothing shows who holds the account.
+- Over the 51 flagged stories with saved answers from 2026-11-14 to 2027-01-01 this takes away that banner and no other, and one marker reads "Not confirmed" that did not (the HDCP story of 12-13, 0.64). The lowest true banner has 0.68.
+- **A claim hides nothing.** A later story is no repeat of an unconfirmed claim (`dropShownRepeats`), so the vendor's or the press's own report still gets its row and its banner.
+
 ## Deferred
 
 - **Page of a flagged story no project took.** Deferred until it happens in a nightly run (the spike's Fireworks stories were such a case, before the marker existed). Until then such a story goes where today's selection puts it, and the security trace shows it (`flagged: true`, `placed: null` with its `dropped_reason`). The step 5 check of a week of traces looks for it. The proposal when it happens: the page of its best page topic, with no topic bar; a story routed to no page goes to "Also talked about".

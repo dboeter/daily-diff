@@ -6,11 +6,21 @@ import { publishDaily, recentCoverage } from "../../daily/edition.ts";
 
 import { buildDaily } from "../../daily/digest.ts";
 import { saveFile } from "../../core/llm.ts";
+import { buildCoverage } from "../../reports/coverage.ts";
 
 vi.mock("../../daily/digest.ts", () => ({ buildDaily: vi.fn() }));
 vi.mock("../../core/llm.ts", () => ({ saveFile: vi.fn() }));
 
-const NOTHING = { reports: [], comingUp: [], banner: "", weekly: null, discussed: [], reader: "A reader." };
+const NOTHING = {
+  reports: [],
+  comingUp: [],
+  banner: "",
+  weekly: null,
+  discussed: [],
+  reader: "A reader.",
+  coverage: buildCoverage([{ name: "EUR-Lex", page: "policy", ok: false }], []),
+};
+const CHECKED = "*0 of 1 sources answered. Not checked: EUR-Lex (Data & AI Policy).*";
 
 it("uses the last two published days across gaps, preferring the article and excluding today's rerun", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "daily-history-"));
@@ -21,7 +31,8 @@ it("uses the last two published days across gaps, preferring the article and exc
       fs.mkdirSync(folder);
       fs.writeFileSync(path.join(folder, "highlights.json"), "{}");
     }
-    fs.writeFileSync(path.join(dir, "2026-12-13", "daily.md"), "Yesterday");
+    // The coverage line says nothing about what an edition told.
+    fs.writeFileSync(path.join(dir, "2026-12-13", "daily.md"), `Yesterday\n\n${CHECKED}\n`);
     expect(recentCoverage("2026-12-15", dir)).toEqual(["2026-12-11\n{}", "2026-12-13\nYesterday"]);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
@@ -53,7 +64,7 @@ it("discards a stale edition when the writer fails, keeping the topic pages", as
   expect(saveFile).not.toHaveBeenCalled();
 });
 
-it("puts the security banner under the headline for Markdown and RSS readers", async () => {
+it("puts the security banner under the headline and what was checked at the end", async () => {
   vi.spyOn(fs, "rmSync").mockImplementation(() => {});
   vi.mocked(buildDaily).mockResolvedValueOnce({
     markdown: "# Headline\n\nArticle",
@@ -66,7 +77,11 @@ it("puts the security banner under the headline for Markdown and RSS readers", a
     "2026-12-15",
     "editorial-plan.json",
   );
-  expect(saveFile).toHaveBeenCalledWith("# Headline\n\n> 🚨 Alert\n\nArticle", "2026-12-15", "daily.md");
+  expect(saveFile).toHaveBeenCalledWith(
+    `# Headline\n\n> 🚨 Alert\n\nArticle\n\n${CHECKED}\n`,
+    "2026-12-15",
+    "daily.md",
+  );
   expect(saveFile).toHaveBeenCalledWith(JSON.stringify({ words: 2 }, null, 2), "2026-12-15", "daily.json");
 });
 

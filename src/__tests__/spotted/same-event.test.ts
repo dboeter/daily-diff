@@ -6,6 +6,7 @@ import {
   dropSameDayNewsRepeats,
   dropSameDayRepeats,
   dropShownRepeats,
+  storyLine,
   rankFresh,
   repeatDecision,
   type SameEventVerdicts,
@@ -94,6 +95,41 @@ describe("dropShownRepeats: the 2026-11-01 pool against earlier days", () => {
       ]);
     }
     expect(check.nextCache!.items["devto:4945893"]!.fingerprint).toMatch(/^[0-9a-f]{8}$/);
+  });
+
+  it("compares with no security claim that one person made, so a report that confirms it stays", async () => {
+    const ask = vi.fn(truth);
+    // The Dev.to follow-up of that event, as an outlet's report: a post would confirm nothing.
+    const report = (s: Story) => (s.source === "devto" ? { ...s, url: "https://outlet.example/report" } : s);
+    const check = await dropShownRepeats(day.pool.map(report), {
+      log,
+      claims: new Set(["hn:50300683"]),
+      earlierLines: [{ ...storyLine(byId(TOP)), id: "hn:50300683", day: "2026-10-31" }],
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask: withPairAnswer(ask),
+    });
+    expect(check.repeats).toEqual([]);
+    expect(ask).not.toHaveBeenCalled();
+  });
+
+  it("still drops another post that repeats an unconfirmed claim", async () => {
+    const top = byId(TOP);
+    const post = { ...top, id: "hn:post", url: "https://www.reddit.com/r/x/comments/1/claim" };
+    const check = await dropShownRepeats([post], {
+      log: { items: {} },
+      claims: new Set(["hn:claim"]),
+      earlierLines: [{ ...storyLine(top), id: "hn:claim", day: "2026-10-31" }],
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask: withPairAnswer(async () => ({
+        model: "jev-test",
+        answers: choice("same_event_no_development", "item_1"),
+      })),
+    });
+    expect(check.repeats.map((s) => s.id)).toEqual(["hn:post"]);
   });
 
   it("compares with stories shown within SPOTTED_MAX_AGE_DAYS, not today, 8 days ago or a copy of its own link", async () => {
