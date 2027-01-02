@@ -503,11 +503,13 @@ export interface SameEventCheck {
  * Before news matching: each fresh story against the stories a page showed on an earlier day within
  * SPOTTED_MAX_AGE_DAYS (a follow-up is still returned days later) and `earlierLines`, the other
  * lines of the last two published days (`earlierDayLines`). Not today's: a same-day re-run shows
- * them again. A story with nothing similar to compare is not asked.
+ * them again. A story with nothing similar to compare is not asked. Nothing is a repeat of one of
+ * `claims`, the security claims only one person made: the report that confirms one is news, and lost as a
+ * repeat its alert would never show.
  */
 export async function dropShownRepeats(
   fresh: Story[],
-  opts: JudgeOpts & { log: SpottedLog; earlierLines?: Earlier[] },
+  opts: JudgeOpts & { log: SpottedLog; earlierLines?: Earlier[]; claims?: ReadonlySet<string> },
 ): Promise<SameEventCheck & { kept: Story[] }> {
   const from = daysBefore(opts.dateStr, SPOTTED_MAX_AGE_DAYS);
   const shown = Object.entries(opts.log.items)
@@ -528,7 +530,9 @@ export async function dropShownRepeats(
     .sort((a, b) => b.day!.localeCompare(a.day!) || a.title.localeCompare(b.title));
   // A story both lists hold is the log's: it reaches back further.
   const ids = new Set(shown.map((e) => e.id));
-  const candidates = [...shown, ...(opts.earlierLines ?? []).filter((l) => !ids.has(l.id))];
+  const candidates = [...shown, ...(opts.earlierLines ?? []).filter((l) => !ids.has(l.id))].filter(
+    (l) => !opts.claims?.has(l.id),
+  );
   const lines = fresh.map((s) => storyLine(s));
   const corpus = corpusOf([...lines, ...candidates]);
   const asked = lines

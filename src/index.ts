@@ -595,8 +595,10 @@ async function main(): Promise<void> {
   const carried = carriedStories(spottedLog, stories, dateStr);
   // A story on an event a page showed on an earlier day leaves the pool before news matching, so
   // a repeat is neither project news nor Spotted. Today's repeats are removed after selection.
+  const securityVerdicts = loadSecurityVerdicts();
   const shownRepeats = await dropShownRepeats(freshStories([...stories, ...carried], spottedLog, dateStr), {
     log: spottedLog,
+    claims: unconfirmedStories(securityVerdicts, (id) => spottedLog.items[id]?.url),
     earlierLines: earlierDays,
     apiKey: process.env["TYPESAFE_API_KEY"],
     cache: lineCheck.nextCache,
@@ -608,7 +610,7 @@ async function main(): Promise<void> {
   // banner-grade one is a banner line too (.scratch/security-section/spec.md).
   const security = await judgeSecurityStories(fresh, {
     apiKey: process.env["TYPESAFE_API_KEY"],
-    cache: loadSecurityVerdicts(),
+    cache: securityVerdicts,
     dateStr,
   });
   for (const s of fresh) {
@@ -1450,7 +1452,7 @@ async function main(): Promise<void> {
       loggedStories,
       dateStr,
       (id) => spottedVerdicts?.items[id]?.answers.topic.choice,
-      unconfirmedStories(alerts.nextCache),
+      unconfirmedStories(alerts.nextCache, (id) => loggedStories.items[id]?.url),
     ),
     reader: CONFIG.policy.readerProfile,
   });

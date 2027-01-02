@@ -66,6 +66,34 @@ export const siteOf = (url: string): string => {
   }
 };
 
+/** Forums and social networks: whatever a page there says, it is the word of the account that posted it. */
+const POST_SITES = [
+  "bsky.app",
+  "facebook.com",
+  "linkedin.com",
+  "lobste.rs",
+  "news.ycombinator.com",
+  "reddit.com",
+  "threads.com",
+  "threads.net",
+  "tiktok.com",
+  "twitter.com",
+  "x.com",
+  "youtu.be",
+  "youtube.com",
+];
+/** A Mastodon post: any host, with the account in the path ("/@user/114…"). */
+const FEDIVERSE_POST = /^\/@[^/]+\/\d+$/;
+
+/** Whether a link is a post on a forum or social network, where no one vouches for what an account says. */
+export function isUserPost(url: string): boolean {
+  const site = siteOf(url);
+  if (!site) return false;
+  return (
+    POST_SITES.some((s) => site === s || site.endsWith(`.${s}`)) || FEDIVERSE_POST.test(new URL(url).pathname)
+  );
+}
+
 /**
  * A story's link as a dedupe key: no scheme, `www.`, trailing slash or `utm_*`
  * parameters, host lowercased, and no fragment unless it is a route (`#/…`,

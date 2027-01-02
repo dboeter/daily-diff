@@ -6,6 +6,7 @@ import {
   dropSameDayNewsRepeats,
   dropSameDayRepeats,
   dropShownRepeats,
+  storyLine,
   rankFresh,
   repeatDecision,
   type SameEventVerdicts,
@@ -94,6 +95,21 @@ describe("dropShownRepeats: the 2026-11-01 pool against earlier days", () => {
       ]);
     }
     expect(check.nextCache!.items["devto:4945893"]!.fingerprint).toMatch(/^[0-9a-f]{8}$/);
+  });
+
+  it("compares with no security claim that one person made, so a report that confirms it stays", async () => {
+    const ask = vi.fn(truth);
+    const check = await dropShownRepeats(day.pool, {
+      log,
+      claims: new Set(["hn:50300683"]),
+      earlierLines: [{ ...storyLine(byId(TOP)), id: "hn:50300683", day: "2026-10-31" }],
+      apiKey: "k",
+      cache: { items: {} },
+      dateStr: DATE,
+      ask: withPairAnswer(ask),
+    });
+    expect(check.repeats).toEqual([]);
+    expect(ask).not.toHaveBeenCalled();
   });
 
   it("compares with stories shown within SPOTTED_MAX_AGE_DAYS, not today, 8 days ago or a copy of its own link", async () => {
