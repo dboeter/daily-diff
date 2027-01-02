@@ -332,6 +332,7 @@ describe("the web UI's search", () => {
       ]),
     );
     expect(context.lines!(two).map((l) => l.text)).not.toContain(">");
+    expect(context.lines!(two).filter((l) => /(First|Second) breach/.test(l.text))).toHaveLength(2);
   });
 
   it("finds the banner line of an older file, under the meta line's rule", () => {

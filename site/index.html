@@ -117,7 +117,7 @@
     a:hover { text-decoration-color: var(--link); }
     :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
     /* A heading that code moved the focus to (a new page, a contents jump) shows no ring. */
-    h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus, h4[tabindex="-1"]:focus, mark.found:focus { outline: none; }
+    .banner[tabindex="-1"]:focus, .ov-banner[tabindex="-1"]:focus, h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus, h4[tabindex="-1"]:focus, mark.found:focus { outline: none; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     /* The first Tab stop: past the navigation, to the page. Shown only while focused. */
     #skipBtn {
@@ -1797,7 +1797,7 @@ document.getElementById('content').addEventListener('click', (e) => {
   }
   if (e.target.closest('.pager-top')) {
     window.scrollTo(0, 0);
-    focusHeading(document.querySelector('#content h1'));
+    focusHeading(pageStart());
   }
 });
 
@@ -2422,10 +2422,14 @@ function focusHeading(h) {
   h.tabIndex = -1;
   h.focus({ preventScroll: true });
 }
-// The heading is at the top of the page: go there, so the focus is not on something out of view.
+/** Where reading a page starts: the security banner above its title, else the title. */
+function pageStart() {
+  return document.querySelector('#content .banner, #content .ov-banner') ?? document.querySelector('#content h1');
+}
+// The page's start is at the top: go there, so the focus is not on something out of view.
 document.getElementById('skipBtn').onclick = () => {
   window.scrollTo(0, 0);
-  focusHeading(document.querySelector('#content h1'));
+  focusHeading(pageStart());
 };
 
 // The entry a route names (#date/report/entry), for the report it opens: shown once it is on screen.
@@ -2452,7 +2456,7 @@ async function loadReport(date, report, push = true, entry = null) {
   // This load's number. A reply is used only while it is the newest load: the key alone cannot
   // tell two loads of one page apart (open A, open B, open A again while the first A is slow).
   const load = ++loadCount;
-  // After the first page, the focus follows the reader to the new page's heading.
+  // After the first page, the focus follows the reader to the new page's start.
   const moveFocus = load > 1;
   syncShell(date, report);
   window.scrollTo(0, 0);
@@ -2482,7 +2486,7 @@ async function loadReport(date, report, push = true, entry = null) {
       if (isDailyView(date, report)) presentDaily(md, date);
       addToc(md);
     }
-    if (moveFocus) focusHeading(document.querySelector('#content h1'));
+    if (moveFocus) focusHeading(pageStart());
     // Read before findOnPage clears it: a search match on this page keeps the focus.
     const finding = pendingFind?.key === key;
     if (report) findOnPage();

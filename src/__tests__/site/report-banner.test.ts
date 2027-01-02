@@ -40,3 +40,18 @@ it.each([
   // The title loses its date, and the report bar and the meta line leave the top.
   expect(root.querySelector("h1")?.textContent).toBe("AI Agents");
 });
+
+it.each([
+  [
+    "a report's banner",
+    '<div class="md"><blockquote class="banner">🚨</blockquote><h1>T</h1></div>',
+    "BLOCKQUOTE",
+  ],
+  ["the Overview's banner", '<div class="overview"><ul class="ov-banner"></ul><h1>T</h1></div>', "UL"],
+  ["the title without a banner", '<div class="md"><h1>T</h1></div>', "H1"],
+])("starts the keyboard focus at %s", (_what, content, tag) => {
+  document.body.innerHTML = `<main id="content">${content}</main>`;
+  const fn = /\nfunction pageStart\(\) \{[\s\S]*?\n\}\n/.exec(html)![0];
+  const start = runInNewContext(`${fn}\npageStart`, { document }) as () => Element | null;
+  expect(start()?.tagName).toBe(tag);
+});
