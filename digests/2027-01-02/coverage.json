@@ -1,0 +1,29 @@
+{
+  "line": "99 of 101 sources answered. Not checked: European Parliament, Commission mail (Data & AI Policy). Nothing new: Data Platforms, Data Stack. Nothing new in the sources that answered: Data & AI Policy.",
+  "answered": 99,
+  "total": 101,
+  "failed": [
+    {
+      "name": "European Parliament",
+      "page": "policy"
+    },
+    {
+      "name": "Commission mail",
+      "page": "policy"
+    }
+  ],
+  "missing": [
+    {
+      "id": "data-platforms",
+      "reason": "quiet"
+    },
+    {
+      "id": "data-stack",
+      "reason": "quiet"
+    },
+    {
+      "id": "policy",
+      "reason": "quiet"
+    }
+  ]
+}

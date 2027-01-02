@@ -1,118 +1,122 @@
 {
   "lead": {
     "ids": [
-      5
+      10
     ],
-    "subject": "Hermes Agent defaults to local speech-to-text, adds agent marketplace",
-    "audience": "Hermes Agent users, including self-hosted setups previously using the Nous speech subscription",
-    "reason": "Official default-behavior change with the widest immediate effect among today's changes.",
+    "subject": "River-1 Base reaches OpenRouter as completion-only model",
+    "audience": "AI engineers evaluating open-weight models through hosted APIs",
+    "reason": "Hosted availability is a material follow-up to prior coverage and clarifies the base-only constraint.",
     "section": "ai"
   },
   "stories": [],
   "excluded": [
     {
       "id": 1,
-      "reason": "Isolated promo-credit timing complaint; cutoff already passed and EU impact is limited."
+      "reason": "Unconfirmed promotional-credit complaint; the reported expiry has already passed."
     },
     {
       "id": 2,
-      "reason": "Routine shell-policy and argument fixes in a niche coding extension."
+      "reason": "Routine shell-policy patch for a niche coding agent."
     },
     {
       "id": 3,
-      "reason": "Routine stream-retry and websocket cleanup fixes."
+      "reason": "Narrow memory and websocket optimization in a niche agent."
     },
     {
       "id": 4,
-      "reason": "Niche runtime migration and sign-in reliability patch."
+      "reason": "Narrow sign-in bug fixes in jcode."
+    },
+    {
+      "id": 5,
+      "reason": "Small-tool marketplace and speech-default change with limited reach."
     },
     {
       "id": 6,
-      "reason": "Niche installer and budget-warning fixes."
+      "reason": "Narrow installer and cost-warning fix; exposed budget limitation is not a new change."
     },
     {
       "id": 7,
-      "reason": "General AI-lock-in discussion; no concrete capability or constraint."
+      "reason": "Ask HN opinion on vendor lock-in, not a confirmed change."
     },
     {
       "id": 8,
-      "reason": "Year-in-review commentary; no new work change."
+      "reason": "Annual review and commentary, not news."
     },
     {
       "id": 9,
-      "reason": "Opinion post about code maps; no event."
-    },
-    {
-      "id": 10,
-      "reason": "Provider listing for a raw base model; the model was covered before and use is narrow."
+      "reason": "Opinion-style warning without a confirmed operational change."
     },
     {
       "id": 11,
-      "reason": "Niche 3D-generation research result."
+      "reason": "3D-generation research release is too niche for the primary audience."
     },
     {
       "id": 12,
-      "reason": "Single personal-account support complaint; no broad work impact."
+      "reason": "Unconfirmed account-management complaint."
     },
     {
       "id": 13,
-      "reason": "Speculative fictional-prompt observation; no concrete release or obligation."
+      "reason": "Fictional setup and commentary, not a confirmed capability change."
     },
     {
       "id": 14,
-      "reason": "Early preprint on a narrow voice component; no immediate platform change."
+      "reason": "Early paper for a narrow edge voice use case, with no established operational change."
     },
     {
       "id": 15,
-      "reason": "Preprint claim with caveated comparisons; no concrete release or deadline."
+      "reason": "Small preprint whose main comparison is not statistically significant."
     },
     {
       "id": 16,
-      "reason": "Benchmark score alone with no direct work consequence."
+      "reason": "Standalone benchmark score without sufficient availability or capability detail."
     },
     {
       "id": 17,
-      "reason": "Discussed-this-week item already represented by the prior edition's Codex telemetry story."
+      "reason": "Weekly title only; repeats prior Codex coverage without a new official notice."
     },
     {
       "id": 18,
-      "reason": "Single discussed-this-week item; old and only a benchmark."
+      "reason": "Weekly title only; no maker page or official announcement."
     },
     {
       "id": 19,
-      "reason": "Educational explainer, not a change."
+      "reason": "Explainer, not a change."
     },
     {
       "id": 20,
-      "reason": "Discussed title only; broad Anthropic criticism was already summarized and lacks a concrete new event."
+      "reason": "Weekly title only, with no confirmed change."
     },
     {
       "id": 21,
-      "reason": "Off-topic creative demo."
+      "reason": "Weekly novelty item with no practical consequence."
     },
     {
       "id": 22,
-      "reason": "Old discussed response; no new capability or constraint."
+      "reason": "Weekly title only and complaint-style."
     },
     {
       "id": 23,
-      "reason": "Old discussed opinion; not a concrete new development."
+      "reason": "Weekly title only and opinion."
     },
     {
       "id": 24,
-      "reason": "Discussed marketplace/list item, not a distinct change."
+      "reason": "Weekly title only; no confirmed new capability relevant to the audience."
     },
     {
       "id": 25,
-      "reason": "Consumer PlayStation policy outside EU practitioner work focus and a lone discussed item."
+      "reason": "Weekly title only; no official notice today and outside core work concerns."
     },
     {
       "id": 26,
-      "reason": "Novelty agent demo with no work consequence."
+      "reason": "Weekly novelty item with no workplace consequence."
     },
     {
       "id": 27,
-      "reason": "California consumer right outside EU practitioner focus and a lone discussed item."
+      "reason": "Weekly title only and a California policy outside the Netherlands/EU audience."
+    },
+    {
+      "id": 28,
+      "reason": "Weekly title only; no maker page or official announcement."
     }
   ]
 }
