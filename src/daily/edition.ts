@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { saveFile } from "../core/llm.ts";
+import { withBanner } from "../security/banner.ts";
 import { WEEKLY_REPORT_IDS, type ReportId } from "../core/strings.ts";
 import { buildDaily } from "./digest.ts";
 import { type DiscussedStory, linkTarget, linkedUrls } from "./entries.ts";
@@ -94,9 +95,6 @@ export async function publishDaily(
   saveFile(JSON.stringify(edition.trace, null, 2), date, "daily.json");
   // RSS and Markdown readers get the same alert as the site. Notifications
   // replace this block with the alerts for their audience.
-  const article = banner
-    ? edition.markdown.replace(/^# .+/, (title) => title + "\n\n" + banner)
-    : edition.markdown;
-  const markdown = withCoverage(article, day.coverage);
+  const markdown = withCoverage(withBanner(edition.markdown, banner), day.coverage);
   console.log(`  Saved ${saveFile(markdown, date, "daily.md")}`);
 }

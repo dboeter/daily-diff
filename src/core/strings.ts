@@ -347,7 +347,7 @@ export const SECURITY = {
   unconfirmed: "*Not confirmed by the vendor, a researcher or the press.* ",
   /** Ends such a story's title in `talked-about.json`. */
   unconfirmedTitle: " (not confirmed)",
-  /** Opens each line of the banner above Highlights (`src/security/banner.ts`): not the row's 🔓, nor the Data page's ⚠️. */
+  /** Opens each line of the banner above a page's title (`src/security/banner.ts`): not the row's 🔓, nor the Data page's ⚠️. */
   bannerMarker: "🚨 ",
   /** What the weekly source calls the banner, as the place that showed a story. */
   bannerHeading: "Security banner",

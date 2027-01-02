@@ -321,7 +321,8 @@ export function readDaily(date: string, digestsDir = DIGESTS_DIR): string | null
   if (!fs.existsSync(file)) return null;
   const markdown = fs.readFileSync(file, "utf-8");
   const tokens = marked.lexer(markdown);
-  const title = tokens[0];
+  // The security banner stands above the title (`withBanner`).
+  const title = tokens.find((t) => t.type !== "blockquote" && t.type !== "space");
   return title?.type === "heading" && title.depth === 1 && tokens.some((t) => t.type === "paragraph")
     ? markdown
     : null;

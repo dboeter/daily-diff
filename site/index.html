@@ -332,6 +332,7 @@
     /* The security banner (SECURITY.bannerMarker lines, src/security/banner.ts): the one red block,
        its text at full contrast. */
     .md blockquote.banner, .ov-banner { border: 1px solid var(--alert); border-left-width: 4px; background: var(--alert-bg); color: var(--text); padding: 8px 16px; border-radius: 0 6px 6px 0; }
+    .md blockquote.banner { margin: 0 0 24px; }
     .md blockquote.banner p { margin-bottom: 4px; }
     .md blockquote.banner p:last-child { margin-bottom: 0; }
     /* Above the Overview's header, so the alert does not read as part of the headline. */
@@ -475,6 +476,8 @@
     .md.article { font-family: var(--serif); font-size: 18px; line-height: 1.7; }
     .md.article p { margin-bottom: 18px; }
     .md.article h1, .md.article h2, .md.article h3, .md.article dl.report-end { font-family: var(--sans); }
+    /* The lede follows the title without a heading. */
+    .md.article h1 { margin-bottom: 16px; }
     .md.article h2 { margin-top: 40px; }
 
     /* The end of a report: the way on, for a reader whose page list has scrolled away. */
@@ -915,7 +918,9 @@ function searchLines(md, report) {
   // name in bold), meta line (a quote) or rule. findOnPage looks in none of those, nor in a later h1.
   const isTitle = (line) => /^# /.test(line);
   const isBar = (line) => /^\s*\[/.test(line) && !line.replace(/\[[^\]]*\]\([^)]*\)|\*\*[^*]*\*\*|[\s·|]/g, '');
-  // A quote after the rule is the body's: the security banner (src/security/banner.ts).
+  // The security banner (src/security/banner.ts) is the body's: above the title, or after the rule in an
+  // older file.
+  const banner = [];
   let start = 0;
   let ruled = false;
   while (start < lines.length) {
@@ -923,9 +928,10 @@ function searchLines(md, report) {
     const rule = /^---\s*$/.test(line);
     if (!(!line.trim() || rule || (!ruled && (isTitle(line) || isBar(line) || /^>/.test(line))))) break;
     if (rule) ruled = true;
+    if (line.startsWith(`> ${BANNER_MARKER}`)) banner.push(line);
     start++;
   }
-  const body = lines.slice(start);
+  const body = [...banner.flatMap((line) => [line, '']), ...lines.slice(start)];
   // Weekly tool tables also change the text in the archive. Index the same sanitized
   // blocks the reader can see, including rank labels and each source's figures.
   if (report === 'trends' || report === 'ai-trends') {
@@ -2126,8 +2132,11 @@ const BANNER_KEY = 'banner';
 
 function decorateReport(root, date, report) {
   root.classList.add('report');
-  for (const q of root.querySelectorAll(':scope > blockquote')) {
-    if (q.textContent.trim().startsWith(BANNER_MARKER)) q.classList.add('banner');
+  // The security banner goes above the title, where the page data and older files do not have it.
+  const banner = [...root.querySelectorAll(':scope > blockquote')].find((q) => q.textContent.trim().startsWith(BANNER_MARKER));
+  if (banner) {
+    banner.classList.add('banner');
+    root.prepend(banner);
   }
   if (report === ARTICLE_REPORT) root.classList.add('article');
   if (isDailyView(date, report)) root.classList.add('daily');
@@ -2180,8 +2189,8 @@ function decorateReport(root, date, report) {
       });
     }
   }
-  const h1 = root.querySelector(':scope > h1:first-child');
-  if (!h1) return;
+  const h1 = banner ? banner.nextElementSibling : root.firstElementChild;
+  if (h1?.tagName !== 'H1') return;
   const last = h1.lastChild;
   if (last?.nodeType === Node.TEXT_NODE && last.textContent.trimEnd().endsWith(date)) {
     last.textContent = last.textContent.trimEnd().slice(0, -date.length).trimEnd();
