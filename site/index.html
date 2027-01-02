@@ -282,18 +282,14 @@
     .edition { max-width: var(--measure); margin-top: 24px; font-size: 18px; line-height: 1.65; overflow-wrap: break-word; }
     .ov .edition { margin-top: 0; }
     .ov .edition > h2:first-child { margin-top: 0; }
-    .edition p, .edition ul, .edition ol, .edition blockquote:not(.ov-banner) { margin-bottom: 16px; }
+    .edition p, .edition ul, .edition ol, .edition blockquote { margin-bottom: 16px; }
     .edition ul, .edition ol { padding-left: 22px; }
     .edition li + li { margin-top: 6px; }
     .edition h2 { font-size: 21px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; margin: 36px 0 8px; }
     .edition h3 { font-size: 18px; font-weight: 600; margin: 24px 0 6px; }
     .edition strong { font-weight: 600; }
     .edition hr { display: none; }
-    .edition blockquote:not(.ov-banner) { border-left: 2px solid var(--rule); padding-left: 16px; color: var(--muted); }
-    /* The day's first story follows the alert without a heading. */
-    .edition .ov-banner { margin-bottom: 20px; }
-    .edition .ov-banner p { margin-bottom: 4px; }
-    .edition .ov-banner p:last-child { margin-bottom: 0; }
+    .edition blockquote { border-left: 2px solid var(--rule); padding-left: 16px; color: var(--muted); }
     .edition code { font-family: var(--mono); font-size: 0.875em; background: var(--code-bg); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
     .edition .ed-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -8px 0 18px; font-size: 14px; line-height: 1.4; }
     .edition li .ed-links { margin: 4px 0 2px; }
@@ -338,8 +334,9 @@
     .md blockquote.banner, .ov-banner { border: 1px solid var(--alert); border-left-width: 4px; background: var(--alert-bg); color: var(--text); padding: 8px 16px; border-radius: 0 6px 6px 0; }
     .md blockquote.banner p { margin-bottom: 4px; }
     .md blockquote.banner p:last-child { margin-bottom: 0; }
-    .ov-banner { margin-top: 16px; max-width: var(--measure); list-style: none; font-size: 15px; }
-    .ov-banner li + li { margin-top: 4px; }
+    /* Above the Overview's header, so the alert does not read as part of the headline. */
+    .ov-banner { margin-bottom: 24px; max-width: var(--measure); list-style: none; font-size: 15px; }
+    .ov-banner li + li, .ov-banner p + p { margin-top: 4px; }
     .ov-banner .meta { color: var(--muted); }
     /* The page's footer, from the meta line under the H1 (reportFooter): a label column and its values. */
     .md dl.report-end { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 48px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; }
@@ -1512,7 +1509,7 @@ const STORY_SOURCES = { hn: 'Hacker News', lobsters: 'Lobste.rs', devto: 'Dev.to
 // A day without one (the archive, or a run whose edition failed) keeps the overview of highlights.
 const EDITION_FILE = 'daily.md';
 
-/** The edition as `{ title, body, hasBanner }`, the body sanitized HTML, the title empty without a headline; null when the file is missing or has no H1. */
+/** The edition as `{ title, body, banner }`, the body and the security banner sanitized HTML, the title empty without a headline, the banner empty without an alert; null when the file is missing or has no H1. */
 function readEdition(html, date) {
   if (!html) return null;
   const tpl = document.createElement('template');
@@ -1523,12 +1520,16 @@ function readEdition(html, date) {
   h1.remove();
   if (!root.querySelector('p, li')) return null;
   const alert = [...root.querySelectorAll('blockquote')].find((q) => q.textContent.trim().startsWith(BANNER_MARKER));
-  if (alert) alert.classList.add('ov-banner');
+  if (alert) {
+    alert.classList.add('ov-banner');
+    alert.setAttribute('aria-label', 'Security');
+    alert.remove();
+  }
   const headline = h1.textContent.trim();
   const title = headline === `Daily Diff ${date}` ? '' : headline;
   const box = document.createElement('div');
   box.append(root);
-  return { title, body: box.innerHTML, hasBanner: !!alert };
+  return { title, body: box.innerHTML, banner: alert?.outerHTML ?? '' };
 }
 
 const SAFE_INTERNAL_ROUTE = /^#\d{4}-\d{2}-\d{2}(?:\/[a-z0-9-]+(?:\/e[0-9a-z]+)?)?$/i;
@@ -1717,9 +1718,9 @@ async function renderOverview(date) {
       `<details class="more"><summary>${escapeHtml(heading)}<span>${note}</span></summary>${body}</details>`;
     const body = enrichEditionBody(edition.body, overview?.version === 1 ? overview.editionLinks : null, Boolean(aside));
     return {
-      html: '<header class="ov-head has-edition">' +
+      html: `${edition.banner || banner}<header class="ov-head has-edition">` +
         (edition.title ? `<p class="dateline"><time datetime="${date}">${escapeHtml(dayLabel(date, true))}</time></p>` : '') +
-        `<h1>${escapeHtml(edition.title || dayLabel(date, true))}</h1>${edition.hasBanner ? '' : banner}</header>` +
+        `<h1>${escapeHtml(edition.title || dayLabel(date, true))}</h1></header>` +
         `<div class="ov"><div class="ov-main"><article class="edition">${body}</article>` +
         '<section class="behind" aria-labelledby="behind"><h2 id="behind">Full coverage</h2>' +
         (weekly ? `<ul class="behind-links"><li class="name">This week</li>${weekly}</ul>` : '') +
@@ -1732,7 +1733,7 @@ async function renderOverview(date) {
   // What the run could not check (src/reports/coverage.ts); an edition has the line in its own text.
   const coverage = await dayFile(date, 'coverage.json');
   const checked = typeof coverage?.line === 'string' ? `<p class="hint">${escapeHtml(coverage.line)}</p>` : '';
-  const html = `<header class="ov-head"><h1>${escapeHtml(dayLabel(date, true))}</h1>${banner}</header>` +
+  const html = `${banner}<header class="ov-head"><h1>${escapeHtml(dayLabel(date, true))}</h1></header>` +
     `<div class="ov"><div class="ov-main">${domainSections.join('')}${checked}</div>${aside}${talk}</div>`;
   return { html };
 }

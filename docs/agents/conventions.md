@@ -31,7 +31,7 @@ Page grammar, notifications, the morning edition and adding a report. The web UI
 After the health gate, `publishDaily` (`src/daily/edition.ts`) passes `buildDaily` the daily pages without link bars, the last two editions (or page highlights), Coming up, the banner lines, the past week's most discussed stories (`weekTalk`), the reader profile of `config.yml` and, on a weekly run, the Weekly Diff. That page's first story opens Monday's edition, taken over by code (`weeklyOpening`). The run provider makes two calls:
 
 - The editor ranks and groups numbered entries across pages. Code checks every assignment, including verbatim action and consequence evidence from one eligible entry for Needs attention. The writer sees only assigned sources and cannot change groups, order, lead or sections.
-- Code checks the draft and renders the article with source links; the security banner goes directly below the headline.
+- Code checks the draft and renders the article with source links; the security banner goes directly below the headline in `daily.md` (the web UI shows it above).
 - The edition ends with one line on what the run checked (`withCoverage`): how many sources answered, which did not, and which pages had nothing new. A quiet page with a failed source reads "Nothing new in the sources that answered". A new source needs a check in `sourceChecks`, or its failure reads as a quiet day.
 - A failed or empty edition leaves the existing highlights overview and notifications. Reruns clear all three files before writing.
 
