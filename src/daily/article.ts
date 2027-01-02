@@ -19,14 +19,17 @@ import {
   plainText,
 } from "./entries.ts";
 import type { Opening } from "./opening.ts";
+import { actionTerms, lostLimits } from "./action.ts";
 import { isForReader } from "./policy.ts";
 import { MAX_ALERTS, MAX_OTHER_STORIES, HEADLINE_MAX_WORDS, MAX_WORDS, STORY_MAX_WORDS } from "./prompt.ts";
 
 /** Further dates are on the overview's own Coming up list. */
 const CALENDAR_DAYS = 7;
 const CALENDAR_MAX_ITEMS = 3;
-/** Longer than this is an explanation, for the page the date links. */
-const CALENDAR_ACTION_MAX_WORDS = 20;
+/** A longer step is an explanation, for the page the date links. */
+const CALENDAR_STEP_MAX_WORDS = 20;
+/** The step with its limits: of December 2026's 25 actions, 21 fit. The others get their link alone. */
+const CALENDAR_ACTION_MAX_WORDS = 50;
 
 interface ModelStory {
   missing?: boolean;
@@ -61,6 +64,8 @@ export interface StoryTrace {
   headline?: string;
   text: string;
   ids: number[];
+  /** Limits on the action that the writer left out and code added behind its text. */
+  limits?: string[];
   dropped_reason?: DropReason;
 }
 
@@ -75,8 +80,10 @@ export interface CalendarItem {
   date: string;
   title: string;
   link: string;
-  /** What a vendor's action asks, when it is short. */
+  /** What a vendor's action asks, when it fits with all of its limits. */
   action?: string;
+  /** Whom or what the action does not concern, or from which version it does (`actionTerms`). */
+  limits?: string[];
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
@@ -202,6 +209,17 @@ function safeMarkdown(text: string, urls: string[]): boolean {
   return safe;
 }
 
+/** The limits on what a story asks its readers to do that its text leaves out, in the source's words. */
+function missingLimits(words: string, section: DailySection, entries: DailyEntry[]): string[] {
+  const asking = section === "attention" ? entries : entries.filter((e) => e.due);
+  return (
+    asking
+      .flatMap((e) => lostLimits(words, e.text))
+      // The end of a text cut for the prompt is no whole clause.
+      .filter((limit) => !limit.endsWith("…") && safeMarkdown(limit, []))
+  );
+}
+
 function checkStory(
   raw: ModelStory,
   role: StoryTrace["role"],
@@ -234,8 +252,10 @@ function checkStory(
 
   const section = sectionOf(raw.section, entries);
   const checked = checkCodeTokens(new Map([[0, prose]]), new Map([[0, source]]), "daily").get(0) ?? prose;
+  const limits = missingLimits(words, section, entries);
+  const told = [checked, ...limits.map((limit) => `${limit}.`)].join(" ");
   const isOfWeek = entries.filter(isWeekTitle).length > entries.length / 2;
-  const markdown = `${isOfWeek ? `${DAILY_EDITION.weekLabel} ` : ""}${withLinks(checked, entries)}`;
+  const markdown = `${isOfWeek ? `${DAILY_EDITION.weekLabel} ` : ""}${withLinks(told, entries)}`;
   // Only the links created above may reach Markdown, RSS or notifications.
   if (
     !safeMarkdown(
@@ -253,17 +273,23 @@ function checkStory(
         figures(t).every((n) => known.has(n)) &&
         safeMarkdown(t, []),
     );
-  return { ...trace, section, markdown, title: title ?? "" };
+  return { ...trace, section, ...(limits.length ? { limits } : {}), markdown, title: title ?? "" };
 }
 
 const isShown = (s: Story | StoryTrace): s is Story => "markdown" in s;
 const traceOf = ({ markdown: _markdown, title: _title, ...trace }: Story): StoryTrace => trace;
 
-/** The first clause of what an action asks, without its "Recommended:"; "" when it is long or holds markup. */
-function actionClause(text: string): string {
-  const asked = plainText(text).replace(/^Recommended:\s*(\S)/, (_, first: string) => first.toUpperCase());
-  const [clause = ""] = asked.split(/[:;](?=\s)|[.!?](?=\s|$)/);
-  return countWords(clause) <= CALENDAR_ACTION_MAX_WORDS && safeMarkdown(clause, []) ? clause.trim() : "";
+/**
+ * What an action asks with the limits on it, both or neither: a step without its limits tells readers it
+ * does not concern to take it. Empty when they are too long for a line or hold markup.
+ */
+function calendarAction(text: string): Pick<CalendarItem, "action" | "limits"> {
+  const { step, limits } = actionTerms(text);
+  const whole = [step, ...limits].join(". ");
+  const fits = countWords(step) <= CALENDAR_STEP_MAX_WORDS && countWords(whole) <= CALENDAR_ACTION_MAX_WORDS;
+  return step && fits && safeMarkdown(whole, [])
+    ? { action: step, ...(limits.length ? { limits } : {}) }
+    : {};
 }
 
 /**
@@ -285,18 +311,18 @@ function calendarItems(
   return rows
     .flatMap((raw): CalendarItem[] => {
       if (!isRecord(raw) || CONSULTATION_SOURCES.has(asText(raw["source"]))) return [];
-      const action = actionClause(asText(raw["action"]));
+      const asked = calendarAction(asText(raw["action"]));
       const item = {
         date: asText(raw["date"]),
         title: plainText(asText(raw["title"])).replace(/[[\]]/g, ""),
         link: linkTarget(asText(raw["link"])),
-        ...(action ? { action } : {}),
+        ...asked,
       };
       if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date) || !item.title || !/^https?:\/\/\S+$/.test(item.link))
         return [];
       if (item.date !== date && previous.has(item.link)) return [];
       if (!safeMarkdown(item.title, []) || !URL.canParse(item.link)) return [];
-      if (!isForReader(`${item.title} ${action}`)) return [];
+      if (!isForReader(`${item.title} ${asked.action ?? ""}`)) return [];
       const isNear = daysBetween(date, item.date) <= CALENDAR_DAYS || reminded.has(item.link);
       return item.date >= date && isNear && !shown.has(item.link) ? [item] : [];
     })
@@ -313,11 +339,14 @@ const dayName = (date: string): string =>
 
 function renderCalendar(items: CalendarItem[]): string[] {
   const days = [...new Set(items.map((i) => i.date))];
-  const links = (day: string): string =>
-    items
-      .filter((i) => i.date === day)
-      .map((i) => `[${i.title}](${i.link})${i.action ? `: ${i.action}` : ""}`)
-      .join("; ");
+  const links = (day: string): string => {
+    const own = items.filter((i) => i.date === day);
+    return own
+      .map(
+        (i) => `[${i.title}](${i.link})${i.action ? `: ${[i.action, ...(i.limits ?? [])].join(". ")}` : ""}`,
+      )
+      .join(own.some((i) => i.limits) ? ". " : "; ");
+  };
   return days.length
     ? [`## ${COMING_UP.heading}`, ...days.map((d) => `**${dayName(d)}:** ${links(d)}.`)]
     : [];
