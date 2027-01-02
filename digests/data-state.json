@@ -434,14 +434,6 @@
       "source": "Azure Databricks",
       "summary": "API requests not governed by context-based ingress, IP access lists, or frontend private connectivity with public access disabled will be denied; accounts created on or after December 17, 2026 have default policies that deny API access until an admin adds allow rules, and existing accounts face enforcement starting March 15, 2027 (Premium tier in public regions only)."
     },
-    "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#lakewatch-explorations": {
-      "date": "2027-01-01",
-      "title": "Lakewatch Explorations",
-      "link": "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#lakewatch-explorations",
-      "source": "Azure Databricks",
-      "summary": "Migrate any queries you want to keep before January 1, 2027: the query page is retired then and a new query experience saves SQL with results and a revision for each run so results can be refined, shared, and permalinked.",
-      "urgentNamed": "2026-12-16"
-    },
     "https://learn.microsoft.com/azure/databricks/release-notes/whats-coming#web-search-in-genie-code-and-genie-one-will-soon-be-on-by-default-for-hipaa-only-workspaces": {
       "date": "2027-01-15",
       "title": "Web search in Genie Code and Genie One will soon be on by default for HIPAA-only workspaces",

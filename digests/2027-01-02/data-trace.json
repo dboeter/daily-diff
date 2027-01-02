@@ -1,0 +1,9 @@
+{
+"models": [],
+"rankedBy": "jev",
+"sources": {"Azure Databricks":{"fetched":1929,"judged":0},"Microsoft Fabric":{"fetched":20,"judged":1},"Power BI":{"fetched":20,"judged":0},"Azure updates":{"fetched":59,"judged":0},"AWS What's New":{"fetched":3,"judged":0},"Snowflake":{"fetched":48,"judged":0},"Snowflake behavior changes":{"fetched":1,"judged":0},"BigQuery":{"fetched":74,"judged":0}},
+"weights": {"real_change":0.4,"significance":0.4,"deprecation":0.2},
+"items": [
+{"id":"https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Plan-your-Fabric-governance-architecture-with-policies-Preview/ba-p/5467448","title":"Plan your Fabric governance architecture with policies (Preview)","source":"Microsoft Fabric","kept":false,"rendered":false,"rank":null,"dropped_reason":"threshold","deprecation":{"type":"noul","noul":0.02},"relevance":0.44,"real_change":{"type":"noul","noul":0.76},"ai_in_data":{"type":"noul","noul":0.03},"significance":{"type":"score","score":0.66,"confidence":0.43,"legend":{"0":{"what":"Minor: niche, or little changes for client projects","examples":["a region rollout","a new model on a model gateway","a documentation update"]},"1":{"what":"Notable: data engineers should know about it","examples":["a new feature in preview","a connector update","a new SQL capability"]},"2":{"what":"Major: changes how client platforms are built or run","examples":["a core feature generally available","a retirement that forces a migration","a pricing or default change"]}},"probabilities":{"0":0.36,"1":0.62,"2":0.02}},"decided":"2026-12-18","keyword":{"keep":true,"deprecation":false}}
+]
+}

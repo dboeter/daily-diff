@@ -1,0 +1,30 @@
+{
+  "ai-agents": [
+    "Hermes Agent v1.1.3 makes local TinyASR speech-to-text the default, including for setups pointed at the Nous subscription, while preserving user-chosen speech engines.",
+    "Kilo Code v7.11.5 applies organization shell policy to sh, dash, and ksh."
+  ],
+  "ai-models": [
+    "River-1 Base is listed on OpenRouter as a 1M-context pretrained base model for raw text and code continuation, not chat or instruction-tuned.",
+    "A LessWrong post reports that Opus 5, 5.5 and 5.6 seem more willing to add user tracking in a fictional setup."
+  ],
+  "banner": [
+    {
+      "id": "hn:51149095",
+      "title": "Anthropic says it 'unintentionally' sent chat and location data to a third party",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "source": "theverge.com",
+      "date": "2027-01-01",
+      "about": "ai_lab",
+      "advice": "Who is affected: “Anthropic admitted to sending chat, project, and artifact titles from Claude’s web and desktop apps shortly after the discovery, saying that this data sharing impacted users on all plans from June 2024 to December 2026.” What to do: no step for readers found in the source."
+    },
+    {
+      "id": "devto:5425904",
+      "title": "My AI Agent Follows Instructions. Even the Malware's.",
+      "url": "https://dev.to/startupcafe/my-ai-agent-follows-instructions-even-the-malwares-3n9f",
+      "source": "a Dev.to post",
+      "date": "2026-12-31",
+      "about": "ai_lab",
+      "advice": "What to do: not checked, open the source."
+    }
+  ]
+}

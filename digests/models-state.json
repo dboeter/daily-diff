@@ -36,7 +36,8 @@
     "anthropic/claude-opus-5.6:batch": "2026-12-23",
     "anthropic/claude-sonnet-5.6:batch": "2026-12-23",
     "tencent/hy4.1-flash": "2026-12-24",
-    "moonshotai/kimi-k3.2-flash": "2026-12-25"
+    "moonshotai/kimi-k3.2-flash": "2026-12-25",
+    "river/river-1-base": "2027-01-02"
   },
   "stages": {}
 }

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hn:51146328",
+    "source": "hn",
+    "title": "Ask HN: What career will you switch to when AI replaces developers?",
+    "url": "https://news.ycombinator.com/item?id=51146328",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51146328",
+    "points": 484,
+    "comments": 979,
+    "topic": "other",
+    "counts": "484 points, 979 comments"
+  },
+  {
+    "id": "hn:51147543",
+    "source": "hn",
+    "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+    "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51147543",
+    "points": 445,
+    "comments": 391,
+    "topic": "other",
+    "counts": "445 points, 391 comments"
+  },
+  {
+    "id": "hn:51147905",
+    "source": "hn",
+    "title": "The frustrations of Show HN in the AI age",
+    "url": "https://timjansen.id/p/feed/post/21",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51147905",
+    "points": 343,
+    "comments": 210,
+    "topic": "other",
+    "counts": "343 points, 210 comments"
+  },
+  {
+    "id": "hn:51149095",
+    "source": "hn",
+    "title": "🔓 Anthropic says it 'unintentionally' sent chat and location data to a third party",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51149095",
+    "points": 65,
+    "comments": 13,
+    "topic": "models",
+    "counts": "65 points, 13 comments"
+  },
+  {
+    "id": "hn:51140232",
+    "source": "hn",
+    "title": "🔓 Plaud – Cybersecurity Incident (not confirmed)",
+    "url": "https://security.plaud.ai/notice",
+    "discussionUrl": "https://news.ycombinator.com/item?id=51140232",
+    "points": 55,
+    "comments": 19,
+    "topic": "other",
+    "counts": "55 points, 19 comments"
+  },
+  {
+    "id": "lobsters:y8xygr",
+    "source": "lobsters",
+    "title": "Agents Don’t Hallucinate",
+    "url": "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/",
+    "discussionUrl": "https://lobste.rs/s/y8xygr/agents_don_t_hallucinate",
+    "points": 64,
+    "comments": 36,
+    "topic": "agents",
+    "counts": "64 points, 36 comments"
+  }
+]

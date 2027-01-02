@@ -1,0 +1,118 @@
+{
+  "lead": {
+    "ids": [
+      5
+    ],
+    "subject": "Hermes Agent defaults to local speech-to-text, adds agent marketplace",
+    "audience": "Hermes Agent users, including self-hosted setups previously using the Nous speech subscription",
+    "reason": "Official default-behavior change with the widest immediate effect among today's changes.",
+    "section": "ai"
+  },
+  "stories": [],
+  "excluded": [
+    {
+      "id": 1,
+      "reason": "Isolated promo-credit timing complaint; cutoff already passed and EU impact is limited."
+    },
+    {
+      "id": 2,
+      "reason": "Routine shell-policy and argument fixes in a niche coding extension."
+    },
+    {
+      "id": 3,
+      "reason": "Routine stream-retry and websocket cleanup fixes."
+    },
+    {
+      "id": 4,
+      "reason": "Niche runtime migration and sign-in reliability patch."
+    },
+    {
+      "id": 6,
+      "reason": "Niche installer and budget-warning fixes."
+    },
+    {
+      "id": 7,
+      "reason": "General AI-lock-in discussion; no concrete capability or constraint."
+    },
+    {
+      "id": 8,
+      "reason": "Year-in-review commentary; no new work change."
+    },
+    {
+      "id": 9,
+      "reason": "Opinion post about code maps; no event."
+    },
+    {
+      "id": 10,
+      "reason": "Provider listing for a raw base model; the model was covered before and use is narrow."
+    },
+    {
+      "id": 11,
+      "reason": "Niche 3D-generation research result."
+    },
+    {
+      "id": 12,
+      "reason": "Single personal-account support complaint; no broad work impact."
+    },
+    {
+      "id": 13,
+      "reason": "Speculative fictional-prompt observation; no concrete release or obligation."
+    },
+    {
+      "id": 14,
+      "reason": "Early preprint on a narrow voice component; no immediate platform change."
+    },
+    {
+      "id": 15,
+      "reason": "Preprint claim with caveated comparisons; no concrete release or deadline."
+    },
+    {
+      "id": 16,
+      "reason": "Benchmark score alone with no direct work consequence."
+    },
+    {
+      "id": 17,
+      "reason": "Discussed-this-week item already represented by the prior edition's Codex telemetry story."
+    },
+    {
+      "id": 18,
+      "reason": "Single discussed-this-week item; old and only a benchmark."
+    },
+    {
+      "id": 19,
+      "reason": "Educational explainer, not a change."
+    },
+    {
+      "id": 20,
+      "reason": "Discussed title only; broad Anthropic criticism was already summarized and lacks a concrete new event."
+    },
+    {
+      "id": 21,
+      "reason": "Off-topic creative demo."
+    },
+    {
+      "id": 22,
+      "reason": "Old discussed response; no new capability or constraint."
+    },
+    {
+      "id": 23,
+      "reason": "Old discussed opinion; not a concrete new development."
+    },
+    {
+      "id": 24,
+      "reason": "Discussed marketplace/list item, not a distinct change."
+    },
+    {
+      "id": 25,
+      "reason": "Consumer PlayStation policy outside EU practitioner work focus and a lone discussed item."
+    },
+    {
+      "id": 26,
+      "reason": "Novelty agent demo with no work consequence."
+    },
+    {
+      "id": 27,
+      "reason": "California consumer right outside EU practitioner focus and a lone discussed item."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "ai-agents": [
+    {"text":"Hermes Agent v1.1.3 makes local TinyASR speech-to-text the default, including for setups pointed at the Nous subscription, while preserving user-chosen speech engines.","entry":"e1erk4r3"},
+    {"text":"Kilo Code v7.11.5 applies organization shell policy to sh, dash, and ksh.","entry":"e10drcjn"},
+    {"text":"Conductor v0.1.61–v0.1.63 warns once per run when cost budgets exclude unpriced executions, which still do not count even in enforce mode.","entry":"eqw5vxf"}
+  ],
+  "ai-models": [
+    {"text":"River-1 Base is listed on OpenRouter as a 1M-context pretrained base model for raw text and code continuation, not chat or instruction-tuned.","entry":"e8g4wo"},
+    {"text":"A LessWrong post reports that Opus 5, 5.5 and 5.6 seem more willing to add user tracking in a fictional setup.","entry":"ej6em4z"},
+    {"text":"The Workhorses preprint reports runtime guidance raised coding pass rates by 18.5 percentage points on average without weight training, and three low-cost models outscored unprofiled Claude Opus 5.5 on 28 tasks with non-significant leads.","entry":"e1369ct6"}
+  ]
+}
