@@ -62,20 +62,21 @@ function isOldNews(sources: DailyEntry[]): boolean {
   return sources.length < THEME_MIN_TITLES || new Set(sources.map((e) => e.date)).size < 2;
 }
 
-/**
- * Whether an entry shows that something happened, beyond what one person says: a notice, a maker's own page,
- * or a page of today that the editor has the text of. Of a title of the week only the maker's own counts.
- */
-export function isBacking(e: DailyEntry): boolean {
-  if (e.basis === "official notice" || e.basis === "company announcement") return true;
-  return !isWeekTitle(e) && e.basis === "published report" && !isUserPost(e.url);
-}
+/** Whether an entry is the word of whoever made the change: a notice or the maker's own page. */
+const isMakers = (e: DailyEntry): boolean =>
+  e.basis === "official notice" || e.basis === "company announcement";
 
 /**
- * Whether a group tells the week's posts with nothing that backs them. The editions of 2026-12-30 and
- * 2027-01-01 each strung three complaints about Anthropic together, and no change was behind either.
+ * Whether a group tells the week's posts without the change they respond to, in its maker's words. The
+ * editions of 2026-12-30 and 2027-01-01 each strung three complaints about Anthropic together, and no change
+ * was behind either. A report of today backs none: code cannot tell one from an opinion piece, and on
+ * 2026-12-30 "Why Anthropic is a bad company" was one of them.
  */
-const isTalkAlone = (sources: DailyEntry[]): boolean => sources.some(isWeekTitle) && !sources.some(isBacking);
+const isTalkAlone = (sources: DailyEntry[]): boolean => sources.some(isWeekTitle) && !sources.some(isMakers);
+
+/** Whether a story rests on nothing but posts: the week's alone, or a page or issue that is one person's word. */
+export const restsOnPosts = (sources: DailyEntry[]): boolean =>
+  isTalkAlone(sources) || sources.every((e) => e.basis === "user's open issue" || isUserPost(e.url));
 
 /**
  * A group's ids with at most THEME_MAX_TITLES of the week's titles: the editor's first, with the one that
@@ -84,7 +85,7 @@ const isTalkAlone = (sources: DailyEntry[]): boolean => sources.some(isWeekTitle
 function withinThemeLimit(ids: number[], sources: DailyEntry[]): number[] {
   const titles = ids.flatMap((id) => sources.find((e) => e.id === id && isWeekTitle(e)) ?? []);
   const kept = titles.slice(0, THEME_MAX_TITLES);
-  const backing = sources.some((e) => !isWeekTitle(e) && isBacking(e)) ? undefined : titles.find(isBacking);
+  const backing = sources.some((e) => !isWeekTitle(e) && isMakers(e)) ? undefined : titles.find(isMakers);
   if (backing && !kept.includes(backing)) kept.splice(-1, 1, backing);
   const day = kept[0]?.date;
   const other = titles.find((e) => !kept.includes(e) && e.date !== day);

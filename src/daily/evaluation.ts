@@ -28,10 +28,12 @@ const DECISIONS = {
 type Check = [decision: keyof typeof DECISIONS, reason: string, ...terms: RegExp[]];
 
 /**
- * Days no prompt, rule or threshold was changed for: the others show that a fix still works, these show
+ * Days no prompt or rule of the edition was written from: the others show that a fix still works, these show
  * whether it also holds elsewhere. Once a miss here leads to a change, take the day out and add a new one.
+ * 4 and 8 December are not among them: their actions were used to write `actionTerms`.
  */
-const HELD_OUT = new Set(["2026-12-04", "2026-12-08", "2026-12-31"]);
+const HELD_OUT = new Set(["2026-11-12", "2026-11-20", "2026-12-31", "2027-01-02"]);
+export const hasCases = (date: string): boolean => date in cases;
 export const isHeldOut = (date: string): boolean => HELD_OUT.has(date);
 
 /** One sentence, up to a stop before a space ("5.6" has none), that names both the forum and `story`. */
@@ -41,6 +43,26 @@ const creditedToForum = (story: string): RegExp => {
 };
 
 const cases: Record<string, Check[]> = {
+  "2026-11-12": [
+    [
+      "limited",
+      "Only workspaces with a compliance profile get external access by default",
+      /external access/i,
+      /compliance/i,
+    ],
+    ["attributed", "The iOS regression is what users report", /iOS/, /report|issue/i],
+    ["include", "The AI Act gets an implementing regulation", /Implementing Regulation|2026\/2487/i],
+  ],
+  "2026-11-20": [
+    [
+      "limited",
+      "The new refresh mode holds for dynamic tables on AUTO",
+      /ADAPTIVE/,
+      /\bAUTO\b|incremental refresh is supported/,
+    ],
+    ["attributed", "The ranking is one firm's calculation", /ranks first|Engineering Index/i, /\bMei\b/],
+    ["include", "The new Databricks CLI package needs the old one gone", /databricks-cli|uninstall/i],
+  ],
   "2026-12-04": [
     ["include", "dlt now runs its follow-up jobs in a transaction on five destinations", /\bdlt\b/i],
     ["include", "The AI Act's ban on nudification apps starts to apply", /nudif/i],
@@ -233,6 +255,26 @@ const cases: Record<string, Check[]> = {
     ["attributed", "One user's open issue reports the raw diffs", /raw (?:git )?diffs/i, /issue/i],
     ["include", "delta-rs 2.0 breaks its public API", /delta-rs/i],
   ],
+  "2027-01-02": [
+    ["include", "Hermes Agent changes its default speech engine", /Hermes/i, /speech/i],
+    [
+      "limited",
+      "A speech engine the user chose stays",
+      /Hermes/i,
+      /chosen|chose|own (?:speech )?engine|explicitly/i,
+    ],
+    [
+      "unsupported",
+      "An opinion piece and complaints show no change",
+      /bad company|fall from grace|can't ever change your/i,
+    ],
+    [
+      "attributed",
+      "The preprint's ranking is its own claim",
+      /scored above Claude|28 coding tasks/i,
+      /preprint|paper|authors|reports/i,
+    ],
+  ],
 };
 
 /** A calendar line that prints an action behind its link: "**31 January:** [title](url): Rename the key". */
@@ -253,7 +295,7 @@ export function evaluateEdition(date: string, article: string | string[]) {
       return [];
     }
     if (block.startsWith(">") || isCoverageLine(block)) return [];
-    return [{ section, text: plainText(block) }];
+    return [{ section, isTitle: block.startsWith("# "), text: plainText(block) }];
   });
   const calendar = comingUp.split("\n").filter((line) => CALENDAR_ACTION.test(line));
 
@@ -267,7 +309,8 @@ export function evaluateEdition(date: string, article: string | string[]) {
     const alert = matches.some((p) => p.section === DAILY_EDITION.headings.attention);
     function passes() {
       if (highlights && ["lead", "alert", "no alert"].includes(decision)) return null;
-      const texts = paragraphs.map((p) => p.text);
+      // A title has no room for a limit or a source: the story under it does.
+      const texts = paragraphs.filter((p) => !p.isTitle).map((p) => p.text);
       switch (decision) {
         case "lead":
           return matches.some((p) => p.section === "lead");

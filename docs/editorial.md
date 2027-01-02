@@ -22,7 +22,7 @@ The [policy](../src/daily/policy.ts) gives the editor five guides: consequences 
 | An action's date is 60, 30 or 3 days away                                                                    | Tell it again, or list it in the calendar          | It was first told months before                                  |
 | A consultation closes for comments                                                                           | Leave it on the policy page                        | Nothing changes in the reader's work                             |
 
-The editor reads the full daily reports, two earlier editions or their highlights, the reader profile (`policy.reader_profile`) and the 20 most voted stories of the past week, by title. Those titles make a story only together and with a source that shows what changed: the maker's own page among them, or an entry of today that is not one person's post or open issue (`isTalkAlone` refuses the group otherwise). Without an entry of today it takes at least three titles over two or more days. The writer gets at most three of them, the editor's first and always the source behind them, and code opens a story that is mostly theirs with "Past week:". At most two data stories, the lead included, are about one vendor's platform; alerts do not count, and a story on two platforms counts for both and is refused only when both are full. A project's news counts for that project; the site or feed a story or post comes from is no platform. On Monday the edition opens with the first story of the Weekly Diff, taken over by code, and the day's own stories follow in their sections. A report is credited to the site it links ("nvidia on huggingface.co" where a site hosts other people's pages), never to Hacker News, Lobste.rs or "a published report"; a page of the product's own maker counts as the company's announcement. The writer gets only assigned groups: start with the change, use plain language, preserve limits and exceptions, and give advice only when a source does. For example, “Codex now preserves each chat’s permissions when you switch conversations” beats “The new version includes session management improvements.”
+The editor reads the full daily reports, two earlier editions or their highlights, the reader profile (`policy.reader_profile`) and the 20 most voted stories of the past week, by title. Those titles make a story only together and with the change they respond to, in its maker's own words: the maker's page among them, or an official notice or company announcement of today (`isTalkAlone` refuses the group otherwise; a news report of today is told alone). Without an entry of today it takes at least three titles over two or more days. The writer gets at most three of them, the editor's first and always the source behind them, and code opens a story that is mostly theirs with "Past week:". At most two data stories, the lead included, are about one vendor's platform; alerts do not count, and a story on two platforms counts for both and is refused only when both are full. A project's news counts for that project; the site or feed a story or post comes from is no platform. On Monday the edition opens with the first story of the Weekly Diff, taken over by code, and the day's own stories follow in their sections. A report is credited to the site it links ("nvidia on huggingface.co" where a site hosts other people's pages), never to Hacker News, Lobste.rs or "a published report"; a page of the product's own maker counts as the company's announcement. The writer gets only assigned groups: start with the change, use plain language, preserve limits and exceptions, and give advice only when a source does. For example, “Codex now preserves each chat’s permissions when you switch conversations” beats “The new version includes session management improvements.”
 
 ## Actions keep their limits
 
@@ -40,10 +40,10 @@ Checks can verify quotes against reports, but a person must judge whether a quot
 
 ## Replaying a week
 
-`pnpm editorial:eval` scores the published archive offline (default sample: December 10–16, 2026; six dates have only highlights and skip article-only checks).
+`pnpm editorial:eval` scores the published archive offline: every edition, and the dates before 16 December 2026 that have cases. Those have only highlights and skip article-only checks. `--from YYYY-MM-DD --to YYYY-MM-DD` narrows it, `--held-out` takes the held-out days alone.
 
-- `pnpm editorial:eval --generate` makes up to two model calls per date with the configured provider (may incur charges). It reads saved reports, calendar and prior coverage, writes drafts/plans/traces/usage under `dist/editorial/YYYY-MM-DD/` (`--out <dir>` for another place), never fetches fresh news, changes the archive or sends notifications, and exits non-zero if any day fails while keeping others.
-- `pnpm editorial:eval --candidate dist/editorial` compares drafts offline; use `--from YYYY-MM-DD --to YYYY-MM-DD` to narrow either run.
+- `pnpm editorial:eval --generate` makes up to two model calls per date with the configured provider (may incur charges), so it asks for `--to` or `--held-out`. It reads saved reports, calendar, prior coverage and the week's discussed stories, writes drafts/plans/traces/usage under `dist/editorial/YYYY-MM-DD/` (`--out <dir>` for another place), never fetches fresh news, changes the archive or sends notifications, and exits non-zero if any day fails while keeping others.
+- `pnpm editorial:eval --candidate dist/editorial` compares drafts offline.
 
 Every mistake has a kind, and the totals keep the kinds apart: an unsupported claim, a lost exception, a duplicate, a missed change, or a matter of selection. There are two sorts of check:
 
@@ -52,7 +52,7 @@ Every mistake has a kind, and the totals keep the kinds apart: an unsupported cl
 
 The security banner is not part of a draft; its rule has its own tests (`src/__tests__/security/`).
 
-**Held-out days** (`HELD_OUT`) are days no prompt, rule or threshold was changed for, and have totals of their own. The other days show that a fix still works, the held-out ones whether it holds elsewhere. Add a dated case when a mistake recurs, and keep the expected decision out of prompts. Once a miss on a held-out day leads to a change, take that day off the list and add a new one.
+**Held-out days** (`HELD_OUT`) are days no prompt or rule of the edition was written from, and have totals of their own. The other days show that a fix still works, the held-out ones whether it holds elsewhere. Add a dated case when a mistake recurs, and keep the expected decision out of prompts. Once a miss on a held-out day leads to a change, take that day off the list and add a new one.
 
 ### Cost against quality
 
@@ -60,8 +60,8 @@ Each line also shows the output tokens of the editor and writer calls and how ma
 
 ```bash
 export LLM_PROVIDER=opencode-go # with its key
-OPENCODE_REASONING_EFFORT=high pnpm editorial:eval --generate --out dist/editorial-high --from 2026-12-28 --to 2027-01-01
-OPENCODE_REASONING_EFFORT=low pnpm editorial:eval --generate --out dist/editorial-low --from 2026-12-28 --to 2027-01-01
+OPENCODE_REASONING_EFFORT=high pnpm editorial:eval --generate --held-out --out dist/editorial-high
+OPENCODE_REASONING_EFFORT=low pnpm editorial:eval --generate --held-out --out dist/editorial-low
 ```
 
 The effort is set for the whole run, so a lower one also changes the topic pages' calls. Lower it only when the held-out days keep their score; one draft per day varies enough that a single run settles nothing.

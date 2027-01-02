@@ -727,7 +727,7 @@ describe("a theme over several days", () => {
     ]);
   });
 
-  it("takes them as one story with the maker's notice or a story of today, never as posts alone", async () => {
+  it("takes them as one story with the maker's page or a notice of today, never as posts or reports alone", async () => {
     const [one, two, three, four] = weekEntries().map((e) => e.id);
     const theme = (ids: (number | undefined)[]) => ({
       ...assignment(ids.filter((id) => id !== undefined)),
@@ -743,7 +743,10 @@ describe("a theme over several days", () => {
     expect(await planOf([theme([one, two])])).toBe(false);
     expect(await planOf([theme([one, two, three])])).toBe(false);
     expect(await planOf([theme([one, two, four])])).toBe(true);
-    expect(await planOf([theme([three, idOf("Go binaries")])])).toBe(true);
+    const notice = dailyEntries(DATE, PAGES, [], WEEK).find((e) => e.basis === "official notice")?.id;
+    expect(await planOf([theme([three, notice])])).toBe(true);
+    // A report of today is told alone: code cannot tell it from an opinion piece.
+    expect(await planOf([theme([three, idOf("Go binaries")])])).toBe(false);
     // One user's issue is one more complaint.
     expect(await planOf([theme([one, two, three, idOf("Claude Code #116934")])])).toBe(false);
   });
@@ -775,6 +778,24 @@ describe("a theme over several days", () => {
     expect(readPlan(JSON.stringify({ stories: [theme] }), entries)?.lead?.ids).toEqual(
       isTold ? theme?.ids : undefined,
     );
+  });
+
+  it("does not take an opinion piece of today for the change behind a theme", () => {
+    const { entries } = JSON.parse(fs.readFileSync("digests/2026-12-30/daily.json", "utf8")) as {
+      entries: DailyEntry[];
+    };
+    const isWeek = (e: DailyEntry) => e.place === "Discussed this week";
+    const titles = entries.filter(isWeek).slice(0, 2);
+    const opinion = entries.find((e) => !isWeek(e) && e.title === "Why Anthropic is a bad company");
+    const notice = entries.find((e) => !isWeek(e) && e.basis === "official notice");
+    const lead = (backing: DailyEntry | undefined) => {
+      const ids = [...titles, backing].flatMap((e) => e?.id ?? []);
+      expect(ids).toHaveLength(3);
+      const group = { ...assignment(ids), connection: "Posts about one maker" };
+      return readPlan(JSON.stringify({ stories: [group] }), entries)?.lead;
+    };
+    expect(lead(opinion)).toBeNull();
+    expect(lead(notice)?.ids).toHaveLength(3);
   });
 
   // On 2026-12-28 a story strung seven links to posts of 21 to 26 December together, as if of that day.

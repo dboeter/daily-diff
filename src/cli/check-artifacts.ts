@@ -68,17 +68,26 @@ export function secretsOf(env: NodeJS.ProcessEnv): Map<string, string> {
   );
 }
 
-/** A value as a request or a file can carry it. */
-function formsOf(value: string): string[] {
+/**
+ * The characters of a base64 text that only this value decides, after each number of bytes that can stand
+ * before it in a group of three: a Basic auth header encodes "user:token" as one text.
+ */
+function base64Forms(value: string, encoding: "base64" | "base64url"): string[] {
   const bytes = Buffer.from(value, "utf8");
-  return [
-    value,
-    encodeURIComponent(value),
-    JSON.stringify(value).slice(1, -1),
-    bytes.toString("base64").replace(/=+$/, ""),
-    bytes.toString("base64url"),
-  ];
+  return [0, 1, 2].map((before) => {
+    const text = Buffer.concat([Buffer.alloc(before), bytes]).toString(encoding);
+    return text.slice(Math.ceil((before * 8) / 6), Math.floor(((before + bytes.length) * 8) / 6));
+  });
 }
+
+/** A value as a request or a file can carry it. */
+const formsOf = (value: string): string[] => [
+  value,
+  encodeURIComponent(value),
+  JSON.stringify(value).slice(1, -1),
+  ...base64Forms(value, "base64"),
+  ...base64Forms(value, "base64url"),
+];
 
 /** The names of the secrets a text holds. */
 export const secretsIn = (text: string, secrets: ReadonlyMap<string, string>): string[] =>

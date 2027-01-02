@@ -62,6 +62,14 @@ describe("deliverOnce", () => {
     expect(send).toHaveBeenCalledTimes(3);
   });
 
+  it("counts a day as not sent when the second message fails, so a re-run sends that one", async () => {
+    await deliverOnce(DAY, "teams", sender("sent"), { file });
+    await deliverOnce(DAY, "teams", sender("failed"), { file, again: true });
+    const rerun = sender("sent");
+    await deliverOnce(DAY, "teams", rerun, { file });
+    expect(rerun).toHaveBeenCalledOnce();
+  });
+
   it("asks a channel that was off again, as it may be set up since", async () => {
     await deliverOnce(DAY, "teams", sender("off"), { file });
     expect(missingDeliveries(DAY, file)).not.toContain("teams");

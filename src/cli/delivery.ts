@@ -12,7 +12,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { daysBefore, sleep } from "../core/date.ts";
-import { FETCH_TIMEOUT_MS } from "../core/http.ts";
 import { loadItemsFile, saveItemsFile } from "../core/jev.ts";
 import { MANIFEST_FILE } from "./manifest.ts";
 import { resolvePagesUrl } from "./pages-url.ts";
@@ -55,9 +54,17 @@ export function recordDelivery(
   saveItemsFile({ items: Object.fromEntries([...kept, [date, today]]) }, file);
 }
 
+function forgetDelivery(date: string, to: Destination, file: string): void {
+  const days = loadDeliveries(file);
+  if (!days[date]?.[to]) return;
+  const { [to]: _sent, ...others } = days[date];
+  saveItemsFile({ items: { ...days, [date]: others } }, file);
+}
+
 /**
- * Sends a day's message unless the state says it was sent (`again` sends it anyway), and records it. A
- * failure is logged and returned, so one channel's never costs the next its message.
+ * Sends a day's message unless the state says it was sent, and records it. `again` takes the earlier record
+ * away first: when the second message fails, the day counts as not sent. A failure is logged and returned,
+ * so one channel's never costs the next its message.
  */
 export async function deliverOnce(
   date: string,
@@ -69,6 +76,7 @@ export async function deliverOnce(
     console.log(`[delivery] ${to} already has ${date}: not sent again`);
     return "sent";
   }
+  if (again) forgetDelivery(date, to, file);
   let outcome: Outcome;
   try {
     outcome = await send();
@@ -96,7 +104,9 @@ function readManifest(value: unknown): SavedManifest {
 }
 
 /** A deploy takes 30 to 80 seconds, its one retry included about three minutes. */
-const SITE_WAIT = { tries: 40, delayMs: 15_000 };
+const SITE_WAIT = { tries: 24, delayMs: 15_000 };
+/** With the waits between them, every request hanging still ends well within the job's time. */
+const SITE_TIMEOUT_MS = 10_000;
 
 /** Waits until the site serves this manifest or a later one; throws when it does not in time. */
 export async function waitForSite(
@@ -108,7 +118,7 @@ export async function waitForSite(
   for (let attempt = 1; attempt <= tries; attempt++) {
     try {
       // Pages lets a cache keep the file for ten minutes: each request asks for an address of its own.
-      const res = await fetch(`${url}?t=${Date.now()}`, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+      const res = await fetch(`${url}?t=${Date.now()}`, { signal: AbortSignal.timeout(SITE_TIMEOUT_MS) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       last = readManifest(await res.json()).generated;
       if (last >= generated) return;

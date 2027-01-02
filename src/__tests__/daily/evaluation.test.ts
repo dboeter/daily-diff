@@ -58,6 +58,14 @@ it("asks a calendar action for its limit, and a link alone for nothing", () => {
   expect(day(link)).toBeNull();
 });
 
+it("asks no limit of a title, only of the story under it", () => {
+  const story = "Hermes Agent makes local speech-to-text the default, while a user-chosen engine stays.";
+  const limited = (article: string) =>
+    evaluateEdition("2027-01-02", article).find((r) => r.decision === "limited")?.pass;
+  expect(limited(`# Hermes Agent defaults to local speech-to-text\n\n${story}`)).toBe(true);
+  expect(limited("# Today\n\nHermes Agent makes local speech-to-text the default.")).toBe(false);
+});
+
 it("lets a claim through only with who makes it", () => {
   const claim = (text: string) =>
     evaluateEdition("2026-12-08", [text]).find((r) => r.decision === "attributed")?.pass;

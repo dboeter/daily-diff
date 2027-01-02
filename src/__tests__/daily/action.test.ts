@@ -30,8 +30,19 @@ describe("actionTerms", () => {
     ["Rotate the tokens. Tokens issued before 1 May are exempt.", "Tokens issued before 1 May are exempt"],
     ["Add a rule. This applies in public regions only.", "This applies in public regions only"],
     ["Test your tools. Runtime 14.3 LTS+ drops the field.", "Runtime 14.3 LTS+ drops the field"],
+    [
+      "Requests for one model stop being free. Only requests using `Auto` or `Flash` remain covered.",
+      "Only requests using `Auto` or `Flash` remain covered",
+    ],
+    ["Pick a plan. Promotions continue to apply through May.", "Promotions continue to apply through May"],
   ])("finds the limit in %s", (text, limit) => {
     expect(actionTerms(text).limits).toEqual([limit]);
+  });
+
+  it("reads past an abbreviation", () => {
+    expect(actionTerms("Move pipelines to e.g. Airflow. The old runner stops on 1 May.").step).toBe(
+      "Move pipelines to e.g. Airflow",
+    );
   });
 
   it("has no limits for a plain step, and no step for an empty text", () => {
@@ -47,6 +58,14 @@ describe("lostLimits", () => {
   it("names a limit the story leaves out", () => {
     expect(lostLimits("Rename the `path` row key to `content` before January 31, 2027.", ROW_KEYS)).toEqual([
       "`ai_parse_document` batches reading a volume directory need no changes",
+    ]);
+  });
+
+  it("compares what a limit is about, not the words of the exemption", () => {
+    const source =
+      "Update the SDK. This only affects Python users. No action is required for Java. Ruby is not affected.";
+    expect(lostLimits("Update the Python SDK; Java needs nothing.", source)).toEqual([
+      "Ruby is not affected",
     ]);
   });
 

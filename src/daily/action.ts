@@ -15,17 +15,17 @@ export interface ActionTerms {
 
 /** Who is exempt, or the only case a change holds for. */
 const EXEMPTION =
-  /\b(?:except|unless|excluding|exempt|unaffected|other than|needs? no|no (?:changes?|action) (?:is |are )?(?:needed|required)|(?:is|are) not affected|(?:do|does|will) not (?:apply|affect)|(?:might|may|can|will) (?:still )?keep|only (?:for|in|on|if|when|applies|affects)|(?:tier|regions?|accounts?|workspaces?|users?) only)\b/i;
+  /\b(?:except|unless|excluding|exempt|unaffected|other than|needs? no|no (?:changes?|action) (?:is |are )?(?:needed|required)|(?:is|are) not affected|(?:do|does|will) not (?:apply|affect)|(?:might|may|can|will) (?:still )?keep|only (?:for|in|on|if|when|applies|affects)|only\s[^.;]{1,80}?\s(?:remains?|stays?|continues?)|continues? to (?:apply|work)|(?:tier|regions?|accounts?|workspaces?|users?) only)\b/i;
 /** The versions or the cohort a change holds for. "14.3 LTS+" ends without a word boundary. */
 const SCOPE =
   /\b(?:and|or) (?:above|later|higher|newer|earlier|below)\b|\b\d[\d.]*(?: LTS)?\+|\bversions? (?:before|prior|up to|from|\d)|\b(?:created|issued|enrolled) (?:on or )?(?:before|after)\b/i;
 /** Opens the part of a clause that holds the limit: what stands before it is the change again. */
 const TURN = /,\s+(?:though|although|but|while)\s+(.+)$/i;
 
-/** The end of a step: what follows a colon explains it. */
-const STEP_END = /[:;](?=\s)|[.!?](?=\s|$)/;
+/** The end of a step: what follows a colon explains it. "e.g." ends nothing. */
+const STEP_END = /[:;](?=\s)|(?<!\b(?:e\.g|i\.e|etc|vs))[.!?](?=\s|$)/;
 /** The end of a limit, which a colon is not: "Accounts on the free tier: no change is needed". */
-const LIMIT_END = /;(?=\s)|[.!?](?=\s|$)/;
+const LIMIT_END = /;(?=\s)|(?<!\b(?:e\.g|i\.e|etc|vs))[.!?](?=\s|$)/;
 
 /** A text's parts between `end`s. A mark inside `code` or a number ends none. */
 function clausesOf(text: string, end: RegExp): string[] {
@@ -62,9 +62,9 @@ export function actionTerms(text: string): ActionTerms {
   return { step: capitalized(first), limits: limitsOf(rest) };
 }
 
-/** Words that say nothing about which limit a text tells. */
+/** Words that say nothing about which limit a text tells, those of an exemption among them. */
 const COMMON = new Set(
-  "about above after before being between change changes could during every from have into later need needs only other over still than that their them then there these they this those through under until when where which while will with without would your".split(
+  "action actions affect affected affects applies apply exempt required requires unaffected about above after before being between change changes could during every from have into later need needs only other over still than that their them then there these they this those through under until when where which while will with without would your".split(
     " ",
   ),
 );

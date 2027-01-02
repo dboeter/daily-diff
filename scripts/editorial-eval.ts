@@ -4,22 +4,29 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { currentReportId, WEEKLY_REPORT_IDS } from "../src/core/strings.ts";
 import { recentCoverage } from "../src/daily/edition.ts";
-import { evaluateEdition, isHeldOut } from "../src/daily/evaluation.ts";
-import { CATEGORIES, type Category, evidenceFindings } from "../src/daily/evidence.ts";
+import { evaluateEdition, hasCases, isHeldOut } from "../src/daily/evaluation.ts";
+import { CATEGORIES, type Category, discussedIn, evidenceFindings } from "../src/daily/evidence.ts";
 
 const { values } = parseArgs({
   options: {
-    from: { type: "string", default: "2026-12-10" },
-    to: { type: "string", default: "2026-12-16" },
+    from: { type: "string", default: "2026-11-12" },
+    to: { type: "string", default: "9999-12-31" },
+    "held-out": { type: "boolean" },
     generate: { type: "boolean" },
     candidate: { type: "string" },
     out: { type: "string", default: "dist/editorial" },
   },
 });
+// Every day costs two model calls, so the whole archive is never the default.
+if (values.generate && !values["held-out"] && process.argv.every((a) => !a.startsWith("--to")))
+  throw new Error("Give --generate the days: --from and --to, or --held-out");
 if (values.generate && values.candidate) throw new Error("Choose --generate or --candidate <directory>");
 const dates = fs
   .readdirSync("digests")
   .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= values.from && d <= values.to)
+  .filter((d) =>
+    values["held-out"] ? isHeldOut(d) : hasCases(d) || fs.existsSync(`digests/${d}/daily.json`),
+  )
   .sort();
 if (!dates.length) throw new Error("No archive dates in range");
 const daily = (id: string) => !WEEKLY_REPORT_IDS.some((w) => w === currentReportId(id));
@@ -49,12 +56,12 @@ async function generate(date: string, dir: string) {
   const comingUp: unknown = fs.existsSync(calendar) ? JSON.parse(fs.readFileSync(calendar, "utf8")) : [];
   const weekly = path.join(dir, "weekly.md");
   const opening = fs.existsSync(weekly) ? weeklyOpening(fs.readFileSync(weekly, "utf8"), date) : undefined;
-  // Without the week's discussed stories: the story log of an earlier day is not kept.
   const result = await buildDaily({
     date,
     pages,
     previous: recentCoverage(date),
     comingUp: Array.isArray(comingUp) ? comingUp : [],
+    discussed: discussedIn(readJson(path.join(dir, "daily.json"))),
     reader: loadConfig().policy.readerProfile,
     ...(opening ? { opening } : {}),
   });

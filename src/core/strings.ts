@@ -247,6 +247,9 @@ export const COVERAGE = {
   openRouter: "OpenRouter",
   /** A page's sources when the whole fetch failed before it knew them apart. */
   allOf: (page: string) => `every source of ${page}`,
+  /** A page's sources answered, and choosing from them failed. */
+  selection: "the selection of new items",
+  issuesOf: (project: string) => `issues of ${project}`,
 } as const;
 
 export const COMING_UP = {

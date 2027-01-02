@@ -4,8 +4,8 @@
  */
 
 import { type ActionTerms, actionTerms, lostLimits } from "./action.ts";
-import { isBacking } from "./editor.ts";
-import { type DailyEntry, linkTarget, linkedUrls } from "./entries.ts";
+import { isWeekTitle, restsOnPosts } from "./editor.ts";
+import { type DailyEntry, type DiscussedStory, linkTarget, linkedUrls } from "./entries.ts";
 
 /** What a check on an edition is about. A score over all of them would hide the two that matter most. */
 export const CATEGORIES = [
@@ -46,6 +46,10 @@ function isEdition(raw: unknown): raw is EditionRecord {
   if (!raw || typeof raw !== "object") return false;
   return ["stories", "calendar", "entries"].every((k) => Array.isArray((raw as Record<string, unknown>)[k]));
 }
+
+/** The week's discussed stories an edition's editor saw; the log they came from is not kept per day. */
+export const discussedIn = (raw: unknown): DiscussedStory[] =>
+  isEdition(raw) ? raw.entries.filter(isWeekTitle) : [];
 
 /** An action of `coming-up.json`, as the calendar of an edition takes it. */
 interface Dated {
@@ -90,7 +94,7 @@ export function evidenceFindings(
     "unsupported claim",
     shown.flatMap((s) => {
       const sources = sourcesOf(s);
-      if (!sources.length || sources.some(isBacking)) return [];
+      if (!sources.length || !restsOnPosts(sources)) return [];
       return `Rests on a post or a user's open issue: ${sources.map((e) => e.title).join(" / ")}`;
     }),
   );

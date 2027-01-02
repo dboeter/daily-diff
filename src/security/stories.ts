@@ -198,7 +198,8 @@ const BACKED_BY: readonly ClaimBy[] = ["vendor_or_researcher", "press"];
 /**
  * What Jev gives the vendor, a researcher and the press together, under which a claim counts as one person's,
  * whatever the likeliest single answer. The tweet on a "trojan" in Claude Desktop opened every page of
- * 2026-12-28 at 0.60; the true alerts of 2026-11-14 to 2027-01-01 have 0.68 or more.
+ * 2026-12-28 at 0.60; the true alerts of 2026-11-14 to 2027-01-01 have 0.68 or more. On 2027-01-02, after this
+ * was set, a Dev.to post was an alert at 0.54.
  */
 export const BACKED_MIN = 0.65;
 /**

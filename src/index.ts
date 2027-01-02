@@ -296,6 +296,7 @@ async function fetchProject(
   tags: { state: TagReleasesState; now: Date },
   weekSince?: Date,
 ): Promise<ProjectFetch> {
+  let issuesFailed = false;
   try {
     const releaseFetch =
       cfg.releases === "tags"
@@ -312,6 +313,7 @@ async function fetchProject(
       // A failed hot-issue fetch must not discard the releases.
       fetchHotIssues(cfg.repo, since, hot).catch((err): HotIssue[] => {
         console.error(`  [${cfg.id}] hot issues fetch failed: ${err}`);
+        issuesFailed = true;
         return [];
       }),
     ]);
@@ -328,6 +330,7 @@ async function fetchProject(
       previews,
       prereleaseCount: releases.length - stable.length - previews.length,
       hotIssues,
+      ...(issuesFailed ? { issuesFailed } : {}),
       ...(weekSince ? { weekReleases: recent.filter((r) => !isPrerelease(r)) } : {}),
     };
   } catch (err) {

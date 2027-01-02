@@ -31,7 +31,8 @@ it("uses the last two published days across gaps, preferring the article and exc
       fs.mkdirSync(folder);
       fs.writeFileSync(path.join(folder, "highlights.json"), "{}");
     }
-    fs.writeFileSync(path.join(dir, "2026-12-13", "daily.md"), "Yesterday");
+    // The coverage line says nothing about what an edition told.
+    fs.writeFileSync(path.join(dir, "2026-12-13", "daily.md"), `Yesterday\n\n${CHECKED}\n`);
     expect(recentCoverage("2026-12-15", dir)).toEqual(["2026-12-11\n{}", "2026-12-13\nYesterday"]);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });

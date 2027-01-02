@@ -6,13 +6,20 @@ import { buildDaily } from "./digest.ts";
 import { type DiscussedStory, linkTarget, linkedUrls } from "./entries.ts";
 import { weeklyOpening } from "./opening.ts";
 import type { ComingUpEntry } from "../reports/coming-up.ts";
-import { type Coverage, withCoverage } from "../reports/coverage.ts";
+import { type Coverage, isCoverageLine, withCoverage } from "../reports/coverage.ts";
 import type { WeekStory } from "../spotted/pool.ts";
 
 // Match the two published days checked for event repeats.
 const HISTORY_DAYS = 2;
 /** The days a story of the past week can have been told on (`weekTalk`). */
 const WEEK_DAYS = 7;
+
+/** An edition without its coverage line, which tells an editor nothing about what was covered. */
+const withoutCoverage = (article: string): string =>
+  article
+    .split("\n")
+    .filter((line) => !isCoverageLine(line))
+    .join("\n");
 
 /** Read the last published editions, using page highlights when an article is missing. */
 export function recentCoverage(date: string, dir = "digests", days = HISTORY_DAYS): string[] {
@@ -26,7 +33,7 @@ export function recentCoverage(date: string, dir = "digests", days = HISTORY_DAY
         const file = path.join(dir, day, name);
         if (!fs.existsSync(file)) continue;
         try {
-          const article = fs.readFileSync(file, "utf8").trim();
+          const article = withoutCoverage(fs.readFileSync(file, "utf8")).trim();
           if (article) return [day + "\n" + article];
         } catch {
           console.warn(`  [daily] Could not read ${file}`);

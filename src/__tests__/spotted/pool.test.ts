@@ -7,6 +7,7 @@ import {
   type Story,
   type StorySource,
   freshStories,
+  isUserPost,
   linkKey,
   carriedStories,
   cleanStoryDescription,
@@ -956,6 +957,31 @@ describe("selectSpotted on a day a data page is skipped", () => {
     });
     expect(rows.map((r) => [r.page, r.id])).toEqual([["stack", "lobsters:s"]]);
     expect(dropped.get("hn:p")).toBe("unpublished");
+  });
+});
+
+describe("isUserPost", () => {
+  it.each([
+    "https://dev.to/someone/even-the-malwares-1abc",
+    "https://old.reddit.com/r/x/comments/1/y",
+    "https://xcancel.com/someone/status/1",
+    "https://community.openai.com/t/a-leak/1",
+    "https://forum.cursor.com/t/a-leak/1",
+    "https://github.com/openai/codex/issues/71902",
+    "https://mastodon.example/@someone/1141/",
+  ])("is one person's word: %s", (url) => {
+    expect(isUserPost(url)).toBe(true);
+  });
+
+  it.each([
+    "https://github.com/advisories/GHSA-q57w-g8rw-8595",
+    "https://github.com/mlflow/mlflow/security/advisories/GHSA-1",
+    "https://github.com/PrefectHQ/prefect/releases/tag/3.10.0",
+    "https://openai.com/index/community",
+    "https://medium.com/snowflake/a-post",
+    "no link",
+  ])("is a page of its own: %s", (url) => {
+    expect(isUserPost(url)).toBe(false);
   });
 });
 

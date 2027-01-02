@@ -296,7 +296,12 @@ jobs:
           DIGEST_REPO: ${{ github.repository }}
           # PAGES_URL deliberately unset: scheduled runs have no github.event.repository,
           # so pages-url.ts derives the URL from GITHUB_REPOSITORY instead.
-        run: pnpm notify ${{ inputs.send_again && '--again' || '' }}
+        # A re-run keeps the inputs: only the first attempt sends again what was sent.
+        run: pnpm notify ${{ inputs.send_again && github.run_attempt == 1 && '--again' || '' }}
+
+      - name: Record the messages
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: scripts/save-deliveries.sh
 
       # Also after a failed notification, but only with all of today's issues open: after a failed
       # request it would close yesterday's issue of a page that has none today.
@@ -326,16 +331,5 @@ jobs:
       - name: Record the deliveries
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add digests/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: record deliveries"
-            # Lost, the next run sends the messages again: a push that meets another one is tried again.
-            for attempt in 1 2 3; do
-              git pull --rebase && git push && break
-              [ "$attempt" = 3 ] && exit 1
-              sleep 5
-            done
-          fi
           pnpm delivery report
+          scripts/save-deliveries.sh

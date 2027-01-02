@@ -150,6 +150,21 @@ describe("the daily workflow's delivery", () => {
     expect(names("deliver")).not.toContain("Run daily digest");
   });
 
+  // The wait for the site can outlast the job, and a message whose record is lost is sent twice.
+  it("pushes the record of the messages before anything else can cut the job off", () => {
+    const steps = names("deliver");
+    expect(steps.indexOf("Record the messages")).toBe(steps.indexOf("Send the messages") + 1);
+    expect(stepOf("daily-digest.yml", "Record the messages")?.run).toBe("scripts/save-deliveries.sh");
+    expect(stepOf("daily-digest.yml", "Record the deliveries")?.run).toContain("scripts/save-deliveries.sh");
+    expect(fs.statSync("scripts/save-deliveries.sh").mode & 0o111).not.toBe(0);
+  });
+
+  it("sends again only on the first attempt: a re-run keeps the inputs", () => {
+    expect(stepOf("daily-digest.yml", "Send the messages")?.run).toBe(
+      "pnpm notify ${{ inputs.send_again && github.run_attempt == 1 && '--again' || '' }}",
+    );
+  });
+
   it("also runs for a digest an earlier run saved, and not after a failed build", () => {
     expect(jobs["deliver"]?.needs).toEqual(["guard", "digest"]);
     expect(jobs["deliver"]?.if).toBe(

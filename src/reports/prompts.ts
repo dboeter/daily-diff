@@ -29,6 +29,8 @@ export interface ProjectActivity {
   news: NewsItem[];
   /** The release fetch failed: the project could not be checked, so it is neither active nor quiet. */
   fetchFailed?: boolean;
+  /** The releases were read, the hot issues were not. */
+  issuesFailed?: boolean;
   /** The data report only: stable releases of the last 7 days, newest first, for Releases this week. */
   weekReleases?: GitHubRelease[];
   /** Lines dropped as repeats of the project's release, hot issue or news, linked under its section (`withAlsoLinks`). */

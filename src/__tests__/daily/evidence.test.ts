@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { recentCoverage } from "../../daily/edition.ts";
-import { evidenceFindings } from "../../daily/evidence.ts";
+import { discussedIn, evidenceFindings } from "../../daily/evidence.ts";
 
 const entry = (id: number, over: Record<string, unknown> = {}) => ({
   id,
@@ -77,6 +77,12 @@ describe("evidenceFindings", () => {
     const entries = [entry(1, { attention: true, rendered: false })];
     expect(findings({ entries })).toEqual(["missed change"]);
     expect(findings({ entries }, { markdown: "> 🚨 [Alert](https://example.com/1)" })).toEqual([]);
+  });
+
+  it("gives a generated draft the week's stories the published one had", () => {
+    const raw: unknown = JSON.parse(fs.readFileSync("digests/2026-12-30/daily.json", "utf8"));
+    expect(discussedIn(raw).map((s) => s.title)).toContain("Time to DeClaude");
+    expect(discussedIn(null)).toEqual([]);
   });
 
   it("says nothing about a file that is no edition", () => {

@@ -36,6 +36,9 @@ describe("secretsIn", () => {
     ["as it is", VALUE],
     ["in a URL", encodeURIComponent(VALUE)],
     ["in base64", Buffer.from(VALUE).toString("base64")],
+    ["behind one byte in base64", Buffer.from(`:${VALUE}`).toString("base64")],
+    ["as a Basic auth header", Buffer.from(`user:${VALUE}:x`).toString("base64")],
+    ["in base64url", Buffer.from(`ab${VALUE}`).toString("base64url")],
   ])("finds a value %s", (_how, form) => {
     expect(secretsIn(`before ${form} after`, SECRETS)).toEqual(["JEV"]);
   });

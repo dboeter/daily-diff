@@ -43,16 +43,25 @@ const feedChecks = (
 ): SourceCheck[] =>
   Object.entries(counts).map(([name, count]) => ({ name, page: pageOf(name), ok: count !== null }));
 
-/** One check per feed, or one failed check for all of them when the fetch broke before it counted any. */
+/**
+ * One check per feed, and a failed one for all of them when the fetch broke before it counted any, or for the
+ * selection when it broke after: the feeds then answered, and no one looked at what they held.
+ */
 function pageChecks(page: ReportId, { counts = {}, fetchSuccess }: FeedFetch): SourceCheck[] {
   const checks = feedChecks(counts, () => page);
-  if (checks.length || fetchSuccess) return checks;
-  return [{ name: COVERAGE.allOf(REPORTS[page].name), page, ok: false }];
+  if (fetchSuccess || (checks.length && checks.every((c) => !c.ok))) return checks;
+  return [
+    ...checks,
+    { name: checks.length ? COVERAGE.selection : COVERAGE.allOf(REPORTS[page].name), page, ok: false },
+  ];
 }
 
 /** What every fetch of a daily run says of itself, a check per source. The weekly pages' sources are left out. */
 export function sourceChecks(run: {
-  projects: { page: ReportId; fetches: { config: { name: string }; fetchFailed?: boolean }[] }[];
+  projects: {
+    page: ReportId;
+    fetches: { config: { name: string }; fetchFailed?: boolean; issuesFailed?: boolean }[];
+  }[];
   labs: { site: keyof typeof MODELS_PAGE.labs; fetchSuccess: boolean }[];
   hasCatalog: boolean;
   stories: Record<keyof typeof SPOTTED.sources, boolean>;
@@ -64,7 +73,11 @@ export function sourceChecks(run: {
 }): SourceCheck[] {
   return [
     ...run.projects.flatMap(({ page, fetches }) =>
-      fetches.map((f): SourceCheck => ({ name: f.config.name, page, ok: !f.fetchFailed })),
+      fetches.map((f): SourceCheck => ({
+        name: f.issuesFailed ? COVERAGE.issuesOf(f.config.name) : f.config.name,
+        page,
+        ok: !f.fetchFailed && !f.issuesFailed,
+      })),
     ),
     ...run.labs.map((l): SourceCheck => ({
       name: MODELS_PAGE.labs[l.site],
